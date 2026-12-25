@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- No backup: it would copy the session of the signed-in user. -->
     <application
-        android:label="tipsterino"
+        android:allowBackup="false"
+        android:label="Tipsterino"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

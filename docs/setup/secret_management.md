@@ -14,6 +14,7 @@ Ez a dokumentum a Tipsterino secret-kezelési minimumot rögzíti dev/stage/prod
 ## Engedélyezett kliens oldali runtime értékek
 - `SUPABASE_URL`
 - `SUPABASE_ANON_KEY`
+- `SENTRY_DSN` (nem kötelező)
 
 Megjegyzés:
 - Az `ANON_KEY` publikus szerephez tartozik, de a repo-ba ezt sem commitoljuk.
