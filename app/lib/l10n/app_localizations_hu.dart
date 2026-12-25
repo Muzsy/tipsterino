@@ -296,6 +296,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_consent_adult_label => 'Elmúltam 18 éves';
 
   @override
+  String get auth_consent_open => 'Megnyitás';
+
+  @override
   String get auth_signup_submit => 'Fiók létrehozása';
 
   @override

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -235,5 +236,74 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(loc.auth_verify_pending_title), findsWidgets);
+  });
+
+  group('documents', () {
+    late AppLocalizations loc;
+    final accepted = <String>[];
+
+    Future<void> pumpStep3(
+      WidgetTester tester, {
+      required String termsUrl,
+      required String privacyUrl,
+    }) async {
+      accepted.clear();
+      loc = await AppLocalizations.delegate.load(const Locale('hu'));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SignUpWizardStep3(
+              state: const SignupWizardState(),
+              loc: loc,
+              isOffline: false,
+              onAdultChanged: (_) => accepted.add('adult'),
+              onTermsChanged: (_) => accepted.add('terms'),
+              onPrivacyChanged: (_) => accepted.add('privacy'),
+              avatarLabel: (key) => key,
+              termsUrl: termsUrl,
+              privacyUrl: privacyUrl,
+            ),
+          ),
+        ),
+      );
+    }
+
+    testWidgets('open from step 3 without accepting them', (tester) async {
+      final opened = <Object?>[];
+      const channel = MethodChannel('plugins.flutter.io/url_launcher');
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        opened.add((call.arguments as Map)['url']);
+        return true;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await pumpStep3(
+        tester,
+        termsUrl: 'https://example.com/terms',
+        privacyUrl: 'https://example.com/privacy',
+      );
+
+      final buttons = find.text(loc.auth_consent_open);
+      expect(buttons, findsNWidgets(2));
+      for (var i = 0; i < 2; i++) {
+        await tester.ensureVisible(buttons.at(i));
+        await tester.tap(buttons.at(i));
+        await tester.pump();
+      }
+      expect(opened, [
+        'https://example.com/terms',
+        'https://example.com/privacy',
+      ]);
+      expect(accepted, isEmpty);
+    });
+
+    testWidgets('have no button without an address', (tester) async {
+      await pumpStep3(tester, termsUrl: '', privacyUrl: '');
+      expect(find.text(loc.auth_consent_open), findsNothing);
+    });
   });
 }

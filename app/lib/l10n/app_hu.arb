@@ -98,6 +98,7 @@
   "auth_consent_terms_label": "Elfogadom az ÁSZF-et",
   "auth_consent_privacy_label": "Elfogadom az Adatkezelési szabályzatot",
   "auth_consent_adult_label": "Elmúltam 18 éves",
+  "auth_consent_open": "Megnyitás",
   "auth_signup_submit": "Fiók létrehozása",
   "auth_signup_submit_loading": "Fiók létrehozása...",
   "auth_signup_submit_error": "Nem sikerült a fiók létrehozása",

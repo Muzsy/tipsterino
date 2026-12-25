@@ -665,6 +665,12 @@ abstract class AppLocalizations {
   /// **'I am at least 18 years old'**
   String get auth_consent_adult_label;
 
+  /// No description provided for @auth_consent_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get auth_consent_open;
+
   /// No description provided for @auth_signup_submit.
   ///
   /// In en, this message translates to:

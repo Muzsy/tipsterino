@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/core/config/app_links.dart';
 import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/signup_wizard_provider.dart';
 
@@ -14,6 +16,8 @@ class SignUpWizardStep3 extends StatelessWidget {
     required this.onTermsChanged,
     required this.onPrivacyChanged,
     required this.avatarLabel,
+    this.termsUrl = AppLinks.terms,
+    this.privacyUrl = AppLinks.privacy,
   });
 
   final SignupWizardState state;
@@ -23,6 +27,8 @@ class SignUpWizardStep3 extends StatelessWidget {
   final ValueChanged<bool> onTermsChanged;
   final ValueChanged<bool> onPrivacyChanged;
   final String Function(String key) avatarLabel;
+  final String termsUrl;
+  final String privacyUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -48,12 +54,14 @@ class SignUpWizardStep3 extends StatelessWidget {
             value: state.termsAccepted,
             onChanged: (value) => onTermsChanged(value ?? false),
             title: Text(loc.auth_consent_terms_label),
+            secondary: _openButton(loc.settings_terms, termsUrl),
             controlAffinity: ListTileControlAffinity.leading,
           ),
           CheckboxListTile(
             value: state.privacyAccepted,
             onChanged: (value) => onPrivacyChanged(value ?? false),
             title: Text(loc.auth_consent_privacy_label),
+            secondary: _openButton(loc.settings_privacy, privacyUrl),
             controlAffinity: ListTileControlAffinity.leading,
           ),
           if (errorText != null) ...[
@@ -75,6 +83,20 @@ class SignUpWizardStep3 extends StatelessWidget {
             const NotConfiguredNotice(),
           ],
         ],
+      ),
+    );
+  }
+
+  /// Opens the document, so that it can be read before accepting it. Null when
+  /// the build has no address for it.
+  Widget? _openButton(String document, String address) {
+    if (address.isEmpty) return null;
+    return TextButton(
+      onPressed: () =>
+          launchUrl(Uri.parse(address), mode: LaunchMode.externalApplication),
+      child: Text(
+        loc.auth_consent_open,
+        semanticsLabel: '$document: ${loc.auth_consent_open}',
       ),
     );
   }

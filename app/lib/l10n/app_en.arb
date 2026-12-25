@@ -99,6 +99,7 @@
   "auth_consent_terms_label": "I agree to the Terms of Service",
   "auth_consent_privacy_label": "I agree to the Data Processing Policy",
   "auth_consent_adult_label": "I am at least 18 years old",
+  "auth_consent_open": "Open",
   "auth_signup_submit": "Create account",
   "auth_signup_submit_loading": "Creating account...",
   "auth_signup_submit_error": "Unable to create account",
