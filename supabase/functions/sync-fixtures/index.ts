@@ -5,6 +5,7 @@
 import { createClient } from "@supabase/supabase-js";
 
 import { ApiFootballSource, type FixtureSource } from "./api_football.ts";
+import { FreePlanSource } from "./free_plan_source.ts";
 import { SampleSource } from "./sample_source.ts";
 import { type FixtureStore, syncFixtures, syncResults } from "./sync.ts";
 
@@ -19,6 +20,11 @@ function createSource(now: Date): FixtureSource {
   if (apiKey && useSample) {
     throw new Error("Set API_FOOTBALL_KEY or API_FOOTBALL_SAMPLE, not both");
   }
+  const plan = env("API_FOOTBALL_PLAN");
+  if (plan !== "" && plan !== "free") {
+    throw new Error('API_FOOTBALL_PLAN must be "free" or unset');
+  }
+  if (apiKey && plan === "free") return new FreePlanSource(apiKey, now);
   if (apiKey) return new ApiFootballSource(apiKey);
   if (useSample) return new SampleSource(now);
   throw new Error("API_FOOTBALL_KEY is not set");
