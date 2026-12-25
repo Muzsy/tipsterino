@@ -3,7 +3,9 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:tipsterino/src/features/auth/presentation/auth_error_text.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
+import 'package:tipsterino/src/features/auth/presentation/widgets/password_field.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -34,7 +36,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   Future<void> _submit() async {
-    final genericError = AppLocalizations.of(context)!.authGenericError;
+    final loc = AppLocalizations.of(context)!;
     if (!_formKey.currentState!.validate()) return;
     setState(() => _isSubmitting = true);
     try {
@@ -42,12 +44,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           .read(authNotifierProvider.notifier)
           .signIn(
             email: _emailController.text.trim(),
-            password: _passwordController.text.trim(),
+            password: _passwordController.text,
           );
     } on AuthFailure catch (error) {
-      _showError(error.message);
+      _showError(loc.signInError(error.reason));
     } catch (_) {
-      _showError(genericError);
+      _showError(loc.authGenericError);
     } finally {
       if (mounted) {
         setState(() => _isSubmitting = false);
@@ -104,18 +106,21 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     },
                   ),
                   const SizedBox(height: 16),
-                  TextFormField(
+                  PasswordField(
                     controller: _passwordController,
-                    decoration: InputDecoration(labelText: loc.passwordLabel),
-                    obscureText: true,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return loc.enterPasswordError;
-                      }
-                      return null;
-                    },
+                    label: loc.passwordLabel,
+                    validator: (value) => (value ?? '').isEmpty
+                        ? loc.enterPasswordError
+                        : null,
                   ),
-                  const SizedBox(height: 24),
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton(
+                      onPressed: () => context.push('/auth/forgot-password'),
+                      child: Text(loc.auth_forgot_password_link),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
                   ElevatedButton(
                     onPressed: isOffline || _isSubmitting ? null : _submit,
                     child: Text(loc.logInButton),

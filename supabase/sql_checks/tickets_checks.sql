@@ -55,8 +55,8 @@ $$;
 -- Test data: two users with 500 TippCoins, and one match for every case
 -- ---------------------------------------------------------------------------
 INSERT INTO auth.users (id, email_confirmed_at, raw_user_meta_data) VALUES
-  ('d0000000-0000-0000-0000-00000000000a', now(), '{"nickname":"ticket_test_a","avatar_key":"default"}'),
-  ('d0000000-0000-0000-0000-00000000000b', now(), '{"nickname":"ticket_test_b","avatar_key":"default"}');
+  ('d0000000-0000-0000-0000-00000000000a', now(), '{"nickname":"ticket_test_a","avatar_key":"default","consents":["adult","terms","privacy"]}'),
+  ('d0000000-0000-0000-0000-00000000000b', now(), '{"nickname":"ticket_test_b","avatar_key":"default","consents":["adult","terms","privacy"]}');
 
 SELECT public.post_coin_transaction(id, 'adjustment', 500, 'tickets_checks', 'tickets_checks')
   FROM auth.users WHERE id::text LIKE 'd0000000-0000-0000-0000-00000000000_';

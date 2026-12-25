@@ -63,6 +63,74 @@ class AppLocalizationsHu extends AppLocalizations {
   String get authGenericError => 'Hitelesítési hiba';
 
   @override
+  String get auth_error_invalid_credentials => 'Hibás e-mail-cím vagy jelszó.';
+
+  @override
+  String get auth_error_email_not_confirmed => 'Előbb erősítsd meg az e-mail-címed a kapott levélben.';
+
+  @override
+  String get auth_error_try_later => 'Túl sok próbálkozás. Próbáld újra később.';
+
+  @override
+  String get auth_error_connection => 'Nem sikerült kapcsolódni. Ellenőrizd az internetet, és próbáld újra.';
+
+  @override
+  String get auth_password_show => 'Jelszó megjelenítése';
+
+  @override
+  String get auth_password_hide => 'Jelszó elrejtése';
+
+  @override
+  String get auth_forgot_password_link => 'Elfelejtett jelszó';
+
+  @override
+  String get auth_forgot_password_title => 'Új jelszó kérése';
+
+  @override
+  String get auth_forgot_password_body => 'Add meg az e-mail-címed, és küldünk egy linket az új jelszó beállításához.';
+
+  @override
+  String get auth_forgot_password_send => 'Link küldése';
+
+  @override
+  String auth_forgot_password_send_again(int seconds) {
+    return 'Újraküldés $seconds mp múlva';
+  }
+
+  @override
+  String get auth_forgot_password_sent => 'Ha van fiók ezzel a címmel, elküldtük a linket. Ezen a telefonon nyisd meg, mert máshol nem működik.';
+
+  @override
+  String get auth_reset_password_title => 'Új jelszó';
+
+  @override
+  String get auth_reset_password_body => 'Adj meg egy új jelszót a fiókodhoz.';
+
+  @override
+  String get auth_reset_password_new_label => 'Új jelszó';
+
+  @override
+  String get auth_reset_password_save => 'Jelszó mentése';
+
+  @override
+  String get auth_reset_password_saved => 'Az új jelszavad él, be vagy jelentkezve.';
+
+  @override
+  String get auth_reset_password_same => 'Az új jelszó nem lehet azonos a régivel.';
+
+  @override
+  String get auth_reset_password_weak => 'Ez a jelszó túl gyenge. Válassz másikat.';
+
+  @override
+  String get auth_reset_password_link_expired => 'A link lejárt, vagy már felhasználták. Az is lehet, hogy másik telefonon kérted.';
+
+  @override
+  String get auth_reset_password_request_new => 'Új link kérése';
+
+  @override
+  String get common_retry => 'Újra';
+
+  @override
   String get registerSuccess => 'Fiókod elkészült! Ellenőrizd az emailed.';
 
   @override
@@ -145,6 +213,9 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get auth_consent_privacy_label => 'Elfogadom az Adatkezelési szabályzatot';
+
+  @override
+  String get auth_consent_adult_label => 'Elmúltam 18 éves';
 
   @override
   String get auth_signup_submit => 'Fiók létrehozása';

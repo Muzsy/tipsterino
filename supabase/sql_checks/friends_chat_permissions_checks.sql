@@ -10,9 +10,9 @@ SET LOCAL search_path TO pg_catalog, public, auth;
 
 INSERT INTO auth.users (id, raw_user_meta_data)
 VALUES
-  ('f0000000-0000-0000-0000-00000000000a', '{"nickname":"perm_test_a","avatar_key":"default"}'::jsonb),
-  ('f0000000-0000-0000-0000-00000000000b', '{"nickname":"perm_test_b","avatar_key":"default"}'::jsonb),
-  ('f0000000-0000-0000-0000-00000000000c', '{"nickname":"perm_test_c","avatar_key":"default"}'::jsonb);
+  ('f0000000-0000-0000-0000-00000000000a', '{"nickname":"perm_test_a","avatar_key":"default","consents":["adult","terms","privacy"]}'::jsonb),
+  ('f0000000-0000-0000-0000-00000000000b', '{"nickname":"perm_test_b","avatar_key":"default","consents":["adult","terms","privacy"]}'::jsonb),
+  ('f0000000-0000-0000-0000-00000000000c', '{"nickname":"perm_test_c","avatar_key":"default","consents":["adult","terms","privacy"]}'::jsonb);
 
 -- ---------------------------------------------------------------------------
 -- Structure: realtime publication, primary keys, privileges

@@ -42,7 +42,7 @@ parallel() {
 }
 
 sql "INSERT INTO auth.users (id, email_confirmed_at, raw_user_meta_data)
-     VALUES ('$USER_ID', now(), '{\"nickname\":\"$NICKNAME\",\"avatar_key\":\"default\"}')"
+     VALUES ('$USER_ID', now(), '{\"nickname\":\"$NICKNAME\",\"avatar_key\":\"default\",\"consents\":[\"adult\",\"terms\",\"privacy\"]}')"
 
 echo "Parallel check: 10 daily bonus claims"
 ANSWERS="$(parallel "SET request.jwt.claim.sub = '$USER_ID';

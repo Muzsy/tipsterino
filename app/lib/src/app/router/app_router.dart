@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'app_shell.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
 import 'package:tipsterino/src/features/auth/presentation/screens/auth_callback_screen.dart';
+import 'package:tipsterino/src/features/auth/presentation/screens/forgot_password_screen.dart';
 import 'package:tipsterino/src/features/auth/presentation/screens/login_screen.dart';
+import 'package:tipsterino/src/features/auth/presentation/screens/reset_password_screen.dart';
 import 'package:tipsterino/src/features/auth/presentation/screens/verify_email_pending_screen.dart';
 import 'package:tipsterino/src/features/auth/presentation/screens/sign_up_wizard_screen.dart';
 import 'package:tipsterino/src/features/events/presentation/screens/events_inbox_screen.dart';
@@ -88,6 +90,18 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
         path: '/auth/callback',
         name: 'authCallback',
         builder: (context, state) => AuthCallbackScreen(uri: state.uri),
+      ),
+      GoRoute(
+        path: '/auth/forgot-password',
+        name: 'forgotPassword',
+        builder: (context, state) => const ForgotPasswordScreen(),
+      ),
+      // Target of the password reset email. Not nested under /auth/callback,
+      // because that screen would use up the code of the link.
+      GoRoute(
+        path: '/auth/callback/reset',
+        name: 'resetPassword',
+        builder: (context, state) => ResetPasswordScreen(link: state.uri),
       ),
       GoRoute(
         path: '/auth/register',

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/signup_wizard_provider.dart';
+import 'package:tipsterino/src/features/auth/presentation/widgets/password_field.dart';
 import 'package:tipsterino/src/features/auth/presentation/widgets/password_rules.dart';
 
 class SignUpWizardStep1 extends StatelessWidget {
@@ -43,33 +44,13 @@ class SignUpWizardStep1 extends StatelessWidget {
             autofillHints: const [AutofillHints.email],
           ),
           const SizedBox(height: 16),
-          TextField(
+          PasswordField(
             controller: passwordController,
-            decoration: InputDecoration(labelText: loc.passwordLabel),
-            autofillHints: const [AutofillHints.newPassword],
+            label: loc.passwordLabel,
+            isNew: true,
           ),
           const SizedBox(height: 16),
-          PasswordRules(
-            title: loc.passwordLabel,
-            rules: [
-              PasswordRuleData(
-                label: loc.auth_password_rule_min_length,
-                isSatisfied: state.hasMinLength,
-              ),
-              PasswordRuleData(
-                label: loc.auth_password_rule_uppercase,
-                isSatisfied: state.hasUppercase,
-              ),
-              PasswordRuleData(
-                label: loc.auth_password_rule_lowercase,
-                isSatisfied: state.hasLowercase,
-              ),
-              PasswordRuleData(
-                label: loc.auth_password_rule_special,
-                isSatisfied: state.hasSpecialChar,
-              ),
-            ],
-          ),
+          PasswordRules(policy: state.passwordPolicy),
           const SizedBox(height: 24),
           if (isOffline) ...[
             Text(

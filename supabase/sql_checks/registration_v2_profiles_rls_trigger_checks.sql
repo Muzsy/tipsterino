@@ -74,6 +74,39 @@ BEGIN
 END;
 $$;
 
+-- No account without the three consents.
+DO $$
+DECLARE
+  v_consents text;
+  v_id uuid := 'e0000000-0000-0000-0000-00000000000a';
+BEGIN
+  FOREACH v_consents IN ARRAY ARRAY[
+    '{}', '{"consents": null}', '{"consents": "adult"}', '{"consents": ["terms", "privacy"]}'
+  ] LOOP
+    BEGIN
+      INSERT INTO auth.users (id, raw_user_meta_data) VALUES (
+        v_id, '{"nickname":"consent_test","avatar_key":"default"}'::jsonb || v_consents::jsonb);
+      RAISE EXCEPTION 'account created with %', v_consents USING ERRCODE = 'ZZ001';
+    EXCEPTION WHEN raise_exception THEN
+      IF SQLERRM <> 'Missing consents in user metadata' THEN RAISE; END IF;
+    END;
+  END LOOP;
+
+  INSERT INTO auth.users (id, raw_user_meta_data) VALUES (
+    v_id, '{"nickname":"consent_test","avatar_key":"default","consents":["adult","terms","privacy"]}');
+  IF (SELECT consented_at FROM public.profiles WHERE id = v_id) IS NULL THEN
+    RAISE EXCEPTION 'the time of the consent was not stored';
+  END IF;
+  IF has_column_privilege('authenticated', 'public.profiles', 'consented_at', 'UPDATE')
+     OR has_column_privilege('authenticated', 'public.profiles', 'nickname', 'UPDATE') THEN
+    RAISE EXCEPTION 'authenticated can rewrite the nickname or the time of the consent';
+  END IF;
+  IF NOT has_column_privilege('authenticated', 'public.profiles', 'avatar_key', 'UPDATE') THEN
+    RAISE EXCEPTION 'authenticated cannot change the avatar';
+  END IF;
+END;
+$$;
+
 ROLLBACK;
 
 \echo 'registration_v2 profiles privacy contract checks passed'

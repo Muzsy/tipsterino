@@ -26,7 +26,7 @@ trap cleanup EXIT
 # The matches are stored as not started, so that tickets can be submitted. Each
 # match gets three tickets, one for each outcome.
 sql "INSERT INTO auth.users (id, email_confirmed_at, raw_user_meta_data)
-       VALUES ('$USER_ID', now(), '{\"nickname\":\"set_${USER_ID:0:8}\",\"avatar_key\":\"default\"}');
+       VALUES ('$USER_ID', now(), '{\"nickname\":\"set_${USER_ID:0:8}\",\"avatar_key\":\"default\",\"consents\":[\"adult\",\"terms\",\"privacy\"]}');
      SELECT public.post_coin_transaction('$USER_ID', 'adjustment', 420, 'settlement', 'settlement check');
      INSERT INTO public.fixtures (id, league_id, season, kickoff_at, status, home_team, away_team)
        SELECT $FIRST_FIXTURE_ID + i, 39, 2026, now() + interval '1 hour', 'NS', 'Home', 'Away'

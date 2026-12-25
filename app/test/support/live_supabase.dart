@@ -14,7 +14,9 @@ const _defaultAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
 /// without a test binding, which answers every HTTP request with status 400.
 /// Each call returns an independent client, so several users can be signed in
 /// at the same time.
-SupabaseClient createLiveSupabaseClient() {
+///
+/// With [storage] it signs in from email links the way the app does (PKCE).
+SupabaseClient createLiveSupabaseClient({GotrueAsyncStorage? storage}) {
   final url = _overrideUrl.isNotEmpty ? _overrideUrl : _defaultUrl;
   final anonKey = _overrideAnonKey.isNotEmpty
       ? _overrideAnonKey
@@ -30,9 +32,10 @@ SupabaseClient createLiveSupabaseClient() {
   return SupabaseClient(
     url,
     anonKey,
-    authOptions: const AuthClientOptions(
+    authOptions: AuthClientOptions(
       autoRefreshToken: false,
-      authFlowType: AuthFlowType.implicit,
+      authFlowType: storage == null ? AuthFlowType.implicit : AuthFlowType.pkce,
+      pkceAsyncStorage: storage,
     ),
   );
 }
@@ -54,7 +57,11 @@ class LiveUser {
     final response = await client.auth.signUp(
       email: '$nickname@example.com',
       password: 'ValidP@ss1',
-      data: {'nickname': nickname, 'avatar_key': 'default'},
+      data: {
+        'nickname': nickname,
+        'avatar_key': 'default',
+        'consents': ['adult', 'terms', 'privacy'],
+      },
     );
     expect(
       response.session,

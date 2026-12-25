@@ -132,7 +132,11 @@ Future<void> _authenticateUser({
     final signUpResult = await client.auth.signUp(
       email: email,
       password: password,
-      data: {'nickname': nickname, 'avatar_key': 'default'},
+      data: {
+        'nickname': nickname,
+        'avatar_key': 'default',
+        'consents': ['adult', 'terms', 'privacy'],
+      },
     );
     if (signUpResult.session != null) {
       return;

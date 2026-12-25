@@ -6,8 +6,8 @@ SET LOCAL search_path TO pg_catalog, public, auth;
 
 INSERT INTO auth.users (id, email_confirmed_at, raw_user_meta_data)
 VALUES
-  ('c0000000-0000-0000-0000-00000000000a', now(), '{"nickname":"ledger_test_a","avatar_key":"default"}'::jsonb),
-  ('c0000000-0000-0000-0000-00000000000b', now(), '{"nickname":"ledger_test_b","avatar_key":"default"}'::jsonb);
+  ('c0000000-0000-0000-0000-00000000000a', now(), '{"nickname":"ledger_test_a","avatar_key":"default","consents":["adult","terms","privacy"]}'::jsonb),
+  ('c0000000-0000-0000-0000-00000000000b', now(), '{"nickname":"ledger_test_b","avatar_key":"default","consents":["adult","terms","privacy"]}'::jsonb);
 
 -- ---------------------------------------------------------------------------
 -- Clients (and the service key) can only read

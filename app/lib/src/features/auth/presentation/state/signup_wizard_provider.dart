@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 
+import '../../domain/password_policy.dart';
+
 const _authCallbackRedirectUri = 'io.tipsterino://auth-callback/auth/callback';
 
 enum NicknameAvailabilityStatus {
@@ -35,6 +37,7 @@ class SignupWizardState {
   final String nickname;
   final String avatarKey;
   final NicknameAvailabilityStatus nicknameStatus;
+  final bool isAdult;
   final bool termsAccepted;
   final bool privacyAccepted;
   final bool isSubmitting;
@@ -47,6 +50,7 @@ class SignupWizardState {
     this.nickname = '',
     this.avatarKey = 'neutral',
     this.nicknameStatus = NicknameAvailabilityStatus.idle,
+    this.isAdult = false,
     this.termsAccepted = false,
     this.privacyAccepted = false,
     this.isSubmitting = false,
@@ -56,20 +60,10 @@ class SignupWizardState {
   static final _nicknameRegex = RegExp(r'^[a-z0-9_.]{3,20}$');
   static const _nicknameMinLength = 3;
 
-  bool get hasMinLength => password.length >= 8;
-  bool get hasUppercase => password.contains(RegExp(r'[A-Z]'));
-  bool get hasLowercase => password.contains(RegExp(r'[a-z]'));
-  bool get hasSpecialChar => password.contains(
-    RegExp(r'[^\w\s]'),
-  ); // non-alphanumeric excluding whitespace
+  PasswordPolicy get passwordPolicy => PasswordPolicy(password);
   bool get isEmailValid =>
       email.isNotEmpty && email.contains('@') && email.contains('.');
-  bool get step1Valid =>
-      isEmailValid &&
-      hasMinLength &&
-      hasUppercase &&
-      hasLowercase &&
-      hasSpecialChar;
+  bool get step1Valid => isEmailValid && passwordPolicy.isValid;
 
   bool get isNicknameFormatValid => _nicknameRegex.hasMatch(nickname);
   bool get isNicknameTooShort => nickname.length < _nicknameMinLength;
@@ -77,7 +71,7 @@ class SignupWizardState {
       nicknameStatus == NicknameAvailabilityStatus.available &&
       avatarKey.isNotEmpty;
 
-  bool get step3Valid => termsAccepted && privacyAccepted;
+  bool get step3Valid => isAdult && termsAccepted && privacyAccepted;
 
   SignupWizardState copyWith({
     int? stepIndex,
@@ -86,6 +80,7 @@ class SignupWizardState {
     String? nickname,
     String? avatarKey,
     NicknameAvailabilityStatus? nicknameStatus,
+    bool? isAdult,
     bool? termsAccepted,
     bool? privacyAccepted,
     bool? isSubmitting,
@@ -98,6 +93,7 @@ class SignupWizardState {
       nickname: nickname ?? this.nickname,
       avatarKey: avatarKey ?? this.avatarKey,
       nicknameStatus: nicknameStatus ?? this.nicknameStatus,
+      isAdult: isAdult ?? this.isAdult,
       termsAccepted: termsAccepted ?? this.termsAccepted,
       privacyAccepted: privacyAccepted ?? this.privacyAccepted,
       isSubmitting: isSubmitting ?? this.isSubmitting,
@@ -145,6 +141,10 @@ class SignupWizardNotifier extends StateNotifier<SignupWizardState> {
     state = state.copyWith(avatarKey: avatarKey);
   }
 
+  void toggleAdult(bool isAdult) {
+    state = state.copyWith(isAdult: isAdult, submitError: null);
+  }
+
   void toggleTermsAccepted(bool accepted) {
     state = state.copyWith(termsAccepted: accepted, submitError: null);
   }
@@ -170,8 +170,28 @@ class SignupWizardNotifier extends StateNotifier<SignupWizardState> {
       state = state.copyWith(isSubmitting: false);
       return true;
     } catch (error) {
-      final message = error.toString();
-      state = state.copyWith(isSubmitting: false, submitError: message);
+      // The server reports a taken nickname only as a general database error.
+      if (await _isNicknameTaken()) {
+        state = state.copyWith(
+          isSubmitting: false,
+          stepIndex: 1,
+          nicknameStatus: NicknameAvailabilityStatus.unavailable,
+        );
+        return false;
+      }
+      state = state.copyWith(
+        isSubmitting: false,
+        submitError: error.toString(),
+      );
+      return false;
+    }
+  }
+
+  Future<bool> _isNicknameTaken() async {
+    try {
+      final checker = _ref.read(nicknameAvailabilityCheckerProvider);
+      return !await checker(state.nickname);
+    } catch (_) {
       return false;
     }
   }
@@ -267,7 +287,12 @@ final signupSubmitterProvider = Provider<SignupSubmitter>((ref) {
     await client.auth.signUp(
       email: email,
       password: password,
-      data: {'nickname': nickname, 'avatar_key': avatarKey},
+      // The form is submitted only with all three; the server requires them.
+      data: {
+        'nickname': nickname,
+        'avatar_key': avatarKey,
+        'consents': ['adult', 'terms', 'privacy'],
+      },
       emailRedirectTo: redirectUrl,
     );
   };

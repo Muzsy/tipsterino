@@ -5,7 +5,7 @@ BEGIN;
 SET LOCAL search_path TO pg_catalog, public, auth;
 
 INSERT INTO auth.users (id, raw_user_meta_data)
-VALUES ('a0000000-0000-0000-0000-00000000000a', '{"nickname":"settings_test","avatar_key":"default"}'::jsonb);
+VALUES ('a0000000-0000-0000-0000-00000000000a', '{"nickname":"settings_test","avatar_key":"default","consents":["adult","terms","privacy"]}'::jsonb);
 
 -- ---------------------------------------------------------------------------
 -- Approved starting values, as the app receives them

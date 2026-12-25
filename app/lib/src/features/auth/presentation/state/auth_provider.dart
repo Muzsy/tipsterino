@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
-    show AuthException, AuthState, Session;
+    show AuthException, AuthRetryableFetchException, AuthState, Session;
 
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/app/startup/post_auth_startup_provider.dart';
@@ -16,9 +16,22 @@ class AuthViewState {
   const AuthViewState({required this.status, this.session});
 }
 
+enum SignInFailure {
+  /// Wrong email or wrong password; the server does not tell which.
+  invalidCredentials,
+  emailNotConfirmed,
+  tooManyRequests,
+  connection,
+  other,
+}
+
 class AuthFailure implements Exception {
-  final String message;
-  const AuthFailure(this.message);
+  const AuthFailure(this.reason);
+
+  final SignInFailure reason;
+
+  @override
+  String toString() => 'AuthFailure(${reason.name})';
 }
 
 class AuthNotifier extends StateNotifier<AuthViewState> {
@@ -65,7 +78,7 @@ class AuthNotifier extends StateNotifier<AuthViewState> {
   Future<void> signIn({required String email, required String password}) async {
     final config = _ref.read(supabaseConfigProvider);
     if (!config.isConfigured || config.client == null) {
-      throw const AuthFailure('Supabase nincs konfigurálva');
+      throw const AuthFailure(SignInFailure.other);
     }
 
     try {
@@ -73,10 +86,15 @@ class AuthNotifier extends StateNotifier<AuthViewState> {
         email: email,
         password: password,
       );
+    } on AuthRetryableFetchException {
+      throw const AuthFailure(SignInFailure.connection);
     } on AuthException catch (error) {
-      throw AuthFailure(error.message);
-    } catch (error) {
-      throw AuthFailure(error.toString());
+      throw AuthFailure(switch (error.code) {
+        'invalid_credentials' => SignInFailure.invalidCredentials,
+        'email_not_confirmed' => SignInFailure.emailNotConfirmed,
+        'over_request_rate_limit' => SignInFailure.tooManyRequests,
+        _ => SignInFailure.other,
+      });
     }
   }
 
