@@ -364,6 +364,7 @@ void main() {
     await tester.tap(find.text('777 TippCoin'));
     await tester.pumpAndSettle();
     expect(find.text(loc.ticket_id('won')), findsOneWidget);
+    expect(find.textContaining(loc.ticket_tip_result(1, 1)), findsOneWidget);
     expect(find.text(loc.tip_status_void), findsOneWidget);
   });
 

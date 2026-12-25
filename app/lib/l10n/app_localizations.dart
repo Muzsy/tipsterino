@@ -851,6 +851,12 @@ abstract class AppLocalizations {
   /// **'ID: {id}'**
   String ticket_id(String id);
 
+  /// No description provided for @ticket_tip_result.
+  ///
+  /// In en, this message translates to:
+  /// **'Result: {home}–{away}'**
+  String ticket_tip_result(int home, int away);
+
   /// No description provided for @ticket_waiting_for_result.
   ///
   /// In en, this message translates to:
@@ -1019,11 +1025,11 @@ abstract class AppLocalizations {
   /// **'Credits'**
   String get eventsFilterCredits;
 
-  /// No description provided for @eventsFilterChallenges.
+  /// No description provided for @eventsFilterTickets.
   ///
   /// In en, this message translates to:
-  /// **'Challenges'**
-  String get eventsFilterChallenges;
+  /// **'Tickets'**
+  String get eventsFilterTickets;
 
   /// No description provided for @eventsFilterSocial.
   ///
@@ -1162,6 +1168,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Claim today\'s {amount} TippCoins.'**
   String daily_bonus_body_available_amount(Object amount);
+
+  /// No description provided for @event_ticket_won_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ticket won'**
+  String get event_ticket_won_title;
+
+  /// No description provided for @event_ticket_won_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Winnings credited: +{amount} TippCoins.'**
+  String event_ticket_won_body(String amount);
+
+  /// No description provided for @event_ticket_lost_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ticket lost'**
+  String get event_ticket_lost_title;
+
+  /// No description provided for @event_ticket_lost_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to see the results.'**
+  String get event_ticket_lost_body;
+
+  /// No description provided for @event_ticket_refunded_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ticket was refunded'**
+  String get event_ticket_refunded_title;
+
+  /// No description provided for @event_ticket_refunded_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Every tip was void, so you got your stake back: +{amount} TippCoins.'**
+  String event_ticket_refunded_body(String amount);
 
   /// No description provided for @event_adjustment_title.
   ///

@@ -160,6 +160,13 @@
   "@ticket_id": {
     "placeholders": {"id": {"type": "String"}}
   },
+  "ticket_tip_result": "Result: {home}–{away}",
+  "@ticket_tip_result": {
+    "placeholders": {
+      "home": {"type": "int"},
+      "away": {"type": "int"}
+    }
+  },
   "ticket_waiting_for_result": "Waiting for result",
   "ticket_starts_in_days": "Starts in {days}d {hours}h",
   "@ticket_starts_in_days": {
@@ -197,7 +204,7 @@
   "eventsEmptyBody": "We will show your events here as soon as they arrive.",
   "eventsFilterAll": "All",
   "eventsFilterCredits": "Credits",
-  "eventsFilterChallenges": "Challenges",
+  "eventsFilterTickets": "Tickets",
   "eventsFilterSocial": "Social",
   "eventsFilterSystem": "System",
   "eventsMarkAllReadTooltip": "Mark all as read",
@@ -221,6 +228,22 @@
   "daily_bonus_body_offline": "You appear to be offline. Try again.",
   "daily_bonus_cta_retry": "Retry",
   "daily_bonus_body_available_amount": "Claim today's {amount} TippCoins.",
+  "event_ticket_won_title": "Your ticket won",
+  "event_ticket_won_body": "Winnings credited: +{amount} TippCoins.",
+  "@event_ticket_won_body": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "event_ticket_lost_title": "Your ticket lost",
+  "event_ticket_lost_body": "Tap to see the results.",
+  "event_ticket_refunded_title": "Your ticket was refunded",
+  "event_ticket_refunded_body": "Every tip was void, so you got your stake back: +{amount} TippCoins.",
+  "@event_ticket_refunded_body": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
   "event_adjustment_title": "Balance correction",
   "event_adjustment_body": "{amount} TippCoins. Reason: {reason}",
   "wallet_balance_label": "Balance",

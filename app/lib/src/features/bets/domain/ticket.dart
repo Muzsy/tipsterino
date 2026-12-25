@@ -25,7 +25,8 @@ enum TipStatus {
   String get code => _code ?? name;
 }
 
-/// A submitted ticket. Its stake, odds and payout never change.
+/// A submitted ticket. Void tips count with odds of 1.00, so [totalOdds] and
+/// [potentialPayout] can drop while it is open. A settled ticket is final.
 class Ticket {
   const Ticket({
     required this.id,
@@ -87,6 +88,8 @@ class TicketTip {
     required this.outcome,
     required this.odds,
     required this.status,
+    this.homeGoals,
+    this.awayGoals,
   });
 
   factory TicketTip.fromMap(Map<String, dynamic> map) => TicketTip(
@@ -100,6 +103,8 @@ class TicketTip {
       (status) => status.code == map['status'],
       orElse: () => TipStatus.unknown,
     ),
+    homeGoals: map['home_goals'] as int?,
+    awayGoals: map['away_goals'] as int?,
   );
 
   final String leagueName;
@@ -109,4 +114,8 @@ class TicketTip {
   final BetOutcome outcome;
   final double odds;
   final TipStatus status;
+
+  /// Result of regular time, null until the match is over.
+  final int? homeGoals;
+  final int? awayGoals;
 }

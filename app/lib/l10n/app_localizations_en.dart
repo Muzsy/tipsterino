@@ -425,6 +425,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String ticket_tip_result(int home, int away) {
+    return 'Result: $home–$away';
+  }
+
+  @override
   String get ticket_waiting_for_result => 'Waiting for result';
 
   @override
@@ -515,7 +520,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventsFilterCredits => 'Credits';
 
   @override
-  String get eventsFilterChallenges => 'Challenges';
+  String get eventsFilterTickets => 'Tickets';
 
   @override
   String get eventsFilterSocial => 'Social';
@@ -596,6 +601,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String daily_bonus_body_available_amount(Object amount) {
     return 'Claim today\'s $amount TippCoins.';
+  }
+
+  @override
+  String get event_ticket_won_title => 'Your ticket won';
+
+  @override
+  String event_ticket_won_body(String amount) {
+    return 'Winnings credited: +$amount TippCoins.';
+  }
+
+  @override
+  String get event_ticket_lost_title => 'Your ticket lost';
+
+  @override
+  String get event_ticket_lost_body => 'Tap to see the results.';
+
+  @override
+  String get event_ticket_refunded_title => 'Your ticket was refunded';
+
+  @override
+  String event_ticket_refunded_body(String amount) {
+    return 'Every tip was void, so you got your stake back: +$amount TippCoins.';
   }
 
   @override

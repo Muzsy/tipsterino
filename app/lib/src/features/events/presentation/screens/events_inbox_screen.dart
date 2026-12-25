@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/events/domain/events_filter.dart';
@@ -326,7 +327,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
                       ),
                     ],
                   ),
-                  onTap: event.isUnread ? () => notifier.markRead(event) : null,
+                  onTap: _onTap(event, notifier),
                 );
               },
             ),
@@ -376,6 +377,17 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     );
   }
 
+  VoidCallback? _onTap(UserEvent event, UserEventsNotifier notifier) {
+    final ticketId = event.ticketId;
+    if (ticketId == null) {
+      return event.isUnread ? () => notifier.markRead(event) : null;
+    }
+    return () {
+      if (event.isUnread) notifier.markRead(event);
+      context.pushNamed('ticket', pathParameters: {'ticketId': ticketId});
+    };
+  }
+
   bool _isAdjustment(UserEvent event) =>
       (event.type == 'tippcoin_credit' || event.type == 'tippcoin_debit') &&
       event.code == 'adjustment';
@@ -383,6 +395,16 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
   String _mapTitle(UserEvent event, AppLocalizations loc) {
     if (_isAdjustment(event)) {
       return loc.event_adjustment_title;
+    }
+    if (event.isTicketSettled) {
+      switch (event.code) {
+        case 'won':
+          return loc.event_ticket_won_title;
+        case 'lost':
+          return loc.event_ticket_lost_title;
+        case 'refunded':
+          return loc.event_ticket_refunded_title;
+      }
     }
     if (event.type == 'tippcoin_credit') {
       if (event.code == 'signup_bonus') {
@@ -400,6 +422,16 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
       final sign = event.type == 'tippcoin_debit' ? '−' : '+';
       final reason = event.payload?['reason']?.toString() ?? '';
       return loc.event_adjustment_body('$sign${event.amount ?? 0}', reason);
+    }
+    if (event.isTicketSettled) {
+      switch (event.code) {
+        case 'won':
+          return loc.event_ticket_won_body('${event.amount ?? 0}');
+        case 'lost':
+          return loc.event_ticket_lost_body;
+        case 'refunded':
+          return loc.event_ticket_refunded_body('${event.amount ?? 0}');
+      }
     }
     if (event.type == 'tippcoin_credit') {
       if (event.code == 'signup_bonus') {
@@ -434,10 +466,10 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
         return loc.eventsFilterAll;
       case EventsFilter.credits:
         return loc.eventsFilterCredits;
+      case EventsFilter.tickets:
+        return loc.eventsFilterTickets;
       case EventsFilter.social:
         return loc.eventsFilterSocial;
-      case EventsFilter.challenges:
-        return loc.eventsFilterChallenges;
       case EventsFilter.system:
         return loc.eventsFilterSystem;
     }
