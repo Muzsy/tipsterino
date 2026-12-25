@@ -150,7 +150,7 @@ export interface OddsRow {
 }
 
 function isGoalCount(value: unknown): value is number {
-  return Number.isInteger(value) && value as number >= 0;
+  return typeof value === "number" && Number.isInteger(value) && value >= 0;
 }
 
 /** Returns null for an incomplete item, so that one bad match cannot stop the rest. */
