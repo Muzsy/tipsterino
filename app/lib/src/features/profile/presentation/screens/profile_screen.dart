@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/wallet/wallet.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -37,6 +38,11 @@ class ProfileScreen extends StatelessWidget {
               ],
             ),
           ),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: BalanceCard(),
+          ),
+          const SizedBox(height: 16),
           const Divider(),
           // Friends entry point — minimal, no redesign.
           ListTile(

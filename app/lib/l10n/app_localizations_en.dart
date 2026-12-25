@@ -297,7 +297,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get daily_bonus_body_available => 'Claim your daily TippCoins.';
 
   @override
-  String get daily_bonus_body_claimed => 'Already claimed today. Come back tomorrow.';
+  String daily_bonus_body_claimed(Object time) {
+    return 'Already claimed today. Next bonus at $time.';
+  }
 
   @override
   String get daily_bonus_body_disabled => 'Daily bonus is not active.';
@@ -330,6 +332,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get daily_bonus_cta_retry => 'Retry';
+
+  @override
+  String daily_bonus_body_available_amount(Object amount) {
+    return 'Claim today\'s $amount TippCoins.';
+  }
+
+  @override
+  String get event_adjustment_title => 'Balance correction';
+
+  @override
+  String event_adjustment_body(Object amount, Object reason) {
+    return '$amount TippCoins. Reason: $reason';
+  }
+
+  @override
+  String get wallet_balance_label => 'Balance';
+
+  @override
+  String wallet_amount(Object amount) {
+    return '$amount TippCoins';
+  }
+
+  @override
+  String get wallet_balance_error => 'Could not load your balance.';
+
+  @override
+  String get wallet_retry => 'Retry';
+
+  @override
+  String get wallet_transactions_title => 'Transactions';
+
+  @override
+  String get wallet_transactions_empty => 'No transactions yet.';
+
+  @override
+  String get wallet_transactions_error => 'Could not load your transactions.';
+
+  @override
+  String wallet_balance_after(Object balance) {
+    return 'Balance: $balance';
+  }
+
+  @override
+  String get wallet_type_opening_balance => 'Opening balance';
+
+  @override
+  String get wallet_type_signup_bonus => 'Signup bonus';
+
+  @override
+  String get wallet_type_daily_bonus => 'Daily bonus';
+
+  @override
+  String get wallet_type_stake => 'Stake';
+
+  @override
+  String get wallet_type_payout => 'Winnings';
+
+  @override
+  String get wallet_type_refund => 'Refund';
+
+  @override
+  String get wallet_type_adjustment => 'Correction';
+
+  @override
+  String get wallet_type_unknown => 'Other transaction';
 
   @override
   String get chat_title => 'Chat';

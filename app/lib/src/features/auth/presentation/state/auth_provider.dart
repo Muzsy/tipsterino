@@ -122,6 +122,13 @@ final authNotifierProvider = StateNotifierProvider<AuthNotifier, AuthViewState>(
   (ref) => AuthNotifier(ref),
 );
 
+/// Id of the signed-in user. Does not change when only the token is refreshed.
+final currentUserIdProvider = Provider<String?>(
+  (ref) => ref.watch(
+    authNotifierProvider.select((state) => state.session?.user.id),
+  ),
+);
+
 class AuthRefreshNotifier extends ChangeNotifier {
   AuthRefreshNotifier(Stream<AuthViewState> stream) {
     _subscription = stream.listen((_) => notifyListeners());

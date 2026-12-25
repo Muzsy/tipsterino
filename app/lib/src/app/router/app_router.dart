@@ -16,6 +16,7 @@ import 'package:tipsterino/src/features/guest_info/presentation/screens/guest_in
 import 'package:tipsterino/src/features/home/presentation/screens/home_screen.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/profile_screen.dart';
 import 'package:tipsterino/src/features/settings/presentation/screens/settings_screen.dart';
+import 'package:tipsterino/src/features/wallet/presentation/screens/coin_transactions_screen.dart';
 
 GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
   final refreshNotifier = ref.watch(authRefreshNotifierProvider);
@@ -113,6 +114,12 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
         path: '/friends',
         name: 'friends',
         builder: (context, state) => const FriendsScreen(),
+      ),
+      // TippCoin movements — auth-gated (not in guest allowlist).
+      GoRoute(
+        path: '/transactions',
+        name: 'transactions',
+        builder: (context, state) => const CoinTransactionsScreen(),
       ),
       ShellRoute(
         builder: (context, state, child) => AppShell(child: child),

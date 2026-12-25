@@ -41,7 +41,7 @@ A tábla nem közösségi profiladat: **nem publikus**. Az anon felhasználók n
 
 **Frissítés szabálya (kötelező):**
 - a `tippcoins` értékét a kliens **nem** módosíthatja közvetlenül.
-- minden változás **szerveroldali műveleten** keresztül történik (Edge Function / RPC), atomikusan (increment/decrement).
+- minden változás a `post_coin_transaction()` függvényen keresztül történik, amely a `coins_ledger` sort is írja (`docs/data_model/coins_ledger_table_doc.md`). Az egyenleg közvetlen átírása commitkor elbukik.
 
 #### 3) `created_at` (timestamptz, default `now()`)
 **Szerep:**
@@ -138,8 +138,8 @@ Kötelező UI üzenetek (HU/EN) a szerveroldali műveletekhez:
 - `profiles`: `profiles.id = user_stats.user_id`
   - a post-auth init folyamat akkor kezdi meg a `user_stats` létrehozását, amikor a kapcsolódó `profiles` rekord (nickname + avatar_key) elkészült
 - Jutalmak / bónuszok:
-  - `reward_definitions` (összegek, csak repo+migrációval változhat)
-  - `reward_grants` (Append-only ledger, ami a signup bónusz és más TippCoin jóváírások naplója)
+  - `reward_definitions` (összegek, az admin módosíthatja)
+  - `reward_grants` (a bónuszok kiosztásának naplója; minden mozgás a `coins_ledger` táblában van)
 - `user_events`: minden TippCoin művelet eseményt rögzít, hogy az Üzenetek képernyő megbízható legyen
 - `docs/core_logic/bonus_system.md`: a bónuszrendszer single source of truth-ja; ide hivatkozik minden kapcsolatban szereplő dokumentum a verifikáció utáni triggerponton és a folyamatok részleteinél
   - `reward_grants` (egyszeri/ismétlődő jóváírások naplója)

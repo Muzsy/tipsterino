@@ -1,0 +1,84 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a főkönyv és a beállítástároló szabályait és a DoD pontokat.
+    outputs:
+      - "canvases/wallet/coins_ledger_and_app_settings.md"
+
+  - name: "SQL-tesztek és migrációk"
+    description: >
+      Írd meg a beállítástárolót, a főkönyvet, a bónuszfüggvények átkötését és a tesztjeiket.
+    outputs:
+      - ".github/workflows/ci_db.yml"
+      - "scripts/check_db.sh"
+      - "scripts/check_db_concurrency.sh"
+      - "supabase/migrations/20261225130000_app_settings.sql"
+      - "supabase/migrations/20261225131000_coins_ledger.sql"
+      - "supabase/sql_checks/app_settings_checks.sql"
+      - "supabase/sql_checks/bonus_system_rpc_daily_bonus_concurrency_checks.sql"
+      - "supabase/sql_checks/bonus_system_rpc_rate_limit_checks.sql"
+      - "supabase/sql_checks/coins_ledger_checks.sql"
+
+  - name: "App: egyenleg, mozgások, napi bónusz"
+    description: >
+      Kösd be az egyenleget, a mozgáslistát és a beállítások olvasását.
+    outputs:
+      - "app/lib/src/app/router/app_router.dart"
+      - "app/lib/src/core/settings/app_settings.dart"
+      - "app/lib/src/features/auth/presentation/state/auth_provider.dart"
+      - "app/lib/src/features/events/domain/events_filter.dart"
+      - "app/lib/src/features/events/presentation/screens/events_inbox_screen.dart"
+      - "app/lib/src/features/home/presentation/screens/home_screen.dart"
+      - "app/lib/src/features/profile/presentation/screens/profile_screen.dart"
+      - "app/lib/src/features/rewards/application/daily_bonus_claim_provider.dart"
+      - "app/lib/src/features/rewards/data/daily_bonus_rpc.dart"
+      - "app/lib/src/features/rewards/presentation/daily_bonus_tile.dart"
+      - "app/lib/src/features/rewards/rewards.dart"
+      - "app/lib/src/features/wallet/application/wallet_providers.dart"
+      - "app/lib/src/features/wallet/data/wallet_repository.dart"
+      - "app/lib/src/features/wallet/domain/coin_transaction.dart"
+      - "app/lib/src/features/wallet/presentation/screens/coin_transactions_screen.dart"
+      - "app/lib/src/features/wallet/presentation/widgets/balance_card.dart"
+      - "app/lib/src/features/wallet/wallet.dart"
+
+  - name: "Lokalizáció"
+    description: >
+      Vedd fel az új kulcsokat mindkét ARB fájlba, és generáld újra a kódot.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+
+  - name: "App-tesztek"
+    description: >
+      Fedd le az új részeket unit, widget és élő integrációs teszttel.
+    outputs:
+      - "app/test/integration/wallet_integration_test.dart"
+      - "app/test/support/fake_wallet_repository.dart"
+      - "app/test/unit/wallet_test.dart"
+      - "app/test/widget/daily_bonus_tile_test.dart"
+      - "app/test/widget/events_inbox_filter_test.dart"
+      - "app/test/widget/wallet_screens_test.dart"
+
+  - name: "Dokumentáció"
+    description: >
+      Írd le a két új táblát, és igazítsd hozzájuk a bónuszok leírását.
+    outputs:
+      - "docs/core_logic/bonus_system.md"
+      - "docs/core_logic/daily_bonus.md"
+      - "docs/data_model/app_settings_table_doc.md"
+      - "docs/data_model/coins_ledger_table_doc.md"
+      - "docs/data_model/reward_definitions_table_doc.md"
+      - "docs/data_model/user_stats_table_doc.md"
+      - "docs/qa/db_checks.md"
+      - "docs/screens/events_inbox_screen.md"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/wallet/coins_ledger_and_app_settings.md
+    outputs:
+      - "codex/codex_checklist/wallet/coins_ledger_and_app_settings.md"
+      - "codex/reports/wallet/coins_ledger_and_app_settings.md"
+      - "codex/reports/wallet/coins_ledger_and_app_settings.verify.log"

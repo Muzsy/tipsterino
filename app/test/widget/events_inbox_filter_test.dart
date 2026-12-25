@@ -91,4 +91,34 @@ void main() {
     expect(find.text(loc.eventSignupBonusTitle), findsOneWidget);
     expect(find.text('message'), findsNothing);
   });
+
+  testWidgets('balance corrections show amount and reason under credits', (
+    tester,
+  ) async {
+    UserEvent correction(String id, String type) => UserEvent(
+      id: id,
+      type: type,
+      code: 'adjustment',
+      amount: 35,
+      payload: const {'reason': 'Test'},
+      createdAt: DateTime.now(),
+      readAt: null,
+    );
+
+    await tester.pumpWidget(
+      _buildTestScreen(
+        FakeUserEventsRepository([
+          correction('1', 'tippcoin_credit'),
+          correction('2', 'tippcoin_debit'),
+        ]),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Credits'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Balance correction'), findsNWidgets(2));
+    expect(find.text('+35 TippCoins. Reason: Test'), findsOneWidget);
+    expect(find.text('−35 TippCoins. Reason: Test'), findsOneWidget);
+  });
 }

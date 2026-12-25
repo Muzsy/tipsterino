@@ -376,7 +376,14 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     );
   }
 
+  bool _isAdjustment(UserEvent event) =>
+      (event.type == 'tippcoin_credit' || event.type == 'tippcoin_debit') &&
+      event.code == 'adjustment';
+
   String _mapTitle(UserEvent event, AppLocalizations loc) {
+    if (_isAdjustment(event)) {
+      return loc.event_adjustment_title;
+    }
     if (event.type == 'tippcoin_credit') {
       if (event.code == 'signup_bonus') {
         return loc.eventSignupBonusTitle;
@@ -389,6 +396,11 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
   }
 
   String _mapBody(UserEvent event, AppLocalizations loc) {
+    if (_isAdjustment(event)) {
+      final sign = event.type == 'tippcoin_debit' ? '−' : '+';
+      final reason = event.payload?['reason']?.toString() ?? '';
+      return loc.event_adjustment_body('$sign${event.amount ?? 0}', reason);
+    }
     if (event.type == 'tippcoin_credit') {
       if (event.code == 'signup_bonus') {
         return loc.eventSignupBonusBody(event.amount?.toString() ?? '0');
