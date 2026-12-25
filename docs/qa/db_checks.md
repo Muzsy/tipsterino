@@ -27,6 +27,9 @@
    Important cross-user RLS contract coverage includes:
    - `supabase/sql_checks/bonus_system_rls_cross_user_enforcement_checks.sql`
      (authenticated user1 must not read/update user2 rows in `profiles`, `reward_grants`, `user_stats`, `user_events`).
+   Friends and chat permission coverage:
+   - `supabase/sql_checks/friends_chat_permissions_checks.sql`
+     (every forbidden `friends`/`messages` operation must fail, realtime publication must contain both tables).
 4. On error, inspect `supabase start` logs, verify the port (`54322`) is listening, and ensure Supabase CLI + `psql` are installed.
 
 ## Rate-limit retention operation note
@@ -43,17 +46,17 @@
 - Workflow: `.github/workflows/ci_db.yml` triggers on `pull_request`, `push`, and `workflow_dispatch`.
 - Runner: `ubuntu-24.04`, with pinned toolchain setup and `postgresql-client` installed.
 - Pinned versions:
-  - `actions/checkout@v4.2.2`
-  - `subosito/flutter-action@v2.21.0` + `flutter-version: 3.38.7`
-  - `supabase/setup-cli@v1.6.0` + `version: 2.65.5`
-- Steps: checkout → install Supabase CLI → install `psql` → `supabase start` → `supabase db reset --local --no-seed` → `./scripts/check_db.sh`.
+  - `actions/checkout@v6.0.2`
+  - `subosito/flutter-action@v2.23.0` + `flutter-version: 3.41.5`
+  - `supabase/setup-cli@v2.0.0` + `version: 2.65.5`
+- Steps: checkout → install Supabase CLI → install `psql` → `supabase start` → `supabase db reset --local --no-seed` → `./scripts/check_db.sh` → `live-supabase` tagged Flutter tests (bonus RPCs, friends + chat RLS and realtime).
 - On failure, the job stops and surfaces the relevant error (missing CLI, DB port, or SQL errors).
 
 ### CI pin matrix (canonical)
 | Workflow | Runner pin | Flutter action pin | Supabase action pin | Toolchain pin |
 | -------- | ---------- | ------------------ | ------------------- | ------------- |
-| `ci.yml` | `ubuntu-24.04` | `subosito/flutter-action@v2.21.0` | n/a | `flutter-version: 3.38.7` |
-| `ci_db.yml` | `ubuntu-24.04` | `subosito/flutter-action@v2.21.0` | `supabase/setup-cli@v1.6.0` | `flutter-version: 3.38.7`, `supabase-cli: 2.65.5` |
+| `ci.yml` | `ubuntu-24.04` | `subosito/flutter-action@v2.23.0` | n/a | `flutter-version: 3.41.5` |
+| `ci_db.yml` | `ubuntu-24.04` | `subosito/flutter-action@v2.23.0` | `supabase/setup-cli@v2.0.0` | `flutter-version: 3.41.5`, `supabase-cli: 2.65.5` |
 
 ### Upgrade policy (CI pins)
 - Never use floating `latest` for CI runners or toolchains (`Flutter`, `Supabase CLI`) and avoid major-only action tags.

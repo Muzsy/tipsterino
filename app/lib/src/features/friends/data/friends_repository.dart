@@ -308,7 +308,8 @@ class FriendsRepository {
       if (status == FriendStatus.accepted) {
         throw const FriendOperationException('already_friends');
       }
-      if (owner == currentUserId && status == FriendStatus.pending) {
+      // A rejected requester cannot ask again; only the other side can.
+      if (owner == currentUserId) {
         throw const FriendOperationException('request_exists');
       }
       if (owner == targetUserId && status == FriendStatus.pending) {
@@ -332,8 +333,9 @@ class FriendsRepository {
         'status': FriendStatus.pending.value,
       });
     } on sb.PostgrestException catch (error) {
+      // The pair got a row since the check above, in either direction.
       if (error.code == '23505') {
-        throw const FriendOperationException('already_friends');
+        throw const FriendOperationException('request_exists');
       }
       throw const FriendOperationException('operation_failed');
     } catch (_) {

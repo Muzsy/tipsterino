@@ -17,12 +17,9 @@ class FriendSearchResult {
   final bool isRequester;
 
   /// True if the current user can send a friend request to this profile.
-  /// Allowed when there is no existing relationship or the existing
-  /// relationship was rejected.
-  bool get canSendRequest =>
-      status == null ||
-      status == FriendStatus.rejected ||
-      (status == FriendStatus.pending && !isRequester);
+  /// Not allowed once the current user has sent a request, even if it was
+  /// rejected: after a rejection only the other side can start over.
+  bool get canSendRequest => status == null || (!isFriend && !isRequester);
 
   /// True if this profile is already an accepted friend.
   bool get isFriend => status == FriendStatus.accepted;
