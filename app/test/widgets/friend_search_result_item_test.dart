@@ -2,13 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/l10n/app_localizations_en.dart';
 import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/friend_search_result_item.dart';
 
 void main() {
-  testWidgets('rejected requester sees "request sent" and no add button', (
-    tester,
-  ) async {
+  final loc = AppLocalizationsEn();
+
+  Future<List<String>> tapButton(
+    WidgetTester tester,
+    FriendStatus status, {
+    required bool isRequester,
+  }) async {
+    final calls = <String>[];
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -16,21 +22,47 @@ void main() {
         locale: const Locale('en'),
         home: Scaffold(
           body: FriendSearchResultItem(
-            result: const FriendSearchResult(
-              profile: FriendProfile(id: 'other', nickname: 'other'),
-              status: FriendStatus.rejected,
-              isRequester: true,
+            result: FriendSearchResult(
+              profile: const FriendProfile(id: 'other', nickname: 'other'),
+              status: status,
+              isRequester: isRequester,
             ),
-            onSendRequest: () {},
+            onSendRequest: () => calls.add('send'),
+            onAccept: () => calls.add('accept'),
+            onWithdraw: () => calls.add('withdraw'),
             onOpenChat: null,
             onRemoveFriend: null,
           ),
         ),
       ),
     );
+    await tester.pumpAndSettle();
+    final button = find.byType(IconButton);
+    if (button.evaluate().isNotEmpty) await tester.tap(button);
+    return calls;
+  }
 
-    final loc = await AppLocalizations.delegate.load(const Locale('en'));
+  testWidgets('rejected requester sees "request sent" and no button', (
+    tester,
+  ) async {
+    expect(
+      await tapButton(tester, FriendStatus.rejected, isRequester: true),
+      isEmpty,
+    );
     expect(find.text(loc.friends_status_request_sent), findsOneWidget);
-    expect(find.byIcon(Icons.person_add_outlined), findsNothing);
+  });
+
+  testWidgets('a request can be accepted, withdrawn or answered later', (
+    tester,
+  ) async {
+    expect(await tapButton(tester, FriendStatus.pending, isRequester: false), [
+      'accept',
+    ]);
+    expect(await tapButton(tester, FriendStatus.pending, isRequester: true), [
+      'withdraw',
+    ]);
+    expect(await tapButton(tester, FriendStatus.rejected, isRequester: false), [
+      'send',
+    ]);
   });
 }

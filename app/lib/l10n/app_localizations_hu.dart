@@ -805,7 +805,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get chat_error_too_long => 'Az üzenet túl hosszú (max 2000 karakter).';
 
   @override
-  String get chat_error_not_friends => 'Csak a barátaidnak küldhetsz üzenetet.';
+  String get chat_error_not_friends => 'Már nem vagytok barátok.';
 
   @override
   String get chat_error_generic => 'Az üzenet küldése sikertelen. Próbáld újra.';
@@ -857,7 +857,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String friends_remove_confirm_message(Object nickname) {
-    return 'Biztosan el szeretnéd távolítani $nickname barátait?';
+    return 'Biztosan eltávolítod $nickname felhasználót a barátaid közül?';
   }
 
   @override
@@ -916,6 +916,88 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get friends_error_generic => 'Valami hiba történt. Próbáld újra.';
+
+  @override
+  String get friends_withdraw_request => 'Kérés visszavonása';
+
+  @override
+  String get friends_withdraw_success => 'Kérés visszavonva';
+
+  @override
+  String friends_unread(int count) {
+    return '$count olvasatlan üzenet';
+  }
+
+  @override
+  String get safety_menu => 'További műveletek';
+
+  @override
+  String get safety_block => 'Letiltás';
+
+  @override
+  String safety_block_title(String nickname) {
+    return 'Letiltod $nickname felhasználót?';
+  }
+
+  @override
+  String get safety_block_body => 'A barátságotok megszűnik, nem írhattok egymásnak, és nem látjátok egymás profilját. A letiltásról nem kap értesítést.';
+
+  @override
+  String get safety_block_done => 'Felhasználó letiltva';
+
+  @override
+  String get safety_unblock => 'Tiltás feloldása';
+
+  @override
+  String get safety_unblock_done => 'Tiltás feloldva';
+
+  @override
+  String get safety_blocked_users => 'Letiltott felhasználók';
+
+  @override
+  String get safety_blocked_empty => 'Senkit sem tiltottál le.';
+
+  @override
+  String get safety_error => 'A művelet nem sikerült. Próbáld újra.';
+
+  @override
+  String get safety_report_profile => 'Profil jelentése';
+
+  @override
+  String get safety_report_message => 'Üzenet jelentése';
+
+  @override
+  String get safety_report_message_info => 'A moderátor csak ezt az üzenetet látja, a beszélgetést nem.';
+
+  @override
+  String get safety_report_reason_spam => 'Spam';
+
+  @override
+  String get safety_report_reason_offensive => 'Bántó tartalom';
+
+  @override
+  String get safety_report_reason_off_topic => 'Témán kívüli';
+
+  @override
+  String get safety_report_reason_other => 'Egyéb';
+
+  @override
+  String get safety_report_note => 'Megjegyzés';
+
+  @override
+  String get safety_report_note_required => 'Írd le, mi a gond.';
+
+  @override
+  String get safety_report_send => 'Jelentés küldése';
+
+  @override
+  String get safety_report_done => 'Köszönjük, a jelentést megkaptuk.';
+
+  @override
+  String get safety_report_duplicate => 'Ezt már jelentetted.';
+
+  @override
+  String get safety_report_rate_limited => 'Túl sok jelentést küldtél. Próbáld újra egy óra múlva.';
 
   @override
   String get unknown_error_try_again => 'Hiba történt. Próbáld újra.';

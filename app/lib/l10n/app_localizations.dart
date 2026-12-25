@@ -1562,7 +1562,7 @@ abstract class AppLocalizations {
   /// No description provided for @chat_error_not_friends.
   ///
   /// In en, this message translates to:
-  /// **'You can only send messages to your friends.'**
+  /// **'You are no longer friends.'**
   String get chat_error_not_friends;
 
   /// No description provided for @chat_error_generic.
@@ -1780,6 +1780,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get friends_error_generic;
+
+  /// No description provided for @friends_withdraw_request.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw request'**
+  String get friends_withdraw_request;
+
+  /// No description provided for @friends_withdraw_success.
+  ///
+  /// In en, this message translates to:
+  /// **'Request withdrawn'**
+  String get friends_withdraw_success;
+
+  /// No description provided for @friends_unread.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unread messages'**
+  String friends_unread(int count);
+
+  /// No description provided for @safety_menu.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get safety_menu;
+
+  /// No description provided for @safety_block.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get safety_block;
+
+  /// No description provided for @safety_block_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {nickname}?'**
+  String safety_block_title(String nickname);
+
+  /// No description provided for @safety_block_body.
+  ///
+  /// In en, this message translates to:
+  /// **'You will no longer be friends, cannot message each other and will not see each other\'s profile. They are not notified.'**
+  String get safety_block_body;
+
+  /// No description provided for @safety_block_done.
+  ///
+  /// In en, this message translates to:
+  /// **'User blocked'**
+  String get safety_block_done;
+
+  /// No description provided for @safety_unblock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get safety_unblock;
+
+  /// No description provided for @safety_unblock_done.
+  ///
+  /// In en, this message translates to:
+  /// **'User unblocked'**
+  String get safety_unblock_done;
+
+  /// No description provided for @safety_blocked_users.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked users'**
+  String get safety_blocked_users;
+
+  /// No description provided for @safety_blocked_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not blocked anyone.'**
+  String get safety_blocked_empty;
+
+  /// No description provided for @safety_error.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Please try again.'**
+  String get safety_error;
+
+  /// No description provided for @safety_report_profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Report profile'**
+  String get safety_report_profile;
+
+  /// No description provided for @safety_report_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Report message'**
+  String get safety_report_message;
+
+  /// No description provided for @safety_report_message_info.
+  ///
+  /// In en, this message translates to:
+  /// **'The moderator only sees this message, not the conversation.'**
+  String get safety_report_message_info;
+
+  /// No description provided for @safety_report_reason_spam.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam'**
+  String get safety_report_reason_spam;
+
+  /// No description provided for @safety_report_reason_offensive.
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive content'**
+  String get safety_report_reason_offensive;
+
+  /// No description provided for @safety_report_reason_off_topic.
+  ///
+  /// In en, this message translates to:
+  /// **'Off topic'**
+  String get safety_report_reason_off_topic;
+
+  /// No description provided for @safety_report_reason_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get safety_report_reason_other;
+
+  /// No description provided for @safety_report_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get safety_report_note;
+
+  /// No description provided for @safety_report_note_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the problem.'**
+  String get safety_report_note_required;
+
+  /// No description provided for @safety_report_send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get safety_report_send;
+
+  /// No description provided for @safety_report_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you, we received your report.'**
+  String get safety_report_done;
+
+  /// No description provided for @safety_report_duplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already reported this.'**
+  String get safety_report_duplicate;
+
+  /// No description provided for @safety_report_rate_limited.
+  ///
+  /// In en, this message translates to:
+  /// **'You have sent too many reports. Try again in an hour.'**
+  String get safety_report_rate_limited;
 
   /// No description provided for @unknown_error_try_again.
   ///
