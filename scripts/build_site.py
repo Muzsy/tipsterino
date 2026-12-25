@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Builds the public legal pages of tipsterino.hu into build/site.
+
+The details of the operator come from site/operator.json, which is not in git.
+See docs/setup/website.md.
+"""
+
+import argparse
+import html
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+OPTIONAL = {"OPERATOR_REGISTRATION"}
+LABELS = {
+    "OPERATOR_NAME": "üzemeltető neve",
+    "OPERATOR_ADDRESS": "üzemeltető címe",
+    "OPERATOR_REGISTRATION": "nyilvántartási szám, adószám",
+    "CONTACT_EMAIL": "kapcsolati e-mail-cím",
+    "EMAIL_PROVIDER": "levélküldő szolgáltató neve és országa",
+    "HOSTING_PROVIDER": "tárhelyszolgáltató neve, címe, elérhetősége",
+    "EFFECTIVE_DATE": "hatálybalépés napja",
+}
+
+
+def fill(page: str, values: dict[str, str], preview: bool) -> str:
+    for key, label in LABELS.items():
+        token = "{{" + key + "}}"
+        value = values.get(key, "")
+        if value:
+            page = page.replace(token, html.escape(value))
+        elif key in OPTIONAL:
+            page = re.sub(r"[^\n]*data-optional[^\n]*" + re.escape(token) + r"[^\n]*\n", "", page)
+        elif preview:
+            page = re.sub(r'href="mailto:' + re.escape(token) + r'[^"]*"', 'href="#"', page)
+            page = page.replace(token, f"<mark>[{label}]</mark>")
+    return page.replace(" data-optional", "")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--preview", action="store_true", help="allow missing details and highlight them"
+    )
+    args = parser.parse_args()
+
+    source = SITE / "operator.json"
+    values = json.loads(source.read_text("utf-8")) if source.exists() else {}
+    values = {key: str(value).strip() for key, value in values.items()}
+    if unknown := values.keys() - LABELS.keys():
+        print(f"Unknown keys in site/operator.json: {', '.join(sorted(unknown))}", file=sys.stderr)
+        return 1
+    missing = [key for key in LABELS if key not in OPTIONAL and not values.get(key)]
+    if missing and not args.preview:
+        print(f"Missing from site/operator.json: {', '.join(missing)}", file=sys.stderr)
+        return 1
+
+    layout = (SITE / "layout.html").read_text("utf-8")
+    style = (SITE / "style.css").read_text("utf-8").strip()
+    # A preview must never be mistaken for the pages to upload.
+    target = ROOT / "build" / ("site-preview" if args.preview else "site")
+    shutil.rmtree(target, ignore_errors=True)
+    for path in sorted((SITE / "pages").glob("*.html")):
+        first, content = path.read_text("utf-8").split("\n", 1)
+        title = first.removeprefix("<!-- title: ").removesuffix(" -->")
+        page = (
+            layout.replace("{{PAGE_TITLE}}", title)
+            .replace("{{STYLE}}", style)
+            .replace("{{CONTENT}}", content.strip())
+        )
+        page = fill(page, values, args.preview)
+        if left := re.findall(r"\{\{\w+\}\}", page):
+            print(f"{path.name}: unknown placeholder {left[0]}", file=sys.stderr)
+            return 1
+        folder = target if path.stem == "index" else target / path.stem
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "index.html").write_text(page, "utf-8")
+    print(target.relative_to(ROOT))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

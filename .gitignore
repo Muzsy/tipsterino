@@ -46,3 +46,6 @@ supabase/.local/
 
 # OS zaj
 .DS_Store
+
+# Az üzemeltető adatai a tipsterino.hu oldalaihoz
+site/operator.json

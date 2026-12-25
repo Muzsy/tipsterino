@@ -6,5 +6,5 @@
 - A nyitott szelvény tétje nem jár vissza, mert az egyenleg is megszűnik.
 - Törlés után a felhasználónév és az e-mail-cím újra regisztrálható.
 
-## Áruházi követelmény, még hiányzik
-A Google Play az alkalmazáson belüli törlés mellett egy webcímet is kér, ahol a törlés az app nélkül is kérhető. Ehhez nyilvános oldal és kapcsolattartási cím kell; a zárt béta áruházi feltöltése előtt kell elkészülnie.
+## Törlés az app nélkül
+A Google Play egy webcímet is kér, ahol a törlés az app nélkül is kérhető. Ez a `site/pages/fioktorles.html`, közzététel után `https://tipsterino.hu/fioktorles/`. A kérelmek e-mailben jönnek, a teendő a `docs/setup/website.md` fájlban van.
