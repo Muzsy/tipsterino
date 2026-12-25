@@ -60,6 +60,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get offlineDescription => 'Állítsd be a SUPABASE_URL és SUPABASE_ANON_KEY define-okat `--dart-define` segítségével az autentikációhoz.';
 
   @override
+  String get service_unavailable => 'A szolgáltatás most nem érhető el. Próbáld újra később.';
+
+  @override
   String get authGenericError => 'Hitelesítési hiba';
 
   @override
@@ -141,6 +144,42 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get settingsTab => 'Beállítások';
+
+  @override
+  String get settings_language => 'Nyelv';
+
+  @override
+  String get settings_language_system => 'A telefon nyelve';
+
+  @override
+  String get settings_theme => 'Megjelenés';
+
+  @override
+  String get settings_theme_system => 'A telefon beállítása';
+
+  @override
+  String get settings_theme_light => 'Világos';
+
+  @override
+  String get settings_theme_dark => 'Sötét';
+
+  @override
+  String get settings_private_profile => 'Privát profil';
+
+  @override
+  String get settings_private_profile_info => 'A statisztikádat csak a barátaid látják.';
+
+  @override
+  String get settings_save_error => 'A mentés nem sikerült. Próbáld újra.';
+
+  @override
+  String get settings_terms => 'ÁSZF';
+
+  @override
+  String get settings_privacy => 'Adatkezelés';
+
+  @override
+  String get settings_contact => 'Kapcsolat';
 
   @override
   String get logoutLabel => 'Kijelentkezés';
@@ -585,6 +624,48 @@ class AppLocalizationsHu extends AppLocalizations {
   String get profileTab => 'Profil';
 
   @override
+  String get profile_stats => 'Statisztika';
+
+  @override
+  String get profile_stats_empty => 'Az első lezárt szelvényed után jelenik meg.';
+
+  @override
+  String get profile_stats_empty_other => 'Még nincs lezárt szelvénye.';
+
+  @override
+  String get profile_stats_private => 'Ez a profil privát, a statisztikát csak a barátai látják.';
+
+  @override
+  String get profile_stat_settled => 'Lezárt szelvények';
+
+  @override
+  String get profile_stat_won => 'Nyert';
+
+  @override
+  String get profile_stat_lost => 'Vesztett';
+
+  @override
+  String get profile_stat_hit_rate => 'Találati arány';
+
+  @override
+  String get profile_stat_net => 'Nettó eredmény';
+
+  @override
+  String get profile_stat_biggest_win => 'Legnagyobb nyeremény';
+
+  @override
+  String get profile_stat_streak => 'Jelenlegi nyerő sorozat';
+
+  @override
+  String get profile_unavailable => 'A profil nem elérhető';
+
+  @override
+  String get profile_load_error => 'A profil betöltése nem sikerült.';
+
+  @override
+  String get profile_avatar_error => 'Az avatar mentése nem sikerült.';
+
+  @override
   String get guestInfoTitle => 'Vendég információ';
 
   @override
@@ -603,13 +684,33 @@ class AppLocalizationsHu extends AppLocalizations {
   String get homeGuestRegisterCta => 'Regisztráció';
 
   @override
-  String get homeAuthPlaceholder => 'Felhasználói statisztikák hamarosan.';
+  String get home_guest_intro => 'Tippelj valódi meccsekre TippCoinnal, valódi pénz nélkül. Regisztrálj, és kezdd bónusszal.';
+
+  @override
+  String get home_open_tickets => 'Nyitott szelvények';
+
+  @override
+  String get home_last_result => 'Legutóbbi eredmény';
+
+  @override
+  String get home_today_matches => 'Mai meccsek';
+
+  @override
+  String get home_no_matches_today => 'Ma már nincs több meccs.';
+
+  @override
+  String get home_all_matches => 'Összes meccs';
+
+  @override
+  String get home_block_error => 'Ezt most nem sikerült betölteni.';
+
+  @override
+  String home_unread_events(int count) {
+    return 'Értesítések, $count olvasatlan';
+  }
 
   @override
   String get eventsInboxTitle => 'Események';
-
-  @override
-  String get eventsInboxEntry => 'Események';
 
   @override
   String get eventsEmptyTitle => 'Még nincs esemény';

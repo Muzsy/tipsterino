@@ -7,6 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'src/app/app.dart';
 import 'src/core/clients/supabase_provider.dart';
+import 'src/core/settings/display_settings.dart';
 
 const _supabaseUrlDefine = String.fromEnvironment('SUPABASE_URL');
 const _supabaseAnonKeyDefine = String.fromEnvironment('SUPABASE_ANON_KEY');
@@ -57,9 +58,19 @@ Future<void> _bootstrapApp() async {
       ? SupabaseConfiguration(isConfigured: true, client: client)
       : const SupabaseConfiguration(isConfigured: false);
 
+  DisplaySettings displaySettings = const DisplaySettings();
+  try {
+    displaySettings = await DisplaySettings.load();
+  } catch (error) {
+    debugPrint('Loading the display settings failed: $error');
+  }
+
   runApp(
     ProviderScope(
-      overrides: [supabaseConfigProvider.overrideWithValue(supabaseConfig)],
+      overrides: [
+        supabaseConfigProvider.overrideWithValue(supabaseConfig),
+        initialDisplaySettingsProvider.overrideWithValue(displaySettings),
+      ],
       child: const TipsterinoApp(),
     ),
   );

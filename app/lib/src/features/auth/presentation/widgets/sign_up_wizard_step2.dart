@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/signup_wizard_provider.dart';
 
 class SignUpWizardStep2 extends StatelessWidget {
@@ -56,12 +59,12 @@ class SignUpWizardStep2 extends StatelessWidget {
           const SizedBox(height: 8),
           Row(
             children: [
-              CircleAvatar(
+              ProfileAvatar(
                 radius: 28,
-                child: Text(
-                  state.avatarKey.isNotEmpty
-                      ? state.avatarKey[0].toUpperCase()
-                      : '',
+                profile: FriendProfile(
+                  id: '',
+                  nickname: state.nickname,
+                  avatarKey: state.avatarKey,
                 ),
               ),
               const SizedBox(width: 12),
@@ -84,15 +87,7 @@ class SignUpWizardStep2 extends StatelessWidget {
           ),
           if (isOffline) ...[
             const SizedBox(height: 24),
-            Text(
-              loc.offlineNotice,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              loc.offlineDescription,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+            const NotConfiguredNotice(),
           ],
         ],
       ),

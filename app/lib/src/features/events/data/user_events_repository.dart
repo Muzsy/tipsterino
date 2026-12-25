@@ -25,12 +25,12 @@ class UserEventsRepository {
     }).toList();
   }
 
+  Future<int> countUnread() =>
+      _client.from('user_events').count().isFilter('read_at', null);
+
   Future<void> markRead({required String id}) async {
     final nowIso = DateTime.now().toUtc().toIso8601String();
-    await _client
-        .from('user_events')
-        .update({'read_at': nowIso})
-        .eq('id', id);
+    await _client.from('user_events').update({'read_at': nowIso}).eq('id', id);
   }
 
   static Map<String, dynamic> _castToMap(Object raw) {

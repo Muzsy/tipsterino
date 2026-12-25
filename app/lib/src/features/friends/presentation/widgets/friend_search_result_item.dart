@@ -15,6 +15,7 @@ class FriendSearchResultItem extends StatelessWidget {
     super.key,
     required this.result,
     required this.onSendRequest,
+    required this.onOpenProfile,
     required this.onAccept,
     required this.onWithdraw,
     required this.onOpenChat,
@@ -25,6 +26,7 @@ class FriendSearchResultItem extends StatelessWidget {
 
   final FriendSearchResult result;
   final VoidCallback onSendRequest;
+  final VoidCallback onOpenProfile;
   final VoidCallback onAccept;
   final VoidCallback onWithdraw;
   final VoidCallback? onOpenChat;
@@ -41,7 +43,9 @@ class FriendSearchResultItem extends StatelessWidget {
 
     return Card(
       margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
       child: ListTile(
+        onTap: onOpenProfile,
         leading: ProfileAvatar(profile: result.profile),
         title: Text(nickname, style: theme.textTheme.bodyLarge),
         subtitle: Text(

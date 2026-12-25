@@ -11,6 +11,9 @@ import 'package:tipsterino/src/features/events/data/user_events_repository.dart'
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
 
 class FakeUserEventsRepository implements UserEventsRepository {
+  @override
+  Future<int> countUnread() async => 0;
+
   FakeUserEventsRepository(this._pages);
 
   final Map<int, List<UserEvent>> _pages;

@@ -12,6 +12,9 @@ import 'package:tipsterino/src/features/events/data/user_events_repository.dart'
 import 'package:tipsterino/src/features/events/domain/user_event.dart';
 
 class FakeMarkAllReadRepository implements UserEventsRepository {
+  @override
+  Future<int> countUnread() async => 0;
+
   FakeMarkAllReadRepository(this._events);
 
   final List<UserEvent> _events;

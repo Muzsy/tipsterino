@@ -1,0 +1,90 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/beta/home_and_profile.md"
+
+  - name: "Adatbázis és konfiguráció"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "supabase/migrations/20261225173000_profile_stats_and_visibility.sql"
+
+  - name: "Megvalósítás az appban"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/main.dart"
+      - "app/lib/src/app/app.dart"
+      - "app/lib/src/app/router/app_router.dart"
+      - "app/lib/src/core/config/app_links.dart"
+      - "app/lib/src/core/settings/display_settings.dart"
+      - "app/lib/src/features/auth/presentation/screens/login_screen.dart"
+      - "app/lib/src/features/auth/presentation/screens/sign_up_wizard_screen.dart"
+      - "app/lib/src/features/auth/presentation/widgets/sign_up_wizard_step1.dart"
+      - "app/lib/src/features/auth/presentation/widgets/sign_up_wizard_step2.dart"
+      - "app/lib/src/features/auth/presentation/widgets/sign_up_wizard_step3.dart"
+      - "app/lib/src/features/chat/presentation/screens/chat_screen.dart"
+      - "app/lib/src/features/events/data/user_events_repository.dart"
+      - "app/lib/src/features/events/presentation/screens/events_inbox_screen.dart"
+      - "app/lib/src/features/friends/presentation/friend_error_text.dart"
+      - "app/lib/src/features/friends/presentation/screens/friends_screen.dart"
+      - "app/lib/src/features/friends/presentation/widgets/friend_list_item.dart"
+      - "app/lib/src/features/friends/presentation/widgets/friend_request_item.dart"
+      - "app/lib/src/features/friends/presentation/widgets/friend_search_result_item.dart"
+      - "app/lib/src/features/friends/presentation/widgets/profile_avatar.dart"
+      - "app/lib/src/features/home/presentation/screens/home_screen.dart"
+      - "app/lib/src/features/home/presentation/state/home_providers.dart"
+      - "app/lib/src/features/profile/data/profile_repository.dart"
+      - "app/lib/src/features/profile/domain/user_profile.dart"
+      - "app/lib/src/features/profile/presentation/screens/profile_screen.dart"
+      - "app/lib/src/features/profile/presentation/screens/user_profile_screen.dart"
+      - "app/lib/src/features/profile/presentation/state/profile_providers.dart"
+      - "app/lib/src/features/profile/presentation/widgets/avatar_picker.dart"
+      - "app/lib/src/features/profile/presentation/widgets/stats_card.dart"
+      - "app/lib/src/features/settings/presentation/screens/settings_screen.dart"
+      - "app/lib/src/shared/theme/app_theme.dart"
+      - "app/lib/src/shared/widgets/load_error_card.dart"
+      - "app/lib/src/shared/widgets/not_configured_notice.dart"
+      - "app/pubspec.lock"
+      - "app/pubspec.yaml"
+
+  - name: "Tesztek és CI"
+    description: >
+      A canvas szerint.
+    outputs:
+      - ".github/workflows/ci_db.yml"
+      - "app/test/integration/profile_integration_test.dart"
+      - "app/test/support/fake_profile_repository.dart"
+      - "app/test/widget/events_inbox_daily_bonus_test.dart"
+      - "app/test/widget/events_inbox_data_flow_test.dart"
+      - "app/test/widget/events_inbox_filter_test.dart"
+      - "app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart"
+      - "app/test/widget/events_inbox_mark_all_read_refresh_lock_test.dart"
+      - "app/test/widget/events_inbox_mark_all_read_test.dart"
+      - "app/test/widget/home_screen_test.dart"
+      - "app/test/widget/profile_screens_test.dart"
+      - "app/test/widget/wallet_screens_test.dart"
+      - "app/test/widgets/friend_search_result_item_test.dart"
+      - "supabase/sql_checks/profile_stats_checks.sql"
+
+  - name: "Dokumentáció"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "docs/data_model/profile_stats_doc.md"
+      - "docs/qa/db_checks.md"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/beta/home_and_profile.md
+    outputs:
+      - "codex/codex_checklist/beta/home_and_profile.md"
+      - "codex/reports/beta/home_and_profile.md"
+      - "codex/reports/beta/home_and_profile.verify.log"

@@ -197,6 +197,12 @@ abstract class AppLocalizations {
   /// **'Define SUPABASE_URL and SUPABASE_ANON_KEY via --dart-define to enable authentication.'**
   String get offlineDescription;
 
+  /// No description provided for @service_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The service is not available right now. Please try again later.'**
+  String get service_unavailable;
+
   /// No description provided for @authGenericError.
   ///
   /// In en, this message translates to:
@@ -358,6 +364,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get settingsTab;
+
+  /// No description provided for @settings_language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settings_language;
+
+  /// No description provided for @settings_language_system.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone language'**
+  String get settings_language_system;
+
+  /// No description provided for @settings_theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settings_theme;
+
+  /// No description provided for @settings_theme_system.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone setting'**
+  String get settings_theme_system;
+
+  /// No description provided for @settings_theme_light.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settings_theme_light;
+
+  /// No description provided for @settings_theme_dark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settings_theme_dark;
+
+  /// No description provided for @settings_private_profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Private profile'**
+  String get settings_private_profile;
+
+  /// No description provided for @settings_private_profile_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your friends see your statistics.'**
+  String get settings_private_profile_info;
+
+  /// No description provided for @settings_save_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving failed. Please try again.'**
+  String get settings_save_error;
+
+  /// No description provided for @settings_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of service'**
+  String get settings_terms;
+
+  /// No description provided for @settings_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get settings_privacy;
+
+  /// No description provided for @settings_contact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get settings_contact;
 
   /// No description provided for @logoutLabel.
   ///
@@ -1163,6 +1241,90 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get profileTab;
 
+  /// No description provided for @profile_stats.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get profile_stats;
+
+  /// No description provided for @profile_stats_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'It appears after your first settled ticket.'**
+  String get profile_stats_empty;
+
+  /// No description provided for @profile_stats_empty_other.
+  ///
+  /// In en, this message translates to:
+  /// **'No settled tickets yet.'**
+  String get profile_stats_empty_other;
+
+  /// No description provided for @profile_stats_private.
+  ///
+  /// In en, this message translates to:
+  /// **'This profile is private, only friends see the statistics.'**
+  String get profile_stats_private;
+
+  /// No description provided for @profile_stat_settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled tickets'**
+  String get profile_stat_settled;
+
+  /// No description provided for @profile_stat_won.
+  ///
+  /// In en, this message translates to:
+  /// **'Won'**
+  String get profile_stat_won;
+
+  /// No description provided for @profile_stat_lost.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost'**
+  String get profile_stat_lost;
+
+  /// No description provided for @profile_stat_hit_rate.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit rate'**
+  String get profile_stat_hit_rate;
+
+  /// No description provided for @profile_stat_net.
+  ///
+  /// In en, this message translates to:
+  /// **'Net result'**
+  String get profile_stat_net;
+
+  /// No description provided for @profile_stat_biggest_win.
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest payout'**
+  String get profile_stat_biggest_win;
+
+  /// No description provided for @profile_stat_streak.
+  ///
+  /// In en, this message translates to:
+  /// **'Current winning streak'**
+  String get profile_stat_streak;
+
+  /// No description provided for @profile_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This profile is not available'**
+  String get profile_unavailable;
+
+  /// No description provided for @profile_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The profile could not be loaded.'**
+  String get profile_load_error;
+
+  /// No description provided for @profile_avatar_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The avatar could not be saved.'**
+  String get profile_avatar_error;
+
   /// No description provided for @guestInfoTitle.
   ///
   /// In en, this message translates to:
@@ -1199,23 +1361,59 @@ abstract class AppLocalizations {
   /// **'Register'**
   String get homeGuestRegisterCta;
 
-  /// No description provided for @homeAuthPlaceholder.
+  /// No description provided for @home_guest_intro.
   ///
   /// In en, this message translates to:
-  /// **'User stats coming soon.'**
-  String get homeAuthPlaceholder;
+  /// **'Bet on real matches with TippCoins, no real money involved. Sign up and start with a bonus.'**
+  String get home_guest_intro;
+
+  /// No description provided for @home_open_tickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tickets'**
+  String get home_open_tickets;
+
+  /// No description provided for @home_last_result.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest result'**
+  String get home_last_result;
+
+  /// No description provided for @home_today_matches.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s matches'**
+  String get home_today_matches;
+
+  /// No description provided for @home_no_matches_today.
+  ///
+  /// In en, this message translates to:
+  /// **'No more matches today.'**
+  String get home_no_matches_today;
+
+  /// No description provided for @home_all_matches.
+  ///
+  /// In en, this message translates to:
+  /// **'All matches'**
+  String get home_all_matches;
+
+  /// No description provided for @home_block_error.
+  ///
+  /// In en, this message translates to:
+  /// **'This could not be loaded.'**
+  String get home_block_error;
+
+  /// No description provided for @home_unread_events.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications, {count} unread'**
+  String home_unread_events(int count);
 
   /// No description provided for @eventsInboxTitle.
   ///
   /// In en, this message translates to:
   /// **'Events'**
   String get eventsInboxTitle;
-
-  /// No description provided for @eventsInboxEntry.
-  ///
-  /// In en, this message translates to:
-  /// **'Events inbox'**
-  String get eventsInboxEntry;
 
   /// No description provided for @eventsEmptyTitle.
   ///

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/signup_wizard_provider.dart';
 
 class SignUpWizardStep3 extends StatelessWidget {
@@ -71,15 +72,7 @@ class SignUpWizardStep3 extends StatelessWidget {
           ],
           if (isOffline) ...[
             const SizedBox(height: 16),
-            Text(
-              loc.offlineNotice,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              loc.offlineDescription,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+            const NotConfiguredNotice(),
           ],
         ],
       ),
@@ -97,7 +90,9 @@ class SignUpWizardStep3 extends StatelessWidget {
             _summaryRow(
               context,
               loc.auth_nickname_label,
-              state.nickname.isNotEmpty ? state.nickname : loc.auth_nickname_help,
+              state.nickname.isNotEmpty
+                  ? state.nickname
+                  : loc.auth_nickname_help,
             ),
             _summaryRow(
               context,

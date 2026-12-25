@@ -49,6 +49,9 @@
    Blocking and reporting coverage:
    - `supabase/sql_checks/blocks_and_reports_checks.sql`
      (blocked pairs see and reach each other nowhere, only received messages can be reported, clients cannot read reports).
+   Profile and statistics coverage:
+   - `supabase/sql_checks/profile_stats_checks.sql`
+     (the formulas, a private profile hides its statistics from the API too, blocked users get no profile).
    Friends and chat permission coverage:
    - `supabase/sql_checks/friends_chat_permissions_checks.sql`
      (every forbidden `friends`/`messages` operation must fail, realtime publication must contain both tables).

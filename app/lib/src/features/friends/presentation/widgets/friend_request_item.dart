@@ -14,6 +14,7 @@ class FriendRequestItem extends StatelessWidget {
     super.key,
     required this.friendship,
     required this.onAccept,
+    required this.onOpenProfile,
     required this.onDecline,
     this.isAccepting = false,
     this.isDeclining = false,
@@ -21,6 +22,7 @@ class FriendRequestItem extends StatelessWidget {
 
   final Friendship friendship;
   final VoidCallback onAccept;
+  final VoidCallback onOpenProfile;
   final VoidCallback onDecline;
   final bool isAccepting;
   final bool isDeclining;
@@ -34,7 +36,9 @@ class FriendRequestItem extends StatelessWidget {
 
     return Card(
       margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
       child: ListTile(
+        onTap: onOpenProfile,
         leading: ProfileAvatar(profile: friendship.profile),
         title: Text(nickname, style: theme.textTheme.bodyLarge),
         subtitle: Text(

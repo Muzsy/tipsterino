@@ -3,10 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 
 import 'router/app_router.dart';
+import '../core/settings/display_settings.dart';
 import '../features/bets/bets.dart';
 import '../shared/theme/app_theme.dart';
 
-final appLocaleProvider = Provider<Locale?>((_) => null);
+final appLocaleProvider = Provider<Locale?>(
+  (ref) => ref.watch(displaySettingsProvider).locale,
+);
 
 class TipsterinoApp extends ConsumerWidget {
   const TipsterinoApp({super.key});
@@ -20,6 +23,8 @@ class TipsterinoApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'Tipsterino',
       theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ref.watch(displaySettingsProvider).themeMode,
       routerConfig: router,
       debugShowCheckedModeBanner: false,
       locale: ref.watch(appLocaleProvider),

@@ -86,7 +86,7 @@ void main() {
     expect(find.text('Could not load your balance.'), findsOneWidget);
 
     repository.fails = false;
-    await tester.tap(find.text('Retry'));
+    await tester.tap(find.text('Retry').first);
     await tester.pumpAndSettle();
     expect(find.text('500 TippCoins'), findsOneWidget);
   });
