@@ -6,4 +6,4 @@
 - [x] Az élő tesztek `live-supabase` taget kaptak, a `check.sh` kihagyja őket.
 - [x] A GitHub Actions verziói és a QA dokumentáció frissültek.
 - [x] `verify.sh` lefutott, a riport kitöltve.
-- [ ] `CI` és `CI - DB` zöld a pull requesten.
+- [x] `CI` és `CI - DB` zöld a pull requesten.

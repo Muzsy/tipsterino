@@ -1,4 +1,4 @@
-**FAIL** (ideiglenes: a `CI - DB` eredménye még hiányzik)
+**PASS_WITH_NOTES**
 
 ## 1) Meta
 * **Task slug:** `green_ci_baseline`
@@ -22,7 +22,7 @@
 
 ## 4) Verifikáció
 * `./scripts/verify.sh --report codex/reports/ci/green_ci_baseline.md`: lásd az automatikus blokkot.
-* Az élő tesztek helyben nem futottak, mert a Supabase képei a fejlesztői környezetből nem tölthetők le. A `CI - DB` futtatja őket.
+* Az élő tesztek helyben nem futottak, mert a Supabase képei a fejlesztői környezetből nem tölthetők le. A `CI - DB` a `6e12911` commiton lefuttatta őket, mind átment.
 
 ## 5) DoD → Evidence Matrix
 | DoD pont | Státusz | Bizonyíték | Magyarázat | Ellenőrzés |
@@ -30,7 +30,7 @@
 | #1 `check.sh` Supabase nélkül lefut | PASS | `scripts/check.sh:L8-L9` | A `live-supabase` tesztek kimaradnak. | `verify.sh` |
 | #2 Az élő tesztek a DB-s CI-ben futnak | PASS | `.github/workflows/ci_db.yml` utolsó három lépése | Bónusz- és friends/chat tesztek. | `CI - DB` |
 | #3 Nincs Node 20-as lépés | PASS | `.github/workflows/ci.yml`, `ci_db.yml` | A checkout Node 24-re épül, a másik kettő összetett action. | action.yml fájlok |
-| #4 Mindkét folyamat zöld | FÜGGŐBEN (CI fut) | https://github.com/Muzsy/tipsterino/pull/16 | A pull request ellenőrzései. | GitHub Actions |
+| #4 Mindkét folyamat zöld | PASS | https://github.com/Muzsy/tipsterino/pull/16 | A pull request ellenőrzései. | GitHub Actions |
 
 ## 8) Advisory notes
 * A `ci_db.yml` Linux desktop csomagjaira a mostani tesztekhez nincs szükség; elhagyásuk rövidítené a futást.

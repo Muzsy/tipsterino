@@ -6,5 +6,5 @@
 - [x] Unit és widget tesztek lefedik az új állapotokat.
 - [x] EN és HU szöveg felvéve.
 - [x] `verify.sh` lefutott, a riport kitöltve.
-- [ ] `CI - DB` zöld: SQL-tesztek és élő integrációs teszt.
+- [x] `CI - DB` zöld: SQL-tesztek és élő integrációs teszt.
 - [ ] Ákos döntése az újraküldésről és az üzenettörlésről.

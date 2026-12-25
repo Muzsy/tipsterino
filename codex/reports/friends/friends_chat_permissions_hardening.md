@@ -1,4 +1,4 @@
-**FAIL** (ideiglenes: a `CI - DB` eredménye még hiányzik)
+**PASS_WITH_NOTES**
 
 ## 1) Meta
 * **Task slug:** `friends_chat_permissions_hardening`
@@ -26,7 +26,7 @@
 * `./scripts/verify.sh --report codex/reports/friends/friends_chat_permissions_hardening.md`: lásd az automatikus blokkot.
 * SQL-tesztek helyi PostgreSQL 16-on, pótolt `auth` sémával: a migráció előtt FAIL, utána mind a 15 fájl PASS.
 * Ellenpróba: hét szabályt egyenként visszalazítva a teszt mind a hétszer elbukott.
-* Valódi Supabase ellen a `CI - DB` futtatja az SQL- és az integrációs teszteket.
+* Valódi Supabase ellen a `CI - DB` a `6e12911` commiton futtatta az SQL- és az integrációs teszteket, mind átment.
 
 ## 5) DoD → Evidence Matrix
 A migráció: `supabase/migrations/20261225120000_friends_chat_permissions_hardening.sql`.
@@ -38,7 +38,7 @@ A migráció: `supabase/migrations/20261225120000_friends_chat_permissions_harde
 | #3 Egy pár egyszer szerepel | PASS | migráció `L27-L28` | Egyedi index a rendezett párra. | SQL-teszt, integrációs teszt |
 | #4 Csak a címzett ír, csak `read_at`-ot | PASS | migráció `L85`, `L113-L120` | Oszlopszintű GRANT és policy. | SQL-teszt, integrációs teszt |
 | #5 Üzenet csak barátnak | PASS | migráció `L94-L111` | Az insert policy elfogadott kapcsolatot kér. | SQL-teszt, integrációs teszt |
-| #6 Élő frissítés | FÜGGŐBEN (CI fut) | migráció `L128-L144` | Mindkét tábla a publikációban; az üzeneteket élő teszt is ellenőrzi. | SQL-teszt, integrációs teszt |
+| #6 Élő frissítés | PASS | migráció `L128-L144` | Mindkét tábla a publikációban; az üzeneteket élő teszt is ellenőrzi. | SQL-teszt, integrációs teszt |
 | #7 SQL-teszt a tiltott műveletekre | PASS | `supabase/sql_checks/friends_chat_permissions_checks.sql` | Minden tiltott művelet elbukását elvárja. | `check_db.sh` |
 
 ## 6) Lokalizáció

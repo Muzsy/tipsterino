@@ -33,13 +33,13 @@ Nem cél: felhasználó tiltása, üzenet jelentése, törlés a felületről.
 A migráció törli a duplikált fordított párokat; ez csak mentésből állítható vissza. A policy-k új migrációval visszaállíthatók.
 
 ### DoD
-- [ ] #1 Barátkérés csak `pending` állapottal jöhet létre.
-- [ ] #2 A kérést csak a címzett fogadhatja el, a résztvevők nem írhatók át.
-- [ ] #3 Egy pár csak egyszer szerepelhet, iránytól függetlenül.
-- [ ] #4 Üzeneten csak a címzett módosíthat, és csak a `read_at` mezőt.
-- [ ] #5 Üzenet csak elfogadott barátnak küldhető.
-- [ ] #6 Mindkét tábla élőben frissül.
-- [ ] #7 SQL-teszt bizonyítja, hogy a tiltott műveletek elbuknak.
+- [x] #1 Barátkérés csak `pending` állapottal jöhet létre.
+- [x] #2 A kérést csak a címzett fogadhatja el, a résztvevők nem írhatók át.
+- [x] #3 Egy pár csak egyszer szerepelhet, iránytól függetlenül.
+- [x] #4 Üzeneten csak a címzett módosíthat, és csak a `read_at` mezőt.
+- [x] #5 Üzenet csak elfogadott barátnak küldhető.
+- [x] #6 Mindkét tábla élőben frissül.
+- [x] #7 SQL-teszt bizonyítja, hogy a tiltott műveletek elbuknak.
 
 ## 🧪 Tesztállapot
 - `supabase/sql_checks/friends_chat_permissions_checks.sql`

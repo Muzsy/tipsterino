@@ -23,10 +23,10 @@ Nem cél: Flutter-csomagok frissítése (Riverpod 3, sign_in_with_apple 8 és a 
 A commit visszavonható, adatbázis-változást nem tartalmaz.
 
 ### DoD
-- [ ] #1 A `check.sh` hibátlanul lefut Supabase nélkül.
-- [ ] #2 Az élő tesztek a `ci_db.yml`-ben futnak.
-- [ ] #3 A GitHub Actions-lépések nem Node 20-ra épülnek.
-- [ ] #4 A `CI` és a `CI - DB` zöld.
+- [x] #1 A `check.sh` hibátlanul lefut Supabase nélkül.
+- [x] #2 Az élő tesztek a `ci_db.yml`-ben futnak.
+- [x] #3 A GitHub Actions-lépések nem Node 20-ra épülnek.
+- [x] #4 A `CI` és a `CI - DB` zöld.
 
 ## 🧪 Tesztállapot
 `./scripts/verify.sh --report codex/reports/ci/green_ci_baseline.md`, valamint a két GitHub-folyamat.
