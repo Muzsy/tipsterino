@@ -153,7 +153,7 @@ Javasolt szabályok:
 
 ### Kötelező checkboxok
 
-* [ ] ÁSZF elfogadása (link/modal/webview)
+* [ ] ÁSZF elfogadása; a „Megnyitás” gomb a böngészőben nyitja meg a szöveget (`TERMS_URL`), az adatkezelésé ugyanígy (`PRIVACY_URL`)
 * [ ] Adatkezelési tájékoztató elfogadása (link/modal/webview)
 
 ### Opcionális

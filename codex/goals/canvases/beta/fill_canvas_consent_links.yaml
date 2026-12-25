@@ -1,0 +1,27 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a célt és a DoD pontokat.
+    outputs:
+      - "canvases/beta/consent_links.md"
+
+  - name: "Megvalósítás és teszt"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/features/auth/presentation/widgets/sign_up_wizard_step3.dart"
+      - "app/test/widget/auth_signup_wizard_step3_test.dart"
+      - "docs/core_logic/registration_flow.md"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/beta/consent_links.md
+    outputs:
+      - "codex/codex_checklist/beta/consent_links.md"
+      - "codex/reports/beta/consent_links.md"
+      - "codex/reports/beta/consent_links.verify.log"

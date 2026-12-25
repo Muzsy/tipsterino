@@ -296,6 +296,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_consent_adult_label => 'I am at least 18 years old';
 
   @override
+  String get auth_consent_open => 'Open';
+
+  @override
   String get auth_signup_submit => 'Create account';
 
   @override
