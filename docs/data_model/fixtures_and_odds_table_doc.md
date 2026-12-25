@@ -20,7 +20,7 @@ A következő 7 nap `NS` állapotú meccsei a bekapcsolt bajnokságokból. Vend�
 - `betting_closes_at` = kezdés mínusz `bet_close_minutes`.
 - `odds_expire_at` = az odds frissítése plusz `odds_stale_hours`.
 
-A két beállítás az `app_settings` táblában van. A szelvény leadásakor (4. szakasz) a szervernek ugyanezeket újra ellenőriznie kell.
+A két beállítás az `app_settings` táblában van. A szelvény leadásakor a `submit_ticket()` ugyanezeket újra ellenőrzi (`docs/data_model/tickets_table_doc.md`).
 
 ## 🧪 Tesztállapot
 `supabase/sql_checks/fixtures_and_odds_checks.sql`

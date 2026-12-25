@@ -22,6 +22,8 @@ A TippCoin-mozgások főkönyve: minden jóváírás és levonás egy végleges 
 | `refund` | + | a szelvény azonosítója |
 | `adjustment` | + vagy − | a javítás azonosítója, `note` kötelező |
 
+A `stake` sort a `submit_ticket()` írja, a szelvénnyel egy tranzakcióban.
+
 ## Kézi javítás
 A Supabase SQL Editorban, az indoklást a felhasználó is látja:
 

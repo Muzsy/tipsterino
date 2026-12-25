@@ -1,0 +1,46 @@
+# `tickets`, `ticket_tips`
+
+## 🎯 Funkció
+A leadott szelvények és tippjeik. Kliens egyik táblát sem éri el közvetlenül: függvényen át ad le és olvas.
+
+## 🧠 Fejlesztési részletek
+| Tábla | Kulcs | Tartalom |
+| --- | --- | --- |
+| `tickets` | `id` | felhasználó, kérésazonosító, tét, össz-odds (kerekítetlen), várható nyeremény, állapot, kifizetés, a leadáskori `payout_max` és `postponed_wait_hours` |
+| `ticket_tips` | szelvény + meccs | kimenetel, rögzített odds, a leadáskori kezdés, a tipp állapota |
+
+- **Szelvény állapota:** `open`, `won`, `lost`, `refunded`. Nyitott szelvénynek nincs `payout` és `settled_at` értéke, a többinek kötelező.
+- **Tipp állapota:** `open`, `won`, `lost`, `void`.
+- **Jogosultság:** `anon` és `authenticated` semmit, `service_role` csak olvas. Az állapotot az elszámolás (5. szakasz) adatbázis-függvénye írja majd.
+
+### `submit_ticket(p_request_id, p_stake, p_tips)`
+`p_tips`: `[{"fixture_id": 1, "outcome": "home", "odds": 1.85}]`. Az `odds` az, amit a felhasználó látott; a szerver csak összeveti a sajátjával.
+
+- A felhasználó a munkamenetből, az odds az `odds` táblából, minden határérték az `app_settings` táblából jön.
+- A szelvény, a tippek és a tét könyvelése egy tranzakció.
+- Ugyanaz a `p_request_id` ugyanazt a szelvényt adja vissza, párhuzamos hívásnál is. Más tartalommal `TC003` hiba.
+- Ismeretlen mező vagy hibás típus: `22023` hiba.
+
+Válasz: `{"status": "accepted", "ticket": {…}}` vagy `{"status": "rejected", "reason": …}`.
+
+| `reason` | További mezők |
+| --- | --- |
+| `no_tips`, `duplicate_fixture` | – |
+| `too_many_tips` | `limit` |
+| `stake_out_of_range` | `min`, `max` |
+| `tips_unavailable` | `tips`: meccsenként `problem` (`closed`, `odds_stale`, `odds_changed`) és változásnál az új `odds` |
+| `insufficient_balance` | `balance` |
+
+### Olvasás
+- `list_tickets(p_settled, p_limit, p_after_at, p_after_id)`: a saját szelvények. A nyitottak a legközelebbi kezdés, a lezártak a lezárás ideje szerint. A következő oldal az utolsó szelvény rendezési idejétől és azonosítójától folytatódik.
+- `get_ticket(p_ticket_id)`: egy saját szelvény, másé esetén `null`.
+
+## 🧪 Tesztállapot
+- `supabase/sql_checks/tickets_checks.sql`
+- `scripts/check_db_concurrency.sh`
+- `app/test/integration/tickets_integration_test.dart` (élő Supabase)
+
+## 📎 Kapcsolódások
+- `docs/data_model/coins_ledger_table_doc.md`
+- `docs/data_model/fixtures_and_odds_table_doc.md`
+- `docs/data_model/app_settings_table_doc.md`

@@ -31,10 +31,13 @@
    - `supabase/sql_checks/coins_ledger_checks.sql`, `supabase/sql_checks/app_settings_checks.sql`
      (clients cannot write, invalid values fail, every balance equals the sum of its movements).
    - `scripts/check_db_concurrency.sh`, called by `check_db.sh`
-     (10 parallel claims, stakes and payouts; it creates and removes its own user).
+     (10 parallel claims, stakes, payouts and ticket submissions; it creates and removes its own data).
    Match list coverage:
    - `supabase/sql_checks/fixtures_and_odds_checks.sql`
      (clients cannot reach the tables, the list applies the betting settings, the sync job is scheduled).
+   Ticket coverage:
+   - `supabase/sql_checks/tickets_checks.sql`
+     (forged odds, results and users fail, every refusal keeps the balance, users only see their own tickets).
    Friends and chat permission coverage:
    - `supabase/sql_checks/friends_chat_permissions_checks.sql`
      (every forbidden `friends`/`messages` operation must fail, realtime publication must contain both tables).
