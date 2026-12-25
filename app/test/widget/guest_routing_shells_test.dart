@@ -24,6 +24,8 @@ Widget _buildApp({required AuthViewState state}) {
 }
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   testWidgets('Guest settings route redirects to login', (tester) async {
     final loc = await AppLocalizations.delegate.load(const Locale('en'));
     await tester.pumpWidget(
@@ -41,7 +43,7 @@ void main() {
     );
   });
 
-  testWidgets('Guest bottom nav shows Home-Matches-Bets-Forum', (tester) async {
+  testWidgets('Guest bottom nav shows Home-Matches-Tickets-Profile', (tester) async {
     final loc = await AppLocalizations.delegate.load(const Locale('en'));
     await tester.pumpWidget(
       _buildApp(state: const AuthViewState(status: AuthStatus.offline)),
@@ -51,10 +53,11 @@ void main() {
     expect(find.text(loc.homeTab), findsWidgets);
     expect(find.text(loc.matchesTab), findsOneWidget);
     expect(find.text(loc.betsTab), findsOneWidget);
-    expect(find.text(loc.forumTab), findsOneWidget);
+    expect(find.text(loc.profileTab), findsOneWidget);
+    expect(find.text(loc.forumTab), findsNothing);
   });
 
-  testWidgets('Auth bottom nav shows Home-Matches-Profile-Settings', (tester) async {
+  testWidgets('Auth bottom nav shows the same tabs, settings open from the profile', (tester) async {
     final loc = await AppLocalizations.delegate.load(const Locale('en'));
     await tester.pumpWidget(
       _buildApp(state: const AuthViewState(status: AuthStatus.authenticated)),
@@ -64,11 +67,16 @@ void main() {
     expect(find.text(loc.homeTab), findsWidgets);
     expect(find.text(loc.matchesTab), findsOneWidget);
     expect(find.text(loc.profileTab), findsOneWidget);
-    expect(find.text(loc.settingsTab), findsOneWidget);
+    expect(find.text(loc.betsTab), findsOneWidget);
+
+    await tester.tap(find.text(loc.profileTab));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(loc.settingsTab));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, loc.settingsTab), findsOneWidget);
   });
 
   testWidgets('Guest opens the matches tab without login', (tester) async {
-    SharedPreferences.setMockInitialValues({});
     final loc = await AppLocalizations.delegate.load(const Locale('en'));
     await tester.pumpWidget(
       _buildApp(state: const AuthViewState(status: AuthStatus.unauthenticated)),

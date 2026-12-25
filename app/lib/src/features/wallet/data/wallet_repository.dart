@@ -26,7 +26,7 @@ class WalletRepository {
   }) async {
     var query = _client
         .from('coins_ledger')
-        .select('id, type, amount, balance_after, note, created_at');
+        .select('id, type, amount, balance_after, note, reference_id, created_at');
     if (beforeId != null) {
       query = query.lt('id', beforeId);
     }

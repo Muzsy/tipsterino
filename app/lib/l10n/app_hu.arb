@@ -67,7 +67,7 @@
   "auth_callback_resend": "Újraküldés",
   "auth_callback_error": "Hiba a visszahívás során: {error}",
   "auth_callback_back_to_login": "Vissza a bejelentkezéshez",
-  "betsTab": "Szelvények",
+  "betsTab": "Szelvényeim",
   "matchesTab": "Meccsek",
   "matches_refresh": "Frissítés",
   "matches_retry": "Újra",
@@ -90,6 +90,97 @@
     "placeholders": {"count": {"type": "int"}, "odds": {"type": "String"}}
   },
   "bet_slip_clear": "Törlés",
+  "bet_slip_open": "Szelvény",
+  "bet_slip_title": "Szelvény",
+  "bet_slip_empty": "A szelvény üres. Válassz oddsot a meccsek között.",
+  "bet_slip_to_matches": "Meccsek megnyitása",
+  "bet_slip_remove": "Tipp törlése",
+  "bet_slip_full": "Egy szelvényen legfeljebb {limit} tipp lehet.",
+  "@bet_slip_full": {
+    "placeholders": {"limit": {"type": "int"}}
+  },
+  "bet_slip_locked": "Előbb ellenőrizzük az elküldött szelvényt. Nyisd meg a szelvényt.",
+  "bet_slip_tip_closed": "A fogadás lezárult erre a meccsre.",
+  "bet_slip_tip_stale": "Az odds frissítésre vár.",
+  "bet_slip_tip_changed": "Az odds megváltozott: {oldOdds} → {newOdds}",
+  "@bet_slip_tip_changed": {
+    "placeholders": {"oldOdds": {"type": "String"}, "newOdds": {"type": "String"}}
+  },
+  "bet_slip_closed_notice": "Töröld a lezárt meccset a szelvény leadásához.",
+  "bet_slip_stale_notice": "Az egyik odds frissítésre vár. Próbáld újra később.",
+  "bet_slip_stake": "Tét",
+  "bet_slip_stake_range": "A tét {min} és {max} TippCoin között lehet.",
+  "@bet_slip_stake_range": {
+    "placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}
+  },
+  "bet_slip_stake_max": "Max",
+  "bet_slip_low_balance": "Nincs elég TippCoinod. Az egyenleged: {balance}.",
+  "@bet_slip_low_balance": {
+    "placeholders": {"balance": {"type": "String"}}
+  },
+  "bet_slip_total_odds": "Össz-odds",
+  "bet_slip_submit": "Szelvény leadása",
+  "bet_slip_login_notice": "A leadáshoz jelentkezz be. A tippjeid megmaradnak.",
+  "bet_slip_checking": "Ellenőrizzük a szelvényt…",
+  "bet_slip_unconfirmed": "Megszakadt a kapcsolat, ezért nem tudjuk, hogy a szelvény létrejött-e. Az ellenőrzés nem ad le második szelvényt.",
+  "bet_slip_check_again": "Ellenőrzés újra",
+  "bet_slip_failed": "A szelvény leadása nem sikerült. Próbáld újra.",
+  "odds_change_title": "Megváltozott az odds",
+  "odds_change_accept": "Elfogadom az új oddsot",
+  "odds_change_cancel": "Mégse",
+  "bet_pick_choice": "Tipp: {outcome}",
+  "@bet_pick_choice": {
+    "placeholders": {"outcome": {"type": "String"}}
+  },
+  "bet_outcome_home": "Hazai (1)",
+  "bet_outcome_draw": "Döntetlen (X)",
+  "bet_outcome_away": "Vendég (2)",
+  "tickets_tab_open": "Nyitott",
+  "tickets_tab_settled": "Lezárt",
+  "tickets_empty_open": "Nincs nyitott szelvényed.",
+  "tickets_empty_settled": "Még nincs lezárt szelvényed.",
+  "tickets_load_error": "A szelvények betöltése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.",
+  "tickets_guest_notice": "Jelentkezz be, hogy lásd a szelvényeidet.",
+  "ticket_title": "Szelvény részletei",
+  "ticket_load_error": "A szelvény betöltése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.",
+  "ticket_not_found": "A szelvény nem található.",
+  "ticket_tips_count": "{count} tipp",
+  "@ticket_tips_count": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "ticket_expected_payout": "Várható nyeremény",
+  "ticket_payout": "Nyeremény",
+  "ticket_created_at": "Leadva",
+  "ticket_settled_at": "Lezárva: {time}",
+  "@ticket_settled_at": {
+    "placeholders": {"time": {"type": "String"}}
+  },
+  "ticket_id": "Azonosító: {id}",
+  "@ticket_id": {
+    "placeholders": {"id": {"type": "String"}}
+  },
+  "ticket_waiting_for_result": "Eredményre vár",
+  "ticket_starts_in_days": "Kezdésig {days} nap {hours} óra",
+  "@ticket_starts_in_days": {
+    "placeholders": {"days": {"type": "int"}, "hours": {"type": "int"}}
+  },
+  "ticket_starts_in_hours": "Kezdésig {hours} óra {minutes} perc",
+  "@ticket_starts_in_hours": {
+    "placeholders": {"hours": {"type": "int"}, "minutes": {"type": "int"}}
+  },
+  "ticket_starts_in_minutes": "Kezdésig {minutes} perc",
+  "@ticket_starts_in_minutes": {
+    "placeholders": {"minutes": {"type": "int"}}
+  },
+  "ticket_status_open": "Nyitott",
+  "ticket_status_won": "Nyert",
+  "ticket_status_lost": "Vesztett",
+  "ticket_status_refunded": "Visszatérítve",
+  "ticket_status_unknown": "Ismeretlen",
+  "tip_status_open": "Nyitott",
+  "tip_status_won": "Bejött",
+  "tip_status_lost": "Nem jött be",
+  "tip_status_void": "Érvénytelen",
   "forumTab": "Fórum",
   "profileTab": "Profil",
   "guestInfoTitle": "Vendég információ",

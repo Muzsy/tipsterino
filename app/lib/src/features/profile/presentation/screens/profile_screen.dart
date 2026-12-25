@@ -13,7 +13,16 @@ class ProfileScreen extends StatelessWidget {
     final colorScheme = theme.colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: Text(loc.profileTab)),
+      appBar: AppBar(
+        title: Text(loc.profileTab),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings),
+            tooltip: loc.settingsTab,
+            onPressed: () => context.pushNamed('settings'),
+          ),
+        ],
+      ),
       body: ListView(
         children: [
           // Profile info placeholder
