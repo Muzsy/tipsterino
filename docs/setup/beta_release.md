@@ -29,11 +29,28 @@ Egy teszt (`staging`) és egy éles (`production`) projekt kell, külön kulcsok
 2. `supabase functions deploy sync-fixtures`, utána a titkok a `docs/setup/fixtures_sync.md` táblázata szerint. Távoli projektbe Pro API-Football-kulcs kell.
 3. Authentication, URL Configuration: a két visszatérési cím a `docs/setup/supabase_configuration.md` 4. pontjából.
 4. Authentication, Email: a megerősítés bekapcsolva, legalább 8 karakteres jelszó.
-5. **Saját SMTP.** A beépített levelezés csak a Supabase-szervezet tagjainak küld, óránként 2 levelet ([forrás](https://supabase.com/docs/guides/auth/auth-smtp)). Enélkül a tesztelők nem tudnak regisztrálni.
+5. **Saját SMTP.** A beépített levelezés csak a Supabase-szervezet tagjainak küld, óránként 2 levelet ([forrás](https://supabase.com/docs/guides/auth/auth-smtp)). Enélkül a tesztelők nem tudnak regisztrálni. A beállítás lentebb.
 
 6. Authentication, Audit Logs: a „Write audit logs to the database” kikapcsolva. Különben a napló a fiók törlése után is az adatbázisban marad ([leírás](https://supabase.com/docs/guides/auth/audit-logs)).
 
 A teszt- és az éles projekt `service_role` kulcsa sehol sem kell a buildhez.
+
+### Levelezés a Forpsinál
+A `tipsterino.hu` levelezése a Forpsinál lesz. Hozz létre egy külön postafiókot a rendszerleveleknek, például `noreply@tipsterino.hu`, majd mindkét Supabase-projektben, az Authentication, Emails, SMTP Settings oldalon:
+
+| Mező | Érték |
+| --- | --- |
+| Sender email | `noreply@tipsterino.hu` |
+| Sender name | `Tipsterino` |
+| Host | `smtp.forpsi.com` |
+| Port | `587` (TLS), vagy `465` (SSL) |
+| Username | a teljes e-mail-cím |
+| Password | a postafiók jelszava, csak ide és a jelszókezelőbe |
+
+- A feladó domainjének egyeznie kell a belépő postafiók domainjével ([Forpsi](https://support.forpsi.com/kb/a3898/konfigurace-smtp-serveru-autorizace.aspx)).
+- A Forpsi percenként 250, óránként 1000 levelet enged ([Forpsi](https://support.forpsi.com/kb/a3900)). A Supabase saját SMTP-vel is óránként 30-cal indul, ezt az Authentication, Rate Limits oldalon lehet emelni.
+- Az SPF-, DKIM- és DMARC-rekordot a Forpsi új tárhelynél magától beállítja, ha a domain az ő névszervereit használja ([Forpsi](https://support.forpsi.com/kb/a4558/odeslane-emaily-padaji-u-prijemce-do-spamu-nebo-se-vubec-nedoruci.aspx)). Más névszervernél kézzel kell felvenni őket. Domainenként csak egy SPF-rekord lehet.
+- Próba: regisztrálj egy Gmail-címmel, és nézd meg, hogy a levél nem a levélszemétbe érkezik.
 
 ## 4. Hibajelentés
 Az app a Sentryt használja. A Sentry-szervezet az EU-ban tárolja az adatokat; ezt a létrehozásakor kell kiválasztani. A `SENTRY_DSN` titok nélkül kikapcsolva marad, és semmit sem küld. Elküldött adat: a hiba, a hívási lánc, az eszköz típusa és az app verziója. A felhasználó adatait és a naplósorokat nem csatolja, a kapcsolati hibákat kihagyja. A szerver hibaüzenete ritkán tartalmazhat beírt értéket. A Sentry projektjében kapcsold ki az IP-cím tárolását (Security & Privacy). A használatát az adatkezelési szabályzatban és a Google Play adatbiztonsági űrlapján is fel kell tüntetni.
