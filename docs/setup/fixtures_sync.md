@@ -12,10 +12,26 @@ cp supabase/functions/.env.example supabase/functions/.env
 ```
 A minta beállítással (`API_FOOTBALL_SAMPLE=true`) kitalált párosítások és oddsok jönnek, valódi API-hívás nélkül. A `sync_fixtures.sh` a helyi ütemezést is bekapcsolja.
 
+### Helyi használat, ingyenes API-kulccsal
+A `supabase/functions/.env` tartalma ilyenkor:
+```
+API_FOOTBALL_KEY=<kulcs>
+API_FOOTBALL_PLAN=free
+FIXTURES_SYNC_SECRET=<tetszőleges szöveg>
+```
+Utána a stack újraindítása és a `./scripts/sync_fixtures.sh` ugyanaz. Az ingyenes csomag korlátai (2026-12-25-én mérve):
+- Csak a tegnapi, a mai és a holnapi (UTC) meccseket adja, ezért a lista két napra szól.
+- Napi 100, percenként 10 kérés. A függvény 6,5 másodpercenként kérdez, futásonként legfeljebb 14-szer, a helyi ütemezés pedig 6 óránkénti: naponta legfeljebb kb. 60 kérés. A `sync_fixtures.sh` minden kézi futtatása is ebből fogy.
+- Odds futásonként legfeljebb 12 meccshez jön, a többinél „Nincs odds” látszik.
+- A tegnapinál régebbi vagy a holnapnál későbbre halasztott meccs állapota nem kérhető le. Az ilyen meccs tippje nem záródik le magától, mert az elszámolás csak a 48 óra után kapott válasz alapján érvénytelenít. Ilyenkor a `settlement_alerts` jelez, és a `fixtures.status` kézzel `CANC`-ra állítható. (Az elszámolás külön PR-ben érkezik.) A Pro csomaggal ez a korlát megszűnik.
+
+Pro csomagra váltáskor az `API_FOOTBALL_PLAN` sort törölni kell. A 6 óránkénti ütemezés csak a helyi adatbázisba kerül be; távoli projektben ne használj ingyenes kulcsot, mert ott 30 percenként fut.
+
 ### Titkok
 | Hol | Név | Tartalom |
 | --- | --- | --- |
 | Edge Function | `API_FOOTBALL_KEY` | API-Football kulcs |
+| Edge Function | `API_FOOTBALL_PLAN` | `free` az ingyenes csomagnál, különben hiányzik |
 | Edge Function | `API_FOOTBALL_SAMPLE` | `true` esetén mintaadat; kulccsal együtt hibát ad |
 | Edge Function | `FIXTURES_SYNC_SECRET` | közös jelszó az ütemezővel |
 | Vault | `fixtures_sync_url` | a függvény címe |
@@ -24,7 +40,7 @@ A minta beállítással (`API_FOOTBALL_SAMPLE=true`) kitalált párosítások é
 Távoli projektnél a függvény titkai `supabase secrets set` paranccsal, a Vault-értékek a kezelőfelületen állíthatók be. Amíg a két Vault-érték hiányzik, az ütemezett feladat nem csinál semmit.
 
 ### Kérések száma
-Futásonként 8 meccskérés (naponta egy), bajnokságonként nagyjából 1–3 oldal odds, és 20 áthelyezett meccsenként egy kérés. Hét bajnoksággal ez legfeljebb kb. 30, naponta kb. 1400. A Pro csomag 7500-at enged, az ingyenes 100 nem elég.
+Futásonként 8 meccskérés (naponta egy), bajnokságonként nagyjából 1–3 oldal odds, és 20 áthelyezett meccsenként egy kérés. Hét bajnoksággal ez legfeljebb kb. 30, naponta kb. 1400. A Pro csomag 7500-at enged, az ingyenes 100-hoz a fenti `free` beállítás kell.
 
 ### Hibakezelés
 - Egy sikertelen nap vagy bajnokság nem állítja meg a többit; a válasz ilyenkor 502, a részletek a függvény naplójában vannak.

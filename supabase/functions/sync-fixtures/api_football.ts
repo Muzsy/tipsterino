@@ -82,6 +82,16 @@ export class ApiFootballSource implements FixtureSource {
     };
   }
 
+  /** The odds of one match. */
+  async oddsOf(fixtureId: number): Promise<ApiOdds[]> {
+    const body = await this.get("/odds", {
+      fixture: String(fixtureId),
+      bookmaker: String(BOOKMAKER_ID),
+      bet: String(MATCH_WINNER_BET_ID),
+    });
+    return body.response as ApiOdds[];
+  }
+
   private async get(
     path: string,
     params: Record<string, string>,

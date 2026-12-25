@@ -1,0 +1,26 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd az ingyenes csomag korlátait és a DoD pontokat.
+    outputs:
+      - "canvases/matches/api_football_free_plan.md"
+
+  - name: "Betöltés az ingyenes csomaggal"
+    description: >
+      Írd meg a FreePlanSource-ot és a tesztjeit, és igazítsd hozzá a helyi ütemezést.
+    outputs:
+      - "supabase/functions/sync-fixtures/api_football.ts"
+      - "supabase/functions/sync-fixtures/free_plan_source.ts"
+      - "supabase/functions/sync-fixtures/free_plan_source_test.ts"
+      - "supabase/functions/sync-fixtures/index.ts"
+      - "supabase/functions/.env.example"
+      - "scripts/sync_fixtures.sh"
+      - "docs/setup/fixtures_sync.md"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/matches/api_football_free_plan.md
+    outputs:
+      - "codex/codex_checklist/matches/api_football_free_plan.md"
+      - "codex/reports/matches/api_football_free_plan.md"
+      - "codex/reports/matches/api_football_free_plan.verify.log"
