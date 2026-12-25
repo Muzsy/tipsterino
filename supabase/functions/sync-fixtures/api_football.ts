@@ -1,0 +1,201 @@
+// API-Football v3 access and mapping. Only the fields the app uses are typed.
+
+export interface ApiFixture {
+  fixture: { id: number; date: string; status: { short: string } };
+  league: { id: number; season: number };
+  teams: { home: { name: string }; away: { name: string } };
+}
+
+export interface ApiOdds {
+  fixture: { id: number };
+  update: string;
+  bookmakers: {
+    id: number;
+    bets: { id: number; values: { value: string; odd: string }[] }[];
+  }[];
+}
+
+export interface OddsPage {
+  items: ApiOdds[];
+  totalPages: number;
+}
+
+/** Where matches come from: the real API or the generated sample data. */
+export interface FixtureSource {
+  fixturesOn(date: string): Promise<ApiFixture[]>;
+  fixturesById(ids: number[]): Promise<ApiFixture[]>;
+  odds(leagueId: number, season: number, page: number): Promise<OddsPage>;
+}
+
+/** William Hill. One bookmaker, so that every user sees the same odds. */
+export const BOOKMAKER_ID = 7;
+/** API-Football's id for the "Match Winner" (1X2, regular time) market. */
+export const MATCH_WINNER_BET_ID = 1;
+/** The API accepts at most this many ids in one call. */
+export const MAX_IDS_PER_CALL = 20;
+
+const BASE_URL = "https://v3.football.api-sports.io";
+const TIMEOUT_MS = 10_000;
+const RETRY_DELAY_MS = 500;
+
+interface ApiBody {
+  errors?: unknown;
+  paging?: { total?: number };
+  response?: unknown;
+}
+
+export class ApiFootballSource implements FixtureSource {
+  constructor(
+    private readonly apiKey: string,
+    private readonly fetchFn: typeof fetch = fetch,
+    private readonly retryDelayMs = RETRY_DELAY_MS,
+  ) {}
+
+  async fixturesOn(date: string): Promise<ApiFixture[]> {
+    const body = await this.get("/fixtures", { date, timezone: "UTC" });
+    return body.response as ApiFixture[];
+  }
+
+  async fixturesById(ids: number[]): Promise<ApiFixture[]> {
+    const body = await this.get("/fixtures", {
+      ids: ids.join("-"),
+      timezone: "UTC",
+    });
+    return body.response as ApiFixture[];
+  }
+
+  async odds(
+    leagueId: number,
+    season: number,
+    page: number,
+  ): Promise<OddsPage> {
+    const body = await this.get("/odds", {
+      league: String(leagueId),
+      season: String(season),
+      bookmaker: String(BOOKMAKER_ID),
+      bet: String(MATCH_WINNER_BET_ID),
+      page: String(page),
+    });
+    return {
+      items: body.response as ApiOdds[],
+      totalPages: body.paging?.total ?? 1,
+    };
+  }
+
+  private async get(
+    path: string,
+    params: Record<string, string>,
+  ): Promise<ApiBody> {
+    const url = `${BASE_URL}${path}?${new URLSearchParams(params)}`;
+    let response = await this.request(url).catch(() => null);
+    // The provider allows one repeat after a timeout or a server error. A 429
+    // is not repeated: that could get the key blocked.
+    if (response === null || response.status >= 499) {
+      await response?.body?.cancel();
+      await new Promise((resolve) => setTimeout(resolve, this.retryDelayMs));
+      response = await this.request(url);
+    }
+    if (!response.ok) {
+      await response.body?.cancel();
+      throw new Error(`API-Football ${path}: HTTP ${response.status}`);
+    }
+
+    const body = await response.json() as ApiBody;
+    // Key, plan and quota problems arrive with HTTP 200 in "errors", which is
+    // an empty list when all is well and an object otherwise.
+    const errors = Object.entries(body.errors ?? {});
+    if (errors.length > 0) {
+      const text = errors.map(([key, value]) => `${key}: ${value}`).join("; ");
+      throw new Error(`API-Football ${path}: ${text}`);
+    }
+    if (!Array.isArray(body.response)) {
+      throw new Error(`API-Football ${path}: unexpected response`);
+    }
+    return body;
+  }
+
+  private request(url: string): Promise<Response> {
+    return this.fetchFn(url, {
+      headers: { "x-apisports-key": this.apiKey },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+  }
+}
+
+export interface FixtureRow {
+  id: number;
+  league_id: number;
+  season: number;
+  kickoff_at: string;
+  status: string;
+  home_team: string;
+  away_team: string;
+  synced_at: string;
+}
+
+export interface OddsRow {
+  fixture_id: number;
+  bookmaker_id: number;
+  home: number;
+  draw: number;
+  away: number;
+  updated_at: string;
+  synced_at: string;
+}
+
+/** Returns null for an incomplete item, so that one bad match cannot stop the rest. */
+export function toFixtureRow(item: ApiFixture, now: Date): FixtureRow | null {
+  const id = item.fixture?.id;
+  const kickoff = new Date(item.fixture?.date);
+  const status = item.fixture?.status?.short;
+  const home = item.teams?.home?.name?.trim();
+  const away = item.teams?.away?.name?.trim();
+  if (
+    !Number.isInteger(id) || Number.isNaN(kickoff.getTime()) ||
+    !/^[A-Z0-9]{1,5}$/.test(status ?? "") || !home || !away ||
+    !Number.isInteger(item.league?.id) || !Number.isInteger(item.league?.season)
+  ) {
+    return null;
+  }
+  return {
+    id,
+    league_id: item.league.id,
+    season: item.league.season,
+    kickoff_at: kickoff.toISOString(),
+    status,
+    home_team: home,
+    away_team: away,
+    synced_at: now.toISOString(),
+  };
+}
+
+/** Returns null unless the chosen bookmaker has all three valid 1X2 odds. */
+export function toOddsRow(item: ApiOdds, now: Date): OddsRow | null {
+  const updated = new Date(item.update);
+  const values = item.bookmakers
+    ?.find((bookmaker) => bookmaker.id === BOOKMAKER_ID)
+    ?.bets?.find((bet) => bet.id === MATCH_WINNER_BET_ID)
+    ?.values;
+  if (!values || Number.isNaN(updated.getTime())) return null;
+
+  const price = (outcome: string): number => {
+    const odd = values.find((value) => value.value === outcome)?.odd;
+    return Math.round(Number(odd) * 100) / 100;
+  };
+  const home = price("Home");
+  const draw = price("Draw");
+  const away = price("Away");
+  if (![home, draw, away].every((value) => value > 1 && value < 1_000_000)) {
+    return null;
+  }
+
+  return {
+    fixture_id: item.fixture.id,
+    bookmaker_id: BOOKMAKER_ID,
+    home,
+    draw,
+    away,
+    updated_at: updated.toISOString(),
+    synced_at: now.toISOString(),
+  };
+}

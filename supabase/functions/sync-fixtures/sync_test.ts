@@ -1,0 +1,207 @@
+import { assertEquals, assertRejects } from "@std/assert";
+
+import {
+  type ApiFixture,
+  ApiFootballSource,
+  type ApiOdds,
+  type FixtureRow,
+  type FixtureSource,
+  type OddsRow,
+  toFixtureRow,
+  toOddsRow,
+} from "./api_football.ts";
+import { SampleSource } from "./sample_source.ts";
+import { type FixtureStore, syncFixtures } from "./sync.ts";
+
+const NOW = new Date("2026-12-25T10:00:00Z");
+
+function fixture(id: number, date: string, leagueId = 39): ApiFixture {
+  return {
+    fixture: { id, date, status: { short: "NS" } },
+    league: { id: leagueId, season: 2026 },
+    teams: { home: { name: "Home FC" }, away: { name: "Away FC" } },
+  };
+}
+
+function odds(id: number, home = "1.85"): ApiOdds {
+  return {
+    fixture: { id },
+    update: "2026-12-25T09:00:00+00:00",
+    bookmakers: [{
+      id: 7,
+      bets: [{
+        id: 1,
+        values: [
+          { value: "Home", odd: home },
+          { value: "Draw", odd: "3.40" },
+          { value: "Away", odd: "4.20" },
+        ],
+      }],
+    }],
+  };
+}
+
+class FakeSource implements FixtureSource {
+  days: Record<string, ApiFixture[]> = {};
+  byId: ApiFixture[] = [];
+  oddsPages: ApiOdds[][] = [[]];
+  failDate?: string;
+  requestedIds: number[][] = [];
+
+  fixturesOn(date: string) {
+    if (date === this.failDate) return Promise.reject(new Error("day failed"));
+    return Promise.resolve(this.days[date] ?? []);
+  }
+  fixturesById(ids: number[]) {
+    this.requestedIds.push(ids);
+    return Promise.resolve(
+      this.byId.filter((item) => ids.includes(item.fixture.id)),
+    );
+  }
+  odds(_leagueId: number, _season: number, page: number) {
+    return Promise.resolve({
+      items: this.oddsPages[page - 1],
+      totalPages: this.oddsPages.length,
+    });
+  }
+}
+
+class FakeStore implements FixtureStore {
+  fixtures = new Map<number, FixtureRow>();
+  odds = new Map<number, OddsRow>();
+
+  constructor(private readonly leagueIds = [39]) {}
+
+  enabledLeagueIds() {
+    return Promise.resolve(this.leagueIds);
+  }
+  openFixtureIds(from: Date, to: Date) {
+    return Promise.resolve(
+      [...this.fixtures.values()].filter((row) => {
+        const kickoff = new Date(row.kickoff_at);
+        return row.status === "NS" && kickoff >= from && kickoff < to;
+      }).map((row) => row.id),
+    );
+  }
+  saveFixtures(rows: FixtureRow[]) {
+    rows.forEach((row) => this.fixtures.set(row.id, row));
+    return Promise.resolve();
+  }
+  saveOdds(rows: OddsRow[]) {
+    rows.forEach((row) => this.odds.set(row.fixture_id, row));
+    return Promise.resolve();
+  }
+}
+
+Deno.test("stores enabled leagues and every odds page", async () => {
+  const source = new FakeSource();
+  source.days["2026-12-26"] = [
+    fixture(1, "2026-12-26T15:00:00+00:00"),
+    fixture(2, "2026-12-26T17:00:00+00:00"),
+    fixture(3, "2026-12-26T17:00:00+00:00", 999),
+  ];
+  source.oddsPages = [[odds(1)], [odds(2), odds(500)]];
+  const store = new FakeStore();
+
+  const result = await syncFixtures(source, store, NOW);
+
+  assertEquals(result, { fixtures: 2, odds: 2, errors: [] });
+  assertEquals([...store.fixtures.keys()], [1, 2]);
+  assertEquals([...store.odds.keys()], [1, 2]);
+});
+
+Deno.test("follows a match moved beyond the listed week", async () => {
+  const source = new FakeSource();
+  const store = new FakeStore();
+  source.days["2026-12-26"] = [fixture(1, "2026-12-26T15:00:00+00:00")];
+  await syncFixtures(source, store, NOW);
+  assertEquals(source.requestedIds, []);
+
+  source.days = {};
+  source.byId = [fixture(1, "2027-02-10T19:00:00+00:00")];
+  await syncFixtures(source, store, NOW);
+
+  assertEquals(source.requestedIds, [[1]]);
+  assertEquals(store.fixtures.get(1)?.kickoff_at, "2027-02-10T19:00:00.000Z");
+});
+
+Deno.test("a failed day is reported and does not stop the others", async () => {
+  const source = new FakeSource();
+  const store = new FakeStore();
+  source.days["2026-12-25"] = [fixture(1, "2026-12-25T15:00:00+00:00")];
+  await syncFixtures(source, store, NOW);
+
+  source.failDate = "2026-12-25";
+  source.days["2026-12-26"] = [fixture(2, "2026-12-26T15:00:00+00:00")];
+  const result = await syncFixtures(source, store, NOW);
+
+  assertEquals(result.errors, ["day failed"]);
+  assertEquals([...store.fixtures.keys()], [1, 2]);
+  // The match of the failed day is unknown, not moved.
+  assertEquals(source.requestedIds, []);
+});
+
+Deno.test("skips incomplete matches and odds", () => {
+  assertEquals(toFixtureRow(fixture(1, "not a date"), NOW), null);
+  assertEquals(toFixtureRow({} as ApiFixture, NOW), null);
+
+  assertEquals(toOddsRow(odds(1), NOW)?.home, 1.85);
+  assertEquals(toOddsRow(odds(1, "1.00"), NOW), null);
+  assertEquals(toOddsRow(odds(1, "n/a"), NOW), null);
+
+  const otherBookmaker = odds(1);
+  otherBookmaker.bookmakers[0].id = 8;
+  assertEquals(toOddsRow(otherBookmaker, NOW), null);
+});
+
+function sourceAnswering(...answers: Response[]) {
+  const urls: string[] = [];
+  const source = new ApiFootballSource("key", (input) => {
+    urls.push(String(input));
+    return Promise.resolve(answers.shift()!);
+  }, 0);
+  return { source, urls };
+}
+
+Deno.test("API errors sent with HTTP 200 are errors", async () => {
+  const { source } = sourceAnswering(
+    Response.json({ errors: { token: "Missing key" }, response: [] }),
+  );
+  await assertRejects(
+    () => source.fixturesOn("2026-12-25"),
+    Error,
+    "token: Missing key",
+  );
+});
+
+Deno.test("a server error is repeated once, a rate limit is not", async () => {
+  const ok = () => Response.json({ errors: [], response: [] });
+  const server = sourceAnswering(new Response("", { status: 500 }), ok());
+  assertEquals(await server.source.fixturesOn("2026-12-25"), []);
+  assertEquals(server.urls.length, 2);
+
+  const limited = sourceAnswering(new Response("", { status: 429 }), ok());
+  await assertRejects(() => limited.source.fixturesOn("2026-12-25"));
+  assertEquals(limited.urls.length, 1);
+});
+
+Deno.test("sample data is stable and covers every odds state", async () => {
+  const store = new FakeStore([271, 2, 39, 140, 135, 78, 61]);
+
+  const first = await syncFixtures(new SampleSource(NOW), store, NOW);
+  const second = await syncFixtures(new SampleSource(NOW), store, NOW);
+
+  assertEquals(first.errors, []);
+  assertEquals(first, second);
+  assertEquals(store.fixtures.size, first.fixtures);
+
+  const staleBefore = NOW.getTime() - 6 * 60 * 60 * 1000;
+  const states = new Set(
+    [...store.fixtures.values()].map((row) => {
+      const updated = store.odds.get(row.id)?.updated_at;
+      if (!updated) return "none";
+      return Date.parse(updated) < staleBefore ? "stale" : "fresh";
+    }),
+  );
+  assertEquals([...states].sort(), ["fresh", "none", "stale"]);
+});

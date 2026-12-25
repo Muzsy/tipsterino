@@ -1,0 +1,109 @@
+import {
+  type ApiFixture,
+  type FixtureRow,
+  type FixtureSource,
+  MAX_IDS_PER_CALL,
+  type OddsRow,
+  toFixtureRow,
+  toOddsRow,
+} from "./api_football.ts";
+
+/** The app lists 7 days ahead, which touches 8 calendar days in UTC. */
+const DAYS = 8;
+const DAY_MS = 24 * 60 * 60 * 1000;
+/** Safety stop: one league has about 3 pages of odds (10 matches per page). */
+const MAX_ODDS_PAGES = 10;
+
+export interface FixtureStore {
+  enabledLeagueIds(): Promise<number[]>;
+  /** Not started matches stored with a kickoff in [from, to). */
+  openFixtureIds(from: Date, to: Date): Promise<number[]>;
+  saveFixtures(rows: FixtureRow[]): Promise<void>;
+  saveOdds(rows: OddsRow[]): Promise<void>;
+}
+
+export interface SyncResult {
+  fixtures: number;
+  odds: number;
+  errors: string[];
+}
+
+/**
+ * Copies the coming week's matches and odds into the store. A failed request
+ * is reported and skipped, so it never blocks the other days and leagues.
+ */
+export async function syncFixtures(
+  source: FixtureSource,
+  store: FixtureStore,
+  now: Date,
+): Promise<SyncResult> {
+  const errors: string[] = [];
+  const attempt = async <T>(work: () => Promise<T>): Promise<T | null> => {
+    try {
+      return await work();
+    } catch (error) {
+      errors.push(error instanceof Error ? error.message : String(error));
+      return null;
+    }
+  };
+
+  const leagueIds = new Set(await store.enabledLeagueIds());
+  const fixtures = new Map<number, FixtureRow>();
+  const collect = (items: ApiFixture[]) => {
+    for (const item of items) {
+      if (!leagueIds.has(item.league?.id)) continue;
+      const row = toFixtureRow(item, now);
+      if (row) fixtures.set(row.id, row);
+    }
+  };
+
+  const today = Date.parse(now.toISOString().slice(0, 10));
+  const expected = new Set<number>();
+  for (let day = 0; day < DAYS; day++) {
+    const from = new Date(today + day * DAY_MS);
+    const to = new Date(from.getTime() + DAY_MS);
+    const items = await attempt(() =>
+      source.fixturesOn(from.toISOString().slice(0, 10))
+    );
+    if (items === null) continue;
+    collect(items);
+    for (const id of await store.openFixtureIds(from, to)) expected.add(id);
+  }
+
+  // A stored match that left its day was moved, possibly beyond the window.
+  const moved = [...expected].filter((id) => !fixtures.has(id));
+  for (let i = 0; i < moved.length; i += MAX_IDS_PER_CALL) {
+    const items = await attempt(() =>
+      source.fixturesById(moved.slice(i, i + MAX_IDS_PER_CALL))
+    );
+    if (items) collect(items);
+  }
+
+  if (fixtures.size > 0) await store.saveFixtures([...fixtures.values()]);
+
+  const seasons = new Map<string, [number, number]>();
+  for (const { status, league_id, season } of fixtures.values()) {
+    if (status === "NS") {
+      seasons.set(`${league_id}/${season}`, [league_id, season]);
+    }
+  }
+
+  const odds = new Map<number, OddsRow>();
+  for (const [leagueId, season] of seasons.values()) {
+    let totalPages = 1;
+    for (let page = 1; page <= Math.min(totalPages, MAX_ODDS_PAGES); page++) {
+      const result = await attempt(() => source.odds(leagueId, season, page));
+      if (result === null) break;
+      totalPages = result.totalPages;
+      for (const item of result.items) {
+        // Odds reach further ahead than the match list.
+        if (!fixtures.has(item.fixture?.id)) continue;
+        const row = toOddsRow(item, now);
+        if (row) odds.set(row.fixture_id, row);
+      }
+    }
+  }
+  if (odds.size > 0) await store.saveOdds([...odds.values()]);
+
+  return { fixtures: fixtures.size, odds: odds.size, errors };
+}
