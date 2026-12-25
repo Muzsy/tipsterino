@@ -18,7 +18,7 @@ Nem cél: felhasználó tiltása, üzenet jelentése, törlés a felületről.
 | Üzenet módosítása | csak a címzett, csak a `read_at` mezőt |
 | Üzenet törlése | senki |
 
-### Ákos jóváhagyására vár
+### Ákos által jóváhagyva (2026-12-25)
 - Az elutasított kérő nem küldhet újra kérést, a másik fél igen.
 - Üzenetet egyik fél sem törölhet.
 

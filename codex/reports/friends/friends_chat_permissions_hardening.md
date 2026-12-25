@@ -47,7 +47,6 @@ A migráció: `supabase/migrations/20261225120000_friends_chat_permissions_harde
 | `chat_error_not_friends` | Csak a barátaidnak küldhetsz üzenetet. | You can only send messages to your friends. | `chat_screen.dart` |
 
 ## 8) Advisory notes
-* (Termék) Ákos döntésére vár: az elutasított kérő újraküldhet-e, és törölhető-e üzenet.
 * (UX) Bejövő kérésnél a kereső még mindig „Kérés küldése” gombot mutat, amely hibaüzenetet ad; itt elfogadás gomb lenne jobb.
 
 <!-- AUTO_VERIFY_START -->

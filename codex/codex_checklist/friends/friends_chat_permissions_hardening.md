@@ -7,4 +7,4 @@
 - [x] EN és HU szöveg felvéve.
 - [x] `verify.sh` lefutott, a riport kitöltve.
 - [x] `CI - DB` zöld: SQL-tesztek és élő integrációs teszt.
-- [ ] Ákos döntése az újraküldésről és az üzenettörlésről.
+- [x] Ákos jóváhagyta az újraküldés és az üzenettörlés tiltását.
