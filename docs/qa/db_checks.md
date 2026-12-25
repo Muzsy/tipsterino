@@ -32,6 +32,9 @@
      (clients cannot write, invalid values fail, every balance equals the sum of its movements).
    - `scripts/check_db_concurrency.sh`, called by `check_db.sh`
      (10 parallel claims, stakes and payouts; it creates and removes its own user).
+   Match list coverage:
+   - `supabase/sql_checks/fixtures_and_odds_checks.sql`
+     (clients cannot reach the tables, the list applies the betting settings, the sync job is scheduled).
    Friends and chat permission coverage:
    - `supabase/sql_checks/friends_chat_permissions_checks.sql`
      (every forbidden `friends`/`messages` operation must fail, realtime publication must contain both tables).
@@ -54,13 +57,13 @@
   - `actions/checkout@v6.0.2`
   - `subosito/flutter-action@v2.23.0` + `flutter-version: 3.41.5`
   - `supabase/setup-cli@v2.0.0` + `version: 2.65.5`
-- Steps: checkout → install Supabase CLI → install `psql` → `supabase start` → `supabase db reset --local --no-seed` → `./scripts/check_db.sh` → `live-supabase` tagged Flutter tests (bonus RPCs, friends + chat RLS and realtime, wallet).
+- Steps: checkout → install Supabase CLI → install `psql` → `supabase start` → `supabase db reset --local --no-seed` → `./scripts/check_db.sh` → `./scripts/sync_fixtures.sh` with sample matches → `live-supabase` tagged Flutter tests (bonus RPCs, friends + chat RLS and realtime, wallet, match list).
 - On failure, the job stops and surfaces the relevant error (missing CLI, DB port, or SQL errors).
 
 ### CI pin matrix (canonical)
 | Workflow | Runner pin | Flutter action pin | Supabase action pin | Toolchain pin |
 | -------- | ---------- | ------------------ | ------------------- | ------------- |
-| `ci.yml` | `ubuntu-24.04` | `subosito/flutter-action@v2.23.0` | n/a | `flutter-version: 3.41.5` |
+| `ci.yml` | `ubuntu-24.04` | `subosito/flutter-action@v2.23.0` | n/a | `flutter-version: 3.41.5`, `deno-version: 2.9.10` (`denoland/setup-deno@v2.0.5`) |
 | `ci_db.yml` | `ubuntu-24.04` | `subosito/flutter-action@v2.23.0` | `supabase/setup-cli@v2.0.0` | `flutter-version: 3.41.5`, `supabase-cli: 2.65.5` |
 
 ### Upgrade policy (CI pins)

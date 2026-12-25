@@ -485,6 +485,102 @@ abstract class AppLocalizations {
   /// **'Bets'**
   String get betsTab;
 
+  /// No description provided for @matchesTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches'**
+  String get matchesTab;
+
+  /// No description provided for @matches_refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get matches_refresh;
+
+  /// No description provided for @matches_retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get matches_retry;
+
+  /// No description provided for @matches_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The matches could not be loaded. Check your connection and try again.'**
+  String get matches_load_error;
+
+  /// No description provided for @matches_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no matches in the next 7 days.'**
+  String get matches_empty;
+
+  /// No description provided for @matches_empty_filtered.
+  ///
+  /// In en, this message translates to:
+  /// **'No match fits the filters.'**
+  String get matches_empty_filtered;
+
+  /// No description provided for @matches_filter_all_days.
+  ///
+  /// In en, this message translates to:
+  /// **'All days'**
+  String get matches_filter_all_days;
+
+  /// No description provided for @matches_filter_all_leagues.
+  ///
+  /// In en, this message translates to:
+  /// **'All leagues'**
+  String get matches_filter_all_leagues;
+
+  /// No description provided for @matches_filter_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get matches_filter_clear;
+
+  /// No description provided for @matches_no_odds.
+  ///
+  /// In en, this message translates to:
+  /// **'No odds'**
+  String get matches_no_odds;
+
+  /// No description provided for @matches_odds_stale.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for update'**
+  String get matches_odds_stale;
+
+  /// No description provided for @matches_odds_updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Odds updated: {time}'**
+  String matches_odds_updated(String time);
+
+  /// No description provided for @matches_betting_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Betting closed'**
+  String get matches_betting_closed;
+
+  /// No description provided for @matches_market_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Results count for regular time only, without extra time and penalties.'**
+  String get matches_market_note;
+
+  /// No description provided for @bet_slip_summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pick} other{{count} picks}} · total odds {odds}'**
+  String bet_slip_summary(int count, String odds);
+
+  /// No description provided for @bet_slip_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get bet_slip_clear;
+
   /// No description provided for @forumTab.
   ///
   /// In en, this message translates to:

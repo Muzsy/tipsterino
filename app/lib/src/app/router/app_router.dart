@@ -14,6 +14,7 @@ import 'package:tipsterino/src/features/bets/presentation/screens/bets_screen.da
 import 'package:tipsterino/src/features/forum/presentation/screens/forum_screen.dart';
 import 'package:tipsterino/src/features/guest_info/presentation/screens/guest_info_screen.dart';
 import 'package:tipsterino/src/features/home/presentation/screens/home_screen.dart';
+import 'package:tipsterino/src/features/matches/presentation/screens/matches_screen.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/profile_screen.dart';
 import 'package:tipsterino/src/features/settings/presentation/screens/settings_screen.dart';
 import 'package:tipsterino/src/features/wallet/presentation/screens/coin_transactions_screen.dart';
@@ -23,6 +24,7 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
 
   const guestAllowlist = [
     '/home',
+    '/matches',
     '/bets',
     '/forum',
     '/guest-info',
@@ -128,6 +130,11 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
             path: '/home',
             name: 'home',
             builder: (context, state) => const HomeScreen(),
+          ),
+          GoRoute(
+            path: '/matches',
+            name: 'matches',
+            builder: (context, state) => const MatchesScreen(),
           ),
           GoRoute(
             path: '/bets',

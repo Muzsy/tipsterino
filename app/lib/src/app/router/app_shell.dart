@@ -48,12 +48,22 @@ class AppShell extends ConsumerWidget {
 
   static List<_ShellTab> _guestTabs(AppLocalizations loc) => [
     _ShellTab(path: '/home', icon: Icons.home, label: loc.homeTab),
+    _ShellTab(
+      path: '/matches',
+      icon: Icons.sports_soccer,
+      label: loc.matchesTab,
+    ),
     _ShellTab(path: '/bets', icon: Icons.sports_handball, label: loc.betsTab),
     _ShellTab(path: '/forum', icon: Icons.forum, label: loc.forumTab),
   ];
 
   static List<_ShellTab> _authTabs(AppLocalizations loc) => [
     _ShellTab(path: '/home', icon: Icons.home, label: loc.homeTab),
+    _ShellTab(
+      path: '/matches',
+      icon: Icons.sports_soccer,
+      label: loc.matchesTab,
+    ),
     _ShellTab(path: '/profile', icon: Icons.person, label: loc.profileTab),
     _ShellTab(path: '/settings', icon: Icons.settings, label: loc.settingsTab),
   ];

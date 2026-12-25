@@ -69,6 +69,28 @@
   "auth_callback_error": "Callback failed: {error}",
   "auth_callback_back_to_login": "Back to login",
   "betsTab": "Bets",
+  "matchesTab": "Matches",
+  "matches_refresh": "Refresh",
+  "matches_retry": "Retry",
+  "matches_load_error": "The matches could not be loaded. Check your connection and try again.",
+  "matches_empty": "There are no matches in the next 7 days.",
+  "matches_empty_filtered": "No match fits the filters.",
+  "matches_filter_all_days": "All days",
+  "matches_filter_all_leagues": "All leagues",
+  "matches_filter_clear": "Clear filters",
+  "matches_no_odds": "No odds",
+  "matches_odds_stale": "Waiting for update",
+  "matches_odds_updated": "Odds updated: {time}",
+  "@matches_odds_updated": {
+    "placeholders": {"time": {"type": "String"}}
+  },
+  "matches_betting_closed": "Betting closed",
+  "matches_market_note": "Results count for regular time only, without extra time and penalties.",
+  "bet_slip_summary": "{count, plural, =1{1 pick} other{{count} picks}} · total odds {odds}",
+  "@bet_slip_summary": {
+    "placeholders": {"count": {"type": "int"}, "odds": {"type": "String"}}
+  },
+  "bet_slip_clear": "Clear",
   "forumTab": "Forum",
   "profileTab": "Profile",
   "guestInfoTitle": "Guest access info",

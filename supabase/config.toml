@@ -362,6 +362,10 @@ deno_version = 2
 # [edge_runtime.secrets]
 # secret_key = "env(SECRET_VALUE)"
 
+# Called by the cron job, which authenticates with the x-sync-secret header.
+[functions.sync-fixtures]
+verify_jwt = false
+
 [analytics]
 enabled = true
 port = 54327
