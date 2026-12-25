@@ -11,6 +11,7 @@
 alter table public.fixtures
   add column home_goals smallint check (home_goals >= 0),
   add column away_goals smallint check (away_goals >= 0),
+  add column result_requested_at timestamptz,
   add constraint fixtures_goals_together
     check ((home_goals is null) = (away_goals is null));
 
@@ -19,25 +20,58 @@ comment on column public.fixtures.home_goals is
 comment on column public.fixtures.away_goals is
   'Result of regular time, without extra time. Set only once the match is over.';
 
+comment on column public.fixtures.result_requested_at is
+  'When the result was last asked for, successfully or not.';
+
 create index ticket_tips_open_idx on public.ticket_tips (fixture_id)
   where status = 'open';
 
--- Matches whose result a tip is waiting for, also in disabled leagues. A match
--- cannot be over sooner than 100 minutes after kickoff. A postponed match is
--- followed from its original kickoff, because the wait is counted from there.
-create function public.fixtures_awaiting_result()
+-- Matches whose result a tip is waiting for and which should be asked about now,
+-- also in disabled leagues. API calls are limited per day, so the first question
+-- comes 110 minutes after kickoff, and the longer the match keeps us waiting, the
+-- rarer the next ones get: from every 10 minutes to every 3 hours. A postponed
+-- match is followed from its original kickoff, because the wait is counted from
+-- there, and is asked about once more right after the wait ran out.
+create function public.fixtures_due_for_result()
 returns setof bigint
 language sql
 stable
 security definer
 set search_path = ''
 as $$
-  select f.id
-    from public.fixtures f
-    join public.ticket_tips t on t.fixture_id = f.id and t.status = 'open'
-   group by f.id
-  having least(f.kickoff_at, min(t.original_kickoff_at)) <= now() - interval '100 minutes'
-   order by f.kickoff_at, f.id;
+  select w.id
+    from (
+      select f.id,
+             f.kickoff_at,
+             greatest(f.synced_at, f.result_requested_at) as checked_at,
+             least(f.kickoff_at, min(t.original_kickoff_at)) + interval '110 minutes' as due_from,
+             min(t.original_kickoff_at + make_interval(hours => k.postponed_wait_hours)) as deadline
+        from public.fixtures f
+        join public.ticket_tips t on t.fixture_id = f.id and t.status = 'open'
+        join public.tickets k on k.id = t.ticket_id
+       group by f.id
+    ) w
+   where w.due_from <= now()
+     and (
+       w.checked_at <= now() - greatest(
+         interval '10 minutes', least(interval '3 hours', (now() - w.due_from) / 6))
+       or (w.deadline <= now() and w.checked_at < w.deadline)
+     )
+   order by w.kickoff_at, w.id;
+$$;
+
+-- The same matches for the Edge Function. Marks them as asked about, so that a
+-- failing source is not asked more often either.
+create function public.fixtures_awaiting_result()
+returns setof bigint
+language sql
+security definer
+set search_path = ''
+as $$
+  update public.fixtures
+     set result_requested_at = now()
+   where id in (select public.fixtures_due_for_result())
+  returning id;
 $$;
 
 -- ---------------------------------------------------------------------------
@@ -337,7 +371,7 @@ as $$
   select public.call_sync_function('{}');
 $$;
 
--- Null, without a call, when no tip is waiting for a result.
+-- Null, without a call, when no match should be asked about now.
 create function public.trigger_results_sync()
 returns bigint
 language sql
@@ -345,9 +379,11 @@ security definer
 set search_path = ''
 as $$
   select public.call_sync_function('{"task": "results"}')
-   where exists (select 1 from public.fixtures_awaiting_result());
+   where exists (select 1 from public.fixtures_due_for_result());
 $$;
 
+revoke all on function public.fixtures_due_for_result()
+  from public, anon, authenticated, service_role;
 revoke all on function public.fixtures_awaiting_result()
   from public, anon, authenticated, service_role;
 revoke all on function public.numeric_product(numeric)

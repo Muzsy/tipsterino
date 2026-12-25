@@ -18,7 +18,7 @@ BEGIN
   FOREACH v_function IN ARRAY ARRAY[
     'public.settle_tickets()', 'public.update_settlement_alerts()',
     'public.trigger_results_sync()', 'public.call_sync_function(jsonb)',
-    'public.fixtures_awaiting_result()',
+    'public.fixtures_awaiting_result()', 'public.fixtures_due_for_result()',
     'public.tip_result(public.ticket_tips, public.fixtures, integer)'
   ] LOOP
     FOREACH v_role IN ARRAY ARRAY['anon', 'authenticated'] LOOP
@@ -289,10 +289,38 @@ BEGIN
   -- A disabled league does not leave its tickets open.
   UPDATE public.leagues SET is_enabled = false WHERE id = -1;
 
+  -- Freshly downloaded matches are left alone.
+  IF EXISTS (SELECT 1 FROM public.fixtures_due_for_result() AS id WHERE id < 0) THEN
+    RAISE EXCEPTION 'awaiting: a fresh match is asked for again';
+  END IF;
+  UPDATE public.fixtures SET synced_at = now() - interval '4 hours' WHERE id < 0;
   SELECT array_agg(id ORDER BY id DESC) INTO v_ids FROM public.fixtures_awaiting_result() AS id WHERE id < 0;
   IF v_ids IS DISTINCT FROM ARRAY[-9, -10, -11, -12]::bigint[] THEN
     RAISE EXCEPTION 'awaiting: %', v_ids;
   END IF;
+  -- Asking counts even if no answer arrives.
+  IF EXISTS (SELECT 1 FROM public.fixtures_awaiting_result() AS id WHERE id < 0) THEN
+    RAISE EXCEPTION 'awaiting: an unanswered question is repeated at once';
+  END IF;
+
+  -- 20 minutes after the expected end every 10 minutes, hours later more rarely.
+  UPDATE public.fixtures SET result_requested_at = NULL, synced_at = now() - interval '11 minutes'
+   WHERE id < 0;
+  UPDATE public.ticket_tips SET original_kickoff_at = now() - interval '130 minutes'
+   WHERE fixture_id = -8 AND status = 'open';
+  SELECT array_agg(id) INTO v_ids FROM public.fixtures_due_for_result() AS id WHERE id < 0;
+  IF v_ids IS DISTINCT FROM ARRAY[-8]::bigint[] THEN
+    RAISE EXCEPTION 'awaiting: wrong matches after 11 minutes: %', v_ids;
+  END IF;
+  -- Once the wait runs out, the last question comes at once.
+  UPDATE public.ticket_tips SET original_kickoff_at = now() - interval '48 hours 5 minutes'
+   WHERE fixture_id = -10 AND status = 'open';
+  SELECT array_agg(id ORDER BY id DESC) INTO v_ids FROM public.fixtures_due_for_result() AS id WHERE id < 0;
+  IF v_ids IS DISTINCT FROM ARRAY[-8, -10]::bigint[] THEN
+    RAISE EXCEPTION 'awaiting: wrong matches at the deadline: %', v_ids;
+  END IF;
+  UPDATE public.ticket_tips SET original_kickoff_at = now() - interval '9 hours'
+   WHERE fixture_id = -10 AND status = 'open';
 
   v_new := public.update_settlement_alerts();
   SELECT array_agg(fixture_id ORDER BY fixture_id DESC) INTO v_ids

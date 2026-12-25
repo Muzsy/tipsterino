@@ -6,9 +6,12 @@ A meccsek eredményéből emberi beavatkozás nélkül lezárja a tippeket és a
 ## 🧠 Fejlesztési részletek
 | Cron feladat | Mikor | Mit csinál |
 | --- | --- | --- |
-| `sync-results` | 5 percenként | Letölti azoknak a meccseknek az állapotát, amelyekre nyitott tipp vár (`fixtures_awaiting_result()`), kikapcsolt bajnokságból is |
+| `sync-results` | 5 percenként | Letölti az esedékes meccsek állapotát, amelyekre nyitott tipp vár, kikapcsolt bajnokságból is. Ha nincs ilyen, nem indul API-hívás |
 | `settle-tickets` | 5 percenként, 2 perccel később | `settle_tickets()`: a tárolt eredményekből számol el, hálózat nélkül |
 | `settlement-alerts` | 15 percenként | `update_settlement_alerts()`: jelzi az elakadt meccseket |
+
+### Mikor kérdezünk rá egy meccsre
+A napi API-keret miatt nem minden futás kérdez. Az első kérés a kezdés után 110 perccel esedékes, a következők eleinte 10 percenként, aztán egyre ritkábban, legfeljebb 3 óránként (`fixtures_due_for_result()`). A várakozás lejárta után egy kérés azonnal megy. A sikertelen kérés is számít (`fixtures.result_requested_at`), így kiesés alatt sem fogy gyorsabban a keret. Egy kérés 20 meccsre szól.
 
 ### Meccsállapotok (API-Football)
 | Kód | Jelentés | A tipp |

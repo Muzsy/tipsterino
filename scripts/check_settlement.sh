@@ -47,7 +47,8 @@ if [[ "$(grep -cx accepted <<< "$ANSWERS")" != 42 ]]; then
 fi
 
 # Kickoff passes. From here everything is done by the scheduled commands.
-sql "UPDATE public.fixtures SET kickoff_at = now() - interval '3 hours'
+sql "UPDATE public.fixtures SET kickoff_at = now() - interval '3 hours',
+       synced_at = now() - interval '1 day', result_requested_at = NULL
       WHERE id BETWEEN $FIRST_FIXTURE_ID AND $((FIRST_FIXTURE_ID + 13))"
 ./scripts/sync_fixtures.sh results
 sql "$(sql "SELECT command FROM cron.job WHERE jobname = 'settle-tickets'")"
