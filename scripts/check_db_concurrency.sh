@@ -12,8 +12,13 @@ sql() {
   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -qAt -c "$1"
 }
 
+# Test matches have negative ids, real ones never do.
+FIXTURE_ID="-$((RANDOM * 32768 + RANDOM + 1))"
+
 cleanup() {
-  sql "DELETE FROM auth.users WHERE id = '$USER_ID'" >/dev/null
+  sql "DELETE FROM auth.users WHERE id = '$USER_ID';
+       DELETE FROM public.fixtures WHERE id = $FIXTURE_ID;
+       DELETE FROM public.leagues WHERE id = $FIXTURE_ID;" >/dev/null
 }
 trap cleanup EXIT
 
@@ -63,5 +68,37 @@ expect "final balance and ledger sum" \
   "$(sql "SELECT s.tippcoins || '/' || (SELECT sum(amount) FROM public.coins_ledger WHERE user_id = s.user_id)
           FROM public.user_stats s WHERE s.user_id = '$USER_ID'")" \
   "25/25"
+
+sql "INSERT INTO public.leagues (id, name) VALUES ($FIXTURE_ID, 'Parallel check');
+     INSERT INTO public.fixtures (id, league_id, season, kickoff_at, status, home_team, away_team)
+       VALUES ($FIXTURE_ID, $FIXTURE_ID, 2026, now() + interval '1 day', 'NS', 'A', 'B');
+     INSERT INTO public.odds (fixture_id, bookmaker_id, home, draw, away, updated_at)
+       VALUES ($FIXTURE_ID, 7, 2, 3, 4, now());
+     SELECT public.post_coin_transaction('$USER_ID', 'adjustment', 50, 'tickets', 'parallel check')" >/dev/null
+
+# Prints the answer of one submission: the ticket id or the reason of refusal.
+submit_sql() {
+  echo "SET request.jwt.claim.sub = '$USER_ID'; SET ROLE authenticated;
+    SELECT coalesce(answer #>> '{ticket,id}', answer ->> 'reason') FROM public.submit_ticket(
+      $1, 10, '[{\"fixture_id\": $FIXTURE_ID, \"outcome\": \"home\", \"odds\": 2}]') AS answer"
+}
+
+echo "Parallel check: the same ticket sent 10 times"
+ANSWERS="$(parallel "$(submit_sql "'$USER_ID'")")"
+expect "answers" "$(wc -l <<< "$ANSWERS")" "10"
+expect "different tickets" "$(sort -u <<< "$ANSWERS" | wc -l)" "1"
+
+echo "Parallel check: 10 tickets against a balance for 6"
+sql "SELECT public.post_coin_transaction('$USER_ID', 'adjustment',
+       60 - tippcoins, 'tickets 2', 'parallel check')
+     FROM public.user_stats WHERE user_id = '$USER_ID' AND tippcoins <> 60" >/dev/null
+ANSWERS="$(parallel "$(submit_sql "gen_random_uuid()")")"
+expect "refused tickets" "$(grep -cx 'insufficient_balance' <<< "$ANSWERS" || true)" "4"
+expect "tickets, stakes and balance" \
+  "$(sql "SELECT (SELECT count(*) FROM public.tickets WHERE user_id = s.user_id) || '/' ||
+                 (SELECT count(*) FROM public.coins_ledger l JOIN public.tickets t ON l.reference_id = t.id::text
+                   WHERE l.user_id = s.user_id AND l.type = 'stake' AND l.amount = -10) || '/' || s.tippcoins
+          FROM public.user_stats s WHERE s.user_id = '$USER_ID'")" \
+  "7/7/0"
 
 echo "Parallel checks: PASS"

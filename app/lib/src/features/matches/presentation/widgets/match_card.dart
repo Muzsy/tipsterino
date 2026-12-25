@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
 
 import '../../domain/match.dart';
@@ -80,6 +81,10 @@ class MatchCard extends ConsumerWidget {
                           fixtureId: match.id,
                           outcome: outcome,
                           odds: price,
+                          homeTeam: match.homeTeam,
+                          awayTeam: match.awayTeam,
+                          kickoffAt: match.kickoffAt,
+                          bettingClosesAt: match.bettingClosesAt,
                         ),
                         isEnabled: availability == MatchAvailability.open,
                       ),
@@ -118,15 +123,21 @@ class _OddsButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isSelected = ref.watch(
       betSlipProvider.select(
-        (picks) => picks[pick.fixtureId]?.outcome == pick.outcome,
+        (slip) => slip.picks[pick.fixtureId]?.outcome == pick.outcome,
       ),
     );
     final price = NumberFormat(
       '0.00',
       AppLocalizations.of(context)!.localeName,
     ).format(pick.odds);
+    // Null while unknown; the server checks the limit again.
+    final maxPicks = ref.watch(
+      appSettingsProvider.select(
+        (settings) => settings.valueOrNull?['ticket_max_tips'],
+      ),
+    );
     final onPressed = isEnabled
-        ? () => ref.read(betSlipProvider.notifier).toggle(pick)
+        ? () => _toggle(context, ref, maxPicks: maxPicks)
         : null;
     final child = Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -147,5 +158,26 @@ class _OddsButton extends ConsumerWidget {
           ? FilledButton(onPressed: onPressed, style: style, child: child)
           : OutlinedButton(onPressed: onPressed, style: style, child: child),
     );
+  }
+
+  Future<void> _toggle(
+    BuildContext context,
+    WidgetRef ref, {
+    required int? maxPicks,
+  }) async {
+    final change = await ref
+        .read(betSlipProvider.notifier)
+        .toggle(pick, maxPicks: maxPicks);
+    if (!context.mounted) return;
+    final loc = AppLocalizations.of(context)!;
+    final message = switch (change) {
+      BetSlipChange.done => null,
+      BetSlipChange.full => loc.bet_slip_full(maxPicks!),
+      BetSlipChange.locked => loc.bet_slip_locked,
+    };
+    if (message == null) return;
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 }

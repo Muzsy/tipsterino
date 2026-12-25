@@ -59,7 +59,7 @@ class SettingsScreen extends ConsumerWidget {
               title: Text(loc.eventsInboxEntry),
               trailing: const Icon(Icons.chevron_right),
               enabled: canOpenEvents,
-              onTap: canOpenEvents ? () => context.goNamed('events') : null,
+              onTap: canOpenEvents ? () => context.pushNamed('events') : null,
             ),
             if (isOffline) ...[
               const SizedBox(height: 12),

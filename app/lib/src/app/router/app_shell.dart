@@ -1,25 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 
-import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
-
-class AppShell extends ConsumerWidget {
+class AppShell extends StatelessWidget {
   final Widget child;
   const AppShell({super.key, required this.child});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final router = GoRouter.of(context);
     final loc = AppLocalizations.of(context)!;
-    final authState = ref.watch(authNotifierProvider);
-    final isAuthenticated = authState.status == AuthStatus.authenticated;
-    final tabs = isAuthenticated ? _authTabs(loc) : _guestTabs(loc);
+    final tabs = _tabs(loc);
     final location = router.state.uri.path;
 
     final selectedIndex = tabs.indexWhere(
-      (entry) => location.startsWith(entry.path),
+      (entry) => [entry.path, ...entry.subPaths].any(location.startsWith),
     );
     final currentIndex = selectedIndex == -1 ? 0 : selectedIndex;
 
@@ -46,35 +41,35 @@ class AppShell extends ConsumerWidget {
     );
   }
 
-  static List<_ShellTab> _guestTabs(AppLocalizations loc) => [
+  // Guests see the same menu; the router asks them to sign in for the profile.
+  // The forum joins it once it is built.
+  static List<_ShellTab> _tabs(AppLocalizations loc) => [
     _ShellTab(path: '/home', icon: Icons.home, label: loc.homeTab),
     _ShellTab(
       path: '/matches',
       icon: Icons.sports_soccer,
       label: loc.matchesTab,
     ),
-    _ShellTab(path: '/bets', icon: Icons.sports_handball, label: loc.betsTab),
-    _ShellTab(path: '/forum', icon: Icons.forum, label: loc.forumTab),
-  ];
-
-  static List<_ShellTab> _authTabs(AppLocalizations loc) => [
-    _ShellTab(path: '/home', icon: Icons.home, label: loc.homeTab),
+    _ShellTab(path: '/bets', icon: Icons.receipt_long, label: loc.betsTab),
     _ShellTab(
-      path: '/matches',
-      icon: Icons.sports_soccer,
-      label: loc.matchesTab,
+      path: '/profile',
+      subPaths: ['/settings', '/events', '/transactions'],
+      icon: Icons.person,
+      label: loc.profileTab,
     ),
-    _ShellTab(path: '/profile', icon: Icons.person, label: loc.profileTab),
-    _ShellTab(path: '/settings', icon: Icons.settings, label: loc.settingsTab),
   ];
 }
 
 class _ShellTab {
   final String path;
+
+  /// Other screens that belong to this tab.
+  final List<String> subPaths;
   final IconData icon;
   final String label;
   const _ShellTab({
     required this.path,
+    this.subPaths = const [],
     required this.icon,
     required this.label,
   });

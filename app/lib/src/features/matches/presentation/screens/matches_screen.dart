@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
 
 import '../../domain/match.dart';
@@ -78,7 +79,7 @@ class _MatchList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
-    final now = ref.watch(matchClockProvider).valueOrNull ?? DateTime.now();
+    final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
     final visible = matches.where(filter.matches).toList()
       ..sort((a, b) {
         final byDay = a.localDay.compareTo(b.localDay);

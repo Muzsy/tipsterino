@@ -34,6 +34,7 @@ class CoinTransaction {
     required this.balanceAfter,
     required this.createdAt,
     this.note,
+    this.referenceId,
   });
 
   factory CoinTransaction.fromMap(Map<String, dynamic> map) {
@@ -44,6 +45,7 @@ class CoinTransaction {
       balanceAfter: map['balance_after'] as int,
       createdAt: DateTime.parse(map['created_at'] as String),
       note: map['note'] as String?,
+      referenceId: map['reference_id'] as String?,
     );
   }
 
@@ -57,4 +59,15 @@ class CoinTransaction {
 
   /// Reason of a manual correction.
   final String? note;
+
+  /// What the movement belongs to; its meaning depends on the type.
+  final String? referenceId;
+
+  /// The ticket behind a stake, a payout or a refund.
+  String? get ticketId => switch (type) {
+    CoinTransactionType.stake ||
+    CoinTransactionType.payout ||
+    CoinTransactionType.refund => referenceId,
+    _ => null,
+  };
 }

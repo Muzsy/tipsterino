@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/core/settings/app_settings.dart';
+import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/matches/data/matches_filter_store.dart';
 import 'package:tipsterino/src/features/matches/data/matches_repository.dart';
@@ -72,6 +75,7 @@ void main() {
   late StateProvider<DateTime> clock;
 
   setUp(() async {
+    SharedPreferences.setMockInitialValues({});
     loc = await AppLocalizations.delegate.load(const Locale('hu'));
     repository = _FakeRepository([]);
     filterStore = _MemoryFilterStore();
@@ -86,7 +90,10 @@ void main() {
         overrides: [
           matchesRepositoryProvider.overrideWithValue(repository),
           matchesFilterStoreProvider.overrideWithValue(filterStore),
-          matchClockProvider.overrideWith(
+          appSettingsProvider.overrideWith(
+            (_) async => const AppSettings({'ticket_max_tips': 2}),
+          ),
+          clockProvider.overrideWith(
             (ref) => Stream.value(ref.watch(clock)),
           ),
         ],
@@ -145,14 +152,14 @@ void main() {
     await tester.tap(find.text('3,40'));
     await tester.pumpAndSettle();
     expect(
-      container.read(betSlipProvider).values.single.outcome,
+      container.read(betSlipProvider).picks.values.single.outcome,
       BetOutcome.draw,
     );
 
     await tester.tap(find.text('3,40'));
     await tester.pumpAndSettle();
-    expect(container.read(betSlipProvider), isEmpty);
-    expect(find.text(loc.bet_slip_clear), findsNothing);
+    expect(container.read(betSlipProvider).picks, isEmpty);
+    expect(find.text(loc.bet_slip_open), findsNothing);
   });
 
   testWidgets('the bar multiplies the odds of all picks', (tester) async {
@@ -163,6 +170,28 @@ void main() {
     await tester.tap(find.text('3,40').last);
     await tester.pumpAndSettle();
     expect(find.text(loc.bet_slip_summary(2, '5,10')), findsOneWidget);
+  });
+
+  testWidgets('a pick over the limit is refused with the reason', (
+    tester,
+  ) async {
+    repository.matches = [_match(1, 'A'), _match(2, 'B'), _match(3, 'C')];
+    final container = await pumpScreen(tester);
+
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(find.text('1,50').at(i));
+      await tester.pumpAndSettle();
+    }
+    expect(container.read(betSlipProvider).picks.keys, [1, 2]);
+    expect(find.text(loc.bet_slip_full(2)), findsOneWidget);
+
+    // Replacing a pick does not make the slip longer.
+    await tester.tap(find.text('3,40').first);
+    await tester.pumpAndSettle();
+    expect(
+      container.read(betSlipProvider).picks[1]!.outcome,
+      BetOutcome.draw,
+    );
   });
 
   testWidgets('missing and stale odds cannot be picked', (tester) async {
