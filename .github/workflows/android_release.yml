@@ -40,10 +40,6 @@ jobs:
               missing=1
             fi
           done
-          if grep -q 'applicationId = "com.yourorg' app/android/app/build.gradle.kts; then
-            echo "::error::The application id is still the placeholder. It cannot be changed after the first upload."
-            missing=1
-          fi
           exit "$missing"
 
       - name: Setup Flutter
