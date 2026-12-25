@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 
+import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/profile/presentation/widgets/avatar_picker.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/signup_wizard_provider.dart';
 import 'package:tipsterino/src/features/auth/presentation/widgets/sign_up_wizard_step1.dart';
@@ -18,8 +20,6 @@ class SignUpWizardScreen extends ConsumerStatefulWidget {
 }
 
 class _SignUpWizardScreenState extends ConsumerState<SignUpWizardScreen> {
-  static const _avatarOptions = ['neutral', 'golden_mask', 'arcade'];
-
   late final TextEditingController _emailController;
   late final TextEditingController _passwordController;
   late final TextEditingController _nicknameController;
@@ -184,8 +184,8 @@ class _SignUpWizardScreenState extends ConsumerState<SignUpWizardScreen> {
           loc: loc,
           isOffline: isOffline,
           nicknameController: _nicknameController,
-          onAvatarPickerPressed: () => _showAvatarPicker(context, state, loc),
-          avatarLabel: _avatarLabel,
+          onAvatarPickerPressed: () => _pickAvatar(state),
+          avatarLabel: ProfileAvatar.label,
         );
       case 2:
         return SignUpWizardStep3(
@@ -199,7 +199,7 @@ class _SignUpWizardScreenState extends ConsumerState<SignUpWizardScreen> {
           onPrivacyChanged: (accepted) => ref
               .read(signupWizardProvider.notifier)
               .togglePrivacyAccepted(accepted),
-          avatarLabel: _avatarLabel,
+          avatarLabel: ProfileAvatar.label,
         );
       default:
         return const SizedBox.shrink();
@@ -222,97 +222,14 @@ class _SignUpWizardScreenState extends ConsumerState<SignUpWizardScreen> {
     context.go('/auth/verify-pending?email=$encodedEmail');
   }
 
-  String _avatarLabel(String key) {
-    if (key.isEmpty) return '';
-    return key
-        .split('_')
-        .map(
-          (segment) => segment.isEmpty
-              ? ''
-              : segment[0].toUpperCase() + segment.substring(1),
-        )
-        .join(' ');
-  }
-
-  void _showAvatarPicker(
-    BuildContext context,
-    SignupWizardState state,
-    AppLocalizations loc,
-  ) {
-    final theme = Theme.of(context);
-    showModalBottomSheet(
-      context: context,
-      builder: (pickerContext) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                loc.auth_avatar_sheet_title,
-                style: theme.textTheme.titleLarge,
-              ),
-              const SizedBox(height: 16),
-              GridView.count(
-                crossAxisCount: 3,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                childAspectRatio: 1,
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
-                children: _avatarOptions.map((option) {
-                  final selected = option == state.avatarKey;
-                  return GestureDetector(
-                    onTap: () {
-                      ref
-                          .read(signupWizardProvider.notifier)
-                          .updateAvatarKey(option);
-                      Navigator.of(pickerContext).pop();
-                    },
-                    child: Container(
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: selected
-                              ? theme.colorScheme.primary
-                              : theme.dividerColor,
-                          width: selected ? 2 : 1,
-                        ),
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            CircleAvatar(
-                              radius: 24,
-                              child: Text(option[0].toUpperCase()),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              _avatarLabel(option),
-                              style: theme.textTheme.bodyMedium,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
-                }).toList(),
-              ),
-              const SizedBox(height: 16),
-              Align(
-                alignment: Alignment.centerRight,
-                child: ElevatedButton(
-                  onPressed: () => Navigator.of(pickerContext).pop(),
-                  child: Text(loc.common_done),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
+  Future<void> _pickAvatar(SignupWizardState state) async {
+    final key = await showAvatarPicker(
+      context,
+      nickname: state.nickname,
+      selected: state.avatarKey,
     );
+    if (key == null || !mounted) return;
+    ref.read(signupWizardProvider.notifier).updateAvatarKey(key);
   }
 
   bool _nextEnabled(SignupWizardState state, bool isOffline) {

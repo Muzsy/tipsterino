@@ -183,17 +183,23 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       appBar: AppBar(
         title: profile == null
             ? Text(loc.chat_title)
-            : Row(
-                children: [
-                  ProfileAvatar(profile: profile, radius: 18),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      profile.nickname,
-                      overflow: TextOverflow.ellipsis,
+            : InkWell(
+                onTap: () => context.pushNamed(
+                  'userProfile',
+                  pathParameters: {'userId': profile.id},
+                ),
+                child: Row(
+                  children: [
+                    ProfileAvatar(profile: profile, radius: 18),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        profile.nickname,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
         actions: [
           if (profile != null)

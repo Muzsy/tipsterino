@@ -10,6 +10,7 @@ import 'package:tipsterino/src/features/chat/providers/chat_providers.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_operation_exception.dart';
 import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
+import 'package:tipsterino/src/features/friends/presentation/friend_error_text.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/friend_list_item.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/friend_request_item.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/friend_search_result_item.dart';
@@ -86,7 +87,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
       ref.invalidate(friendSearchResultsProvider);
     } on FriendOperationException catch (e) {
       if (!mounted) return;
-      _showSnackBar(_localizeError(e, loc));
+      _showSnackBar(loc.friendError(e));
     } catch (_) {
       if (!mounted) return;
       _showSnackBar(loc.friends_request_error);
@@ -135,7 +136,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
       ref.invalidate(friendSearchResultsProvider);
     } on FriendOperationException catch (e) {
       if (!mounted) return;
-      _showSnackBar(_localizeError(e, loc));
+      _showSnackBar(loc.friendError(e));
     } catch (_) {
       if (!mounted) return;
       _showSnackBar(loc.friends_request_error);
@@ -220,7 +221,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
       ref.invalidate(friendSearchResultsProvider);
     } on FriendOperationException catch (e) {
       if (!mounted) return;
-      _showSnackBar(_localizeError(e, loc));
+      _showSnackBar(loc.friendError(e));
     } catch (_) {
       if (!mounted) return;
       _showSnackBar(loc.friends_remove_error);
@@ -245,25 +246,8 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
     );
   }
 
-  String _localizeError(FriendOperationException e, AppLocalizations loc) {
-    switch (e.code) {
-      case 'self_friendship':
-        return loc.friends_error_self;
-      case 'already_friends':
-        return loc.friends_error_already_friends;
-      case 'request_exists':
-        return loc.friends_error_request_exists;
-      case 'incoming_exists':
-        return loc.friends_error_incoming_exists;
-      case 'request_missing':
-        return loc.friends_error_request_missing;
-      case 'not_pending':
-        return loc.friends_error_not_pending;
-      case 'friendship_not_found':
-        return loc.friends_error_not_found;
-      default:
-        return loc.friends_error_generic;
-    }
+  void _openProfile(String userId) {
+    context.pushNamed('userProfile', pathParameters: {'userId': userId});
   }
 
   // ─── Build ─────────────────────────────────────────────────────────────────
@@ -395,6 +379,8 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                               friend.otherUserId,
                             ),
                             onMessage: () => _openChat(friend.otherUserId),
+                            onOpenProfile: () =>
+                                _openProfile(friend.otherUserId),
                             onRemove: () => _confirmAndRemoveFriend(
                               friendId: friend.otherUserId,
                               nickname: friend.profile.nickname,
@@ -476,6 +462,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                   friendship: request,
                   isAccepting: _acceptingRequests.contains(profileId),
                   isDeclining: _decliningRequests.contains(profileId),
+                  onOpenProfile: () => _openProfile(profileId),
                   onAccept: () =>
                       _handleRespondToRequest(profileId, accept: true),
                   onDecline: () =>
@@ -528,6 +515,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                   result.profile.id,
                 ),
                 onSendRequest: () => _handleSendRequest(result),
+                onOpenProfile: () => _openProfile(result.profile.id),
                 onAccept: () =>
                     _handleRespondToRequest(result.profile.id, accept: true),
                 onWithdraw: () => _handleWithdrawRequest(result.profile.id),

@@ -1,0 +1,180 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/l10n/app_localizations_en.dart';
+import 'package:tipsterino/l10n/app_localizations_hu.dart';
+import 'package:tipsterino/src/app/app.dart';
+import 'package:tipsterino/src/core/clients/supabase_provider.dart';
+import 'package:tipsterino/src/core/settings/display_settings.dart';
+import 'package:tipsterino/src/features/auth/auth.dart';
+import 'package:tipsterino/src/features/profile/domain/user_profile.dart';
+import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
+import 'package:tipsterino/src/features/safety/presentation/safety_providers.dart';
+import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
+
+import '../support/fake_profile_repository.dart';
+import '../support/fake_safety_repository.dart';
+
+void main() {
+  final loc = AppLocalizationsEn();
+  const stats = TicketStats(
+    settled: 1204,
+    won: 2,
+    lost: 1,
+    net: -1500,
+    biggestWin: 300,
+    streak: 7,
+  );
+  late FakeProfileRepository repository;
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    repository = FakeProfileRepository(testProfile());
+  });
+
+  Future<void> open(WidgetTester tester, String location) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authNotifierProvider.overrideWith(
+            (ref) => AuthNotifier(
+              ref,
+              initialState: const AuthViewState(
+                status: AuthStatus.authenticated,
+              ),
+              autoListen: false,
+            ),
+          ),
+          supabaseConfigProvider.overrideWithValue(
+            const SupabaseConfiguration(isConfigured: true),
+          ),
+          profileRepositoryProvider.overrideWithValue(repository),
+          safetyRepositoryProvider.overrideWithValue(FakeSafetyRepository()),
+        ],
+        child: const TipsterinoApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    GoRouter.of(tester.element(find.byType(Scaffold).first)).go(location);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('own profile: statistics and a new avatar', (tester) async {
+    repository.profile = testProfile(stats: stats);
+    await open(tester, '/profile');
+    expect(find.text('nick_me'), findsOneWidget);
+    expect(find.text('1,204'), findsOneWidget);
+    expect(find.text('67%'), findsOneWidget);
+    expect(find.text('-1,500 TippCoins'), findsOneWidget);
+
+    await tester.tap(find.text(loc.auth_avatar_change));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('avatar_arcade')));
+    await tester.pumpAndSettle();
+    expect(repository.avatars, ['arcade']);
+  });
+
+  testWidgets('own profile without a settled ticket', (tester) async {
+    await open(tester, '/profile');
+    expect(find.text(loc.profile_stats_empty), findsOneWidget);
+    expect(find.text(loc.profile_stat_net), findsNothing);
+  });
+
+  testWidgets('a private profile hides the statistics', (tester) async {
+    repository.profile = testProfile(
+      id: 'other',
+      relation: ProfileRelation.none,
+      isPrivate: true,
+      stats: null,
+    );
+    await open(tester, '/users/other');
+    expect(find.text(loc.profile_stats_private), findsOneWidget);
+    expect(find.text(loc.friends_send_request), findsOneWidget);
+  });
+
+  testWidgets('the button follows the relation', (tester) async {
+    for (final (relation, label) in [
+      (ProfileRelation.friend, loc.friends_open_chat),
+      (ProfileRelation.requestReceived, loc.friends_accept),
+      (ProfileRelation.requestSent, loc.friends_status_request_sent),
+    ]) {
+      repository.profile = testProfile(id: 'other', relation: relation);
+      await open(tester, '/users/other');
+      expect(find.text(label), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('a blocked user becomes unavailable', (tester) async {
+    repository.profile = testProfile(
+      id: 'other',
+      relation: ProfileRelation.none,
+    );
+    await open(tester, '/users/other');
+    await tester.tap(find.byTooltip(loc.safety_menu));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(loc.safety_block));
+    await tester.pumpAndSettle();
+    repository.profile = null;
+    await tester.tap(find.text(loc.safety_block));
+    await tester.pumpAndSettle();
+    expect(find.text(loc.profile_unavailable), findsOneWidget);
+    expect(find.byTooltip(loc.safety_menu), findsNothing);
+  });
+
+  testWidgets('the private switch is saved, a failure is told', (tester) async {
+    await open(tester, '/settings');
+    bool isOn() =>
+        tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value;
+    await tester.tap(find.byType(SwitchListTile));
+    await tester.pumpAndSettle();
+    expect(isOn(), isTrue);
+
+    repository.fails = true;
+    await tester.tap(find.byType(SwitchListTile));
+    await tester.pumpAndSettle();
+    expect(find.text(loc.settings_save_error), findsOneWidget);
+    expect(isOn(), isTrue);
+  });
+
+  testWidgets('language and theme apply at once and are remembered', (
+    tester,
+  ) async {
+    await open(tester, '/settings');
+    await tester.tap(find.text(loc.settings_theme));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(loc.settings_theme_dark));
+    await tester.pumpAndSettle();
+    expect(
+      Theme.of(tester.element(find.byType(ListView))).brightness,
+      Brightness.dark,
+    );
+
+    await tester.tap(find.text(loc.settings_language));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Magyar'));
+    await tester.pumpAndSettle();
+    expect(find.text(AppLocalizationsHu().settings_language), findsOneWidget);
+
+    final saved = await DisplaySettings.load();
+    expect(saved.locale, const Locale('hu'));
+    expect(saved.themeMode, ThemeMode.dark);
+  });
+
+  testWidgets('a released app does not show developer texts', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: NotConfiguredNotice(isRelease: true),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(loc.service_unavailable), findsOneWidget);
+    expect(find.text(loc.offlineNotice), findsNothing);
+  });
+}

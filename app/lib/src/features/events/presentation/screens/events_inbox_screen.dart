@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
 import 'package:tipsterino/src/features/events/domain/events_filter.dart';
 
 import '../../application/user_events_provider.dart';
@@ -81,7 +82,9 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
 
     Widget content;
     if (state.isNotConfigured) {
-      content = _buildOfflineState(loc, titleStyle, bodyStyle);
+      content = const Center(
+        child: NotConfiguredNotice(textAlign: TextAlign.center),
+      );
     } else if (state.isLoading && state.items.isEmpty) {
       content = const Center(child: CircularProgressIndicator());
     } else if (state.errorMessage != null && state.items.isEmpty) {
@@ -200,26 +203,6 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
       return false;
     }
     return true;
-  }
-
-  Widget _buildOfflineState(
-    AppLocalizations loc,
-    TextStyle? titleStyle,
-    TextStyle? bodyStyle,
-  ) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Text(loc.offlineNotice, style: titleStyle),
-        const SizedBox(height: 8),
-        Text(
-          loc.offlineDescription,
-          style: bodyStyle,
-          textAlign: TextAlign.center,
-        ),
-      ],
-    );
   }
 
   Widget _buildErrorState(String message, TextStyle? bodyStyle) {

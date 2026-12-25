@@ -28,6 +28,7 @@ void main() {
               isRequester: isRequester,
             ),
             onSendRequest: () => calls.add('send'),
+            onOpenProfile: () => calls.add('profile'),
             onAccept: () => calls.add('accept'),
             onWithdraw: () => calls.add('withdraw'),
             onOpenChat: null,

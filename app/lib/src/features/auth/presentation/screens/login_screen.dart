@@ -3,6 +3,7 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
 import 'package:tipsterino/src/features/auth/presentation/auth_error_text.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
 import 'package:tipsterino/src/features/auth/presentation/widgets/password_field.dart';
@@ -109,9 +110,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   PasswordField(
                     controller: _passwordController,
                     label: loc.passwordLabel,
-                    validator: (value) => (value ?? '').isEmpty
-                        ? loc.enterPasswordError
-                        : null,
+                    validator: (value) =>
+                        (value ?? '').isEmpty ? loc.enterPasswordError : null,
                   ),
                   Align(
                     alignment: AlignmentDirectional.centerEnd,
@@ -129,16 +129,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ),
             ),
             const SizedBox(height: 12),
-            if (isOffline) ...[
-              Text(
-                loc.offlineNotice,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              Text(
-                loc.offlineDescription,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ],
+            if (isOffline) ...[const NotConfiguredNotice()],
             const SizedBox(height: 12),
             Align(
               alignment: Alignment.center,

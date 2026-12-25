@@ -1,16 +1,27 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/features/wallet/wallet.dart';
 
-class ProfileScreen extends StatelessWidget {
+import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/auth/auth.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/wallet/wallet.dart';
+import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
+
+import '../../domain/user_profile.dart';
+import '../state/profile_providers.dart';
+import '../widgets/avatar_picker.dart';
+import '../widgets/stats_card.dart';
+
+/// The signed-in user's own profile.
+class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final state = ref.watch(profileProvider(null));
+    final profile = state.valueOrNull;
 
     return Scaffold(
       appBar: AppBar(
@@ -23,51 +34,91 @@ class ProfileScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: ListView(
-        children: [
-          // Profile info placeholder
-          Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              children: [
-                CircleAvatar(
-                  radius: 40,
-                  backgroundColor: colorScheme.primaryContainer,
-                  child: Icon(
-                    Icons.person,
-                    size: 40,
-                    color: colorScheme.onPrimaryContainer,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  loc.profileTab,
-                  style: theme.textTheme.headlineSmall,
-                ),
-              ],
+      body: RefreshIndicator(
+        onRefresh: () => Future.wait([
+          ref.refresh(profileProvider(null).future),
+          ref.refresh(walletBalanceProvider.future),
+        ]),
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            if (profile != null) ...[
+              _Header(profile: profile),
+              const SizedBox(height: 16),
+            ] else if (state.isLoading)
+              const Padding(
+                padding: EdgeInsets.all(24),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else if (state.hasError)
+              LoadErrorCard(
+                text: loc.profile_load_error,
+                onRetry: () => ref.invalidate(profileProvider(null)),
+              ),
+            const BalanceCard(),
+            if (profile != null) StatsCard(profile: profile),
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: ListTile(
+                leading: const Icon(Icons.group_outlined),
+                title: Text(loc.friends_title),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.pushNamed('friends'),
+              ),
             ),
-          ),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: BalanceCard(),
-          ),
-          const SizedBox(height: 16),
-          const Divider(),
-          // Friends entry point — minimal, no redesign.
-          ListTile(
-            leading: Icon(
-              Icons.group_outlined,
-              color: colorScheme.primary,
-            ),
-            title: Text(loc.friends_title),
-            trailing: Icon(
-              Icons.chevron_right,
-              color: colorScheme.onSurfaceVariant,
-            ),
-            onTap: () => context.pushNamed('friends'),
-          ),
-        ],
+          ],
+        ),
       ),
+    );
+  }
+}
+
+class _Header extends ConsumerWidget {
+  const _Header({required this.profile});
+
+  final UserProfile profile;
+
+  Future<void> _changeAvatar(BuildContext context, WidgetRef ref) async {
+    final loc = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final key = await showAvatarPicker(
+      context,
+      nickname: profile.profile.nickname,
+      selected: profile.profile.avatarKey,
+    );
+    if (key == null || key == profile.profile.avatarKey || !context.mounted) {
+      return;
+    }
+    try {
+      await ref.read(profileRepositoryProvider)!.setAvatar(key);
+      if (context.mounted) ref.invalidate(profileProvider(null));
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(loc.profile_avatar_error)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
+    final textTheme = Theme.of(context).textTheme;
+    final email = ref.watch(
+      authNotifierProvider.select((state) => state.session?.user.email),
+    );
+    return Column(
+      children: [
+        ProfileAvatar(profile: profile.profile, radius: 40),
+        TextButton(
+          onPressed: () => _changeAvatar(context, ref),
+          child: Text(loc.auth_avatar_change),
+        ),
+        Text(profile.profile.nickname, style: textTheme.headlineSmall),
+        if (email != null) Text(email, style: textTheme.bodySmall),
+        if (profile.isPrivate)
+          Chip(
+            avatar: const Icon(Icons.lock_outline, size: 18),
+            label: Text(loc.settings_private_profile),
+          ),
+      ],
     );
   }
 }

@@ -60,6 +60,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offlineDescription => 'Define SUPABASE_URL and SUPABASE_ANON_KEY via --dart-define to enable authentication.';
 
   @override
+  String get service_unavailable => 'The service is not available right now. Please try again later.';
+
+  @override
   String get authGenericError => 'Authentication failed';
 
   @override
@@ -141,6 +144,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsTab => 'Settings';
+
+  @override
+  String get settings_language => 'Language';
+
+  @override
+  String get settings_language_system => 'Phone language';
+
+  @override
+  String get settings_theme => 'Appearance';
+
+  @override
+  String get settings_theme_system => 'Phone setting';
+
+  @override
+  String get settings_theme_light => 'Light';
+
+  @override
+  String get settings_theme_dark => 'Dark';
+
+  @override
+  String get settings_private_profile => 'Private profile';
+
+  @override
+  String get settings_private_profile_info => 'Only your friends see your statistics.';
+
+  @override
+  String get settings_save_error => 'Saving failed. Please try again.';
+
+  @override
+  String get settings_terms => 'Terms of service';
+
+  @override
+  String get settings_privacy => 'Privacy policy';
+
+  @override
+  String get settings_contact => 'Contact';
 
   @override
   String get logoutLabel => 'Log out';
@@ -591,6 +630,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileTab => 'Profile';
 
   @override
+  String get profile_stats => 'Statistics';
+
+  @override
+  String get profile_stats_empty => 'It appears after your first settled ticket.';
+
+  @override
+  String get profile_stats_empty_other => 'No settled tickets yet.';
+
+  @override
+  String get profile_stats_private => 'This profile is private, only friends see the statistics.';
+
+  @override
+  String get profile_stat_settled => 'Settled tickets';
+
+  @override
+  String get profile_stat_won => 'Won';
+
+  @override
+  String get profile_stat_lost => 'Lost';
+
+  @override
+  String get profile_stat_hit_rate => 'Hit rate';
+
+  @override
+  String get profile_stat_net => 'Net result';
+
+  @override
+  String get profile_stat_biggest_win => 'Biggest payout';
+
+  @override
+  String get profile_stat_streak => 'Current winning streak';
+
+  @override
+  String get profile_unavailable => 'This profile is not available';
+
+  @override
+  String get profile_load_error => 'The profile could not be loaded.';
+
+  @override
+  String get profile_avatar_error => 'The avatar could not be saved.';
+
+  @override
   String get guestInfoTitle => 'Guest access info';
 
   @override
@@ -609,13 +690,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeGuestRegisterCta => 'Register';
 
   @override
-  String get homeAuthPlaceholder => 'User stats coming soon.';
+  String get home_guest_intro => 'Bet on real matches with TippCoins, no real money involved. Sign up and start with a bonus.';
+
+  @override
+  String get home_open_tickets => 'Open tickets';
+
+  @override
+  String get home_last_result => 'Latest result';
+
+  @override
+  String get home_today_matches => 'Today\'s matches';
+
+  @override
+  String get home_no_matches_today => 'No more matches today.';
+
+  @override
+  String get home_all_matches => 'All matches';
+
+  @override
+  String get home_block_error => 'This could not be loaded.';
+
+  @override
+  String home_unread_events(int count) {
+    return 'Notifications, $count unread';
+  }
 
   @override
   String get eventsInboxTitle => 'Events';
-
-  @override
-  String get eventsInboxEntry => 'Events inbox';
 
   @override
   String get eventsEmptyTitle => 'No events yet';

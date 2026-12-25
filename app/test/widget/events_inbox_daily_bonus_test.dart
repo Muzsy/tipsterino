@@ -10,6 +10,9 @@ import 'package:tipsterino/src/features/events/domain/user_event.dart';
 import 'package:tipsterino/src/features/events/presentation/screens/events_inbox_screen.dart';
 
 class FakeUserEventsRepository implements UserEventsRepository {
+  @override
+  Future<int> countUnread() async => 0;
+
   FakeUserEventsRepository(this._events);
 
   final List<UserEvent> _events;

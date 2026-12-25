@@ -1,0 +1,7 @@
+/// Public pages of the operator, set at build time with --dart-define. An entry
+/// without an address is not shown in the settings.
+abstract final class AppLinks {
+  static const terms = String.fromEnvironment('TERMS_URL');
+  static const privacy = String.fromEnvironment('PRIVACY_URL');
+  static const contactEmail = String.fromEnvironment('CONTACT_EMAIL');
+}

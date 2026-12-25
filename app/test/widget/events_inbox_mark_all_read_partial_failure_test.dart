@@ -12,6 +12,9 @@ import 'package:tipsterino/src/features/events/data/user_events_repository.dart'
 import 'package:tipsterino/src/features/events/domain/user_event.dart';
 
 class FakeMarkAllReadPartialFailureRepository implements UserEventsRepository {
+  @override
+  Future<int> countUnread() async => 0;
+
   FakeMarkAllReadPartialFailureRepository(this._events, {required this.failureIds});
 
   final List<UserEvent> _events;

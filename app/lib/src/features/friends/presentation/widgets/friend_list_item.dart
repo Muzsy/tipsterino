@@ -14,6 +14,7 @@ class FriendListItem extends StatelessWidget {
     super.key,
     required this.friendship,
     required this.onMessage,
+    required this.onOpenProfile,
     required this.onRemove,
     this.isRemovalInProgress = false,
     this.unreadCount = 0,
@@ -21,6 +22,7 @@ class FriendListItem extends StatelessWidget {
 
   final Friendship friendship;
   final VoidCallback onMessage;
+  final VoidCallback onOpenProfile;
   final VoidCallback onRemove;
   final bool isRemovalInProgress;
   final int unreadCount;
@@ -34,7 +36,9 @@ class FriendListItem extends StatelessWidget {
 
     return Card(
       margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
       child: ListTile(
+        onTap: onOpenProfile,
         leading: ProfileAvatar(profile: friendship.profile),
         title: Text(nickname, style: theme.textTheme.bodyLarge),
         trailing: isRemovalInProgress
