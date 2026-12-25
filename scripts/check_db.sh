@@ -75,4 +75,6 @@ for f in "${SQL_FILES[@]}"; do
   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f"
 done
 
+./scripts/check_db_concurrency.sh
+
 echo "DB contract checks: PASS"

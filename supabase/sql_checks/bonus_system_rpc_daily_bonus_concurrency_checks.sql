@@ -15,7 +15,7 @@ BEGIN
   SELECT pg_get_functiondef('public.grant_daily_bonus_if_eligible()'::regprocedure)
     INTO v_def;
 
-  IF position('pg_try_advisory_xact_lock' in v_def) = 0 THEN
+  IF position('pg_advisory_xact_lock' in v_def) = 0 THEN
     RAISE EXCEPTION 'daily bonus RPC missing advisory lock guard';
   END IF;
 
