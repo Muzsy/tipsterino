@@ -82,15 +82,17 @@ Minimum:
 
 **Fontos:** automata tesztben ne függj élő Supabase környezettől, kivéve ha külön „e2e” suite van.
 
+Az élő Supabase-t igénylő teszt kapjon `@Tags(['live-supabase'])` jelölést, és a klienst a `app/test/support/live_supabase.dart` adja. A `check.sh` ezeket kihagyja, a `ci_db.yml` futtatja a helyi Supabase ellen. Ilyen tesztben ne legyen `TestWidgetsFlutterBinding` (minden HTTP-kérésre 400-at ad) és `Supabase.initialize` (natív plugint igényel).
+
 #### Bonus RPC integracios elvaras (P1)
 
 * A bonus RPC-khez (`grant_signup_bonus_if_eligible`, `grant_daily_bonus_if_eligible`) legyen dedikalt integration suite:
-  * `app/integration_test/bonus_rpc_integration_test.dart`
+  * `app/test/unit/bonus_rpc_integration_test.dart`
 * A suite explicit fedje a `rate_limited` reason branch-et is (legalabb az egyik bonus RPC-n).
 * CI DB gate-ben a sorrend legyen determinisztikus:
   * `supabase db reset --local --no-seed` -> `./scripts/check_db.sh` -> CI auth user provision + sign-in validation
-  * core reason futas: `./scripts/flutter.sh test integration_test/bonus_rpc_integration_test.dart -d linux --plain-name="Signup and daily bonus RPC reasons stay deterministic" --dart-define=BONUS_TEST_EMAIL=... --dart-define=BONUS_TEST_PASSWORD=...`
-  * rate-limit branch futas: `./scripts/flutter.sh test integration_test/bonus_rpc_integration_test.dart -d linux --plain-name="Bonus RPC rate_limited branch stays deterministic" --dart-define=BONUS_RATE_LIMIT_TEST_EMAIL=... --dart-define=BONUS_RATE_LIMIT_TEST_PASSWORD=...`
+  * core reason futas: `./scripts/flutter.sh test test/unit/bonus_rpc_integration_test.dart --plain-name="Signup and daily bonus RPC reasons stay deterministic" --dart-define=BONUS_TEST_EMAIL=... --dart-define=BONUS_TEST_PASSWORD=...`
+  * rate-limit branch futas: `./scripts/flutter.sh test test/unit/bonus_rpc_integration_test.dart --plain-name="Bonus RPC rate_limited branch stays deterministic" --dart-define=BONUS_RATE_LIMIT_TEST_EMAIL=... --dart-define=BONUS_RATE_LIMIT_TEST_PASSWORD=...`
 * A CI workflow referencia: `.github/workflows/ci_db.yml`
 * A rate-limit branch ne a signup email-send limiterre tamaszkodjon; hasznalj CI-ben elore provisionalt dedikalt teszt usert (`BONUS_RATE_LIMIT_TEST_*`).
 * Fizikai Android eszkoz lokalis Supabase futtatasnal hasznalhato override:

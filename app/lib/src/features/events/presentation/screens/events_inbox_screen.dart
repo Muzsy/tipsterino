@@ -191,8 +191,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     if (!mounted) {
       return false;
     }
-    final tickerMode = TickerMode.of(context);
-    if (!tickerMode) {
+    if (!TickerMode.valuesOf(context).enabled) {
       return false;
     }
     final route = ModalRoute.of(context);

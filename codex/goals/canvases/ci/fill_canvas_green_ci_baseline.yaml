@@ -1,0 +1,45 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a két CI-folyamat hibáinak okát, a megoldást és a DoD pontokat.
+    outputs:
+      - "canvases/ci/green_ci_baseline.md"
+
+  - name: "Widget tesztek és analyzer jelzések javítása"
+    description: >
+      Javítsd a chat és friends widget teszteket, az elavult TickerMode hívást, és tedd
+      inaktívvá a chat küldés gombját üres mezőnél.
+    outputs:
+      - "app/test/widgets/chat_screen_test.dart"
+      - "app/test/widgets/friends_screen_test.dart"
+      - "app/lib/src/features/events/presentation/screens/events_inbox_screen.dart"
+      - "app/lib/src/features/chat/presentation/screens/chat_screen.dart"
+
+  - name: "Élő Supabase tesztek leválasztása"
+    description: >
+      Lásd el live-supabase taggel az élő teszteket, adj hozzájuk plugin nélküli klienst,
+      és zárd ki őket a check.sh futásából.
+    outputs:
+      - "app/dart_test.yaml"
+      - "app/test/support/live_supabase.dart"
+      - "app/test/unit/bonus_rpc_integration_test.dart"
+      - "app/test/integration/chat_integration_test.dart"
+      - "scripts/check.sh"
+
+  - name: "CI-folyamatok frissítése"
+    description: >
+      Emeld a GitHub Actions verzióit, futtasd az élő teszteket a ci_db.yml-ben, és
+      igazítsd hozzá a QA dokumentációt.
+    outputs:
+      - ".github/workflows/ci.yml"
+      - ".github/workflows/ci_db.yml"
+      - "docs/qa/db_checks.md"
+      - "docs/qa/testing_guidelines.md"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/ci/green_ci_baseline.md
+    outputs:
+      - "codex/codex_checklist/ci/green_ci_baseline.md"
+      - "codex/reports/ci/green_ci_baseline.md"
+      - "codex/reports/ci/green_ci_baseline.verify.log"

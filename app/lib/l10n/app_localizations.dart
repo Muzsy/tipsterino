@@ -725,12 +725,6 @@ abstract class AppLocalizations {
   /// **'Type a message...'**
   String get chat_message_hint;
 
-  /// No description provided for @chat_send.
-  ///
-  /// In en, this message translates to:
-  /// **'Send'**
-  String get chat_send;
-
   /// No description provided for @chat_empty_state.
   ///
   /// In en, this message translates to:
@@ -748,6 +742,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Message is too long (max 2000 characters).'**
   String get chat_error_too_long;
+
+  /// No description provided for @chat_error_not_friends.
+  ///
+  /// In en, this message translates to:
+  /// **'You can only send messages to your friends.'**
+  String get chat_error_not_friends;
 
   /// No description provided for @chat_error_generic.
   ///

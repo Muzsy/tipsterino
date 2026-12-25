@@ -338,9 +338,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chat_message_hint => 'Type a message...';
 
   @override
-  String get chat_send => 'Send';
-
-  @override
   String get chat_empty_state => 'No messages yet';
 
   @override
@@ -348,6 +345,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chat_error_too_long => 'Message is too long (max 2000 characters).';
+
+  @override
+  String get chat_error_not_friends => 'You can only send messages to your friends.';
 
   @override
   String get chat_error_generic => 'Failed to send message. Please try again.';

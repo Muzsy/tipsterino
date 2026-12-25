@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -31,26 +33,20 @@ Session _buildTestSession(String userId) {
 /// Configurable fake repository for testing chat screen behaviour.
 class FakeChatRepository implements ChatRepository {
   FakeChatRepository({
-    List<ChatMessage> initialMessages = const [],
+    this.initialMessages = const [],
     this.sendError,
-    this.onSend,
-  }) : _messagesController = _StreamController<List<ChatMessage>>.broadcast() {
-    // Emit initial messages then allow external emission via add()
-    if (initialMessages.isNotEmpty) {
-      _messagesController.add(initialMessages);
-    }
-  }
+    this.sendGate,
+  });
 
-  final _StreamController<List<ChatMessage>> _messagesController;
+  final _messagesController = StreamController<List<ChatMessage>>.broadcast();
+  final List<ChatMessage> initialMessages;
   final Object? sendError;
-  final void Function({
-    required String senderId,
-    required String receiverId,
-    required String content,
-  })? onSend;
 
-  final List<_SendCall> _sentMessages = [];
-  List<_SendCall> get sentMessages => List.unmodifiable(_sentMessages);
+  /// When set, [sendMessage] stays in flight until this future completes.
+  final Future<void>? sendGate;
+
+  final List<SendCall> _sentMessages = [];
+  List<SendCall> get sentMessages => List.unmodifiable(_sentMessages);
 
   bool markConversationAsReadCalled = false;
   String? lastCurrentUserId;
@@ -70,8 +66,9 @@ class FakeChatRepository implements ChatRepository {
   Stream<List<ChatMessage>> watchConversation({
     required String currentUserId,
     required String otherUserId,
-  }) {
-    return _messagesController.stream;
+  }) async* {
+    yield initialMessages;
+    yield* _messagesController.stream;
   }
 
   @override
@@ -80,12 +77,8 @@ class FakeChatRepository implements ChatRepository {
     required String receiverId,
     required String content,
   }) async {
-    _sentMessages.add(_SendCall(senderId, receiverId, content));
-    onSend?.call(
-      senderId: senderId,
-      receiverId: receiverId,
-      content: content,
-    );
+    _sentMessages.add(SendCall(senderId, receiverId, content));
+    await sendGate;
     if (sendError != null) throw sendError!;
 
     // Simulate new message appearing in stream
@@ -105,8 +98,8 @@ class FakeChatRepository implements ChatRepository {
   }
 }
 
-class _SendCall {
-  _SendCall(this.senderId, this.receiverId, this.content);
+class SendCall {
+  SendCall(this.senderId, this.receiverId, this.content);
   final String senderId;
   final String receiverId;
   final String content;
@@ -314,13 +307,8 @@ void main() {
     });
 
     testWidgets('send button shows loading indicator while sending', (tester) async {
-      bool sendBlocked = true;
-      final fakeRepo = FakeChatRepository(
-        onSend: ({senderId, receiverId, content}) async {
-          // Block briefly to observe loading state
-          await Future.delayed(const Duration(milliseconds: 200));
-        },
-      );
+      final sendGate = Completer<void>();
+      final fakeRepo = FakeChatRepository(sendGate: sendGate.future);
 
       await tester.pumpWidget(
         _buildChatScreen(friendId: 'friend-123', repository: fakeRepo),
@@ -344,7 +332,8 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
 
       // Wait for send to complete
-      await tester.pumpAndSettle(const Duration(milliseconds: 300));
+      sendGate.complete();
+      await tester.pumpAndSettle();
 
       // Send icon should be back
       expect(find.byIcon(Icons.send), findsOneWidget);
@@ -377,6 +366,29 @@ void main() {
       expect(find.byType(SnackBar), findsOneWidget);
       final loc = await AppLocalizations.delegate.load(const Locale('en'));
       expect(find.text(loc.chat_error_too_long), findsOneWidget);
+    });
+
+    testWidgets('explains that only friends can be messaged', (tester) async {
+      final fakeRepo = FakeChatRepository(
+        sendError: const ChatException('not_friends'),
+      );
+
+      await tester.pumpWidget(
+        _buildChatScreen(friendId: 'friend-123', repository: fakeRepo),
+      );
+      await tester.pumpAndSettle();
+
+      final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
+      router.go('/chat/friend-123');
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField), 'Hello');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.send));
+      await tester.pumpAndSettle();
+
+      final loc = await AppLocalizations.delegate.load(const Locale('en'));
+      expect(find.text(loc.chat_error_not_friends), findsOneWidget);
     });
 
     testWidgets('shows generic error snackbar on unknown exception',

@@ -112,6 +112,7 @@
   "chat_empty_state": "No messages yet",
   "chat_error_empty": "Cannot send an empty message.",
   "chat_error_too_long": "Message is too long (max 2000 characters).",
+  "chat_error_not_friends": "You can only send messages to your friends.",
   "chat_error_generic": "Failed to send message. Please try again.",
   "friends_title": "Friends",
   "friends_search_placeholder": "Search by nickname...",

@@ -1,0 +1,53 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a barátok és a chat jogosultsági szabályait és a DoD pontokat.
+    outputs:
+      - "canvases/friends/friends_chat_permissions_hardening.md"
+
+  - name: "SQL-teszt és migráció"
+    description: >
+      Írd meg a tiltott műveletek SQL-tesztjét, majd a migrációt, amellyel átmegy.
+    outputs:
+      - "supabase/sql_checks/friends_chat_permissions_checks.sql"
+      - "supabase/migrations/20261225120000_friends_chat_permissions_hardening.sql"
+      - "docs/qa/db_checks.md"
+
+  - name: "Repository és felület igazítása"
+    description: >
+      Kezeld a nem barátnak küldött üzenet hibáját és az elutasított kérő állapotát.
+    outputs:
+      - "app/lib/src/features/chat/data/chat_repository.dart"
+      - "app/lib/src/features/chat/domain/chat_exception.dart"
+      - "app/lib/src/features/chat/presentation/screens/chat_screen.dart"
+      - "app/lib/src/features/friends/data/friends_repository.dart"
+      - "app/lib/src/features/friends/domain/friend_search_result.dart"
+      - "app/lib/src/features/friends/presentation/widgets/friend_search_result_item.dart"
+
+  - name: "Lokalizáció"
+    description: >
+      Vedd fel a chat_error_not_friends kulcsot mindkét ARB fájlba, és generáld újra a kódot.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+
+  - name: "Tesztek"
+    description: >
+      Fedd le az új szabályokat unit, widget és élő integrációs teszttel.
+    outputs:
+      - "app/test/integration/chat_integration_test.dart"
+      - "app/test/unit/chat_repository_test.dart"
+      - "app/test/unit/friend_search_result_test.dart"
+      - "app/test/widgets/chat_screen_test.dart"
+      - "app/test/widgets/friend_search_result_item_test.dart"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/friends/friends_chat_permissions_hardening.md
+    outputs:
+      - "codex/codex_checklist/friends/friends_chat_permissions_hardening.md"
+      - "codex/reports/friends/friends_chat_permissions_hardening.md"
+      - "codex/reports/friends/friends_chat_permissions_hardening.verify.log"

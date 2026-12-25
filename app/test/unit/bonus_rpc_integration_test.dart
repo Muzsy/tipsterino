@@ -1,7 +1,12 @@
+@Tags(['live-supabase'])
+library;
+
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../support/live_supabase.dart';
 
 class _BonusCredentials {
   const _BonusCredentials({
@@ -18,33 +23,9 @@ class _BonusCredentials {
 }
 
 void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
-
-  const overrideSupabaseUrl = String.fromEnvironment('IT_SUPABASE_URL');
-  const overrideSupabaseAnonKey = String.fromEnvironment(
-    'IT_SUPABASE_ANON_KEY',
-  );
-  const defaultSupabaseUrl = String.fromEnvironment('SUPABASE_URL');
-  const defaultSupabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
-  final supabaseUrl = overrideSupabaseUrl.isNotEmpty
-      ? overrideSupabaseUrl
-      : defaultSupabaseUrl;
-  final supabaseAnonKey = overrideSupabaseAnonKey.isNotEmpty
-      ? overrideSupabaseAnonKey
-      : defaultSupabaseAnonKey;
-
-  if (supabaseUrl.isEmpty || supabaseAnonKey.isEmpty) {
-    fail(
-      'Missing SUPABASE_URL/SUPABASE_ANON_KEY dart-defines for bonus RPC integration test. '
-      'You can also pass IT_SUPABASE_URL/IT_SUPABASE_ANON_KEY overrides.',
-    );
-  }
-
   late SupabaseClient client;
-  setUpAll(() async {
-    await Supabase.initialize(url: supabaseUrl, anonKey: supabaseAnonKey);
-    client = Supabase.instance.client;
-  });
+  setUpAll(() => client = createLiveSupabaseClient());
+  tearDownAll(() => client.dispose());
 
   test('Signup and daily bonus RPC reasons stay deterministic', () async {
     final credentials = _resolvePrimaryCredentials();

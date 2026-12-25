@@ -64,10 +64,12 @@ class FriendSearchResultItem extends StatelessWidget {
 
   String _statusLabel(AppLocalizations loc) {
     if (result.isFriend) return loc.friends_status_friend;
+    // A rejection is not revealed to the requester.
+    if (result.isRequester && result.status != null) {
+      return loc.friends_status_request_sent;
+    }
     if (result.status == FriendStatus.pending) {
-      return result.isRequester
-          ? loc.friends_status_request_sent
-          : loc.friends_status_request_received;
+      return loc.friends_status_request_received;
     }
     return '';
   }

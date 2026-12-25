@@ -20,16 +20,16 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4.2.2
+        uses: actions/checkout@v6.0.2
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2.21.0
+        uses: subosito/flutter-action@v2.23.0
         with:
           flutter-version: 3.41.5
           cache: true
 
       - name: Setup Supabase CLI
-        uses: supabase/setup-cli@v1.6.0
+        uses: supabase/setup-cli@v2.0.0
         with:
           version: 2.65.5
 
@@ -200,3 +200,6 @@ jobs:
             --plain-name="Bonus RPC rate_limited branch stays deterministic" \
             --dart-define=BONUS_RATE_LIMIT_TEST_EMAIL="${BONUS_RATE_LIMIT_TEST_EMAIL}" \
             --dart-define=BONUS_RATE_LIMIT_TEST_PASSWORD="${BONUS_RATE_LIMIT_TEST_PASSWORD}"
+
+      - name: Run friends and chat integration tests (RLS + realtime)
+        run: ./scripts/flutter.sh test test/integration/chat_integration_test.dart

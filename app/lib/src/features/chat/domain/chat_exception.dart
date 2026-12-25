@@ -18,6 +18,8 @@ class ChatException implements Exception {
         return 'chat_error_empty';
       case 'too_long':
         return 'chat_error_too_long';
+      case 'not_friends':
+        return 'chat_error_not_friends';
       case 'invalid_participants':
         return 'chat_error_generic';
       case 'send_failed':
