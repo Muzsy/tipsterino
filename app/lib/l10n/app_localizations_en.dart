@@ -57,26 +57,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offlineNotice => 'Supabase not configured';
 
   @override
-  String get offlineDescription =>
-      'Define SUPABASE_URL and SUPABASE_ANON_KEY via --dart-define to enable authentication.';
+  String get offlineDescription => 'Define SUPABASE_URL and SUPABASE_ANON_KEY via --dart-define to enable authentication.';
 
   @override
   String get authGenericError => 'Authentication failed';
 
   @override
-  String get auth_error_invalid_credentials =>
-      'Wrong email address or password.';
+  String get auth_error_invalid_credentials => 'Wrong email address or password.';
 
   @override
-  String get auth_error_email_not_confirmed =>
-      'Confirm your email address first, using the message we sent you.';
+  String get auth_error_email_not_confirmed => 'Confirm your email address first, using the message we sent you.';
 
   @override
   String get auth_error_try_later => 'Too many attempts. Try again later.';
 
   @override
-  String get auth_error_connection =>
-      'Could not connect. Check your internet connection and try again.';
+  String get auth_error_connection => 'Could not connect. Check your internet connection and try again.';
 
   @override
   String get auth_password_show => 'Show password';
@@ -91,8 +87,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_forgot_password_title => 'Request a new password';
 
   @override
-  String get auth_forgot_password_body =>
-      'Enter your email address and we will send you a link to set a new password.';
+  String get auth_forgot_password_body => 'Enter your email address and we will send you a link to set a new password.';
 
   @override
   String get auth_forgot_password_send => 'Send link';
@@ -103,15 +98,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get auth_forgot_password_sent =>
-      'If there is an account with this address, we have sent the link. Open it on this phone, it does not work elsewhere.';
+  String get auth_forgot_password_sent => 'If there is an account with this address, we have sent the link. Open it on this phone, it does not work elsewhere.';
 
   @override
   String get auth_reset_password_title => 'New password';
 
   @override
-  String get auth_reset_password_body =>
-      'Choose a new password for your account.';
+  String get auth_reset_password_body => 'Choose a new password for your account.';
 
   @override
   String get auth_reset_password_new_label => 'New password';
@@ -120,20 +113,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_reset_password_save => 'Save password';
 
   @override
-  String get auth_reset_password_saved =>
-      'Your new password is set and you are signed in.';
+  String get auth_reset_password_saved => 'Your new password is set and you are signed in.';
 
   @override
-  String get auth_reset_password_same =>
-      'The new password must differ from the old one.';
+  String get auth_reset_password_same => 'The new password must differ from the old one.';
 
   @override
-  String get auth_reset_password_weak =>
-      'This password is too weak. Choose another one.';
+  String get auth_reset_password_weak => 'This password is too weak. Choose another one.';
 
   @override
-  String get auth_reset_password_link_expired =>
-      'The link has expired or was already used. It may also have been requested on another phone.';
+  String get auth_reset_password_link_expired => 'The link has expired or was already used. It may also have been requested on another phone.';
 
   @override
   String get auth_reset_password_request_new => 'Request a new link';
@@ -145,8 +134,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get common_cancel => 'Cancel';
 
   @override
-  String get registerSuccess =>
-      'Account created! Check your inbox for confirmation.';
+  String get registerSuccess => 'Account created! Check your inbox for confirmation.';
 
   @override
   String get homeTab => 'Home';
@@ -161,24 +149,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delete_account_title => 'Delete account';
 
   @override
-  String get delete_account_intro =>
-      'Deletion is final and cannot be undone. This will happen:';
+  String get delete_account_intro => 'Deletion is final and cannot be undone. This will happen:';
 
   @override
-  String get delete_account_effect_data =>
-      'Your profile, balance, friends and messages are deleted.';
+  String get delete_account_effect_data => 'Your profile, balance, friends and messages are deleted.';
 
   @override
-  String get delete_account_effect_tickets =>
-      'Your open tickets are cancelled and the stakes are not refunded.';
+  String get delete_account_effect_tickets => 'Your open tickets are cancelled and the stakes are not refunded.';
 
   @override
-  String get delete_account_effect_nickname =>
-      'Your nickname becomes free, someone else can register with it.';
+  String get delete_account_effect_nickname => 'Your nickname becomes free, someone else can register with it.';
 
   @override
-  String get delete_account_password =>
-      'Enter your password to delete the account';
+  String get delete_account_password => 'Enter your password to delete the account';
 
   @override
   String get delete_account_confirm_title => 'Delete your account?';
@@ -190,12 +173,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delete_account_confirm => 'Delete for good';
 
   @override
-  String get delete_account_wrong_password =>
-      'Wrong password, the account was not deleted.';
+  String get delete_account_wrong_password => 'Wrong password, the account was not deleted.';
 
   @override
-  String get delete_account_failed =>
-      'Deletion failed. Check your connection and try again.';
+  String get delete_account_failed => 'Deletion failed. Check your connection and try again.';
 
   @override
   String get delete_account_done => 'Your account has been deleted.';
@@ -237,8 +218,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_nickname_label => 'Nickname';
 
   @override
-  String get auth_nickname_help =>
-      '3-20 characters, lowercase letters, numbers, dot, or underscore.';
+  String get auth_nickname_help => '3-20 characters, lowercase letters, numbers, dot, or underscore.';
 
   @override
   String get auth_nickname_too_short => 'Enter at least 3 characters.';
@@ -271,8 +251,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_consent_terms_label => 'I agree to the Terms of Service';
 
   @override
-  String get auth_consent_privacy_label =>
-      'I agree to the Data Processing Policy';
+  String get auth_consent_privacy_label => 'I agree to the Data Processing Policy';
 
   @override
   String get auth_consent_adult_label => 'I am at least 18 years old';
@@ -312,8 +291,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_callback_title => 'Authentication callback';
 
   @override
-  String get auth_callback_processing =>
-      'Processing authentication callback...';
+  String get auth_callback_processing => 'Processing authentication callback...';
 
   @override
   String get auth_callback_success => 'Authentication succeeded!';
@@ -325,8 +303,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_callback_expired => 'The link is invalid or has expired.';
 
   @override
-  String get auth_callback_error_generic =>
-      'Unable to complete authentication. Please try logging in again.';
+  String get auth_callback_error_generic => 'Unable to complete authentication. Please try logging in again.';
 
   @override
   String get auth_callback_resend => 'Resend verification';
@@ -352,8 +329,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get matches_retry => 'Retry';
 
   @override
-  String get matches_load_error =>
-      'The matches could not be loaded. Check your connection and try again.';
+  String get matches_load_error => 'The matches could not be loaded. Check your connection and try again.';
 
   @override
   String get matches_empty => 'There are no matches in the next 7 days.';
@@ -385,8 +361,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get matches_betting_closed => 'Betting closed';
 
   @override
-  String get matches_market_note =>
-      'Results count for regular time only, without extra time and penalties.';
+  String get matches_market_note => 'Results count for regular time only, without extra time and penalties.';
 
   @override
   String bet_slip_summary(int count, String odds) {
@@ -409,8 +384,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bet_slip_title => 'Bet slip';
 
   @override
-  String get bet_slip_empty =>
-      'Your bet slip is empty. Pick odds from the matches.';
+  String get bet_slip_empty => 'Your bet slip is empty. Pick odds from the matches.';
 
   @override
   String get bet_slip_to_matches => 'Open matches';
@@ -424,8 +398,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bet_slip_locked =>
-      'The ticket you sent has to be checked first. Open the bet slip.';
+  String get bet_slip_locked => 'The ticket you sent has to be checked first. Open the bet slip.';
 
   @override
   String get bet_slip_tip_closed => 'Betting has closed for this match.';
@@ -439,12 +412,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bet_slip_closed_notice =>
-      'Remove the closed match to submit the ticket.';
+  String get bet_slip_closed_notice => 'Remove the closed match to submit the ticket.';
 
   @override
-  String get bet_slip_stale_notice =>
-      'Some odds are waiting for an update. Try again later.';
+  String get bet_slip_stale_notice => 'Some odds are waiting for an update. Try again later.';
 
   @override
   String get bet_slip_stake => 'Stake';
@@ -475,15 +446,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bet_slip_checking => 'Checking your ticket…';
 
   @override
-  String get bet_slip_unconfirmed =>
-      'The connection was lost, so we do not know if the ticket was created. Checking will not submit a second one.';
+  String get bet_slip_unconfirmed => 'The connection was lost, so we do not know if the ticket was created. Checking will not submit a second one.';
 
   @override
   String get bet_slip_check_again => 'Check again';
 
   @override
-  String get bet_slip_failed =>
-      'The ticket could not be submitted. Please try again.';
+  String get bet_slip_failed => 'The ticket could not be submitted. Please try again.';
 
   @override
   String get odds_change_title => 'The odds have changed';
@@ -521,8 +490,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tickets_empty_settled => 'You have no settled tickets yet.';
 
   @override
-  String get tickets_load_error =>
-      'Could not load your tickets. Check your connection and try again.';
+  String get tickets_load_error => 'Could not load your tickets. Check your connection and try again.';
 
   @override
   String get tickets_guest_notice => 'Sign in to see your tickets.';
@@ -531,8 +499,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ticket_title => 'Ticket details';
 
   @override
-  String get ticket_load_error =>
-      'Could not load the ticket. Check your connection and try again.';
+  String get ticket_load_error => 'Could not load the ticket. Check your connection and try again.';
 
   @override
   String get ticket_not_found => 'The ticket was not found.';
@@ -627,8 +594,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guestInfoTitle => 'Guest access info';
 
   @override
-  String get guestInfoBody =>
-      'Enjoy a peek at Tipsterino while you decide to log in or register.';
+  String get guestInfoBody => 'Enjoy a peek at Tipsterino while you decide to log in or register.';
 
   @override
   String get guestInfoLoginCta => 'Log in';
@@ -655,8 +621,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventsEmptyTitle => 'No events yet';
 
   @override
-  String get eventsEmptyBody =>
-      'We will show your events here as soon as they arrive.';
+  String get eventsEmptyBody => 'We will show your events here as soon as they arrive.';
 
   @override
   String get eventsFilterAll => 'All';
@@ -715,12 +680,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get daily_bonus_body_disabled => 'Daily bonus is not active.';
 
   @override
-  String get daily_bonus_body_not_verified =>
-      'Verify your email to claim the daily bonus.';
+  String get daily_bonus_body_not_verified => 'Verify your email to claim the daily bonus.';
 
   @override
-  String get daily_bonus_body_profile_incomplete =>
-      'Complete your profile to claim the daily bonus.';
+  String get daily_bonus_body_profile_incomplete => 'Complete your profile to claim the daily bonus.';
 
   @override
   String get daily_bonus_cta_claim => 'Claim';
@@ -734,12 +697,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get daily_bonus_body_not_configured =>
-      'Daily bonus is unavailable (not configured).';
+  String get daily_bonus_body_not_configured => 'Daily bonus is unavailable (not configured).';
 
   @override
-  String get daily_bonus_body_rate_limited =>
-      'Too many claim attempts. Please try again shortly.';
+  String get daily_bonus_body_rate_limited => 'Too many claim attempts. Please try again shortly.';
 
   @override
   String get daily_bonus_body_offline => 'You appear to be offline. Try again.';
@@ -847,12 +808,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chat_error_empty => 'Cannot send an empty message.';
 
   @override
-  String get chat_error_too_long =>
-      'Message is too long (max 2000 characters).';
+  String get chat_error_too_long => 'Message is too long (max 2000 characters).';
 
   @override
-  String get chat_error_not_friends =>
-      'You can only send messages to your friends.';
+  String get chat_error_not_friends => 'You can only send messages to your friends.';
 
   @override
   String get chat_error_generic => 'Failed to send message. Please try again.';
@@ -873,8 +832,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get friends_section_friends => 'Friends';
 
   @override
-  String get friends_empty_state =>
-      'No friends yet. Search for profiles to add friends.';
+  String get friends_empty_state => 'No friends yet. Search for profiles to add friends.';
 
   @override
   String get friends_requests_title => 'Incoming Requests';
@@ -948,12 +906,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get friends_error_already_friends => 'You are already friends.';
 
   @override
-  String get friends_error_request_exists =>
-      'You already sent a request to this user.';
+  String get friends_error_request_exists => 'You already sent a request to this user.';
 
   @override
-  String get friends_error_incoming_exists =>
-      'This user has already sent you a request.';
+  String get friends_error_incoming_exists => 'This user has already sent you a request.';
 
   @override
   String get friends_error_request_missing => 'Request not found.';

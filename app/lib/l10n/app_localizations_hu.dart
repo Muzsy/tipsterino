@@ -57,8 +57,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get offlineNotice => 'A Supabase nincs konfigurálva';
 
   @override
-  String get offlineDescription =>
-      'Állítsd be a SUPABASE_URL és SUPABASE_ANON_KEY define-okat `--dart-define` segítségével az autentikációhoz.';
+  String get offlineDescription => 'Állítsd be a SUPABASE_URL és SUPABASE_ANON_KEY define-okat `--dart-define` segítségével az autentikációhoz.';
 
   @override
   String get authGenericError => 'Hitelesítési hiba';
@@ -67,16 +66,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_error_invalid_credentials => 'Hibás e-mail-cím vagy jelszó.';
 
   @override
-  String get auth_error_email_not_confirmed =>
-      'Előbb erősítsd meg az e-mail-címed a kapott levélben.';
+  String get auth_error_email_not_confirmed => 'Előbb erősítsd meg az e-mail-címed a kapott levélben.';
 
   @override
-  String get auth_error_try_later =>
-      'Túl sok próbálkozás. Próbáld újra később.';
+  String get auth_error_try_later => 'Túl sok próbálkozás. Próbáld újra később.';
 
   @override
-  String get auth_error_connection =>
-      'Nem sikerült kapcsolódni. Ellenőrizd az internetet, és próbáld újra.';
+  String get auth_error_connection => 'Nem sikerült kapcsolódni. Ellenőrizd az internetet, és próbáld újra.';
 
   @override
   String get auth_password_show => 'Jelszó megjelenítése';
@@ -91,8 +87,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_forgot_password_title => 'Új jelszó kérése';
 
   @override
-  String get auth_forgot_password_body =>
-      'Add meg az e-mail-címed, és küldünk egy linket az új jelszó beállításához.';
+  String get auth_forgot_password_body => 'Add meg az e-mail-címed, és küldünk egy linket az új jelszó beállításához.';
 
   @override
   String get auth_forgot_password_send => 'Link küldése';
@@ -103,8 +98,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get auth_forgot_password_sent =>
-      'Ha van fiók ezzel a címmel, elküldtük a linket. Ezen a telefonon nyisd meg, mert máshol nem működik.';
+  String get auth_forgot_password_sent => 'Ha van fiók ezzel a címmel, elküldtük a linket. Ezen a telefonon nyisd meg, mert máshol nem működik.';
 
   @override
   String get auth_reset_password_title => 'Új jelszó';
@@ -119,20 +113,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_reset_password_save => 'Jelszó mentése';
 
   @override
-  String get auth_reset_password_saved =>
-      'Az új jelszavad él, be vagy jelentkezve.';
+  String get auth_reset_password_saved => 'Az új jelszavad él, be vagy jelentkezve.';
 
   @override
-  String get auth_reset_password_same =>
-      'Az új jelszó nem lehet azonos a régivel.';
+  String get auth_reset_password_same => 'Az új jelszó nem lehet azonos a régivel.';
 
   @override
-  String get auth_reset_password_weak =>
-      'Ez a jelszó túl gyenge. Válassz másikat.';
+  String get auth_reset_password_weak => 'Ez a jelszó túl gyenge. Válassz másikat.';
 
   @override
-  String get auth_reset_password_link_expired =>
-      'A link lejárt, vagy már felhasználták. Az is lehet, hogy másik telefonon kérted.';
+  String get auth_reset_password_link_expired => 'A link lejárt, vagy már felhasználták. Az is lehet, hogy másik telefonon kérted.';
 
   @override
   String get auth_reset_password_request_new => 'Új link kérése';
@@ -159,20 +149,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get delete_account_title => 'Fiók törlése';
 
   @override
-  String get delete_account_intro =>
-      'A törlés végleges, nem vonható vissza. Ez történik:';
+  String get delete_account_intro => 'A törlés végleges, nem vonható vissza. Ez történik:';
 
   @override
-  String get delete_account_effect_data =>
-      'Törlődik a profilod, az egyenleged, a barátaid és az üzeneteid.';
+  String get delete_account_effect_data => 'Törlődik a profilod, az egyenleged, a barátaid és az üzeneteid.';
 
   @override
-  String get delete_account_effect_tickets =>
-      'A nyitott szelvényeid megszűnnek, a tét nem jár vissza.';
+  String get delete_account_effect_tickets => 'A nyitott szelvényeid megszűnnek, a tét nem jár vissza.';
 
   @override
-  String get delete_account_effect_nickname =>
-      'A felhasználóneved felszabadul, más is regisztrálhat vele.';
+  String get delete_account_effect_nickname => 'A felhasználóneved felszabadul, más is regisztrálhat vele.';
 
   @override
   String get delete_account_password => 'A törléshez add meg a jelszavad';
@@ -187,12 +173,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get delete_account_confirm => 'Végleges törlés';
 
   @override
-  String get delete_account_wrong_password =>
-      'Hibás jelszó, a fiók nem törlődött.';
+  String get delete_account_wrong_password => 'Hibás jelszó, a fiók nem törlődött.';
 
   @override
-  String get delete_account_failed =>
-      'A törlés nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.';
+  String get delete_account_failed => 'A törlés nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.';
 
   @override
   String get delete_account_done => 'A fiókod törlődött.';
@@ -234,8 +218,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_nickname_label => 'Felhasználónév';
 
   @override
-  String get auth_nickname_help =>
-      '3-20 karakter, kisbetű, szám, pont vagy alulvonás.';
+  String get auth_nickname_help => '3-20 karakter, kisbetű, szám, pont vagy alulvonás.';
 
   @override
   String get auth_nickname_too_short => 'Adj meg legalább 3 karaktert.';
@@ -250,8 +233,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_nickname_unavailable => 'A felhasználónév foglalt';
 
   @override
-  String get auth_nickname_error =>
-      'Nem sikerült ellenőrizni a felhasználónevet';
+  String get auth_nickname_error => 'Nem sikerült ellenőrizni a felhasználónevet';
 
   @override
   String get auth_avatar_label => 'Avatar';
@@ -269,8 +251,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_consent_terms_label => 'Elfogadom az ÁSZF-et';
 
   @override
-  String get auth_consent_privacy_label =>
-      'Elfogadom az Adatkezelési szabályzatot';
+  String get auth_consent_privacy_label => 'Elfogadom az Adatkezelési szabályzatot';
 
   @override
   String get auth_consent_adult_label => 'Elmúltam 18 éves';
@@ -310,8 +291,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_callback_title => 'Hitelesítés visszahívás';
 
   @override
-  String get auth_callback_processing =>
-      'Hitelesítési visszahívás feldolgozása...';
+  String get auth_callback_processing => 'Hitelesítési visszahívás feldolgozása...';
 
   @override
   String get auth_callback_success => 'Hitelesítés sikeres';
@@ -323,8 +303,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_callback_expired => 'A link lejárt vagy érvénytelen.';
 
   @override
-  String get auth_callback_error_generic =>
-      'Nem sikerült befejezni a hitelesítést. Próbáld újra.';
+  String get auth_callback_error_generic => 'Nem sikerült befejezni a hitelesítést. Próbáld újra.';
 
   @override
   String get auth_callback_resend => 'Újraküldés';
@@ -350,8 +329,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get matches_retry => 'Újra';
 
   @override
-  String get matches_load_error =>
-      'Nem sikerült betölteni a meccseket. Ellenőrizd a kapcsolatot, és próbáld újra.';
+  String get matches_load_error => 'Nem sikerült betölteni a meccseket. Ellenőrizd a kapcsolatot, és próbáld újra.';
 
   @override
   String get matches_empty => 'A következő 7 napban nincs meccs.';
@@ -383,8 +361,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get matches_betting_closed => 'Fogadás lezárva';
 
   @override
-  String get matches_market_note =>
-      'Az eredmény a rendes játékidőre szól, hosszabbítás és tizenegyesek nélkül.';
+  String get matches_market_note => 'Az eredmény a rendes játékidőre szól, hosszabbítás és tizenegyesek nélkül.';
 
   @override
   String bet_slip_summary(int count, String odds) {
@@ -407,8 +384,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get bet_slip_title => 'Szelvény';
 
   @override
-  String get bet_slip_empty =>
-      'A szelvény üres. Válassz oddsot a meccsek között.';
+  String get bet_slip_empty => 'A szelvény üres. Válassz oddsot a meccsek között.';
 
   @override
   String get bet_slip_to_matches => 'Meccsek megnyitása';
@@ -422,8 +398,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get bet_slip_locked =>
-      'Előbb ellenőrizzük az elküldött szelvényt. Nyisd meg a szelvényt.';
+  String get bet_slip_locked => 'Előbb ellenőrizzük az elküldött szelvényt. Nyisd meg a szelvényt.';
 
   @override
   String get bet_slip_tip_closed => 'A fogadás lezárult erre a meccsre.';
@@ -437,12 +412,10 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get bet_slip_closed_notice =>
-      'Töröld a lezárt meccset a szelvény leadásához.';
+  String get bet_slip_closed_notice => 'Töröld a lezárt meccset a szelvény leadásához.';
 
   @override
-  String get bet_slip_stale_notice =>
-      'Az egyik odds frissítésre vár. Próbáld újra később.';
+  String get bet_slip_stale_notice => 'Az egyik odds frissítésre vár. Próbáld újra később.';
 
   @override
   String get bet_slip_stake => 'Tét';
@@ -467,22 +440,19 @@ class AppLocalizationsHu extends AppLocalizations {
   String get bet_slip_submit => 'Szelvény leadása';
 
   @override
-  String get bet_slip_login_notice =>
-      'A leadáshoz jelentkezz be. A tippjeid megmaradnak.';
+  String get bet_slip_login_notice => 'A leadáshoz jelentkezz be. A tippjeid megmaradnak.';
 
   @override
   String get bet_slip_checking => 'Ellenőrizzük a szelvényt…';
 
   @override
-  String get bet_slip_unconfirmed =>
-      'Megszakadt a kapcsolat, ezért nem tudjuk, hogy a szelvény létrejött-e. Az ellenőrzés nem ad le második szelvényt.';
+  String get bet_slip_unconfirmed => 'Megszakadt a kapcsolat, ezért nem tudjuk, hogy a szelvény létrejött-e. Az ellenőrzés nem ad le második szelvényt.';
 
   @override
   String get bet_slip_check_again => 'Ellenőrzés újra';
 
   @override
-  String get bet_slip_failed =>
-      'A szelvény leadása nem sikerült. Próbáld újra.';
+  String get bet_slip_failed => 'A szelvény leadása nem sikerült. Próbáld újra.';
 
   @override
   String get odds_change_title => 'Megváltozott az odds';
@@ -520,19 +490,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get tickets_empty_settled => 'Még nincs lezárt szelvényed.';
 
   @override
-  String get tickets_load_error =>
-      'A szelvények betöltése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.';
+  String get tickets_load_error => 'A szelvények betöltése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.';
 
   @override
-  String get tickets_guest_notice =>
-      'Jelentkezz be, hogy lásd a szelvényeidet.';
+  String get tickets_guest_notice => 'Jelentkezz be, hogy lásd a szelvényeidet.';
 
   @override
   String get ticket_title => 'Szelvény részletei';
 
   @override
-  String get ticket_load_error =>
-      'A szelvény betöltése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.';
+  String get ticket_load_error => 'A szelvény betöltése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.';
 
   @override
   String get ticket_not_found => 'A szelvény nem található.';
@@ -621,8 +588,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get guestInfoTitle => 'Vendég információ';
 
   @override
-  String get guestInfoBody =>
-      'Kóstolj bele a Tipsterinóba, mielőtt bejelentkezel vagy regisztrálsz.';
+  String get guestInfoBody => 'Kóstolj bele a Tipsterinóba, mielőtt bejelentkezel vagy regisztrálsz.';
 
   @override
   String get guestInfoLoginCta => 'Bejelentkezés';
@@ -649,8 +615,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get eventsEmptyTitle => 'Még nincs esemény';
 
   @override
-  String get eventsEmptyBody =>
-      'Az események itt jelennek meg, amint történik valami.';
+  String get eventsEmptyBody => 'Az események itt jelennek meg, amint történik valami.';
 
   @override
   String get eventsFilterAll => 'Mind';
@@ -709,12 +674,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get daily_bonus_body_disabled => 'A napi bónusz jelenleg nem aktív.';
 
   @override
-  String get daily_bonus_body_not_verified =>
-      'Email megerősítése szükséges a napi bónusz igényléséhez.';
+  String get daily_bonus_body_not_verified => 'Email megerősítése szükséges a napi bónusz igényléséhez.';
 
   @override
-  String get daily_bonus_body_profile_incomplete =>
-      'Profil kitöltése szükséges a napi bónusz igényléséhez.';
+  String get daily_bonus_body_profile_incomplete => 'Profil kitöltése szükséges a napi bónusz igényléséhez.';
 
   @override
   String get daily_bonus_cta_claim => 'Igénylés';
@@ -728,16 +691,13 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get daily_bonus_body_not_configured =>
-      'A napi bónusz nem elérhető (nincs beállítva).';
+  String get daily_bonus_body_not_configured => 'A napi bónusz nem elérhető (nincs beállítva).';
 
   @override
-  String get daily_bonus_body_rate_limited =>
-      'Túl sok igénylési kísérlet történt. Próbáld újra hamarosan.';
+  String get daily_bonus_body_rate_limited => 'Túl sok igénylési kísérlet történt. Próbáld újra hamarosan.';
 
   @override
-  String get daily_bonus_body_offline =>
-      'Úgy tűnik, nincs internetkapcsolat. Próbáld újra.';
+  String get daily_bonus_body_offline => 'Úgy tűnik, nincs internetkapcsolat. Próbáld újra.';
 
   @override
   String get daily_bonus_cta_retry => 'Újrapróbálás';
@@ -848,8 +808,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get chat_error_not_friends => 'Csak a barátaidnak küldhetsz üzenetet.';
 
   @override
-  String get chat_error_generic =>
-      'Az üzenet küldése sikertelen. Próbáld újra.';
+  String get chat_error_generic => 'Az üzenet küldése sikertelen. Próbáld újra.';
 
   @override
   String get friends_title => 'Barátok';
@@ -867,8 +826,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get friends_section_friends => 'Barátok';
 
   @override
-  String get friends_empty_state =>
-      'Még nincs barátod. Keress profilokat, és adj hozzá barátokat.';
+  String get friends_empty_state => 'Még nincs barátod. Keress profilokat, és adj hozzá barátokat.';
 
   @override
   String get friends_requests_title => 'Bejövő kérések';
@@ -942,12 +900,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get friends_error_already_friends => 'Már barátok vagytok.';
 
   @override
-  String get friends_error_request_exists =>
-      'Már küldtél kérést ennek a felhasználónak.';
+  String get friends_error_request_exists => 'Már küldtél kérést ennek a felhasználónak.';
 
   @override
-  String get friends_error_incoming_exists =>
-      'Ez a felhasználó már küldött neked kérést.';
+  String get friends_error_incoming_exists => 'Ez a felhasználó már küldött neked kérést.';
 
   @override
   String get friends_error_request_missing => 'A kérés nem található.';
