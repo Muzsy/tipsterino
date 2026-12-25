@@ -419,6 +419,11 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String ticket_tip_result(int home, int away) {
+    return 'Végeredmény: $home–$away';
+  }
+
+  @override
   String get ticket_waiting_for_result => 'Eredményre vár';
 
   @override
@@ -509,7 +514,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get eventsFilterCredits => 'Jóváírások';
 
   @override
-  String get eventsFilterChallenges => 'Kihívások';
+  String get eventsFilterTickets => 'Szelvények';
 
   @override
   String get eventsFilterSocial => 'Közösségi';
@@ -590,6 +595,28 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String daily_bonus_body_available_amount(Object amount) {
     return 'Igényeld a mai $amount TippCoint.';
+  }
+
+  @override
+  String get event_ticket_won_title => 'Nyert a szelvényed';
+
+  @override
+  String event_ticket_won_body(String amount) {
+    return 'Nyeremény jóváírva: +$amount TippCoin.';
+  }
+
+  @override
+  String get event_ticket_lost_title => 'Vesztett a szelvényed';
+
+  @override
+  String get event_ticket_lost_body => 'Koppints az eredményekért.';
+
+  @override
+  String get event_ticket_refunded_title => 'Visszajárt a téted';
+
+  @override
+  String event_ticket_refunded_body(String amount) {
+    return 'A szelvény minden tippje érvénytelen lett, ezért visszakaptad a tétet: +$amount TippCoin.';
   }
 
   @override

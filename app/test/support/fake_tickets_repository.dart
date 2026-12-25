@@ -48,6 +48,8 @@ Ticket testTicket(
         outcome: BetOutcome.draw,
         odds: 13.209,
         status: payout == null ? TipStatus.open : TipStatus.voided,
+        homeGoals: payout == null ? null : 1,
+        awayGoals: payout == null ? null : 1,
       ),
     ],
   );

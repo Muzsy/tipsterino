@@ -1,11 +1,12 @@
-// Loads the coming week's matches and 1X2 odds. Started by the "sync-fixtures"
-// cron job; see docs/setup/fixtures_sync.md.
+// Loads the coming week's matches and 1X2 odds, or with {"task": "results"} the
+// results that open tickets wait for. Started by the "sync-fixtures" and
+// "sync-results" cron jobs; see docs/setup/fixtures_sync.md.
 
 import { createClient } from "@supabase/supabase-js";
 
 import { ApiFootballSource, type FixtureSource } from "./api_football.ts";
 import { SampleSource } from "./sample_source.ts";
-import { type FixtureStore, syncFixtures } from "./sync.ts";
+import { type FixtureStore, syncFixtures, syncResults } from "./sync.ts";
 
 function env(name: string): string {
   return Deno.env.get(name)?.trim() ?? "";
@@ -52,6 +53,9 @@ function createStore(): FixtureStore {
       );
       return (rows ?? []).map((row) => row.id);
     },
+    async awaitingResultIds() {
+      return check(await client.rpc("fixtures_awaiting_result")) ?? [];
+    },
     async saveFixtures(rows) {
       check(await client.from("fixtures").upsert(rows));
     },
@@ -85,13 +89,18 @@ Deno.serve(async (request) => {
   }
 
   try {
+    const { task = "fixtures" } = await request.json().catch(() => ({}));
+    if (task !== "fixtures" && task !== "results") {
+      return Response.json({ error: "unknown_task" }, { status: 400 });
+    }
     const now = new Date();
-    const result = await syncFixtures(createSource(now), createStore(), now);
+    const sync = task === "results" ? syncResults : syncFixtures;
+    const result = await sync(createSource(now), createStore(), now);
     if (result.errors.length > 0) {
-      console.error("sync-fixtures finished with errors", result);
+      console.error(`sync-fixtures (${task}) finished with errors`, result);
       return Response.json(result, { status: 502 });
     }
-    console.log("sync-fixtures finished", result);
+    console.log(`sync-fixtures (${task}) finished`, result);
     return Response.json(result);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

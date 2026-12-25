@@ -31,13 +31,18 @@
    - `supabase/sql_checks/coins_ledger_checks.sql`, `supabase/sql_checks/app_settings_checks.sql`
      (clients cannot write, invalid values fail, every balance equals the sum of its movements).
    - `scripts/check_db_concurrency.sh`, called by `check_db.sh`
-     (10 parallel claims, stakes, payouts and ticket submissions; it creates and removes its own data).
+     (10 parallel claims, stakes, payouts, ticket submissions and settlements; it creates and removes its own data).
    Match list coverage:
    - `supabase/sql_checks/fixtures_and_odds_checks.sql`
      (clients cannot reach the tables, the list applies the betting settings, the sync job is scheduled).
    Ticket coverage:
    - `supabase/sql_checks/tickets_checks.sql`
      (forged odds, results and users fail, every refusal keeps the balance, users only see their own tickets).
+   Settlement coverage:
+   - `supabase/sql_checks/ticket_settlement_checks.sql`
+     (every match status, won, lost, partly and fully void tickets; repeats pay once, a failing ticket stops nothing).
+   - `scripts/check_settlement.sh`, run separately, needs the Edge Function with sample data
+     (tickets from submission to payout through the scheduled commands).
    Friends and chat permission coverage:
    - `supabase/sql_checks/friends_chat_permissions_checks.sql`
      (every forbidden `friends`/`messages` operation must fail, realtime publication must contain both tables).
@@ -60,7 +65,7 @@
   - `actions/checkout@v6.0.2`
   - `subosito/flutter-action@v2.23.0` + `flutter-version: 3.41.5`
   - `supabase/setup-cli@v2.0.0` + `version: 2.65.5`
-- Steps: checkout → install Supabase CLI → install `psql` → `supabase start` → `supabase db reset --local --no-seed` → `./scripts/check_db.sh` → `./scripts/sync_fixtures.sh` with sample matches → `live-supabase` tagged Flutter tests (bonus RPCs, friends + chat RLS and realtime, wallet, match list).
+- Steps: checkout → install Supabase CLI → install `psql` → `supabase start` → `supabase db reset --local --no-seed` → `./scripts/check_db.sh` → `./scripts/sync_fixtures.sh` with sample matches → `live-supabase` tagged Flutter tests (bonus RPCs, friends + chat RLS and realtime, wallet, match list) → `./scripts/check_settlement.sh`.
 - On failure, the job stops and surfaces the relevant error (missing CLI, DB port, or SQL errors).
 
 ### CI pin matrix (canonical)

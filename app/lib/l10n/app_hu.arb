@@ -159,6 +159,13 @@
   "@ticket_id": {
     "placeholders": {"id": {"type": "String"}}
   },
+  "ticket_tip_result": "Végeredmény: {home}–{away}",
+  "@ticket_tip_result": {
+    "placeholders": {
+      "home": {"type": "int"},
+      "away": {"type": "int"}
+    }
+  },
   "ticket_waiting_for_result": "Eredményre vár",
   "ticket_starts_in_days": "Kezdésig {days} nap {hours} óra",
   "@ticket_starts_in_days": {
@@ -196,7 +203,7 @@
   "eventsEmptyBody": "Az események itt jelennek meg, amint történik valami.",
   "eventsFilterAll": "Mind",
   "eventsFilterCredits": "Jóváírások",
-  "eventsFilterChallenges": "Kihívások",
+  "eventsFilterTickets": "Szelvények",
   "eventsFilterSocial": "Közösségi",
   "eventsFilterSystem": "Rendszer",
   "eventsMarkAllReadTooltip": "Mindet olvasottként jelöl",
@@ -220,6 +227,22 @@
   "daily_bonus_body_offline": "Úgy tűnik, nincs internetkapcsolat. Próbáld újra.",
   "daily_bonus_cta_retry": "Újrapróbálás",
   "daily_bonus_body_available_amount": "Igényeld a mai {amount} TippCoint.",
+  "event_ticket_won_title": "Nyert a szelvényed",
+  "event_ticket_won_body": "Nyeremény jóváírva: +{amount} TippCoin.",
+  "@event_ticket_won_body": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "event_ticket_lost_title": "Vesztett a szelvényed",
+  "event_ticket_lost_body": "Koppints az eredményekért.",
+  "event_ticket_refunded_title": "Visszajárt a téted",
+  "event_ticket_refunded_body": "A szelvény minden tippje érvénytelen lett, ezért visszakaptad a tétet: +{amount} TippCoin.",
+  "@event_ticket_refunded_body": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
   "event_adjustment_title": "Egyenleg javítása",
   "event_adjustment_body": "{amount} TippCoin. Indoklás: {reason}",
   "wallet_balance_label": "Egyenleg",

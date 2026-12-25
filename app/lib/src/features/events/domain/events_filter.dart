@@ -1,12 +1,6 @@
 import 'package:tipsterino/src/features/events/domain/user_event.dart';
 
-enum EventsFilter {
-  all,
-  credits,
-  social,
-  challenges,
-  system,
-}
+enum EventsFilter { all, credits, tickets, social, system }
 
 extension EventsFilterMatch on EventsFilter {
   bool matches(UserEvent event) {
@@ -16,8 +10,9 @@ extension EventsFilterMatch on EventsFilter {
       case EventsFilter.credits:
         return event.type == 'tippcoin_credit' ||
             event.type == 'tippcoin_debit';
+      case EventsFilter.tickets:
+        return event.isTicketSettled;
       case EventsFilter.social:
-      case EventsFilter.challenges:
       case EventsFilter.system:
         return false;
     }

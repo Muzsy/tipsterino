@@ -109,6 +109,7 @@ class _TipTile extends StatelessWidget {
     final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final TicketTip(:homeGoals, :awayGoals) = tip;
     final isWaiting =
         tip.status == TipStatus.open && !now.isBefore(tip.kickoffAt);
 
@@ -119,6 +120,8 @@ class _TipTile extends StatelessWidget {
         [
           '${tip.leagueName} · ${loc.dateTime(tip.kickoffAt)}',
           loc.bet_pick_choice(loc.outcome(tip.outcome)),
+          if (homeGoals != null && awayGoals != null)
+            loc.ticket_tip_result(homeGoals, awayGoals),
         ].join('\n'),
       ),
       trailing: Column(

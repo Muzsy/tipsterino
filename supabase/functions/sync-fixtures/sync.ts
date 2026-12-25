@@ -18,6 +18,8 @@ export interface FixtureStore {
   enabledLeagueIds(): Promise<number[]>;
   /** Not started matches stored with a kickoff in [from, to). */
   openFixtureIds(from: Date, to: Date): Promise<number[]>;
+  /** Matches whose result an open tip is waiting for. */
+  awaitingResultIds(): Promise<number[]>;
   saveFixtures(rows: FixtureRow[]): Promise<void>;
   saveOdds(rows: OddsRow[]): Promise<void>;
 }
@@ -106,4 +108,37 @@ export async function syncFixtures(
   if (odds.size > 0) await store.saveOdds([...odds.values()]);
 
   return { fixtures: fixtures.size, odds: odds.size, errors };
+}
+
+/**
+ * Refreshes the matches that open tips are waiting for. The database settles
+ * the tickets from the stored rows on its own schedule.
+ */
+export async function syncResults(
+  source: FixtureSource,
+  store: FixtureStore,
+  now: Date,
+): Promise<{ fixtures: number; errors: string[] }> {
+  const errors: string[] = [];
+  let fixtures = 0;
+  const ids = await store.awaitingResultIds();
+  for (let i = 0; i < ids.length; i += MAX_IDS_PER_CALL) {
+    const wanted = ids.slice(i, i + MAX_IDS_PER_CALL);
+    try {
+      const rows = (await source.fixturesById(wanted))
+        .map((item) => toFixtureRow(item, now))
+        .filter((row) => row !== null);
+      if (rows.length > 0) await store.saveFixtures(rows);
+      fixtures += rows.length;
+
+      const received = new Set(rows.map((row) => row.id));
+      const missing = wanted.filter((id) => !received.has(id));
+      if (missing.length > 0) {
+        errors.push(`No usable data for matches ${missing.join(", ")}`);
+      }
+    } catch (error) {
+      errors.push(error instanceof Error ? error.message : String(error));
+    }
+  }
+  return { fixtures, errors };
 }
