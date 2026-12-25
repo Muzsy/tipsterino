@@ -1,0 +1,38 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a célt és a DoD pontokat.
+    outputs:
+      - "canvases/beta/legal_pages.md"
+
+  - name: "Oldalak és építő szkript"
+    description: >
+      A canvas szerint.
+    outputs:
+      - ".gitignore"
+      - "scripts/build_site.py"
+      - "site/layout.html"
+      - "site/operator.example.json"
+      - "site/pages/adatkezeles.html"
+      - "site/pages/aszf.html"
+      - "site/pages/fioktorles.html"
+      - "site/pages/index.html"
+      - "site/style.css"
+
+  - name: "Dokumentáció"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "AGENTS.md"
+      - "README.md"
+      - "docs/core_logic/account_deletion.md"
+      - "docs/setup/beta_release.md"
+      - "docs/setup/website.md"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/beta/legal_pages.md
+    outputs:
+      - "codex/codex_checklist/beta/legal_pages.md"
+      - "codex/reports/beta/legal_pages.md"
+      - "codex/reports/beta/legal_pages.verify.log"

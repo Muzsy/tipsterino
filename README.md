@@ -6,6 +6,7 @@ Struktúra:
 - `canvases/` + `codex/` – Codex workflow (canvases + goals + reports)
 - `docs/` – canonical fejlesztői dokumentáció (single source of truth)
 - `documents/` – deprecated/archív dokumentumok és átirányító stubok
+- `site/` – a tipsterino.hu jogi oldalai (`docs/setup/website.md`)
 - `scripts/` – bootstrap + wrapper script-ek
 - `tool/` – segédprogramok/validátorok (ha lesz)
 

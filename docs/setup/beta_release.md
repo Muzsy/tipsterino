@@ -23,7 +23,7 @@ keyPassword=...
 A `storeFile` útvonala az `app/android` mappához képest értendő.
 
 ## 3. Két Supabase-projekt
-Egy teszt (`staging`) és egy éles (`production`) projekt kell, külön kulcsokkal. Mindkettőnél:
+Egy teszt (`staging`) és egy éles (`production`) projekt kell, külön kulcsokkal. Mindkettő **európai uniós régióban** készüljön, mert az adatkezelési tájékoztató ezt ígéri. Mindkettőnél:
 
 1. `supabase link --project-ref <azonosító>`, majd `supabase db push`.
 2. `supabase functions deploy sync-fixtures`, utána a titkok a `docs/setup/fixtures_sync.md` táblázata szerint. Távoli projektbe Pro API-Football-kulcs kell.
@@ -31,10 +31,12 @@ Egy teszt (`staging`) és egy éles (`production`) projekt kell, külön kulcsok
 4. Authentication, Email: a megerősítés bekapcsolva, legalább 8 karakteres jelszó.
 5. **Saját SMTP.** A beépített levelezés csak a Supabase-szervezet tagjainak küld, óránként 2 levelet ([forrás](https://supabase.com/docs/guides/auth/auth-smtp)). Enélkül a tesztelők nem tudnak regisztrálni.
 
+6. Authentication, Audit Logs: a „Write audit logs to the database” kikapcsolva. Különben a napló a fiók törlése után is az adatbázisban marad ([leírás](https://supabase.com/docs/guides/auth/audit-logs)).
+
 A teszt- és az éles projekt `service_role` kulcsa sehol sem kell a buildhez.
 
 ## 4. Hibajelentés
-Az app a Sentryt használja. A `SENTRY_DSN` titok nélkül kikapcsolva marad, és semmit sem küld. Elküldött adat: a hiba, a hívási lánc, az eszköz típusa és az app verziója. A felhasználó adatait és a naplósorokat nem csatolja, a kapcsolati hibákat kihagyja. A szerver hibaüzenete ritkán tartalmazhat beírt értéket. A Sentry projektjében kapcsold ki az IP-cím tárolását (Security & Privacy). A használatát az adatkezelési szabályzatban és a Google Play adatbiztonsági űrlapján is fel kell tüntetni.
+Az app a Sentryt használja. A Sentry-szervezet az EU-ban tárolja az adatokat; ezt a létrehozásakor kell kiválasztani. A `SENTRY_DSN` titok nélkül kikapcsolva marad, és semmit sem küld. Elküldött adat: a hiba, a hívási lánc, az eszköz típusa és az app verziója. A felhasználó adatait és a naplósorokat nem csatolja, a kapcsolati hibákat kihagyja. A szerver hibaüzenete ritkán tartalmazhat beírt értéket. A Sentry projektjében kapcsold ki az IP-cím tárolását (Security & Privacy). A használatát az adatkezelési szabályzatban és a Google Play adatbiztonsági űrlapján is fel kell tüntetni.
 
 ## 5. GitHub-beállítások
 Settings, Environments: `staging` és `production`. Mindkettőben:
@@ -45,6 +47,8 @@ Settings, Environments: `staging` és `production`. Mindkettőben:
 | Secret | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` | igen |
 | Secret | `SENTRY_DSN` | nem |
 | Variable | `TERMS_URL`, `PRIVACY_URL`, `CONTACT_EMAIL` | az áruházhoz igen |
+
+A `TERMS_URL` értéke `https://tipsterino.hu/aszf/`, a `PRIVACY_URL` értéke `https://tipsterino.hu/adatkezeles/`. Az oldalakról: `docs/setup/website.md`.
 
 A csomag az Actions, „Android release”, Run workflow gombbal készül, és a futás oldaláról tölthető le.
 

@@ -1,0 +1,39 @@
+# A tipsterino.hu jogi oldalai
+
+| Oldal | Forrás | Cím |
+| --- | --- | --- |
+| Kezdőlap, impresszum | `site/pages/index.html` | `/` |
+| ÁSZF | `site/pages/aszf.html` | `/aszf/` |
+| Adatkezelési tájékoztató | `site/pages/adatkezeles.html` | `/adatkezeles/` |
+| Fióktörlés | `site/pages/fioktorles.html` | `/fioktorles/` |
+
+## Az üzemeltető adatai
+A repó nyilvános, ezért az üzemeltető neve, címe és e-mail-címe nincs benne. Másold le a `site/operator.example.json` fájlt `site/operator.json` néven (gitignore-ban van), és töltsd ki:
+
+| Kulcs | Tartalom |
+| --- | --- |
+| `OPERATOR_NAME`, `OPERATOR_ADDRESS`, `CONTACT_EMAIL` | az üzemeltető adatai |
+| `OPERATOR_REGISTRATION` | nyilvántartási szám, adószám; üresen a sor kimarad |
+| `EMAIL_PROVIDER` | a megerősítő leveleket küldő (SMTP) szolgáltató cégneve és országa |
+| `HOSTING_PROVIDER` | a weboldal tárhelyszolgáltatójának neve, címe, elérhetősége és országa |
+| `EFFECTIVE_DATE` | a hatálybalépés napja, például `2027. január 15.` |
+
+## Elkészítés
+```bash
+./scripts/build_site.py --preview   # build/site-preview, a hiányzó adat kiemelve
+./scripts/build_site.py             # build/site, hiányzó adatnál hibával leáll
+```
+A `build/site` tartalma bármilyen statikus tárhelyre feltölthető, a domain gyökerébe. A címeknek HTTPS-en, bejelentkezés nélkül kell megnyílniuk.
+
+## Amit a szövegek ígérnek
+Ha ezek közül valami változik, a szöveget is módosítani kell:
+
+- **Törlési kérelem e-mailben:** egy hónapon belül. A regisztrált címre küldött megerősítés után a Supabase kezelőfelületén, Authentication, Users alatt kell törölni a felhasználót; a többi adata ezzel együtt törlődik.
+- **Jelentések:** lehetőleg 24 órán belül. **Panaszok:** 30 napon belül.
+- **Levelezés:** az ügy lezárása után 1 évvel törlendő.
+- **Mentések:** legfeljebb 30 napig. **Naplók:** legfeljebb 1 évig. **Hibajelentések:** legfeljebb 90 napig.
+- **Supabase és Sentry:** az adatok az EU-ban vannak, és a Supabase belépési naplója nem kerül az adatbázisba (`docs/setup/beta_release.md`).
+- **Változás:** a lényeges módosításról és az egyenlegek nullázásáról 15 nappal előbb értesítés megy.
+- **Postafiók:** a kapcsolati cím Gmail-fiók.
+
+Új adat gyűjtésekor, új szolgáltatónál, valamint a ranglista és a fórum megjelenésekor az adatkezelési tájékoztatót és az ÁSZF-et is frissíteni kell. Módosításkor új `EFFECTIVE_DATE` kell.
