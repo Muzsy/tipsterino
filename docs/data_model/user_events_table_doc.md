@@ -50,6 +50,7 @@ A `user_events` nem publikus. Anon felhasználó nem férhet hozzá.
 
 **Kötelező értékek (MVP-ben használt):**
 - `tippcoin_credit` (jóváírás)
+- `ticket_settled` (lezárt szelvény): `code` = `won`, `lost` vagy `refunded`, `amount` = a jóváírt összeg, `payload.ticket_id` = a szelvény. Szelvényenként egy, külön jóváírás-esemény nem készül.
 
 **Későbbi bővítéshez tervezett értékek (név konvenció):**
 - `tippcoin_debit`

@@ -101,4 +101,16 @@ expect "tickets, stakes and balance" \
           FROM public.user_stats s WHERE s.user_id = '$USER_ID'")" \
   "7/7/0"
 
+echo "Parallel check: 7 winning tickets settled by 10 runs"
+sql "UPDATE public.fixtures SET status = 'FT', home_goals = 1, away_goals = 0,
+       kickoff_at = now() - interval '3 hours', synced_at = now() WHERE id = $FIXTURE_ID"
+parallel "SELECT public.settle_tickets()" >/dev/null
+expect "payouts, notifications and balance" \
+  "$(sql "SELECT (SELECT count(*) FROM public.coins_ledger l JOIN public.tickets t ON l.reference_id = t.id::text
+                   WHERE l.user_id = s.user_id AND l.type = 'payout' AND l.amount = 20) || '/' ||
+                 (SELECT count(*) FROM public.user_events
+                   WHERE user_id = s.user_id AND type = 'ticket_settled') || '/' || s.tippcoins
+          FROM public.user_stats s WHERE s.user_id = '$USER_ID'")" \
+  "7/7/140"
+
 echo "Parallel checks: PASS"

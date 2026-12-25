@@ -4,6 +4,7 @@ export interface ApiFixture {
   fixture: { id: number; date: string; status: { short: string } };
   league: { id: number; season: number };
   teams: { home: { name: string }; away: { name: string } };
+  score: { fulltime: { home: number | null; away: number | null } };
 }
 
 export interface ApiOdds {
@@ -33,6 +34,8 @@ export const BOOKMAKER_ID = 7;
 export const MATCH_WINNER_BET_ID = 1;
 /** The API accepts at most this many ids in one call. */
 export const MAX_IDS_PER_CALL = 20;
+/** Over on the pitch: in regular time, in extra time, on penalties. */
+const FINISHED_STATUSES = ["FT", "AET", "PEN"];
 
 const BASE_URL = "https://v3.football.api-sports.io";
 const TIMEOUT_MS = 10_000;
@@ -130,6 +133,9 @@ export interface FixtureRow {
   status: string;
   home_team: string;
   away_team: string;
+  /** Result of regular time; null until the match is over. */
+  home_goals: number | null;
+  away_goals: number | null;
   synced_at: string;
 }
 
@@ -141,6 +147,10 @@ export interface OddsRow {
   away: number;
   updated_at: string;
   synced_at: string;
+}
+
+function isGoalCount(value: unknown): value is number {
+  return Number.isInteger(value) && value as number >= 0;
 }
 
 /** Returns null for an incomplete item, so that one bad match cannot stop the rest. */
@@ -157,6 +167,10 @@ export function toFixtureRow(item: ApiFixture, now: Date): FixtureRow | null {
   ) {
     return null;
   }
+  // "goals" would include extra time, "fulltime" is the score after 90 minutes.
+  const { home: homeGoals, away: awayGoals } = item.score?.fulltime ?? {};
+  const hasResult = FINISHED_STATUSES.includes(status) &&
+    isGoalCount(homeGoals) && isGoalCount(awayGoals);
   return {
     id,
     league_id: item.league.id,
@@ -165,6 +179,8 @@ export function toFixtureRow(item: ApiFixture, now: Date): FixtureRow | null {
     status,
     home_team: home,
     away_team: away,
+    home_goals: hasResult ? homeGoals : null,
+    away_goals: hasResult ? awayGoals : null,
     synced_at: now.toISOString(),
   };
 }

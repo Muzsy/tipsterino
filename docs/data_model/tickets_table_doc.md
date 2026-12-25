@@ -11,7 +11,7 @@ A leadott szelvények és tippjeik. Kliens egyik táblát sem éri el közvetlen
 
 - **Szelvény állapota:** `open`, `won`, `lost`, `refunded`. Nyitott szelvénynek nincs `payout` és `settled_at` értéke, a többinek kötelező.
 - **Tipp állapota:** `open`, `won`, `lost`, `void`.
-- **Jogosultság:** `anon` és `authenticated` semmit, `service_role` csak olvas. Az állapotot az elszámolás (5. szakasz) adatbázis-függvénye írja majd.
+- **Jogosultság:** `anon` és `authenticated` semmit, `service_role` csak olvas. Az állapotot csak a `settle_tickets()` írja (`docs/core_logic/ticket_settlement.md`).
 
 ### `submit_ticket(p_request_id, p_stake, p_tips)`
 `p_tips`: `[{"fixture_id": 1, "outcome": "home", "odds": 1.85}]`. Az `odds` az, amit a felhasználó látott; a szerver csak összeveti a sajátjával.
@@ -34,6 +34,8 @@ Válasz: `{"status": "accepted", "ticket": {…}}` vagy `{"status": "rejected", 
 ### Olvasás
 - `list_tickets(p_settled, p_limit, p_after_at, p_after_id)`: a saját szelvények. A nyitottak a legközelebbi kezdés, a lezártak a lezárás ideje szerint. A következő oldal az utolsó szelvény rendezési idejétől és azonosítójától folytatódik.
 - `get_ticket(p_ticket_id)`: egy saját szelvény, másé esetén `null`.
+- Az érvénytelen tipp 1,00-s oddsszal számít, ezért a `total_odds` és a `potential_payout` ilyenkor kisebb a táblában tárolt, leadáskori értéknél.
+- A tippeknél a `home_goals` és `away_goals` a rendes játékidő eredménye, a meccs végéig `null`.
 
 ## 🧪 Tesztállapot
 - `supabase/sql_checks/tickets_checks.sql`
@@ -41,6 +43,7 @@ Válasz: `{"status": "accepted", "ticket": {…}}` vagy `{"status": "rejected", 
 - `app/test/integration/tickets_integration_test.dart` (élő Supabase)
 
 ## 📎 Kapcsolódások
+- `docs/core_logic/ticket_settlement.md`
 - `docs/data_model/coins_ledger_table_doc.md`
 - `docs/data_model/fixtures_and_odds_table_doc.md`
 - `docs/data_model/app_settings_table_doc.md`

@@ -66,6 +66,16 @@ export class SampleSource implements FixtureSource {
     );
   }
 
+  /** Some matches end unusually, so every way of settling can be tried. */
+  private status(kickoff: number, seed: number): string {
+    const elapsed = this.now.getTime() - kickoff;
+    if (elapsed < 0) return "NS";
+    if (seed % 10 === 1) return "PST";
+    if (seed % 10 === 2) return "CANC";
+    if (elapsed < 2 * HOUR_MS) return "2H";
+    return seed % 10 === 3 ? "AET" : "FT";
+  }
+
   private match(
     day: number,
     leagueId: number,
@@ -81,11 +91,22 @@ export class SampleSource implements FixtureSource {
     const home = teams[slot * 3 + day % 3];
     const away = teams[slot * 3 + (day + 1) % 3];
 
+    const status = this.status(kickoff, seed);
+    const isOver = status === "FT" || status === "AET";
+    // A match reaches extra time only from a draw.
+    const homeGoals = seed % 4;
+    const awayGoals = status === "AET" ? homeGoals : seed % 3;
     const fixture: ApiFixture = {
       fixture: {
         id,
         date: new Date(kickoff).toISOString(),
-        status: { short: kickoff > this.now.getTime() ? "NS" : "FT" },
+        status: { short: status },
+      },
+      score: {
+        fulltime: {
+          home: isOver ? homeGoals : null,
+          away: isOver ? awayGoals : null,
+        },
       },
       league: { id: leagueId, season: 2026 },
       teams: { home: { name: home }, away: { name: away } },

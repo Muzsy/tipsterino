@@ -4,12 +4,12 @@
 A dokumentum összefoglalja az Events Inbox képernyő UX finomításait, a filter sávtól a mark-all-read és polling guard logikáig. A `user_events` tábla (típus és `read_at` szerződés) hátterét a `docs/data_model/user_events_table_doc.md` tárolja, itt az app-oldali komponensek viselkedését írjuk le.
 
 ## UI elemek
-- **Filter bar:** `SegmentedButton` jeleníti meg az `EventsFilter`-et (All / Credits / Social / Challenges / System) az `AppLocalizations` kulcsaira támaszkodva; a kiválasztott szegmens szűri a listát a megfelelő logika szerint.
+- **Filter bar:** `SegmentedButton` jeleníti meg az `EventsFilter`-et (All / Credits / Tickets / Social / System) az `AppLocalizations` kulcsaira támaszkodva; a kiválasztott szegmens szűri a listát a megfelelő logika szerint.
 - **Mark all read gomb:** `AppBar`-ban lévő `IconButton` (tooltip: `eventsMarkAllReadTooltip`), csak akkor aktív, ha van az aktuális filter alatti olvasatlan elem, és nem fut a `markAllRead` művelet (`isMarkingAllRead`).
-- **Empty state + load-more:** ha a `state.items` teljesen üres, akkor az `eventsEmptyTitle` + `eventsEmptyBody` jelennek meg a képernyőn; ha viszont csak a kiválasztott filter miatt nincs elem (pl. social/challenges/system), akkor csak az `eventsEmptyBody` látszik a listában. Görgetésnél, ha `extentAfter < 300` és a `userEventsProvider` nincs blokkolva (`isLoading`, `isLoadingMore`, `isMarkingAllRead`, `!hasMore`), akkor indul `loadMore`.
+- **Empty state + load-more:** ha a `state.items` teljesen üres, akkor az `eventsEmptyTitle` + `eventsEmptyBody` jelennek meg a képernyőn; ha viszont csak a kiválasztott filter miatt nincs elem (pl. social/system), akkor csak az `eventsEmptyBody` látszik a listában. Görgetésnél, ha `extentAfter < 300` és a `userEventsProvider` nincs blokkolva (`isLoading`, `isLoadingMore`, `isMarkingAllRead`, `!hasMore`), akkor indul `loadMore`.
 
 ## Filter logika
-A `EventsFilter` enum (`all`, `credits`, `social`, `challenges`, `system`) a `matches` kiterjesztéssel dönt az események láthatóságáról. Egyelőre csak a `credits` ág (`tippcoin_credit` és `tippcoin_debit`) ad vissza `true`, a `social`, `challenges` és `system` filterek explicit `false` visszatéréssel 0 elemet szolgáltatnak (előre létrehozott, még nem bekötött szűrők). Az `all` minden eseményt enged.
+A `EventsFilter` enum (`all`, `credits`, `tickets`, `social`, `system`) a `matches` kiterjesztéssel dönt az események láthatóságáról. A `credits` a `tippcoin_credit` és `tippcoin_debit`, a `tickets` a `ticket_settled` típust engedi át, utóbbira koppintva a szelvény nyílik meg. A `social` és `system` filterek explicit `false` visszatéréssel 0 elemet szolgáltatnak (előre létrehozott, még nem bekötött szűrők). Az `all` minden eseményt enged.
 
 ## Mark all read
 A gomb csak az éppen aktív filterrel szűrt, olvasatlan eseményekre hat. A `UserEventsNotifier.markAllRead()` optimista módon beállítja minden célelem `readAt` mezőjét, majd sorban hívja a `UserEventsRepository.markRead()` metódust. Ha bármelyik API hívás sikertelen, az érintett eseményből visszaállítjuk az `readAt`-ot (partial rollback); végül a `isMarkingAllRead` flag false-ra vált. A felhasználó sikeres/hibás összegzését snack bar mutatja (`eventsMarkAllReadSuccess` / `eventsMarkAllReadPartial`).
@@ -41,7 +41,7 @@ Az állapotokról a kódban `loadInitial()`, `loadMore()` és `markAllRead()` go
 - `app/test/widget/events_inbox_data_flow_test.dart`: initial load és refresh indicator teszt a signup bonus-szal.
 
 ## Lokalizációs kulcsok
-- `eventsFilterAll`, `eventsFilterCredits`, `eventsFilterSocial`, `eventsFilterChallenges`, `eventsFilterSystem` (filter bar szövegek).
+- `eventsFilterAll`, `eventsFilterCredits`, `eventsFilterTickets`, `eventsFilterSocial`, `eventsFilterSystem` (filter bar szövegek).
 - `eventsMarkAllReadTooltip`, `eventsMarkAllReadSuccess`, `eventsMarkAllReadPartial` (mark-all-read gomb, success/partial snack bar).
 - `eventsEmptyTitle`, `eventsEmptyBody` (üres lista kommunikációja).
 - `eventSignupBonusTitle`, `eventDailyBonusTitle`, `eventDailyBonusBody` (tesztekben is ellenőrzött szövegek).
