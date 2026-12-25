@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -7,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'src/app/app.dart';
 import 'src/core/clients/supabase_provider.dart';
+import 'src/core/errors/error_reporting.dart';
 import 'src/core/settings/display_settings.dart';
 
 const _supabaseUrlDefine = String.fromEnvironment('SUPABASE_URL');
@@ -14,16 +14,10 @@ const _supabaseAnonKeyDefine = String.fromEnvironment('SUPABASE_ANON_KEY');
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  _setupGlobalErrorHandling();
-
-  runZonedGuarded<void>(
-    () {
-      _bootstrapApp();
-    },
-    (error, stack) {
-      _handleGlobalError(error, stack);
-    },
-  );
+  PlatformDispatcher.instance.onError = _handleUncaughtError;
+  // Keeps the handler above and calls it after reporting.
+  await startErrorReporting();
+  await _bootstrapApp();
 }
 
 Future<void> _bootstrapApp() async {
@@ -67,6 +61,7 @@ Future<void> _bootstrapApp() async {
 
   runApp(
     ProviderScope(
+      observers: const [ErrorReportingObserver()],
       overrides: [
         supabaseConfigProvider.overrideWithValue(supabaseConfig),
         initialDisplaySettingsProvider.overrideWithValue(displaySettings),
@@ -76,35 +71,9 @@ Future<void> _bootstrapApp() async {
   );
 }
 
-void _setupGlobalErrorHandling() {
-  PlatformDispatcher.instance.onError = (error, stack) {
-    if (_isDeepLinkAuthException(error)) {
-      debugPrint('Handled deep link AuthException: $error');
-      return true;
-    }
-    return false;
-  };
-}
-
-void _handleGlobalError(Object error, StackTrace stack) {
-  if (_isDeepLinkAuthException(error)) {
-    debugPrint('Handled deep link AuthException in zone: $error');
-    return;
-  }
-  Zone.root.handleUncaughtError(error, stack);
-}
-
-bool _isDeepLinkAuthException(Object error) {
-  if (error is AuthException) {
-    final message = error.message.toLowerCase();
-    final code = error.code?.toLowerCase();
-    final statusCode = error.statusCode;
-
-    return message.contains('expired') ||
-        message.contains('invalid') ||
-        message.contains('access_denied') ||
-        code == 'access_denied' ||
-        statusCode == '403';
-  }
-  return false;
+/// Returns whether the error is dealt with.
+bool _handleUncaughtError(Object error, StackTrace stack) {
+  if (!isExpiredLinkError(error)) return false;
+  debugPrint('Handled deep link AuthException: $error');
+  return true;
 }

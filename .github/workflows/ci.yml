@@ -47,3 +47,29 @@ jobs:
 
       - name: Check Edge Functions
         run: ./scripts/check_functions.sh
+
+  android_build:
+    name: Android release build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2.23.0
+        with:
+          flutter-version: 3.41.5
+          cache: true
+
+      # Signed with the debug key and without a server address: it only proves
+      # that the release build works.
+      - name: Build
+        run: ./scripts/flutter.sh build apk --release --target-platform android-arm64
+
+      - name: Check permissions of the package
+        run: |
+          aapt="$(ls "$ANDROID_HOME"/build-tools/*/aapt | sort -V | tail -1)"
+          "$aapt" dump permissions app/build/app/outputs/flutter-apk/app-release.apk | tee permissions.txt
+          grep -q "android.permission.INTERNET" permissions.txt

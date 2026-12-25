@@ -1,0 +1,92 @@
+name: Android release
+
+# Builds the signed package for the store. Uploading it is a manual step.
+# Setup: docs/setup/beta_release.md
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Which Supabase project the app talks to
+        type: choice
+        options: [staging, production]
+        default: staging
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Signed app bundle (${{ inputs.environment }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: ${{ inputs.environment }}
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+
+      - name: Check settings
+        run: |
+          missing=0
+          for name in SUPABASE_URL SUPABASE_ANON_KEY ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing secret: $name"
+              missing=1
+            fi
+          done
+          if grep -q 'applicationId = "com.yourorg' app/android/app/build.gradle.kts; then
+            echo "::error::The application id is still the placeholder. It cannot be changed after the first upload."
+            missing=1
+          fi
+          exit "$missing"
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2.23.0
+        with:
+          flutter-version: 3.41.5
+          cache: true
+
+      - name: Write signing key
+        run: |
+          umask 077
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > app/android/upload.jks
+          {
+            echo "storeFile=upload.jks"
+            echo "storePassword=$ANDROID_KEYSTORE_PASSWORD"
+            echo "keyAlias=$ANDROID_KEY_ALIAS"
+            echo "keyPassword=$ANDROID_KEYSTORE_PASSWORD"
+          } > app/android/key.properties
+
+      # The store wants a higher build number for every upload.
+      - name: Build
+        env:
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          TERMS_URL: ${{ vars.TERMS_URL }}
+          PRIVACY_URL: ${{ vars.PRIVACY_URL }}
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+        run: |
+          ./scripts/flutter.sh build appbundle --release \
+            --build-number="${{ github.run_number }}" \
+            --dart-define=APP_ENV="${{ inputs.environment }}" \
+            --dart-define=SENTRY_DSN="$SENTRY_DSN" \
+            --dart-define=TERMS_URL="$TERMS_URL" \
+            --dart-define=PRIVACY_URL="$PRIVACY_URL" \
+            --dart-define=CONTACT_EMAIL="$CONTACT_EMAIL"
+
+      - name: Remove signing key
+        if: always()
+        run: rm -f app/android/upload.jks app/android/key.properties
+
+      - name: Upload package
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: tipsterino-${{ inputs.environment }}-${{ github.run_number }}
+          path: app/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 14

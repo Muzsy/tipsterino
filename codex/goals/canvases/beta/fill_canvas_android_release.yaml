@@ -1,0 +1,46 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/beta/android_release.md"
+
+  - name: "Megvalósítás az appban"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/android/app/build.gradle.kts"
+      - "app/android/app/src/main/AndroidManifest.xml"
+      - "app/lib/main.dart"
+      - "app/lib/src/core/errors/error_reporting.dart"
+      - "app/linux/flutter/generated_plugin_registrant.cc"
+      - "app/linux/flutter/generated_plugins.cmake"
+      - "app/macos/Flutter/GeneratedPluginRegistrant.swift"
+      - "app/pubspec.lock"
+      - "app/pubspec.yaml"
+      - "app/windows/flutter/generated_plugin_registrant.cc"
+      - "app/windows/flutter/generated_plugins.cmake"
+
+  - name: "Tesztek és CI"
+    description: >
+      A canvas szerint.
+    outputs:
+      - ".github/workflows/android_release.yml"
+      - ".github/workflows/ci.yml"
+      - "app/test/unit/error_reporting_test.dart"
+
+  - name: "Dokumentáció"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "README.md"
+      - "docs/setup/beta_release.md"
+      - "docs/setup/secret_management.md"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/beta/android_release.md
+    outputs:
+      - "codex/codex_checklist/beta/android_release.md"
+      - "codex/reports/beta/android_release.md"
+      - "codex/reports/beta/android_release.verify.log"
