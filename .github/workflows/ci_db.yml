@@ -203,3 +203,6 @@ jobs:
 
       - name: Run friends and chat integration tests (RLS + realtime)
         run: ./scripts/flutter.sh test test/integration/chat_integration_test.dart
+
+      - name: Run wallet integration tests (ledger, settings)
+        run: ./scripts/flutter.sh test test/integration/wallet_integration_test.dart

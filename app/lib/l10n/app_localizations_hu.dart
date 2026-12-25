@@ -297,7 +297,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get daily_bonus_body_available => 'Igényeld a napi TippCoin jutalmad.';
 
   @override
-  String get daily_bonus_body_claimed => 'Ma már igényelted. Gyere vissza holnap.';
+  String daily_bonus_body_claimed(Object time) {
+    return 'Ma már igényelted. A következő időpontja: $time.';
+  }
 
   @override
   String get daily_bonus_body_disabled => 'A napi bónusz jelenleg nem aktív.';
@@ -330,6 +332,71 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get daily_bonus_cta_retry => 'Újrapróbálás';
+
+  @override
+  String daily_bonus_body_available_amount(Object amount) {
+    return 'Igényeld a mai $amount TippCoint.';
+  }
+
+  @override
+  String get event_adjustment_title => 'Egyenleg javítása';
+
+  @override
+  String event_adjustment_body(Object amount, Object reason) {
+    return '$amount TippCoin. Indoklás: $reason';
+  }
+
+  @override
+  String get wallet_balance_label => 'Egyenleg';
+
+  @override
+  String wallet_amount(Object amount) {
+    return '$amount TippCoin';
+  }
+
+  @override
+  String get wallet_balance_error => 'Az egyenleg betöltése nem sikerült.';
+
+  @override
+  String get wallet_retry => 'Újra';
+
+  @override
+  String get wallet_transactions_title => 'Mozgások';
+
+  @override
+  String get wallet_transactions_empty => 'Még nincs mozgás.';
+
+  @override
+  String get wallet_transactions_error => 'A mozgások betöltése nem sikerült.';
+
+  @override
+  String wallet_balance_after(Object balance) {
+    return 'Egyenleg: $balance';
+  }
+
+  @override
+  String get wallet_type_opening_balance => 'Nyitó egyenleg';
+
+  @override
+  String get wallet_type_signup_bonus => 'Regisztrációs bónusz';
+
+  @override
+  String get wallet_type_daily_bonus => 'Napi bónusz';
+
+  @override
+  String get wallet_type_stake => 'Tét';
+
+  @override
+  String get wallet_type_payout => 'Nyeremény';
+
+  @override
+  String get wallet_type_refund => 'Visszatérítés';
+
+  @override
+  String get wallet_type_adjustment => 'Javítás';
+
+  @override
+  String get wallet_type_unknown => 'Egyéb mozgás';
 
   @override
   String get chat_title => 'Csevegés';

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
+import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/rewards/application/daily_bonus_claim_provider.dart';
 import 'package:tipsterino/src/features/rewards/domain/daily_bonus_grant_result.dart';
 
@@ -23,8 +24,19 @@ class DailyBonusTile extends ConsumerWidget {
     final showOffline = hasError && isSupabaseConfigured;
     final isRateLimited = reason == DailyBonusReason.rateLimited;
 
+    final amount = ref.watch(appSettingsProvider).valueOrNull?.dailyBonusAmount;
+    final nextEligibleAt = state.cachedNextEligibleAt;
+    final nextClaimTime = nextEligibleAt == null
+        ? ''
+        : MaterialLocalizations.of(context).formatTimeOfDay(
+            TimeOfDay.fromDateTime(nextEligibleAt.toLocal()),
+            alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+          );
+
     final bodyText = _bodyText(
       loc,
+      amount,
+      nextClaimTime,
       showNotConfigured,
       showOffline,
       isClaimedNow,
@@ -101,13 +113,15 @@ class DailyBonusTile extends ConsumerWidget {
 
   String _bodyText(
     AppLocalizations loc,
+    int? amount,
+    String nextClaimTime,
     bool showNotConfigured,
     bool showOffline,
     bool isClaimedNow,
     DailyBonusReason? reason,
   ) {
     if (isClaimedNow) {
-      return loc.daily_bonus_body_claimed;
+      return loc.daily_bonus_body_claimed(nextClaimTime);
     }
 
     switch (reason) {
@@ -120,7 +134,7 @@ class DailyBonusTile extends ConsumerWidget {
       case DailyBonusReason.profileIncomplete:
         return loc.daily_bonus_body_profile_incomplete;
       case DailyBonusReason.rateLimited:
-        return loc.daily_bonus_body_offline;
+        return loc.daily_bonus_body_rate_limited;
       default:
         break;
     }
@@ -131,6 +145,10 @@ class DailyBonusTile extends ConsumerWidget {
 
     if (showOffline) {
       return loc.daily_bonus_body_offline;
+    }
+
+    if (amount != null && amount > 0) {
+      return loc.daily_bonus_body_available_amount(amount);
     }
 
     return loc.daily_bonus_body_available;

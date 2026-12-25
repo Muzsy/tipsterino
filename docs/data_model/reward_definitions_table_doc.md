@@ -9,7 +9,7 @@ A `reward_definitions` tábla a TippCoin-hoz kapcsolódó **jutalomtípusok köz
 
 Feladata:
 - rögzíti az egyes jutalmak **kódját** és **összegét** (TippCoin)
-- lehetővé teszi a jutalmak **repo+migráció** alapú, kontrollált változtatását
+- lehetővé teszi a jutalmak kontrollált, naplózott változtatását
 - garantálja, hogy a jutalom összege **nem a kliens döntése**
 
 A `reward_definitions` nem publikus. A kliens nem olvassa.
@@ -20,7 +20,7 @@ A `reward_definitions` nem publikus. A kliens nem olvassa.
 
 - A tábla „konfigurációs adatot” tárol: fix kódok és összegek.
 - A rekordok száma kicsi, ritkán változik.
-- A tartalom kizárólag **repo+migráció** útján módosítható.
+- A tartalmat migráció vagy az admin módosíthatja a Supabase kezelőfelületén; minden változás az `app_settings_log` táblába kerül.
 
 ### Mezők
 
@@ -71,7 +71,7 @@ A `reward_definitions` nem publikus. A kliens nem olvassa.
 Az MVP-ben a következő kódoknak létezniük kell:
 - `signup_bonus` (enabled=true)
 
-A pontos összeg kizárólag migrációval állítható.
+Az induló összeg 500 TippCoin, 0 összegnél a jóváírás elmarad.
 
 ## 🛡️ RLS / Policy logika (kód nélkül)
 
@@ -82,7 +82,7 @@ A pontos összeg kizárólag migrációval állítható.
 ### Alapelv
 - A kliens (anon és authenticated) **nem** olvashatja.
 - A kliens **nem** írhatja.
-- A tábla módosítása kizárólag migrációval történik.
+- A táblát csak migráció vagy az admin módosíthatja.
 - A táblaszintű jogosultság contractot explicit revoke migráció védi:
   `supabase/migrations/20260212000000_bonus_system_reward_definitions_privilege_contract_fix.sql`.
 

@@ -14,7 +14,8 @@ extension EventsFilterMatch on EventsFilter {
       case EventsFilter.all:
         return true;
       case EventsFilter.credits:
-        return event.type == 'tippcoin_credit';
+        return event.type == 'tippcoin_credit' ||
+            event.type == 'tippcoin_debit';
       case EventsFilter.social:
       case EventsFilter.challenges:
       case EventsFilter.system:

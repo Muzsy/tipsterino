@@ -650,8 +650,8 @@ abstract class AppLocalizations {
   /// No description provided for @daily_bonus_body_claimed.
   ///
   /// In en, this message translates to:
-  /// **'Already claimed today. Come back tomorrow.'**
-  String get daily_bonus_body_claimed;
+  /// **'Already claimed today. Next bonus at {time}.'**
+  String daily_bonus_body_claimed(Object time);
 
   /// No description provided for @daily_bonus_body_disabled.
   ///
@@ -712,6 +712,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get daily_bonus_cta_retry;
+
+  /// No description provided for @daily_bonus_body_available_amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim today\'s {amount} TippCoins.'**
+  String daily_bonus_body_available_amount(Object amount);
+
+  /// No description provided for @event_adjustment_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance correction'**
+  String get event_adjustment_title;
+
+  /// No description provided for @event_adjustment_body.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} TippCoins. Reason: {reason}'**
+  String event_adjustment_body(Object amount, Object reason);
+
+  /// No description provided for @wallet_balance_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get wallet_balance_label;
+
+  /// No description provided for @wallet_amount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} TippCoins'**
+  String wallet_amount(Object amount);
+
+  /// No description provided for @wallet_balance_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your balance.'**
+  String get wallet_balance_error;
+
+  /// No description provided for @wallet_retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get wallet_retry;
+
+  /// No description provided for @wallet_transactions_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get wallet_transactions_title;
+
+  /// No description provided for @wallet_transactions_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions yet.'**
+  String get wallet_transactions_empty;
+
+  /// No description provided for @wallet_transactions_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your transactions.'**
+  String get wallet_transactions_error;
+
+  /// No description provided for @wallet_balance_after.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance: {balance}'**
+  String wallet_balance_after(Object balance);
+
+  /// No description provided for @wallet_type_opening_balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get wallet_type_opening_balance;
+
+  /// No description provided for @wallet_type_signup_bonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Signup bonus'**
+  String get wallet_type_signup_bonus;
+
+  /// No description provided for @wallet_type_daily_bonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily bonus'**
+  String get wallet_type_daily_bonus;
+
+  /// No description provided for @wallet_type_stake.
+  ///
+  /// In en, this message translates to:
+  /// **'Stake'**
+  String get wallet_type_stake;
+
+  /// No description provided for @wallet_type_payout.
+  ///
+  /// In en, this message translates to:
+  /// **'Winnings'**
+  String get wallet_type_payout;
+
+  /// No description provided for @wallet_type_refund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get wallet_type_refund;
+
+  /// No description provided for @wallet_type_adjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction'**
+  String get wallet_type_adjustment;
+
+  /// No description provided for @wallet_type_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Other transaction'**
+  String get wallet_type_unknown;
 
   /// No description provided for @chat_title.
   ///

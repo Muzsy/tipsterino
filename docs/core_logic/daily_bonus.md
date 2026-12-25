@@ -3,8 +3,8 @@
 ## Reward definition
 
 - `code = 'daily_bonus'`
-- `enabled = true` alapértelmezés szerint, értékét és engedélyező flag-jét kizárólag migrációk módosíthatják.
-- Az `amount` változtatható `reward_definitions` migrációval; alapértelmezésben a napi jóváírás értékét tartalmazza. A jelenlegi induló érték 50 TippCoin (`amount = 50`), ezt a `20260211000000_bonus_system_daily_bonus_amount_activation.sql` migráció állítja be determinisztikusan, és csak újabb migrációk módosíthatják.
+- `enabled = true` alapértelmezés szerint, értékét és engedélyező flag-jét az admin a Supabase kezelőfelületén módosíthatja; a változás naplózódik (`docs/data_model/app_settings_table_doc.md`).
+- Az induló érték 50 TippCoin (`20260211000000_bonus_system_daily_bonus_amount_activation.sql`). A módosítás a következő igénylésre hat.
 
 ## Gate-ek
 
@@ -27,9 +27,9 @@ Ezek az esetek a standard grant pipeline pre-ellenőrzésében szerepelnek; a pi
 ## Concurrency guard
 
 - A `grant_daily_bonus_if_eligible()` RPC user-szintu tranzakcios lockot hasznal:
-  `pg_try_advisory_xact_lock(hashtext('daily_bonus_claim'), hashtext(v_user_id::text))`.
+  `pg_advisory_xact_lock(hashtext('bonus_rpc_daily'), hashtext(v_user_id::text))`.
 - Cél: ha ket claim hivas ugyanarra a userre parhuzamosan erkezik, ne fusson egyszerre a grant pipeline.
-- Determinisztikus masodik valasz: lock-utkozes vagy insert-conflict utan a valasz
+- A masodik hivas megvarja az elsot, es a mai grantot a rate limit elott ellenorzi. Ezert a valasza mindig
   `granted=false`, `reason='already_claimed_today'`, `amount=0`.
 - A lock mellett a napi unique index marad a vegso adat-integritasi vedelmi reteget adja.
 
@@ -48,7 +48,7 @@ Ezek az esetek a standard grant pipeline pre-ellenőrzésében szerepelnek; a pi
 Ha a grant megtörténik:
 
 1. `reward_grants` – új rekord (`code = 'daily_bonus'`, `grant_day = (now() AT TIME ZONE 'UTC')::date`, `amount` a definícióból).
-2. `user_stats.tippcoins` – az adott user sorához hozzáadjuk az `amount` értéket, `updated_at` frissítése.
+2. `coins_ledger` és `user_stats.tippcoins` – a `post_coin_transaction()` könyveli a mozgást és növeli az egyenleget.
 3. `user_events` – új esemény készül:
    - `type = 'tippcoin_credit'`
    - `code = 'daily_bonus'`

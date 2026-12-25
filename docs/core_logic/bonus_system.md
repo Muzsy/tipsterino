@@ -4,7 +4,7 @@
 
 Egységes, auditálható bónusz- és jóváírási rendszer, ahol:
 
-* a bónuszok szabályai **csak repo + migrációval** módosíthatók,
+* a bónuszok szabályai migrációval, az összegek és az `enabled` kapcsoló a Supabase kezelőfelületén, naplózva módosíthatók,
 * a jóváírások **ledger-szerűen** naplózódnak,
 * a felhasználó felé minden releváns esemény megjelenik **in-app inbox** (user_events) formában,
 * a kiosztás **idempotens** és visszakövethető.
@@ -25,7 +25,7 @@ Kiemelt use-case: **regisztrációs (signup) bónusz**, ami **csak email verifik
 
 1. A bónusz összege és elérhetősége **nem kliens-döntés**.
 
-   * `reward_definitions` tartalma migrációval változik.
+   * `reward_definitions` tartalmát csak migráció vagy az admin módosíthatja.
 2. Kliens **nem** hozhat létre `reward_grants` rekordot, és nem módosíthat `user_stats.tippcoins`-t.
 3. A kiosztás **idempotens**:
 
@@ -43,7 +43,7 @@ A `signup_bonus` kizárólag akkor kerül kiosztásra, ha **minden** feltétel t
 * A regisztrációs flow **profil-kötelező részei megvannak** (nickname + avatar), azaz a profil „complete” állapotban van.
 * A bónusz definíció engedélyezett: `reward_definitions.code = 'signup_bonus'` és `enabled = true`.
 * A user még **nem kapta meg** (DB-szintű duplázásvédelem).
-* A kanonikus RPC definicio egyetlen forrasa: `supabase/migrations/20260213000000_bonus_system_rpc_rate_limit_guard.sql` (`public.grant_signup_bonus_if_eligible()`).
+* A kanonikus RPC definicio egyetlen forrasa: `supabase/migrations/20261225131000_coins_ledger.sql` (`public.grant_signup_bonus_if_eligible()`).
 
 > Megjegyzés: ha a profiladatok (nickname/avatar) már a signup során bekerülnek a meta-ba, a „profil complete” feltétel attól még kötelező, csak könnyebb teljesül.
 
@@ -67,7 +67,7 @@ Bármely jövőbeli bónusz (pl. daily bonus, challenge reward) ugyanazt a sém�
 
 1. `reward_definitions` → a `code` alapján a kiosztandó összeg/paraméterek meghatározása
 2. `reward_grants` beszúrás **duplázásvédelemmel**
-3. `user_stats.tippcoins` frissítés (atomikusan)
+3. `post_coin_transaction()` hívás: `coins_ledger` sor és `user_stats.tippcoins` együtt
 4. `user_events` beszúrás (in-app értesítés)
 
 ### Biztonság és jogosultságok (RLS elv)
@@ -89,7 +89,7 @@ Bármely jövőbeli bónusz (pl. daily bonus, challenge reward) ugyanazt a sém�
 - A reszletes dontesi anyag: `docs/core_logic/bonus_rpc_rate_limiting_strategy.md`.
 - MVP vedelmi alap:
   - rovid idoablakos tokenfogyasztas user+RPC alapon (`consume_bonus_rpc_token`)
-  - user-szintu advisory lock a parhuzamos trigger visszafogasara
+  - user-szintu advisory lock: signupnal a parhuzamos hivas `rate_limited`, napi bonusznal megvarja az elsot
 - Residual risk: a limiter tul szigoru parametrizalasa legitim gyors ujraprobalkozast is visszautasithat.
 
 ### Értesítések / inbox (user_events)
@@ -109,9 +109,9 @@ Signup bónusz esemény szerződése:
 
 ### Változtatási szabály
 
-Új bónusz / összegmódosítás kizárólag:
+Összeget az admin a Supabase kezelőfelületén módosíthat. Új bónuszhoz kell:
 
-* új migráció (`reward_definitions` insert/update),
+* új migráció (`reward_definitions` insert, új `coins_ledger` típus),
 * és szükség esetén a szerveroldali grant logika bővítése.
 
 ---

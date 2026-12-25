@@ -27,6 +27,11 @@
    Important cross-user RLS contract coverage includes:
    - `supabase/sql_checks/bonus_system_rls_cross_user_enforcement_checks.sql`
      (authenticated user1 must not read/update user2 rows in `profiles`, `reward_grants`, `user_stats`, `user_events`).
+   TippCoin ledger and settings coverage:
+   - `supabase/sql_checks/coins_ledger_checks.sql`, `supabase/sql_checks/app_settings_checks.sql`
+     (clients cannot write, invalid values fail, every balance equals the sum of its movements).
+   - `scripts/check_db_concurrency.sh`, called by `check_db.sh`
+     (10 parallel claims, stakes and payouts; it creates and removes its own user).
    Friends and chat permission coverage:
    - `supabase/sql_checks/friends_chat_permissions_checks.sql`
      (every forbidden `friends`/`messages` operation must fail, realtime publication must contain both tables).
@@ -49,7 +54,7 @@
   - `actions/checkout@v6.0.2`
   - `subosito/flutter-action@v2.23.0` + `flutter-version: 3.41.5`
   - `supabase/setup-cli@v2.0.0` + `version: 2.65.5`
-- Steps: checkout → install Supabase CLI → install `psql` → `supabase start` → `supabase db reset --local --no-seed` → `./scripts/check_db.sh` → `live-supabase` tagged Flutter tests (bonus RPCs, friends + chat RLS and realtime).
+- Steps: checkout → install Supabase CLI → install `psql` → `supabase start` → `supabase db reset --local --no-seed` → `./scripts/check_db.sh` → `live-supabase` tagged Flutter tests (bonus RPCs, friends + chat RLS and realtime, wallet).
 - On failure, the job stops and surfaces the relevant error (missing CLI, DB port, or SQL errors).
 
 ### CI pin matrix (canonical)

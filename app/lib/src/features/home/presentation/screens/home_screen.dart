@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/rewards/rewards.dart';
+import 'package:tipsterino/src/features/wallet/wallet.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -19,10 +20,10 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(loc.homeTab)),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: isGuest
-            ? Column(
+      body: isGuest
+          ? Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
@@ -40,12 +41,15 @@ class HomeScreen extends ConsumerWidget {
                     child: Text(loc.homeGuestRegisterCta),
                   ),
                 ],
-              )
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisAlignment: MainAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
+              ),
+            )
+          : RefreshIndicator(
+              onRefresh: () => ref.refresh(walletBalanceProvider.future),
+              child: ListView(
+                padding: const EdgeInsets.all(16),
                 children: [
+                  const BalanceCard(),
+                  const SizedBox(height: 16),
                   const DailyBonusTile(),
                   const SizedBox(height: 24),
                   Text(
@@ -54,7 +58,7 @@ class HomeScreen extends ConsumerWidget {
                   ),
                 ],
               ),
-      ),
+            ),
     );
   }
 }

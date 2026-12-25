@@ -1,0 +1,31 @@
+# Supabase – `app_settings` tábla
+
+## 🎯 Funkció
+A szerveren módosítható határértékek közös tárolója. Az appban egyik érték sem szerepelhet beégetve.
+
+A két bónusz összege a `reward_definitions` táblában marad; a `get_app_settings()` ezeket is visszaadja `signup_bonus_amount` és `daily_bonus_amount` néven (kikapcsolt bónusznál 0).
+
+## Kezdőértékek
+| key | value | Szakasz |
+| --- | ---: | --- |
+| `stake_min`, `stake_max` | 10, 500 | 4 |
+| `payout_max` | 100000 | 4 |
+| `ticket_max_tips` | 12 | 4 |
+| `bet_close_minutes` | 2 | 3–4 |
+| `odds_stale_hours` | 6 | 3–4 |
+| `postponed_wait_hours` | 48 | 5 |
+| `leaderboard_min_tickets` | 3 | 7 |
+| `forum_topics_per_day`, `forum_posts_per_minute` | 5, 5 | 7 |
+| `forum_edit_minutes` | 15 | 7 |
+| `forum_hide_reports` | 3 | 7 |
+
+## 🧠 Szabályok
+- Olvasás a szerveren: `public.app_setting('stake_max')`, ismeretlen kulcsnál hibát dob. Az appban: `appSettingsProvider` (`get_app_settings()`, vendég is hívhatja).
+- Módosítani csak az adatbázis tulajdonosa tud, vagyis a Supabase kezelőfelületén: a `value` oszlopot kell átírni.
+- Az értéknek `min_value` és `max_value` közé kell esnie, továbbá `stake_min ≤ stake_max ≤ payout_max`. Ha két összefüggő érték együtt változik, egyetlen `UPDATE` utasításban kell.
+- Minden változás az `app_settings_log` táblába kerül, a `reward_definitions` módosításai is. A kezelőfelületről végzett módosításnál a `changed_by` értéke `postgres`, mert a felület nem adja át, ki van belépve.
+- Új beállítás migrációval kerül be, alsó és felső határral.
+
+## 🧪 Tesztek
+- `supabase/sql_checks/app_settings_checks.sql`
+- `app/test/integration/wallet_integration_test.dart`

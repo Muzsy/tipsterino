@@ -52,6 +52,32 @@ class DailyBonusClaimNotifier extends StateNotifier<DailyBonusClaimState> {
 
   final DailyBonusRpcCaller _rpcCaller;
 
+  /// Shows a bonus claimed earlier today as claimed. A failure is ignored: the
+  /// button stays active and the server answers the claim.
+  Future<void> loadStatus(DailyBonusStatusLoader loader) async {
+    final DateTime? nextEligibleAt;
+    try {
+      nextEligibleAt = await loader();
+    } catch (_) {
+      return;
+    }
+    if (!mounted ||
+        nextEligibleAt == null ||
+        state.isRunning ||
+        state.lastResult != null) {
+      return;
+    }
+    state = state.copyWith(
+      lastResult: DailyBonusGrantResult(
+        granted: false,
+        amount: 0,
+        reason: DailyBonusReason.alreadyClaimedToday,
+        nextEligibleAt: nextEligibleAt,
+      ),
+      cachedNextEligibleAt: nextEligibleAt,
+    );
+  }
+
   Future<DailyBonusGrantResult?> claim() async {
     if (state.isRunning) {
       return null;
@@ -61,6 +87,7 @@ class DailyBonusClaimNotifier extends StateNotifier<DailyBonusClaimState> {
 
     try {
       final result = await _rpcCaller();
+      if (!mounted) return result;
       final shouldCacheNextEligible = result.granted ||
           result.reason == DailyBonusReason.alreadyClaimedToday;
       state = state.copyWith(
@@ -73,6 +100,7 @@ class DailyBonusClaimNotifier extends StateNotifier<DailyBonusClaimState> {
       );
       return result;
     } catch (error) {
+      if (!mounted) return null;
       state = state.copyWith(lastError: error, isRunning: false);
       return null;
     }
@@ -80,5 +108,7 @@ class DailyBonusClaimNotifier extends StateNotifier<DailyBonusClaimState> {
 }
 
 final dailyBonusClaimProvider = StateNotifierProvider<DailyBonusClaimNotifier, DailyBonusClaimState>(
-  (ref) => DailyBonusClaimNotifier(ref.watch(dailyBonusRpcCallerProvider)),
+  // The status loader belongs to one user, so the state is rebuilt on sign-in.
+  (ref) => DailyBonusClaimNotifier(ref.watch(dailyBonusRpcCallerProvider))
+    ..loadStatus(ref.watch(dailyBonusStatusLoaderProvider)),
 );
