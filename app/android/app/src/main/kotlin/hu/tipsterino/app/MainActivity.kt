@@ -1,4 +1,4 @@
-package com.yourorg.tipsterino
+package hu.tipsterino.app
 
 import io.flutter.embedding.android.FlutterActivity
 

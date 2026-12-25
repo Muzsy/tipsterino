@@ -3,7 +3,9 @@
 Az alkalmazás és a build elő van készítve. Az alábbi lépésekhez fiók, fizetés vagy visszavonhatatlan döntés kell, ezért ezeket a projekt tulajdonosa végzi.
 
 ## 1. Appazonosító
-Az `app/android/app/build.gradle.kts` `applicationId` értéke még `com.yourorg.tipsterino`. **Az első áruházi feltöltés után nem módosítható.** Amíg a helyőrző szerepel benne, a kiadási folyamat hibával leáll.
+Az appazonosító `hu.tipsterino.app` (`app/android/app/build.gradle.kts`), a `tipsterino.hu` domain alapján. **Az első áruházi feltöltés után nem módosítható.**
+
+A levelekben lévő linkek ettől független, saját címet használnak (`io.tipsterino://auth-callback`), ezért a Supabase beállításai nem változnak.
 
 ## 2. Aláíró kulcs
 ```bash
@@ -47,7 +49,7 @@ Settings, Environments: `staging` és `production`. Mindkettőben:
 A csomag az Actions, „Android release”, Run workflow gombbal készül, és a futás oldaláról tölthető le.
 
 ## 6. Google Play
-- Adatkezelési szabályzat nyilvános címen.
+- Adatkezelési szabályzat nyilvános címen. Ez, az ÁSZF és a fióktörlési oldal a `tipsterino.hu` alá kerülhet.
 - Nyilvános oldal, ahol a fiók törlése az app nélkül is kérhető, az app nevével ([követelmény](https://support.google.com/googleplay/android-developer/answer/13327111?hl=en)).
 - 2023. november 13. után nyitott személyes fejlesztői fióknál az éles kiadás előtt legalább 12 tesztelő kell, 14 egymást követő napon át ([követelmény](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)). Magához a zárt teszthez ez nem kell.
 - Új appnak Android 16-ot (API 36) kell céloznia ([követelmény](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en-GB)). A Flutter 3.41.5 ezt állítja be.

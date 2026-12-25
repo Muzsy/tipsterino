@@ -20,7 +20,7 @@
    ```bash
    adb shell am start -a android.intent.action.VIEW \
      -d "io.tipsterino://auth-callback/auth/callback" \
-     -n com.yourorg.tipsterino/.MainActivity
+     -n hu.tipsterino.app/.MainActivity
    ```
 5. Expected:
    - Tipsterino launches (new or resumed activity) and GoRouter hits `/auth/callback`.
