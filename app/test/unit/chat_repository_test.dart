@@ -436,6 +436,11 @@ void main() {
       expect(e.localizedKey, equals('chat_error_too_long'));
     });
 
+    test('not_friends → chat_error_not_friends', () {
+      const e = ChatException('not_friends');
+      expect(e.localizedKey, equals('chat_error_not_friends'));
+    });
+
     test('invalid_participants → chat_error_generic', () {
       const e = ChatException('invalid_participants');
       expect(e.localizedKey, equals('chat_error_generic'));

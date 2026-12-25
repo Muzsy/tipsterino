@@ -86,6 +86,10 @@ class ChatRepository {
         'content': trimmed,
       });
     } on sb.PostgrestException catch (error) {
+      // RLS only accepts messages between accepted friends.
+      if (error.code == '42501') {
+        throw const ChatException('not_friends');
+      }
       throw ChatException(error.code ?? 'send_failed');
     } catch (_) {
       throw const ChatException('send_failed');

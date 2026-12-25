@@ -85,12 +85,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     } on ChatException catch (e) {
       if (!mounted) return;
       final loc = AppLocalizations.of(context)!;
-      final key = e.localizedKey;
-      final message = key == 'chat_error_empty'
-          ? loc.chat_error_empty
-          : key == 'chat_error_too_long'
-              ? loc.chat_error_too_long
-              : loc.chat_error_generic;
+      final message = switch (e.localizedKey) {
+        'chat_error_empty' => loc.chat_error_empty,
+        'chat_error_too_long' => loc.chat_error_too_long,
+        'chat_error_not_friends' => loc.chat_error_not_friends,
+        _ => loc.chat_error_generic,
+      };
       _showError(message);
     } catch (_) {
       if (!mounted) return;
@@ -344,15 +344,21 @@ class _MessageInputBar extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          IconButton.filled(
-            onPressed: enabled ? onSend : null,
-            icon: enabled
-                ? const Icon(Icons.send)
-                : const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  ),
+          ValueListenableBuilder<TextEditingValue>(
+            valueListenable: controller,
+            builder: (context, value, _) {
+              final canSend = enabled && value.text.trim().isNotEmpty;
+              return IconButton.filled(
+                onPressed: canSend ? onSend : null,
+                icon: enabled
+                    ? const Icon(Icons.send)
+                    : const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+              );
+            },
           ),
         ],
       ),

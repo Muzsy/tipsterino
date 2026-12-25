@@ -1,0 +1,4 @@
+tags:
+  # Needs a running Supabase stack. Excluded from scripts/check.sh and run by
+  # .github/workflows/ci_db.yml against the local stack.
+  live-supabase:

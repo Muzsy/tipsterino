@@ -111,6 +111,7 @@
   "chat_empty_state": "Még nincs üzenet",
   "chat_error_empty": "Üres üzenet nem küldhető.",
   "chat_error_too_long": "Az üzenet túl hosszú (max 2000 karakter).",
+  "chat_error_not_friends": "Csak a barátaidnak küldhetsz üzenetet.",
   "chat_error_generic": "Az üzenet küldése sikertelen. Próbáld újra.",
   "friends_title": "Barátok",
   "friends_search_placeholder": "Keresés nicknév alapján...",

@@ -338,9 +338,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get chat_message_hint => 'Írj üzenetet...';
 
   @override
-  String get chat_send => 'Küldés';
-
-  @override
   String get chat_empty_state => 'Még nincs üzenet';
 
   @override
@@ -348,6 +345,9 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get chat_error_too_long => 'Az üzenet túl hosszú (max 2000 karakter).';
+
+  @override
+  String get chat_error_not_friends => 'Csak a barátaidnak küldhetsz üzenetet.';
 
   @override
   String get chat_error_generic => 'Az üzenet küldése sikertelen. Próbáld újra.';

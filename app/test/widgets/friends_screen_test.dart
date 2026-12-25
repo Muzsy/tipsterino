@@ -40,7 +40,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // AppBar title should be present.
-      expect(find.text('Friends'), findsOneWidget);
+      expect(find.widgetWithText(AppBar, 'Friends'), findsOneWidget);
     });
 
     testWidgets('shows search input field', (tester) async {
@@ -93,7 +93,14 @@ void main() {
 
       // Friends section header should be present.
       final loc = await AppLocalizations.delegate.load(const Locale('en'));
-      expect(find.text(loc.friends_section_friends), findsOneWidget);
+      // The AppBar title has the same text, so look only inside the list.
+      expect(
+        find.descendant(
+          of: find.byType(CustomScrollView),
+          matching: find.text(loc.friends_section_friends),
+        ),
+        findsOneWidget,
+      );
     });
   });
 }
