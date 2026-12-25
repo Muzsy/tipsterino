@@ -3,7 +3,12 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
-    show AuthException, AuthRetryableFetchException, AuthState, Session;
+    show
+        AuthException,
+        AuthRetryableFetchException,
+        AuthState,
+        Session,
+        SignOutScope;
 
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/app/startup/post_auth_startup_provider.dart';
@@ -109,6 +114,20 @@ class AuthNotifier extends StateNotifier<AuthViewState> {
     _updateState(const AuthViewState(status: AuthStatus.unauthenticated));
   }
 
+  /// Forgets the session after the account was deleted on the server.
+  Future<void> signOutLocally() async {
+    try {
+      await _ref
+          .read(supabaseConfigProvider)
+          .client
+          ?.auth
+          .signOut(scope: SignOutScope.local);
+    } catch (error) {
+      debugPrint('Signing out of the deleted account failed: $error');
+    }
+    _updateState(const AuthViewState(status: AuthStatus.unauthenticated));
+  }
+
   void _handleAuthenticated(Session session) {
     _updateState(
       AuthViewState(status: AuthStatus.authenticated, session: session),
@@ -142,9 +161,8 @@ final authNotifierProvider = StateNotifierProvider<AuthNotifier, AuthViewState>(
 
 /// Id of the signed-in user. Does not change when only the token is refreshed.
 final currentUserIdProvider = Provider<String?>(
-  (ref) => ref.watch(
-    authNotifierProvider.select((state) => state.session?.user.id),
-  ),
+  (ref) =>
+      ref.watch(authNotifierProvider.select((state) => state.session?.user.id)),
 );
 
 class AuthRefreshNotifier extends ChangeNotifier {

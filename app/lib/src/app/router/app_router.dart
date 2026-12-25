@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'app_shell.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
 import 'package:tipsterino/src/features/auth/presentation/screens/auth_callback_screen.dart';
+import 'package:tipsterino/src/features/auth/presentation/screens/delete_account_screen.dart';
 import 'package:tipsterino/src/features/auth/presentation/screens/forgot_password_screen.dart';
 import 'package:tipsterino/src/features/auth/presentation/screens/login_screen.dart';
 import 'package:tipsterino/src/features/auth/presentation/screens/reset_password_screen.dart';
@@ -188,6 +189,13 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
             path: '/settings',
             name: 'settings',
             builder: (context, state) => const SettingsScreen(),
+            routes: [
+              GoRoute(
+                path: 'delete-account',
+                name: 'deleteAccount',
+                builder: (context, state) => const DeleteAccountScreen(),
+              ),
+            ],
           ),
           GoRoute(
             path: '/events',

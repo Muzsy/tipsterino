@@ -61,6 +61,16 @@ class SettingsScreen extends ConsumerWidget {
               enabled: canOpenEvents,
               onTap: canOpenEvents ? () => context.pushNamed('events') : null,
             ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.delete_forever),
+              title: Text(loc.delete_account_title),
+              trailing: const Icon(Icons.chevron_right),
+              enabled: canLogout,
+              onTap: canLogout
+                  ? () => context.pushNamed('deleteAccount')
+                  : null,
+            ),
             if (isOffline) ...[
               const SizedBox(height: 12),
               Text(

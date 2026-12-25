@@ -62,7 +62,8 @@ import 'app_localizations_hu.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,17 +84,18 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('hu')
+    Locale('hu'),
   ];
 
   /// No description provided for @appTitle.
@@ -335,6 +338,12 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get common_retry;
 
+  /// No description provided for @common_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get common_cancel;
+
   /// No description provided for @registerSuccess.
   ///
   /// In en, this message translates to:
@@ -358,6 +367,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log out'**
   String get logoutLabel;
+
+  /// No description provided for @delete_account_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get delete_account_title;
+
+  /// No description provided for @delete_account_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion is final and cannot be undone. This will happen:'**
+  String get delete_account_intro;
+
+  /// No description provided for @delete_account_effect_data.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, balance, friends and messages are deleted.'**
+  String get delete_account_effect_data;
+
+  /// No description provided for @delete_account_effect_tickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Your open tickets are cancelled and the stakes are not refunded.'**
+  String get delete_account_effect_tickets;
+
+  /// No description provided for @delete_account_effect_nickname.
+  ///
+  /// In en, this message translates to:
+  /// **'Your nickname becomes free, someone else can register with it.'**
+  String get delete_account_effect_nickname;
+
+  /// No description provided for @delete_account_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password to delete the account'**
+  String get delete_account_password;
+
+  /// No description provided for @delete_account_confirm_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get delete_account_confirm_title;
+
+  /// No description provided for @delete_account_confirm_body.
+  ///
+  /// In en, this message translates to:
+  /// **'We cannot restore it afterwards.'**
+  String get delete_account_confirm_body;
+
+  /// No description provided for @delete_account_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete for good'**
+  String get delete_account_confirm;
+
+  /// No description provided for @delete_account_wrong_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong password, the account was not deleted.'**
+  String get delete_account_wrong_password;
+
+  /// No description provided for @delete_account_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion failed. Check your connection and try again.'**
+  String get delete_account_failed;
+
+  /// No description provided for @delete_account_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deleted.'**
+  String get delete_account_done;
 
   /// No description provided for @common_next.
   ///
@@ -1716,7 +1797,8 @@ abstract class AppLocalizations {
   String get events_screen_refresh;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -1725,25 +1807,26 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AppLocalizationsEn();
-    case 'hu': return AppLocalizationsHu();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'hu':
+      return AppLocalizationsHu();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }
