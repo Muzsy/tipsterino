@@ -127,13 +127,12 @@ class FriendsRepository {
     final client = _config.client;
     if (client == null) return const [];
 
-    final statusFilter = allowedStatuses
-        ?.map((s) => s.value)
-        .toList();
+    final statusFilter = allowedStatuses?.map((s) => s.value).toList();
 
-    var query = client.from('friends').select(
-          'user_id, friend_id, status, created_at',
-        ).or('user_id.eq.$userId,friend_id.eq.$userId');
+    var query = client
+        .from('friends')
+        .select('user_id, friend_id, status, created_at')
+        .or('user_id.eq.$userId,friend_id.eq.$userId');
 
     if (statusFilter != null && statusFilter.isNotEmpty) {
       final statusLiteral = statusFilter.map((s) => '"$s"').join(',');
@@ -176,8 +175,7 @@ class FriendsRepository {
         .select('id, nickname, avatar_key')
         .filter('id', 'in', '($idsLiteral)');
 
-    final profileRows =
-        (profileResponse as List).cast<Map<String, dynamic>>();
+    final profileRows = (profileResponse as List).cast<Map<String, dynamic>>();
     final profileMap = <String, FriendProfile>{};
     for (final row in profileRows) {
       final profile = FriendProfile.fromMap(row);
@@ -186,6 +184,13 @@ class FriendsRepository {
       }
     }
     return profileMap;
+  }
+
+  /// Null when the profile does not exist, or one user blocked the other.
+  Future<FriendProfile?> fetchProfile(String userId) async {
+    final client = _config.client;
+    if (client == null) return null;
+    return (await _fetchProfiles(client, {userId}))[userId];
   }
 
   /// Searches public profiles by nickname (case-insensitive) excluding
@@ -293,9 +298,10 @@ class FriendsRepository {
     }
 
     // Check for existing relationships in either direction.
-    final existing = await client.from('friends').select(
-          'user_id, friend_id, status',
-        ).or(
+    final existing = await client
+        .from('friends')
+        .select('user_id, friend_id, status')
+        .or(
           'and(user_id.eq.$currentUserId,friend_id.eq.$targetUserId),and(user_id.eq.$targetUserId,friend_id.eq.$currentUserId)',
         );
 

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 
 import '../../domain/friendship.dart';
+import 'profile_avatar.dart';
 
 /// List item for an incoming pending friend request.
 ///
@@ -34,20 +35,8 @@ class FriendRequestItem extends StatelessWidget {
     return Card(
       margin: EdgeInsets.zero,
       child: ListTile(
-        leading: CircleAvatar(
-          backgroundColor: colorScheme.secondaryContainer,
-          foregroundColor: colorScheme.onSecondaryContainer,
-          child: Text(
-            _deriveInitials(nickname),
-            style: theme.textTheme.labelLarge?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-        title: Text(
-          nickname,
-          style: theme.textTheme.bodyLarge,
-        ),
+        leading: ProfileAvatar(profile: friendship.profile),
+        title: Text(nickname, style: theme.textTheme.bodyLarge),
         subtitle: Text(
           loc.friends_request_subtitle,
           style: theme.textTheme.bodySmall?.copyWith(
@@ -80,10 +69,7 @@ class FriendRequestItem extends StatelessWidget {
               )
             else
               IconButton(
-                icon: Icon(
-                  Icons.cancel_outlined,
-                  color: colorScheme.error,
-                ),
+                icon: Icon(Icons.cancel_outlined, color: colorScheme.error),
                 tooltip: loc.friends_decline,
                 onPressed: onDecline,
               ),
@@ -91,15 +77,5 @@ class FriendRequestItem extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  String _deriveInitials(String name) {
-    final trimmed = name.trim();
-    if (trimmed.isEmpty) return '?';
-    final parts = trimmed.split(RegExp(r'\s+'));
-    if (parts.length >= 2) {
-      return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
-    }
-    return trimmed.substring(0, trimmed.length.clamp(0, 2)).toUpperCase();
   }
 }

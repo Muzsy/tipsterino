@@ -46,6 +46,9 @@
    Account deletion coverage:
    - `supabase/sql_checks/account_deletion_checks.sql`
      (wrong passwords delete nothing and are limited, no table keeps a row of the deleted user, the nickname is free again).
+   Blocking and reporting coverage:
+   - `supabase/sql_checks/blocks_and_reports_checks.sql`
+     (blocked pairs see and reach each other nowhere, only received messages can be reported, clients cannot read reports).
    Friends and chat permission coverage:
    - `supabase/sql_checks/friends_chat_permissions_checks.sql`
      (every forbidden `friends`/`messages` operation must fail, realtime publication must contain both tables).

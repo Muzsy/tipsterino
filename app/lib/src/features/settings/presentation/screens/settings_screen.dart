@@ -63,6 +63,14 @@ class SettingsScreen extends ConsumerWidget {
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.block),
+              title: Text(loc.safety_blocked_users),
+              trailing: const Icon(Icons.chevron_right),
+              enabled: canLogout,
+              onTap: canLogout ? () => context.pushNamed('blockedUsers') : null,
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.delete_forever),
               title: Text(loc.delete_account_title),
               trailing: const Icon(Icons.chevron_right),

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
+import 'package:tipsterino/src/features/chat/providers/chat_providers.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_operation_exception.dart';
 import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
@@ -74,7 +75,9 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
     setState(() => _pendingRequests.add(result.profile.id));
 
     try {
-      await ref.read(friendsRepositoryProvider).sendFriendRequest(
+      await ref
+          .read(friendsRepositoryProvider)
+          .sendFriendRequest(
             currentUserId: currentUid,
             targetUserId: result.profile.id,
           );
@@ -95,7 +98,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
   }
 
   Future<void> _handleRespondToRequest(
-    Friendship friendship, {
+    String requesterId, {
     required bool accept,
   }) async {
     final authState = ref.read(authNotifierProvider);
@@ -107,20 +110,18 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
       return;
     }
 
-    final profileId = friendship.profile.id;
     setState(() {
       if (accept) {
-        _acceptingRequests.add(profileId);
+        _acceptingRequests.add(requesterId);
       } else {
-        _decliningRequests.add(profileId);
+        _decliningRequests.add(requesterId);
       }
     });
 
     try {
-      final requesterId = friendship.isRequester
-          ? friendship.friendId
-          : friendship.userId;
-      await ref.read(friendsRepositoryProvider).respondToFriendRequest(
+      await ref
+          .read(friendsRepositoryProvider)
+          .respondToFriendRequest(
             currentUserId: currentUid,
             requesterId: requesterId,
             accept: accept,
@@ -141,9 +142,33 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
     } finally {
       if (mounted) {
         setState(() {
-          _acceptingRequests.remove(profileId);
-          _decliningRequests.remove(profileId);
+          _acceptingRequests.remove(requesterId);
+          _decliningRequests.remove(requesterId);
         });
+      }
+    }
+  }
+
+  Future<void> _handleWithdrawRequest(String addresseeId) async {
+    final loc = AppLocalizations.of(context)!;
+    final currentUid = ref.read(currentUserIdProvider);
+    if (currentUid == null) return;
+
+    setState(() => _pendingRequests.add(addresseeId));
+    try {
+      await ref
+          .read(friendsRepositoryProvider)
+          .removeFriendship(
+            currentUserId: currentUid,
+            friendUserId: addresseeId,
+          );
+      if (mounted) _showSnackBar(loc.friends_withdraw_success);
+    } catch (_) {
+      if (mounted) _showSnackBar(loc.friends_request_error);
+    } finally {
+      if (mounted) {
+        setState(() => _pendingRequests.remove(addresseeId));
+        ref.invalidate(friendSearchResultsProvider);
       }
     }
   }
@@ -186,10 +211,9 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
     setState(() => _removingFriends.add(friendId));
 
     try {
-      await ref.read(friendsRepositoryProvider).removeFriendship(
-            currentUserId: currentUid,
-            friendUserId: friendId,
-          );
+      await ref
+          .read(friendsRepositoryProvider)
+          .removeFriendship(currentUserId: currentUid, friendUserId: friendId);
       if (!mounted) return;
       _showSnackBar(loc.friends_remove_success);
       ref.invalidate(acceptedFriendsProvider);
@@ -210,20 +234,14 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
   // ─── Navigation ───────────────────────────────────────────────────────────
 
   void _openChat(String friendId) {
-    context.pushNamed(
-      'chat',
-      pathParameters: {'friendId': friendId},
-    );
+    context.pushNamed('chat', pathParameters: {'friendId': friendId});
   }
 
   // ─── UI helpers ────────────────────────────────────────────────────────────
 
   void _showSnackBar(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        behavior: SnackBarBehavior.floating,
-      ),
+      SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
     );
   }
 
@@ -257,16 +275,16 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
     final colorScheme = theme.colorScheme;
 
     final friendsAsync = ref.watch(acceptedFriendsProvider);
+    // Without the counts the list is still useful, so their error is not shown.
+    final unread =
+        ref.watch(unreadMessageCountsProvider).valueOrNull ?? const {};
     final requestsAsync = ref.watch(incomingFriendRequestsProvider);
     final searchResultsAsync = ref.watch(friendSearchResultsProvider);
     final query = ref.watch(friendSearchQueryProvider).trim();
     final hasQuery = query.length >= 2;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(loc.friends_title),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: Text(loc.friends_title), centerTitle: true),
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
@@ -372,8 +390,10 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                           ),
                           child: FriendListItem(
                             friendship: friend,
-                            isRemovalInProgress: _removingFriends
-                                .contains(friend.otherUserId),
+                            unreadCount: unread[friend.otherUserId] ?? 0,
+                            isRemovalInProgress: _removingFriends.contains(
+                              friend.otherUserId,
+                            ),
                             onMessage: () => _openChat(friend.otherUserId),
                             onRemove: () => _confirmAndRemoveFriend(
                               friendId: friend.otherUserId,
@@ -394,8 +414,10 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                   ),
                 ),
               ],
-              error: (error, _) =>
-                  _errorSliver(loc, () => ref.invalidate(acceptedFriendsProvider)),
+              error: (error, _) => _errorSliver(
+                loc,
+                () => ref.invalidate(acceptedFriendsProvider),
+              ),
             ),
 
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
@@ -411,8 +433,9 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
     List<Friendship> requests,
   ) {
     // Only show incoming (not outgoing) pending requests.
-    final incoming =
-        requests.where((friendship) => !friendship.isRequester).toList();
+    final incoming = requests
+        .where((friendship) => !friendship.isRequester)
+        .toList();
 
     return [
       SliverToBoxAdapter(
@@ -454,9 +477,9 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                   isAccepting: _acceptingRequests.contains(profileId),
                   isDeclining: _decliningRequests.contains(profileId),
                   onAccept: () =>
-                      _handleRespondToRequest(request, accept: true),
+                      _handleRespondToRequest(profileId, accept: true),
                   onDecline: () =>
-                      _handleRespondToRequest(request, accept: false),
+                      _handleRespondToRequest(profileId, accept: false),
                 ),
               );
             },
@@ -498,18 +521,24 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
               ),
               child: FriendSearchResultItem(
                 result: result,
-                isProcessing: _pendingRequests.contains(result.profile.id),
-                isRemoveInProgress:
-                    _removingFriends.contains(result.profile.id),
+                isProcessing:
+                    _pendingRequests.contains(result.profile.id) ||
+                    _acceptingRequests.contains(result.profile.id),
+                isRemoveInProgress: _removingFriends.contains(
+                  result.profile.id,
+                ),
                 onSendRequest: () => _handleSendRequest(result),
+                onAccept: () =>
+                    _handleRespondToRequest(result.profile.id, accept: true),
+                onWithdraw: () => _handleWithdrawRequest(result.profile.id),
                 onOpenChat: result.isFriend
                     ? () => _openChat(result.profile.id)
                     : null,
                 onRemoveFriend: result.isFriend
                     ? () => _confirmAndRemoveFriend(
-                          friendId: result.profile.id,
-                          nickname: result.profile.nickname,
-                        )
+                        friendId: result.profile.id,
+                        nickname: result.profile.nickname,
+                      )
                     : null,
               ),
             );
@@ -519,10 +548,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
     ];
   }
 
-  List<Widget> _errorSliver(
-    AppLocalizations loc,
-    VoidCallback onRetry,
-  ) {
+  List<Widget> _errorSliver(AppLocalizations loc, VoidCallback onRetry) {
     return [
       SliverToBoxAdapter(
         child: Padding(
@@ -532,9 +558,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
               children: [
                 Text(
                   loc.friends_error_generic,
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.error,
-                  ),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
                 const SizedBox(height: 8),
                 TextButton(

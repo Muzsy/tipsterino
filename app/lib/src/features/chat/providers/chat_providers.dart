@@ -19,20 +19,26 @@ final chatRepositoryProvider = Provider<ChatRepository>((ref) {
 /// The stream is empty if the current user is not authenticated.
 /// Uses `autoDispose` so the subscription is cleaned up when the
 /// screen is disposed — satisfying the realtime lifecycle requirement.
-final chatMessagesProvider =
-    StreamProvider.autoDispose.family<List<ChatMessage>, String>(
-  (ref, friendId) {
-    final authState = ref.watch(authNotifierProvider);
-    final currentUserId = authState.session?.user.id;
+final chatMessagesProvider = StreamProvider.autoDispose
+    .family<List<ChatMessage>, String>((ref, friendId) {
+      final authState = ref.watch(authNotifierProvider);
+      final currentUserId = authState.session?.user.id;
 
-    if (currentUserId == null || currentUserId.isEmpty) {
-      return Stream.value(const <ChatMessage>[]);
-    }
+      if (currentUserId == null || currentUserId.isEmpty) {
+        return Stream.value(const <ChatMessage>[]);
+      }
 
-    final repository = ref.watch(chatRepositoryProvider);
-    return repository.watchConversation(
-      currentUserId: currentUserId,
-      otherUserId: friendId,
-    );
-  },
-);
+      final repository = ref.watch(chatRepositoryProvider);
+      return repository.watchConversation(
+        currentUserId: currentUserId,
+        otherUserId: friendId,
+      );
+    });
+
+/// Number of unread messages by sender, kept up to date.
+final unreadMessageCountsProvider =
+    StreamProvider.autoDispose<Map<String, int>>((ref) {
+      final currentUserId = ref.watch(currentUserIdProvider);
+      if (currentUserId == null) return Stream.value(const {});
+      return ref.watch(chatRepositoryProvider).watchUnreadCounts(currentUserId);
+    });

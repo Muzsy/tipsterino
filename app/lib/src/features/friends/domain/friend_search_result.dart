@@ -19,7 +19,15 @@ class FriendSearchResult {
   /// True if the current user can send a friend request to this profile.
   /// Not allowed once the current user has sent a request, even if it was
   /// rejected: after a rejection only the other side can start over.
-  bool get canSendRequest => status == null || (!isFriend && !isRequester);
+  /// A pending request of the other side is to be accepted instead.
+  bool get canSendRequest =>
+      status == null || (status == FriendStatus.rejected && !isRequester);
+
+  /// True if the other user is waiting for the current user's answer.
+  bool get canAccept => status == FriendStatus.pending && !isRequester;
+
+  /// True if the current user's own request can be taken back.
+  bool get canWithdraw => status == FriendStatus.pending && isRequester;
 
   /// True if this profile is already an accepted friend.
   bool get isFriend => status == FriendStatus.accepted;

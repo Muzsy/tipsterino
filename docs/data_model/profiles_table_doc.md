@@ -113,7 +113,7 @@ A közösségi használatra és keresésre a kliens nem közvetlenül a `profile
 
 ### SELECT (olvasás)
 - **`public_profiles` view:**
-  - bárki olvashatja (anon + authenticated).
+  - bárki olvashatja (anon + authenticated), de letiltás esetén a két fél nem látja egymást.
   - cél: keresés, lista, profil-kártyák.
 - **`profiles` tábla (közvetlen):**
   - a kliens csak a saját rekordját olvassa közvetlenül (profil beállítások, saját profil részletek).

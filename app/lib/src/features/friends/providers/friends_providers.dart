@@ -19,8 +19,9 @@ final friendsRepositoryProvider = Provider<FriendsRepository>((ref) {
 /// The stream is empty if the current user is not authenticated.
 /// Uses `autoDispose` so the subscription is cleaned up when the screen
 /// is disposed.
-final acceptedFriendsProvider =
-    StreamProvider.autoDispose<List<Friendship>>((ref) {
+final acceptedFriendsProvider = StreamProvider.autoDispose<List<Friendship>>((
+  ref,
+) {
   final authState = ref.watch(authNotifierProvider);
   final currentUserId = authState.session?.user.id;
 
@@ -38,16 +39,23 @@ final acceptedFriendsProvider =
 /// Uses `autoDispose`.
 final incomingFriendRequestsProvider =
     StreamProvider.autoDispose<List<Friendship>>((ref) {
-  final authState = ref.watch(authNotifierProvider);
-  final currentUserId = authState.session?.user.id;
+      final authState = ref.watch(authNotifierProvider);
+      final currentUserId = authState.session?.user.id;
 
-  if (currentUserId == null || currentUserId.isEmpty) {
-    return Stream.value(const <Friendship>[]);
-  }
+      if (currentUserId == null || currentUserId.isEmpty) {
+        return Stream.value(const <Friendship>[]);
+      }
 
-  final repository = ref.watch(friendsRepositoryProvider);
-  return repository.watchPendingRequests(currentUserId);
-});
+      final repository = ref.watch(friendsRepositoryProvider);
+      return repository.watchPendingRequests(currentUserId);
+    });
+
+/// Public profile of a user, null when it cannot be seen.
+final publicProfileProvider = FutureProvider.autoDispose
+    .family<FriendProfile?, String>((ref, userId) {
+      ref.watch(currentUserIdProvider);
+      return ref.watch(friendsRepositoryProvider).fetchProfile(userId);
+    });
 
 /// Current search query for the friends search field.
 final friendSearchQueryProvider = StateProvider.autoDispose<String>(
@@ -60,14 +68,14 @@ final friendSearchQueryProvider = StateProvider.autoDispose<String>(
 /// Uses `autoDispose` so results are cleared when leaving the screen.
 final friendSearchResultsProvider =
     FutureProvider.autoDispose<List<FriendSearchResult>>((ref) async {
-  final query = ref.watch(friendSearchQueryProvider);
-  final authState = ref.watch(authNotifierProvider);
-  final currentUserId = authState.session?.user.id;
+      final query = ref.watch(friendSearchQueryProvider);
+      final authState = ref.watch(authNotifierProvider);
+      final currentUserId = authState.session?.user.id;
 
-  if (currentUserId == null || currentUserId.isEmpty) {
-    return const [];
-  }
+      if (currentUserId == null || currentUserId.isEmpty) {
+        return const [];
+      }
 
-  final repository = ref.watch(friendsRepositoryProvider);
-  return repository.searchProfiles(query, currentUserId);
-});
+      final repository = ref.watch(friendsRepositoryProvider);
+      return repository.searchProfiles(query, currentUserId);
+    });

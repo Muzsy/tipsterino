@@ -13,7 +13,13 @@ import 'package:tipsterino/src/features/chat/providers/chat_providers.dart';
 import 'package:tipsterino/src/features/chat/data/chat_repository.dart';
 import 'package:tipsterino/src/features/chat/domain/chat_message.dart';
 import 'package:tipsterino/src/features/chat/domain/chat_exception.dart';
+import 'package:tipsterino/l10n/app_localizations_en.dart';
+import 'package:tipsterino/src/features/friends/domain/friendship.dart';
+import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
+import 'package:tipsterino/src/features/safety/presentation/safety_providers.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
+
+import '../support/fake_safety_repository.dart';
 
 Session _buildTestSession(String userId) {
   return Session.fromJson({
@@ -51,6 +57,10 @@ class FakeChatRepository implements ChatRepository {
   bool markConversationAsReadCalled = false;
   String? lastCurrentUserId;
   String? lastFriendId;
+
+  @override
+  Stream<Map<String, int>> watchUnreadCounts(String currentUserId) =>
+      Stream.value(const {});
 
   @override
   Future<void> markConversationAsRead({
@@ -108,9 +118,12 @@ class SendCall {
 Widget _buildChatScreen({
   required String friendId,
   FakeChatRepository? repository,
+  FakeSafetyRepository? safety,
+  bool areFriends = true,
   String userId = 'current-user-123',
 }) {
   final session = _buildTestSession(userId);
+  final friend = FriendProfile(id: friendId, nickname: 'best_friend');
   return ProviderScope(
     overrides: [
       authNotifierProvider.overrideWith(
@@ -125,6 +138,23 @@ Widget _buildChatScreen({
       ),
       if (repository != null)
         chatRepositoryProvider.overrideWithValue(repository),
+      acceptedFriendsProvider.overrideWith(
+        (ref) => Stream.value([
+          if (areFriends)
+            Friendship(
+              userId: userId,
+              friendId: friendId,
+              status: FriendStatus.accepted,
+              createdAt: DateTime.utc(2026),
+              profile: friend,
+              isRequester: true,
+            ),
+        ]),
+      ),
+      if (safety != null) ...[
+        publicProfileProvider(friendId).overrideWith((ref) async => friend),
+        safetyRepositoryProvider.overrideWithValue(safety),
+      ],
       supabaseConfigProvider.overrideWithValue(
         const SupabaseConfiguration(isConfigured: false),
       ),
@@ -133,7 +163,112 @@ Widget _buildChatScreen({
   );
 }
 
+final _loc = AppLocalizationsEn();
+
+Future<void> _openChat(WidgetTester tester) async {
+  await tester.pumpAndSettle();
+  GoRouter.of(
+    tester.element(find.byType(Scaffold).first),
+  ).go('/chat/friend-123');
+  await tester.pumpAndSettle();
+}
+
 void main() {
+  group('ChatScreen: blocking and reporting', () {
+    late FakeSafetyRepository safety;
+    setUp(() => safety = FakeSafetyRepository());
+
+    testWidgets('someone who is not a friend cannot be written to', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _buildChatScreen(
+          friendId: 'friend-123',
+          repository: FakeChatRepository(),
+          areFriends: false,
+        ),
+      );
+      await _openChat(tester);
+      expect(find.text(_loc.chat_error_not_friends), findsOneWidget);
+      expect(tester.widget<TextField>(find.byType(TextField)).enabled, isFalse);
+    });
+
+    testWidgets('the friend can be blocked after a confirmation', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _buildChatScreen(
+          friendId: 'friend-123',
+          repository: FakeChatRepository(),
+          safety: safety,
+        ),
+      );
+      await _openChat(tester);
+      expect(find.text('best_friend'), findsOneWidget);
+
+      for (final answer in [_loc.common_cancel, _loc.safety_block]) {
+        expect(safety.blocked, isEmpty);
+        await tester.tap(find.byTooltip(_loc.safety_menu));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(_loc.safety_block));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(answer));
+        await tester.pumpAndSettle();
+      }
+      expect(safety.blocked, ['friend-123']);
+      expect(find.byType(TextField).hitTestable(), findsOneWidget);
+      expect(find.text(_loc.friends_title), findsWidgets);
+    });
+
+    testWidgets('only a received message can be reported', (tester) async {
+      ChatMessage message(String id, String from, String to) => ChatMessage(
+        id: id,
+        senderId: from,
+        receiverId: to,
+        content: id,
+        createdAt: DateTime.utc(2026),
+      );
+      await tester.pumpWidget(
+        _buildChatScreen(
+          friendId: 'friend-123',
+          repository: FakeChatRepository(
+            initialMessages: [
+              message('mine', 'current-user-123', 'friend-123'),
+              message('theirs', 'friend-123', 'current-user-123'),
+            ],
+          ),
+          safety: safety,
+        ),
+      );
+      await _openChat(tester);
+
+      await tester.longPress(find.text('mine'));
+      await tester.pumpAndSettle();
+      expect(find.text(_loc.safety_report_message), findsNothing);
+
+      await tester.longPress(find.text('theirs'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_loc.safety_report_reason_other));
+      await tester.pump();
+      await tester.tap(find.text(_loc.safety_report_send));
+      await tester.pumpAndSettle();
+      expect(find.text(_loc.safety_report_note_required), findsOneWidget);
+      expect(safety.reports, isEmpty);
+
+      await tester.enterText(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(TextField),
+        ),
+        'threat',
+      );
+      await tester.tap(find.text(_loc.safety_report_send));
+      await tester.pumpAndSettle();
+      expect(safety.reports, ['message theirs other threat']);
+      expect(find.text(_loc.safety_report_done), findsOneWidget);
+    });
+  });
+
   group('ChatScreen — rendering', () {
     testWidgets('renders empty state when no messages', (tester) async {
       await tester.pumpWidget(
@@ -368,7 +503,7 @@ void main() {
       expect(find.text(loc.chat_error_too_long), findsOneWidget);
     });
 
-    testWidgets('explains that only friends can be messaged', (tester) async {
+    testWidgets('locks the field when the friendship has ended', (tester) async {
       final fakeRepo = FakeChatRepository(
         sendError: const ChatException('not_friends'),
       );
@@ -389,6 +524,26 @@ void main() {
 
       final loc = await AppLocalizations.delegate.load(const Locale('en'));
       expect(find.text(loc.chat_error_not_friends), findsOneWidget);
+      // The unsent text can still be read.
+      expect(find.text('Hello'), findsOneWidget);
+      expect(tester.widget<TextField>(find.byType(TextField)).enabled, isFalse);
+    });
+
+    testWidgets('a failed message can be sent again', (tester) async {
+      final fakeRepo = FakeChatRepository(sendError: Exception('offline'));
+      await tester.pumpWidget(
+        _buildChatScreen(friendId: 'friend-123', repository: fakeRepo),
+      );
+      await _openChat(tester);
+
+      await tester.enterText(find.byType(TextField), 'Hello');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.send));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_loc.common_retry));
+      await tester.pumpAndSettle();
+
+      expect(fakeRepo.sentMessages.map((m) => m.content), ['Hello', 'Hello']);
     });
 
     testWidgets('shows generic error snackbar on unknown exception',

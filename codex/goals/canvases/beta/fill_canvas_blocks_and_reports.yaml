@@ -1,0 +1,70 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/beta/blocks_and_reports.md"
+
+  - name: "Adatbázis és konfiguráció"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "supabase/migrations/20261225172000_blocks_and_reports.sql"
+
+  - name: "Megvalósítás az appban"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/app/router/app_router.dart"
+      - "app/lib/src/features/chat/data/chat_repository.dart"
+      - "app/lib/src/features/chat/domain/chat_message.dart"
+      - "app/lib/src/features/chat/presentation/screens/chat_screen.dart"
+      - "app/lib/src/features/chat/providers/chat_providers.dart"
+      - "app/lib/src/features/friends/data/friends_repository.dart"
+      - "app/lib/src/features/friends/domain/friend_search_result.dart"
+      - "app/lib/src/features/friends/domain/friendship.dart"
+      - "app/lib/src/features/friends/presentation/screens/friends_screen.dart"
+      - "app/lib/src/features/friends/presentation/widgets/friend_list_item.dart"
+      - "app/lib/src/features/friends/presentation/widgets/friend_request_item.dart"
+      - "app/lib/src/features/friends/presentation/widgets/friend_search_result_item.dart"
+      - "app/lib/src/features/friends/presentation/widgets/profile_avatar.dart"
+      - "app/lib/src/features/friends/providers/friends_providers.dart"
+      - "app/lib/src/features/safety/data/safety_repository.dart"
+      - "app/lib/src/features/safety/presentation/blocked_users_screen.dart"
+      - "app/lib/src/features/safety/presentation/report_dialog.dart"
+      - "app/lib/src/features/safety/presentation/safety_actions.dart"
+      - "app/lib/src/features/safety/presentation/safety_providers.dart"
+      - "app/lib/src/features/settings/presentation/screens/settings_screen.dart"
+
+  - name: "Tesztek és CI"
+    description: >
+      A canvas szerint.
+    outputs:
+      - ".github/workflows/ci_db.yml"
+      - "app/test/integration/safety_integration_test.dart"
+      - "app/test/support/fake_safety_repository.dart"
+      - "app/test/widget/blocked_users_test.dart"
+      - "app/test/widgets/chat_screen_test.dart"
+      - "app/test/widgets/friend_search_result_item_test.dart"
+      - "supabase/sql_checks/blocks_and_reports_checks.sql"
+
+  - name: "Dokumentáció"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "docs/data_model/blocks_and_reports_doc.md"
+      - "docs/data_model/profiles_table_doc.md"
+      - "docs/qa/db_checks.md"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/beta/blocks_and_reports.md
+    outputs:
+      - "codex/codex_checklist/beta/blocks_and_reports.md"
+      - "codex/reports/beta/blocks_and_reports.md"
+      - "codex/reports/beta/blocks_and_reports.verify.log"

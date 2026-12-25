@@ -4,6 +4,7 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 
 import '../../domain/friend_search_result.dart';
 import '../../domain/friend_status.dart';
+import 'profile_avatar.dart';
 
 /// List item for a public profile search result within the friends feature.
 ///
@@ -14,6 +15,8 @@ class FriendSearchResultItem extends StatelessWidget {
     super.key,
     required this.result,
     required this.onSendRequest,
+    required this.onAccept,
+    required this.onWithdraw,
     required this.onOpenChat,
     required this.onRemoveFriend,
     this.isProcessing = false,
@@ -22,6 +25,8 @@ class FriendSearchResultItem extends StatelessWidget {
 
   final FriendSearchResult result;
   final VoidCallback onSendRequest;
+  final VoidCallback onAccept;
+  final VoidCallback onWithdraw;
   final VoidCallback? onOpenChat;
   final VoidCallback? onRemoveFriend;
   final bool isProcessing;
@@ -37,20 +42,8 @@ class FriendSearchResultItem extends StatelessWidget {
     return Card(
       margin: EdgeInsets.zero,
       child: ListTile(
-        leading: CircleAvatar(
-          backgroundColor: colorScheme.tertiaryContainer,
-          foregroundColor: colorScheme.onTertiaryContainer,
-          child: Text(
-            _deriveInitials(nickname),
-            style: theme.textTheme.labelLarge?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-        title: Text(
-          nickname,
-          style: theme.textTheme.bodyLarge,
-        ),
+        leading: ProfileAvatar(profile: result.profile),
+        title: Text(nickname, style: theme.textTheme.bodyLarge),
         subtitle: Text(
           _statusLabel(loc),
           style: theme.textTheme.bodySmall?.copyWith(
@@ -97,10 +90,7 @@ class FriendSearchResultItem extends StatelessWidget {
             onPressed: onOpenChat,
           ),
           IconButton(
-            icon: Icon(
-              Icons.person_remove_outlined,
-              color: colorScheme.error,
-            ),
+            icon: Icon(Icons.person_remove_outlined, color: colorScheme.error),
             tooltip: loc.friends_remove,
             onPressed: onRemoveFriend,
           ),
@@ -108,27 +98,30 @@ class FriendSearchResultItem extends StatelessWidget {
       );
     }
 
+    if (result.canAccept) {
+      return IconButton(
+        icon: Icon(Icons.check_circle_outline, color: colorScheme.primary),
+        tooltip: loc.friends_accept,
+        onPressed: onAccept,
+      );
+    }
+
+    if (result.canWithdraw) {
+      return IconButton(
+        icon: const Icon(Icons.undo),
+        tooltip: loc.friends_withdraw_request,
+        onPressed: onWithdraw,
+      );
+    }
+
     if (result.canSendRequest) {
       return IconButton(
-        icon: Icon(
-          Icons.person_add_outlined,
-          color: colorScheme.primary,
-        ),
+        icon: Icon(Icons.person_add_outlined, color: colorScheme.primary),
         tooltip: loc.friends_send_request,
         onPressed: onSendRequest,
       );
     }
 
     return const SizedBox.shrink();
-  }
-
-  String _deriveInitials(String name) {
-    final trimmed = name.trim();
-    if (trimmed.isEmpty) return '?';
-    final parts = trimmed.split(RegExp(r'\s+'));
-    if (parts.length >= 2) {
-      return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
-    }
-    return trimmed.substring(0, trimmed.length.clamp(0, 2)).toUpperCase();
   }
 }

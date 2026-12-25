@@ -26,14 +26,19 @@ class Friendship {
 
   /// The user who initiated the friend record.
   final String userId;
+
   /// The target user of the friend record.
   final String friendId;
+
   /// Current status of this friendship record.
   final FriendStatus status;
+
   /// When this record was created.
   final DateTime createdAt;
+
   /// The OTHER user's profile (the friend or requester).
   final FriendProfile profile;
+
   /// True if the current user is the one who created this record (sent the request).
   final bool isRequester;
 
@@ -86,14 +91,8 @@ class Friendship {
   }
 
   @override
-  int get hashCode => Object.hash(
-        userId,
-        friendId,
-        status,
-        createdAt,
-        profile,
-        isRequester,
-      );
+  int get hashCode =>
+      Object.hash(userId, friendId, status, createdAt, profile, isRequester);
 
   @override
   bool operator ==(Object other) {

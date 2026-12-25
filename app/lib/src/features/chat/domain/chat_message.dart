@@ -95,13 +95,13 @@ class ChatMessage {
 
   @override
   int get hashCode => Object.hash(
-        id,
-        senderId,
-        receiverId,
-        content,
-        createdAt.millisecondsSinceEpoch,
-        readAt?.millisecondsSinceEpoch,
-      );
+    id,
+    senderId,
+    receiverId,
+    content,
+    createdAt.millisecondsSinceEpoch,
+    readAt?.millisecondsSinceEpoch,
+  );
 
   @override
   bool operator ==(Object other) {

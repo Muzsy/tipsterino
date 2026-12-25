@@ -811,7 +811,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chat_error_too_long => 'Message is too long (max 2000 characters).';
 
   @override
-  String get chat_error_not_friends => 'You can only send messages to your friends.';
+  String get chat_error_not_friends => 'You are no longer friends.';
 
   @override
   String get chat_error_generic => 'Failed to send message. Please try again.';
@@ -922,6 +922,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get friends_error_generic => 'Something went wrong. Please try again.';
+
+  @override
+  String get friends_withdraw_request => 'Withdraw request';
+
+  @override
+  String get friends_withdraw_success => 'Request withdrawn';
+
+  @override
+  String friends_unread(int count) {
+    return '$count unread messages';
+  }
+
+  @override
+  String get safety_menu => 'More actions';
+
+  @override
+  String get safety_block => 'Block';
+
+  @override
+  String safety_block_title(String nickname) {
+    return 'Block $nickname?';
+  }
+
+  @override
+  String get safety_block_body => 'You will no longer be friends, cannot message each other and will not see each other\'s profile. They are not notified.';
+
+  @override
+  String get safety_block_done => 'User blocked';
+
+  @override
+  String get safety_unblock => 'Unblock';
+
+  @override
+  String get safety_unblock_done => 'User unblocked';
+
+  @override
+  String get safety_blocked_users => 'Blocked users';
+
+  @override
+  String get safety_blocked_empty => 'You have not blocked anyone.';
+
+  @override
+  String get safety_error => 'That did not work. Please try again.';
+
+  @override
+  String get safety_report_profile => 'Report profile';
+
+  @override
+  String get safety_report_message => 'Report message';
+
+  @override
+  String get safety_report_message_info => 'The moderator only sees this message, not the conversation.';
+
+  @override
+  String get safety_report_reason_spam => 'Spam';
+
+  @override
+  String get safety_report_reason_offensive => 'Offensive content';
+
+  @override
+  String get safety_report_reason_off_topic => 'Off topic';
+
+  @override
+  String get safety_report_reason_other => 'Other';
+
+  @override
+  String get safety_report_note => 'Note';
+
+  @override
+  String get safety_report_note_required => 'Describe the problem.';
+
+  @override
+  String get safety_report_send => 'Send report';
+
+  @override
+  String get safety_report_done => 'Thank you, we received your report.';
+
+  @override
+  String get safety_report_duplicate => 'You have already reported this.';
+
+  @override
+  String get safety_report_rate_limited => 'You have sent too many reports. Try again in an hour.';
 
   @override
   String get unknown_error_try_again => 'An error occurred. Please try again.';
