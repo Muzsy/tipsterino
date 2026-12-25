@@ -1,0 +1,81 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szelvény szabályait és a DoD pontokat.
+    outputs:
+      - "canvases/bets/tickets.md"
+
+  - name: "Táblák, leadás és olvasás"
+    description: >
+      Írd meg a migrációt, az SQL-tesztet és a táblaleírást.
+    outputs:
+      - "docs/data_model/coins_ledger_table_doc.md"
+      - "docs/data_model/fixtures_and_odds_table_doc.md"
+      - "docs/data_model/tickets_table_doc.md"
+      - "supabase/migrations/20261225150000_tickets.sql"
+      - "supabase/sql_checks/tickets_checks.sql"
+
+  - name: "Szelvény és szelvénylista az appban"
+    description: >
+      Készítsd el az összeállítót, a leadást, a szelvénylistát és a végleges alsó menüt.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/app/app.dart"
+      - "app/lib/src/app/router/app_router.dart"
+      - "app/lib/src/app/router/app_shell.dart"
+      - "app/lib/src/core/time/clock_provider.dart"
+      - "app/lib/src/features/bets/bets.dart"
+      - "app/lib/src/features/bets/data/bet_slip_store.dart"
+      - "app/lib/src/features/bets/data/tickets_repository.dart"
+      - "app/lib/src/features/bets/domain/bet_pick.dart"
+      - "app/lib/src/features/bets/domain/bet_slip.dart"
+      - "app/lib/src/features/bets/domain/submit_result.dart"
+      - "app/lib/src/features/bets/domain/ticket.dart"
+      - "app/lib/src/features/bets/presentation/bet_labels.dart"
+      - "app/lib/src/features/bets/presentation/screens/bet_slip_screen.dart"
+      - "app/lib/src/features/bets/presentation/screens/bets_screen.dart"
+      - "app/lib/src/features/bets/presentation/screens/ticket_screen.dart"
+      - "app/lib/src/features/bets/presentation/state/bet_slip_provider.dart"
+      - "app/lib/src/features/bets/presentation/state/ticket_submission_provider.dart"
+      - "app/lib/src/features/bets/presentation/state/tickets_providers.dart"
+      - "app/lib/src/features/bets/presentation/widgets/bet_pick_tile.dart"
+      - "app/lib/src/features/bets/presentation/widgets/bet_slip_bar.dart"
+      - "app/lib/src/features/bets/presentation/widgets/label_value_row.dart"
+      - "app/lib/src/features/bets/presentation/widgets/message_view.dart"
+      - "app/lib/src/features/bets/presentation/widgets/odds_change_dialog.dart"
+      - "app/lib/src/features/bets/presentation/widgets/stake_field.dart"
+      - "app/lib/src/features/bets/presentation/widgets/ticket_card.dart"
+      - "app/lib/src/features/matches/presentation/screens/matches_screen.dart"
+      - "app/lib/src/features/matches/presentation/state/matches_providers.dart"
+      - "app/lib/src/features/matches/presentation/widgets/match_card.dart"
+      - "app/lib/src/features/profile/presentation/screens/profile_screen.dart"
+      - "app/lib/src/features/settings/presentation/screens/settings_screen.dart"
+      - "app/lib/src/features/wallet/data/wallet_repository.dart"
+      - "app/lib/src/features/wallet/domain/coin_transaction.dart"
+      - "app/lib/src/features/wallet/presentation/screens/coin_transactions_screen.dart"
+
+  - name: "Tesztek és CI"
+    description: >
+      Fedd le a szabályokat, a párhuzamos leadást és a teljes utat.
+    outputs:
+      - ".github/workflows/ci_db.yml"
+      - "app/test/integration/tickets_integration_test.dart"
+      - "app/test/support/fake_tickets_repository.dart"
+      - "app/test/unit/bet_slip_test.dart"
+      - "app/test/widget/bet_slip_screen_test.dart"
+      - "app/test/widget/guest_routing_shells_test.dart"
+      - "app/test/widget/matches_screen_test.dart"
+      - "docs/qa/db_checks.md"
+      - "scripts/check_db_concurrency.sh"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/bets/tickets.md
+    outputs:
+      - "codex/codex_checklist/bets/tickets.md"
+      - "codex/reports/bets/tickets.md"
+      - "codex/reports/bets/tickets.verify.log"

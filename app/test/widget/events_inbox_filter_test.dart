@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
@@ -13,6 +14,7 @@ class FakeUserEventsRepository implements UserEventsRepository {
   FakeUserEventsRepository(this._events);
 
   final List<UserEvent> _events;
+  final List<String> readIds = [];
 
   @override
   Future<List<UserEvent>> fetchPage({required int offset, required int limit}) async {
@@ -22,6 +24,7 @@ class FakeUserEventsRepository implements UserEventsRepository {
 
   @override
   Future<void> markRead({required String id}) async {
+    readIds.add(id);
     await Future<void>.delayed(Duration.zero);
   }
 }
@@ -120,5 +123,79 @@ void main() {
     expect(find.text('Balance correction'), findsNWidgets(2));
     expect(find.text('+35 TippCoins. Reason: Test'), findsOneWidget);
     expect(find.text('−35 TippCoins. Reason: Test'), findsOneWidget);
+  });
+
+  testWidgets('settled tickets have their own filter and open the ticket', (
+    tester,
+  ) async {
+    UserEvent settled(String code, int amount) => UserEvent(
+      id: code,
+      type: 'ticket_settled',
+      code: code,
+      amount: amount,
+      payload: {'ticket_id': 'ticket-$code'},
+      createdAt: DateTime.now(),
+      readAt: null,
+    );
+    final repository = FakeUserEventsRepository([
+      _signupBonusEvent(),
+      settled('won', 629),
+      settled('lost', 0),
+      settled('refunded', 100),
+    ]);
+    final router = GoRouter(
+      initialLocation: '/events',
+      routes: [
+        GoRoute(
+          path: '/events',
+          builder: (context, state) => const EventsInboxScreen(),
+        ),
+        GoRoute(
+          path: '/bets/:ticketId',
+          name: 'ticket',
+          builder: (context, state) =>
+              Text('opened ${state.pathParameters['ticketId']}'),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          userEventsRepositoryProvider.overrideWithValue(repository),
+          supabaseConfigProvider.overrideWithValue(
+            const SupabaseConfiguration(isConfigured: true),
+          ),
+        ],
+        child: MaterialApp.router(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final loc = await AppLocalizations.delegate.load(const Locale('en'));
+    await tester.tap(find.text(loc.eventsFilterTickets));
+    await tester.pumpAndSettle();
+
+    expect(find.text(loc.eventSignupBonusTitle), findsNothing);
+    expect(find.text(loc.event_ticket_won_title), findsOneWidget);
+    expect(find.text(loc.event_ticket_won_body('629')), findsOneWidget);
+    expect(find.text(loc.event_ticket_lost_title), findsOneWidget);
+    expect(find.text(loc.event_ticket_refunded_body('100')), findsOneWidget);
+
+    await tester.tap(find.text(loc.event_ticket_won_title));
+    await tester.pumpAndSettle();
+    expect(find.text('opened ticket-won'), findsOneWidget);
+    expect(repository.readIds, ['won']);
+
+    // Back leads to the notifications.
+    router.pop();
+    await tester.pumpAndSettle();
+    expect(find.text(loc.event_ticket_lost_title), findsOneWidget);
   });
 }

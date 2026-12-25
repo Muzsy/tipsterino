@@ -1,27 +1,124 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/features/auth/auth.dart';
+
+import '../../data/bet_slip_store.dart';
 import '../../domain/bet_pick.dart';
+import '../../domain/bet_slip.dart';
 
-/// Picks on the unsubmitted bet slip, in the order they were added.
-///
-/// Keyed by fixture, so a match can never hold two picks.
-class BetSlipNotifier extends Notifier<Map<int, BetPick>> {
+final betSlipStoreProvider = Provider<BetSlipStore>(
+  (_) => const BetSlipStore(),
+);
+
+enum BetSlipChange {
+  done,
+
+  /// The slip already holds the most picks allowed.
+  full,
+
+  /// The slip was sent and its outcome is not known yet.
+  locked,
+}
+
+/// The unsubmitted slip. It survives closing the app and signing in, and is
+/// deleted when the user signs out.
+class BetSlipNotifier extends Notifier<BetSlip> {
+  /// Every change waits for this, so an early tap cannot overwrite the saved
+  /// slip.
+  late Future<void> _restored;
+
   @override
-  Map<int, BetPick> build() => const {};
+  BetSlip build() {
+    ref.listen(currentUserIdProvider, (previous, next) {
+      if (previous != null && next != previous) clear();
+    });
+    _restored = _restore();
+    return const BetSlip();
+  }
 
-  /// Adds the pick, replaces another outcome of the same match, or removes the
-  /// pick when the same outcome is tapped again.
-  void toggle(BetPick pick) {
-    if (state[pick.fixtureId]?.outcome == pick.outcome) {
-      state = {...state}..remove(pick.fixtureId);
-    } else {
-      state = {...state, pick.fixtureId: pick};
+  Future<void> _restore() async {
+    try {
+      final saved = await ref.read(betSlipStoreProvider).load();
+      if (saved.picks.isNotEmpty) state = saved;
+    } catch (error) {
+      debugPrint('Loading the bet slip failed: $error');
     }
   }
 
-  void clear() => state = const {};
+  /// Adds the pick, replaces another outcome of the same match, or removes the
+  /// pick when the same outcome is tapped again.
+  Future<BetSlipChange> toggle(BetPick pick, {int? maxPicks}) async {
+    await _restored;
+    if (state.isLocked) return BetSlipChange.locked;
+    final current = state.picks[pick.fixtureId];
+    if (current?.outcome == pick.outcome) return remove(pick.fixtureId);
+    if (current == null && maxPicks != null && state.picks.length >= maxPicks) {
+      return BetSlipChange.full;
+    }
+    _set(state.withPicks({...state.picks, pick.fixtureId: pick}));
+    return BetSlipChange.done;
+  }
+
+  Future<BetSlipChange> remove(int fixtureId) async {
+    await _restored;
+    if (state.isLocked) return BetSlipChange.locked;
+    _set(state.withPicks({...state.picks}..remove(fixtureId)));
+    return BetSlipChange.done;
+  }
+
+  Future<void> setStake(int? stake) async {
+    await _restored;
+    if (state.isLocked || state.stake == stake) return;
+    _set(state.withStake(stake));
+  }
+
+  /// Takes over the odds the user approved, by fixture id.
+  Future<void> acceptOdds(Map<int, double> odds) async {
+    await _restored;
+    if (state.isLocked) return;
+    _set(
+      state.withPicks({
+        for (final MapEntry(key: id, value: pick) in state.picks.entries)
+          id: odds.containsKey(id) ? pick.withOdds(odds[id]!) : pick,
+      }),
+    );
+  }
+
+  /// Locks the slip under a request id before it is sent. An id left over from
+  /// an unanswered request is kept. The id is saved first, so the question can
+  /// be repeated even if the app is closed meanwhile.
+  Future<BetSlip> lockForSubmission() async {
+    await _restored;
+    if (!state.isLocked) {
+      state = state.withPendingRequest(newRequestId());
+      await _save(state);
+    }
+    return state;
+  }
+
+  /// Makes the slip editable again after a refusal.
+  void unlock() => _set(state.withPendingRequest(null));
+
+  Future<void> clear() async {
+    await _restored;
+    _set(const BetSlip());
+  }
+
+  void _set(BetSlip slip) {
+    state = slip;
+    _save(slip);
+  }
+
+  Future<void> _save(BetSlip slip) async {
+    try {
+      await ref.read(betSlipStoreProvider).save(slip);
+    } catch (error) {
+      debugPrint('Saving the bet slip failed: $error');
+    }
+  }
 }
 
-final betSlipProvider = NotifierProvider<BetSlipNotifier, Map<int, BetPick>>(
+final betSlipProvider = NotifierProvider<BetSlipNotifier, BetSlip>(
   BetSlipNotifier.new,
 );

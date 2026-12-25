@@ -216,6 +216,12 @@ jobs:
       - name: Run match list integration test
         run: ./scripts/flutter.sh test test/integration/matches_integration_test.dart
 
+      - name: Run ticket integration tests (submission, forged requests)
+        run: ./scripts/flutter.sh test test/integration/tickets_integration_test.dart
+
+      - name: Follow tickets from submission to payout (sample results)
+        run: ./scripts/check_settlement.sh
+
       - name: Show Edge Function log
         if: failure()
         run: docker logs supabase_edge_runtime_tipsterino

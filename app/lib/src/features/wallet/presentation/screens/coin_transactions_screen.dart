@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 
@@ -104,8 +105,15 @@ class _TransactionTile extends StatelessWidget {
     );
     final sign = transaction.amount < 0 ? '−' : '+';
     final note = transaction.note;
+    final ticketId = transaction.ticketId;
 
     return ListTile(
+      onTap: ticketId == null
+          ? null
+          : () => context.pushNamed(
+              'ticket',
+              pathParameters: {'ticketId': ticketId},
+            ),
       title: Text(_title(loc)),
       subtitle: Text(
         ['$date $time', if (note != null && note.isNotEmpty) note].join('\n'),

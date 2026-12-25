@@ -207,7 +207,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_callback_back_to_login => 'Vissza a bejelentkezéshez';
 
   @override
-  String get betsTab => 'Szelvények';
+  String get betsTab => 'Szelvényeim';
 
   @override
   String get matchesTab => 'Meccsek';
@@ -268,6 +268,207 @@ class AppLocalizationsHu extends AppLocalizations {
   String get bet_slip_clear => 'Törlés';
 
   @override
+  String get bet_slip_open => 'Szelvény';
+
+  @override
+  String get bet_slip_title => 'Szelvény';
+
+  @override
+  String get bet_slip_empty => 'A szelvény üres. Válassz oddsot a meccsek között.';
+
+  @override
+  String get bet_slip_to_matches => 'Meccsek megnyitása';
+
+  @override
+  String get bet_slip_remove => 'Tipp törlése';
+
+  @override
+  String bet_slip_full(int limit) {
+    return 'Egy szelvényen legfeljebb $limit tipp lehet.';
+  }
+
+  @override
+  String get bet_slip_locked => 'Előbb ellenőrizzük az elküldött szelvényt. Nyisd meg a szelvényt.';
+
+  @override
+  String get bet_slip_tip_closed => 'A fogadás lezárult erre a meccsre.';
+
+  @override
+  String get bet_slip_tip_stale => 'Az odds frissítésre vár.';
+
+  @override
+  String bet_slip_tip_changed(String oldOdds, String newOdds) {
+    return 'Az odds megváltozott: $oldOdds → $newOdds';
+  }
+
+  @override
+  String get bet_slip_closed_notice => 'Töröld a lezárt meccset a szelvény leadásához.';
+
+  @override
+  String get bet_slip_stale_notice => 'Az egyik odds frissítésre vár. Próbáld újra később.';
+
+  @override
+  String get bet_slip_stake => 'Tét';
+
+  @override
+  String bet_slip_stake_range(String min, String max) {
+    return 'A tét $min és $max TippCoin között lehet.';
+  }
+
+  @override
+  String get bet_slip_stake_max => 'Max';
+
+  @override
+  String bet_slip_low_balance(String balance) {
+    return 'Nincs elég TippCoinod. Az egyenleged: $balance.';
+  }
+
+  @override
+  String get bet_slip_total_odds => 'Össz-odds';
+
+  @override
+  String get bet_slip_submit => 'Szelvény leadása';
+
+  @override
+  String get bet_slip_login_notice => 'A leadáshoz jelentkezz be. A tippjeid megmaradnak.';
+
+  @override
+  String get bet_slip_checking => 'Ellenőrizzük a szelvényt…';
+
+  @override
+  String get bet_slip_unconfirmed => 'Megszakadt a kapcsolat, ezért nem tudjuk, hogy a szelvény létrejött-e. Az ellenőrzés nem ad le második szelvényt.';
+
+  @override
+  String get bet_slip_check_again => 'Ellenőrzés újra';
+
+  @override
+  String get bet_slip_failed => 'A szelvény leadása nem sikerült. Próbáld újra.';
+
+  @override
+  String get odds_change_title => 'Megváltozott az odds';
+
+  @override
+  String get odds_change_accept => 'Elfogadom az új oddsot';
+
+  @override
+  String get odds_change_cancel => 'Mégse';
+
+  @override
+  String bet_pick_choice(String outcome) {
+    return 'Tipp: $outcome';
+  }
+
+  @override
+  String get bet_outcome_home => 'Hazai (1)';
+
+  @override
+  String get bet_outcome_draw => 'Döntetlen (X)';
+
+  @override
+  String get bet_outcome_away => 'Vendég (2)';
+
+  @override
+  String get tickets_tab_open => 'Nyitott';
+
+  @override
+  String get tickets_tab_settled => 'Lezárt';
+
+  @override
+  String get tickets_empty_open => 'Nincs nyitott szelvényed.';
+
+  @override
+  String get tickets_empty_settled => 'Még nincs lezárt szelvényed.';
+
+  @override
+  String get tickets_load_error => 'A szelvények betöltése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.';
+
+  @override
+  String get tickets_guest_notice => 'Jelentkezz be, hogy lásd a szelvényeidet.';
+
+  @override
+  String get ticket_title => 'Szelvény részletei';
+
+  @override
+  String get ticket_load_error => 'A szelvény betöltése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.';
+
+  @override
+  String get ticket_not_found => 'A szelvény nem található.';
+
+  @override
+  String ticket_tips_count(int count) {
+    return '$count tipp';
+  }
+
+  @override
+  String get ticket_expected_payout => 'Várható nyeremény';
+
+  @override
+  String get ticket_payout => 'Nyeremény';
+
+  @override
+  String get ticket_created_at => 'Leadva';
+
+  @override
+  String ticket_settled_at(String time) {
+    return 'Lezárva: $time';
+  }
+
+  @override
+  String ticket_id(String id) {
+    return 'Azonosító: $id';
+  }
+
+  @override
+  String ticket_tip_result(int home, int away) {
+    return 'Végeredmény: $home–$away';
+  }
+
+  @override
+  String get ticket_waiting_for_result => 'Eredményre vár';
+
+  @override
+  String ticket_starts_in_days(int days, int hours) {
+    return 'Kezdésig $days nap $hours óra';
+  }
+
+  @override
+  String ticket_starts_in_hours(int hours, int minutes) {
+    return 'Kezdésig $hours óra $minutes perc';
+  }
+
+  @override
+  String ticket_starts_in_minutes(int minutes) {
+    return 'Kezdésig $minutes perc';
+  }
+
+  @override
+  String get ticket_status_open => 'Nyitott';
+
+  @override
+  String get ticket_status_won => 'Nyert';
+
+  @override
+  String get ticket_status_lost => 'Vesztett';
+
+  @override
+  String get ticket_status_refunded => 'Visszatérítve';
+
+  @override
+  String get ticket_status_unknown => 'Ismeretlen';
+
+  @override
+  String get tip_status_open => 'Nyitott';
+
+  @override
+  String get tip_status_won => 'Bejött';
+
+  @override
+  String get tip_status_lost => 'Nem jött be';
+
+  @override
+  String get tip_status_void => 'Érvénytelen';
+
+  @override
   String get forumTab => 'Fórum';
 
   @override
@@ -313,7 +514,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get eventsFilterCredits => 'Jóváírások';
 
   @override
-  String get eventsFilterChallenges => 'Kihívások';
+  String get eventsFilterTickets => 'Szelvények';
 
   @override
   String get eventsFilterSocial => 'Közösségi';
@@ -394,6 +595,28 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String daily_bonus_body_available_amount(Object amount) {
     return 'Igényeld a mai $amount TippCoint.';
+  }
+
+  @override
+  String get event_ticket_won_title => 'Nyert a szelvényed';
+
+  @override
+  String event_ticket_won_body(String amount) {
+    return 'Nyeremény jóváírva: +$amount TippCoin.';
+  }
+
+  @override
+  String get event_ticket_lost_title => 'Vesztett a szelvényed';
+
+  @override
+  String get event_ticket_lost_body => 'Koppints az eredményekért.';
+
+  @override
+  String get event_ticket_refunded_title => 'Visszajárt a téted';
+
+  @override
+  String event_ticket_refunded_body(String amount) {
+    return 'A szelvény minden tippje érvénytelen lett, ezért visszakaptad a tétet: +$amount TippCoin.';
   }
 
   @override

@@ -68,7 +68,7 @@
   "auth_callback_resend": "Resend verification",
   "auth_callback_error": "Callback failed: {error}",
   "auth_callback_back_to_login": "Back to login",
-  "betsTab": "Bets",
+  "betsTab": "My tickets",
   "matchesTab": "Matches",
   "matches_refresh": "Refresh",
   "matches_retry": "Retry",
@@ -91,6 +91,104 @@
     "placeholders": {"count": {"type": "int"}, "odds": {"type": "String"}}
   },
   "bet_slip_clear": "Clear",
+  "bet_slip_open": "Bet slip",
+  "bet_slip_title": "Bet slip",
+  "bet_slip_empty": "Your bet slip is empty. Pick odds from the matches.",
+  "bet_slip_to_matches": "Open matches",
+  "bet_slip_remove": "Remove tip",
+  "bet_slip_full": "A ticket can hold at most {limit} tips.",
+  "@bet_slip_full": {
+    "placeholders": {"limit": {"type": "int"}}
+  },
+  "bet_slip_locked": "The ticket you sent has to be checked first. Open the bet slip.",
+  "bet_slip_tip_closed": "Betting has closed for this match.",
+  "bet_slip_tip_stale": "The odds are waiting for an update.",
+  "bet_slip_tip_changed": "The odds have changed: {oldOdds} → {newOdds}",
+  "@bet_slip_tip_changed": {
+    "placeholders": {"oldOdds": {"type": "String"}, "newOdds": {"type": "String"}}
+  },
+  "bet_slip_closed_notice": "Remove the closed match to submit the ticket.",
+  "bet_slip_stale_notice": "Some odds are waiting for an update. Try again later.",
+  "bet_slip_stake": "Stake",
+  "bet_slip_stake_range": "The stake must be between {min} and {max} TippCoins.",
+  "@bet_slip_stake_range": {
+    "placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}
+  },
+  "bet_slip_stake_max": "Max",
+  "bet_slip_low_balance": "You do not have enough TippCoins. Your balance: {balance}.",
+  "@bet_slip_low_balance": {
+    "placeholders": {"balance": {"type": "String"}}
+  },
+  "bet_slip_total_odds": "Total odds",
+  "bet_slip_submit": "Submit ticket",
+  "bet_slip_login_notice": "Sign in to submit. Your tips are kept.",
+  "bet_slip_checking": "Checking your ticket…",
+  "bet_slip_unconfirmed": "The connection was lost, so we do not know if the ticket was created. Checking will not submit a second one.",
+  "bet_slip_check_again": "Check again",
+  "bet_slip_failed": "The ticket could not be submitted. Please try again.",
+  "odds_change_title": "The odds have changed",
+  "odds_change_accept": "Accept new odds",
+  "odds_change_cancel": "Cancel",
+  "bet_pick_choice": "Tip: {outcome}",
+  "@bet_pick_choice": {
+    "placeholders": {"outcome": {"type": "String"}}
+  },
+  "bet_outcome_home": "Home (1)",
+  "bet_outcome_draw": "Draw (X)",
+  "bet_outcome_away": "Away (2)",
+  "tickets_tab_open": "Open",
+  "tickets_tab_settled": "Settled",
+  "tickets_empty_open": "You have no open tickets.",
+  "tickets_empty_settled": "You have no settled tickets yet.",
+  "tickets_load_error": "Could not load your tickets. Check your connection and try again.",
+  "tickets_guest_notice": "Sign in to see your tickets.",
+  "ticket_title": "Ticket details",
+  "ticket_load_error": "Could not load the ticket. Check your connection and try again.",
+  "ticket_not_found": "The ticket was not found.",
+  "ticket_tips_count": "{count, plural, =1{1 tip} other{{count} tips}}",
+  "@ticket_tips_count": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "ticket_expected_payout": "Expected winnings",
+  "ticket_payout": "Winnings",
+  "ticket_created_at": "Submitted",
+  "ticket_settled_at": "Settled: {time}",
+  "@ticket_settled_at": {
+    "placeholders": {"time": {"type": "String"}}
+  },
+  "ticket_id": "ID: {id}",
+  "@ticket_id": {
+    "placeholders": {"id": {"type": "String"}}
+  },
+  "ticket_tip_result": "Result: {home}–{away}",
+  "@ticket_tip_result": {
+    "placeholders": {
+      "home": {"type": "int"},
+      "away": {"type": "int"}
+    }
+  },
+  "ticket_waiting_for_result": "Waiting for result",
+  "ticket_starts_in_days": "Starts in {days}d {hours}h",
+  "@ticket_starts_in_days": {
+    "placeholders": {"days": {"type": "int"}, "hours": {"type": "int"}}
+  },
+  "ticket_starts_in_hours": "Starts in {hours}h {minutes}m",
+  "@ticket_starts_in_hours": {
+    "placeholders": {"hours": {"type": "int"}, "minutes": {"type": "int"}}
+  },
+  "ticket_starts_in_minutes": "Starts in {minutes}m",
+  "@ticket_starts_in_minutes": {
+    "placeholders": {"minutes": {"type": "int"}}
+  },
+  "ticket_status_open": "Open",
+  "ticket_status_won": "Won",
+  "ticket_status_lost": "Lost",
+  "ticket_status_refunded": "Refunded",
+  "ticket_status_unknown": "Unknown",
+  "tip_status_open": "Open",
+  "tip_status_won": "Won",
+  "tip_status_lost": "Lost",
+  "tip_status_void": "Void",
   "forumTab": "Forum",
   "profileTab": "Profile",
   "guestInfoTitle": "Guest access info",
@@ -106,7 +204,7 @@
   "eventsEmptyBody": "We will show your events here as soon as they arrive.",
   "eventsFilterAll": "All",
   "eventsFilterCredits": "Credits",
-  "eventsFilterChallenges": "Challenges",
+  "eventsFilterTickets": "Tickets",
   "eventsFilterSocial": "Social",
   "eventsFilterSystem": "System",
   "eventsMarkAllReadTooltip": "Mark all as read",
@@ -130,6 +228,22 @@
   "daily_bonus_body_offline": "You appear to be offline. Try again.",
   "daily_bonus_cta_retry": "Retry",
   "daily_bonus_body_available_amount": "Claim today's {amount} TippCoins.",
+  "event_ticket_won_title": "Your ticket won",
+  "event_ticket_won_body": "Winnings credited: +{amount} TippCoins.",
+  "@event_ticket_won_body": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "event_ticket_lost_title": "Your ticket lost",
+  "event_ticket_lost_body": "Tap to see the results.",
+  "event_ticket_refunded_title": "Your ticket was refunded",
+  "event_ticket_refunded_body": "Every tip was void, so you got your stake back: +{amount} TippCoins.",
+  "@event_ticket_refunded_body": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
   "event_adjustment_title": "Balance correction",
   "event_adjustment_body": "{amount} TippCoins. Reason: {reason}",
   "wallet_balance_label": "Balance",

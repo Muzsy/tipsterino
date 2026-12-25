@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 
 import 'router/app_router.dart';
+import '../features/bets/bets.dart';
 import '../shared/theme/app_theme.dart';
 
 final appLocaleProvider = Provider<Locale?>((_) => null);
@@ -13,6 +14,9 @@ class TipsterinoApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(goRouterProvider);
+    // Kept alive from the start, so that signing out deletes the saved slip even
+    // if no screen has used it.
+    ref.listen(betSlipProvider, (_, _) {});
     return MaterialApp.router(
       title: 'Tipsterino',
       theme: AppTheme.lightTheme,

@@ -482,7 +482,7 @@ abstract class AppLocalizations {
   /// No description provided for @betsTab.
   ///
   /// In en, this message translates to:
-  /// **'Bets'**
+  /// **'My tickets'**
   String get betsTab;
 
   /// No description provided for @matchesTab.
@@ -581,6 +581,360 @@ abstract class AppLocalizations {
   /// **'Clear'**
   String get bet_slip_clear;
 
+  /// No description provided for @bet_slip_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Bet slip'**
+  String get bet_slip_open;
+
+  /// No description provided for @bet_slip_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Bet slip'**
+  String get bet_slip_title;
+
+  /// No description provided for @bet_slip_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bet slip is empty. Pick odds from the matches.'**
+  String get bet_slip_empty;
+
+  /// No description provided for @bet_slip_to_matches.
+  ///
+  /// In en, this message translates to:
+  /// **'Open matches'**
+  String get bet_slip_to_matches;
+
+  /// No description provided for @bet_slip_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove tip'**
+  String get bet_slip_remove;
+
+  /// No description provided for @bet_slip_full.
+  ///
+  /// In en, this message translates to:
+  /// **'A ticket can hold at most {limit} tips.'**
+  String bet_slip_full(int limit);
+
+  /// No description provided for @bet_slip_locked.
+  ///
+  /// In en, this message translates to:
+  /// **'The ticket you sent has to be checked first. Open the bet slip.'**
+  String get bet_slip_locked;
+
+  /// No description provided for @bet_slip_tip_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Betting has closed for this match.'**
+  String get bet_slip_tip_closed;
+
+  /// No description provided for @bet_slip_tip_stale.
+  ///
+  /// In en, this message translates to:
+  /// **'The odds are waiting for an update.'**
+  String get bet_slip_tip_stale;
+
+  /// No description provided for @bet_slip_tip_changed.
+  ///
+  /// In en, this message translates to:
+  /// **'The odds have changed: {oldOdds} → {newOdds}'**
+  String bet_slip_tip_changed(String oldOdds, String newOdds);
+
+  /// No description provided for @bet_slip_closed_notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the closed match to submit the ticket.'**
+  String get bet_slip_closed_notice;
+
+  /// No description provided for @bet_slip_stale_notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Some odds are waiting for an update. Try again later.'**
+  String get bet_slip_stale_notice;
+
+  /// No description provided for @bet_slip_stake.
+  ///
+  /// In en, this message translates to:
+  /// **'Stake'**
+  String get bet_slip_stake;
+
+  /// No description provided for @bet_slip_stake_range.
+  ///
+  /// In en, this message translates to:
+  /// **'The stake must be between {min} and {max} TippCoins.'**
+  String bet_slip_stake_range(String min, String max);
+
+  /// No description provided for @bet_slip_stake_max.
+  ///
+  /// In en, this message translates to:
+  /// **'Max'**
+  String get bet_slip_stake_max;
+
+  /// No description provided for @bet_slip_low_balance.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have enough TippCoins. Your balance: {balance}.'**
+  String bet_slip_low_balance(String balance);
+
+  /// No description provided for @bet_slip_total_odds.
+  ///
+  /// In en, this message translates to:
+  /// **'Total odds'**
+  String get bet_slip_total_odds;
+
+  /// No description provided for @bet_slip_submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit ticket'**
+  String get bet_slip_submit;
+
+  /// No description provided for @bet_slip_login_notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to submit. Your tips are kept.'**
+  String get bet_slip_login_notice;
+
+  /// No description provided for @bet_slip_checking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your ticket…'**
+  String get bet_slip_checking;
+
+  /// No description provided for @bet_slip_unconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection was lost, so we do not know if the ticket was created. Checking will not submit a second one.'**
+  String get bet_slip_unconfirmed;
+
+  /// No description provided for @bet_slip_check_again.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get bet_slip_check_again;
+
+  /// No description provided for @bet_slip_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The ticket could not be submitted. Please try again.'**
+  String get bet_slip_failed;
+
+  /// No description provided for @odds_change_title.
+  ///
+  /// In en, this message translates to:
+  /// **'The odds have changed'**
+  String get odds_change_title;
+
+  /// No description provided for @odds_change_accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept new odds'**
+  String get odds_change_accept;
+
+  /// No description provided for @odds_change_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get odds_change_cancel;
+
+  /// No description provided for @bet_pick_choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: {outcome}'**
+  String bet_pick_choice(String outcome);
+
+  /// No description provided for @bet_outcome_home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home (1)'**
+  String get bet_outcome_home;
+
+  /// No description provided for @bet_outcome_draw.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw (X)'**
+  String get bet_outcome_draw;
+
+  /// No description provided for @bet_outcome_away.
+  ///
+  /// In en, this message translates to:
+  /// **'Away (2)'**
+  String get bet_outcome_away;
+
+  /// No description provided for @tickets_tab_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get tickets_tab_open;
+
+  /// No description provided for @tickets_tab_settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get tickets_tab_settled;
+
+  /// No description provided for @tickets_empty_open.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no open tickets.'**
+  String get tickets_empty_open;
+
+  /// No description provided for @tickets_empty_settled.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no settled tickets yet.'**
+  String get tickets_empty_settled;
+
+  /// No description provided for @tickets_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your tickets. Check your connection and try again.'**
+  String get tickets_load_error;
+
+  /// No description provided for @tickets_guest_notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to see your tickets.'**
+  String get tickets_guest_notice;
+
+  /// No description provided for @ticket_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket details'**
+  String get ticket_title;
+
+  /// No description provided for @ticket_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the ticket. Check your connection and try again.'**
+  String get ticket_load_error;
+
+  /// No description provided for @ticket_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'The ticket was not found.'**
+  String get ticket_not_found;
+
+  /// No description provided for @ticket_tips_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 tip} other{{count} tips}}'**
+  String ticket_tips_count(int count);
+
+  /// No description provided for @ticket_expected_payout.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected winnings'**
+  String get ticket_expected_payout;
+
+  /// No description provided for @ticket_payout.
+  ///
+  /// In en, this message translates to:
+  /// **'Winnings'**
+  String get ticket_payout;
+
+  /// No description provided for @ticket_created_at.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get ticket_created_at;
+
+  /// No description provided for @ticket_settled_at.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled: {time}'**
+  String ticket_settled_at(String time);
+
+  /// No description provided for @ticket_id.
+  ///
+  /// In en, this message translates to:
+  /// **'ID: {id}'**
+  String ticket_id(String id);
+
+  /// No description provided for @ticket_tip_result.
+  ///
+  /// In en, this message translates to:
+  /// **'Result: {home}–{away}'**
+  String ticket_tip_result(int home, int away);
+
+  /// No description provided for @ticket_waiting_for_result.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for result'**
+  String get ticket_waiting_for_result;
+
+  /// No description provided for @ticket_starts_in_days.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts in {days}d {hours}h'**
+  String ticket_starts_in_days(int days, int hours);
+
+  /// No description provided for @ticket_starts_in_hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts in {hours}h {minutes}m'**
+  String ticket_starts_in_hours(int hours, int minutes);
+
+  /// No description provided for @ticket_starts_in_minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts in {minutes}m'**
+  String ticket_starts_in_minutes(int minutes);
+
+  /// No description provided for @ticket_status_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get ticket_status_open;
+
+  /// No description provided for @ticket_status_won.
+  ///
+  /// In en, this message translates to:
+  /// **'Won'**
+  String get ticket_status_won;
+
+  /// No description provided for @ticket_status_lost.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost'**
+  String get ticket_status_lost;
+
+  /// No description provided for @ticket_status_refunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get ticket_status_refunded;
+
+  /// No description provided for @ticket_status_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get ticket_status_unknown;
+
+  /// No description provided for @tip_status_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get tip_status_open;
+
+  /// No description provided for @tip_status_won.
+  ///
+  /// In en, this message translates to:
+  /// **'Won'**
+  String get tip_status_won;
+
+  /// No description provided for @tip_status_lost.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost'**
+  String get tip_status_lost;
+
+  /// No description provided for @tip_status_void.
+  ///
+  /// In en, this message translates to:
+  /// **'Void'**
+  String get tip_status_void;
+
   /// No description provided for @forumTab.
   ///
   /// In en, this message translates to:
@@ -671,11 +1025,11 @@ abstract class AppLocalizations {
   /// **'Credits'**
   String get eventsFilterCredits;
 
-  /// No description provided for @eventsFilterChallenges.
+  /// No description provided for @eventsFilterTickets.
   ///
   /// In en, this message translates to:
-  /// **'Challenges'**
-  String get eventsFilterChallenges;
+  /// **'Tickets'**
+  String get eventsFilterTickets;
 
   /// No description provided for @eventsFilterSocial.
   ///
@@ -814,6 +1168,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Claim today\'s {amount} TippCoins.'**
   String daily_bonus_body_available_amount(Object amount);
+
+  /// No description provided for @event_ticket_won_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ticket won'**
+  String get event_ticket_won_title;
+
+  /// No description provided for @event_ticket_won_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Winnings credited: +{amount} TippCoins.'**
+  String event_ticket_won_body(String amount);
+
+  /// No description provided for @event_ticket_lost_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ticket lost'**
+  String get event_ticket_lost_title;
+
+  /// No description provided for @event_ticket_lost_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to see the results.'**
+  String get event_ticket_lost_body;
+
+  /// No description provided for @event_ticket_refunded_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ticket was refunded'**
+  String get event_ticket_refunded_title;
+
+  /// No description provided for @event_ticket_refunded_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Every tip was void, so you got your stake back: +{amount} TippCoins.'**
+  String event_ticket_refunded_body(String amount);
 
   /// No description provided for @event_adjustment_title.
   ///

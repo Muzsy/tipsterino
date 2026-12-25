@@ -21,12 +21,6 @@ final upcomingMatchesProvider = FutureProvider.autoDispose<List<Match>>((ref) {
   return repository.fetchUpcoming();
 });
 
-/// Current time, renewed often enough to close matches while the list is open.
-final matchClockProvider = StreamProvider.autoDispose<DateTime>((ref) async* {
-  yield DateTime.now();
-  yield* Stream.periodic(const Duration(seconds: 10), (_) => DateTime.now());
-});
-
 final matchesFilterStoreProvider = Provider<MatchesFilterStore>(
   (_) => const MatchesFilterStore(),
 );

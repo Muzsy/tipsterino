@@ -10,7 +10,9 @@ import 'package:tipsterino/src/features/auth/presentation/screens/sign_up_wizard
 import 'package:tipsterino/src/features/events/presentation/screens/events_inbox_screen.dart';
 import 'package:tipsterino/src/features/chat/presentation/screens/chat_screen.dart';
 import 'package:tipsterino/src/features/friends/presentation/screens/friends_screen.dart';
+import 'package:tipsterino/src/features/bets/presentation/screens/bet_slip_screen.dart';
 import 'package:tipsterino/src/features/bets/presentation/screens/bets_screen.dart';
+import 'package:tipsterino/src/features/bets/presentation/screens/ticket_screen.dart';
 import 'package:tipsterino/src/features/forum/presentation/screens/forum_screen.dart';
 import 'package:tipsterino/src/features/guest_info/presentation/screens/guest_info_screen.dart';
 import 'package:tipsterino/src/features/home/presentation/screens/home_screen.dart';
@@ -25,6 +27,7 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
   const guestAllowlist = [
     '/home',
     '/matches',
+    '/matches/slip',
     '/bets',
     '/forum',
     '/guest-info',
@@ -61,7 +64,8 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
           return '/home';
         }
         if (currentPath == '/auth/login' || currentPath == '/auth/register') {
-          return '/home';
+          final from = state.uri.queryParameters['from'];
+          return guestAllowlist.contains(from) ? from : '/home';
         }
       }
 
@@ -117,12 +121,6 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
         name: 'friends',
         builder: (context, state) => const FriendsScreen(),
       ),
-      // TippCoin movements — auth-gated (not in guest allowlist).
-      GoRoute(
-        path: '/transactions',
-        name: 'transactions',
-        builder: (context, state) => const CoinTransactionsScreen(),
-      ),
       ShellRoute(
         builder: (context, state, child) => AppShell(child: child),
         routes: [
@@ -135,11 +133,27 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
             path: '/matches',
             name: 'matches',
             builder: (context, state) => const MatchesScreen(),
+            routes: [
+              GoRoute(
+                path: 'slip',
+                name: 'betSlip',
+                builder: (context, state) => const BetSlipScreen(),
+              ),
+            ],
           ),
           GoRoute(
             path: '/bets',
             name: 'bets',
             builder: (context, state) => const BetsScreen(),
+            routes: [
+              // Auth-gated: not in the guest allowlist.
+              GoRoute(
+                path: ':ticketId',
+                name: 'ticket',
+                builder: (context, state) =>
+                    TicketScreen(ticketId: state.pathParameters['ticketId']!),
+              ),
+            ],
           ),
           GoRoute(
             path: '/forum',
@@ -166,12 +180,17 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
             name: 'events',
             builder: (context, state) => const EventsInboxScreen(),
           ),
+          // TippCoin movements — auth-gated (not in guest allowlist). Inside the
+          // shell, because a second shell cannot be pushed when a ticket opens.
+          GoRoute(
+            path: '/transactions',
+            name: 'transactions',
+            builder: (context, state) => const CoinTransactionsScreen(),
+          ),
         ],
       ),
     ],
   );
 }
 
-final goRouterProvider = Provider<GoRouter>(
-  (ref) => createAppRouter(ref),
-);
+final goRouterProvider = Provider<GoRouter>((ref) => createAppRouter(ref));

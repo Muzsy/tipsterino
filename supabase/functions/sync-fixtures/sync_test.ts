@@ -11,15 +11,28 @@ import {
   toOddsRow,
 } from "./api_football.ts";
 import { SampleSource } from "./sample_source.ts";
-import { type FixtureStore, syncFixtures } from "./sync.ts";
+import { type FixtureStore, syncFixtures, syncResults } from "./sync.ts";
 
 const NOW = new Date("2026-12-25T10:00:00Z");
+
+function finished(
+  id: number,
+  status: string,
+  home: number | null,
+  away: number | null,
+): ApiFixture {
+  const item = fixture(id, "2026-12-24T15:00:00+00:00");
+  item.fixture.status.short = status;
+  item.score.fulltime = { home, away };
+  return item;
+}
 
 function fixture(id: number, date: string, leagueId = 39): ApiFixture {
   return {
     fixture: { id, date, status: { short: "NS" } },
     league: { id: leagueId, season: 2026 },
     teams: { home: { name: "Home FC" }, away: { name: "Away FC" } },
+    score: { fulltime: { home: null, away: null } },
   };
 }
 
@@ -46,6 +59,7 @@ class FakeSource implements FixtureSource {
   byId: ApiFixture[] = [];
   oddsPages: ApiOdds[][] = [[]];
   failDate?: string;
+  failId?: number;
   requestedIds: number[][] = [];
 
   fixturesOn(date: string) {
@@ -54,6 +68,9 @@ class FakeSource implements FixtureSource {
   }
   fixturesById(ids: number[]) {
     this.requestedIds.push(ids);
+    if (this.failId && ids.includes(this.failId)) {
+      return Promise.reject(new Error("ids failed"));
+    }
     return Promise.resolve(
       this.byId.filter((item) => ids.includes(item.fixture.id)),
     );
@@ -69,6 +86,7 @@ class FakeSource implements FixtureSource {
 class FakeStore implements FixtureStore {
   fixtures = new Map<number, FixtureRow>();
   odds = new Map<number, OddsRow>();
+  awaiting: number[] = [];
 
   constructor(private readonly leagueIds = [39]) {}
 
@@ -82,6 +100,9 @@ class FakeStore implements FixtureStore {
         return row.status === "NS" && kickoff >= from && kickoff < to;
       }).map((row) => row.id),
     );
+  }
+  awaitingResultIds() {
+    return Promise.resolve(this.awaiting);
   }
   saveFixtures(rows: FixtureRow[]) {
     rows.forEach((row) => this.fixtures.set(row.id, row));
@@ -139,6 +160,57 @@ Deno.test("a failed day is reported and does not stop the others", async () => {
   assertEquals([...store.fixtures.keys()], [1, 2]);
   // The match of the failed day is unknown, not moved.
   assertEquals(source.requestedIds, []);
+});
+
+Deno.test("results: asks for the awaited matches only, 20 at a time", async () => {
+  const source = new FakeSource();
+  // The league is not checked: tickets outlive a disabled league.
+  const store = new FakeStore([]);
+  store.awaiting = Array.from({ length: 41 }, (_, i) => i + 1);
+  source.byId = store.awaiting.map((id) => finished(id, "FT", 2, 1));
+
+  assertEquals(await syncResults(source, store, NOW), {
+    fixtures: 41,
+    errors: [],
+  });
+  assertEquals(source.requestedIds.map((ids) => ids.length), [20, 20, 1]);
+  assertEquals(store.fixtures.get(41)?.home_goals, 2);
+  assertEquals(store.fixtures.get(41)?.away_goals, 1);
+});
+
+Deno.test("results: a failure or a missing match does not stop the others", async () => {
+  const source = new FakeSource();
+  const store = new FakeStore();
+  store.awaiting = Array.from({ length: 41 }, (_, i) => i + 1);
+  source.failId = 1;
+  source.byId = store.awaiting.filter((id) => id !== 30)
+    .map((id) => finished(id, "FT", 0, 0));
+
+  const result = await syncResults(source, store, NOW);
+
+  assertEquals(result, {
+    fixtures: 20,
+    errors: ["ids failed", "No usable data for matches 30"],
+  });
+  assertEquals(store.fixtures.has(41), true);
+});
+
+Deno.test("the result is the regular time score of a finished match", () => {
+  const goals = (item: ApiFixture) => {
+    const row = toFixtureRow(item, NOW)!;
+    return [row.home_goals, row.away_goals];
+  };
+  for (const status of ["FT", "AET", "PEN"]) {
+    assertEquals(goals(finished(1, status, 1, 0)), [1, 0]);
+  }
+  for (const status of ["NS", "2H", "ET", "SUSP", "ABD", "AWD", "WO"]) {
+    assertEquals(goals(finished(1, status, 1, 0)), [null, null]);
+  }
+  assertEquals(goals(finished(1, "FT", 1, null)), [null, null]);
+  assertEquals(
+    goals({ ...finished(1, "FT", 1, 0), score: undefined! }),
+    [null, null],
+  );
 });
 
 Deno.test("skips incomplete matches and odds", () => {

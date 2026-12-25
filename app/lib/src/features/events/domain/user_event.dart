@@ -25,6 +25,14 @@ class UserEvent {
 
   bool get isUnread => readAt == null;
 
+  bool get isTicketSettled => type == 'ticket_settled';
+
+  /// The settled ticket this event is about.
+  String? get ticketId {
+    final id = payload?['ticket_id'];
+    return isTicketSettled && id is String ? id : null;
+  }
+
   factory UserEvent.fromMap(Map<String, dynamic> map) {
     final id = map['id'];
     if (id == null) {

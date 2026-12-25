@@ -207,7 +207,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_callback_back_to_login => 'Back to login';
 
   @override
-  String get betsTab => 'Bets';
+  String get betsTab => 'My tickets';
 
   @override
   String get matchesTab => 'Matches';
@@ -268,6 +268,213 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bet_slip_clear => 'Clear';
 
   @override
+  String get bet_slip_open => 'Bet slip';
+
+  @override
+  String get bet_slip_title => 'Bet slip';
+
+  @override
+  String get bet_slip_empty => 'Your bet slip is empty. Pick odds from the matches.';
+
+  @override
+  String get bet_slip_to_matches => 'Open matches';
+
+  @override
+  String get bet_slip_remove => 'Remove tip';
+
+  @override
+  String bet_slip_full(int limit) {
+    return 'A ticket can hold at most $limit tips.';
+  }
+
+  @override
+  String get bet_slip_locked => 'The ticket you sent has to be checked first. Open the bet slip.';
+
+  @override
+  String get bet_slip_tip_closed => 'Betting has closed for this match.';
+
+  @override
+  String get bet_slip_tip_stale => 'The odds are waiting for an update.';
+
+  @override
+  String bet_slip_tip_changed(String oldOdds, String newOdds) {
+    return 'The odds have changed: $oldOdds → $newOdds';
+  }
+
+  @override
+  String get bet_slip_closed_notice => 'Remove the closed match to submit the ticket.';
+
+  @override
+  String get bet_slip_stale_notice => 'Some odds are waiting for an update. Try again later.';
+
+  @override
+  String get bet_slip_stake => 'Stake';
+
+  @override
+  String bet_slip_stake_range(String min, String max) {
+    return 'The stake must be between $min and $max TippCoins.';
+  }
+
+  @override
+  String get bet_slip_stake_max => 'Max';
+
+  @override
+  String bet_slip_low_balance(String balance) {
+    return 'You do not have enough TippCoins. Your balance: $balance.';
+  }
+
+  @override
+  String get bet_slip_total_odds => 'Total odds';
+
+  @override
+  String get bet_slip_submit => 'Submit ticket';
+
+  @override
+  String get bet_slip_login_notice => 'Sign in to submit. Your tips are kept.';
+
+  @override
+  String get bet_slip_checking => 'Checking your ticket…';
+
+  @override
+  String get bet_slip_unconfirmed => 'The connection was lost, so we do not know if the ticket was created. Checking will not submit a second one.';
+
+  @override
+  String get bet_slip_check_again => 'Check again';
+
+  @override
+  String get bet_slip_failed => 'The ticket could not be submitted. Please try again.';
+
+  @override
+  String get odds_change_title => 'The odds have changed';
+
+  @override
+  String get odds_change_accept => 'Accept new odds';
+
+  @override
+  String get odds_change_cancel => 'Cancel';
+
+  @override
+  String bet_pick_choice(String outcome) {
+    return 'Tip: $outcome';
+  }
+
+  @override
+  String get bet_outcome_home => 'Home (1)';
+
+  @override
+  String get bet_outcome_draw => 'Draw (X)';
+
+  @override
+  String get bet_outcome_away => 'Away (2)';
+
+  @override
+  String get tickets_tab_open => 'Open';
+
+  @override
+  String get tickets_tab_settled => 'Settled';
+
+  @override
+  String get tickets_empty_open => 'You have no open tickets.';
+
+  @override
+  String get tickets_empty_settled => 'You have no settled tickets yet.';
+
+  @override
+  String get tickets_load_error => 'Could not load your tickets. Check your connection and try again.';
+
+  @override
+  String get tickets_guest_notice => 'Sign in to see your tickets.';
+
+  @override
+  String get ticket_title => 'Ticket details';
+
+  @override
+  String get ticket_load_error => 'Could not load the ticket. Check your connection and try again.';
+
+  @override
+  String get ticket_not_found => 'The ticket was not found.';
+
+  @override
+  String ticket_tips_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tips',
+      one: '1 tip',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ticket_expected_payout => 'Expected winnings';
+
+  @override
+  String get ticket_payout => 'Winnings';
+
+  @override
+  String get ticket_created_at => 'Submitted';
+
+  @override
+  String ticket_settled_at(String time) {
+    return 'Settled: $time';
+  }
+
+  @override
+  String ticket_id(String id) {
+    return 'ID: $id';
+  }
+
+  @override
+  String ticket_tip_result(int home, int away) {
+    return 'Result: $home–$away';
+  }
+
+  @override
+  String get ticket_waiting_for_result => 'Waiting for result';
+
+  @override
+  String ticket_starts_in_days(int days, int hours) {
+    return 'Starts in ${days}d ${hours}h';
+  }
+
+  @override
+  String ticket_starts_in_hours(int hours, int minutes) {
+    return 'Starts in ${hours}h ${minutes}m';
+  }
+
+  @override
+  String ticket_starts_in_minutes(int minutes) {
+    return 'Starts in ${minutes}m';
+  }
+
+  @override
+  String get ticket_status_open => 'Open';
+
+  @override
+  String get ticket_status_won => 'Won';
+
+  @override
+  String get ticket_status_lost => 'Lost';
+
+  @override
+  String get ticket_status_refunded => 'Refunded';
+
+  @override
+  String get ticket_status_unknown => 'Unknown';
+
+  @override
+  String get tip_status_open => 'Open';
+
+  @override
+  String get tip_status_won => 'Won';
+
+  @override
+  String get tip_status_lost => 'Lost';
+
+  @override
+  String get tip_status_void => 'Void';
+
+  @override
   String get forumTab => 'Forum';
 
   @override
@@ -313,7 +520,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventsFilterCredits => 'Credits';
 
   @override
-  String get eventsFilterChallenges => 'Challenges';
+  String get eventsFilterTickets => 'Tickets';
 
   @override
   String get eventsFilterSocial => 'Social';
@@ -394,6 +601,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String daily_bonus_body_available_amount(Object amount) {
     return 'Claim today\'s $amount TippCoins.';
+  }
+
+  @override
+  String get event_ticket_won_title => 'Your ticket won';
+
+  @override
+  String event_ticket_won_body(String amount) {
+    return 'Winnings credited: +$amount TippCoins.';
+  }
+
+  @override
+  String get event_ticket_lost_title => 'Your ticket lost';
+
+  @override
+  String get event_ticket_lost_body => 'Tap to see the results.';
+
+  @override
+  String get event_ticket_refunded_title => 'Your ticket was refunded';
+
+  @override
+  String event_ticket_refunded_body(String amount) {
+    return 'Every tip was void, so you got your stake back: +$amount TippCoins.';
   }
 
   @override

@@ -4,4 +4,4 @@
 - [x] Tesztek fedik a napokat, az azonosító szerinti keresést, az oddsok felső határát és a kérések közti szünetet.
 - [x] A használat és a korlátok a `docs/setup/fixtures_sync.md` fájlban vannak.
 - [x] `verify.sh` lefutott, a riport kitöltve.
-- [ ] Próbabetöltés valódi kulccsal.
+- [x] Próbabetöltés valódi kulccsal.

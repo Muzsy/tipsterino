@@ -1,7 +1,7 @@
 # Meccsek és oddsok betöltése
 
 ## 🎯 Funkció
-A `sync-fixtures` cron feladat 30 percenként elindítja az azonos nevű Edge Functiont, amely letölti a következő hét meccseit és 1X2 oddsait.
+A `sync-fixtures` cron feladat 30 percenként elindítja az azonos nevű Edge Functiont, amely letölti a következő hét meccseit és 1X2 oddsait. A `sync-results` 5 percenként ugyanezt a függvényt hívja `{"task": "results"}` törzzsel, és azoknak az esedékes meccseknek az eredményét kéri le, amelyekre nyitott tipp vár.
 
 ## 🧠 Fejlesztési részletek
 ### Helyi használat, API-kulcs nélkül
@@ -10,7 +10,7 @@ cp supabase/functions/.env.example supabase/functions/.env
 ./scripts/supabase.sh stop && ./scripts/supabase.sh start   # a titkokat induláskor olvassa be
 ./scripts/sync_fixtures.sh
 ```
-A minta beállítással (`API_FOOTBALL_SAMPLE=true`) kitalált párosítások és oddsok jönnek, valódi API-hívás nélkül. A `sync_fixtures.sh` a helyi ütemezést is bekapcsolja.
+A minta beállítással (`API_FOOTBALL_SAMPLE=true`) kitalált párosítások és oddsok jönnek, valódi API-hívás nélkül. Az eredmények is kitaláltak, köztük hosszabbításos, elmaradt és elhalasztott meccs is van. A `sync_fixtures.sh` a helyi ütemezést is bekapcsolja.
 
 ### Helyi használat, ingyenes API-kulccsal
 A `supabase/functions/.env` tartalma ilyenkor:
@@ -21,9 +21,9 @@ FIXTURES_SYNC_SECRET=<tetszőleges szöveg>
 ```
 Utána a stack újraindítása és a `./scripts/sync_fixtures.sh` ugyanaz. Az ingyenes csomag korlátai (2026-12-25-én mérve):
 - Csak a tegnapi, a mai és a holnapi (UTC) meccseket adja, ezért a lista két napra szól.
-- Napi 100, percenként 10 kérés. A függvény 6,5 másodpercenként kérdez, futásonként legfeljebb 14-szer, a helyi ütemezés pedig 6 óránkénti: naponta legfeljebb kb. 60 kérés. A `sync_fixtures.sh` minden kézi futtatása is ebből fogy.
+- Napi 100, percenként 10 kérés. A függvény 6,5 másodpercenként kérdez, futásonként legfeljebb 14-szer, a helyi ütemezés pedig 6 óránkénti: naponta legfeljebb kb. 60 kérés, a többi az eredményeké. A `sync_fixtures.sh` minden kézi futtatása is ebből fogy.
 - Odds futásonként legfeljebb 12 meccshez jön, a többinél „Nincs odds” látszik.
-- A tegnapinál régebbi vagy a holnapnál későbbre halasztott meccs állapota nem kérhető le. Az ilyen meccs tippje nem záródik le magától, mert az elszámolás csak a 48 óra után kapott válasz alapján érvénytelenít. Ilyenkor a `settlement_alerts` jelez, és a `fixtures.status` kézzel `CANC`-ra állítható. (Az elszámolás külön PR-ben érkezik.) A Pro csomaggal ez a korlát megszűnik.
+- A tegnapinál régebbi vagy a holnapnál későbbre halasztott meccs állapota nem kérhető le. Az ilyen meccs tippje nem záródik le magától, mert az elszámolás csak a 48 óra után kapott válasz alapján érvénytelenít. Ilyenkor a `settlement_alerts` jelez, és a `fixtures.status` kézzel `CANC`-ra állítható. A Pro csomaggal ez a korlát megszűnik.
 
 Pro csomagra váltáskor az `API_FOOTBALL_PLAN` sort törölni kell. A 6 óránkénti ütemezés csak a helyi adatbázisba kerül be; távoli projektben ne használj ingyenes kulcsot, mert ott 30 percenként fut.
 
@@ -36,11 +36,12 @@ Pro csomagra váltáskor az `API_FOOTBALL_PLAN` sort törölni kell. A 6 óránk
 | Edge Function | `FIXTURES_SYNC_SECRET` | közös jelszó az ütemezővel |
 | Vault | `fixtures_sync_url` | a függvény címe |
 | Vault | `fixtures_sync_secret` | ugyanaz a közös jelszó |
+| Vault | `settlement_alert_url` | nem kötelező: ide megy a riasztás (Slack- vagy Discord-webhook) |
 
 Távoli projektnél a függvény titkai `supabase secrets set` paranccsal, a Vault-értékek a kezelőfelületen állíthatók be. Amíg a két Vault-érték hiányzik, az ütemezett feladat nem csinál semmit.
 
 ### Kérések száma
-Futásonként 8 meccskérés (naponta egy), bajnokságonként nagyjából 1–3 oldal odds, és 20 áthelyezett meccsenként egy kérés. Hét bajnoksággal ez legfeljebb kb. 30, naponta kb. 1400. A Pro csomag 7500-at enged, az ingyenes 100-hoz a fenti `free` beállítás kell.
+Futásonként 8 meccskérés (naponta egy), bajnokságonként nagyjából 1–3 oldal odds, és 20 áthelyezett meccsenként egy kérés. Hét bajnoksággal ez legfeljebb kb. 30, naponta kb. 1400. Az eredménykérés csak nyitott tippre váró meccsnél fut: kezdési időpontonként jellemzően 1–3, elhalasztott meccsnél a 48 óra alatt kb. 35. A Pro csomag 7500-at enged, az ingyenes 100-hoz a fenti `free` beállítás kell.
 
 ### Hibakezelés
 - Egy sikertelen nap vagy bajnokság nem állítja meg a többit; a válasz ilyenkor 502, a részletek a függvény naplójában vannak.
@@ -50,6 +51,8 @@ Futásonként 8 meccskérés (naponta egy), bajnokságonként nagyjából 1–3 
 ## 🧪 Tesztállapot
 - `./scripts/check_functions.sh` (Deno kell hozzá)
 - `CI - DB`: a teljes út mintaadattal, a cron függvényétől az appig
+- `./scripts/sync_fixtures.sh results`: az eredmények lekérése kézzel
+- `./scripts/check_settlement.sh`: szelvények a leadástól a kifizetésig
 
 ## 📎 Kapcsolódások
 - `docs/data_model/fixtures_and_odds_table_doc.md`
