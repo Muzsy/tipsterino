@@ -68,6 +68,28 @@
   "auth_callback_error": "Hiba a visszahívás során: {error}",
   "auth_callback_back_to_login": "Vissza a bejelentkezéshez",
   "betsTab": "Szelvények",
+  "matchesTab": "Meccsek",
+  "matches_refresh": "Frissítés",
+  "matches_retry": "Újra",
+  "matches_load_error": "Nem sikerült betölteni a meccseket. Ellenőrizd a kapcsolatot, és próbáld újra.",
+  "matches_empty": "A következő 7 napban nincs meccs.",
+  "matches_empty_filtered": "Nincs a szűrőknek megfelelő meccs.",
+  "matches_filter_all_days": "Minden nap",
+  "matches_filter_all_leagues": "Minden bajnokság",
+  "matches_filter_clear": "Szűrők törlése",
+  "matches_no_odds": "Nincs odds",
+  "matches_odds_stale": "Frissítésre vár",
+  "matches_odds_updated": "Odds frissítve: {time}",
+  "@matches_odds_updated": {
+    "placeholders": {"time": {"type": "String"}}
+  },
+  "matches_betting_closed": "Fogadás lezárva",
+  "matches_market_note": "Az eredmény a rendes játékidőre szól, hosszabbítás és tizenegyesek nélkül.",
+  "bet_slip_summary": "{count, plural, =1{1 tipp} other{{count} tipp}} · össz-odds: {odds}",
+  "@bet_slip_summary": {
+    "placeholders": {"count": {"type": "int"}, "odds": {"type": "String"}}
+  },
+  "bet_slip_clear": "Törlés",
   "forumTab": "Fórum",
   "profileTab": "Profil",
   "guestInfoTitle": "Vendég információ",

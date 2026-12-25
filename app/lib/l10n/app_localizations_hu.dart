@@ -210,6 +210,64 @@ class AppLocalizationsHu extends AppLocalizations {
   String get betsTab => 'Szelvények';
 
   @override
+  String get matchesTab => 'Meccsek';
+
+  @override
+  String get matches_refresh => 'Frissítés';
+
+  @override
+  String get matches_retry => 'Újra';
+
+  @override
+  String get matches_load_error => 'Nem sikerült betölteni a meccseket. Ellenőrizd a kapcsolatot, és próbáld újra.';
+
+  @override
+  String get matches_empty => 'A következő 7 napban nincs meccs.';
+
+  @override
+  String get matches_empty_filtered => 'Nincs a szűrőknek megfelelő meccs.';
+
+  @override
+  String get matches_filter_all_days => 'Minden nap';
+
+  @override
+  String get matches_filter_all_leagues => 'Minden bajnokság';
+
+  @override
+  String get matches_filter_clear => 'Szűrők törlése';
+
+  @override
+  String get matches_no_odds => 'Nincs odds';
+
+  @override
+  String get matches_odds_stale => 'Frissítésre vár';
+
+  @override
+  String matches_odds_updated(String time) {
+    return 'Odds frissítve: $time';
+  }
+
+  @override
+  String get matches_betting_closed => 'Fogadás lezárva';
+
+  @override
+  String get matches_market_note => 'Az eredmény a rendes játékidőre szól, hosszabbítás és tizenegyesek nélkül.';
+
+  @override
+  String bet_slip_summary(int count, String odds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tipp',
+      one: '1 tipp',
+    );
+    return '$_temp0 · össz-odds: $odds';
+  }
+
+  @override
+  String get bet_slip_clear => 'Törlés';
+
+  @override
   String get forumTab => 'Fórum';
 
   @override

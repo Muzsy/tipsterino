@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/app/app.dart';
@@ -40,7 +41,7 @@ void main() {
     );
   });
 
-  testWidgets('Guest bottom nav shows Home-Bets-Forum', (tester) async {
+  testWidgets('Guest bottom nav shows Home-Matches-Bets-Forum', (tester) async {
     final loc = await AppLocalizations.delegate.load(const Locale('en'));
     await tester.pumpWidget(
       _buildApp(state: const AuthViewState(status: AuthStatus.offline)),
@@ -48,11 +49,12 @@ void main() {
 
     await tester.pumpAndSettle();
     expect(find.text(loc.homeTab), findsWidgets);
+    expect(find.text(loc.matchesTab), findsOneWidget);
     expect(find.text(loc.betsTab), findsOneWidget);
     expect(find.text(loc.forumTab), findsOneWidget);
   });
 
-  testWidgets('Auth bottom nav shows Home-Profile-Settings', (tester) async {
+  testWidgets('Auth bottom nav shows Home-Matches-Profile-Settings', (tester) async {
     final loc = await AppLocalizations.delegate.load(const Locale('en'));
     await tester.pumpWidget(
       _buildApp(state: const AuthViewState(status: AuthStatus.authenticated)),
@@ -60,8 +62,23 @@ void main() {
 
     await tester.pumpAndSettle();
     expect(find.text(loc.homeTab), findsWidgets);
+    expect(find.text(loc.matchesTab), findsOneWidget);
     expect(find.text(loc.profileTab), findsOneWidget);
     expect(find.text(loc.settingsTab), findsOneWidget);
+  });
+
+  testWidgets('Guest opens the matches tab without login', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final loc = await AppLocalizations.delegate.load(const Locale('en'));
+    await tester.pumpWidget(
+      _buildApp(state: const AuthViewState(status: AuthStatus.unauthenticated)),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(loc.matchesTab));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, loc.matchesTab), findsOneWidget);
+    expect(find.text(loc.matches_load_error), findsOneWidget);
   });
 
   testWidgets('Guest legacy routes redirect to shell tabs', (tester) async {

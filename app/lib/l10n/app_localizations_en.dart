@@ -210,6 +210,64 @@ class AppLocalizationsEn extends AppLocalizations {
   String get betsTab => 'Bets';
 
   @override
+  String get matchesTab => 'Matches';
+
+  @override
+  String get matches_refresh => 'Refresh';
+
+  @override
+  String get matches_retry => 'Retry';
+
+  @override
+  String get matches_load_error => 'The matches could not be loaded. Check your connection and try again.';
+
+  @override
+  String get matches_empty => 'There are no matches in the next 7 days.';
+
+  @override
+  String get matches_empty_filtered => 'No match fits the filters.';
+
+  @override
+  String get matches_filter_all_days => 'All days';
+
+  @override
+  String get matches_filter_all_leagues => 'All leagues';
+
+  @override
+  String get matches_filter_clear => 'Clear filters';
+
+  @override
+  String get matches_no_odds => 'No odds';
+
+  @override
+  String get matches_odds_stale => 'Waiting for update';
+
+  @override
+  String matches_odds_updated(String time) {
+    return 'Odds updated: $time';
+  }
+
+  @override
+  String get matches_betting_closed => 'Betting closed';
+
+  @override
+  String get matches_market_note => 'Results count for regular time only, without extra time and penalties.';
+
+  @override
+  String bet_slip_summary(int count, String odds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count picks',
+      one: '1 pick',
+    );
+    return '$_temp0 · total odds $odds';
+  }
+
+  @override
+  String get bet_slip_clear => 'Clear';
+
+  @override
   String get forumTab => 'Forum';
 
   @override
