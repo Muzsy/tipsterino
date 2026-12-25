@@ -131,6 +131,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get common_retry => 'Újra';
 
   @override
+  String get common_cancel => 'Mégse';
+
+  @override
   String get registerSuccess => 'Fiókod elkészült! Ellenőrizd az emailed.';
 
   @override
@@ -141,6 +144,42 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get logoutLabel => 'Kijelentkezés';
+
+  @override
+  String get delete_account_title => 'Fiók törlése';
+
+  @override
+  String get delete_account_intro => 'A törlés végleges, nem vonható vissza. Ez történik:';
+
+  @override
+  String get delete_account_effect_data => 'Törlődik a profilod, az egyenleged, a barátaid és az üzeneteid.';
+
+  @override
+  String get delete_account_effect_tickets => 'A nyitott szelvényeid megszűnnek, a tét nem jár vissza.';
+
+  @override
+  String get delete_account_effect_nickname => 'A felhasználóneved felszabadul, más is regisztrálhat vele.';
+
+  @override
+  String get delete_account_password => 'A törléshez add meg a jelszavad';
+
+  @override
+  String get delete_account_confirm_title => 'Biztosan törlöd a fiókod?';
+
+  @override
+  String get delete_account_confirm_body => 'Ezután nem tudjuk visszaállítani.';
+
+  @override
+  String get delete_account_confirm => 'Végleges törlés';
+
+  @override
+  String get delete_account_wrong_password => 'Hibás jelszó, a fiók nem törlődött.';
+
+  @override
+  String get delete_account_failed => 'A törlés nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.';
+
+  @override
+  String get delete_account_done => 'A fiókod törlődött.';
 
   @override
   String get common_next => 'Tovább';

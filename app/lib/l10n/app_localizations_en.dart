@@ -131,6 +131,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get common_retry => 'Retry';
 
   @override
+  String get common_cancel => 'Cancel';
+
+  @override
   String get registerSuccess => 'Account created! Check your inbox for confirmation.';
 
   @override
@@ -141,6 +144,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logoutLabel => 'Log out';
+
+  @override
+  String get delete_account_title => 'Delete account';
+
+  @override
+  String get delete_account_intro => 'Deletion is final and cannot be undone. This will happen:';
+
+  @override
+  String get delete_account_effect_data => 'Your profile, balance, friends and messages are deleted.';
+
+  @override
+  String get delete_account_effect_tickets => 'Your open tickets are cancelled and the stakes are not refunded.';
+
+  @override
+  String get delete_account_effect_nickname => 'Your nickname becomes free, someone else can register with it.';
+
+  @override
+  String get delete_account_password => 'Enter your password to delete the account';
+
+  @override
+  String get delete_account_confirm_title => 'Delete your account?';
+
+  @override
+  String get delete_account_confirm_body => 'We cannot restore it afterwards.';
+
+  @override
+  String get delete_account_confirm => 'Delete for good';
+
+  @override
+  String get delete_account_wrong_password => 'Wrong password, the account was not deleted.';
+
+  @override
+  String get delete_account_failed => 'Deletion failed. Check your connection and try again.';
+
+  @override
+  String get delete_account_done => 'Your account has been deleted.';
 
   @override
   String get common_next => 'Next';

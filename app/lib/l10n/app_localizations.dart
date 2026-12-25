@@ -335,6 +335,12 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get common_retry;
 
+  /// No description provided for @common_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get common_cancel;
+
   /// No description provided for @registerSuccess.
   ///
   /// In en, this message translates to:
@@ -358,6 +364,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log out'**
   String get logoutLabel;
+
+  /// No description provided for @delete_account_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get delete_account_title;
+
+  /// No description provided for @delete_account_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion is final and cannot be undone. This will happen:'**
+  String get delete_account_intro;
+
+  /// No description provided for @delete_account_effect_data.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, balance, friends and messages are deleted.'**
+  String get delete_account_effect_data;
+
+  /// No description provided for @delete_account_effect_tickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Your open tickets are cancelled and the stakes are not refunded.'**
+  String get delete_account_effect_tickets;
+
+  /// No description provided for @delete_account_effect_nickname.
+  ///
+  /// In en, this message translates to:
+  /// **'Your nickname becomes free, someone else can register with it.'**
+  String get delete_account_effect_nickname;
+
+  /// No description provided for @delete_account_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password to delete the account'**
+  String get delete_account_password;
+
+  /// No description provided for @delete_account_confirm_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get delete_account_confirm_title;
+
+  /// No description provided for @delete_account_confirm_body.
+  ///
+  /// In en, this message translates to:
+  /// **'We cannot restore it afterwards.'**
+  String get delete_account_confirm_body;
+
+  /// No description provided for @delete_account_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete for good'**
+  String get delete_account_confirm;
+
+  /// No description provided for @delete_account_wrong_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong password, the account was not deleted.'**
+  String get delete_account_wrong_password;
+
+  /// No description provided for @delete_account_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion failed. Check your connection and try again.'**
+  String get delete_account_failed;
+
+  /// No description provided for @delete_account_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deleted.'**
+  String get delete_account_done;
 
   /// No description provided for @common_next.
   ///

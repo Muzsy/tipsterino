@@ -43,6 +43,9 @@
      (every match status, won, lost, partly and fully void tickets; repeats pay once, a failing ticket stops nothing).
    - `scripts/check_settlement.sh`, run separately, needs the Edge Function with sample data
      (tickets from submission to payout through the scheduled commands).
+   Account deletion coverage:
+   - `supabase/sql_checks/account_deletion_checks.sql`
+     (wrong passwords delete nothing and are limited, no table keeps a row of the deleted user, the nickname is free again).
    Friends and chat permission coverage:
    - `supabase/sql_checks/friends_chat_permissions_checks.sql`
      (every forbidden `friends`/`messages` operation must fail, realtime publication must contain both tables).

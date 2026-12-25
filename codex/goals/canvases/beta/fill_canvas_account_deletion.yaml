@@ -1,0 +1,52 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/beta/account_deletion.md"
+
+  - name: "Adatbázis és konfiguráció"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "supabase/migrations/20261225171000_account_deletion.sql"
+
+  - name: "Megvalósítás az appban"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/app/router/app_router.dart"
+      - "app/lib/src/features/auth/data/account_repository.dart"
+      - "app/lib/src/features/auth/presentation/screens/delete_account_screen.dart"
+      - "app/lib/src/features/auth/presentation/state/account_provider.dart"
+      - "app/lib/src/features/auth/presentation/state/auth_provider.dart"
+      - "app/lib/src/features/settings/presentation/screens/settings_screen.dart"
+
+  - name: "Tesztek és CI"
+    description: >
+      A canvas szerint.
+    outputs:
+      - ".github/workflows/ci_db.yml"
+      - "app/test/integration/account_deletion_integration_test.dart"
+      - "app/test/widget/delete_account_test.dart"
+      - "supabase/sql_checks/account_deletion_checks.sql"
+
+  - name: "Dokumentáció"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "docs/core_logic/account_deletion.md"
+      - "docs/qa/db_checks.md"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/beta/account_deletion.md
+    outputs:
+      - "codex/codex_checklist/beta/account_deletion.md"
+      - "codex/reports/beta/account_deletion.md"
+      - "codex/reports/beta/account_deletion.verify.log"
