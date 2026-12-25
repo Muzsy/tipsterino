@@ -1,0 +1,79 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a meccslista szabályait és a DoD pontokat.
+    outputs:
+      - "canvases/matches/fixtures_and_odds.md"
+
+  - name: "Táblák, lista és ütemezés"
+    description: >
+      Írd meg a migrációkat és az SQL-tesztet.
+    outputs:
+      - "supabase/migrations/20261225140000_fixtures_and_odds.sql"
+      - "supabase/migrations/20261225140100_fixtures_sync_schedule.sql"
+      - "supabase/sql_checks/fixtures_and_odds_checks.sql"
+      - "docs/data_model/fixtures_and_odds_table_doc.md"
+
+  - name: "Betöltő Edge Function"
+    description: >
+      Töltsd be a meccseket és oddsokat az API-Footballból, kulcs nélkül mintaadatból.
+    outputs:
+      - "supabase/.gitignore"
+      - "supabase/config.toml"
+      - "supabase/functions/.env.example"
+      - "supabase/functions/sync-fixtures/api_football.ts"
+      - "supabase/functions/sync-fixtures/deno.json"
+      - "supabase/functions/sync-fixtures/index.ts"
+      - "supabase/functions/sync-fixtures/sample_source.ts"
+      - "supabase/functions/sync-fixtures/sync.ts"
+      - "supabase/functions/sync-fixtures/sync_test.ts"
+      - "scripts/check_functions.sh"
+      - "scripts/sync_fixtures.sh"
+      - "docs/setup/fixtures_sync.md"
+
+  - name: "Meccslista és tippválasztás"
+    description: >
+      Készítsd el a matches feature-t, a szűrőket és a tippek sávját.
+    outputs:
+      - "app/lib/src/app/router/app_router.dart"
+      - "app/lib/src/app/router/app_shell.dart"
+      - "app/lib/src/features/bets/bets.dart"
+      - "app/lib/src/features/bets/domain/bet_pick.dart"
+      - "app/lib/src/features/bets/presentation/state/bet_slip_provider.dart"
+      - "app/lib/src/features/bets/presentation/widgets/bet_slip_bar.dart"
+      - "app/lib/src/features/matches/data/matches_filter_store.dart"
+      - "app/lib/src/features/matches/data/matches_repository.dart"
+      - "app/lib/src/features/matches/domain/match.dart"
+      - "app/lib/src/features/matches/domain/matches_filter.dart"
+      - "app/lib/src/features/matches/presentation/screens/matches_screen.dart"
+      - "app/lib/src/features/matches/presentation/state/matches_providers.dart"
+      - "app/lib/src/features/matches/presentation/widgets/match_card.dart"
+      - "app/lib/src/features/matches/presentation/widgets/matches_filter_bar.dart"
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/pubspec.yaml"
+      - "app/pubspec.lock"
+
+  - name: "Tesztek és CI"
+    description: >
+      Fedd le a szabályokat, és futtasd a teljes utat a DB-s CI-ben.
+    outputs:
+      - ".github/workflows/ci.yml"
+      - ".github/workflows/ci_db.yml"
+      - "app/test/integration/matches_integration_test.dart"
+      - "app/test/unit/match_test.dart"
+      - "app/test/unit/matches_filter_provider_test.dart"
+      - "app/test/widget/guest_routing_shells_test.dart"
+      - "app/test/widget/matches_screen_test.dart"
+      - "docs/qa/db_checks.md"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/matches/fixtures_and_odds.md
+    outputs:
+      - "codex/codex_checklist/matches/fixtures_and_odds.md"
+      - "codex/reports/matches/fixtures_and_odds.md"
+      - "codex/reports/matches/fixtures_and_odds.verify.log"
