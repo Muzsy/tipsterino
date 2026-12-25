@@ -77,11 +77,14 @@ Deno.test("asks odds match by match, at most 12 times", async () => {
 
 Deno.test("keeps a pause between requests", async () => {
   const { source, times } = createSource({}, 60);
+  const start = Date.now();
   await Promise.all([
     source.fixturesOn("2026-12-24"),
     source.fixturesOn("2026-12-25"),
     source.fixturesOn("2026-12-26"),
   ]);
-  assertEquals(times[1] - times[0] >= 50, true);
-  assertEquals(times[2] - times[1] >= 50, true);
+  // Measured from the start: a busy machine can delay any one request, which
+  // shortens the gap to the next. 5 ms is for the rounding of the clock.
+  assertEquals(times[1] - start >= 55, true);
+  assertEquals(times[2] - start >= 115, true);
 });
