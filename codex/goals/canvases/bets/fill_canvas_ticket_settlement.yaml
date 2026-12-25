@@ -1,0 +1,60 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd az elszámolás szabályait és a DoD pontokat.
+    outputs:
+      - "canvases/bets/ticket_settlement.md"
+
+  - name: "Eredmények, elszámolás, riasztás"
+    description: >
+      Bővítsd a letöltő függvényt, írd meg a migrációt és a leírásokat.
+    outputs:
+      - "docs/core_logic/ticket_settlement.md"
+      - "docs/data_model/fixtures_and_odds_table_doc.md"
+      - "docs/data_model/tickets_table_doc.md"
+      - "docs/data_model/user_events_table_doc.md"
+      - "docs/qa/db_checks.md"
+      - "docs/screens/events_inbox_screen.md"
+      - "docs/setup/fixtures_sync.md"
+      - "supabase/functions/sync-fixtures/api_football.ts"
+      - "supabase/functions/sync-fixtures/index.ts"
+      - "supabase/functions/sync-fixtures/sample_source.ts"
+      - "supabase/functions/sync-fixtures/sync.ts"
+      - "supabase/functions/sync-fixtures/sync_test.ts"
+      - "supabase/migrations/20261225160000_ticket_settlement.sql"
+
+  - name: "Eredmény és értesítés az appban"
+    description: >
+      Jelenítsd meg a végeredményt és a szelvények lezárásáról szóló értesítést.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/features/bets/domain/ticket.dart"
+      - "app/lib/src/features/bets/presentation/screens/ticket_screen.dart"
+      - "app/lib/src/features/events/domain/events_filter.dart"
+      - "app/lib/src/features/events/domain/user_event.dart"
+      - "app/lib/src/features/events/presentation/screens/events_inbox_screen.dart"
+
+  - name: "Tesztek és CI"
+    description: >
+      Fedd le a szabályokat, a párhuzamos futást és a teljes utat.
+    outputs:
+      - ".github/workflows/ci_db.yml"
+      - "app/test/support/fake_tickets_repository.dart"
+      - "app/test/widget/bet_slip_screen_test.dart"
+      - "app/test/widget/events_inbox_filter_test.dart"
+      - "scripts/check_db_concurrency.sh"
+      - "scripts/check_settlement.sh"
+      - "scripts/sync_fixtures.sh"
+      - "supabase/sql_checks/ticket_settlement_checks.sql"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/bets/ticket_settlement.md
+    outputs:
+      - "codex/codex_checklist/bets/ticket_settlement.md"
+      - "codex/reports/bets/ticket_settlement.md"
+      - "codex/reports/bets/ticket_settlement.verify.log"
