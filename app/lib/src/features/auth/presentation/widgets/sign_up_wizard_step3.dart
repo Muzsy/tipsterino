@@ -9,6 +9,7 @@ class SignUpWizardStep3 extends StatelessWidget {
     required this.state,
     required this.loc,
     required this.isOffline,
+    required this.onAdultChanged,
     required this.onTermsChanged,
     required this.onPrivacyChanged,
     required this.avatarLabel,
@@ -17,6 +18,7 @@ class SignUpWizardStep3 extends StatelessWidget {
   final SignupWizardState state;
   final AppLocalizations loc;
   final bool isOffline;
+  final ValueChanged<bool> onAdultChanged;
   final ValueChanged<bool> onTermsChanged;
   final ValueChanged<bool> onPrivacyChanged;
   final String Function(String key) avatarLabel;
@@ -35,6 +37,12 @@ class SignUpWizardStep3 extends StatelessWidget {
           const SizedBox(height: 16),
           _buildSummaryCard(context),
           const SizedBox(height: 16),
+          CheckboxListTile(
+            value: state.isAdult,
+            onChanged: (value) => onAdultChanged(value ?? false),
+            title: Text(loc.auth_consent_adult_label),
+            controlAffinity: ListTileControlAffinity.leading,
+          ),
           CheckboxListTile(
             value: state.termsAccepted,
             onChanged: (value) => onTermsChanged(value ?? false),

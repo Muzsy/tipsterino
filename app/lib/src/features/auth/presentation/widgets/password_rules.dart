@@ -1,52 +1,40 @@
 import 'package:flutter/material.dart';
 
-class PasswordRuleData {
-  const PasswordRuleData({
-    required this.label,
-    required this.isSatisfied,
-  });
+import 'package:tipsterino/l10n/app_localizations.dart';
 
-  final String label;
-  final bool isSatisfied;
-}
+import '../../domain/password_policy.dart';
 
+/// Lists the password rules that are not met yet.
 class PasswordRules extends StatelessWidget {
-  const PasswordRules({
-    super.key,
-    required this.title,
-    required this.rules,
-  });
+  const PasswordRules({super.key, required this.policy});
 
-  final String title;
-  final List<PasswordRuleData> rules;
+  final PasswordPolicy policy;
 
   @override
   Widget build(BuildContext context) {
-    final unsatisfied = rules.where((rule) => !rule.isSatisfied).toList();
-    if (unsatisfied.isEmpty) {
-      return const SizedBox.shrink();
-    }
+    final loc = AppLocalizations.of(context)!;
+    final missing = [
+      if (!policy.hasMinLength) loc.auth_password_rule_min_length,
+      if (!policy.hasUppercase) loc.auth_password_rule_uppercase,
+      if (!policy.hasLowercase) loc.auth_password_rule_lowercase,
+      if (!policy.hasSpecialChar) loc.auth_password_rule_special,
+    ];
+    if (missing.isEmpty) return const SizedBox.shrink();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          title,
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-        const SizedBox(height: 8),
-        ...unsatisfied.map(
-          (rule) => Padding(
+        for (final rule in missing)
+          Padding(
             padding: const EdgeInsets.only(bottom: 6),
             child: Row(
               children: [
                 const Icon(Icons.circle, size: 8),
                 const SizedBox(width: 8),
-                Expanded(child: Text(rule.label)),
+                Expanded(child: Text(rule)),
               ],
             ),
           ),
-        ),
       ],
     );
   }

@@ -141,7 +141,7 @@ A felhasználó létrehozása során a kötelező profilmezők **már a signup p
 2. Avatar választás (kötelező; első körben preset/asset alapú)
 3. Email (kötelező)
 4. Jelszó (kötelező)
-5. ÁSZF/Adatkezelés elfogadás (kötelező)
+5. 18+ nyilatkozat, ÁSZF és adatkezelés elfogadása (kötelező)
 6. Submit → **Supabase signUp**
 
 **Nickname elérhetőség ellenőrzés**
@@ -151,7 +151,7 @@ A felhasználó létrehozása során a kötelező profilmezők **már a signup p
 
 ### 6.3 SignUp API kötelező tartalma
 
-* `auth.signUp(email, password, data: { nickname, avatar_key })`
+* `auth.signUp(email, password, data: { nickname, avatar_key, consents: ['adult', 'terms', 'privacy'] })`
 * A `nickname` és `avatar_key` a Supabase `raw_user_meta_data`-ba kerül, amit a DB trigger felhasznál.
 
 ### 6.4 Verify pending
@@ -196,8 +196,15 @@ SignUp után:
 
 ## 8) Jelszó reset
 
-* `forgot password` → email reset link
-* link megnyitás → új jelszó beállítás → belépés vagy vissza a loginra
+1. `/auth/forgot-password`: a felhasználó megadja a címét, a levél linkje az `io.tipsterino://auth-callback/auth/callback/reset` címre vezet.
+2. `/auth/callback/reset`: az app a link egyszer használható kódját munkamenetre váltja, majd új jelszót kér.
+3. Mentés után a felhasználó be van jelentkezve, a többi készülékén a szerver kilépteti.
+
+Szabályok:
+
+* A kérés válasza ismeretlen címnél is ugyanaz. A levélküldési korlát hibáját sem jelezzük, mert csak létező címnél fordulhat elő.
+* A link csak azon a telefonon működik, amelyik kérte (PKCE): a kód párja az app tárhelyén van. Új kérés az előző linket érvényteleníti, ezért újraküldés előtt 60 másodpercet kell várni.
+* A jelszószabályok helye: `app/lib/src/features/auth/domain/password_policy.dart`. A szerver csak a 8 karaktert ellenőrzi, mert a Supabase összetettségi beállításai számjegyet is kérnének.
 
 ## 9) DB-s garanciák (AUTH_NO_PROFILE kizárásának lényege)
 
@@ -220,6 +227,7 @@ SignUp után:
   * `raw_user_meta_data.nickname` + `raw_user_meta_data.avatar_key` kiolvasása
   * `INSERT INTO public.profiles (id, nickname, avatar_key, ...) VALUES (...)`
   * ha hiányzik mező vagy ütközik a unique nickname → `RAISE EXCEPTION`
+  * ha hiányzik a `consents` (`adult`, `terms`, `privacy`) → `RAISE EXCEPTION`; az időpont a `profiles.consented_at` mezőbe kerül
 
 **Eredmény:** ha nincs kötelező adat, a signup tranzakció elhasal → nem jön létre „félkész” user.
 

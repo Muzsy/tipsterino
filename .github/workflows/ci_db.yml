@@ -134,6 +134,7 @@ jobs:
                       "user_metadata": {
                           "nickname": nickname,
                           "avatar_key": "default",
+                          "consents": ["adult", "terms", "privacy"],
                       },
                   }
               ).encode("utf-8")
@@ -209,6 +210,9 @@ jobs:
 
       - name: Run friends and chat integration tests (RLS + realtime)
         run: ./scripts/flutter.sh test test/integration/chat_integration_test.dart
+
+      - name: Run password reset integration test (email, link, new password)
+        run: ./scripts/flutter.sh test test/integration/password_reset_integration_test.dart
 
       - name: Run wallet integration tests (ledger, settings)
         run: ./scripts/flutter.sh test test/integration/wallet_integration_test.dart

@@ -192,6 +192,7 @@ class _SignUpWizardScreenState extends ConsumerState<SignUpWizardScreen> {
           state: state,
           loc: loc,
           isOffline: isOffline,
+          onAdultChanged: ref.read(signupWizardProvider.notifier).toggleAdult,
           onTermsChanged: (accepted) => ref
               .read(signupWizardProvider.notifier)
               .toggleTermsAccepted(accepted),

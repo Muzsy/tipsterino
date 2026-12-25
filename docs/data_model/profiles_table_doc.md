@@ -80,6 +80,14 @@ Következmény:
 - kizárólag a DB állítja be alapértelmezett értékként.
 - **nem módosítható**.
 
+#### 5) `consented_at` (timestamptz)
+**Szerep:** mikor nyilatkozott a felhasználó arról, hogy elmúlt 18 éves, és fogadta el az ÁSZF-et és az adatkezelést.
+
+**Logika:**
+- a trigger tölti ki, és a `raw_user_meta_data->'consents'` mindhárom eleme (`adult`, `terms`, `privacy`) nélkül nem jön létre fiók.
+- a mező bevezetése előtti fiókoknál `NULL`.
+- **nem módosítható**; a kliens a táblában csak az `avatar_key` mezőt írhatja.
+
 ## 🛡️ RLS / Policy logika (kód nélkül)
 
 ### RLS állapot

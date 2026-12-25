@@ -203,6 +203,138 @@ abstract class AppLocalizations {
   /// **'Authentication failed'**
   String get authGenericError;
 
+  /// No description provided for @auth_error_invalid_credentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email address or password.'**
+  String get auth_error_invalid_credentials;
+
+  /// No description provided for @auth_error_email_not_confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your email address first, using the message we sent you.'**
+  String get auth_error_email_not_confirmed;
+
+  /// No description provided for @auth_error_try_later.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again later.'**
+  String get auth_error_try_later;
+
+  /// No description provided for @auth_error_connection.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect. Check your internet connection and try again.'**
+  String get auth_error_connection;
+
+  /// No description provided for @auth_password_show.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get auth_password_show;
+
+  /// No description provided for @auth_password_hide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get auth_password_hide;
+
+  /// No description provided for @auth_forgot_password_link.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password'**
+  String get auth_forgot_password_link;
+
+  /// No description provided for @auth_forgot_password_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a new password'**
+  String get auth_forgot_password_title;
+
+  /// No description provided for @auth_forgot_password_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address and we will send you a link to set a new password.'**
+  String get auth_forgot_password_body;
+
+  /// No description provided for @auth_forgot_password_send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send link'**
+  String get auth_forgot_password_send;
+
+  /// No description provided for @auth_forgot_password_send_again.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again in {seconds} s'**
+  String auth_forgot_password_send_again(int seconds);
+
+  /// No description provided for @auth_forgot_password_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'If there is an account with this address, we have sent the link. Open it on this phone, it does not work elsewhere.'**
+  String get auth_forgot_password_sent;
+
+  /// No description provided for @auth_reset_password_title.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get auth_reset_password_title;
+
+  /// No description provided for @auth_reset_password_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new password for your account.'**
+  String get auth_reset_password_body;
+
+  /// No description provided for @auth_reset_password_new_label.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get auth_reset_password_new_label;
+
+  /// No description provided for @auth_reset_password_save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save password'**
+  String get auth_reset_password_save;
+
+  /// No description provided for @auth_reset_password_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your new password is set and you are signed in.'**
+  String get auth_reset_password_saved;
+
+  /// No description provided for @auth_reset_password_same.
+  ///
+  /// In en, this message translates to:
+  /// **'The new password must differ from the old one.'**
+  String get auth_reset_password_same;
+
+  /// No description provided for @auth_reset_password_weak.
+  ///
+  /// In en, this message translates to:
+  /// **'This password is too weak. Choose another one.'**
+  String get auth_reset_password_weak;
+
+  /// No description provided for @auth_reset_password_link_expired.
+  ///
+  /// In en, this message translates to:
+  /// **'The link has expired or was already used. It may also have been requested on another phone.'**
+  String get auth_reset_password_link_expired;
+
+  /// No description provided for @auth_reset_password_request_new.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a new link'**
+  String get auth_reset_password_request_new;
+
+  /// No description provided for @common_retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get common_retry;
+
   /// No description provided for @registerSuccess.
   ///
   /// In en, this message translates to:
@@ -370,6 +502,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I agree to the Data Processing Policy'**
   String get auth_consent_privacy_label;
+
+  /// No description provided for @auth_consent_adult_label.
+  ///
+  /// In en, this message translates to:
+  /// **'I am at least 18 years old'**
+  String get auth_consent_adult_label;
 
   /// No description provided for @auth_signup_submit.
   ///

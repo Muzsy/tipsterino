@@ -48,7 +48,7 @@ $$;
 -- Test data. Ticket T1 is the worked example of the specification.
 -- ---------------------------------------------------------------------------
 INSERT INTO auth.users (id, email_confirmed_at, raw_user_meta_data) VALUES
-  ('d1000000-0000-0000-0000-00000000000a', now(), '{"nickname":"settle_test_a","avatar_key":"default"}');
+  ('d1000000-0000-0000-0000-00000000000a', now(), '{"nickname":"settle_test_a","avatar_key":"default","consents":["adult","terms","privacy"]}');
 SELECT public.post_coin_transaction(
   'd1000000-0000-0000-0000-00000000000a', 'adjustment', 1000, 'settlement_checks', 'settlement_checks');
 

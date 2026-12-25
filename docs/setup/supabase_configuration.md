@@ -24,7 +24,11 @@
 - A local Supabase auth alap URL:
   - `supabase/config.toml` -> `[auth].site_url = "http://127.0.0.1:3000"`
 - Engedelyezett auth redirect URL-ek:
-  - `supabase/config.toml` -> `[auth].additional_redirect_urls = ["https://127.0.0.1:3000"]`
+  - `supabase/config.toml` -> `[auth].additional_redirect_urls`
+  - Tavoli projektnel ugyanezt a ket app-cimet kell felvenni (Authentication -> URL Configuration -> Redirect URLs):
+    - `io.tipsterino://auth-callback/auth/callback` (email megerositese)
+    - `io.tipsterino://auth-callback/auth/callback/reset` (jelszo-visszaallitas)
+- Legrovidebb jelszo: 8 karakter (`minimum_password_length`; tavoli projektnel: Authentication -> Providers -> Email).
 - Az app callback route:
   - `app/lib/src/app/router/app_router.dart` -> `path: '/auth/callback'`
 - Kovetelmeny: a callback path legyen konzisztens az auth redirect URL-lel (site_url + callback route).

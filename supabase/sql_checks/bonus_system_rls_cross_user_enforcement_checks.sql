@@ -12,11 +12,11 @@ DECLARE
 BEGIN
   -- Arrange deterministic fixtures for cross-user checks.
   INSERT INTO auth.users (id, raw_user_meta_data)
-  VALUES (v_user1, '{"nickname":"rls_test_u1","avatar_key":"avatar_u1"}'::jsonb)
+  VALUES (v_user1, '{"nickname":"rls_test_u1","avatar_key":"avatar_u1","consents":["adult","terms","privacy"]}'::jsonb)
   ON CONFLICT (id) DO NOTHING;
 
   INSERT INTO auth.users (id, raw_user_meta_data)
-  VALUES (v_user2, '{"nickname":"rls_test_u2","avatar_key":"avatar_u2"}'::jsonb)
+  VALUES (v_user2, '{"nickname":"rls_test_u2","avatar_key":"avatar_u2","consents":["adult","terms","privacy"]}'::jsonb)
   ON CONFLICT (id) DO NOTHING;
 
   INSERT INTO public.profiles (id, nickname, avatar_key)

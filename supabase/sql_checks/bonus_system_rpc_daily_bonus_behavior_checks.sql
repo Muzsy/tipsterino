@@ -42,7 +42,9 @@ BEGIN
       'nickname',
       lower(substr(translate(v_user_id::text, '-', ''), 1, 10)),
       'avatar_key',
-      'default'
+      'default',
+      'consents',
+      '["adult","terms","privacy"]'::jsonb
     )
   );
 

@@ -17,6 +17,7 @@ const _emailLabel = 'Email address';
 const _passwordLabel = 'Password';
 const _commonNext = 'Next';
 const _nicknameLabel = 'Nickname';
+const _consentAdultLabel = 'I am at least 18 years old';
 const _consentTermsLabel = 'I agree to the Terms of Service';
 const _consentPrivacyLabel = 'I agree to the Data Processing Policy';
 const _signupSubmit = 'Create account';
@@ -113,6 +114,7 @@ void main() {
     await tester.tap(find.widgetWithText(ElevatedButton, _commonNext));
     await tester.pumpAndSettle();
 
+    await tester.tap(find.widgetWithText(CheckboxListTile, _consentAdultLabel));
     await tester.tap(find.widgetWithText(CheckboxListTile, _consentTermsLabel));
     await tester.tap(find.widgetWithText(CheckboxListTile, _consentPrivacyLabel));
     await tester.pumpAndSettle();

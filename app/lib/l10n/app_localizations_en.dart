@@ -63,6 +63,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authGenericError => 'Authentication failed';
 
   @override
+  String get auth_error_invalid_credentials => 'Wrong email address or password.';
+
+  @override
+  String get auth_error_email_not_confirmed => 'Confirm your email address first, using the message we sent you.';
+
+  @override
+  String get auth_error_try_later => 'Too many attempts. Try again later.';
+
+  @override
+  String get auth_error_connection => 'Could not connect. Check your internet connection and try again.';
+
+  @override
+  String get auth_password_show => 'Show password';
+
+  @override
+  String get auth_password_hide => 'Hide password';
+
+  @override
+  String get auth_forgot_password_link => 'Forgot password';
+
+  @override
+  String get auth_forgot_password_title => 'Request a new password';
+
+  @override
+  String get auth_forgot_password_body => 'Enter your email address and we will send you a link to set a new password.';
+
+  @override
+  String get auth_forgot_password_send => 'Send link';
+
+  @override
+  String auth_forgot_password_send_again(int seconds) {
+    return 'Send again in $seconds s';
+  }
+
+  @override
+  String get auth_forgot_password_sent => 'If there is an account with this address, we have sent the link. Open it on this phone, it does not work elsewhere.';
+
+  @override
+  String get auth_reset_password_title => 'New password';
+
+  @override
+  String get auth_reset_password_body => 'Choose a new password for your account.';
+
+  @override
+  String get auth_reset_password_new_label => 'New password';
+
+  @override
+  String get auth_reset_password_save => 'Save password';
+
+  @override
+  String get auth_reset_password_saved => 'Your new password is set and you are signed in.';
+
+  @override
+  String get auth_reset_password_same => 'The new password must differ from the old one.';
+
+  @override
+  String get auth_reset_password_weak => 'This password is too weak. Choose another one.';
+
+  @override
+  String get auth_reset_password_link_expired => 'The link has expired or was already used. It may also have been requested on another phone.';
+
+  @override
+  String get auth_reset_password_request_new => 'Request a new link';
+
+  @override
+  String get common_retry => 'Retry';
+
+  @override
   String get registerSuccess => 'Account created! Check your inbox for confirmation.';
 
   @override
@@ -145,6 +213,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get auth_consent_privacy_label => 'I agree to the Data Processing Policy';
+
+  @override
+  String get auth_consent_adult_label => 'I am at least 18 years old';
 
   @override
   String get auth_signup_submit => 'Create account';

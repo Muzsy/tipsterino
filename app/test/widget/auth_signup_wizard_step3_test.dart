@@ -105,13 +105,12 @@ void main() {
     expect(tester.widget<ElevatedButton>(submitButton).onPressed, isNull);
 
     final checkboxes = find.byType(CheckboxListTile);
-    expect(checkboxes, findsNWidgets(2));
-    await tester.tap(checkboxes.first);
-    await tester.pumpAndSettle();
-    expect(tester.widget<ElevatedButton>(submitButton).onPressed, isNull);
-
-    await tester.tap(checkboxes.last);
-    await tester.pumpAndSettle();
+    expect(checkboxes, findsNWidgets(3));
+    for (var i = 0; i < 3; i++) {
+      expect(tester.widget<ElevatedButton>(submitButton).onPressed, isNull);
+      await tester.tap(checkboxes.at(i));
+      await tester.pumpAndSettle();
+    }
     expect(tester.widget<ElevatedButton>(submitButton).onPressed, isNotNull);
 
     await tester.tap(submitButton);
@@ -208,10 +207,10 @@ void main() {
     expect(find.byType(SignUpWizardStep3), findsOneWidget);
 
     final checkboxes = find.byType(CheckboxListTile);
-    await tester.tap(checkboxes.first);
-    await tester.pumpAndSettle();
-    await tester.tap(checkboxes.last);
-    await tester.pumpAndSettle();
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(checkboxes.at(i));
+      await tester.pumpAndSettle();
+    }
 
     final submitButton = find.widgetWithText(
       ElevatedButton,
