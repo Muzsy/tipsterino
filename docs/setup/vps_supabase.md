@@ -60,11 +60,12 @@ Az éles példánynál: `tipsterino.hu`, `www.tipsterino.hu`, `api.tipsterino.hu
 
 ## Kiadás
 ```bash
-./scripts/vps_release.sh teszt                  # adatbázis, függvény, weboldal
+./scripts/vps_release.sh teszt                  # adatbázis, szolgáltatások, függvény, weboldal
 ./scripts/vps_release.sh teszt --previous-web   # vissza az előző weboldalra
 ```
 - Csak a `main` ágon lévő, commitolt változat adható ki. Az `eles` kiadás mindig friss mentéssel indul.
 - Minden migráció egy tranzakció: a hibás nem hagy nyomot, és megállítja a kiadást. Kiadott migrációt visszavonni csak új migrációval vagy mentésből lehet.
+- Ha a `docker-compose.tipsterino.yml`, a `tipsterino.Caddyfile` vagy egy levél szövege változott, a kiadás a saját Caddyt és a belépést újraindítja, ez néhány másodperc kiesés. A közös Caddyhez nem nyúl.
 - Az `eles` weboldalhoz a `site/operator.json` is kell (`docs/setup/website.md`).
 
 ## Studio
@@ -88,6 +89,7 @@ Hozz létre egy külön postafiókot a rendszerleveleknek, például `noreply@ti
 - A feladó domainjének egyeznie kell a belépő postafiók domainjével ([Forpsi](https://support.forpsi.com/kb/a3898/konfigurace-smtp-serveru-autorizace.aspx)).
 - A Forpsi percenként 250, óránként 1000 levelet enged ([Forpsi](https://support.forpsi.com/kb/a3900)).
 - Az SPF-, DKIM- és DMARC-rekordot a Forpsi új tárhelynél magától beállítja, ha a domain az ő névszervereit használja ([Forpsi](https://support.forpsi.com/kb/a4558/odeslane-emaily-padaji-u-prijemce-do-spamu-nebo-se-vubec-nedoruci.aspx)). Domainenként csak egy SPF-rekord lehet.
+- A két levél szövege a `supabase/templates/` mappában van, a tárgyuk a `supabase/config.toml` és a `docker-compose.tipsterino.yml` fájlban. A kiadás viszi fel őket. Ha a szöveg nem érhető el, a Supabase angol alapszövege megy ki.
 - Próba: regisztrálj egy Gmail-címmel, és nézd meg, hogy a levél nem a levélszemétbe érkezik.
 
 A próbakörnyezetben a postafiók elkészültéig `ENABLE_EMAIL_AUTOCONFIRM=true`: a regisztráció levél nélkül is érvényes, jelszót viszont nem lehet visszaállítani. Utána írd be az `SMTP_PASS` értékét, állítsd az előbbit `false`-ra, és futtasd: `sh run.sh recreate auth`.

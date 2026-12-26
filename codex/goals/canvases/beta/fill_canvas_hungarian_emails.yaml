@@ -1,0 +1,27 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/beta/hungarian_emails.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "deploy/supabase/docker-compose.tipsterino.yml"
+      - "deploy/supabase/install.sh"
+      - "deploy/supabase/tipsterino.Caddyfile"
+      - "docs/setup/vps_supabase.md"
+      - "scripts/vps_release.sh"
+      - "supabase/config.toml"
+      - "supabase/templates/confirmation.html"
+      - "supabase/templates/recovery.html"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/beta/hungarian_emails.md
+    outputs:
+      - "codex/codex_checklist/beta/hungarian_emails.md"
+      - "codex/reports/beta/hungarian_emails.md"
+      - "codex/reports/beta/hungarian_emails.verify.log"

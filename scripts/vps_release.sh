@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Releases the checked-out commit to one copy on the server, in this order:
-# database, Edge Function, website. Runs on the developer's machine.
+# database, services, Edge Function, website. Runs on the developer's machine.
 # Usage: ./scripts/vps_release.sh teszt|eles
 #        ./scripts/vps_release.sh teszt|eles --previous-web   # undo the website
 # Setup: docs/setup/vps_supabase.md
@@ -90,6 +90,23 @@ for file in migrations/*.sql; do
 done
 echo "New migrations: $count"
 SH
+
+echo "== Services"
+changed="$(
+  rsync -rcti --chmod=F644 deploy/supabase/docker-compose.tipsterino.yml \
+    deploy/supabase/tipsterino.Caddyfile "$HOST:$DIR/"
+  rsync -rcti --chmod=F755 deploy/supabase/backup.sh "$HOST:$DIR/"
+  rsync -rcti --delete --chmod=D755,F644 supabase/templates/ "$HOST:$DIR/email-templates/"
+)"
+# Files with only a new date do not count.
+if grep -qE '^(<f(\+|c)|\*deleting)' <<< "$changed"; then
+  # The restart is for the mounted files: a new Caddyfile or email text does
+  # not make Compose recreate the container.
+  remote <<'SH'
+docker compose up -d --wait </dev/null
+docker compose restart web auth
+SH
+fi
 
 echo "== Edge Function"
 rsync -rt --delete --chmod=D755,F644 --exclude '*_test.ts' \
