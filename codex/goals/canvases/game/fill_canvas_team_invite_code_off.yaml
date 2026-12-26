@@ -1,0 +1,22 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/team_invite_code_off.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      A `teamInviteCodeProvider` várja meg a beállításokat, és teszt ellenőrizze.
+    outputs:
+      - "app/lib/src/features/teams/presentation/state/teams_providers.dart"
+      - "app/test/support/fake_teams_repository.dart"
+      - "app/test/widget/teams_test.dart"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/team_invite_code_off.md
+    outputs:
+      - "codex/codex_checklist/game/team_invite_code_off.md"
+      - "codex/reports/game/team_invite_code_off.md"
+      - "codex/reports/game/team_invite_code_off.verify.log"

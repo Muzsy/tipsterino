@@ -143,7 +143,12 @@ class FakeTeamsRepository implements TeamsRepository {
   }
 
   @override
-  Future<String> fetchInviteCode() async => 'teamcode';
+  Future<String> fetchInviteCode() async {
+    inviteCodeCalls++;
+    return 'teamcode';
+  }
+
+  int inviteCodeCalls = 0;
 
   @override
   Future<String?> submitTips(String roundId, ChallengeTips tips) async {

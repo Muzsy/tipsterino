@@ -80,8 +80,8 @@ final unreadTeamMessagesProvider = StreamProvider.autoDispose<int>((ref) {
       : const Stream.empty();
 });
 
-final teamInviteCodeProvider = FutureProvider.autoDispose<String>((ref) {
-  final repository = ref.watch(teamsRepositoryProvider);
-  if (repository == null) throw StateError('Supabase is not configured');
+final teamInviteCodeProvider = FutureProvider.autoDispose<String>((ref) async {
+  final repository = await _enabledRepository(ref);
+  if (repository == null) throw StateError('Teams are not available');
   return repository.fetchInviteCode();
 });
