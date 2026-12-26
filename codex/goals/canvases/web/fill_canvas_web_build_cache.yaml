@@ -1,0 +1,20 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd az okot és a DoD pontokat.
+    outputs:
+      - "canvases/web/web_build_cache.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "scripts/build_web.sh"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/web/web_build_cache.md
+    outputs:
+      - "codex/codex_checklist/web/web_build_cache.md"
+      - "codex/reports/web/web_build_cache.md"
+      - "codex/reports/web/web_build_cache.verify.log"
