@@ -33,6 +33,7 @@ A napi API-keret miatt nem minden futás kérdez. Az első kérés a kezdés ut�
 - Ha minden tipp érvénytelen, a teljes tét visszajár.
 - Egy szelvény tippjei, állapota, könyvelése és értesítése együtt sikerül vagy marad el. A hibás szelvény kimarad (`failed`), a többi lezárul, a következő futás újra próbálja.
 - Ismételt vagy párhuzamos futás nem fizet kétszer. Lezárt szelvényt későbbi eredményjavítás nem nyit újra; ilyenkor az `admin_adjust_tippcoins()` használható.
+- Ha a forrás egy már elszámolt meccs eredményét később üresre írja, a tárolt eredmény megmarad (`keep_decided_result()`), így a lezárt szelvényen és kihíváson továbbra is látszik.
 
 ### Riasztás
 A `settlement_alerts` tábla sorolja fel azokat a meccseket, amelyeknek a várható vége (kezdés + 2 óra) után 6 órával, elhalasztottnál a határidő után 1 órával sincs elszámolható eredménye. Az új riasztás az adatbázis naplójába kerül, és ha a Vaultban van `settlement_alert_url`, oda is elmegy.

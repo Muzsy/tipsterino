@@ -11,9 +11,9 @@ import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
+import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/hero_box.dart';
-import 'package:tipsterino/src/shared/widgets/home_button.dart';
 
 import '../../domain/challenge.dart';
 import '../challenge_labels.dart';
@@ -110,10 +110,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
 
     return Scaffold(
-      appBar: AppBar(
-        leading: homeButtonWithoutBack(context),
-        title: Text(loc.challenges_one),
-      ),
+      appBar: AppBar(title: Text(loc.challenges_one)),
       bottomNavigationBar: challenge != null && challenge.canTipAt(now)
           ? _actions(loc, challenge, now)
           : null,

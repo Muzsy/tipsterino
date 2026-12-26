@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
 import 'package:tipsterino/src/features/events/domain/events_filter.dart';
 
@@ -305,7 +306,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
                       Text(_mapBody(event, loc)),
                       const SizedBox(height: 4),
                       Text(
-                        _formatTimestamp(event.createdAt),
+                        loc.dateTime(event.createdAt),
                         style: theme.textTheme.bodySmall,
                       ),
                     ],
@@ -451,16 +452,6 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     final code = event.code;
     final codeSegment = (code != null && code.isNotEmpty) ? ':$code' : '';
     return '${event.type}$codeSegment';
-  }
-
-  String _formatTimestamp(DateTime value) {
-    final local = value.toLocal();
-    final year = local.year.toString();
-    final month = local.month.toString().padLeft(2, '0');
-    final day = local.day.toString().padLeft(2, '0');
-    final hour = local.hour.toString().padLeft(2, '0');
-    final minute = local.minute.toString().padLeft(2, '0');
-    return '$year-$month-$day $hour:$minute';
   }
 
   String _filterLabel(EventsFilter filter, AppLocalizations loc) {

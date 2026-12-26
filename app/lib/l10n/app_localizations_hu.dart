@@ -953,7 +953,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get friends_title => 'Barátok';
 
   @override
-  String get friends_search_placeholder => 'Keresés nicknév alapján...';
+  String get friends_search_placeholder => 'Keresés felhasználónév alapján...';
 
   @override
   String get friends_search_clear => 'Keresés törlése';

@@ -17,7 +17,9 @@ class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   Future<void> _signOut(BuildContext context, WidgetRef ref) async {
-    final messenger = ScaffoldMessenger.of(context);
+    // Of the app: the one of the menu frame is gone after signing out.
+    final messenger = context
+        .findRootAncestorStateOfType<ScaffoldMessengerState>()!;
     final message = AppLocalizations.of(context)!.logoutLabel;
     await ref.read(authNotifierProvider.notifier).signOut();
     messenger

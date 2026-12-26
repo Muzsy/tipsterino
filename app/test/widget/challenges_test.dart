@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -286,5 +288,35 @@ void main() {
 
     await open(tester, '/challenges/unknown');
     expect(find.text(loc.challenges_not_found), findsOneWidget);
+  });
+
+  testWidgets('the menu stays while friends, chat and challenges open', (
+    tester,
+  ) async {
+    await open(tester, '/meghivo/code');
+    final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
+    for (final location in [
+      '/friends',
+      '/invite-friends',
+      '/chat/zsofi',
+      '/users/zsofi',
+      '/challenges',
+      '/challenges/new/zsofi',
+      '/challenges/c',
+    ]) {
+      unawaited(router.push(location));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: location);
+      expect(router.state.uri.path, location);
+      expect(
+        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        4,
+        reason: location,
+      );
+    }
+
+    expect(find.byType(BackButton), findsOneWidget);
+    await tap(tester, loc.matchesTab);
+    expect(router.state.uri.path, '/matches');
   });
 }

@@ -363,7 +363,7 @@
   "chat_error_not_friends": "Már nem vagytok barátok.",
   "chat_error_generic": "Az üzenet küldése sikertelen. Próbáld újra.",
   "friends_title": "Barátok",
-  "friends_search_placeholder": "Keresés nicknév alapján...",
+  "friends_search_placeholder": "Keresés felhasználónév alapján...",
   "friends_search_clear": "Keresés törlése",
   "friends_search_no_results": "Nincs találat",
   "friends_section_friends": "Barátok",
