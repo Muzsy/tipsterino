@@ -27,6 +27,7 @@ Struktúra:
 - Supabase config + redirect/site_url + SDK tisztazas: `docs/setup/supabase_configuration.md`
 - Secret kezelés: `docs/setup/secret_management.md`
 - Zárt béta kiadása Androidra: `docs/setup/beta_release.md`
+- Éles Supabase a VPS-en: `docs/setup/vps_supabase.md`
 - DB check + CI pin policy: `docs/qa/db_checks.md`
 
 ## Legacy használat

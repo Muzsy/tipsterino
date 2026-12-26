@@ -4,22 +4,16 @@ name: Android release
 # Setup: docs/setup/beta_release.md
 on:
   workflow_dispatch:
-    inputs:
-      environment:
-        description: Which Supabase project the app talks to
-        type: choice
-        options: [staging, production]
-        default: staging
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: Signed app bundle (${{ inputs.environment }})
+    name: Signed app bundle
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    environment: ${{ inputs.environment }}
+    environment: production
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
@@ -69,7 +63,7 @@ jobs:
         run: |
           ./scripts/flutter.sh build appbundle --release \
             --build-number="${{ github.run_number }}" \
-            --dart-define=APP_ENV="${{ inputs.environment }}" \
+            --dart-define=APP_ENV=production \
             --dart-define=SENTRY_DSN="$SENTRY_DSN" \
             --dart-define=TERMS_URL="$TERMS_URL" \
             --dart-define=PRIVACY_URL="$PRIVACY_URL" \
@@ -82,7 +76,7 @@ jobs:
       - name: Upload package
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: tipsterino-${{ inputs.environment }}-${{ github.run_number }}
+          name: tipsterino-${{ github.run_number }}
           path: app/build/app/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 14

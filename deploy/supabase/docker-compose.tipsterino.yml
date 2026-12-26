@@ -1,0 +1,25 @@
+# Our settings on top of the official self-hosted Supabase stack.
+# Setup: docs/setup/vps_supabase.md. No secrets here: they live in .env and
+# .env.functions on the server.
+services:
+  auth:
+    environment:
+      GOTRUE_PASSWORD_MIN_LENGTH: "8"
+      # Otherwise the log would keep the email address after an account is deleted.
+      GOTRUE_AUDIT_LOG_DISABLE_POSTGRES: "true"
+      # The default is 30 emails an hour. The mail provider allows 1000.
+      GOTRUE_RATE_LIMIT_EMAIL_SENT: "300"
+      # Without this there is no limit on password guessing. Safe only behind
+      # Caddy, which overwrites whatever the client sends in this header.
+      GOTRUE_RATE_LIMIT_HEADER: X-Forwarded-For
+
+  functions:
+    env_file:
+      - .env.functions
+
+  # The database is reachable from the server itself only (SSH tunnel). Docker
+  # opens published ports past the ufw firewall, so a rule there is not enough.
+  supavisor:
+    ports: !override
+      - 127.0.0.1:${POSTGRES_PORT}:5432
+      - 127.0.0.1:${POOLER_PROXY_PORT_TRANSACTION}:6543

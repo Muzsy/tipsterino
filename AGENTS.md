@@ -106,7 +106,7 @@ Elvárás:
   * `SUPABASE_ANON_KEY`
 * Az `ANON_KEY` a Supabase modellben „public”, de a repóba akkor sem kerülhet be; a védelem alapja az **RLS**.
 * **Tilos** kliens oldalon tárolni (és tilos repo-ba írni): `SUPABASE_SERVICE_ROLE_KEY` / `service_role`, DB jelszó/connection string, JWT/encryption secret, webhook/3rd-party master API key.
-* Edge Function „igazi” titkok: Supabase oldalon (Dashboard / CLI `supabase secrets set ...`).
+* Edge Function „igazi” titkok: helyben a `supabase/functions/.env`, az éles szerveren az `.env.functions` fájlban (`docs/setup/vps_supabase.md`).
 
 Szolgáltatásfüggőségi elvek: `docs/architect/service_dependencies.md`
 
