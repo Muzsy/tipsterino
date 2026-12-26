@@ -832,6 +832,14 @@ class AppLocalizationsHu extends AppLocalizations {
   String get event_ticket_lost_body => 'Koppints az eredményekért.';
 
   @override
+  String get event_task_completed_title => 'Teljesített feladat';
+
+  @override
+  String event_task_completed_body(String title, String xp) {
+    return '$title (+$xp XP)';
+  }
+
+  @override
   String get event_ticket_refunded_title => 'Visszajárt a téted';
 
   @override
