@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
@@ -25,31 +26,34 @@ class TicketScreen extends ConsumerWidget {
     final loc = AppLocalizations.of(context)!;
     final ticket = ref.watch(ticketProvider(ticketId));
 
-    return Scaffold(
-      appBar: AppBar(title: Text(loc.ticket_title)),
-      body: ticket.when(
-        // A repeat after a failure shows the spinner, a refresh keeps the
-        // ticket on screen.
-        skipLoadingOnRefresh: !ticket.hasError,
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => MessageView(
-          text: loc.ticket_load_error,
-          actionLabel: loc.matches_retry,
-          onAction: () => ref.invalidate(ticketProvider(ticketId)),
+    return ReadsEvents(
+      isShown: (event) => event.ticketId == ticketId,
+      child: Scaffold(
+        appBar: AppBar(title: Text(loc.ticket_title)),
+        body: ticket.when(
+          // A repeat after a failure shows the spinner, a refresh keeps the
+          // ticket on screen.
+          skipLoadingOnRefresh: !ticket.hasError,
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (_, _) => MessageView(
+            text: loc.ticket_load_error,
+            actionLabel: loc.matches_retry,
+            onAction: () => ref.invalidate(ticketProvider(ticketId)),
+          ),
+          data: (ticket) => ticket == null
+              ? MessageView(text: loc.ticket_not_found)
+              : RefreshIndicator(
+                  onRefresh: () async {
+                    try {
+                      ref.invalidate(ticketProvider(ticketId));
+                      await ref.read(ticketProvider(ticketId).future);
+                    } catch (_) {
+                      // The screen shows the failure from the provider's state.
+                    }
+                  },
+                  child: _TicketDetails(ticket),
+                ),
         ),
-        data: (ticket) => ticket == null
-            ? MessageView(text: loc.ticket_not_found)
-            : RefreshIndicator(
-                onRefresh: () async {
-                  try {
-                    ref.invalidate(ticketProvider(ticketId));
-                    await ref.read(ticketProvider(ticketId).future);
-                  } catch (_) {
-                    // The screen shows the failure from the provider's state.
-                  }
-                },
-                child: _TicketDetails(ticket),
-              ),
       ),
     );
   }

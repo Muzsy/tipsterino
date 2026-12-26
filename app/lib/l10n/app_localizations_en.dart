@@ -995,6 +995,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get friends_open_chat => 'Open chat';
 
   @override
+  String get friends_open_profile => 'Open profile';
+
+  @override
+  String get friends_answer_request => 'Tap to answer.';
+
+  @override
   String get friends_remove => 'Remove friend';
 
   @override

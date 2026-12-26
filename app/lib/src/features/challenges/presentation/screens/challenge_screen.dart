@@ -7,8 +7,7 @@ import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/label_value_row.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
-import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
-import 'package:tipsterino/src/features/events/domain/user_event.dart';
+import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame.dart';
@@ -104,29 +103,6 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
     });
   }
 
-  /// Seeing the challenge is reading the notices about it.
-  Future<void> _markRead(List<UserEvent> events) async {
-    final repository = ref.read(userEventsRepositoryProvider);
-    try {
-      for (final event in events) {
-        if (event.challengeId == widget.challengeId) {
-          await repository?.markRead(id: event.id);
-        }
-      }
-    } catch (error) {
-      // They stay unread until the screen is opened again.
-      debugPrint('Marking the notices as read failed: $error');
-    }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    ref.listenManual(unreadEventsProvider, (_, next) {
-      if (!next.isLoading) _markRead(next.valueOrNull ?? const []);
-    }, fireImmediately: true);
-  }
-
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
@@ -134,43 +110,48 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
     final challenge = state.valueOrNull;
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
 
-    return Scaffold(
-      appBar: AppBar(title: Text(loc.challenges_one)),
-      bottomNavigationBar: challenge != null && challenge.canTipAt(now)
-          ? _actions(loc, challenge, now)
-          : null,
-      body: challenge != null
-          ? RefreshIndicator(
-              onRefresh: () async {
-                try {
-                  ref.invalidate(challengeProvider(widget.challengeId));
-                  await ref.read(challengeProvider(widget.challengeId).future);
-                } catch (_) {
-                  // The last known state stays on screen.
-                }
-              },
-              child: ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.all(16),
-                children: [
-                  _Header(challenge: challenge, now: now),
-                  const SizedBox(height: 8),
-                  for (final match in challenge.matches)
-                    _match(loc, challenge, match, now),
-                  const ChallengeRules(),
-                ],
-              ),
-            )
-          : state.isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : state.hasError
-          ? MessageView(
-              text: loc.challenges_load_error,
-              actionLabel: loc.common_retry,
-              onAction: () =>
-                  ref.invalidate(challengeProvider(widget.challengeId)),
-            )
-          : MessageView(text: loc.challenges_not_found),
+    return ReadsEvents(
+      isShown: (event) => event.challengeId == widget.challengeId,
+      child: Scaffold(
+        appBar: AppBar(title: Text(loc.challenges_one)),
+        bottomNavigationBar: challenge != null && challenge.canTipAt(now)
+            ? _actions(loc, challenge, now)
+            : null,
+        body: challenge != null
+            ? RefreshIndicator(
+                onRefresh: () async {
+                  try {
+                    ref.invalidate(challengeProvider(widget.challengeId));
+                    await ref.read(
+                      challengeProvider(widget.challengeId).future,
+                    );
+                  } catch (_) {
+                    // The last known state stays on screen.
+                  }
+                },
+                child: ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.all(16),
+                  children: [
+                    _Header(challenge: challenge, now: now),
+                    const SizedBox(height: 8),
+                    for (final match in challenge.matches)
+                      _match(loc, challenge, match, now),
+                    const ChallengeRules(),
+                  ],
+                ),
+              )
+            : state.isLoading
+            ? const Center(child: CircularProgressIndicator())
+            : state.hasError
+            ? MessageView(
+                text: loc.challenges_load_error,
+                actionLabel: loc.common_retry,
+                onAction: () =>
+                    ref.invalidate(challengeProvider(widget.challengeId)),
+              )
+            : MessageView(text: loc.challenges_not_found),
+      ),
     );
   }
 

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
+import 'package:tipsterino/src/features/notifications/notifications.dart';
 
 import '../state/tickets_providers.dart';
 import '../widgets/message_view.dart';
@@ -37,6 +38,7 @@ class BetsScreen extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(loc.betsTab),
+          actions: const [NotificationsBell()],
           bottom: TabBar(
             tabs: [
               Tab(text: loc.tickets_tab_open),

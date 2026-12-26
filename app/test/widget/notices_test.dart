@@ -12,6 +12,7 @@ import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
+import 'package:tipsterino/src/features/chat/data/chat_repository.dart';
 import 'package:tipsterino/src/features/chat/providers/chat_providers.dart';
 import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
 import 'package:tipsterino/src/features/events/data/user_events_repository.dart';
@@ -40,7 +41,33 @@ class _FakeEvents implements UserEventsRepository {
   Future<void> markRead({required String id}) async => read.add(id);
 
   @override
+  Future<List<UserEvent>> fetchPage({
+    required int offset,
+    required int limit,
+  }) async => offset == 0 ? page : const [];
+
+  /// What the notifications load.
+  List<UserEvent> page = [];
+
+  @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _FakeChat extends ChatRepository {
+  _FakeChat() : super(const SupabaseConfiguration(isConfigured: false));
+
+  Map<String, DateTime> latest = {};
+  final read = <String>[];
+
+  @override
+  Future<Map<String, DateTime>> fetchLatestReceived(String userId) async =>
+      latest;
+
+  @override
+  Future<void> markConversationAsRead({
+    required String currentUserId,
+    required String friendId,
+  }) async => read.add(friendId);
 }
 
 Friendship _request(String from, {bool isRequester = false}) => Friendship(
@@ -69,6 +96,7 @@ void main() {
   late StreamController<List<Friendship>> requests;
   late StreamController<List<UserEvent>> events;
   late _FakeEvents eventsRepository;
+  late _FakeChat chat;
   late ProviderContainer container;
 
   setUp(() {
@@ -77,6 +105,7 @@ void main() {
     requests = StreamController.broadcast();
     events = StreamController.broadcast();
     eventsRepository = _FakeEvents();
+    chat = _FakeChat();
   });
 
   /// Starts the app with what was already there.
@@ -104,6 +133,7 @@ void main() {
         ),
         clockProvider.overrideWith((_) => Stream.value(DateTime.utc(2030))),
         currentUserIdProvider.overrideWith((ref) => ref.watch(_userId)),
+        chatRepositoryProvider.overrideWithValue(chat),
         friendsRepositoryProvider.overrideWithValue(_FakeFriends()),
         userEventsRepositoryProvider.overrideWithValue(eventsRepository),
         challengesRepositoryProvider.overrideWithValue(
@@ -131,10 +161,14 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Finder menuBadge(String count) => find.descendant(
-    of: find.byType(NavigationBar),
-    matching: find.text(count),
-  );
+  bool menuHasDot(WidgetTester tester) => tester
+      .widgetList<Badge>(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.byType(Badge),
+        ),
+      )
+      .any((badge) => badge.isLabelVisible);
   String path() => container.read(goRouterProvider).state.uri.path;
   // The notice goes away by itself, so its timer has to end within the test.
   Future<void> finish(WidgetTester tester) async {
@@ -153,8 +187,9 @@ void main() {
         testEvent('x', type: 'task_completed'),
       ],
     );
-    // 3 messages, 1 received request, 1 challenge.
-    expect(menuBadge('5'), findsOneWidget);
+    // 2 conversations, 1 received request, 3 events.
+    expect(find.byTooltip(loc.home_unread_events(6)), findsOneWidget);
+    expect(menuHasDot(tester), isTrue);
     expect(find.text(loc.notice_friend_request('n_c')), findsNothing);
     expect(find.byIcon(Icons.close), findsNothing);
 
@@ -162,8 +197,8 @@ void main() {
     requests.add([]);
     events.add([]);
     await tester.pumpAndSettle();
-    expect(menuBadge('5'), findsNothing);
-    expect(menuBadge('0'), findsNothing);
+    expect(find.byTooltip(loc.eventsInboxTitle), findsOneWidget);
+    expect(menuHasDot(tester), isFalse);
   });
 
   testWidgets('a new message shows its sender and opens the chat', (
@@ -173,7 +208,7 @@ void main() {
     messages.add({'a': 1, 'b': 1});
     await tester.pumpAndSettle();
     expect(find.text(loc.notice_message('n_b')), findsOneWidget);
-    expect(menuBadge('2'), findsOneWidget);
+    expect(find.byTooltip(loc.home_unread_events(2)), findsOneWidget);
 
     await tester.tap(find.text(loc.notice_message('n_b')));
     await tester.pumpAndSettle();
@@ -230,7 +265,7 @@ void main() {
     final invited = _challengeEvent('c1', 'invited', 2);
     events.add([invited, old]);
     await tester.pumpAndSettle();
-    expect(menuBadge('2'), findsOneWidget);
+    expect(find.byTooltip(loc.home_unread_events(2)), findsOneWidget);
     await tester.tap(find.text(loc.event_challenge_body('invited', '0')));
     await tester.pumpAndSettle();
     expect(path(), '/challenges/c1');
@@ -245,7 +280,130 @@ void main() {
     await tester.pump();
     messages.add({'a': 4});
     await tester.pumpAndSettle();
-    expect(menuBadge('4'), findsOneWidget);
+    expect(find.byTooltip(loc.home_unread_events(1)), findsOneWidget);
     expect(find.byIcon(Icons.close), findsNothing);
+  });
+
+  group('the notifications', () {
+    final settled = testEvent(
+      'e1',
+      type: 'task_completed',
+      payload: {'title_en': 'Tip a draw'},
+      createdAt: DateTime.utc(2030, 1, 1, 11),
+    );
+
+    Future<void> openBell(WidgetTester tester) async {
+      await tester.tap(find.byIcon(Icons.notifications_outlined));
+      await tester.pumpAndSettle();
+      expect(path(), '/events');
+    }
+
+    testWidgets('open a conversation with one tap', (tester) async {
+      eventsRepository.page = [settled];
+      chat.latest = {
+        'a': DateTime.utc(2030, 1, 1, 12),
+        'old': DateTime.utc(2030, 1, 1, 10),
+      };
+      await pump(tester, unread: {'a': 3});
+      await openBell(tester);
+
+      // One row for the three messages, the newest first.
+      expect(find.text(loc.friends_unread(3)), findsOneWidget);
+      final tops = [
+        tester.getTopLeft(find.text(loc.notice_message('n_a'))).dy,
+        tester.getTopLeft(find.text(loc.event_task_completed_title)).dy,
+        tester.getTopLeft(find.text(loc.notice_message('n_old'))).dy,
+      ];
+      expect(tops, [...tops]..sort());
+
+      await tester.tap(find.text(loc.notice_message('n_a')));
+      await tester.pumpAndSettle();
+      expect(path(), '/chat/a');
+    });
+
+    testWidgets('open a friend request', (tester) async {
+      await pump(
+        tester,
+        pending: [_request('c'), _request('d', isRequester: true)],
+      );
+      await openBell(tester);
+      expect(find.text(loc.notice_friend_request('n_d')), findsNothing);
+      await tester.tap(find.text(loc.notice_friend_request('n_c')));
+      await tester.pumpAndSettle();
+      expect(path(), '/friends');
+    });
+
+    testWidgets('are all read with one button', (tester) async {
+      eventsRepository.page = [settled];
+      final notLoaded = _challengeEvent('c1', 'won', 0);
+      await pump(
+        tester,
+        unread: {'a': 3, 'b': 1},
+        unreadEvents: [settled, notLoaded],
+      );
+      await openBell(tester);
+      await tester.tap(find.byIcon(Icons.done_all));
+      await tester.pumpAndSettle();
+      expect(eventsRepository.read.toSet(), {settled.id, notLoaded.id});
+      expect(chat.read, ['a', 'b']);
+    });
+
+    testWidgets('other filters leave messages alone', (tester) async {
+      eventsRepository.page = [settled];
+      await pump(tester, unread: {'a': 3}, unreadEvents: [settled]);
+      await openBell(tester);
+      await tester.tap(find.text(loc.eventsFilterTickets));
+      await tester.pumpAndSettle();
+      expect(find.text(loc.notice_message('n_a')), findsNothing);
+      final button = tester.widget<IconButton>(
+        find.ancestor(
+          of: find.byIcon(Icons.done_all),
+          matching: find.byType(IconButton),
+        ),
+      );
+      expect(button.onPressed, isNull);
+    });
+
+    testWidgets('follow what happens elsewhere', (tester) async {
+      eventsRepository.page = [settled];
+      await pump(tester, unreadEvents: [settled]);
+      await openBell(tester);
+
+      FontWeight? weight(String title) =>
+          tester.widget<Text>(find.text(title)).style?.fontWeight;
+      expect(weight(loc.event_task_completed_title), FontWeight.w600);
+
+      events.add([_challengeEvent('c1', 'invited', 5)]);
+      await tester.pumpAndSettle();
+      expect(weight(loc.event_task_completed_title), isNull);
+      expect(find.text(loc.event_challenge_title), findsOneWidget);
+      await finish(tester);
+    });
+  });
+
+  testWidgets('opening a ticket reads its result', (tester) async {
+    final won = testEvent(
+      'e2',
+      type: 'ticket_settled',
+      code: 'won',
+      payload: {'ticket_id': 't1'},
+    );
+    await pump(tester, unreadEvents: [won]);
+    container.read(goRouterProvider).go('/bets/t1');
+    await tester.pumpAndSettle();
+    expect(eventsRepository.read, ['e2']);
+  });
+
+  testWidgets('the bell is on every main screen', (tester) async {
+    await pump(tester);
+    for (final main in ['home', 'matches', 'bets', 'leaderboard', 'profile']) {
+      container.read(goRouterProvider).go('/$main');
+      await tester.pumpAndSettle();
+      expect(
+        find.byIcon(Icons.notifications_outlined),
+        findsOneWidget,
+        reason: main,
+      );
+    }
   });
 }

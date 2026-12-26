@@ -376,6 +376,8 @@
   "friends_accept": "Accept",
   "friends_decline": "Decline",
   "friends_open_chat": "Open chat",
+  "friends_open_profile": "Open profile",
+  "friends_answer_request": "Tap to answer.",
   "friends_remove": "Remove friend",
   "friends_remove_confirm_title": "Remove friend?",
   "friends_remove_confirm_message": "Are you sure you want to remove {nickname} from your friends?",

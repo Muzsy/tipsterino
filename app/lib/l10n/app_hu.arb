@@ -375,6 +375,8 @@
   "friends_accept": "Elfogadás",
   "friends_decline": "Elutasítás",
   "friends_open_chat": "Csevegés megnyitása",
+  "friends_open_profile": "Profil megnyitása",
+  "friends_answer_request": "Koppints, és válaszolj rá.",
   "friends_remove": "Barát eltávolítása",
   "friends_remove_confirm_title": "Barát eltávolítása?",
   "friends_remove_confirm_message": "Biztosan eltávolítod {nickname} felhasználót a barátaid közül?",

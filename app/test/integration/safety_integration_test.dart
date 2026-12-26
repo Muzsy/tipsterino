@@ -46,6 +46,10 @@ void main() {
       await Future<void>.delayed(const Duration(seconds: 1));
     }
     await sawMessage;
+    expect(
+      await ChatRepository(me.config).fetchLatestReceived(me.id),
+      contains(other.id),
+    );
 
     final safety = SupabaseSafetyRepository(me.client);
     final message = await me.client

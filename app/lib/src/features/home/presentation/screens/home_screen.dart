@@ -18,6 +18,7 @@ import 'package:tipsterino/src/features/match_feed/presentation/state/match_feed
 import 'package:tipsterino/src/features/match_feed/presentation/widgets/match_feed_block.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_rows.dart';
+import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/features/rewards/rewards.dart';
 import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
@@ -61,7 +62,10 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       appBar: isGuest
           ? AppBar(title: Text(loc.homeTab))
-          : AppBar(title: const _Header(), actions: const [_Bell()]),
+          : AppBar(
+              title: const _Header(),
+              actions: const [NotificationsBell()],
+            ),
       bottomNavigationBar: const BetSlipBar(),
       body: RefreshIndicator(
         onRefresh: () async {
@@ -152,25 +156,6 @@ class _Header extends ConsumerWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _Bell extends ConsumerWidget {
-  const _Bell();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final loc = AppLocalizations.of(context)!;
-    final count = ref.watch(unreadEventsProvider).valueOrNull?.length ?? 0;
-    return IconButton(
-      icon: Badge.count(
-        count: count,
-        isLabelVisible: count > 0,
-        child: const Icon(Icons.notifications_outlined),
-      ),
-      tooltip: count > 0 ? loc.home_unread_events(count) : loc.eventsInboxTitle,
-      onPressed: () => context.pushNamed('events'),
     );
   }
 }
