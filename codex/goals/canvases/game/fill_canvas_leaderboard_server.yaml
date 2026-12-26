@@ -1,0 +1,24 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a ranglista szabályait és a DoD pontokat.
+    outputs:
+      - "canvases/game/leaderboard_server.md"
+
+  - name: "Migráció, SQL-teszt, leírás"
+    description: >
+      Írd meg a rangsoroló és az olvasó függvényt, a tesztjüket és a leírást.
+    outputs:
+      - "docs/core_logic/leaderboard.md"
+      - "docs/data_model/profile_stats_doc.md"
+      - "docs/qa/db_checks.md"
+      - "supabase/migrations/20261226200000_leaderboard.sql"
+      - "supabase/sql_checks/leaderboard_checks.sql"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/leaderboard_server.md
+    outputs:
+      - "codex/codex_checklist/game/leaderboard_server.md"
+      - "codex/reports/game/leaderboard_server.md"
+      - "codex/reports/game/leaderboard_server.verify.log"
