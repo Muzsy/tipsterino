@@ -7,11 +7,13 @@ UserProfile testProfile({
   ProfileRelation relation = ProfileRelation.self,
   bool isPrivate = false,
   TicketStats? stats = const TicketStats(),
+  int? level,
 }) => UserProfile(
   profile: FriendProfile(id: id, nickname: 'nick_$id', avatarKey: 'neutral'),
   relation: relation,
   isPrivate: isPrivate,
   stats: stats,
+  level: level,
 );
 
 class FakeProfileRepository implements ProfileRepository {

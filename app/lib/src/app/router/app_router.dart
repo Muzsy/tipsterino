@@ -25,6 +25,7 @@ import 'package:tipsterino/src/features/profile/presentation/screens/profile_scr
 import 'package:tipsterino/src/features/profile/presentation/screens/user_profile_screen.dart';
 import 'package:tipsterino/src/features/safety/presentation/blocked_users_screen.dart';
 import 'package:tipsterino/src/features/settings/presentation/screens/settings_screen.dart';
+import 'package:tipsterino/src/features/tasks/presentation/screens/tasks_screen.dart';
 import 'package:tipsterino/src/features/wallet/presentation/screens/coin_transactions_screen.dart';
 import 'package:tipsterino/src/shared/widgets/content_width.dart';
 
@@ -178,6 +179,12 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
                     TicketScreen(ticketId: state.pathParameters['ticketId']!),
               ),
             ],
+          ),
+          // Auth-gated: not in the guest allowlist.
+          GoRoute(
+            path: '/tasks',
+            name: 'tasks',
+            builder: (context, state) => const TasksScreen(),
           ),
           GoRoute(
             path: '/leaderboard',

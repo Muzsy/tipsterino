@@ -1,0 +1,44 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/tasks_screen.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/app/router/app_router.dart"
+      - "app/lib/src/app/router/app_shell.dart"
+      - "app/lib/src/features/home/presentation/screens/home_screen.dart"
+      - "app/lib/src/features/profile/domain/user_profile.dart"
+      - "app/lib/src/features/profile/presentation/screens/profile_screen.dart"
+      - "app/lib/src/features/profile/presentation/screens/user_profile_screen.dart"
+      - "app/lib/src/features/profile/presentation/widgets/level_chip.dart"
+      - "app/lib/src/features/tasks/data/tasks_repository.dart"
+      - "app/lib/src/features/tasks/domain/task_board.dart"
+      - "app/lib/src/features/tasks/presentation/screens/tasks_screen.dart"
+      - "app/lib/src/features/tasks/presentation/state/tasks_providers.dart"
+      - "app/lib/src/features/tasks/presentation/widgets/task_card.dart"
+      - "app/lib/src/features/tasks/presentation/widgets/tasks_block.dart"
+      - "app/lib/src/shared/widgets/challenge_card.dart"
+      - "app/test/support/fake_profile_repository.dart"
+      - "app/test/support/fake_tasks_repository.dart"
+      - "app/test/widget/profile_screens_test.dart"
+      - "app/test/widget/tasks_test.dart"
+      - "docs/architect/style_guide.md"
+
+  - name: "Ellenőrzés és riport"
+    description: >
+      Futtasd a verify.sh szkriptet, és töltsd ki a riportot.
+    outputs:
+      - "codex/codex_checklist/game/tasks_screen.md"
+      - "codex/goals/canvases/game/fill_canvas_tasks_screen.yaml"
+      - "codex/reports/game/tasks_screen.md"
+      - "codex/reports/game/tasks_screen.verify.log"

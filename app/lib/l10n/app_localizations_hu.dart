@@ -1254,4 +1254,72 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get home_leaderboard_all => 'Teljes lista';
+
+  @override
+  String get tasks_title => 'Feladatok';
+
+  @override
+  String get tasks_all => 'Összes';
+
+  @override
+  String get tasks_day => 'Mai feladatok';
+
+  @override
+  String get tasks_week => 'Heti feladatok';
+
+  @override
+  String get tasks_kind_day => 'Mai feladat';
+
+  @override
+  String get tasks_kind_week => 'Heti feladat';
+
+  @override
+  String tasks_progress(int done, int target) {
+    return '$done / $target megvan';
+  }
+
+  @override
+  String get tasks_completed => 'Teljesítve';
+
+  @override
+  String tasks_level(int level) {
+    return '$level. szint';
+  }
+
+  @override
+  String tasks_xp(String xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String tasks_next_level(String xp) {
+    return 'Még $xp XP a következő szintig';
+  }
+
+  @override
+  String get tasks_xp_note => 'Az XP a feladatokért jár. Nem költhető el, és a ranglistába sem számít bele.';
+
+  @override
+  String get tasks_none => 'Most nincs feladat. Holnap újak indulnak.';
+
+  @override
+  String get tasks_all_done => 'Minden feladatod kész. Holnap újak indulnak.';
+
+  @override
+  String get tasks_load_error => 'A feladatokat nem sikerült betölteni.';
+
+  @override
+  String tasks_days_left(int count) {
+    return 'még $count nap';
+  }
+
+  @override
+  String tasks_hours_left(int count) {
+    return 'még $count óra';
+  }
+
+  @override
+  String tasks_minutes_left(int count) {
+    return 'még $count perc';
+  }
 }
