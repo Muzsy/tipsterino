@@ -162,8 +162,8 @@ BEGIN
   PERFORM pg_temp.expect('stranger', pg_temp.friends('d', 2), NULL::text);
   -- The other match of the same ticket has not started.
   PERFORM pg_temp.expect('later match', pg_temp.card('a', 4) -> 'friends', '[]'::jsonb);
-  -- Nothing about the ticket itself.
-  v_card := pg_temp.card('a', 2);
+  -- Nothing about the ticket itself. The times could hold the same digits.
+  v_card := pg_temp.card('a', 2) - 'kickoff_at' - 'betting_closes_at';
   IF v_card::text ~ 'stake|payout|ticket|154|77' THEN
     RAISE EXCEPTION 'the card tells about the ticket: %', v_card;
   END IF;
