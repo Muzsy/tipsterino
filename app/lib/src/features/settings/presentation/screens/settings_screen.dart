@@ -8,6 +8,7 @@ import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/config/app_links.dart';
 import 'package:tipsterino/src/core/settings/display_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
+import 'package:tipsterino/src/features/match_feed/presentation/state/match_feed_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/shared/theme/app_look.dart';
 import 'package:tipsterino/src/shared/theme/look_labels.dart';
@@ -79,6 +80,8 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const Divider(),
           if (canUseAccount) const _PrivateProfileSwitch(),
+          if (ref.watch(isMatchFeedOnProvider))
+            const _TipsSharedSwitch(),
           ListTile(
             leading: const Icon(Icons.block),
             title: Text(loc.safety_blocked_users),
@@ -172,26 +175,82 @@ class _Choice<T> extends StatelessWidget {
   );
 }
 
-class _PrivateProfileSwitch extends ConsumerStatefulWidget {
+class _PrivateProfileSwitch extends ConsumerWidget {
   const _PrivateProfileSwitch();
 
   @override
-  ConsumerState<_PrivateProfileSwitch> createState() =>
-      _PrivateProfileSwitchState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
+    return _SavedSwitch(
+      icon: Icons.lock_outline,
+      title: loc.settings_private_profile,
+      info: loc.settings_private_profile_info,
+      value: ref.watch(profileProvider(null)).valueOrNull?.isPrivate,
+      save: (isPrivate) async {
+        await ref
+            .read(profileRepositoryProvider)!
+            .setPrivate(isPrivate: isPrivate);
+        if (!context.mounted) return;
+        final _ = await ref.refresh(profileProvider(null).future);
+      },
+    );
+  }
 }
 
-class _PrivateProfileSwitchState extends ConsumerState<_PrivateProfileSwitch> {
+class _TipsSharedSwitch extends ConsumerWidget {
+  const _TipsSharedSwitch();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
+    return _SavedSwitch(
+      icon: Icons.visibility_outlined,
+      title: loc.settings_tips_shared,
+      info: loc.settings_tips_shared_info,
+      value: ref.watch(tipsSharedProvider).valueOrNull,
+      save: (isShared) async {
+        await ref
+            .read(matchFeedRepositoryProvider)!
+            .setTipsShared(isShared: isShared);
+        if (!context.mounted) return;
+        final _ = await ref.refresh(tipsSharedProvider.future);
+      },
+    );
+  }
+}
+
+/// A switch whose value is on the server.
+class _SavedSwitch extends StatefulWidget {
+  const _SavedSwitch({
+    required this.icon,
+    required this.title,
+    required this.info,
+    required this.value,
+    required this.save,
+  });
+
+  final IconData icon;
+  final String title;
+  final String info;
+
+  /// Null while unknown.
+  final bool? value;
+
+  /// Saves the new value and loads it again.
+  final Future<void> Function(bool value) save;
+
+  @override
+  State<_SavedSwitch> createState() => _SavedSwitchState();
+}
+
+class _SavedSwitchState extends State<_SavedSwitch> {
   /// The value being saved, null otherwise.
   bool? _saving;
 
-  Future<void> _save(bool isPrivate) async {
-    setState(() => _saving = isPrivate);
+  Future<void> _save(bool value) async {
+    setState(() => _saving = value);
     try {
-      await ref
-          .read(profileRepositoryProvider)!
-          .setPrivate(isPrivate: isPrivate);
-      if (!mounted) return;
-      final _ = await ref.refresh(profileProvider(null).future);
+      await widget.save(value);
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -204,15 +263,11 @@ class _PrivateProfileSwitchState extends ConsumerState<_PrivateProfileSwitch> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
-    final profile = ref.watch(profileProvider(null)).valueOrNull;
-    return SwitchListTile(
-      secondary: const Icon(Icons.lock_outline),
-      title: Text(loc.settings_private_profile),
-      subtitle: Text(loc.settings_private_profile_info),
-      value: _saving ?? profile?.isPrivate ?? false,
-      onChanged: profile == null || _saving != null ? null : _save,
-    );
-  }
+  Widget build(BuildContext context) => SwitchListTile(
+    secondary: Icon(widget.icon),
+    title: Text(widget.title),
+    subtitle: Text(widget.info),
+    value: _saving ?? widget.value ?? false,
+    onChanged: widget.value == null || _saving != null ? null : _save,
+  );
 }

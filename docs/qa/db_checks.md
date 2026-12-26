@@ -55,6 +55,9 @@
    Profile and statistics coverage:
    - `supabase/sql_checks/profile_stats_checks.sql`
      (the formulas, a private profile hides its statistics from the API too, blocked users get no profile).
+   Match feed coverage:
+   - `supabase/sql_checks/match_feed_checks.sql`
+     (off by default, no tip of others before the kickoff or from before it was switched on, the switch, reactions, the minimum for percentages).
    Leaderboard coverage:
    - `supabase/sql_checks/leaderboard_checks.sql`
      (order, ties, Hungarian week and month limits, private and blocked users, the own row outside the first 100).

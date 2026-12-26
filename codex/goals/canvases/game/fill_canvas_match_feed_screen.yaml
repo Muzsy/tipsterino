@@ -1,0 +1,50 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/match_feed_screen.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/assets/reactions/LICENSE.txt"
+      - "app/assets/reactions/clap.svg"
+      - "app/assets/reactions/fire.svg"
+      - "app/assets/reactions/shock.svg"
+      - "app/assets/reactions/sweat.svg"
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/app/router/app_router.dart"
+      - "app/lib/src/features/events/presentation/screens/events_inbox_screen.dart"
+      - "app/lib/src/features/home/presentation/screens/home_screen.dart"
+      - "app/lib/src/features/match_feed/data/match_feed_repository.dart"
+      - "app/lib/src/features/match_feed/domain/match_card.dart"
+      - "app/lib/src/features/match_feed/presentation/screens/match_feed_screen.dart"
+      - "app/lib/src/features/match_feed/presentation/state/match_feed_providers.dart"
+      - "app/lib/src/features/match_feed/presentation/widgets/feed_card_list.dart"
+      - "app/lib/src/features/match_feed/presentation/widgets/feed_card_view.dart"
+      - "app/lib/src/features/match_feed/presentation/widgets/feed_invite_card.dart"
+      - "app/lib/src/features/match_feed/presentation/widgets/match_feed_block.dart"
+      - "app/lib/src/features/match_feed/presentation/widgets/outcome_column.dart"
+      - "app/lib/src/features/match_feed/presentation/widgets/reaction_icon.dart"
+      - "app/lib/src/features/match_feed/presentation/widgets/reaction_sheet.dart"
+      - "app/lib/src/features/settings/presentation/screens/settings_screen.dart"
+      - "app/pubspec.yaml"
+      - "app/test/support/fake_match_feed_repository.dart"
+      - "app/test/widget/events_inbox_filter_test.dart"
+      - "app/test/widget/match_feed_test.dart"
+      - "docs/core_logic/match_feed.md"
+
+  - name: "Ellenőrzés és riport"
+    description: >
+      Futtasd a verify.sh szkriptet, és töltsd ki a riportot.
+    outputs:
+      - "codex/codex_checklist/game/match_feed_screen.md"
+      - "codex/goals/canvases/game/fill_canvas_match_feed_screen.yaml"
+      - "codex/reports/game/match_feed_screen.md"
+      - "codex/reports/game/match_feed_screen.verify.log"

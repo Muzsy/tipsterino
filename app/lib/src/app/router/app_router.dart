@@ -26,6 +26,7 @@ import 'package:tipsterino/src/features/home/presentation/screens/home_screen.da
 import 'package:tipsterino/src/features/invites/presentation/screens/invite_friends_screen.dart';
 import 'package:tipsterino/src/features/invites/presentation/screens/invite_landing_screen.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/screens/leaderboard_screen.dart';
+import 'package:tipsterino/src/features/match_feed/presentation/screens/match_feed_screen.dart';
 import 'package:tipsterino/src/features/matches/presentation/screens/matches_screen.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/profile_screen.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/user_profile_screen.dart';
@@ -183,6 +184,12 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
             path: '/tasks',
             name: 'tasks',
             builder: (context, state) => const TasksScreen(),
+          ),
+          // Auth-gated: not in the guest allowlist.
+          GoRoute(
+            path: '/friends-tips',
+            name: 'matchFeed',
+            builder: (context, state) => const MatchFeedScreen(),
           ),
           GoRoute(
             path: '/leaderboard',

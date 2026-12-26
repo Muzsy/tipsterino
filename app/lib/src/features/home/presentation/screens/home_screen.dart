@@ -14,6 +14,8 @@ import 'package:tipsterino/src/features/events/application/user_events_provider.
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/weekly_leaderboard_block.dart';
+import 'package:tipsterino/src/features/match_feed/presentation/state/match_feed_providers.dart';
+import 'package:tipsterino/src/features/match_feed/presentation/widgets/match_feed_block.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_rows.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
@@ -50,6 +52,7 @@ class HomeScreen extends ConsumerWidget {
           ))
         const DailyBonusTile(),
       const TeamBlock(),
+      const MatchFeedBlock(),
       const ChallengesBlock(),
       const TasksBlock(),
       const _OpenTickets(),
@@ -71,6 +74,7 @@ class HomeScreen extends ConsumerWidget {
             ..invalidate(homeOpenTicketsProvider)
             ..invalidate(homeLastSettledProvider)
             ..invalidate(teamMatchProvider)
+            ..invalidate(matchFeedProvider)
             ..invalidate(challengesProvider)
             ..invalidate(taskBoardProvider)
             ..invalidate(leaderboardProvider);

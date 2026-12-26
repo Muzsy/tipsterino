@@ -62,8 +62,7 @@ import 'app_localizations_hu.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,18 +82,17 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('hu'),
+    Locale('hu')
   ];
 
   /// No description provided for @appTitle.
@@ -3499,10 +3496,189 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nobody tipped it right.'**
   String get teams_chat_no_hits;
+
+  /// No description provided for @feed_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends\' tips'**
+  String get feed_title;
+
+  /// No description provided for @feed_started.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get feed_started;
+
+  /// No description provided for @feed_finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get feed_finished;
+
+  /// No description provided for @feed_friends_tipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 friend has tipped.} other{{count} friends have tipped.}}'**
+  String feed_friends_tipped(int count);
+
+  /// No description provided for @feed_hidden_info.
+  ///
+  /// In en, this message translates to:
+  /// **'The tips turn over at kickoff.'**
+  String get feed_hidden_info;
+
+  /// No description provided for @feed_my_tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tip: {tip}'**
+  String feed_my_tip(String tip);
+
+  /// No description provided for @feed_tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip now'**
+  String get feed_tip;
+
+  /// No description provided for @feed_result.
+  ///
+  /// In en, this message translates to:
+  /// **'This was the result'**
+  String get feed_result;
+
+  /// No description provided for @feed_hit.
+  ///
+  /// In en, this message translates to:
+  /// **'You got it right!'**
+  String get feed_hit;
+
+  /// No description provided for @feed_missed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this time.'**
+  String get feed_missed;
+
+  /// No description provided for @feed_hit_share.
+  ///
+  /// In en, this message translates to:
+  /// **'You got it right, like {percent}% of the players.'**
+  String feed_hit_share(int percent);
+
+  /// No description provided for @feed_missed_share.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this time. {percent}% of the players got it right.'**
+  String feed_missed_share(int percent);
+
+  /// No description provided for @feed_only_me.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you got it right!'**
+  String get feed_only_me;
+
+  /// No description provided for @feed_nobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody got it right.'**
+  String get feed_nobody;
+
+  /// No description provided for @feed_everybody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everybody got it right!'**
+  String get feed_everybody;
+
+  /// No description provided for @feed_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches that you or your friends tipped on appear here.'**
+  String get feed_empty;
+
+  /// No description provided for @feed_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The tips could not be loaded.'**
+  String get feed_load_error;
+
+  /// No description provided for @feed_shared_info.
+  ///
+  /// In en, this message translates to:
+  /// **'After kickoff your friends see your tips too. You can turn this off in the settings.'**
+  String get feed_shared_info;
+
+  /// No description provided for @feed_invite_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Curious who tipped what?'**
+  String get feed_invite_title;
+
+  /// No description provided for @feed_invite_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your first friend, and you will see their tips here.'**
+  String get feed_invite_text;
+
+  /// No description provided for @feed_reaction_clap.
+  ///
+  /// In en, this message translates to:
+  /// **'Applause'**
+  String get feed_reaction_clap;
+
+  /// No description provided for @feed_reaction_sweat.
+  ///
+  /// In en, this message translates to:
+  /// **'That was close'**
+  String get feed_reaction_sweat;
+
+  /// No description provided for @feed_reaction_fire.
+  ///
+  /// In en, this message translates to:
+  /// **'On fire'**
+  String get feed_reaction_fire;
+
+  /// No description provided for @feed_reaction_shock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unbelievable'**
+  String get feed_reaction_shock;
+
+  /// No description provided for @feed_reaction_gone.
+  ///
+  /// In en, this message translates to:
+  /// **'This tip is no longer visible.'**
+  String get feed_reaction_gone;
+
+  /// No description provided for @feed_reaction_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The reaction could not be sent.'**
+  String get feed_reaction_error;
+
+  /// No description provided for @settings_tips_shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends see my tips'**
+  String get settings_tips_shared;
+
+  /// No description provided for @settings_tips_shared_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Only after kickoff. They do not see your stake or winnings.'**
+  String get settings_tips_shared_info;
+
+  /// No description provided for @event_reactions_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactions to your tips'**
+  String get event_reactions_title;
+
+  /// No description provided for @event_reactions_body.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{You got 1 reaction from your friends.} other{You got {count} reactions from your friends.}}'**
+  String event_reactions_body(int count);
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -3511,26 +3687,25 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
-    case 'hu':
-      return AppLocalizationsHu();
+    case 'en': return AppLocalizationsEn();
+    case 'hu': return AppLocalizationsHu();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }
