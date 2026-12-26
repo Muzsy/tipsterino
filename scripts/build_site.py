@@ -22,6 +22,7 @@ LABELS = {
     "OPERATOR_REGISTRATION": "nyilvántartási szám, adószám",
     "CONTACT_EMAIL": "kapcsolati e-mail-cím",
     "EMAIL_PROVIDER": "levélküldő szolgáltató neve és országa",
+    "SERVER_PROVIDER": "az adatbázis szerverét adó szolgáltató neve és országa",
     "HOSTING_PROVIDER": "tárhelyszolgáltató neve, címe, elérhetősége",
     "EFFECTIVE_DATE": "hatálybalépés napja",
 }
