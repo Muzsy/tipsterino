@@ -20,8 +20,8 @@ A saját link a Barátok képernyőről nyíló „Barátok meghívása” oldal
 - A kód 10 véletlen karakter, a beváltás óránként 20 próbálkozásra korlátozott.
 - Fióktörléskor a kód is törlődik.
 
-## Bővítés csapatokra
-A kódnak típusa van (`invites.kind`), ma csak `friend`. A csapatmeghívó `team` értékkel és a csapat azonosítójával jön.
+## Csapatmeghívó
+A `team` típusú kód csapatba hív: `docs/core_logic/teams.md`. A `get_invite` ilyenkor a csapat nevét és létszámát is adja, a `redeem_invite` helyett pedig a `join_team` váltja be.
 
 ## Ellenőrzés
 `supabase/sql_checks/invites_checks.sql`, `app/test/integration/invites_integration_test.dart`
