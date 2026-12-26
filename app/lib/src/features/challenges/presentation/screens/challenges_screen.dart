@@ -10,35 +10,87 @@ import '../state/challenges_providers.dart';
 import '../widgets/challenge_tile.dart';
 
 /// The user's open and closed challenges.
-class ChallengesScreen extends StatelessWidget {
+class ChallengesScreen extends ConsumerStatefulWidget {
   const ChallengesScreen({super.key});
+
+  @override
+  ConsumerState<ChallengesScreen> createState() => _ChallengesScreenState();
+}
+
+class _ChallengesScreenState extends ConsumerState<ChallengesScreen>
+    with SingleTickerProviderStateMixin {
+  late final _tabs = TabController(length: 2, vsync: this);
+
+  /// Whether the first tab is settled: from then on only the user switches.
+  bool _tabChosen = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabs.addListener(() => _tabChosen = true);
+    ref.listenManual(startsOnClosedProvider, (_, startsOnClosed) {
+      if (_tabChosen || startsOnClosed == null) return;
+      _tabChosen = true;
+      if (startsOnClosed) _tabs.index = 1;
+    }, fireImmediately: true);
+  }
+
+  @override
+  void dispose() {
+    _tabs.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    return DefaultTabController(
-      length: 2,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(loc.challenges_title),
-          bottom: TabBar(
-            tabs: [
-              Tab(text: loc.challenges_open),
-              Tab(text: loc.challenges_closed),
-            ],
-          ),
-        ),
-        floatingActionButton: FloatingActionButton.extended(
-          onPressed: () => context.pushNamed('newChallenge'),
-          icon: const Icon(Icons.add),
-          label: Text(loc.challenges_new),
-        ),
-        body: const TabBarView(
-          children: [
-            _ChallengeList(closed: false),
-            _ChallengeList(closed: true),
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(loc.challenges_title),
+        bottom: TabBar(
+          controller: _tabs,
+          tabs: [
+            _ChallengesTab(label: loc.challenges_open, closed: false),
+            _ChallengesTab(label: loc.challenges_closed, closed: true),
           ],
         ),
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => context.pushNamed('newChallenge'),
+        icon: const Icon(Icons.add),
+        label: Text(loc.challenges_new),
+      ),
+      body: TabBarView(
+        controller: _tabs,
+        children: const [
+          _ChallengeList(closed: false),
+          _ChallengeList(closed: true),
+        ],
+      ),
+    );
+  }
+}
+
+/// A tab with the number of its challenges that have something new.
+class _ChallengesTab extends ConsumerWidget {
+  const _ChallengesTab({required this.label, required this.closed});
+
+  final String label;
+  final bool closed;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final count = ref.watch(challengeNewsProvider(closed));
+    return Tab(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
+          if (count > 0) ...[
+            const SizedBox(width: 8),
+            Badge.count(count: count, maxCount: 99),
+          ],
+        ],
       ),
     );
   }

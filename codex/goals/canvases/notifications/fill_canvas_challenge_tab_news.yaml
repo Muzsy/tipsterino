@@ -1,0 +1,24 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/notifications/challenge_tab_news.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/src/features/challenges/presentation/screens/challenges_screen.dart"
+      - "app/lib/src/features/challenges/presentation/state/challenges_providers.dart"
+      - "app/test/widget/challenges_test.dart"
+      - "docs/core_logic/notifications.md"
+
+  - name: "Ellenőrzés és riport"
+    description: >
+      Futtasd a verify.sh szkriptet, és töltsd ki a riportot.
+    outputs:
+      - "codex/codex_checklist/notifications/challenge_tab_news.md"
+      - "codex/goals/canvases/notifications/fill_canvas_challenge_tab_news.yaml"
+      - "codex/reports/notifications/challenge_tab_news.md"
+      - "codex/reports/notifications/challenge_tab_news.verify.log"

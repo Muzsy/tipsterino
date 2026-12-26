@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
+import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
+import 'package:tipsterino/src/features/notifications/notifications.dart';
 
 import '../../data/challenges_repository.dart';
 import '../../domain/challenge.dart';
@@ -23,6 +25,27 @@ final challengesProvider = FutureProvider.autoDispose
               ?.fetchAll(closed: closed) ??
           const [],
     );
+
+/// How many of the closed or open challenges have something new.
+final challengeNewsProvider = Provider.autoDispose.family<int, bool>((
+  ref,
+  closed,
+) {
+  final news = ref.watch(newsProvider).challengeIds;
+  final challenges = ref.watch(challengesProvider(closed)).valueOrNull;
+  return (challenges ?? const []).where((c) => news.contains(c.id)).length;
+});
+
+/// Whether only the closed challenges have something to show. Null until all
+/// of it is loaded.
+final startsOnClosedProvider = Provider.autoDispose<bool?>((ref) {
+  final open = ref.watch(challengesProvider(false)).valueOrNull;
+  final closed = ref.watch(challengesProvider(true));
+  final events = ref.watch(unreadEventsProvider);
+  final closedNews = ref.watch(challengeNewsProvider(true));
+  if (open == null || !closed.hasValue || !events.hasValue) return null;
+  return open.isEmpty && closedNews > 0;
+});
 
 /// Null when the user has no such challenge.
 final challengeProvider = FutureProvider.autoDispose.family<Challenge?, String>(
