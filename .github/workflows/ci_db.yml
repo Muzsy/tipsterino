@@ -223,6 +223,9 @@ jobs:
       - name: Run profile integration test
         run: ./scripts/flutter.sh test test/integration/profile_integration_test.dart
 
+      - name: Run invite integration test
+        run: ./scripts/flutter.sh test test/integration/invites_integration_test.dart
+
       - name: Run wallet integration tests (ledger, settings)
         run: ./scripts/flutter.sh test test/integration/wallet_integration_test.dart
 

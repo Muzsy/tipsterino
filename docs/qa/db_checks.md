@@ -65,6 +65,9 @@
    - `supabase/sql_checks/challenges_checks.sql`
      (no answer gives away the other tips before the kickoff, points, draws, void matches, expiry, blocks, deleted accounts).
    - `scripts/check_settlement.sh` also follows challenges to the end through the scheduled commands.
+   Invite coverage:
+   - `supabase/sql_checks/invites_checks.sql`
+     (one request at the confirmation, a wrong code or a failure never stops a registration, blocks, limited guessing).
    Friends and chat permission coverage:
    - `supabase/sql_checks/friends_chat_permissions_checks.sql`
      (every forbidden `friends`/`messages` operation must fail, realtime publication must contain both tables).
