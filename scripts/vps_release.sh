@@ -93,6 +93,7 @@ SH
 
 echo "== Services"
 changed="$(
+  set -e # Not inherited here: a failed upload has to stop the release.
   rsync -rcti --chmod=F644 deploy/supabase/docker-compose.tipsterino.yml \
     deploy/supabase/tipsterino.Caddyfile "$HOST:$DIR/"
   rsync -rcti --chmod=F755 deploy/supabase/backup.sh "$HOST:$DIR/"
