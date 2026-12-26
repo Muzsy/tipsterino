@@ -6,13 +6,12 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
-import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/matches/domain/match.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame.dart';
-import 'package:tipsterino/src/shared/widgets/home_button.dart';
+import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 
 import '../../domain/challenge.dart';
 import '../challenge_labels.dart';
@@ -104,10 +103,7 @@ class _NewChallengeScreenState extends ConsumerState<NewChallengeScreen> {
     };
 
     return Scaffold(
-      appBar: AppBar(
-        leading: homeButtonWithoutBack(context),
-        title: Text(loc.challenges_new),
-      ),
+      appBar: AppBar(title: Text(loc.challenges_new)),
       bottomNavigationBar: matches == null || matches.isEmpty
           ? null
           : ChallengeActions(

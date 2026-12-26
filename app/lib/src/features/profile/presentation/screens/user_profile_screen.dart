@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/shared/widgets/home_button.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/friends/data/friends_repository.dart';
@@ -111,7 +110,6 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: homeButtonWithoutBack(context),
         title: Text(loc.profileTab),
         actions: [
           if (profile != null && profile.relation != ProfileRelation.self)

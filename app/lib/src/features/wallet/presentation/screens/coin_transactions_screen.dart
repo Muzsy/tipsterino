@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 
 import '../../application/wallet_providers.dart';
@@ -98,12 +99,6 @@ class _TransactionTile extends StatelessWidget {
     final material = MaterialLocalizations.of(context);
     final theme = Theme.of(context);
 
-    final createdAt = transaction.createdAt.toLocal();
-    final date = material.formatShortDate(createdAt);
-    final time = material.formatTimeOfDay(
-      TimeOfDay.fromDateTime(createdAt),
-      alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
-    );
     final sign = transaction.amount < 0 ? '−' : '+';
     final note = transaction.note;
     final ticketId = transaction.ticketId;
@@ -117,7 +112,10 @@ class _TransactionTile extends StatelessWidget {
             ),
       title: Text(_title(loc)),
       subtitle: Text(
-        ['$date $time', if (note != null && note.isNotEmpty) note].join('\n'),
+        [
+          loc.dateTime(transaction.createdAt),
+          if (note != null && note.isNotEmpty) note,
+        ].join('\n'),
       ),
       trailing: Column(
         mainAxisSize: MainAxisSize.min,

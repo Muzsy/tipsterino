@@ -6,6 +6,7 @@ import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/rewards/application/daily_bonus_claim_provider.dart';
 import 'package:tipsterino/src/features/rewards/domain/daily_bonus_grant_result.dart';
+import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 
 class DailyBonusTile extends ConsumerWidget {
@@ -29,10 +30,7 @@ class DailyBonusTile extends ConsumerWidget {
     final nextEligibleAt = state.cachedNextEligibleAt;
     final nextClaimTime = nextEligibleAt == null
         ? ''
-        : MaterialLocalizations.of(context).formatTimeOfDay(
-            TimeOfDay.fromDateTime(nextEligibleAt.toLocal()),
-            alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
-          );
+        : loc.time(nextEligibleAt);
 
     final bodyText = _bodyText(
       loc,

@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/shared/widgets/hero_box.dart';
-import 'package:tipsterino/src/shared/widgets/home_button.dart';
 
 import '../state/invites_providers.dart';
 
@@ -19,10 +18,7 @@ class InviteFriendsScreen extends ConsumerWidget {
     final state = ref.watch(inviteCodeProvider);
     final code = state.valueOrNull;
     return Scaffold(
-      appBar: AppBar(
-        leading: homeButtonWithoutBack(context),
-        title: Text(loc.invites_title),
-      ),
+      appBar: AppBar(title: Text(loc.invites_title)),
       body: code != null && !state.hasError
           ? _Link(inviteLink(code))
           : state.isLoading

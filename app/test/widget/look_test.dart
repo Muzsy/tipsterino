@@ -184,6 +184,16 @@ void main() {
       TeamColors.of('Manchester City'),
       isNot(same(TeamColors.of('Manchester United'))),
     );
+    // The short names of the sample matches and the names of API-Football.
+    for (final (short, full) in [
+      ('Dortmund', 'Borussia Dortmund'),
+      ('PSG', 'Paris Saint Germain'),
+      ('Leipzig', 'RB Leipzig'),
+      ('Leverkusen', 'Bayer Leverkusen'),
+    ]) {
+      expect(TeamColors.of(short), isNot(same(TeamColors.unknown)));
+      expect(TeamColors.of(short), same(TeamColors.of(full)));
+    }
     expect(TeamColors.of('Sporting CP'), isNot(same(TeamColors.unknown)));
     expect(TeamColors.of('Winterthur'), same(TeamColors.unknown));
     expect(TeamColors.of(''), same(TeamColors.unknown));

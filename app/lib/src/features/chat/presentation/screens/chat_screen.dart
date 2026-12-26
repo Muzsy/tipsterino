@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/shared/widgets/home_button.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
 import 'package:tipsterino/src/features/chat/data/chat_repository.dart';
 import 'package:tipsterino/src/features/chat/domain/chat_exception.dart';
@@ -14,6 +13,7 @@ import 'package:tipsterino/src/features/friends/presentation/widgets/profile_ava
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/safety/data/safety_repository.dart';
 import 'package:tipsterino/src/features/safety/presentation/safety_actions.dart';
+import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 
 /// 1:1 direct messaging screen.
 ///
@@ -182,7 +182,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: homeButtonWithoutBack(context),
         title: profile == null
             ? Text(loc.chat_title)
             : InkWell(
@@ -365,7 +364,7 @@ class _MessageBubble extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                _formatTime(message.createdAt),
+                AppLocalizations.of(context)!.time(message.createdAt),
                 style: theme.textTheme.labelSmall?.copyWith(
                   color:
                       (isMine
@@ -379,12 +378,6 @@ class _MessageBubble extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  String _formatTime(DateTime dt) {
-    final local = dt.toLocal();
-    return '${local.hour.toString().padLeft(2, '0')}:'
-        '${local.minute.toString().padLeft(2, '0')}';
   }
 }
 

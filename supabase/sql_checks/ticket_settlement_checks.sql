@@ -197,6 +197,20 @@ BEGIN
   END IF;
   PERFORM pg_temp.expect('partly void', 'won', 629, '{won,void,won}');
 
+  -- A result the source takes back stays on the tickets it decided. Without
+  -- such a ticket it goes.
+  UPDATE public.fixtures SET status = 'PST', home_goals = NULL, away_goals = NULL WHERE id = -1;
+  IF NOT public.get_ticket((SELECT id FROM pg_temp.test_tickets WHERE name = 'partly void'))
+           @> '{"tips": [{"fixture_id": -1, "home_goals": 0, "away_goals": 1}]}' THEN
+    RAISE EXCEPTION 'reading: a decided result disappeared from the ticket';
+  END IF;
+  UPDATE public.fixtures SET status = 'FT' WHERE id = -1;
+  UPDATE public.fixtures SET home_goals = 1, away_goals = 0 WHERE id = -20;
+  UPDATE public.fixtures SET home_goals = NULL, away_goals = NULL WHERE id = -20;
+  IF (SELECT home_goals FROM public.fixtures WHERE id = -20) IS NOT NULL THEN
+    RAISE EXCEPTION 'reading: an undecided result cannot be taken back';
+  END IF;
+
   -- The other tip of a lost ticket is filled in later, without a new notice.
   PERFORM pg_temp.play(5, 'PEN', 3, 1);
   PERFORM public.settle_tickets();

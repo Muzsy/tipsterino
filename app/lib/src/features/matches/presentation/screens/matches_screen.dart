@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
+import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../../domain/match.dart';
@@ -230,11 +230,10 @@ class _DayTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final locale = AppLocalizations.of(context)!.localeName;
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 16, 4, 0),
       child: Text(
-        DateFormat.MMMMEEEEd(locale).format(day),
+        AppLocalizations.of(context)!.fullDay(day),
         style: Theme.of(context).textTheme.titleLarge,
       ),
     );

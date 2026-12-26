@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 
 import '../../domain/match.dart';
 import '../../domain/matches_filter.dart';
@@ -27,7 +27,6 @@ class MatchesFilterBar extends ConsumerWidget {
     final leagues = byLeague.values.toList()
       ..sort((a, b) => a.leagueSortOrder.compareTo(b.leagueSortOrder));
     final notifier = ref.read(matchesFilterProvider.notifier);
-    final dayFormat = DateFormat.MMMEd(loc.localeName);
 
     return Column(
       children: [
@@ -41,7 +40,7 @@ class MatchesFilterBar extends ConsumerWidget {
             ),
             for (final day in days)
               ChoiceChip(
-                label: Text(dayFormat.format(day)),
+                label: Text(loc.day(day)),
                 selected: filter.day == day,
                 onSelected: (_) => notifier.set(
                   MatchesFilter(day: day, leagueId: filter.leagueId),

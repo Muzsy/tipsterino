@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
-import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
+import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 
 import '../../domain/leaderboard.dart';
 import '../state/leaderboard_providers.dart';

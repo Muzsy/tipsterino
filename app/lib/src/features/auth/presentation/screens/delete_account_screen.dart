@@ -55,7 +55,9 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
     if (repository == null || !await _confirm(loc) || !mounted) return;
 
     // Both outlive this screen, which closes as soon as the user is signed out.
-    final messenger = ScaffoldMessenger.of(context);
+    // Of the app: the one of the menu frame is gone after signing out.
+    final messenger = context
+        .findRootAncestorStateOfType<ScaffoldMessengerState>()!;
     final auth = ref.read(authNotifierProvider.notifier);
     setState(() {
       _isDeleting = true;

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,6 +13,7 @@ import 'package:tipsterino/src/app/app.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/display_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/profile/domain/user_profile.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/features/safety/presentation/safety_providers.dart';
@@ -77,6 +80,30 @@ void main() {
     await tester.pumpAndSettle();
     expect(repository.avatars, ['owl']);
   });
+
+  testWidgets(
+    'leaving before a new avatar is saved does not keep the old one',
+    (tester) async {
+      String? shownAvatar() => tester
+          .widget<ProfileAvatar>(find.byType(ProfileAvatar))
+          .profile
+          .avatarKey;
+
+      await open(tester, '/profile');
+      final gate = repository.avatarGate = Completer<void>();
+      await tester.tap(find.text(loc.auth_avatar_change));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('avatar_owl')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(loc.homeTab));
+      await tester.pumpAndSettle();
+      expect(shownAvatar(), 'neutral');
+
+      gate.complete();
+      await tester.pumpAndSettle();
+      expect(shownAvatar(), 'owl');
+    },
+  );
 
   testWidgets('the level is on the own and on another profile', (tester) async {
     repository.profile = testProfile(level: 3);
