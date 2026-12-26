@@ -1,0 +1,4 @@
+# Upper limit for the whole "teszt" copy. Another project runs on this server.
+[Slice]
+MemoryMax=2500M
+CPUQuota=150%
