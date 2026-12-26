@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/content_width.dart';
 
-class AppShell extends StatelessWidget {
+class AppShell extends ConsumerWidget {
   final Widget child;
   const AppShell({super.key, required this.child});
 
@@ -15,10 +17,10 @@ class AppShell extends StatelessWidget {
   static const _wideMenuWidth = 1200.0;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final router = GoRouter.of(context);
     final loc = AppLocalizations.of(context)!;
-    final tabs = _tabs(loc);
+    final tabs = _tabs(loc, news: ref.watch(newsProvider).total);
     final location = router.state.uri.path;
 
     final selectedIndex = tabs.indexWhere(
@@ -69,7 +71,7 @@ class AppShell extends StatelessWidget {
                 destinations: [
                   for (final tab in tabs)
                     NavigationRailDestination(
-                      icon: Icon(tab.icon),
+                      icon: NewsBadge(count: tab.news, child: Icon(tab.icon)),
                       label: Text(tab.label),
                     ),
                 ],
@@ -89,7 +91,10 @@ class AppShell extends StatelessWidget {
         onDestinationSelected: open,
         destinations: [
           for (final tab in tabs)
-            NavigationDestination(icon: Icon(tab.icon), label: tab.label),
+            NavigationDestination(
+              icon: NewsBadge(count: tab.news, child: Icon(tab.icon)),
+              label: tab.label,
+            ),
         ],
       ),
     );
@@ -97,7 +102,7 @@ class AppShell extends StatelessWidget {
 
   // Guests see the same menu; the router asks them to sign in for the profile.
   // The forum joins it once it is built.
-  static List<_ShellTab> _tabs(AppLocalizations loc) => [
+  static List<_ShellTab> _tabs(AppLocalizations loc, {required int news}) => [
     _ShellTab(
       path: '/home',
       subPaths: ['/tasks'],
@@ -129,6 +134,7 @@ class AppShell extends StatelessWidget {
       ],
       icon: Icons.person,
       label: loc.profileTab,
+      news: news,
     ),
   ];
 }
@@ -140,10 +146,14 @@ class _ShellTab {
   final List<String> subPaths;
   final IconData icon;
   final String label;
+
+  /// How many new things wait on the screens of this tab.
+  final int news;
   const _ShellTab({
     required this.path,
     this.subPaths = const [],
     required this.icon,
     required this.label,
+    this.news = 0,
   });
 }

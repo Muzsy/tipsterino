@@ -1,7 +1,6 @@
-import 'dart:async';
-
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
+import 'package:tipsterino/src/core/clients/live_query.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 
 import '../domain/chat_exception.dart';
@@ -61,46 +60,19 @@ class ChatRepository {
     final client = _config.client;
     if (client == null) return Stream.value(const {});
 
-    late final StreamController<Map<String, int>> controller;
-    late final sb.RealtimeChannel channel;
-
-    Future<void> emit() async {
-      try {
+    return watchUserRows(
+      client,
+      table: 'messages',
+      userColumn: 'receiver_id',
+      userId: currentUserId,
+      fetch: () async {
         final rows = await client.rpc<List<dynamic>>('unread_message_counts');
-        if (controller.isClosed) return;
-        controller.add({
+        return {
           for (final row in rows.cast<Map<String, dynamic>>())
             row['sender_id'] as String: row['unread'] as int,
-        });
-      } catch (error, stackTrace) {
-        if (!controller.isClosed) controller.addError(error, stackTrace);
-      }
-    }
-
-    controller = StreamController(
-      onListen: () {
-        unawaited(emit());
-        channel = client
-            .channel('unread_messages:$currentUserId')
-            .onPostgresChanges(
-              event: sb.PostgresChangeEvent.all,
-              schema: 'public',
-              table: 'messages',
-              filter: sb.PostgresChangeFilter(
-                type: sb.PostgresChangeFilterType.eq,
-                column: 'receiver_id',
-                value: currentUserId,
-              ),
-              callback: (_) => unawaited(emit()),
-            )
-            .subscribe();
-      },
-      onCancel: () async {
-        await client.removeChannel(channel);
-        await controller.close();
+        };
       },
     );
-    return controller.stream;
   }
 
   /// Sends a trimmed text message from [senderId] to [receiverId].

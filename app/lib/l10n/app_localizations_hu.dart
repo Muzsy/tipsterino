@@ -1068,6 +1068,19 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String notice_message(String nickname) {
+    return '$nickname üzenetet küldött.';
+  }
+
+  @override
+  String notice_friend_request(String nickname) {
+    return '$nickname barátnak jelölt.';
+  }
+
+  @override
+  String get notice_close => 'Bezárás';
+
+  @override
   String get safety_menu => 'További műveletek';
 
   @override

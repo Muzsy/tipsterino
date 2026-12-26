@@ -12,7 +12,7 @@ import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.da
 
 class FakeUserEventsRepository implements UserEventsRepository {
   @override
-  Future<int> countUnread() async => 0;
+  Stream<List<UserEvent>> watchUnread(String userId) => const Stream.empty();
 
   FakeUserEventsRepository(this._pages);
 

@@ -14,6 +14,14 @@ BEGIN
     RAISE EXCEPTION 'public.user_events table is missing';
   END IF;
 
+  -- Without it the app would not notice a new event.
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_publication_tables
+     WHERE pubname = 'supabase_realtime' AND schemaname = 'public' AND tablename = 'user_events'
+  ) THEN
+    RAISE EXCEPTION 'realtime: public.user_events is missing from supabase_realtime';
+  END IF;
+
   PERFORM 1
   FROM information_schema.columns
   WHERE table_schema = 'public' AND table_name = 'user_events'

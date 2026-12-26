@@ -1,0 +1,263 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/auth/auth.dart';
+import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
+import 'package:tipsterino/src/features/chat/providers/chat_providers.dart';
+import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
+import 'package:tipsterino/src/features/events/domain/user_event.dart';
+import 'package:tipsterino/src/features/friends/domain/friendship.dart';
+import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
+import 'package:tipsterino/src/shared/theme/app_skin.dart';
+
+import '../state/news_provider.dart';
+
+/// Shows a short notice above any screen when a message, a friend request or
+/// news of a challenge arrives. What was already there at the start is only
+/// counted in the menu.
+class NoticeHost extends ConsumerStatefulWidget {
+  const NoticeHost({super.key, required this.router, required this.child});
+
+  final GoRouter router;
+  final Widget child;
+
+  static const duration = Duration(seconds: 6);
+
+  @override
+  ConsumerState<NoticeHost> createState() => _NoticeHostState();
+}
+
+class _NoticeHostState extends ConsumerState<NoticeHost> {
+  late final AppLifecycleListener _lifecycle;
+  Timer? _timer;
+  _Notice? _notice;
+
+  // What the signed-in user already knows about. Null until it is loaded.
+  Map<String, int>? _messages;
+  Set<String>? _requesters;
+  DateTime? _latestEvent;
+
+  @override
+  void initState() {
+    super.initState();
+    // A sleeping phone or browser tab may lose the connection without noticing.
+    _lifecycle = AppLifecycleListener(
+      onShow: () => ref
+        ..invalidate(unreadMessageCountsProvider)
+        ..invalidate(incomingFriendRequestsProvider)
+        ..invalidate(unreadEventsProvider),
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  void _forgetUser() {
+    _messages = null;
+    _requesters = null;
+    _latestEvent = null;
+    _close();
+  }
+
+  void _close() {
+    _timer?.cancel();
+    if (_notice != null) setState(() => _notice = null);
+  }
+
+  /// Shows a notice that opens [path], unless the user is already there.
+  void _show(String path, String text) {
+    if (widget.router.state.uri.path == path) return;
+    _timer?.cancel();
+    _timer = Timer(NoticeHost.duration, _close);
+    setState(() => _notice = _Notice(path, text));
+  }
+
+  Future<void> _onMessages(Map<String, int> counts) async {
+    final known = _messages;
+    _messages = counts;
+    if (known == null) return;
+    final sender = counts.keys
+        .where((id) => counts[id]! > (known[id] ?? 0))
+        .firstOrNull;
+    if (sender == null) return;
+
+    final userId = ref.read(currentUserIdProvider);
+    FriendProfile? profile;
+    try {
+      profile = await ref.read(friendsRepositoryProvider).fetchProfile(sender);
+    } catch (error) {
+      debugPrint('Loading the sender of a message failed: $error');
+    }
+    if (!mounted || ref.read(currentUserIdProvider) != userId) return;
+    final loc = AppLocalizations.of(context)!;
+    _show(
+      '/chat/$sender',
+      profile == null
+          ? loc.friends_unread(counts[sender]!)
+          : loc.notice_message(profile.nickname),
+    );
+  }
+
+  void _onRequests(List<Friendship> pending) {
+    final known = _requesters;
+    final requests = receivedRequests(pending);
+    _requesters = {for (final request in requests) request.otherUserId};
+    if (known == null) return;
+    final request = requests
+        .where((request) => !known.contains(request.otherUserId))
+        .firstOrNull;
+    if (request == null) return;
+    _show(
+      '/friends',
+      AppLocalizations.of(
+        context,
+      )!.notice_friend_request(request.profile.nickname),
+    );
+  }
+
+  void _onEvents(List<UserEvent> events) {
+    final known = _latestEvent;
+    // By time, because the list may be cut off at its older end.
+    final latest = events.firstOrNull?.createdAt;
+    if (known == null) {
+      _latestEvent = latest ?? DateTime.utc(0);
+      return;
+    }
+    if (latest == null || !latest.isAfter(known)) return;
+    _latestEvent = latest;
+    final event = events
+        .where((event) => event.createdAt.isAfter(known))
+        .where((event) => event.challengeId != null)
+        .firstOrNull;
+    if (event == null) return;
+    // The challenge changed too, wherever it is on screen.
+    ref
+      ..invalidate(challengesProvider)
+      ..invalidate(challengeProvider);
+    _show(
+      '/challenges/${event.challengeId}',
+      AppLocalizations.of(
+        context,
+      )!.event_challenge_body(event.code ?? '', '${event.amount ?? 0}'),
+    );
+  }
+
+  /// Passes on loaded values only: while loading, the last one may still belong
+  /// to another user.
+  void _listen<T>(
+    ProviderListenable<AsyncValue<T>> provider,
+    void Function(T value) onValue,
+  ) => ref.listen(provider, (_, next) {
+    if (next case AsyncData(:final value, isLoading: false)) onValue(value);
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    ref.listen(currentUserIdProvider, (_, _) => _forgetUser());
+    _listen(unreadMessageCountsProvider, _onMessages);
+    _listen(incomingFriendRequestsProvider, _onRequests);
+    _listen(unreadEventsProvider, _onEvents);
+
+    final notice = _notice;
+    return Stack(
+      children: [
+        widget.child,
+        if (notice != null)
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: SafeArea(
+              child: Center(
+                child: _NoticeCard(
+                  text: notice.text,
+                  onOpen: () {
+                    _close();
+                    widget.router.push(notice.path);
+                  },
+                  onClose: _close,
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _Notice {
+  const _Notice(this.path, this.text);
+
+  final String path;
+  final String text;
+}
+
+/// At the top, because at the bottom it would cover the text field of a chat.
+class _NoticeCard extends StatelessWidget {
+  const _NoticeCard({
+    required this.text,
+    required this.onOpen,
+    required this.onClose,
+  });
+
+  final String text;
+  final VoidCallback onOpen;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    final skin = AppSkin.of(context);
+    final palette = skin.palette;
+    return Container(
+      constraints: const BoxConstraints(maxWidth: 480),
+      margin: const EdgeInsets.all(8),
+      child: Material(
+        color: palette.ink,
+        elevation: 6,
+        borderRadius: skin.controlRadius,
+        clipBehavior: Clip.antiAlias,
+        child: Row(
+          children: [
+            Expanded(
+              child: Semantics(
+                liveRegion: true,
+                button: true,
+                child: InkWell(
+                  onTap: onOpen,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      text,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.titleSmall?.copyWith(color: palette.ground),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            // Without a tooltip, which needs the navigator above it.
+            IconButton(
+              onPressed: onClose,
+              icon: Icon(
+                Icons.close,
+                color: palette.ground,
+                semanticLabel: AppLocalizations.of(context)!.notice_close,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

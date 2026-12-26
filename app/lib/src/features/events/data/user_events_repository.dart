@@ -1,9 +1,13 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:tipsterino/src/core/clients/live_query.dart';
+
 import '../domain/user_event.dart';
 
 class UserEventsRepository {
   const UserEventsRepository(this._client);
+
+  static const unreadLimit = 100;
 
   final SupabaseClient _client;
 
@@ -25,8 +29,22 @@ class UserEventsRepository {
     }).toList();
   }
 
-  Future<int> countUnread() =>
-      _client.from('user_events').count().isFilter('read_at', null);
+  /// The newest unread events, at most [unreadLimit], kept up to date.
+  Stream<List<UserEvent>> watchUnread(String userId) => watchUserRows(
+    _client,
+    table: 'user_events',
+    userColumn: 'user_id',
+    userId: userId,
+    fetch: () async {
+      final rows = await _client
+          .from('user_events')
+          .select()
+          .isFilter('read_at', null)
+          .order('created_at', ascending: false)
+          .limit(unreadLimit);
+      return rows.map(UserEvent.fromMap).toList();
+    },
+  );
 
   Future<void> markRead({required String id}) async {
     final nowIso = DateTime.now().toUtc().toIso8601String();
