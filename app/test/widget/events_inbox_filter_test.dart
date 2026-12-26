@@ -277,4 +277,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('opened challenge-1'), findsOneWidget);
   });
+
+  testWidgets('reactions to tips are readable', (tester) async {
+    final repo = FakeUserEventsRepository([
+      UserEvent(
+        id: 'reactions',
+        type: 'tip_reactions',
+        code: 'received',
+        amount: 3,
+        payload: const {'day': '2026-12-27'},
+        createdAt: DateTime.now(),
+        readAt: null,
+      ),
+    ]);
+    await tester.pumpWidget(_buildTestScreen(repo));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Reactions to your tips'), findsOneWidget);
+    expect(find.text('You got 3 reactions from your friends.'), findsOneWidget);
+  });
 }

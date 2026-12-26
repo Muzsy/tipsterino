@@ -368,6 +368,10 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
         'challenge',
         {'challengeId': challengeId},
       ),
+      UserEvent(type: 'tip_reactions') => (
+        'matchFeed',
+        const <String, String>{},
+      ),
       _ => (null, const <String, String>{}),
     };
     if (route == null) {
@@ -399,6 +403,9 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     }
     if (event.type == 'challenge') {
       return loc.event_challenge_title;
+    }
+    if (event.type == 'tip_reactions') {
+      return loc.event_reactions_title;
     }
     if (event.taskTitle(loc.localeName) != null) {
       return loc.event_task_completed_title;
@@ -432,6 +439,9 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     }
     if (event.type == 'challenge') {
       return loc.event_challenge_body(event.code ?? '', '${event.amount ?? 0}');
+    }
+    if (event.type == 'tip_reactions') {
+      return loc.event_reactions_body(event.amount ?? 0);
     }
     final taskTitle = event.taskTitle(loc.localeName);
     if (taskTitle != null) {
