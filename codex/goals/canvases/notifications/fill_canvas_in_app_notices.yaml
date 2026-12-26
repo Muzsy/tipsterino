@@ -1,0 +1,54 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/notifications/in_app_notices.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/app/app.dart"
+      - "app/lib/src/app/router/app_shell.dart"
+      - "app/lib/src/features/challenges/presentation/screens/challenge_screen.dart"
+      - "app/lib/src/features/challenges/presentation/widgets/challenge_tile.dart"
+      - "app/lib/src/features/chat/data/chat_repository.dart"
+      - "app/lib/src/features/events/application/user_events_provider.dart"
+      - "app/lib/src/features/events/data/user_events_repository.dart"
+      - "app/lib/src/features/home/presentation/screens/home_screen.dart"
+      - "app/lib/src/features/home/presentation/state/home_providers.dart"
+      - "app/lib/src/features/profile/presentation/screens/profile_screen.dart"
+      - "app/test/integration/profile_integration_test.dart"
+      - "app/test/widget/events_inbox_daily_bonus_test.dart"
+      - "app/test/widget/events_inbox_data_flow_test.dart"
+      - "app/test/widget/events_inbox_filter_test.dart"
+      - "app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart"
+      - "app/test/widget/events_inbox_mark_all_read_refresh_lock_test.dart"
+      - "app/test/widget/events_inbox_mark_all_read_test.dart"
+      - "app/test/widget/home_screen_test.dart"
+      - "docs/architect/style_guide.md"
+      - "supabase/sql_checks/bonus_system_user_events_db_contract_checks.sql"
+      - "app/lib/src/core/clients/live_query.dart"
+      - "app/lib/src/features/notifications/notifications.dart"
+      - "app/lib/src/features/notifications/presentation/state/news_provider.dart"
+      - "app/lib/src/features/notifications/presentation/widgets/news_badge.dart"
+      - "app/lib/src/features/notifications/presentation/widgets/notice_host.dart"
+      - "app/test/support/test_event.dart"
+      - "app/test/widget/notices_test.dart"
+      - "docs/core_logic/notifications.md"
+      - "supabase/migrations/20261227020000_user_events_realtime.sql"
+
+  - name: "Ellenőrzés és riport"
+    description: >
+      Futtasd a verify.sh szkriptet, és töltsd ki a riportot.
+    outputs:
+      - "codex/codex_checklist/notifications/in_app_notices.md"
+      - "codex/goals/canvases/notifications/fill_canvas_in_app_notices.yaml"
+      - "codex/reports/notifications/in_app_notices.md"
+      - "codex/reports/notifications/in_app_notices.verify.log"

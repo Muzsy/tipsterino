@@ -4,6 +4,8 @@
 @Tags(['live-supabase'])
 library;
 
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:tipsterino/src/features/events/data/user_events_repository.dart';
@@ -37,8 +39,25 @@ void main() {
     expect(hidden.stats, isNull);
     expect((await mine.fetch(null))!.stats, isNotNull);
 
+    // The unread events follow the new one, and nobody sees another user's.
+    final events = UserEventsRepository(me.client);
+    final counts = StreamIterator(
+      events.watchUnread(me.id).map((unread) => unread.length).distinct(),
+    );
+    addTearDown(counts.cancel);
+    expect(await counts.moveNext() ? counts.current : null, 0);
+    // The server starts to forward changes some time after the channel is
+    // joined.
+    await Future<void>.delayed(const Duration(seconds: 5));
     await me.client.rpc<dynamic>('grant_signup_bonus_if_eligible');
-    expect(await UserEventsRepository(me.client).countUnread(), 1);
-    expect(await UserEventsRepository(other.client).countUnread(), 0);
+    expect(await counts.moveNext() ? counts.current : null, 1);
+    expect(
+      await UserEventsRepository(other.client).watchUnread(me.id).first,
+      isEmpty,
+    );
+    await events.markRead(
+      id: (await events.fetchPage(offset: 0, limit: 1)).single.id,
+    );
+    expect(await counts.moveNext() ? counts.current : null, 0);
   });
 }

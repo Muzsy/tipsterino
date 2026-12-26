@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart' show DateUtils;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/bets/domain/ticket.dart';
 import 'package:tipsterino/src/features/bets/presentation/state/tickets_providers.dart';
-import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
 import 'package:tipsterino/src/features/matches/domain/match.dart';
 
 /// Up to 3 open tickets, the one with the nearest kickoff first.
@@ -24,11 +22,6 @@ final homeLastSettledProvider = FutureProvider.autoDispose<Ticket?>(
               ?.fetchPage(settled: true, limit: 1))
           ?.firstOrNull,
 );
-
-final unreadEventCountProvider = FutureProvider.autoDispose<int>((ref) async {
-  if (ref.watch(currentUserIdProvider) == null) return 0;
-  return await ref.watch(userEventsRepositoryProvider)?.countUnread() ?? 0;
-});
 
 /// Whether the result is new enough for the home screen.
 bool isRecentResult(Ticket ticket, DateTime now) {

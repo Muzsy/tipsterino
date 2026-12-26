@@ -2039,6 +2039,24 @@ abstract class AppLocalizations {
   /// **'{count} unread messages'**
   String friends_unread(int count);
 
+  /// No description provided for @notice_message.
+  ///
+  /// In en, this message translates to:
+  /// **'{nickname} sent you a message.'**
+  String notice_message(String nickname);
+
+  /// No description provided for @notice_friend_request.
+  ///
+  /// In en, this message translates to:
+  /// **'{nickname} sent you a friend request.'**
+  String notice_friend_request(String nickname);
+
+  /// No description provided for @notice_close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get notice_close;
+
   /// No description provided for @safety_menu.
   ///
   /// In en, this message translates to:

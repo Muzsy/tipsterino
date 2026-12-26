@@ -403,6 +403,15 @@
   "@friends_unread": {
     "placeholders": {"count": {"type": "int"}}
   },
+  "notice_message": "{nickname} üzenetet küldött.",
+  "@notice_message": {
+    "placeholders": {"nickname": {"type": "String"}}
+  },
+  "notice_friend_request": "{nickname} barátnak jelölt.",
+  "@notice_friend_request": {
+    "placeholders": {"nickname": {"type": "String"}}
+  },
+  "notice_close": "Bezárás",
   "safety_menu": "További műveletek",
   "safety_block": "Letiltás",
   "safety_block_title": "Letiltod {nickname} felhasználót?",

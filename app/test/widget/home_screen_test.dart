@@ -11,13 +11,14 @@ import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/bets/domain/ticket.dart';
 import 'package:tipsterino/src/features/bets/presentation/state/tickets_providers.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/ticket_card.dart';
-import 'package:tipsterino/src/features/home/presentation/state/home_providers.dart';
+import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
 import 'package:tipsterino/src/features/matches/data/matches_repository.dart';
 import 'package:tipsterino/src/features/matches/domain/match.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/features/wallet/application/wallet_providers.dart';
 
+import '../support/test_event.dart';
 import '../support/fake_profile_repository.dart';
 import '../support/fake_tickets_repository.dart';
 import '../support/fake_wallet_repository.dart';
@@ -80,7 +81,12 @@ void main() {
             FakeWalletRepository(balance: 700),
           ),
           ticketsRepositoryProvider.overrideWithValue(tickets),
-          unreadEventCountProvider.overrideWith((_) async => 4),
+          unreadEventsProvider.overrideWith(
+            (_) => Stream.value([
+              for (var i = 0; i < 4; i++)
+                testEvent('$i', type: 'task_completed'),
+            ]),
+          ),
           matchesRepositoryProvider.overrideWithValue(
             _FakeMatches([
               match(1, now.add(const Duration(hours: 5))),

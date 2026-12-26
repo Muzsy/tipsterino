@@ -1,25 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 
 import '../../domain/challenge.dart';
 import '../challenge_labels.dart';
 
 /// A challenge in a list. Tapping it opens the details.
-class ChallengeTile extends StatelessWidget {
+class ChallengeTile extends ConsumerWidget {
   const ChallengeTile({super.key, required this.challenge, required this.now});
 
   final Challenge challenge;
   final DateTime now;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
     final needsAnswer = challenge.needsAnswerAt(now);
+    final isNew = ref.watch(
+      newsProvider.select((news) => news.challengeIds.contains(challenge.id)),
+    );
     final hasScore =
         challenge.status == ChallengeStatus.finished ||
         challenge.status == ChallengeStatus.accepted &&
@@ -31,7 +36,10 @@ class ChallengeTile extends StatelessWidget {
           'challenge',
           pathParameters: {'challengeId': challenge.id},
         ),
-        leading: ProfileAvatar(profile: challenge.opponent),
+        leading: Badge(
+          isLabelVisible: isNew,
+          child: ProfileAvatar(profile: challenge.opponent),
+        ),
         title: Text(loc.challenges_versus(challenge.opponent.nickname)),
         subtitle: Text(
           loc.challengeStatus(challenge, now),

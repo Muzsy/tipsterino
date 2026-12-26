@@ -7,6 +7,8 @@ import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/label_value_row.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
+import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
+import 'package:tipsterino/src/features/events/domain/user_event.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame.dart';
@@ -100,6 +102,29 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
           .decline(widget.challengeId);
       return isDeclined ? null : loc.challenges_error_over;
     });
+  }
+
+  /// Seeing the challenge is reading the notices about it.
+  Future<void> _markRead(List<UserEvent> events) async {
+    final repository = ref.read(userEventsRepositoryProvider);
+    try {
+      for (final event in events) {
+        if (event.challengeId == widget.challengeId) {
+          await repository?.markRead(id: event.id);
+        }
+      }
+    } catch (error) {
+      // They stay unread until the screen is opened again.
+      debugPrint('Marking the notices as read failed: $error');
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    ref.listenManual(unreadEventsProvider, (_, next) {
+      if (!next.isLoading) _markRead(next.valueOrNull ?? const []);
+    }, fireImmediately: true);
   }
 
   @override

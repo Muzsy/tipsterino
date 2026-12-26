@@ -11,7 +11,7 @@ import 'package:tipsterino/src/features/events/presentation/screens/events_inbox
 
 class FakeUserEventsRepository implements UserEventsRepository {
   @override
-  Future<int> countUnread() async => 0;
+  Stream<List<UserEvent>> watchUnread(String userId) => const Stream.empty();
 
   FakeUserEventsRepository(this._events);
 
