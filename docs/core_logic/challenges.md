@@ -41,8 +41,8 @@ A válaszban `result` a hívó szemszögéből `won`, `lost` vagy `draw`, `recor
 ## Lezárás: `settle_challenges()`
 Ötpercenként fut, a szelvényekkel együtt. A meccs eredménye a `challenge_fixtures.result` mezőbe kerül, és utána nem változik. Az ismételt futás nem ad újabb XP-t vagy értesítést.
 
-## Bővítés csapatokra
-A résztvevők oldalhoz tartoznak (`challenge_participants.side`), a pont és a győztes is oldalanként számolódik. Csapatkihíváshoz oldalanként több résztvevő és a csapat azonosítója kell, valamint a pontok átlagolása.
+## Csapatok
+A heti csapatmeccs külön táblákban él, mert ott mindenki ugyanarra a fordulóra tippel, és a csapat átlaga számít: `docs/core_logic/teams.md`.
 
 ## Ellenőrzés
 `supabase/sql_checks/challenges_checks.sql`, `scripts/check_settlement.sh`

@@ -22,6 +22,9 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 | `challenge_win_xp` | 30 | 7 |
 | `teams_enabled` | 0 (kikapcsolva) | 7 |
 | `team_max_members`, `team_idle_days` | 10, 14 | 7 |
+| `team_round_matches`, `team_round_min_matches` | 5, 3 | 7 |
+| `team_min_tippers` | 3 | 7 |
+| `team_win_xp` | 30 | 7 |
 | `forum_topics_per_day`, `forum_posts_per_minute` | 5, 5 | 7 |
 | `forum_edit_minutes` | 15 | 7 |
 | `forum_hide_reports` | 3 | 7 |
