@@ -74,7 +74,7 @@ Nincs új szöveg.
 ?? codex/reports/game/match_feed_server.md
 ?? codex/reports/game/match_feed_server.verify.log
 ?? docs/core_logic/match_feed.md
-?? supabase/migrations/20261227030000_match_feed.sql
+?? supabase/migrations/20261227040000_match_feed.sql
 ?? supabase/sql_checks/match_feed_checks.sql
 ```
 
