@@ -1,0 +1,26 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/leaderboard_signed_in_only.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      Zárd el a ranglistát a vendégek elől, és írd be a jóváhagyott szövegeket.
+    outputs:
+      - "docs/core_logic/leaderboard.md"
+      - "docs/setup/website.md"
+      - "site/pages/adatkezeles.html"
+      - "site/pages/aszf.html"
+      - "site/pages/fioktorles.html"
+      - "supabase/migrations/20261227010000_leaderboard_signed_in_only.sql"
+      - "supabase/sql_checks/leaderboard_checks.sql"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/leaderboard_signed_in_only.md
+    outputs:
+      - "codex/codex_checklist/game/leaderboard_signed_in_only.md"
+      - "codex/reports/game/leaderboard_signed_in_only.md"
+      - "codex/reports/game/leaderboard_signed_in_only.verify.log"
