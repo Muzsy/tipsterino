@@ -2950,6 +2950,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My friends'**
   String get invites_to_friends;
+
+  /// No description provided for @feed_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends\' tips'**
+  String get feed_title;
+
+  /// No description provided for @feed_started.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get feed_started;
+
+  /// No description provided for @feed_finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get feed_finished;
+
+  /// No description provided for @feed_friends_tipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 friend has tipped.} other{{count} friends have tipped.}}'**
+  String feed_friends_tipped(int count);
+
+  /// No description provided for @feed_hidden_info.
+  ///
+  /// In en, this message translates to:
+  /// **'The tips turn over at kickoff.'**
+  String get feed_hidden_info;
+
+  /// No description provided for @feed_my_tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tip: {tip}'**
+  String feed_my_tip(String tip);
+
+  /// No description provided for @feed_tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip now'**
+  String get feed_tip;
+
+  /// No description provided for @feed_result.
+  ///
+  /// In en, this message translates to:
+  /// **'This was the result'**
+  String get feed_result;
+
+  /// No description provided for @feed_hit.
+  ///
+  /// In en, this message translates to:
+  /// **'You got it right!'**
+  String get feed_hit;
+
+  /// No description provided for @feed_missed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this time.'**
+  String get feed_missed;
+
+  /// No description provided for @feed_hit_share.
+  ///
+  /// In en, this message translates to:
+  /// **'You got it right, like {percent}% of the players.'**
+  String feed_hit_share(int percent);
+
+  /// No description provided for @feed_missed_share.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this time. {percent}% of the players got it right.'**
+  String feed_missed_share(int percent);
+
+  /// No description provided for @feed_only_me.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you got it right!'**
+  String get feed_only_me;
+
+  /// No description provided for @feed_nobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody got it right.'**
+  String get feed_nobody;
+
+  /// No description provided for @feed_everybody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everybody got it right!'**
+  String get feed_everybody;
+
+  /// No description provided for @feed_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches that you or your friends tipped on appear here.'**
+  String get feed_empty;
+
+  /// No description provided for @feed_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The tips could not be loaded.'**
+  String get feed_load_error;
+
+  /// No description provided for @feed_shared_info.
+  ///
+  /// In en, this message translates to:
+  /// **'After kickoff your friends see your tips too. You can turn this off in the settings.'**
+  String get feed_shared_info;
+
+  /// No description provided for @feed_invite_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Curious who tipped what?'**
+  String get feed_invite_title;
+
+  /// No description provided for @feed_invite_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your first friend, and you will see their tips here.'**
+  String get feed_invite_text;
+
+  /// No description provided for @feed_reaction_clap.
+  ///
+  /// In en, this message translates to:
+  /// **'Applause'**
+  String get feed_reaction_clap;
+
+  /// No description provided for @feed_reaction_sweat.
+  ///
+  /// In en, this message translates to:
+  /// **'That was close'**
+  String get feed_reaction_sweat;
+
+  /// No description provided for @feed_reaction_fire.
+  ///
+  /// In en, this message translates to:
+  /// **'On fire'**
+  String get feed_reaction_fire;
+
+  /// No description provided for @feed_reaction_shock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unbelievable'**
+  String get feed_reaction_shock;
+
+  /// No description provided for @feed_reaction_gone.
+  ///
+  /// In en, this message translates to:
+  /// **'This tip is no longer visible.'**
+  String get feed_reaction_gone;
+
+  /// No description provided for @feed_reaction_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The reaction could not be sent.'**
+  String get feed_reaction_error;
+
+  /// No description provided for @settings_tips_shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends see my tips'**
+  String get settings_tips_shared;
+
+  /// No description provided for @settings_tips_shared_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Only after kickoff. They do not see your stake or winnings.'**
+  String get settings_tips_shared_info;
+
+  /// No description provided for @event_reactions_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactions to your tips'**
+  String get event_reactions_title;
+
+  /// No description provided for @event_reactions_body.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{You got 1 reaction from your friends.} other{You got {count} reactions from your friends.}}'**
+  String event_reactions_body(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1637,4 +1637,116 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invites_to_friends => 'My friends';
+
+  @override
+  String get feed_title => 'Friends\' tips';
+
+  @override
+  String get feed_started => 'Started';
+
+  @override
+  String get feed_finished => 'Finished';
+
+  @override
+  String feed_friends_tipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count friends have tipped.',
+      one: '1 friend has tipped.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feed_hidden_info => 'The tips turn over at kickoff.';
+
+  @override
+  String feed_my_tip(String tip) {
+    return 'Your tip: $tip';
+  }
+
+  @override
+  String get feed_tip => 'Tip now';
+
+  @override
+  String get feed_result => 'This was the result';
+
+  @override
+  String get feed_hit => 'You got it right!';
+
+  @override
+  String get feed_missed => 'Not this time.';
+
+  @override
+  String feed_hit_share(int percent) {
+    return 'You got it right, like $percent% of the players.';
+  }
+
+  @override
+  String feed_missed_share(int percent) {
+    return 'Not this time. $percent% of the players got it right.';
+  }
+
+  @override
+  String get feed_only_me => 'Only you got it right!';
+
+  @override
+  String get feed_nobody => 'Nobody got it right.';
+
+  @override
+  String get feed_everybody => 'Everybody got it right!';
+
+  @override
+  String get feed_empty => 'Matches that you or your friends tipped on appear here.';
+
+  @override
+  String get feed_load_error => 'The tips could not be loaded.';
+
+  @override
+  String get feed_shared_info => 'After kickoff your friends see your tips too. You can turn this off in the settings.';
+
+  @override
+  String get feed_invite_title => 'Curious who tipped what?';
+
+  @override
+  String get feed_invite_text => 'Invite your first friend, and you will see their tips here.';
+
+  @override
+  String get feed_reaction_clap => 'Applause';
+
+  @override
+  String get feed_reaction_sweat => 'That was close';
+
+  @override
+  String get feed_reaction_fire => 'On fire';
+
+  @override
+  String get feed_reaction_shock => 'Unbelievable';
+
+  @override
+  String get feed_reaction_gone => 'This tip is no longer visible.';
+
+  @override
+  String get feed_reaction_error => 'The reaction could not be sent.';
+
+  @override
+  String get settings_tips_shared => 'Friends see my tips';
+
+  @override
+  String get settings_tips_shared_info => 'Only after kickoff. They do not see your stake or winnings.';
+
+  @override
+  String get event_reactions_title => 'Reactions to your tips';
+
+  @override
+  String event_reactions_body(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You got $count reactions from your friends.',
+      one: 'You got 1 reaction from your friends.',
+    );
+    return '$_temp0';
+  }
 }

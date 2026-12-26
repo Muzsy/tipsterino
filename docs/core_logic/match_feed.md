@@ -30,6 +30,12 @@ Meccsenként egy kártya: a barátok tippjei a kezdéskor fordulnak fel, előtte
 
 A reakcióknál csak a darabszám látszik, a név nem. A tippelő naponta egy `tip_reactions` eseményt kap, amelynek az `amount` mezője az aznapi reakciók száma.
 
+## Képernyők
+- Főoldal: „Barátaid tippjei”, legfeljebb három kártyával; az „Összes” a `/friends-tips` oldalra visz. Kikapcsolt állapotban (`feed_enabled` = 0) a blokk és a beállítás sem látszik.
+- Kezdés előtt lefordított kártyák, a kezdéskor az app magától újratölt. Barátra koppintva reagálni vagy írni lehet neki.
+- Barát nélkül meghívó látszik. A beállításokban a „A barátaim látják a tippjeimet” kapcsoló.
+- A reakciók rajzok (`app/assets/reactions/`, Noto Emoji), mert böngészőben az emojihoz külön betűkészlet kellene.
+
 ## Bővítés csapatokra
 A `friends_sharing_tips()` mondja meg, kiknek a tippje látszik. Csapatkártyához ugyanez kell a csapattagok listájával.
 

@@ -1600,4 +1600,114 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get invites_to_friends => 'Barátaim';
+
+  @override
+  String get feed_title => 'Barátaid tippjei';
+
+  @override
+  String get feed_started => 'Elkezdődött';
+
+  @override
+  String get feed_finished => 'Vége';
+
+  @override
+  String feed_friends_tipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count barátod már tippelt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feed_hidden_info => 'A tippek a kezdéskor fordulnak fel.';
+
+  @override
+  String feed_my_tip(String tip) {
+    return 'A te tipped: $tip';
+  }
+
+  @override
+  String get feed_tip => 'Tippelek';
+
+  @override
+  String get feed_result => 'Ez jött be';
+
+  @override
+  String get feed_hit => 'Eltaláltad!';
+
+  @override
+  String get feed_missed => 'Ez most nem jött be.';
+
+  @override
+  String feed_hit_share(int percent) {
+    return 'Eltaláltad! A játékosok $percent%-a gondolta így.';
+  }
+
+  @override
+  String feed_missed_share(int percent) {
+    return 'Ez most nem jött be. A játékosok $percent%-a találta el.';
+  }
+
+  @override
+  String get feed_only_me => 'Csak te találtad el!';
+
+  @override
+  String get feed_nobody => 'Ezt senki sem találta el.';
+
+  @override
+  String get feed_everybody => 'Mindenki eltalálta!';
+
+  @override
+  String get feed_empty => 'Itt azokat a meccseket látod, amelyekre te vagy a barátaid tippeltetek.';
+
+  @override
+  String get feed_load_error => 'A tippeket nem sikerült betölteni.';
+
+  @override
+  String get feed_shared_info => 'A kezdés után a barátaid is látják a tippjeidet. A beállításokban kikapcsolhatod.';
+
+  @override
+  String get feed_invite_title => 'Kíváncsi vagy, ki mire tippelt?';
+
+  @override
+  String get feed_invite_text => 'Hívd meg az első barátodat, és itt látod majd a tippjeit.';
+
+  @override
+  String get feed_reaction_clap => 'Taps';
+
+  @override
+  String get feed_reaction_sweat => 'Ez meleg volt';
+
+  @override
+  String get feed_reaction_fire => 'Tűzben vagy';
+
+  @override
+  String get feed_reaction_shock => 'Nem hiszem el';
+
+  @override
+  String get feed_reaction_gone => 'Ez a tipp már nem látszik.';
+
+  @override
+  String get feed_reaction_error => 'A reakciót nem sikerült elküldeni.';
+
+  @override
+  String get settings_tips_shared => 'A barátaim látják a tippjeimet';
+
+  @override
+  String get settings_tips_shared_info => 'Csak a meccs kezdése után. A tétedet és a nyereményedet nem látják.';
+
+  @override
+  String get event_reactions_title => 'Reakciók a tippjeidre';
+
+  @override
+  String event_reactions_body(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reakciót kaptál a barátaidtól.',
+    );
+    return '$_temp0';
+  }
 }
