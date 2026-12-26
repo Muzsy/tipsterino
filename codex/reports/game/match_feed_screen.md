@@ -52,16 +52,29 @@
 
 - eredmény: **PASS**
 - check.sh exit kód: `0`
-- futás: 2026-12-26T22:43:02+00:00 → 2026-12-26T22:44:40+00:00 (98s)
+- futás: 2026-12-26T23:21:56+00:00 → 2026-12-26T23:23:39+00:00 (103s)
 - parancs: `./scripts/check.sh`
 - log: `/home/claude/tipsterino/codex/reports/game/match_feed_screen.verify.log`
-- git: `claude/jatek-meccskartyak-kepernyo@ae368f3`
-- módosított fájlok (git status): 1
+- git: `claude/jatek-meccskartyak-kepernyo@df5ad5a`
+- módosított fájlok (git status): 4
+
+**git diff --stat**
+
+```text
+ .../presentation/screens/match_feed_screen.dart    |  23 +-
+ app/test/widget/match_feed_test.dart               |   7 +
+ codex/reports/game/match_feed_screen.verify.log    | 452 +++++++++++----------
+ docs/core_logic/match_feed.md                      |   2 +-
+ 4 files changed, 260 insertions(+), 224 deletions(-)
+```
 
 **git status --porcelain (preview)**
 
 ```text
-?? codex/reports/game/match_feed_screen.verify.log
+ M app/lib/src/features/match_feed/presentation/screens/match_feed_screen.dart
+ M app/test/widget/match_feed_test.dart
+ M codex/reports/game/match_feed_screen.verify.log
+ M docs/core_logic/match_feed.md
 ```
 
 <!-- AUTO_VERIFY_END -->

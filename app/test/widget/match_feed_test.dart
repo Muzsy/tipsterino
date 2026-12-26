@@ -14,6 +14,7 @@ import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
+import 'package:tipsterino/src/features/home/presentation/screens/home_screen.dart';
 import 'package:tipsterino/src/features/match_feed/domain/match_card.dart';
 import 'package:tipsterino/src/features/match_feed/presentation/screens/match_feed_screen.dart';
 import 'package:tipsterino/src/features/match_feed/presentation/state/match_feed_providers.dart';
@@ -144,6 +145,12 @@ void main() {
 
     await open(tester, '/settings');
     expect(find.text(loc.settings_tips_shared), findsNothing);
+
+    // Its address, typed into a browser, leads to the home screen.
+    await open(tester, '/friends-tips');
+    expect(find.byType(MatchFeedScreen), findsNothing);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(repository.loads, 0);
   });
 
   testWidgets('home shows three cards and leads to all', (tester) async {
