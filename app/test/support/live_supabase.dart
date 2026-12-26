@@ -52,7 +52,10 @@ class LiveUser {
 
   /// Registers a user. [nickname] must be unique and match the profile rules
   /// (3-20 characters: a-z, 0-9, `_`, `.`).
-  static Future<LiveUser> register(String nickname) async {
+  static Future<LiveUser> register(
+    String nickname, {
+    String? inviteCode,
+  }) async {
     final client = createLiveSupabaseClient();
     final response = await client.auth.signUp(
       email: '$nickname@example.com',
@@ -61,6 +64,7 @@ class LiveUser {
         'nickname': nickname,
         'avatar_key': 'default',
         'consents': ['adult', 'terms', 'privacy'],
+        'invite_code': ?inviteCode,
       },
     );
     expect(

@@ -1,0 +1,26 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/invites_server.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      Írd meg a kódot, a beváltást, a tesztjüket és a leírást.
+    outputs:
+      - ".github/workflows/ci_db.yml"
+      - "app/test/integration/invites_integration_test.dart"
+      - "app/test/support/live_supabase.dart"
+      - "docs/core_logic/invites.md"
+      - "docs/qa/db_checks.md"
+      - "supabase/migrations/20261227000000_invites.sql"
+      - "supabase/sql_checks/invites_checks.sql"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/invites_server.md
+    outputs:
+      - "codex/codex_checklist/game/invites_server.md"
+      - "codex/reports/game/invites_server.md"
+      - "codex/reports/game/invites_server.verify.log"
