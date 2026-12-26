@@ -31,6 +31,7 @@ A szint a `get_profile()` válaszában is benne van (`level`), és ugyanaz látj
 | `leagues` | különböző bajnokságok a leadott szelvényeken |
 | `active_days` | hány napon adott le szelvényt |
 | `hits` | eltalált meccsek |
+| `challenges` | indított vagy elfogadott kihívások |
 
 Az `outcome` és a `min_odds` szűkítés: csak az ilyen tipp számít.
 

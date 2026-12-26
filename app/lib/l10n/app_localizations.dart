@@ -1625,6 +1625,18 @@ abstract class AppLocalizations {
   /// **'Tap to see the results.'**
   String get event_ticket_lost_body;
 
+  /// No description provided for @event_challenge_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge'**
+  String get event_challenge_title;
+
+  /// No description provided for @event_challenge_body.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, invited{A friend challenged you.} accepted{Your challenge was accepted.} declined{Your challenge was declined.} expired{Your challenge was not answered in time.} won{You won! +{xp} XP} lost{Your opponent won.} draw{It ended in a draw.} other{Challenge}}'**
+  String event_challenge_body(String code, String xp);
+
   /// No description provided for @event_task_completed_title.
   ///
   /// In en, this message translates to:

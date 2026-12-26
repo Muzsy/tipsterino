@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Follows tickets from submission to payout on the local stack: the database
-# asks the Edge Function for sample results, then the settling job closes the
-# tickets. Needs API_FOOTBALL_SAMPLE=true. Removes its own user at the end.
+# Follows tickets and challenges from submission to the end on the local stack: the
+# database asks the Edge Function for sample results, then the settling jobs close
+# them. Needs API_FOOTBALL_SAMPLE=true. Removes its own users at the end.
 # Usage: ./scripts/check_settlement.sh
 set -euo pipefail
 
@@ -11,6 +11,7 @@ cd "$ROOT"
 # No default address: another project's database may be listening there.
 DB_URL="$(supabase status --output json | python3 -c 'import json, sys; print(json.load(sys.stdin)["DB_URL"])')"
 USER_ID="$(python3 -c 'import uuid; print(uuid.uuid4())')"
+FRIEND_ID="$(python3 -c 'import uuid; print(uuid.uuid4())')"
 # The 14 sample matches of the day before yesterday; see sample_source.ts.
 FIRST_FIXTURE_ID="$((900000000 + ($(date +%s) / 86400 - 2) * 100))"
 
@@ -19,7 +20,7 @@ sql() {
 }
 
 cleanup() {
-  sql "DELETE FROM auth.users WHERE id = '$USER_ID'" >/dev/null
+  sql "DELETE FROM auth.users WHERE id IN ('$USER_ID', '$FRIEND_ID')" >/dev/null
 }
 trap cleanup EXIT
 
@@ -46,13 +47,33 @@ if [[ "$(grep -cx accepted <<< "$ANSWERS")" != 42 ]]; then
   exit 1
 fi
 
+# Four challenges of three matches each: one side tips home, the other away.
+sql "INSERT INTO auth.users (id, email_confirmed_at, raw_user_meta_data)
+       VALUES ('$FRIEND_ID', now(), '{\"nickname\":\"set_${FRIEND_ID:0:8}\",\"avatar_key\":\"default\",\"consents\":[\"adult\",\"terms\",\"privacy\"]}');
+     INSERT INTO public.friends (user_id, friend_id, status) VALUES ('$USER_ID', '$FRIEND_ID', 'accepted')"
+challenge_tips() {
+  echo "(SELECT jsonb_agg(jsonb_build_object('fixture_id', $FIRST_FIXTURE_ID + $1 * 3 + i, 'outcome', '$2')) FROM generate_series(0, 2) AS i)"
+}
+for n in 0 1 2 3; do
+  CHALLENGE_ID="$(sql "SET request.jwt.claim.sub = '$USER_ID'; SET ROLE authenticated;
+    SELECT public.create_challenge(gen_random_uuid(), '$FRIEND_ID', $(challenge_tips "$n" home)) #>> '{challenge,id}'")"
+  ANSWER="$(sql "SET request.jwt.claim.sub = '$FRIEND_ID'; SET ROLE authenticated;
+    SELECT public.submit_challenge_tips('$CHALLENGE_ID', $(challenge_tips "$n" away)) #>> '{challenge,status}'")"
+  if [[ "$ANSWER" != accepted ]]; then
+    echo "ERROR: challenge $n was not accepted: $ANSWER" >&2
+    exit 1
+  fi
+done
+
 # Kickoff passes. From here everything is done by the scheduled commands.
 sql "UPDATE public.fixtures SET kickoff_at = now() - interval '3 hours',
        synced_at = now() - interval '1 day', result_requested_at = NULL
       WHERE id BETWEEN $FIRST_FIXTURE_ID AND $((FIRST_FIXTURE_ID + 13));
-     UPDATE public.tickets SET created_at = now() - interval '7 days' WHERE user_id = '$USER_ID'"
+     UPDATE public.tickets SET created_at = now() - interval '7 days' WHERE user_id = '$USER_ID';
+     UPDATE public.challenge_tips SET submitted_at = now() - interval '7 days' WHERE user_id IN ('$USER_ID', '$FRIEND_ID')"
 ./scripts/sync_fixtures.sh results
 sql "$(sql "SELECT command FROM cron.job WHERE jobname = 'settle-tickets'")"
+sql "$(sql "SELECT command FROM cron.job WHERE jobname = 'settle-challenges'")"
 
 RESULTS="$(sql "
   SELECT f.id, f.status, string_agg(t.status || ' ' || coalesce(t.payout, 0), ',' ORDER BY t.status, t.id)
@@ -85,6 +106,27 @@ BALANCE="$(sql "SELECT s.tippcoins = (SELECT sum(payout) FROM public.tickets WHE
                   FROM public.user_stats s WHERE s.user_id = '$USER_ID'")"
 if [[ "$BALANCE" != t ]]; then
   echo "ERROR: the balance is not the sum of the payouts" >&2
+  exit 1
+fi
+
+# Finished exactly when no match of the challenge was postponed, and the side with
+# more hits won: every tip is worth 2 points.
+CHALLENGES="$(sql "
+  SELECT c.status = CASE WHEN bool_or(f.status = 'PST') THEN 'accepted' ELSE 'finished' END
+     AND coalesce(c.winner_side, 0) = CASE
+           WHEN bool_or(f.status = 'PST') THEN 0
+           ELSE (CASE sign(sum(sign(coalesce(f.home_goals - f.away_goals, 0)))) WHEN 1 THEN 1 WHEN -1 THEN 2 ELSE 0 END) END
+     AND (SELECT count(*) FROM public.xp_ledger WHERE source = 'challenge' AND reference_id = c.id::text)
+         = (c.winner_side IS NOT NULL)::integer,
+         c.status
+    FROM public.challenges c
+    JOIN public.challenge_fixtures cf ON cf.challenge_id = c.id
+    JOIN public.fixtures f ON f.id = cf.fixture_id
+   WHERE c.created_by = '$USER_ID'
+   GROUP BY c.id")"
+echo "$CHALLENGES"
+if [[ "$(grep -c '^t|' <<< "$CHALLENGES")" != 4 ]] || ! grep -q '|finished' <<< "$CHALLENGES"; then
+  echo "ERROR: a challenge did not end as expected" >&2
   exit 1
 fi
 

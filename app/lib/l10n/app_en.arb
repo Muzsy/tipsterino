@@ -315,6 +315,14 @@
   },
   "event_ticket_lost_title": "Your ticket lost",
   "event_ticket_lost_body": "Tap to see the results.",
+  "event_challenge_title": "Challenge",
+  "event_challenge_body": "{code, select, invited{A friend challenged you.} accepted{Your challenge was accepted.} declined{Your challenge was declined.} expired{Your challenge was not answered in time.} won{You won! +{xp} XP} lost{Your opponent won.} draw{It ended in a draw.} other{Challenge}}",
+  "@event_challenge_body": {
+    "placeholders": {
+      "code": { "type": "String" },
+      "xp": { "type": "String" }
+    }
+  },
   "event_task_completed_title": "Task completed",
   "event_task_completed_body": "{title} (+{xp} XP)",
   "@event_task_completed_body": {

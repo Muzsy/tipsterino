@@ -17,6 +17,9 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 | `leaderboard_min_tickets` | 3 | 7 |
 | `tasks_per_day`, `tasks_per_week` | 3, 3 | 7 |
 | `xp_level_step` | 100 | 7 |
+| `challenge_min_matches`, `challenge_max_matches` | 3, 5 | 7 |
+| `challenges_per_day` | 5 | 7 |
+| `challenge_win_xp` | 30 | 7 |
 | `forum_topics_per_day`, `forum_posts_per_minute` | 5, 5 | 7 |
 | `forum_edit_minutes` | 15 | 7 |
 | `forum_hide_reports` | 3 | 7 |

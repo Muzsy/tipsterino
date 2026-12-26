@@ -220,4 +220,23 @@ void main() {
     expect(find.text('Task completed'), findsOneWidget);
     expect(find.text('Get a match right (+20 XP)'), findsOneWidget);
   });
+
+  testWidgets('challenge events are readable', (tester) async {
+    UserEvent challenge(String code, [int? xp]) => UserEvent(
+      id: code,
+      type: 'challenge',
+      code: code,
+      amount: xp,
+      payload: const {'challenge_id': 'challenge-1'},
+      createdAt: DateTime.now(),
+      readAt: null,
+    );
+    final repo = FakeUserEventsRepository([challenge('invited'), challenge('won', 30)]);
+    await tester.pumpWidget(_buildTestScreen(repo));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Challenge'), findsNWidgets(2));
+    expect(find.text('A friend challenged you.'), findsOneWidget);
+    expect(find.text('You won! +30 XP'), findsOneWidget);
+  });
 }

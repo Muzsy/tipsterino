@@ -52,12 +52,12 @@ A `user_events` nem publikus. Anon felhasználó nem férhet hozzá.
 - `tippcoin_credit` (jóváírás)
 - `ticket_settled` (lezárt szelvény): `code` = `won`, `lost` vagy `refunded`, `amount` = a jóváírt összeg, `payload.ticket_id` = a szelvény. Szelvényenként egy, külön jóváírás-esemény nem készül.
 - `task_completed` (teljesített feladat): `code` = a feladat kódja, `amount` = a kapott XP, `payload.title_hu` és `payload.title_en` = a feladat szövege.
+- `challenge` (kihívás): `code` = `invited`, `accepted`, `declined`, `expired`, `won`, `lost` vagy `draw`, `amount` = győzelemnél az XP, `payload.challenge_id` = a kihívás. A kihívással együtt törlődik.
 
 **Későbbi bővítéshez tervezett értékek (név konvenció):**
 - `tippcoin_debit`
 - `message`
 - `friend_request`
-- `challenge`
 
 #### 4) `code` (text)
 **Szerep:**

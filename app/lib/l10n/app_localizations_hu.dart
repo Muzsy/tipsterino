@@ -832,6 +832,27 @@ class AppLocalizationsHu extends AppLocalizations {
   String get event_ticket_lost_body => 'Koppints az eredményekért.';
 
   @override
+  String get event_challenge_title => 'Kihívás';
+
+  @override
+  String event_challenge_body(String code, String xp) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'invited': 'Egy barátod kihívott.',
+        'accepted': 'Elfogadták a kihívásodat.',
+        'declined': 'Elutasították a kihívásodat.',
+        'expired': 'A kihívásodra nem jött időben válasz.',
+        'won': 'Nyertél! +$xp XP',
+        'lost': 'Az ellenfeled nyert.',
+        'draw': 'Döntetlen lett.',
+        'other': 'Kihívás',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get event_task_completed_title => 'Teljesített feladat';
 
   @override
