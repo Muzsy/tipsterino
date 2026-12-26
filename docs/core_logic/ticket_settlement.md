@@ -50,3 +50,6 @@ Teendő: ha a meccs tényleg elmaradt, a `fixtures.status` értékét `CANC`-ra 
 - `docs/data_model/coins_ledger_table_doc.md`
 - `docs/data_model/user_events_table_doc.md`
 - `docs/setup/fixtures_sync.md`
+
+## Közös rész a kihívásokkal
+A meccs eredményét a `match_result()` dönti el, a szelvény tippjét (`tip_result()`) és a kihívást (`docs/core_logic/challenges.md`) is ez alapján zárjuk. Az eredménykérés és a riasztás az `awaited_matches` nézetből dolgozik, amelyben mindkettő meccsei benne vannak.

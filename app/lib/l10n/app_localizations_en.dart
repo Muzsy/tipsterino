@@ -838,6 +838,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get event_ticket_lost_body => 'Tap to see the results.';
 
   @override
+  String get event_challenge_title => 'Challenge';
+
+  @override
+  String event_challenge_body(String code, String xp) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'invited': 'A friend challenged you.',
+        'accepted': 'Your challenge was accepted.',
+        'declined': 'Your challenge was declined.',
+        'expired': 'Your challenge was not answered in time.',
+        'won': 'You won! +$xp XP',
+        'lost': 'Your opponent won.',
+        'draw': 'It ended in a draw.',
+        'other': 'Challenge',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get event_task_completed_title => 'Task completed';
 
   @override

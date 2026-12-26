@@ -389,6 +389,9 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
           return loc.event_ticket_refunded_title;
       }
     }
+    if (event.type == 'challenge') {
+      return loc.event_challenge_title;
+    }
     if (event.taskTitle(loc.localeName) != null) {
       return loc.event_task_completed_title;
     }
@@ -418,6 +421,9 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
         case 'refunded':
           return loc.event_ticket_refunded_body('${event.amount ?? 0}');
       }
+    }
+    if (event.type == 'challenge') {
+      return loc.event_challenge_body(event.code ?? '', '${event.amount ?? 0}');
     }
     final taskTitle = event.taskTitle(loc.localeName);
     if (taskTitle != null) {

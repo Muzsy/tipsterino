@@ -61,6 +61,10 @@
    XP and task coverage:
    - `supabase/sql_checks/xp_and_tasks_checks.sql`
      (clients cannot write XP, what counts as progress, rounds, one credit and one notice per round, level privacy).
+   Challenge coverage:
+   - `supabase/sql_checks/challenges_checks.sql`
+     (no answer gives away the other tips before the kickoff, points, draws, void matches, expiry, blocks, deleted accounts).
+   - `scripts/check_settlement.sh` also follows challenges to the end through the scheduled commands.
    Friends and chat permission coverage:
    - `supabase/sql_checks/friends_chat_permissions_checks.sql`
      (every forbidden `friends`/`messages` operation must fail, realtime publication must contain both tables).
