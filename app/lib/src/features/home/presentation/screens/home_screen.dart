@@ -20,6 +20,7 @@ import 'package:tipsterino/src/features/profile/presentation/state/profile_provi
 import 'package:tipsterino/src/features/rewards/rewards.dart';
 import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
 import 'package:tipsterino/src/features/tasks/presentation/widgets/tasks_block.dart';
+import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
 import 'package:tipsterino/src/shared/widgets/legal_links.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
@@ -48,6 +49,7 @@ class HomeScreen extends ConsumerWidget {
             dailyBonusClaimProvider.select((state) => state.isClaimedNow),
           ))
         const DailyBonusTile(),
+      const TeamBlock(),
       const ChallengesBlock(),
       const TasksBlock(),
       const _OpenTickets(),
@@ -68,6 +70,7 @@ class HomeScreen extends ConsumerWidget {
             ..invalidate(unreadEventsProvider)
             ..invalidate(homeOpenTicketsProvider)
             ..invalidate(homeLastSettledProvider)
+            ..invalidate(teamMatchProvider)
             ..invalidate(challengesProvider)
             ..invalidate(taskBoardProvider)
             ..invalidate(leaderboardProvider);

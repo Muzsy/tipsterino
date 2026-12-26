@@ -53,5 +53,14 @@ A csapatok alapból rejtve vannak. Bekapcsolás a kezelőfelületen: `app_settin
 - **Törlés:** csak a kapitány törölhet, a helye megmarad. A jelentés a szöveg másolatát őrzi.
 - **Megőrzés:** a fiókkal együtt a saját üzenetek, a csapat bezárásával az egész chat törlődik.
 
+## Képernyők
+Kikapcsolt állapotban egyik sem látszik (`teamsEnabledProvider`).
+- **Főoldal** (`TeamBlock`): a heti csapatmeccs, ha van. **Profil:** „Csapatom” sor.
+- **`/team`**: csapat nélkül alapítás, csapattal a heti meccs, a tagok pontjai és az eddigi mérleg.
+- **`/team/tips`**: a hét meccsei, tippelés, majd a kezdés után mindenki tippje.
+- **`/team/members`**: tagok, kilépés, a név jelentése; a kapitánynak átnevezés, átadás, eltávolítás.
+- **`/team/invite`**: a saját csapatlink. Megnyitni a `/meghivo/<kód>` oldalon lehet.
+- A `team` típusú értesítések a csapat oldalára visznek, és annak megnyitása olvassa el őket.
+
 ## Ellenőrzés
-`supabase/sql_checks/teams_checks.sql`, `supabase/sql_checks/team_matches_checks.sql`, `supabase/sql_checks/team_chat_checks.sql`
+`supabase/sql_checks/teams_checks.sql`, `supabase/sql_checks/team_matches_checks.sql`, `supabase/sql_checks/team_chat_checks.sql`, `app/test/widget/teams_test.dart`

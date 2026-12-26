@@ -2,7 +2,19 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 
-enum ReportTarget { message, profile }
+enum ReportTarget {
+  message('message'),
+  profile('profile'),
+  teamMessage('team_message'),
+
+  /// The name of the user's team.
+  team('team');
+
+  const ReportTarget(this.value);
+
+  /// Name in the database.
+  final String value;
+}
 
 enum ReportReason {
   spam('spam'),
@@ -67,7 +79,7 @@ class SupabaseSafetyRepository implements SafetyRepository {
     final answer = await _client.rpc<Map<String, dynamic>>(
       'report_content',
       params: {
-        'p_target_type': target.name,
+        'p_target_type': target.value,
         'p_target_id': targetId,
         'p_reason': reason.value,
         'p_note': note,

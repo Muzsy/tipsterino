@@ -1,0 +1,364 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/core/time/clock_provider.dart';
+import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
+import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
+import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
+import 'package:tipsterino/src/features/events/domain/user_event.dart';
+import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/widgets/hero_box.dart';
+import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
+import 'package:tipsterino/src/shared/widgets/section_title.dart';
+
+import '../../domain/team.dart';
+import '../../domain/team_match.dart';
+import '../state/teams_providers.dart';
+import '../team_labels.dart';
+import '../widgets/ask_dialogs.dart';
+
+/// The user's team with its weekly match, or how to get into one.
+class TeamScreen extends ConsumerStatefulWidget {
+  const TeamScreen({super.key});
+
+  @override
+  ConsumerState<TeamScreen> createState() => _TeamScreenState();
+}
+
+class _TeamScreenState extends ConsumerState<TeamScreen> {
+  bool _isCreating = false;
+
+  @override
+  void initState() {
+    super.initState();
+    ref.listenManual(unreadEventsProvider, (_, next) {
+      if (!next.isLoading) _markRead(next.valueOrNull ?? const []);
+    }, fireImmediately: true);
+  }
+
+  /// Seeing the team is reading the notices about it.
+  Future<void> _markRead(List<UserEvent> events) async {
+    final repository = ref.read(userEventsRepositoryProvider);
+    try {
+      for (final event in events) {
+        if (event.isTeam) await repository?.markRead(id: event.id);
+      }
+    } catch (error) {
+      // They stay unread until the screen is opened again.
+      debugPrint('Marking the notices as read failed: $error');
+    }
+  }
+
+  void _refresh() => ref
+    ..invalidate(teamProvider)
+    ..invalidate(teamMatchProvider);
+
+  Future<void> _create() async {
+    final loc = AppLocalizations.of(context)!;
+    final name = await askTeamName(context, action: loc.teams_create);
+    if (name == null || !mounted) return;
+    setState(() => _isCreating = true);
+    String? message;
+    try {
+      final reason = await ref.read(teamsRepositoryProvider)!.create(name);
+      message = reason == null ? null : loc.teamRefusal(reason);
+    } catch (error) {
+      debugPrint('Creating the team failed: $error');
+      message = loc.unknown_error_try_again;
+    }
+    if (!mounted) return;
+    _refresh();
+    setState(() => _isCreating = false);
+    if (message == null) return;
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    final state = ref.watch(teamProvider);
+    final team = state.valueOrNull;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(team?.name ?? loc.teams_title),
+        actions: [
+          if (team != null)
+            IconButton(
+              icon: const Icon(Icons.manage_accounts_outlined),
+              tooltip: loc.teams_members,
+              onPressed: () => context.pushNamed('teamMembers'),
+            ),
+        ],
+      ),
+      body: team != null
+          ? RefreshIndicator(
+              onRefresh: () async {
+                _refresh();
+                try {
+                  await ref.read(teamMatchProvider.future);
+                } catch (_) {
+                  // The block shows its own error.
+                }
+              },
+              child: _TeamView(team: team),
+            )
+          : state.isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : state.hasError
+          ? MessageView(
+              text: loc.teams_load_error,
+              actionLabel: loc.common_retry,
+              onAction: _refresh,
+            )
+          : !ref.watch(teamsEnabledProvider)
+          ? MessageView(text: loc.teams_unavailable)
+          : _WithoutTeam(onCreate: _isCreating ? null : _create),
+    );
+  }
+}
+
+class _WithoutTeam extends StatelessWidget {
+  const _WithoutTeam({required this.onCreate});
+
+  final VoidCallback? onCreate;
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        HeroBox(
+          child: Builder(
+            builder: (context) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 8,
+              children: [
+                Text(
+                  loc.teams_intro_title,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                Text(loc.teams_intro),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        FilledButton(onPressed: onCreate, child: Text(loc.teams_create)),
+        const SizedBox(height: 16),
+        Text(loc.teams_join_hint, textAlign: TextAlign.center),
+      ],
+    );
+  }
+}
+
+class _TeamView extends ConsumerWidget {
+  const _TeamView({required this.team});
+
+  final Team team;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
+    final state = ref.watch(teamMatchProvider);
+    final match = state.valueOrNull;
+    final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+    final (:won, :draw, :lost) = team.record;
+    return ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.all(16),
+      children: [
+        if (match != null) ...[
+          _MatchHero(team: team, match: match, now: now),
+          const SizedBox(height: 12),
+          FilledButton(
+            onPressed: () => context.pushNamed('teamTips'),
+            child: Text(
+              !match.canTipAt(now)
+                  ? loc.teams_show_tips
+                  : match.iTipped
+                  ? loc.teams_change_tips
+                  : loc.teams_tip,
+            ),
+          ),
+          SectionTitle(
+            match.isOpenAt(now) ? loc.teams_players_open : loc.teams_players,
+          ),
+          for (final player in match.players)
+            _PlayerRow(player: player, match: match, now: now),
+          if (match.tippers < match.minTippers)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                loc.teams_min_tippers(match.minTippers),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+        ] else if (state.isLoading)
+          const Padding(
+            padding: EdgeInsets.all(24),
+            child: Center(child: CircularProgressIndicator()),
+          )
+        else if (state.hasError)
+          LoadErrorCard(onRetry: () => ref.invalidate(teamMatchProvider))
+        else
+          HeroBox(child: Text(loc.teams_no_match)),
+        if (won + draw + lost > 0) ...[
+          SectionTitle(loc.teams_record_title),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              for (final result in team.latestResults) _ResultMark(result),
+              Text(loc.teams_record(won, draw, lost)),
+            ],
+          ),
+        ],
+        const SizedBox(height: 24),
+        if (team.freePlaces > 0)
+          OutlinedButton.icon(
+            onPressed: () => context.pushNamed('teamInvite'),
+            icon: const Icon(Icons.person_add_alt),
+            label: Text(loc.teams_invite),
+          ),
+      ],
+    );
+  }
+}
+
+class _MatchHero extends StatelessWidget {
+  const _MatchHero({
+    required this.team,
+    required this.match,
+    required this.now,
+  });
+
+  final Team team;
+  final TeamMatch match;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    return HeroBox(
+      child: Builder(
+        builder: (context) {
+          final textTheme = Theme.of(context).textTheme;
+          Widget side(String name) => Expanded(
+            child: Text(
+              name,
+              textAlign: TextAlign.center,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: textTheme.titleMedium,
+            ),
+          );
+          return Column(
+            spacing: 8,
+            children: [
+              Text(loc.teams_match),
+              Row(
+                spacing: 8,
+                children: [
+                  side(team.name),
+                  Text(
+                    match.isOpenAt(now) ? '–' : loc.teamScore(match),
+                    style: textTheme.headlineSmall?.copyWith(
+                      color: AppSkin.of(context).palette.heroFigure,
+                    ),
+                  ),
+                  side(loc.teamOpponent(match)),
+                ],
+              ),
+              Text(
+                loc.teamStatus(match, now),
+                textAlign: TextAlign.center,
+                style: textTheme.titleSmall,
+              ),
+              Text(
+                loc.teams_average,
+                textAlign: TextAlign.center,
+                style: textTheme.bodySmall,
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _PlayerRow extends StatelessWidget {
+  const _PlayerRow({
+    required this.player,
+    required this.match,
+    required this.now,
+  });
+
+  final TeamPlayer player;
+  final TeamMatch match;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    final skin = AppSkin.of(context);
+    final name = player.profile?.nickname ?? loc.teams_hidden_member;
+    final isOpen = match.isOpenAt(now);
+    return ListTile(
+      tileColor: player.isMe ? skin.palette.tint : null,
+      shape: RoundedRectangleBorder(borderRadius: skin.controlRadius),
+      leading: ProfileAvatar(
+        profile: player.profile ?? const FriendProfile(id: '', nickname: ''),
+      ),
+      title: Text(player.isMe ? loc.teams_me(name) : name),
+      subtitle: Text(
+        player.hasTipped
+            ? isOpen
+                  ? loc.teams_player_tipped
+                  : loc.teams_player_hits(player.hits)
+            : isOpen
+            ? loc.teams_player_waiting
+            : loc.teams_player_out,
+      ),
+      trailing: isOpen
+          ? player.hasTipped
+                ? Icon(Icons.check_circle, color: skin.palette.success)
+                : null
+          : Text(
+              player.hasTipped ? loc.odds(player.points) : '–',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+    );
+  }
+}
+
+class _ResultMark extends StatelessWidget {
+  const _ResultMark(this.result);
+
+  final TeamResult result;
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    final skin = AppSkin.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: skin.palette.raised,
+        borderRadius: skin.controlRadius,
+      ),
+      child: Text(
+        loc.teamResultLetter(result),
+        style: Theme.of(context).textTheme.titleSmall,
+      ),
+    );
+  }
+}

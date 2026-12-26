@@ -75,6 +75,7 @@ Klubok címerét nem használjuk, csak a színeiket. Új klub egy sor a `team_co
 * **Ranglista:** `RankingRow`, soronként helyezés, avatar, név, pont. A saját sor `isMe`, háttere `tint`. Ha a saját hely nem fér a listába, a sora a lista alatt külön is látszik.
 * **Feladat és kihívás:** `ChallengeCard`. Sorrend: fajta és határidő, mit kell tenni, haladás, jutalom. Ha kész, pipa és „Teljesítve” áll a haladás helyén, határidő nincs.
 * **Baráti kihívás:** a listában `ChallengeTile` (barát, állapot, pontok), a képernyőn `HeroBox` a két féllel. A gombok alul, `ChallengeActions`.
+* **Csapat:** a csapat oldalán `HeroBox` a heti meccsel, alatta a tagok pontjai. A meghívó oldal `InviteLinkView`, a barátokéval közös.
 * **Meccs:** `MatchFrame`, a tippgombok benne `OutcomeButtons`. A szelvényhez és a kihíváshoz ugyanaz.
 * A jutalom XP, nem TippCoin, és kihívásban nincs tét.
 * Egy képernyőn legfeljebb egy kártya `isFeatured`; ilyenkor nincs másik `HeroBox`.

@@ -186,7 +186,7 @@ void main() {
     expect(find.text(loc.invites_redeem_self), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
-    repository.inviter = null;
+    repository.invite = null;
     await open(tester, '/meghivo/wrong');
     expect(find.text(loc.invites_invalid), findsOneWidget);
 
@@ -196,7 +196,7 @@ void main() {
     expect(find.text(loc.invites_load_error), findsOneWidget);
     repository
       ..fails = false
-      ..inviter = FakeInvitesRepository().inviter;
+      ..invite = FakeInvitesRepository().invite;
     await tap(tester, loc.common_retry);
     expect(find.text(loc.invites_landing_heading('Zsófi')), findsOneWidget);
   });

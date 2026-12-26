@@ -8,6 +8,8 @@ import 'package:tipsterino/src/features/auth/presentation/widgets/auth_page.dart
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/teams/presentation/team_labels.dart';
+import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/widgets/home_button.dart';
 import 'package:tipsterino/src/shared/widgets/legal_links.dart';
 
@@ -15,7 +17,7 @@ import '../../domain/invite.dart';
 import '../state/invites_providers.dart';
 
 /// What an invite link opens. A guest can sign up with it, a member gets the
-/// friend request right away.
+/// friend request or joins the team right away.
 class InviteLandingScreen extends ConsumerStatefulWidget {
   const InviteLandingScreen({super.key, required this.code});
 
@@ -29,6 +31,9 @@ class InviteLandingScreen extends ConsumerStatefulWidget {
 class _InviteLandingScreenState extends ConsumerState<InviteLandingScreen> {
   bool _isSending = false;
   RedeemResult? _result;
+
+  /// Why the user could not join the team, as the server says it.
+  String? _teamAnswer;
 
   Future<void> _redeem() async {
     final loc = AppLocalizations.of(context)!;
@@ -44,17 +49,42 @@ class _InviteLandingScreenState extends ConsumerState<InviteLandingScreen> {
       _isSending = false;
       _result = result;
     });
-    if (result != null) return;
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(SnackBar(content: Text(loc.unknown_error_try_again)));
+    if (result == null) _showError(loc);
   }
+
+  Future<void> _join() async {
+    final loc = AppLocalizations.of(context)!;
+    setState(() => _isSending = true);
+    String? answer;
+    try {
+      answer = await ref.read(teamsRepositoryProvider)!.join(widget.code);
+    } catch (error) {
+      debugPrint('Joining the team failed: $error');
+    }
+    if (!mounted) return;
+    if (answer == 'joined' || answer == 'member') {
+      ref
+        ..invalidate(teamProvider)
+        ..invalidate(teamMatchProvider);
+      context.goNamed('team');
+      return;
+    }
+    setState(() {
+      _isSending = false;
+      _teamAnswer = answer;
+    });
+    if (answer == null) _showError(loc);
+  }
+
+  void _showError(AppLocalizations loc) => ScaffoldMessenger.of(context)
+    ..clearSnackBars()
+    ..showSnackBar(SnackBar(content: Text(loc.unknown_error_try_again)));
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final state = ref.watch(inviterProvider(widget.code));
-    final inviter = state.valueOrNull;
+    final state = ref.watch(inviteProvider(widget.code));
+    final invite = state.valueOrNull;
     final isSignedIn =
         ref.watch(authNotifierProvider).status == AuthStatus.authenticated;
     return AuthPage(
@@ -67,31 +97,50 @@ class _InviteLandingScreenState extends ConsumerState<InviteLandingScreen> {
           MessageView(
             text: loc.invites_load_error,
             actionLabel: loc.common_retry,
-            onAction: () => ref.invalidate(inviterProvider(widget.code)),
+            onAction: () => ref.invalidate(inviteProvider(widget.code)),
           )
-        else if (inviter == null)
+        else if (invite == null)
           MessageView(
             text: loc.invites_invalid,
             actionLabel: loc.homeTab,
             onAction: () => context.go('/home'),
           )
         else ...[
-          Center(child: ProfileAvatar(profile: inviter, radius: 40)),
+          Center(child: ProfileAvatar(profile: invite.inviter, radius: 40)),
           Text(
-            loc.invites_landing_heading(inviter.nickname),
+            switch (invite.team) {
+              null => loc.invites_landing_heading(invite.inviter.nickname),
+              final team => loc.teams_landing_heading(
+                invite.inviter.nickname,
+                team.name,
+              ),
+            },
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.headlineSmall,
           ),
-          if (isSignedIn) ..._member(loc, inviter) else ..._guest(loc, inviter),
+          if (invite.team case final team?)
+            Text(
+              '${loc.teams_landing_size(team.members, team.maxMembers)} '
+              '${loc.teams_intro}',
+              textAlign: TextAlign.center,
+            ),
+          if (!isSignedIn)
+            ..._guest(loc, invite)
+          else if (invite.team != null)
+            ..._teamMember(loc)
+          else
+            ..._member(loc, invite.inviter),
         ],
       ],
     );
   }
 
-  List<Widget> _guest(AppLocalizations loc, FriendProfile inviter) => [
+  List<Widget> _guest(AppLocalizations loc, Invite invite) => [
     Text(loc.invites_landing_text, textAlign: TextAlign.center),
     Text(
-      loc.invites_landing_request(inviter.nickname),
+      invite.team == null
+          ? loc.invites_landing_request(invite.inviter.nickname)
+          : loc.teams_landing_guest,
       textAlign: TextAlign.center,
     ),
     FilledButton(
@@ -114,6 +163,28 @@ class _InviteLandingScreenState extends ConsumerState<InviteLandingScreen> {
     ),
     const LegalLinks(),
   ];
+
+  List<Widget> _teamMember(AppLocalizations loc) {
+    final answer = _teamAnswer;
+    return [
+      if (answer != null)
+        Text(loc.teamRefusal(answer), textAlign: TextAlign.center),
+      if (answer == 'in_team')
+        FilledButton(
+          onPressed: () => context.goNamed('team'),
+          child: Text(loc.teams_title),
+        )
+      else
+        FilledButton(
+          onPressed: _isSending ? null : _join,
+          child: Text(loc.teams_join),
+        ),
+      OutlinedButton(
+        onPressed: () => context.go('/home'),
+        child: Text(loc.teams_not_now),
+      ),
+    ];
+  }
 
   List<Widget> _member(AppLocalizations loc, FriendProfile inviter) {
     final text = switch (_result) {

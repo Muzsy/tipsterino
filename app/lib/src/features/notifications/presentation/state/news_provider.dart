@@ -11,6 +11,7 @@ class News {
     required this.messages,
     required this.friendRequests,
     required this.challengeIds,
+    required this.hasTeamNews,
   });
 
   /// Unread messages.
@@ -22,10 +23,13 @@ class News {
   /// Challenges with something new.
   final Set<String> challengeIds;
 
+  /// Whether something happened to the user's team.
+  final bool hasTeamNews;
+
   /// What waits on the friends screen.
   int get friends => messages + friendRequests;
 
-  int get total => friends + challengeIds.length;
+  int get total => friends + challengeIds.length + (hasTeamNews ? 1 : 0);
 }
 
 /// Kept up to date. What could not be loaded counts as nothing new.
@@ -37,6 +41,7 @@ final newsProvider = Provider.autoDispose<News>((ref) {
     messages: (messages ?? const {}).values.fold(0, (sum, n) => sum + n),
     friendRequests: receivedRequests(requests ?? const []).length,
     challengeIds: {for (final event in events ?? const []) ?event.challengeId},
+    hasTeamNews: (events ?? const []).any((event) => event.isTeam),
   );
 });
 

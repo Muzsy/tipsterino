@@ -57,25 +57,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offlineNotice => 'Supabase not configured';
 
   @override
-  String get offlineDescription => 'Define SUPABASE_URL and SUPABASE_ANON_KEY via --dart-define to enable authentication.';
+  String get offlineDescription =>
+      'Define SUPABASE_URL and SUPABASE_ANON_KEY via --dart-define to enable authentication.';
 
   @override
-  String get service_unavailable => 'The service is not available right now. Please try again later.';
+  String get service_unavailable =>
+      'The service is not available right now. Please try again later.';
 
   @override
   String get authGenericError => 'Authentication failed';
 
   @override
-  String get auth_error_invalid_credentials => 'Wrong email address or password.';
+  String get auth_error_invalid_credentials =>
+      'Wrong email address or password.';
 
   @override
-  String get auth_error_email_not_confirmed => 'Confirm your email address first, using the message we sent you.';
+  String get auth_error_email_not_confirmed =>
+      'Confirm your email address first, using the message we sent you.';
 
   @override
   String get auth_error_try_later => 'Too many attempts. Try again later.';
 
   @override
-  String get auth_error_connection => 'Could not connect. Check your internet connection and try again.';
+  String get auth_error_connection =>
+      'Could not connect. Check your internet connection and try again.';
 
   @override
   String get auth_password_show => 'Show password';
@@ -90,7 +95,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_forgot_password_title => 'Request a new password';
 
   @override
-  String get auth_forgot_password_body => 'Enter your email address and we will send you a link to set a new password.';
+  String get auth_forgot_password_body =>
+      'Enter your email address and we will send you a link to set a new password.';
 
   @override
   String get auth_forgot_password_send => 'Send link';
@@ -101,13 +107,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get auth_forgot_password_sent => 'If there is an account with this address, we have sent the link. Open it here, on this device, it does not work elsewhere.';
+  String get auth_forgot_password_sent =>
+      'If there is an account with this address, we have sent the link. Open it here, on this device, it does not work elsewhere.';
 
   @override
   String get auth_reset_password_title => 'New password';
 
   @override
-  String get auth_reset_password_body => 'Choose a new password for your account.';
+  String get auth_reset_password_body =>
+      'Choose a new password for your account.';
 
   @override
   String get auth_reset_password_new_label => 'New password';
@@ -116,16 +124,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_reset_password_save => 'Save password';
 
   @override
-  String get auth_reset_password_saved => 'Your new password is set and you are signed in.';
+  String get auth_reset_password_saved =>
+      'Your new password is set and you are signed in.';
 
   @override
-  String get auth_reset_password_same => 'The new password must differ from the old one.';
+  String get auth_reset_password_same =>
+      'The new password must differ from the old one.';
 
   @override
-  String get auth_reset_password_weak => 'This password is too weak. Choose another one.';
+  String get auth_reset_password_weak =>
+      'This password is too weak. Choose another one.';
 
   @override
-  String get auth_reset_password_link_expired => 'The link has expired or was already used. It may also have been requested on another device or in another browser.';
+  String get auth_reset_password_link_expired =>
+      'The link has expired or was already used. It may also have been requested on another device or in another browser.';
 
   @override
   String get auth_reset_password_request_new => 'Request a new link';
@@ -137,7 +149,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get common_cancel => 'Cancel';
 
   @override
-  String get registerSuccess => 'Account created! Check your inbox for confirmation.';
+  String get registerSuccess =>
+      'Account created! Check your inbox for confirmation.';
 
   @override
   String get homeTab => 'Home';
@@ -167,7 +180,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings_private_profile => 'Private profile';
 
   @override
-  String get settings_private_profile_info => 'Only your friends see your statistics.';
+  String get settings_private_profile_info =>
+      'Only your friends see your statistics.';
 
   @override
   String get settings_save_error => 'Saving failed. Please try again.';
@@ -188,19 +202,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delete_account_title => 'Delete account';
 
   @override
-  String get delete_account_intro => 'Deletion is final and cannot be undone. This will happen:';
+  String get delete_account_intro =>
+      'Deletion is final and cannot be undone. This will happen:';
 
   @override
-  String get delete_account_effect_data => 'Your profile, balance, friends and messages are deleted.';
+  String get delete_account_effect_data =>
+      'Your profile, balance, friends and messages are deleted.';
 
   @override
-  String get delete_account_effect_tickets => 'Your open tickets are cancelled and the stakes are not refunded.';
+  String get delete_account_effect_tickets =>
+      'Your open tickets are cancelled and the stakes are not refunded.';
 
   @override
-  String get delete_account_effect_nickname => 'Your nickname becomes free, someone else can register with it.';
+  String get delete_account_effect_nickname =>
+      'Your nickname becomes free, someone else can register with it.';
 
   @override
-  String get delete_account_password => 'Enter your password to delete the account';
+  String get delete_account_password =>
+      'Enter your password to delete the account';
 
   @override
   String get delete_account_confirm_title => 'Delete your account?';
@@ -212,10 +231,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delete_account_confirm => 'Delete for good';
 
   @override
-  String get delete_account_wrong_password => 'Wrong password, the account was not deleted.';
+  String get delete_account_wrong_password =>
+      'Wrong password, the account was not deleted.';
 
   @override
-  String get delete_account_failed => 'Deletion failed. Check your connection and try again.';
+  String get delete_account_failed =>
+      'Deletion failed. Check your connection and try again.';
 
   @override
   String get delete_account_done => 'Your account has been deleted.';
@@ -257,7 +278,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_nickname_label => 'Nickname';
 
   @override
-  String get auth_nickname_help => '3-20 characters, lowercase letters, numbers, dot, or underscore.';
+  String get auth_nickname_help =>
+      '3-20 characters, lowercase letters, numbers, dot, or underscore.';
 
   @override
   String get auth_nickname_too_short => 'Enter at least 3 characters.';
@@ -290,7 +312,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_consent_terms_label => 'I agree to the Terms of Service';
 
   @override
-  String get auth_consent_privacy_label => 'I agree to the Data Processing Policy';
+  String get auth_consent_privacy_label =>
+      'I agree to the Data Processing Policy';
 
   @override
   String get auth_consent_adult_label => 'I am at least 18 years old';
@@ -333,13 +356,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_callback_title => 'Authentication callback';
 
   @override
-  String get auth_callback_processing => 'Processing authentication callback...';
+  String get auth_callback_processing =>
+      'Processing authentication callback...';
 
   @override
   String get auth_callback_success => 'Authentication succeeded!';
 
   @override
-  String get auth_callback_sign_in_needed => 'Your email address is confirmed. You can sign in now.';
+  String get auth_callback_sign_in_needed =>
+      'Your email address is confirmed. You can sign in now.';
 
   @override
   String get auth_callback_continue => 'Continue';
@@ -348,7 +373,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_callback_expired => 'The link is invalid or has expired.';
 
   @override
-  String get auth_callback_error_generic => 'Unable to complete authentication. Please try logging in again.';
+  String get auth_callback_error_generic =>
+      'Unable to complete authentication. Please try logging in again.';
 
   @override
   String get auth_callback_resend => 'Resend verification';
@@ -374,7 +400,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get matches_retry => 'Retry';
 
   @override
-  String get matches_load_error => 'The matches could not be loaded. Check your connection and try again.';
+  String get matches_load_error =>
+      'The matches could not be loaded. Check your connection and try again.';
 
   @override
   String get matches_empty => 'There are no matches in the next 7 days.';
@@ -406,7 +433,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get matches_betting_closed => 'Betting closed';
 
   @override
-  String get matches_market_note => 'Results count for regular time only, without extra time and penalties.';
+  String get matches_market_note =>
+      'Results count for regular time only, without extra time and penalties.';
 
   @override
   String bet_slip_summary(int count, String odds) {
@@ -429,7 +457,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bet_slip_title => 'Bet slip';
 
   @override
-  String get bet_slip_empty => 'Your bet slip is empty. Pick odds from the matches.';
+  String get bet_slip_empty =>
+      'Your bet slip is empty. Pick odds from the matches.';
 
   @override
   String get bet_slip_to_matches => 'Open matches';
@@ -443,7 +472,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bet_slip_locked => 'The ticket you sent has to be checked first. Open the bet slip.';
+  String get bet_slip_locked =>
+      'The ticket you sent has to be checked first. Open the bet slip.';
 
   @override
   String get bet_slip_tip_closed => 'Betting has closed for this match.';
@@ -457,10 +487,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bet_slip_closed_notice => 'Remove the closed match to submit the ticket.';
+  String get bet_slip_closed_notice =>
+      'Remove the closed match to submit the ticket.';
 
   @override
-  String get bet_slip_stale_notice => 'Some odds are waiting for an update. Try again later.';
+  String get bet_slip_stale_notice =>
+      'Some odds are waiting for an update. Try again later.';
 
   @override
   String get bet_slip_stake => 'Stake';
@@ -491,13 +523,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bet_slip_checking => 'Checking your ticket…';
 
   @override
-  String get bet_slip_unconfirmed => 'The connection was lost, so we do not know if the ticket was created. Checking will not submit a second one.';
+  String get bet_slip_unconfirmed =>
+      'The connection was lost, so we do not know if the ticket was created. Checking will not submit a second one.';
 
   @override
   String get bet_slip_check_again => 'Check again';
 
   @override
-  String get bet_slip_failed => 'The ticket could not be submitted. Please try again.';
+  String get bet_slip_failed =>
+      'The ticket could not be submitted. Please try again.';
 
   @override
   String get odds_change_title => 'The odds have changed';
@@ -535,7 +569,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tickets_empty_settled => 'You have no settled tickets yet.';
 
   @override
-  String get tickets_load_error => 'Could not load your tickets. Check your connection and try again.';
+  String get tickets_load_error =>
+      'Could not load your tickets. Check your connection and try again.';
 
   @override
   String get tickets_guest_notice => 'Sign in to see your tickets.';
@@ -544,7 +579,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ticket_title => 'Ticket details';
 
   @override
-  String get ticket_load_error => 'Could not load the ticket. Check your connection and try again.';
+  String get ticket_load_error =>
+      'Could not load the ticket. Check your connection and try again.';
 
   @override
   String get ticket_not_found => 'The ticket was not found.';
@@ -639,13 +675,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profile_stats => 'Statistics';
 
   @override
-  String get profile_stats_empty => 'It appears after your first settled ticket.';
+  String get profile_stats_empty =>
+      'It appears after your first settled ticket.';
 
   @override
   String get profile_stats_empty_other => 'No settled tickets yet.';
 
   @override
-  String get profile_stats_private => 'This profile is private, only friends see the statistics.';
+  String get profile_stats_private =>
+      'This profile is private, only friends see the statistics.';
 
   @override
   String get profile_stat_settled => 'Settled tickets';
@@ -681,7 +719,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guestInfoTitle => 'Guest access info';
 
   @override
-  String get guestInfoBody => 'Enjoy a peek at Tipsterino while you decide to log in or register.';
+  String get guestInfoBody =>
+      'Enjoy a peek at Tipsterino while you decide to log in or register.';
 
   @override
   String get guestInfoLoginCta => 'Log in';
@@ -696,7 +735,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeGuestRegisterCta => 'Register';
 
   @override
-  String get home_guest_intro => 'Bet on real matches with TippCoins, no real money involved. Sign up and start with a bonus.';
+  String get home_guest_intro =>
+      'Bet on real matches with TippCoins, no real money involved. Sign up and start with a bonus.';
 
   @override
   String get home_imprint => 'Imprint';
@@ -731,7 +771,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventsEmptyTitle => 'No events yet';
 
   @override
-  String get eventsEmptyBody => 'We will show your events here as soon as they arrive.';
+  String get eventsEmptyBody =>
+      'We will show your events here as soon as they arrive.';
 
   @override
   String get eventsFilterAll => 'All';
@@ -790,10 +831,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get daily_bonus_body_disabled => 'Daily bonus is not active.';
 
   @override
-  String get daily_bonus_body_not_verified => 'Verify your email to claim the daily bonus.';
+  String get daily_bonus_body_not_verified =>
+      'Verify your email to claim the daily bonus.';
 
   @override
-  String get daily_bonus_body_profile_incomplete => 'Complete your profile to claim the daily bonus.';
+  String get daily_bonus_body_profile_incomplete =>
+      'Complete your profile to claim the daily bonus.';
 
   @override
   String get daily_bonus_cta_claim => 'Claim';
@@ -807,10 +850,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get daily_bonus_body_not_configured => 'Daily bonus is unavailable (not configured).';
+  String get daily_bonus_body_not_configured =>
+      'Daily bonus is unavailable (not configured).';
 
   @override
-  String get daily_bonus_body_rate_limited => 'Too many claim attempts. Please try again shortly.';
+  String get daily_bonus_body_rate_limited =>
+      'Too many claim attempts. Please try again shortly.';
 
   @override
   String get daily_bonus_body_offline => 'You appear to be offline. Try again.';
@@ -842,19 +887,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String event_challenge_body(String code, String xp) {
-    String _temp0 = intl.Intl.selectLogic(
-      code,
-      {
-        'invited': 'A friend challenged you.',
-        'accepted': 'Your challenge was accepted.',
-        'declined': 'Your challenge was declined.',
-        'expired': 'Your challenge was not answered in time.',
-        'won': 'You won! +$xp XP',
-        'lost': 'Your opponent won.',
-        'draw': 'It ended in a draw.',
-        'other': 'Challenge',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'invited': 'A friend challenged you.',
+      'accepted': 'Your challenge was accepted.',
+      'declined': 'Your challenge was declined.',
+      'expired': 'Your challenge was not answered in time.',
+      'won': 'You won! +$xp XP',
+      'lost': 'Your opponent won.',
+      'draw': 'It ended in a draw.',
+      'other': 'Challenge',
+    });
     return '$_temp0';
   }
 
@@ -947,7 +989,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chat_error_empty => 'Cannot send an empty message.';
 
   @override
-  String get chat_error_too_long => 'Message is too long (max 2000 characters).';
+  String get chat_error_too_long =>
+      'Message is too long (max 2000 characters).';
 
   @override
   String get chat_error_not_friends => 'You are no longer friends.';
@@ -971,7 +1014,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get friends_section_friends => 'Friends';
 
   @override
-  String get friends_empty_state => 'No friends yet. Search for profiles to add friends.';
+  String get friends_empty_state =>
+      'No friends yet. Search for profiles to add friends.';
 
   @override
   String get friends_requests_title => 'Incoming Requests';
@@ -1045,10 +1089,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get friends_error_already_friends => 'You are already friends.';
 
   @override
-  String get friends_error_request_exists => 'You already sent a request to this user.';
+  String get friends_error_request_exists =>
+      'You already sent a request to this user.';
 
   @override
-  String get friends_error_incoming_exists => 'This user has already sent you a request.';
+  String get friends_error_incoming_exists =>
+      'This user has already sent you a request.';
 
   @override
   String get friends_error_request_missing => 'Request not found.';
@@ -1098,7 +1144,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get safety_block_body => 'You will no longer be friends, cannot message each other and will not see each other\'s profile. They are not notified.';
+  String get safety_block_body =>
+      'You will no longer be friends, cannot message each other and will not see each other\'s profile. They are not notified.';
 
   @override
   String get safety_block_done => 'User blocked';
@@ -1125,7 +1172,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get safety_report_message => 'Report message';
 
   @override
-  String get safety_report_message_info => 'The moderator only sees this message, not the conversation.';
+  String get safety_report_message_info =>
+      'The moderator only sees this message, not the conversation.';
 
   @override
   String get safety_report_reason_spam => 'Spam';
@@ -1155,7 +1203,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get safety_report_duplicate => 'You have already reported this.';
 
   @override
-  String get safety_report_rate_limited => 'You have sent too many reports. Try again in an hour.';
+  String get safety_report_rate_limited =>
+      'You have sent too many reports. Try again in an hour.';
 
   @override
   String get unknown_error_try_again => 'An error occurred. Please try again.';
@@ -1272,10 +1321,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get leaderboard_empty => 'Nobody has a place in this period yet. You could be the first!';
+  String get leaderboard_empty =>
+      'Nobody has a place in this period yet. You could be the first!';
 
   @override
-  String get leaderboard_no_friends => 'Add friends to see here who predicts better.';
+  String get leaderboard_no_friends =>
+      'Add friends to see here who predicts better.';
 
   @override
   String get leaderboard_load_error => 'The leaderboard could not be loaded.';
@@ -1328,13 +1379,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tasks_xp_note => 'XP comes from tasks. It cannot be spent and does not count on the leaderboard.';
+  String get tasks_xp_note =>
+      'XP comes from tasks. It cannot be spent and does not count on the leaderboard.';
 
   @override
   String get tasks_none => 'No tasks right now. New ones start tomorrow.';
 
   @override
-  String get tasks_all_done => 'All your tasks are done. New ones start tomorrow.';
+  String get tasks_all_done =>
+      'All your tasks are done. New ones start tomorrow.';
 
   @override
   String get tasks_load_error => 'The tasks could not be loaded.';
@@ -1391,7 +1444,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get challenges_closed => 'Closed';
 
   @override
-  String get challenges_empty_open => 'You have no open challenges. Challenge a friend!';
+  String get challenges_empty_open =>
+      'You have no open challenges. Challenge a friend!';
 
   @override
   String get challenges_empty_closed => 'You have no closed challenges yet.';
@@ -1529,7 +1583,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get challenges_rules => 'Every hit is worth its odds in points. The one with more points wins. No TippCoins are at stake.';
+  String get challenges_rules =>
+      'Every hit is worth its odds in points. The one with more points wins. No TippCoins are at stake.';
 
   @override
   String challenges_rules_xp(int xp) {
@@ -1542,7 +1597,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get challenges_error_not_friends => 'You can only challenge your friends.';
+  String get challenges_error_not_friends =>
+      'You can only challenge your friends.';
 
   @override
   String challenges_error_limit(int limit) {
@@ -1550,10 +1606,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get challenges_error_unavailable => 'One of the matches is no longer open. Pick another one.';
+  String get challenges_error_unavailable =>
+      'One of the matches is no longer open. Pick another one.';
 
   @override
-  String get challenges_error_over => 'This challenge is over, tips are closed.';
+  String get challenges_error_over =>
+      'This challenge is over, tips are closed.';
 
   @override
   String get challenges_error_generic => 'It did not work. Try again.';
@@ -1568,7 +1626,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invites_title => 'Invite friends';
 
   @override
-  String get invites_intro => 'Send your link to your friends. Whoever signs up with it gets a friend request from you.';
+  String get invites_intro =>
+      'Send your link to your friends. Whoever signs up with it gets a friend request from you.';
 
   @override
   String get invites_share => 'Share';
@@ -1588,7 +1647,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invites_replace => 'Get a new link';
 
   @override
-  String get invites_replace_question => 'The links you have sent so far will stop working. Get a new one?';
+  String get invites_replace_question =>
+      'The links you have sent so far will stop working. Get a new one?';
 
   @override
   String get invites_replaced => 'Your new link is ready.';
@@ -1605,7 +1665,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get invites_landing_text => 'Tip on real matches with virtual TippCoins, challenge your friends and climb the leaderboard. No real money is involved.';
+  String get invites_landing_text =>
+      'Tip on real matches with virtual TippCoins, challenge your friends and climb the leaderboard. No real money is involved.';
 
   @override
   String invites_landing_request(String name) {
@@ -1613,7 +1674,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get invites_landing_member => 'Become friends and challenge each other.';
+  String get invites_landing_member =>
+      'Become friends and challenge each other.';
 
   @override
   String get invites_redeem => 'Let us be friends';
@@ -1624,17 +1686,342 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get invites_redeem_exists => 'You are already connected, see your friends.';
+  String get invites_redeem_exists =>
+      'You are already connected, see your friends.';
 
   @override
-  String get invites_redeem_self => 'This is your own invite. Send it to a friend.';
+  String get invites_redeem_self =>
+      'This is your own invite. Send it to a friend.';
 
   @override
-  String get invites_redeem_rate_limited => 'Too many tries. Try again in an hour.';
+  String get invites_redeem_rate_limited =>
+      'Too many tries. Try again in an hour.';
 
   @override
-  String get invites_invalid => 'This invite is not valid. Ask for a new one from whoever sent it.';
+  String get invites_invalid =>
+      'This invite is not valid. Ask for a new one from whoever sent it.';
 
   @override
   String get invites_to_friends => 'My friends';
+
+  @override
+  String get safety_report_team => 'Report team name';
+
+  @override
+  String event_team_body(String code, String xp) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'round': 'The weekly team match is on. Send your tips!',
+      'won': 'Your team won this week! +$xp XP',
+      'lost': 'Your opponent won this week.',
+      'draw': 'The weekly team match ended in a draw.',
+      'captain': 'You are now the captain.',
+      'removed': 'You are no longer in the team.',
+      'other': 'Team news',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get teams_title => 'My team';
+
+  @override
+  String get teams_unavailable => 'Teams are not available yet.';
+
+  @override
+  String get teams_load_error => 'The team could not be loaded.';
+
+  @override
+  String get teams_intro_title => 'Play in a team with your friends!';
+
+  @override
+  String get teams_intro =>
+      'One match a week against another team: everybody tips on the same games, and the average of the tippers counts. No stakes, no real money.';
+
+  @override
+  String get teams_create => 'Create a team';
+
+  @override
+  String get teams_join_hint =>
+      'You can join with an invite from a friend. Open the link they sent you!';
+
+  @override
+  String get teams_name => 'Team name';
+
+  @override
+  String get teams_match => 'Weekly team match';
+
+  @override
+  String teams_versus(String name) {
+    return 'Opponent: $name';
+  }
+
+  @override
+  String get teams_no_match =>
+      'The next team match starts on Tuesday, once the weekend games are known.';
+
+  @override
+  String get teams_average => 'Average points of the tippers';
+
+  @override
+  String get teams_opponent_ended => 'A team that ended';
+
+  @override
+  String get teams_opponent_field => 'Average of all other teams';
+
+  @override
+  String get teams_opponent_favourites => 'The favourites';
+
+  @override
+  String teams_status_open(String time) {
+    return 'You have not tipped yet. Deadline: $time';
+  }
+
+  @override
+  String teams_status_tipped(String time) {
+    return 'You have tipped. You can change it until $time';
+  }
+
+  @override
+  String get teams_status_next_round =>
+      'You were in another team this week. You can tip from next week.';
+
+  @override
+  String teams_status_running(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count games to go',
+      one: '1 game to go',
+      zero: 'The final result is coming soon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teams_status_won => 'Your team won!';
+
+  @override
+  String teams_status_won_xp(int xp) {
+    return 'Your team won! +$xp XP';
+  }
+
+  @override
+  String get teams_status_lost => 'Your opponent won.';
+
+  @override
+  String get teams_status_draw => 'It ended in a draw.';
+
+  @override
+  String get teams_tip => 'Send my tips';
+
+  @override
+  String get teams_change_tips => 'Change my tips';
+
+  @override
+  String get teams_show_tips => 'Games and tips';
+
+  @override
+  String get teams_invite_title => 'Team invite';
+
+  @override
+  String get teams_players_open => 'Who has tipped?';
+
+  @override
+  String get teams_players => 'Who scored what?';
+
+  @override
+  String teams_me(String name) {
+    return '$name (you)';
+  }
+
+  @override
+  String get teams_hidden_member => 'Hidden member';
+
+  @override
+  String get teams_player_tipped => 'Has tipped';
+
+  @override
+  String get teams_player_waiting => 'Has not tipped yet';
+
+  @override
+  String teams_player_hits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hits',
+      one: '1 hit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teams_player_out => 'Sat this one out, does not lower the average';
+
+  @override
+  String teams_min_tippers(int count) {
+    return 'The points are divided by at least $count, so it is better if at least that many of you tip.';
+  }
+
+  @override
+  String get teams_record_title => 'Record so far';
+
+  @override
+  String teams_record(int won, int draw, int lost) {
+    return '$won won, $draw drawn, $lost lost';
+  }
+
+  @override
+  String get teams_letter_won => 'W';
+
+  @override
+  String get teams_letter_draw => 'D';
+
+  @override
+  String get teams_letter_lost => 'L';
+
+  @override
+  String get teams_tips_title => 'Weekly tips';
+
+  @override
+  String get teams_rules =>
+      'Every hit is worth the odds of the tip. There is no stake. You see the tips of the others after the kickoff.';
+
+  @override
+  String teams_tippers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members of the team have tipped so far.',
+      one: '1 member of the team has tipped so far.',
+      zero: 'Nobody in the team has tipped yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String teams_tip_all(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more games to tip on',
+      one: '1 more game to tip on',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teams_others => 'Others';
+
+  @override
+  String get teams_members => 'Members';
+
+  @override
+  String get teams_captain => 'Captain';
+
+  @override
+  String get teams_resting => 'Resting';
+
+  @override
+  String teams_member_menu(String name) {
+    return 'Manage $name';
+  }
+
+  @override
+  String get teams_rename => 'Rename team';
+
+  @override
+  String get teams_leave => 'Leave the team';
+
+  @override
+  String get teams_leave_question =>
+      'Leave the team? You can only come back with a new invite.';
+
+  @override
+  String get teams_leave_last_question =>
+      'You are the last member. If you leave, the team ends.';
+
+  @override
+  String get teams_hand_over => 'Make captain';
+
+  @override
+  String teams_hand_over_question(String name) {
+    return 'Make $name the captain instead of you?';
+  }
+
+  @override
+  String get teams_remove => 'Remove from the team';
+
+  @override
+  String teams_remove_question(String name) {
+    return 'Remove $name from the team? They can only come back with your invite.';
+  }
+
+  @override
+  String get teams_invite => 'Invite a friend to the team';
+
+  @override
+  String teams_invite_intro(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count places are left. Send the link to those you would like in the team!',
+      one:
+          '1 place is left. Send the link to somebody you would like in the team!',
+      zero: 'The team is full, nobody else can join now.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String teams_invite_message(String team, String link) {
+    return 'Join my team on Tipsterino: $team! It is free, with no real money. $link';
+  }
+
+  @override
+  String get teams_reset_invites => 'Cancel all invites';
+
+  @override
+  String get teams_reset_invites_question =>
+      'Every link sent for the team so far stops working, also those of the other members. Continue?';
+
+  @override
+  String get teams_reset_invites_done =>
+      'The old links no longer work, here is a new one.';
+
+  @override
+  String teams_landing_heading(String name, String team) {
+    return '$name invites you to the team $team';
+  }
+
+  @override
+  String teams_landing_size(int count, int max) {
+    return '$count of $max places are taken.';
+  }
+
+  @override
+  String get teams_landing_guest =>
+      'You will be in the team right after signing up.';
+
+  @override
+  String get teams_join => 'Join';
+
+  @override
+  String get teams_not_now => 'Not now';
+
+  @override
+  String get teams_error_name => 'The name must be 3–30 characters long.';
+
+  @override
+  String get teams_error_in_team =>
+      'You are already in a team. You have to leave it first.';
+
+  @override
+  String get teams_error_full => 'This team is full.';
+
+  @override
+  String get teams_error_closed => 'The time for tips is over.';
+
+  @override
+  String get teams_error_rate_limited => 'Too many tries. Try again later!';
 }

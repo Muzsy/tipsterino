@@ -1,0 +1,302 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:tipsterino/l10n/app_localizations_en.dart';
+import 'package:tipsterino/src/app/app.dart';
+import 'package:tipsterino/src/core/clients/supabase_provider.dart';
+import 'package:tipsterino/src/core/settings/app_settings.dart';
+import 'package:tipsterino/src/core/time/clock_provider.dart';
+import 'package:tipsterino/src/features/auth/auth.dart';
+import 'package:tipsterino/src/features/bets/bets.dart';
+import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
+import 'package:tipsterino/src/features/invites/domain/invite.dart';
+import 'package:tipsterino/src/features/invites/presentation/state/invites_providers.dart';
+import 'package:tipsterino/src/features/teams/presentation/screens/team_screen.dart';
+import 'package:tipsterino/src/features/teams/teams.dart';
+
+import '../support/fake_challenges_repository.dart';
+import '../support/fake_invites_repository.dart';
+import '../support/fake_teams_repository.dart';
+
+final _beforeKickoff = DateTime.utc(2030, 1, 10, 12);
+final _afterKickoff = DateTime.utc(2030, 1, 10, 18);
+
+void main() {
+  final loc = AppLocalizationsEn();
+  late FakeTeamsRepository repository;
+  late FakeInvitesRepository invites;
+  late List<String> shared;
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    repository = FakeTeamsRepository();
+    invites = FakeInvitesRepository();
+    shared = [];
+  });
+
+  Future<void> open(
+    WidgetTester tester,
+    String location, {
+    bool isEnabled = true,
+    AuthStatus status = AuthStatus.authenticated,
+    DateTime? now,
+  }) async {
+    tester.view.physicalSize = const Size(1800, 6000);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        key: UniqueKey(),
+        overrides: [
+          authNotifierProvider.overrideWith(
+            (ref) => AuthNotifier(
+              ref,
+              initialState: AuthViewState(status: status),
+              autoListen: false,
+            ),
+          ),
+          currentUserIdProvider.overrideWithValue(
+            status == AuthStatus.authenticated ? 'me' : null,
+          ),
+          supabaseConfigProvider.overrideWithValue(
+            const SupabaseConfiguration(isConfigured: false),
+          ),
+          appSettingsProvider.overrideWith(
+            (_) async => AppSettings({'teams_enabled': isEnabled ? 1 : 0}),
+          ),
+          clockProvider.overrideWith(
+            (_) => Stream.value(now ?? _beforeKickoff),
+          ),
+          teamsRepositoryProvider.overrideWithValue(repository),
+          invitesRepositoryProvider.overrideWithValue(invites),
+          shareTextProvider.overrideWithValue((text) async => shared.add(text)),
+        ],
+        child: const TipsterinoApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    GoRouter.of(tester.element(find.byType(Scaffold).first)).go(location);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> tap(WidgetTester tester, String text) async {
+    await tester.tap(find.text(text).last);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('nothing of teams is shown while they are off', (tester) async {
+    repository
+      ..team = testTeam()
+      ..match = testTeamMatch();
+    await open(tester, '/home', isEnabled: false);
+    expect(find.text(loc.teams_match), findsNothing);
+    await tap(tester, loc.profileTab);
+    expect(find.text(loc.challenges_title), findsOneWidget);
+    expect(find.text(loc.teams_title), findsNothing);
+
+    await open(tester, '/team', isEnabled: false);
+    expect(find.text(loc.teams_unavailable), findsOneWidget);
+    expect(find.text(loc.teams_create), findsNothing);
+  });
+
+  testWidgets('a team is created from the profile', (tester) async {
+    await open(tester, '/profile');
+    await tap(tester, loc.teams_title);
+    await tap(tester, loc.teams_create);
+    await tester.enterText(find.byType(TextField), 'ab');
+    await tap(tester, loc.teams_create);
+    expect(find.text(loc.teams_error_name), findsOneWidget);
+    expect(repository.calls, isEmpty);
+
+    await tester.enterText(find.byType(TextField), ' Keddi Kispad ');
+    repository.refusal = 'rate_limited';
+    await tap(tester, loc.teams_create);
+    expect(find.text(loc.teams_error_rate_limited), findsOneWidget);
+
+    repository.refusal = null;
+    await tap(tester, loc.teams_create);
+    await tester.enterText(find.byType(TextField), 'Keddi Kispad');
+    await tap(tester, loc.teams_create);
+    expect(repository.calls.last, 'create Keddi Kispad');
+    expect(find.text('Keddi Kispad'), findsOneWidget);
+    expect(find.text(loc.teams_no_match), findsOneWidget);
+    expect(find.text(loc.teams_record_title), findsNothing);
+  });
+
+  testWidgets('tips are sent for every match of the week', (tester) async {
+    repository
+      ..team = testTeam()
+      ..match = testTeamMatch();
+    await open(tester, '/home');
+    await tap(tester, loc.teams_versus('Iroda FC'));
+    expect(find.text(loc.teams_player_waiting), findsNWidgets(2));
+    expect(find.text(loc.teams_record(2, 0, 1)), findsOneWidget);
+    await tap(tester, loc.teams_tip);
+
+    await tester.tap(find.text('2.10').first);
+    await tester.pumpAndSettle();
+    expect(find.text(loc.teams_tip_all(1)), findsOneWidget);
+    await tap(tester, loc.challenges_save);
+    expect(repository.sent, isEmpty);
+
+    await tester.tap(find.text('3.40').last);
+    await tester.pumpAndSettle();
+    repository.refusal = 'closed';
+    await tap(tester, loc.challenges_save);
+    expect(find.text(loc.teams_error_closed), findsOneWidget);
+    repository
+      ..refusal = null
+      ..match = testTeamMatch(iTipped: true);
+    await tap(tester, loc.challenges_save);
+    expect(repository.sent.last, {1: BetOutcome.home, 2: BetOutcome.away});
+    expect(find.text(loc.challenges_saved), findsOneWidget);
+    expect(find.text(loc.teams_tippers(1)), findsOneWidget);
+  });
+
+  testWidgets('who changed team waits for the next week', (tester) async {
+    repository
+      ..team = testTeam()
+      ..match = testTeamMatch(canTip: false);
+    await open(tester, '/team');
+    expect(find.text(loc.teams_status_next_round), findsOneWidget);
+    await tap(tester, loc.teams_show_tips);
+    expect(find.text(loc.challenges_save), findsNothing);
+  });
+
+  testWidgets('after the kickoff the points and the tips are shown', (
+    tester,
+  ) async {
+    repository
+      ..team = testTeam()
+      ..match = testTeamMatch(
+        canTip: false,
+        iTipped: true,
+        opponentKind: 'field',
+        opponentName: null,
+        matches: [
+          {
+            ...testChallengeMatch(1, result: 'home', mine: 'home'),
+            'tips': [
+              {'nickname': 'Zsófi', 'avatar_key': 'owl', 'outcome': 'draw'},
+              {'nickname': null, 'avatar_key': null, 'outcome': 'home'},
+            ],
+          },
+          {...testChallengeMatch(2, mine: 'away'), 'tips': null},
+        ],
+      );
+    await open(tester, '/team', now: _afterKickoff);
+    expect(find.text('2.50 – 1.38'), findsOneWidget);
+    expect(find.text(loc.teams_opponent_field), findsOneWidget);
+    expect(find.text(loc.teams_status_running(1)), findsOneWidget);
+    expect(find.text('5.50'), findsOneWidget);
+    expect(find.text(loc.teams_player_out), findsOneWidget);
+
+    await tap(tester, loc.teams_show_tips);
+    expect(find.byType(OutcomeButtons), findsNothing);
+    expect(
+      find.text(loc.challenges_points(loc.bet_outcome_draw, '0.00')),
+      findsOneWidget,
+    );
+    expect(find.text(loc.teams_hidden_member), findsOneWidget);
+    expect(find.text(loc.challenges_hidden), findsOneWidget);
+
+    repository.match = testTeamMatch(
+      canTip: false,
+      iTipped: true,
+      result: 'won',
+    );
+    await open(tester, '/team', now: _afterKickoff);
+    expect(find.text(loc.teams_status_won_xp(30)), findsOneWidget);
+  });
+
+  testWidgets('the captain manages the team', (tester) async {
+    repository.team = testTeam();
+    await open(tester, '/team/members');
+    expect(find.text(loc.teams_captain), findsOneWidget);
+    expect(find.text(loc.teams_resting), findsOneWidget);
+    expect(find.text(loc.safety_report_team), findsNothing);
+
+    final menu = find.byTooltip(loc.teams_member_menu('Zsófi'));
+    await tester.tap(menu);
+    await tester.pumpAndSettle();
+    await tap(tester, loc.teams_hand_over);
+    await tap(tester, loc.common_cancel);
+    expect(repository.calls, isEmpty);
+    await tester.tap(menu);
+    await tester.pumpAndSettle();
+    await tap(tester, loc.teams_remove);
+    await tap(tester, loc.teams_remove);
+    await tap(tester, loc.teams_rename);
+    await tester.enterText(find.byType(TextField), 'New name');
+    await tap(tester, loc.teams_rename);
+    expect(repository.calls, ['remove m2', 'rename New name']);
+
+    await tap(tester, loc.teams_leave);
+    await tap(tester, loc.teams_leave);
+    expect(find.text(loc.teams_create), findsOneWidget);
+  });
+
+  testWidgets('a member can report the name and only leave', (tester) async {
+    repository.team = testTeam(isCaptain: false);
+    await open(tester, '/team/members');
+    expect(find.byTooltip(loc.teams_member_menu('Zsófi')), findsNothing);
+    expect(find.text(loc.teams_rename), findsNothing);
+    await tap(tester, loc.safety_report_team);
+    expect(find.byType(AlertDialog), findsOneWidget);
+  });
+
+  testWidgets('the team link is shared, the captain can cancel all', (
+    tester,
+  ) async {
+    const link = 'https://tipsterino.hu/meghivo/teamcode';
+    repository.team = testTeam();
+    await open(tester, '/team');
+    await tap(tester, loc.teams_invite);
+    await tap(tester, loc.invites_share);
+    expect(shared, [loc.teams_invite_message('Keddi Kispad', link)]);
+    await tap(tester, loc.teams_reset_invites);
+    await tap(tester, loc.teams_reset_invites);
+    expect(repository.calls, ['reset invites']);
+
+    repository.team = testTeam(isCaptain: false);
+    await open(tester, '/team/invite');
+    expect(find.text(link), findsOneWidget);
+    expect(find.text(loc.teams_reset_invites), findsNothing);
+  });
+
+  testWidgets('a team invite leads into the team', (tester) async {
+    invites.invite = const Invite(
+      inviter: FriendProfile(id: '', nickname: 'Zsófi'),
+      team: (name: 'Keddi Kispad', members: 4, maxMembers: 10),
+    );
+    final heading = loc.teams_landing_heading('Zsófi', 'Keddi Kispad');
+    await open(tester, '/meghivo/teamcode', status: AuthStatus.unauthenticated);
+    expect(find.text(heading), findsOneWidget);
+    expect(find.text(loc.teams_landing_guest), findsOneWidget);
+    expect(find.text(loc.teams_join), findsNothing);
+
+    repository.joinAnswer = 'full';
+    await open(tester, '/meghivo/teamcode');
+    await tap(tester, loc.teams_join);
+    expect(find.text(loc.teams_error_full), findsOneWidget);
+    repository.joinAnswer = 'joined';
+    await tap(tester, loc.teams_join);
+    expect(repository.calls.last, 'join teamcode');
+    expect(invites.redeemed, isEmpty);
+    expect(find.byType(TeamScreen), findsOneWidget);
+    expect(find.text('Keddi Kispad'), findsOneWidget);
+  });
+
+  testWidgets('a team that failed to load can be loaded again', (tester) async {
+    repository
+      ..team = testTeam()
+      ..fails = true;
+    await open(tester, '/team');
+    expect(find.text(loc.teams_load_error), findsOneWidget);
+    repository.fails = false;
+    await tap(tester, loc.common_retry);
+    expect(find.text('Keddi Kispad'), findsOneWidget);
+  });
+}

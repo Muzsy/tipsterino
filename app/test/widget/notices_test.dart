@@ -237,6 +237,26 @@ void main() {
     expect(eventsRepository.read, [invited.id]);
   });
 
+  testWidgets('news of the team opens it, which reads the news', (
+    tester,
+  ) async {
+    await pump(tester);
+    final started = testEvent(
+      'team-round',
+      type: 'team',
+      code: 'round',
+      payload: {'team_id': 't', 'team_name': 'Keddi Kispad'},
+      createdAt: DateTime.utc(2030, 1, 1, 12),
+    );
+    events.add([started]);
+    await tester.pumpAndSettle();
+    expect(menuBadge('1'), findsOneWidget);
+    await tester.tap(find.text(loc.event_team_body('round', '0')));
+    await tester.pumpAndSettle();
+    expect(path(), '/team');
+    expect(eventsRepository.read, [started.id]);
+  });
+
   testWidgets('another user signing in gets no notice of old messages', (
     tester,
   ) async {

@@ -62,7 +62,8 @@ import 'app_localizations_hu.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,17 +84,18 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('hu')
+    Locale('hu'),
   ];
 
   /// No description provided for @appTitle.
@@ -2950,9 +2953,466 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My friends'**
   String get invites_to_friends;
+
+  /// No description provided for @safety_report_team.
+  ///
+  /// In en, this message translates to:
+  /// **'Report team name'**
+  String get safety_report_team;
+
+  /// No description provided for @event_team_body.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, round{The weekly team match is on. Send your tips!} won{Your team won this week! +{xp} XP} lost{Your opponent won this week.} draw{The weekly team match ended in a draw.} captain{You are now the captain.} removed{You are no longer in the team.} other{Team news}}'**
+  String event_team_body(String code, String xp);
+
+  /// No description provided for @teams_title.
+  ///
+  /// In en, this message translates to:
+  /// **'My team'**
+  String get teams_title;
+
+  /// No description provided for @teams_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Teams are not available yet.'**
+  String get teams_unavailable;
+
+  /// No description provided for @teams_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The team could not be loaded.'**
+  String get teams_load_error;
+
+  /// No description provided for @teams_intro_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Play in a team with your friends!'**
+  String get teams_intro_title;
+
+  /// No description provided for @teams_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'One match a week against another team: everybody tips on the same games, and the average of the tippers counts. No stakes, no real money.'**
+  String get teams_intro;
+
+  /// No description provided for @teams_create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a team'**
+  String get teams_create;
+
+  /// No description provided for @teams_join_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can join with an invite from a friend. Open the link they sent you!'**
+  String get teams_join_hint;
+
+  /// No description provided for @teams_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Team name'**
+  String get teams_name;
+
+  /// No description provided for @teams_match.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly team match'**
+  String get teams_match;
+
+  /// No description provided for @teams_versus.
+  ///
+  /// In en, this message translates to:
+  /// **'Opponent: {name}'**
+  String teams_versus(String name);
+
+  /// No description provided for @teams_no_match.
+  ///
+  /// In en, this message translates to:
+  /// **'The next team match starts on Tuesday, once the weekend games are known.'**
+  String get teams_no_match;
+
+  /// No description provided for @teams_average.
+  ///
+  /// In en, this message translates to:
+  /// **'Average points of the tippers'**
+  String get teams_average;
+
+  /// No description provided for @teams_opponent_ended.
+  ///
+  /// In en, this message translates to:
+  /// **'A team that ended'**
+  String get teams_opponent_ended;
+
+  /// No description provided for @teams_opponent_field.
+  ///
+  /// In en, this message translates to:
+  /// **'Average of all other teams'**
+  String get teams_opponent_field;
+
+  /// No description provided for @teams_opponent_favourites.
+  ///
+  /// In en, this message translates to:
+  /// **'The favourites'**
+  String get teams_opponent_favourites;
+
+  /// No description provided for @teams_status_open.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not tipped yet. Deadline: {time}'**
+  String teams_status_open(String time);
+
+  /// No description provided for @teams_status_tipped.
+  ///
+  /// In en, this message translates to:
+  /// **'You have tipped. You can change it until {time}'**
+  String teams_status_tipped(String time);
+
+  /// No description provided for @teams_status_next_round.
+  ///
+  /// In en, this message translates to:
+  /// **'You were in another team this week. You can tip from next week.'**
+  String get teams_status_next_round;
+
+  /// No description provided for @teams_status_running.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{The final result is coming soon} =1{1 game to go} other{{count} games to go}}'**
+  String teams_status_running(int count);
+
+  /// No description provided for @teams_status_won.
+  ///
+  /// In en, this message translates to:
+  /// **'Your team won!'**
+  String get teams_status_won;
+
+  /// No description provided for @teams_status_won_xp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your team won! +{xp} XP'**
+  String teams_status_won_xp(int xp);
+
+  /// No description provided for @teams_status_lost.
+  ///
+  /// In en, this message translates to:
+  /// **'Your opponent won.'**
+  String get teams_status_lost;
+
+  /// No description provided for @teams_status_draw.
+  ///
+  /// In en, this message translates to:
+  /// **'It ended in a draw.'**
+  String get teams_status_draw;
+
+  /// No description provided for @teams_tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Send my tips'**
+  String get teams_tip;
+
+  /// No description provided for @teams_change_tips.
+  ///
+  /// In en, this message translates to:
+  /// **'Change my tips'**
+  String get teams_change_tips;
+
+  /// No description provided for @teams_show_tips.
+  ///
+  /// In en, this message translates to:
+  /// **'Games and tips'**
+  String get teams_show_tips;
+
+  /// No description provided for @teams_invite_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Team invite'**
+  String get teams_invite_title;
+
+  /// No description provided for @teams_players_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Who has tipped?'**
+  String get teams_players_open;
+
+  /// No description provided for @teams_players.
+  ///
+  /// In en, this message translates to:
+  /// **'Who scored what?'**
+  String get teams_players;
+
+  /// No description provided for @teams_me.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (you)'**
+  String teams_me(String name);
+
+  /// No description provided for @teams_hidden_member.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden member'**
+  String get teams_hidden_member;
+
+  /// No description provided for @teams_player_tipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Has tipped'**
+  String get teams_player_tipped;
+
+  /// No description provided for @teams_player_waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Has not tipped yet'**
+  String get teams_player_waiting;
+
+  /// No description provided for @teams_player_hits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hit} other{{count} hits}}'**
+  String teams_player_hits(int count);
+
+  /// No description provided for @teams_player_out.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat this one out, does not lower the average'**
+  String get teams_player_out;
+
+  /// No description provided for @teams_min_tippers.
+  ///
+  /// In en, this message translates to:
+  /// **'The points are divided by at least {count}, so it is better if at least that many of you tip.'**
+  String teams_min_tippers(int count);
+
+  /// No description provided for @teams_record_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Record so far'**
+  String get teams_record_title;
+
+  /// No description provided for @teams_record.
+  ///
+  /// In en, this message translates to:
+  /// **'{won} won, {draw} drawn, {lost} lost'**
+  String teams_record(int won, int draw, int lost);
+
+  /// No description provided for @teams_letter_won.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get teams_letter_won;
+
+  /// No description provided for @teams_letter_draw.
+  ///
+  /// In en, this message translates to:
+  /// **'D'**
+  String get teams_letter_draw;
+
+  /// No description provided for @teams_letter_lost.
+  ///
+  /// In en, this message translates to:
+  /// **'L'**
+  String get teams_letter_lost;
+
+  /// No description provided for @teams_tips_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly tips'**
+  String get teams_tips_title;
+
+  /// No description provided for @teams_rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Every hit is worth the odds of the tip. There is no stake. You see the tips of the others after the kickoff.'**
+  String get teams_rules;
+
+  /// No description provided for @teams_tippers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nobody in the team has tipped yet.} =1{1 member of the team has tipped so far.} other{{count} members of the team have tipped so far.}}'**
+  String teams_tippers(int count);
+
+  /// No description provided for @teams_tip_all.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more game to tip on} other{{count} more games to tip on}}'**
+  String teams_tip_all(int count);
+
+  /// No description provided for @teams_others.
+  ///
+  /// In en, this message translates to:
+  /// **'Others'**
+  String get teams_others;
+
+  /// No description provided for @teams_members.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get teams_members;
+
+  /// No description provided for @teams_captain.
+  ///
+  /// In en, this message translates to:
+  /// **'Captain'**
+  String get teams_captain;
+
+  /// No description provided for @teams_resting.
+  ///
+  /// In en, this message translates to:
+  /// **'Resting'**
+  String get teams_resting;
+
+  /// No description provided for @teams_member_menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage {name}'**
+  String teams_member_menu(String name);
+
+  /// No description provided for @teams_rename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename team'**
+  String get teams_rename;
+
+  /// No description provided for @teams_leave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the team'**
+  String get teams_leave;
+
+  /// No description provided for @teams_leave_question.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the team? You can only come back with a new invite.'**
+  String get teams_leave_question;
+
+  /// No description provided for @teams_leave_last_question.
+  ///
+  /// In en, this message translates to:
+  /// **'You are the last member. If you leave, the team ends.'**
+  String get teams_leave_last_question;
+
+  /// No description provided for @teams_hand_over.
+  ///
+  /// In en, this message translates to:
+  /// **'Make captain'**
+  String get teams_hand_over;
+
+  /// No description provided for @teams_hand_over_question.
+  ///
+  /// In en, this message translates to:
+  /// **'Make {name} the captain instead of you?'**
+  String teams_hand_over_question(String name);
+
+  /// No description provided for @teams_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from the team'**
+  String get teams_remove;
+
+  /// No description provided for @teams_remove_question.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from the team? They can only come back with your invite.'**
+  String teams_remove_question(String name);
+
+  /// No description provided for @teams_invite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend to the team'**
+  String get teams_invite;
+
+  /// No description provided for @teams_invite_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{The team is full, nobody else can join now.} =1{1 place is left. Send the link to somebody you would like in the team!} other{{count} places are left. Send the link to those you would like in the team!}}'**
+  String teams_invite_intro(int count);
+
+  /// No description provided for @teams_invite_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Join my team on Tipsterino: {team}! It is free, with no real money. {link}'**
+  String teams_invite_message(String team, String link);
+
+  /// No description provided for @teams_reset_invites.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel all invites'**
+  String get teams_reset_invites;
+
+  /// No description provided for @teams_reset_invites_question.
+  ///
+  /// In en, this message translates to:
+  /// **'Every link sent for the team so far stops working, also those of the other members. Continue?'**
+  String get teams_reset_invites_question;
+
+  /// No description provided for @teams_reset_invites_done.
+  ///
+  /// In en, this message translates to:
+  /// **'The old links no longer work, here is a new one.'**
+  String get teams_reset_invites_done;
+
+  /// No description provided for @teams_landing_heading.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invites you to the team {team}'**
+  String teams_landing_heading(String name, String team);
+
+  /// No description provided for @teams_landing_size.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} places are taken.'**
+  String teams_landing_size(int count, int max);
+
+  /// No description provided for @teams_landing_guest.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be in the team right after signing up.'**
+  String get teams_landing_guest;
+
+  /// No description provided for @teams_join.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get teams_join;
+
+  /// No description provided for @teams_not_now.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get teams_not_now;
+
+  /// No description provided for @teams_error_name.
+  ///
+  /// In en, this message translates to:
+  /// **'The name must be 3–30 characters long.'**
+  String get teams_error_name;
+
+  /// No description provided for @teams_error_in_team.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already in a team. You have to leave it first.'**
+  String get teams_error_in_team;
+
+  /// No description provided for @teams_error_full.
+  ///
+  /// In en, this message translates to:
+  /// **'This team is full.'**
+  String get teams_error_full;
+
+  /// No description provided for @teams_error_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'The time for tips is over.'**
+  String get teams_error_closed;
+
+  /// No description provided for @teams_error_rate_limited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Try again later!'**
+  String get teams_error_rate_limited;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -2961,25 +3421,26 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AppLocalizationsEn();
-    case 'hu': return AppLocalizationsHu();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'hu':
+      return AppLocalizationsHu();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }
