@@ -33,6 +33,13 @@ class UserEvent {
     return isTicketSettled && id is String ? id : null;
   }
 
+  /// The title of the completed task, stored with the event in both languages.
+  String? taskTitle(String languageCode) {
+    if (type != 'task_completed') return null;
+    final title = payload?['title_$languageCode'] ?? payload?['title_en'];
+    return title is String ? title : null;
+  }
+
   factory UserEvent.fromMap(Map<String, dynamic> map) {
     final id = map['id'];
     if (id == null) {

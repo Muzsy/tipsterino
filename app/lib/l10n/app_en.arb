@@ -315,6 +315,14 @@
   },
   "event_ticket_lost_title": "Your ticket lost",
   "event_ticket_lost_body": "Tap to see the results.",
+  "event_task_completed_title": "Task completed",
+  "event_task_completed_body": "{title} (+{xp} XP)",
+  "@event_task_completed_body": {
+    "placeholders": {
+      "title": { "type": "String" },
+      "xp": { "type": "String" }
+    }
+  },
   "event_ticket_refunded_title": "Your ticket was refunded",
   "event_ticket_refunded_body": "Every tip was void, so you got your stake back: +{amount} TippCoins.",
   "@event_ticket_refunded_body": {

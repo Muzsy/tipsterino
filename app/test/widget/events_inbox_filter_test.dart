@@ -201,4 +201,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(loc.event_ticket_lost_title), findsOneWidget);
   });
+
+  testWidgets('a completed task shows its title and XP', (tester) async {
+    final repo = FakeUserEventsRepository([
+      UserEvent(
+        id: 'task-1',
+        type: 'task_completed',
+        code: 'daily_hit',
+        amount: 20,
+        payload: const {'title_hu': 'Találj el egy meccset', 'title_en': 'Get a match right'},
+        createdAt: DateTime.now(),
+        readAt: null,
+      ),
+    ]);
+    await tester.pumpWidget(_buildTestScreen(repo));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Task completed'), findsOneWidget);
+    expect(find.text('Get a match right (+20 XP)'), findsOneWidget);
+  });
 }

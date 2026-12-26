@@ -314,6 +314,14 @@
   },
   "event_ticket_lost_title": "Vesztett a szelvényed",
   "event_ticket_lost_body": "Koppints az eredményekért.",
+  "event_task_completed_title": "Teljesített feladat",
+  "event_task_completed_body": "{title} (+{xp} XP)",
+  "@event_task_completed_body": {
+    "placeholders": {
+      "title": { "type": "String" },
+      "xp": { "type": "String" }
+    }
+  },
   "event_ticket_refunded_title": "Visszajárt a téted",
   "event_ticket_refunded_body": "A szelvény minden tippje érvénytelen lett, ezért visszakaptad a tétet: +{amount} TippCoin.",
   "@event_ticket_refunded_body": {

@@ -1,0 +1,50 @@
+# XP, szintek és feladatok
+
+Az XP a TippCointól független: nem költhető el, nem váltható be, és a ranglistába sem számít bele. A kliens csak olvassa.
+
+## Olvasás: `get_tasks()`
+Csak bejelentkezve hívható. Hívás előtt a saját haladást is frissíti, így a most leadott szelvény azonnal látszik.
+
+| Mező | Tartalom |
+| --- | --- |
+| `xp`, `level` | összes XP és a szint |
+| `level_xp`, `next_level_xp` | a mostani és a következő szint XP-határa |
+| `tasks` | a mai és e heti feladatok: `id`, `period` (`day`, `week`), `title_hu`, `title_en`, `progress`, `target`, `xp`, `completed`, `ends_at` |
+
+A szint a `get_profile()` válaszában is benne van (`level`), és ugyanaz látja, aki a statisztikát.
+
+## XP: `xp_ledger`
+- Egy sor egy jóváírás, a forrásával (`source`, `reference_id`). Ugyanaz a forrás egy felhasználónak egyszer írható jóvá.
+- A sorok nem módosíthatók; csak a fiók törlésével tűnnek el.
+- A szint határa `xp_level_step × szint × (szint − 1) / 2`, 100-as lépéssel 0, 100, 300, 600, 1000 XP. A lépés módosítása mindenki szintjét újraszámolja.
+
+## Feladatok: `tasks` és `task_rounds`
+- A `tasks` a készlet, a `task_rounds` az, amit egy adott napon vagy héten mindenki megkap. Új feladat felvétele egy új sor, appkiadás nélkül.
+- Naponta és hetente 3-3 feladat indul (`tasks_per_day`, `tasks_per_week`), magyar idő szerinti éjfélkor. Az kerül sorra, amelyik a legrégebben volt. Ha az időszakban nincs meccs, találatot kérő feladat nem indul.
+- Módosítás azonnal hat, a futó feladatra is, és bekerül az `app_settings_log` táblába. `is_enabled = false` a futó feladatot is elrejti.
+- **Tétért vagy a szelvények számáért nem járhat jutalom**, mert túlzott játékra ösztönözne.
+
+| `metric` | Mit számol |
+| --- | --- |
+| `ticket_leagues` | bajnokságok száma a legjobb szelvényen |
+| `matches` | különböző meccsek a leadott szelvényeken |
+| `leagues` | különböző bajnokságok a leadott szelvényeken |
+| `active_days` | hány napon adott le szelvényt |
+| `hits` | eltalált meccsek |
+
+Az `outcome` és a `min_odds` szűkítés: csak az ilyen tipp számít.
+
+### Találatok
+- A meccs a leadáskor ismert kezdése szerinti napba és hétbe számít, akkor is, ha az eredmény éjfél után érkezik. A lejárt feladatot ezért a halasztási várakozás (`postponed_wait_hours`) után még egy napig figyeljük.
+- Ha valaki ugyanarra a meccsre többféle kimenetelt tippelt, az nem találat: különben minden kimenetel megjátszása biztos XP lenne.
+
+## Jóváírás: `award_tasks()`
+- Ötpercenként fut, egy perccel az elszámolás után, és minden `get_tasks()` híváskor. Mindig a szelvényekből számol újra, ezért ismételhető, és egy kimaradt futást a következő pótol.
+- Nem része a szelvényleadásnak és az elszámolásnak: hibája TippCoint nem érinthet.
+- Teljesítéskor egy `task_completed` esemény készül (`docs/data_model/user_events_table_doc.md`).
+
+## Bővítés csapatokra
+A `tasks.scope` ma csak `personal`. A közös célú feladat új `team` értékkel jön, a csapat XP-je pedig az `xp_ledger` soraiból összegezhető a tagság időszakára.
+
+## Ellenőrzés
+`supabase/sql_checks/xp_and_tasks_checks.sql`

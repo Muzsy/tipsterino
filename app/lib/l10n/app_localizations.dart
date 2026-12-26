@@ -1625,6 +1625,18 @@ abstract class AppLocalizations {
   /// **'Tap to see the results.'**
   String get event_ticket_lost_body;
 
+  /// No description provided for @event_task_completed_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Task completed'**
+  String get event_task_completed_title;
+
+  /// No description provided for @event_task_completed_body.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} (+{xp} XP)'**
+  String event_task_completed_body(String title, String xp);
+
   /// No description provided for @event_ticket_refunded_title.
   ///
   /// In en, this message translates to:

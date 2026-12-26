@@ -1,0 +1,34 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/xp_and_tasks_server.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      Írd meg a naplót, a feladatokat, a jóváírást, a tesztjüket és a leírást.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/features/events/domain/user_event.dart"
+      - "app/lib/src/features/events/presentation/screens/events_inbox_screen.dart"
+      - "app/test/widget/events_inbox_filter_test.dart"
+      - "docs/core_logic/xp_and_tasks.md"
+      - "docs/data_model/app_settings_table_doc.md"
+      - "docs/data_model/profile_stats_doc.md"
+      - "docs/data_model/user_events_table_doc.md"
+      - "docs/qa/db_checks.md"
+      - "supabase/migrations/20261226220000_xp_and_tasks.sql"
+      - "supabase/sql_checks/xp_and_tasks_checks.sql"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/xp_and_tasks_server.md
+    outputs:
+      - "codex/codex_checklist/game/xp_and_tasks_server.md"
+      - "codex/reports/game/xp_and_tasks_server.md"
+      - "codex/reports/game/xp_and_tasks_server.verify.log"

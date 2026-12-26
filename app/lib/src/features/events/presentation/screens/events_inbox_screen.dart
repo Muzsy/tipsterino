@@ -389,6 +389,9 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
           return loc.event_ticket_refunded_title;
       }
     }
+    if (event.taskTitle(loc.localeName) != null) {
+      return loc.event_task_completed_title;
+    }
     if (event.type == 'tippcoin_credit') {
       if (event.code == 'signup_bonus') {
         return loc.eventSignupBonusTitle;
@@ -415,6 +418,10 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
         case 'refunded':
           return loc.event_ticket_refunded_body('${event.amount ?? 0}');
       }
+    }
+    final taskTitle = event.taskTitle(loc.localeName);
+    if (taskTitle != null) {
+      return loc.event_task_completed_body(taskTitle, '${event.amount ?? 0}');
     }
     if (event.type == 'tippcoin_credit') {
       if (event.code == 'signup_bonus') {

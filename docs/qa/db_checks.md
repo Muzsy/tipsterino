@@ -58,6 +58,9 @@
    Leaderboard coverage:
    - `supabase/sql_checks/leaderboard_checks.sql`
      (order, ties, Hungarian week and month limits, private and blocked users, the own row outside the first 100).
+   XP and task coverage:
+   - `supabase/sql_checks/xp_and_tasks_checks.sql`
+     (clients cannot write XP, what counts as progress, rounds, one credit and one notice per round, level privacy).
    Friends and chat permission coverage:
    - `supabase/sql_checks/friends_chat_permissions_checks.sql`
      (every forbidden `friends`/`messages` operation must fail, realtime publication must contain both tables).

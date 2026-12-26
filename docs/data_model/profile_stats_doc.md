@@ -1,6 +1,6 @@
 # Profiloldal és statisztika
 
-- `get_profile(p_user_id)`: egy profil úgy, ahogy a hívó láthatja; paraméter nélkül a sajátja. Törölt vagy letiltott felhasználónál `null`. A rejtett statisztika el sem hagyja a szervert.
+- `get_profile(p_user_id)`: egy profil úgy, ahogy a hívó láthatja; paraméter nélkül a sajátja. Törölt vagy letiltott felhasználónál `null`. A rejtett statisztika el sem hagyja a szervert. A `level` (szint) ugyanazt a láthatóságot követi.
 - `set_private_profile(p_private)`: privát profilnál a statisztikát és a helyezést csak a barátok látják.
 - `profile_visibility`: adatonként tárolja, ki láthatja (`everyone`, `friends`, `only_me`). Sor nélkül az alapbeállítás él. A barátlistát, az egyenleget és a szelvényeket ma semmi nem adja ki másnak.
 - `ticket_stats(p_user_id)`: egy felhasználó statisztikájának egyetlen számítási helye, a kliens nem hívhatja. A ranglista nettó eredménye ugyanígy számol, de a visszatérített szelvényt nem veszi a darabszámba (`docs/core_logic/leaderboard.md`).

@@ -838,6 +838,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get event_ticket_lost_body => 'Tap to see the results.';
 
   @override
+  String get event_task_completed_title => 'Task completed';
+
+  @override
+  String event_task_completed_body(String title, String xp) {
+    return '$title (+$xp XP)';
+  }
+
+  @override
   String get event_ticket_refunded_title => 'Your ticket was refunded';
 
   @override
