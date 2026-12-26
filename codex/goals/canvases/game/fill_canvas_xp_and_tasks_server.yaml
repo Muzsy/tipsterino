@@ -22,7 +22,7 @@ steps:
       - "docs/data_model/profile_stats_doc.md"
       - "docs/data_model/user_events_table_doc.md"
       - "docs/qa/db_checks.md"
-      - "supabase/migrations/20261226210000_xp_and_tasks.sql"
+      - "supabase/migrations/20261226220000_xp_and_tasks.sql"
       - "supabase/sql_checks/xp_and_tasks_checks.sql"
 
   - name: "Repo gate (automatikus verify)"

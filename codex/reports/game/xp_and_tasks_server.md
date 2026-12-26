@@ -24,7 +24,7 @@
 * Az összes SQL-teszt helyi PostgreSQL 16 ellen, pótolt Supabase-sémákkal: PASS. Valódi Supabase ellen a `CI - DB` futtatja.
 
 ## 5) DoD → Evidence Matrix
-Migráció: `supabase/migrations/20261226210000_xp_and_tasks.sql`. SQL-teszt: `supabase/sql_checks/xp_and_tasks_checks.sql`.
+Migráció: `supabase/migrations/20261226220000_xp_and_tasks.sql`. SQL-teszt: `supabase/sql_checks/xp_and_tasks_checks.sql`.
 
 | DoD pont | Státusz | Bizonyíték | Magyarázat | Ellenőrzés |
 | --- | ---: | --- | --- | --- |
@@ -88,7 +88,7 @@ Migráció: `supabase/migrations/20261226210000_xp_and_tasks.sql`. SQL-teszt: `s
 ?? codex/reports/game/xp_and_tasks_server.md
 ?? codex/reports/game/xp_and_tasks_server.verify.log
 ?? docs/core_logic/xp_and_tasks.md
-?? supabase/migrations/20261226210000_xp_and_tasks.sql
+?? supabase/migrations/20261226220000_xp_and_tasks.sql
 ?? supabase/sql_checks/xp_and_tasks_checks.sql
 ```
 
