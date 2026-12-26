@@ -34,6 +34,10 @@ else
   "$ROOT/scripts/build_site.py" --preview
 fi
 
+# The cached list of web plugins is not updated when a package is added: the
+# new one would be missing from the website without any error.
+rm -rf "$ROOT/app/.dart_tool/flutter_build"
+
 # Without the CDN, so that no visitor's browser contacts Google.
 "$ROOT/scripts/flutter.sh" build web --release \
   --no-web-resources-cdn --no-wasm-dry-run \
