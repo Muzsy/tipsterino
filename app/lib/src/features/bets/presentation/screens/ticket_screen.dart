@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
+import 'package:tipsterino/src/shared/widgets/look_picture.dart';
 
 import '../../domain/ticket.dart';
 import '../bet_labels.dart';
@@ -115,6 +117,7 @@ class _TipTile extends StatelessWidget {
 
     return ListTile(
       contentPadding: EdgeInsets.zero,
+      leading: TeamPairPicture(homeTeam: tip.homeTeam, awayTeam: tip.awayTeam),
       title: Text('${tip.homeTeam} – ${tip.awayTeam}'),
       subtitle: Text(
         [
@@ -135,7 +138,7 @@ class _TipTile extends StatelessWidget {
                 : loc.tipStatus(tip.status),
             style: theme.textTheme.labelMedium?.copyWith(
               color: switch (tip.status) {
-                TipStatus.won => colors.primary,
+                TipStatus.won => AppSkin.of(context).palette.success,
                 TipStatus.lost => colors.error,
                 _ => colors.onSurfaceVariant,
               },

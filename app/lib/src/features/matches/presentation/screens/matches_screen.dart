@@ -5,16 +5,20 @@ import 'package:intl/intl.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
+import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../../domain/match.dart';
 import '../../domain/matches_filter.dart';
 import '../state/matches_providers.dart';
-import '../widgets/match_card.dart';
+import '../widgets/match_rows.dart';
 import '../widgets/matches_filter_bar.dart';
 
 /// Matches of the next 7 days, grouped by day and league.
 class MatchesScreen extends ConsumerWidget {
   const MatchesScreen({super.key});
+
+  /// From this width the slip is open beside the matches.
+  static const _slipBesideWidth = 960.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -22,38 +26,92 @@ class MatchesScreen extends ConsumerWidget {
     final matches = ref.watch(upcomingMatchesProvider);
     final filter = ref.watch(matchesFilterProvider).valueOrNull;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(loc.matchesTab),
-        actions: [
-          if (filter != null && filter.isActive)
-            IconButton(
-              icon: const Icon(Icons.filter_alt_off),
-              tooltip: loc.matches_filter_clear,
-              onPressed: () => _clearFilter(ref),
-            ),
-          IconButton(
-            icon: const Icon(Icons.refresh),
-            tooltip: loc.matches_refresh,
-            onPressed: () => ref.invalidate(upcomingMatchesProvider),
-          ),
-        ],
-      ),
-      body: filter == null
-          ? const _Loading()
-          : matches.when(
-              // A repeat after a failure shows the spinner, a refresh keeps the
-              // list on screen.
-              skipLoadingOnRefresh: !matches.hasError,
-              loading: () => const _Loading(),
-              error: (_, _) => _Message(
-                text: loc.matches_load_error,
-                actionLabel: loc.matches_retry,
-                onAction: () => ref.invalidate(upcomingMatchesProvider),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final hasSlipBeside = constraints.maxWidth >= _slipBesideWidth;
+        return Scaffold(
+          appBar: AppBar(
+            title: Text(loc.matchesTab),
+            actions: [
+              if (filter != null && filter.isActive)
+                IconButton(
+                  icon: const Icon(Icons.filter_alt_off),
+                  tooltip: loc.matches_filter_clear,
+                  onPressed: () => _clearFilter(ref),
+                ),
+              IconButton(
+                icon: const Icon(Icons.refresh),
+                tooltip: loc.matches_refresh,
+                onPressed: () => ref.invalidate(upcomingMatchesProvider),
               ),
-              data: (matches) => _MatchList(matches: matches, filter: filter),
+            ],
+          ),
+          body: filter == null
+              ? const _Loading()
+              : matches.when(
+                  // A repeat after a failure shows the spinner, a refresh keeps the
+                  // list on screen.
+                  skipLoadingOnRefresh: !matches.hasError,
+                  loading: () => const _Loading(),
+                  error: (_, _) => _Message(
+                    text: loc.matches_load_error,
+                    actionLabel: loc.matches_retry,
+                    onAction: () => ref.invalidate(upcomingMatchesProvider),
+                  ),
+                  data: (matches) {
+                    final list = _MatchList(matches: matches, filter: filter);
+                    if (!hasSlipBeside) return list;
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: list),
+                        const SizedBox(width: 380, child: _SlipBeside()),
+                      ],
+                    );
+                  },
+                ),
+          bottomNavigationBar: hasSlipBeside ? null : const BetSlipBar(),
+        );
+      },
+    );
+  }
+}
+
+class _SlipBeside extends ConsumerWidget {
+  const _SlipBeside();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
+    final slip = ref.watch(betSlipProvider);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 8, 16, 16),
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 4, 0),
+              child: SectionTitle(
+                loc.bet_slip_title,
+                actionLabel: slip.picks.isEmpty ? null : loc.bet_slip_clear,
+                onAction: slip.isLocked
+                    ? null
+                    : ref.read(betSlipProvider.notifier).clear,
+              ),
             ),
-      bottomNavigationBar: const BetSlipBar(),
+            if (slip.picks.isEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                child: Text(loc.bet_slip_empty),
+              )
+            else
+              Flexible(child: BetSlipForm(slip, isCompact: true)),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -105,16 +163,42 @@ class _MatchList extends ConsumerWidget {
                     : _Message(text: loc.matches_empty)
               : RefreshIndicator(
                   onRefresh: () => _refresh(ref),
-                  child: ListView.builder(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.only(bottom: 16),
-                    itemCount: visible.length + 1,
-                    itemBuilder: (context, index) {
-                      if (index == visible.length) return const _MarketNote();
-                      return _MatchEntry(
-                        match: visible[index],
-                        previous: index == 0 ? null : visible[index - 1],
-                        now: now,
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final columns = MatchRow.columnsFor(constraints.maxWidth);
+                      final rows = [
+                        for (final group in _groups(visible))
+                          for (final (index, matches) in MatchRow.split(
+                            group,
+                            columns,
+                          ).indexed)
+                            (isFirst: index == 0, matches: matches),
+                      ];
+                      return ListView.builder(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+                        itemCount: rows.length + 1,
+                        itemBuilder: (context, index) {
+                          if (index == rows.length) return const _MarketNote();
+                          final row = rows[index];
+                          final match = row.matches.first;
+                          final isNewDay =
+                              index == 0 ||
+                              rows[index - 1].matches.first.localDay !=
+                                  match.localDay;
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              if (isNewDay) _DayTitle(match.localDay),
+                              if (row.isFirst) _LeagueTitle(match.leagueName),
+                              MatchRow(
+                                matches: row.matches,
+                                columns: columns,
+                                now: now,
+                              ),
+                            ],
+                          );
+                        },
                       );
                     },
                   ),
@@ -125,48 +209,54 @@ class _MatchList extends ConsumerWidget {
   }
 }
 
-/// A card, with the day and league headings when it starts a new group.
-class _MatchEntry extends StatelessWidget {
-  const _MatchEntry({
-    required this.match,
-    required this.previous,
-    required this.now,
-  });
+/// Matches of the same day and league, in the order of [sorted].
+List<List<Match>> _groups(List<Match> sorted) {
+  final groups = <List<Match>>[];
+  for (final match in sorted) {
+    final last = groups.lastOrNull?.first;
+    if (last?.localDay == match.localDay && last?.leagueId == match.leagueId) {
+      groups.last.add(match);
+    } else {
+      groups.add([match]);
+    }
+  }
+  return groups;
+}
 
-  final Match match;
-  final Match? previous;
-  final DateTime now;
+class _DayTitle extends StatelessWidget {
+  const _DayTitle(this.day);
+
+  final DateTime day;
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final isNewDay = previous?.localDay != match.localDay;
-    final isNewLeague = isNewDay || previous?.leagueId != match.leagueId;
+    final locale = AppLocalizations.of(context)!.localeName;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 16, 4, 0),
+      child: Text(
+        DateFormat.MMMMEEEEd(locale).format(day),
+        style: Theme.of(context).textTheme.titleLarge,
+      ),
+    );
+  }
+}
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (isNewDay)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-            child: Text(
-              DateFormat.MMMMEEEEd(loc.localeName).format(match.localDay),
-              style: theme.textTheme.titleLarge,
-            ),
-          ),
-        if (isNewLeague)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-            child: Text(
-              match.leagueName,
-              style: theme.textTheme.titleSmall?.copyWith(
-                color: theme.colorScheme.primary,
-              ),
-            ),
-          ),
-        MatchCard(key: ValueKey(match.id), match: match, now: now),
-      ],
+class _LeagueTitle extends StatelessWidget {
+  const _LeagueTitle(this.name);
+
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
+      child: Text(
+        name,
+        style: theme.textTheme.titleSmall?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
+      ),
     );
   }
 }
@@ -177,7 +267,7 @@ class _MarketNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      padding: const EdgeInsets.fromLTRB(4, 16, 4, 0),
       child: Text(
         AppLocalizations.of(context)!.matches_market_note,
         style: Theme.of(context).textTheme.bodySmall,

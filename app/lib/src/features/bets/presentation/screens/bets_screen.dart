@@ -67,7 +67,7 @@ class _TicketList extends ConsumerWidget {
       onRefresh: notifier.refresh,
       child: ListView.builder(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.symmetric(vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         itemCount: state.items.length + 1,
         itemBuilder: (context, index) => index < state.items.length
             ? TicketCard(

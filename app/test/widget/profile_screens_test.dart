@@ -73,9 +73,9 @@ void main() {
 
     await tester.tap(find.text(loc.auth_avatar_change));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('avatar_arcade')));
+    await tester.tap(find.byKey(const ValueKey('avatar_owl')));
     await tester.pumpAndSettle();
-    expect(repository.avatars, ['arcade']);
+    expect(repository.avatars, ['owl']);
   });
 
   testWidgets('own profile without a settled ticket', (tester) async {

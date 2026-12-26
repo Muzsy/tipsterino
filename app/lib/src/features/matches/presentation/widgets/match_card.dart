@@ -5,6 +5,8 @@ import 'package:intl/intl.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
+import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/widgets/look_picture.dart';
 
 import '../../domain/match.dart';
 
@@ -32,21 +34,14 @@ class MatchCard extends ConsumerWidget {
     };
 
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
+              spacing: 8,
               children: [
-                Text(
-                  DateFormat.Hm(
-                    loc.localeName,
-                  ).format(match.kickoffAt.toLocal()),
-                  style: theme.textTheme.titleSmall,
-                ),
-                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     match.leagueName,
@@ -58,11 +53,21 @@ class MatchCard extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 8),
-            Text(
-              '${match.homeTeam} – ${match.awayTeam}',
-              style: theme.textTheme.titleMedium,
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 8,
+              children: [
+                Expanded(child: _Team(match.homeTeam)),
+                Text(
+                  DateFormat.Hm(
+                    loc.localeName,
+                  ).format(match.kickoffAt.toLocal()),
+                  style: theme.textTheme.titleLarge,
+                ),
+                Expanded(child: _Team(match.awayTeam)),
+              ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             if (odds == null)
               Text(loc.matches_no_odds, style: muted)
             else ...[
@@ -91,7 +96,7 @@ class MatchCard extends ConsumerWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 4),
               Text(
                 loc.matches_odds_updated(
                   DateFormat.MMMd(
@@ -106,6 +111,27 @@ class MatchCard extends ConsumerWidget {
       ),
     );
   }
+}
+
+class _Team extends StatelessWidget {
+  const _Team(this.name);
+
+  final String name;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    spacing: 6,
+    children: [
+      TeamPicture(name, height: AppSkin.of(context).style.teamHeight),
+      Text(
+        name,
+        textAlign: TextAlign.center,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 18),
+      ),
+    ],
+  );
 }
 
 class _OddsButton extends ConsumerWidget {
@@ -141,15 +167,20 @@ class _OddsButton extends ConsumerWidget {
         : null;
     final child = Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [Text(label), Text(price)],
+      children: [
+        Text(
+          label,
+          style: Theme.of(context).textTheme.bodySmall?.apply(
+            color: isSelected
+                ? Theme.of(context).colorScheme.onPrimary
+                : Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+        Text(price),
+      ],
     );
-    final style = ButtonStyle(
-      padding: const WidgetStatePropertyAll(
-        EdgeInsets.symmetric(horizontal: 12),
-      ),
-      shape: WidgetStatePropertyAll(
-        RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      ),
+    const style = ButtonStyle(
+      padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 12)),
     );
 
     return Semantics(

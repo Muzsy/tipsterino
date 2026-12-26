@@ -60,7 +60,7 @@ class FriendRequestItem extends StatelessWidget {
               IconButton(
                 icon: Icon(
                   Icons.check_circle_outline,
-                  color: colorScheme.primary,
+                  color: colorScheme.secondary,
                 ),
                 tooltip: loc.friends_accept,
                 onPressed: onAccept,

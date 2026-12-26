@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_callback_provider.dart';
+import 'package:tipsterino/src/features/auth/presentation/widgets/auth_page.dart';
 
 class AuthCallbackScreen extends ConsumerStatefulWidget {
   final Uri uri;
@@ -38,33 +39,14 @@ class _AuthCallbackScreenState extends ConsumerState<AuthCallbackScreen> {
     final hasEmail = (state.email?.isNotEmpty ?? false);
     final message = _buildStateMessage(state, loc, hasEmail);
 
-    return Scaffold(
-      appBar: AppBar(title: Text(loc.auth_callback_title)),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                loc.auth_callback_title,
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
-              const SizedBox(height: 16),
-              Text(message, style: Theme.of(context).textTheme.bodyMedium),
-              if (state.message != null && state.message!.isNotEmpty) ...[
-                const SizedBox(height: 8),
-                Text(
-                  state.message!,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ],
-              const Spacer(),
-              _buildActionArea(context, state, hasEmail, loc),
-            ],
-          ),
-        ),
-      ),
+    return AuthPage(
+      title: loc.auth_callback_title,
+      children: [
+        Text(message),
+        if (state.message != null && state.message!.isNotEmpty)
+          Text(state.message!, style: Theme.of(context).textTheme.bodySmall),
+        _buildActionArea(context, state, hasEmail, loc),
+      ],
     );
   }
 
@@ -97,18 +79,14 @@ class _AuthCallbackScreenState extends ConsumerState<AuthCallbackScreen> {
       case AuthCallbackStatus.processing:
         return const Center(child: CircularProgressIndicator());
       case AuthCallbackStatus.success:
-        return Center(
-          child: ElevatedButton(
-            onPressed: () => context.go('/home'),
-            child: Text(loc.auth_callback_continue),
-          ),
+        return ElevatedButton(
+          onPressed: () => context.go('/home'),
+          child: Text(loc.auth_callback_continue),
         );
       case AuthCallbackStatus.signInNeeded:
-        return Center(
-          child: ElevatedButton(
-            onPressed: () => context.go('/auth/login'),
-            child: Text(loc.logInButton),
-          ),
+        return ElevatedButton(
+          onPressed: () => context.go('/auth/login'),
+          child: Text(loc.logInButton),
         );
       case AuthCallbackStatus.expired:
       case AuthCallbackStatus.error:

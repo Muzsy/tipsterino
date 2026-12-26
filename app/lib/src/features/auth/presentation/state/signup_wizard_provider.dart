@@ -4,9 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/navigation/auth_redirect.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 
 import '../../domain/password_policy.dart';
-
 
 enum NicknameAvailabilityStatus {
   idle,
@@ -47,7 +47,7 @@ class SignupWizardState {
     this.email = '',
     this.password = '',
     this.nickname = '',
-    this.avatarKey = 'neutral',
+    this.avatarKey = ProfileAvatar.initialKey,
     this.nicknameStatus = NicknameAvailabilityStatus.idle,
     this.isAdult = false,
     this.termsAccepted = false,

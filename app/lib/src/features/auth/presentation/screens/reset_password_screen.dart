@@ -8,6 +8,7 @@ import '../../data/password_reset_repository.dart';
 import '../../domain/password_policy.dart';
 import '../auth_error_text.dart';
 import '../state/password_reset_providers.dart';
+import '../widgets/auth_page.dart';
 import '../widgets/password_field.dart';
 import '../widgets/password_rules.dart';
 
@@ -22,22 +23,19 @@ class ResetPasswordScreen extends ConsumerWidget {
     final loc = AppLocalizations.of(context)!;
     final opened = ref.watch(passwordResetLinkProvider(link));
 
-    return Scaffold(
-      appBar: AppBar(title: Text(loc.auth_reset_password_title)),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: opened.when(
-            skipLoadingOnRefresh: false,
-            loading: () => const Center(child: CircularProgressIndicator()),
-            data: (_) => const _NewPasswordForm(),
-            error: (error, _) => _LinkError(
-              error: error,
-              onRetry: () => ref.invalidate(passwordResetLinkProvider(link)),
-            ),
+    return AuthPage(
+      title: loc.auth_reset_password_title,
+      children: [
+        opened.when(
+          skipLoadingOnRefresh: false,
+          loading: () => const Center(child: CircularProgressIndicator()),
+          data: (_) => const _NewPasswordForm(),
+          error: (error, _) => _LinkError(
+            error: error,
+            onRetry: () => ref.invalidate(passwordResetLinkProvider(link)),
           ),
         ),
-      ),
+      ],
     );
   }
 }
@@ -123,27 +121,25 @@ class _NewPasswordFormState extends ConsumerState<_NewPasswordForm> {
     final policy = PasswordPolicy(_controller.text);
     final error = _error;
     final canSave = policy.isValid && !_isSaving;
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 16,
-        children: [
-          Text(loc.auth_reset_password_body),
-          PasswordField(
-            controller: _controller,
-            label: loc.auth_reset_password_new_label,
-            isNew: true,
-            errorText: error == null ? null : loc.passwordResetError(error),
-            onChanged: (_) => setState(() => _error = null),
-            onSubmitted: canSave ? _save : null,
-          ),
-          PasswordRules(policy: policy),
-          FilledButton(
-            onPressed: canSave ? _save : null,
-            child: Text(loc.auth_reset_password_save),
-          ),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 16,
+      children: [
+        Text(loc.auth_reset_password_body),
+        PasswordField(
+          controller: _controller,
+          label: loc.auth_reset_password_new_label,
+          isNew: true,
+          errorText: error == null ? null : loc.passwordResetError(error),
+          onChanged: (_) => setState(() => _error = null),
+          onSubmitted: canSave ? _save : null,
+        ),
+        PasswordRules(policy: policy),
+        FilledButton(
+          onPressed: canSave ? _save : null,
+          child: Text(loc.auth_reset_password_save),
+        ),
+      ],
     );
   }
 }

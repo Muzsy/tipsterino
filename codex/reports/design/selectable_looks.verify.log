@@ -1,0 +1,535 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+Resolving dependencies...
+Downloading packages...
+  app_links 6.4.1 (7.2.2 available)
+  app_links_linux 1.0.3 (1.0.5 available)
+  app_links_platform_interface 2.0.2 (2.0.4 available)
+  app_links_web 1.0.4 (1.0.5 available)
+  async 2.13.0 (2.13.1 available)
+  clock 1.1.2 (1.1.3 available)
+  code_assets 1.0.0 (2.2.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  cupertino_icons 1.0.8 (2.0.0 available)
+  dart_jsonwebtoken 3.3.1 (3.4.2 available)
+  ed25519_edwards 0.3.1 (0.3.2 available)
+  ffi 2.1.5 (2.2.0 available)
+  flutter_riverpod 2.6.1 (3.5.0 available)
+  flutter_svg 2.3.4 (2.6.0 available)
+  functions_client 2.5.0 (2.7.2 available)
+  glob 2.1.3 (2.2.0 available)
+  go_router 17.0.1 (18.2.1 available)
+  gotrue 2.18.0 (2.27.4 available)
+  gtk 2.1.0 (2.2.0 available)
+  hooks 1.0.0 (2.2.0 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+  intl 0.20.2 (0.20.3 available)
+  jni 0.14.2 (1.3.0 available)
+  lints 6.0.0 (6.1.0 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.17.0 (1.19.0 available)
+  mime 1.0.6 (2.1.0 available)
+  native_toolchain_c 0.17.4 (0.19.7 available)
+  objective_c 9.2.3 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  package_info_plus 9.0.1 (10.2.2 available)
+  package_info_plus_platform_interface 3.2.1 (4.1.0 available)
+  path_provider 2.1.5 (2.1.7 available)
+  path_provider_android 2.2.22 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.1 (2.2.3 available)
+  path_provider_platform_interface 2.1.2 (2.1.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  petitparser 7.0.2 (7.4.0 available)
+  platform 3.1.6 (3.2.0 available)
+  postgrest 2.6.0 (2.9.2 available)
+  process 5.0.5 (5.0.6 available)
+  pub_semver 2.2.0 (2.2.1 available)
+  realtime_client 2.7.0 (2.13.2 available)
+  riverpod 2.6.1 (3.5.0 available)
+  rxdart 0.27.7 (0.28.0 available)
+  sentry 9.30.2 (10.10.0 available)
+  sentry_flutter 9.30.2 (10.10.0 available)
+  shared_preferences 2.5.4 (2.5.6 available)
+  shared_preferences_android 2.4.18 (2.5.5 available)
+  shared_preferences_foundation 2.5.6 (2.6.2 available)
+  shared_preferences_platform_interface 2.4.1 (2.4.2 available)
+  sign_in_with_apple 7.0.1 (8.2.0 available)
+  source_span 1.10.1 (1.10.2 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  storage_client 2.4.1 (2.8.1 available)
+  supabase 2.10.2 (2.16.7 available)
+  supabase_flutter 2.12.0 (2.18.6 available)
+  sync_http 0.3.1 (0.3.2 available)
+  test_api 0.7.10 (0.7.16 available)
+  url_launcher 6.3.2 (6.3.3 available)
+  url_launcher_android 6.3.28 (6.3.35 available)
+  url_launcher_ios 6.3.6 (6.4.2 available)
+  url_launcher_linux 3.2.2 (3.2.3 available)
+  url_launcher_macos 3.2.5 (3.2.6 available)
+  url_launcher_web 2.4.2 (2.4.3 available)
+  url_launcher_windows 3.1.5 (3.1.7 available)
+  vector_graphics 1.3.1 (1.3.2 available)
+  vector_graphics_compiler 1.3.4 (1.3.10 available)
+  vector_math 2.2.0 (2.4.4 available)
+  vm_service 15.0.2 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+  webdriver 3.1.0 (3.2.0 available)
+  win32 5.15.0 (6.4.0 available)
+  xml 7.0.1 (7.4.0 available)
+  yaml 3.1.3 (3.1.4 available)
+  yet_another_json_isolate 2.1.0 (2.1.2 available)
+Got dependencies!
+79 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+Resolving dependencies...
+Downloading packages...
+  app_links 6.4.1 (7.2.2 available)
+  app_links_linux 1.0.3 (1.0.5 available)
+  app_links_platform_interface 2.0.2 (2.0.4 available)
+  app_links_web 1.0.4 (1.0.5 available)
+  async 2.13.0 (2.13.1 available)
+  clock 1.1.2 (1.1.3 available)
+  code_assets 1.0.0 (2.2.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  cupertino_icons 1.0.8 (2.0.0 available)
+  dart_jsonwebtoken 3.3.1 (3.4.2 available)
+  ed25519_edwards 0.3.1 (0.3.2 available)
+  ffi 2.1.5 (2.2.0 available)
+  flutter_riverpod 2.6.1 (3.5.0 available)
+  flutter_svg 2.3.4 (2.6.0 available)
+  functions_client 2.5.0 (2.7.2 available)
+  glob 2.1.3 (2.2.0 available)
+  go_router 17.0.1 (18.2.1 available)
+  gotrue 2.18.0 (2.27.4 available)
+  gtk 2.1.0 (2.2.0 available)
+  hooks 1.0.0 (2.2.0 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+  intl 0.20.2 (0.20.3 available)
+  jni 0.14.2 (1.3.0 available)
+  lints 6.0.0 (6.1.0 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.17.0 (1.19.0 available)
+  mime 1.0.6 (2.1.0 available)
+  native_toolchain_c 0.17.4 (0.19.7 available)
+  objective_c 9.2.3 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  package_info_plus 9.0.1 (10.2.2 available)
+  package_info_plus_platform_interface 3.2.1 (4.1.0 available)
+  path_provider 2.1.5 (2.1.7 available)
+  path_provider_android 2.2.22 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.1 (2.2.3 available)
+  path_provider_platform_interface 2.1.2 (2.1.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  petitparser 7.0.2 (7.4.0 available)
+  platform 3.1.6 (3.2.0 available)
+  postgrest 2.6.0 (2.9.2 available)
+  process 5.0.5 (5.0.6 available)
+  pub_semver 2.2.0 (2.2.1 available)
+  realtime_client 2.7.0 (2.13.2 available)
+  riverpod 2.6.1 (3.5.0 available)
+  rxdart 0.27.7 (0.28.0 available)
+  sentry 9.30.2 (10.10.0 available)
+  sentry_flutter 9.30.2 (10.10.0 available)
+  shared_preferences 2.5.4 (2.5.6 available)
+  shared_preferences_android 2.4.18 (2.5.5 available)
+  shared_preferences_foundation 2.5.6 (2.6.2 available)
+  shared_preferences_platform_interface 2.4.1 (2.4.2 available)
+  sign_in_with_apple 7.0.1 (8.2.0 available)
+  source_span 1.10.1 (1.10.2 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  storage_client 2.4.1 (2.8.1 available)
+  supabase 2.10.2 (2.16.7 available)
+  supabase_flutter 2.12.0 (2.18.6 available)
+  sync_http 0.3.1 (0.3.2 available)
+  test_api 0.7.10 (0.7.16 available)
+  url_launcher 6.3.2 (6.3.3 available)
+  url_launcher_android 6.3.28 (6.3.35 available)
+  url_launcher_ios 6.3.6 (6.4.2 available)
+  url_launcher_linux 3.2.2 (3.2.3 available)
+  url_launcher_macos 3.2.5 (3.2.6 available)
+  url_launcher_web 2.4.2 (2.4.3 available)
+  url_launcher_windows 3.1.5 (3.1.7 available)
+  vector_graphics 1.3.1 (1.3.2 available)
+  vector_graphics_compiler 1.3.4 (1.3.10 available)
+  vector_math 2.2.0 (2.4.4 available)
+  vm_service 15.0.2 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+  webdriver 3.1.0 (3.2.0 available)
+  win32 5.15.0 (6.4.0 available)
+  xml 7.0.1 (7.4.0 available)
+  yaml 3.1.3 (3.1.4 available)
+  yet_another_json_isolate 2.1.0 (2.1.2 available)
+Got dependencies!
+79 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing app...                                                
+No issues found! (ran in 8.9s)
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+Resolving dependencies...
+Downloading packages...
+  app_links 6.4.1 (7.2.2 available)
+  app_links_linux 1.0.3 (1.0.5 available)
+  app_links_platform_interface 2.0.2 (2.0.4 available)
+  app_links_web 1.0.4 (1.0.5 available)
+  async 2.13.0 (2.13.1 available)
+  clock 1.1.2 (1.1.3 available)
+  code_assets 1.0.0 (2.2.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  cupertino_icons 1.0.8 (2.0.0 available)
+  dart_jsonwebtoken 3.3.1 (3.4.2 available)
+  ed25519_edwards 0.3.1 (0.3.2 available)
+  ffi 2.1.5 (2.2.0 available)
+  flutter_riverpod 2.6.1 (3.5.0 available)
+  flutter_svg 2.3.4 (2.6.0 available)
+  functions_client 2.5.0 (2.7.2 available)
+  glob 2.1.3 (2.2.0 available)
+  go_router 17.0.1 (18.2.1 available)
+  gotrue 2.18.0 (2.27.4 available)
+  gtk 2.1.0 (2.2.0 available)
+  hooks 1.0.0 (2.2.0 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+  intl 0.20.2 (0.20.3 available)
+  jni 0.14.2 (1.3.0 available)
+  lints 6.0.0 (6.1.0 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.17.0 (1.19.0 available)
+  mime 1.0.6 (2.1.0 available)
+  native_toolchain_c 0.17.4 (0.19.7 available)
+  objective_c 9.2.3 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  package_info_plus 9.0.1 (10.2.2 available)
+  package_info_plus_platform_interface 3.2.1 (4.1.0 available)
+  path_provider 2.1.5 (2.1.7 available)
+  path_provider_android 2.2.22 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.1 (2.2.3 available)
+  path_provider_platform_interface 2.1.2 (2.1.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  petitparser 7.0.2 (7.4.0 available)
+  platform 3.1.6 (3.2.0 available)
+  postgrest 2.6.0 (2.9.2 available)
+  process 5.0.5 (5.0.6 available)
+  pub_semver 2.2.0 (2.2.1 available)
+  realtime_client 2.7.0 (2.13.2 available)
+  riverpod 2.6.1 (3.5.0 available)
+  rxdart 0.27.7 (0.28.0 available)
+  sentry 9.30.2 (10.10.0 available)
+  sentry_flutter 9.30.2 (10.10.0 available)
+  shared_preferences 2.5.4 (2.5.6 available)
+  shared_preferences_android 2.4.18 (2.5.5 available)
+  shared_preferences_foundation 2.5.6 (2.6.2 available)
+  shared_preferences_platform_interface 2.4.1 (2.4.2 available)
+  sign_in_with_apple 7.0.1 (8.2.0 available)
+  source_span 1.10.1 (1.10.2 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  storage_client 2.4.1 (2.8.1 available)
+  supabase 2.10.2 (2.16.7 available)
+  supabase_flutter 2.12.0 (2.18.6 available)
+  sync_http 0.3.1 (0.3.2 available)
+  test_api 0.7.10 (0.7.16 available)
+  url_launcher 6.3.2 (6.3.3 available)
+  url_launcher_android 6.3.28 (6.3.35 available)
+  url_launcher_ios 6.3.6 (6.4.2 available)
+  url_launcher_linux 3.2.2 (3.2.3 available)
+  url_launcher_macos 3.2.5 (3.2.6 available)
+  url_launcher_web 2.4.2 (2.4.3 available)
+  url_launcher_windows 3.1.5 (3.1.7 available)
+  vector_graphics 1.3.1 (1.3.2 available)
+  vector_graphics_compiler 1.3.4 (1.3.10 available)
+  vector_math 2.2.0 (2.4.4 available)
+  vm_service 15.0.2 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+  webdriver 3.1.0 (3.2.0 available)
+  win32 5.15.0 (6.4.0 available)
+  xml 7.0.1 (7.4.0 available)
+  yaml 3.1.3 (3.1.4 available)
+  yet_another_json_isolate 2.1.0 (2.1.2 available)
+Got dependencies!
+79 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /home/claude/tipsterino/app/test/unit/bonus_system_post_auth_init_test.dart
+00:00 +0: /home/claude/tipsterino/app/test/unit/bonus_system_post_auth_init_test.dart: records granted result when RPC returns success
+00:00 +1: /home/claude/tipsterino/app/test/unit/bonus_system_post_auth_init_test.dart: records not_verified result without marking error
+00:00 +2: /home/claude/tipsterino/app/test/unit/bonus_system_post_auth_init_test.dart: captures errors thrown by RPC and keeps running flag false
+Post-auth signup bonus failed: Bad state: rpc failure
+00:00 +3: /home/claude/tipsterino/app/test/unit/bonus_system_post_auth_init_test.dart: does nothing for empty user id session
+00:00 +4: /home/claude/tipsterino/app/test/unit/auth_redirect_test.dart: email links open the app on a phone
+00:00 +5: /home/claude/tipsterino/app/test/unit/auth_redirect_test.dart: email links open the same website in a browser
+00:00 +6: /home/claude/tipsterino/app/test/unit/bet_slip_test.dart: payout matches the worked example of the specification
+00:00 +7: /home/claude/tipsterino/app/test/unit/bet_slip_test.dart: payout has no floating point loss
+00:00 +8: /home/claude/tipsterino/app/test/unit/bet_slip_test.dart: payout is capped, also when the product does not fit an int
+00:00 +9: /home/claude/tipsterino/app/test/unit/bet_slip_test.dart: payout is unknown without a stake or a pick
+00:00 +10: /home/claude/tipsterino/app/test/unit/bet_slip_test.dart: request ids are version 4 UUIDs and differ
+00:00 +11: /home/claude/tipsterino/app/test/unit/bet_slip_test.dart: only a rolled back call counts as a refusal
+00:00 +12: /home/claude/tipsterino/app/test/unit/bet_slip_test.dart: saved slip survives a restart, and an early tap adds to it
+00:00 +13: /home/claude/tipsterino/app/test/unit/bet_slip_test.dart: saved slip is kept when signing in and deleted when signing out
+00:00 +14: /home/claude/tipsterino/app/test/unit/bet_slip_test.dart: saved slip cannot change while a submission is unanswered
+00:00 +15: /home/claude/tipsterino/app/test/unit/bet_slip_test.dart: saved slip unreadable data gives an empty slip
+Loading the bet slip failed: type 'int' is not a subtype of type 'List<dynamic>' in type cast
+00:00 +16: /home/claude/tipsterino/app/test/unit/signup_bonus_grant_result_test.dart: SignupBonusGrantResult fromJson null returns notConfigured
+00:00 +17: /home/claude/tipsterino/app/test/unit/signup_bonus_grant_result_test.dart: SignupBonusGrantResult fromJson maps profile_incomplete and rate_limited
+00:00 +18: /home/claude/tipsterino/app/test/unit/signup_bonus_grant_result_test.dart: SignupBonusGrantResult fromJson unknown reason falls back to notConfigured
+00:00 +19: /home/claude/tipsterino/app/test/unit/signup_bonus_grant_result_test.dart: SignupBonusGrantResult fromJson parses amount values robustly
+00:01 +20: /home/claude/tipsterino/app/test/unit/friend_search_result_test.dart: FriendSearchResult.canSendRequest is true without a relationship
+00:01 +21: /home/claude/tipsterino/app/test/unit/friend_search_result_test.dart: FriendSearchResult.canSendRequest is false for a requester who was rejected
+00:01 +22: /home/claude/tipsterino/app/test/unit/friend_search_result_test.dart: FriendSearchResult.canSendRequest is true for the user who rejected the request
+00:01 +23: /home/claude/tipsterino/app/test/unit/friend_search_result_test.dart: FriendSearchResult.canSendRequest is false for an accepted friend
+00:01 +24: /home/claude/tipsterino/app/test/unit/match_test.dart: parses whole-number odds and missing odds
+00:01 +25: /home/claude/tipsterino/app/test/unit/match_test.dart: availability follows the times sent by the server
+00:01 +26: /home/claude/tipsterino/app/test/unit/match_test.dart: filter combines day and league
+00:02 +27: /home/claude/tipsterino/app/test/unit/wallet_test.dart: CoinTransaction parses a ledger row
+00:02 +28: /home/claude/tipsterino/app/test/unit/wallet_test.dart: CoinTransaction accepts a type this app version does not know
+00:02 +29: /home/claude/tipsterino/app/test/unit/wallet_test.dart: AppSettings has no value for a missing key
+00:02 +30: /home/claude/tipsterino/app/test/unit/wallet_test.dart: CoinTransactionsNotifier loads page by page and stops at the end
+00:02 +31: /home/claude/tipsterino/app/test/unit/wallet_test.dart: CoinTransactionsNotifier keeps the loaded rows after an error and can retry
+00:02 +32: /home/claude/tipsterino/app/test/unit/wallet_test.dart: CoinTransactionsNotifier refresh replaces the list
+00:02 +33: /home/claude/tipsterino/app/test/unit/wallet_test.dart: every granted daily bonus reloads the balance
+00:02 +34: /home/claude/tipsterino/app/test/unit/wallet_test.dart: daily bonus status at start a bonus claimed earlier today shows as claimed
+00:02 +35: /home/claude/tipsterino/app/test/unit/wallet_test.dart: daily bonus status at start an available bonus and a failed check leave it claimable
+00:02 +36: /home/claude/tipsterino/app/test/unit/wallet_test.dart: daily bonus status at start a slow check does not overwrite the answer of a claim
+00:02 +37: /home/claude/tipsterino/app/test/unit/password_reset_repository_test.dart: the email limit does not reveal that the account exists
+00:02 +38: /home/claude/tipsterino/app/test/unit/password_reset_repository_test.dart: the request names the address of the reset screen
+00:02 +39: /home/claude/tipsterino/app/test/unit/password_reset_repository_test.dart: a link with an error or from another phone counts as expired
+00:03 +40: /home/claude/tipsterino/app/test/unit/matches_filter_provider_test.dart: the filter survives a restart and can be cleared
+00:03 +41: /home/claude/tipsterino/app/test/unit/matches_filter_provider_test.dart: a past day is dropped, the league stays
+00:03 +42: /home/claude/tipsterino/app/test/unit/auth_callback_handler_test.dart: a link from another browser asks for signing in
+AuthCallbackHandler process uri: path=/auth/callback, queryKeys=[code], fragmentKeys=[none]
+AuthCallbackHandler AuthException code=null status=null
+00:03 +43: /home/claude/tipsterino/app/test/unit/auth_callback_handler_test.dart: the link of a repeated email asks for signing in
+AuthCallbackHandler process uri: path=/auth/callback, queryKeys=[none], fragmentKeys=[access_token, type]
+AuthCallbackHandler AuthException code=null status=null
+00:03 +44: /home/claude/tipsterino/app/test/unit/auth_callback_handler_test.dart: an error after the # counts as expired
+AuthCallbackHandler process uri: path=/auth/callback, queryKeys=[none], fragmentKeys=[error, error_code, error_description]
+AuthCallbackHandler AuthException code=access_denied status=otp_expired
+00:03 +45: /home/claude/tipsterino/app/test/unit/auth_callback_handler_test.dart: an address without anything in it is an error
+AuthCallbackHandler process uri: path=/auth/callback, queryKeys=[none], fragmentKeys=[none]
+AuthCallbackHandler AuthException code=null status=null
+00:03 +46: /home/claude/tipsterino/app/test/unit/user_event_model_test.dart: UserEvent.fromMap accepts null code without throwing
+00:03 +47: /home/claude/tipsterino/app/test/unit/user_event_model_test.dart: UserEvent.fromMap normalizes empty code to null
+00:03 +48: /home/claude/tipsterino/app/test/unit/user_event_model_test.dart: UserEvent.copyWith keeps code when omitted
+00:03 +49: /home/claude/tipsterino/app/test/unit/user_event_model_test.dart: UserEvent.copyWith allows explicit code reset to null
+00:03 +50: /home/claude/tipsterino/app/test/unit/signup_wizard_provider_test.dart: SignupWizardState.copyWith keeps submitError when omitted
+00:03 +51: /home/claude/tipsterino/app/test/unit/signup_wizard_provider_test.dart: SignupWizardState.copyWith allows explicit submitError reset to null
+00:03 +52: /home/claude/tipsterino/app/test/unit/signup_wizard_provider_test.dart: SignupWizardState.copyWith updates submitError when a new message is provided
+00:03 +53: /home/claude/tipsterino/app/test/unit/signup_wizard_provider_test.dart: a nickname taken while submitting leads back to step 2
+00:04 +54: /home/claude/tipsterino/app/test/unit/signup_wizard_provider_test.dart: a nickname taken while submitting leads back to step 2
+00:04 +55: /home/claude/tipsterino/app/test/unit/signup_wizard_provider_test.dart: a nickname taken while submitting leads back to step 2
+00:04 +56: /home/claude/tipsterino/app/test/unit/signup_wizard_provider_test.dart: a nickname taken while submitting leads back to step 2
+00:04 +57: /home/claude/tipsterino/app/test/unit/signup_wizard_provider_test.dart: a nickname taken while submitting leads back to step 2
+00:04 +58: /home/claude/tipsterino/app/test/unit/signup_wizard_provider_test.dart: a nickname taken while submitting leads back to step 2
+00:04 +59: /home/claude/tipsterino/app/test/unit/l10n_key_parity_test.dart: EN/HU ARB key sets are identical and metadata is valid
+00:05 +60: /home/claude/tipsterino/app/test/unit/daily_bonus_rpc_provider_test.dart: maps granted payload and parses next_eligible_at
+00:05 +61: /home/claude/tipsterino/app/test/unit/daily_bonus_rpc_provider_test.dart: maps already_claimed_today reason
+00:05 +62: /home/claude/tipsterino/app/test/unit/daily_bonus_rpc_provider_test.dart: maps disabled reason
+00:05 +63: /home/claude/tipsterino/app/test/unit/daily_bonus_rpc_provider_test.dart: null raw response maps to notConfigured
+00:05 +64: /home/claude/tipsterino/app/test/unit/post_auth_startup_provider_test.dart: runIfNeeded delegates to runner for configured valid session
+00:05 +65: /home/claude/tipsterino/app/test/unit/post_auth_startup_provider_test.dart: runIfNeeded skips execution when configuration is missing
+00:05 +66: /home/claude/tipsterino/app/test/unit/post_auth_startup_provider_test.dart: runIfNeeded skips execution for empty user id
+00:05 +67: /home/claude/tipsterino/app/test/unit/post_auth_startup_provider_test.dart: runIfNeeded swallows runner error and stores it in state
+00:05 +68: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatRepository.sendMessage validation — throws before any client call empty content → ChatException.empty
+00:05 +69: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatRepository.sendMessage validation — throws before any client call empty string → ChatException.empty
+00:05 +70: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatRepository.sendMessage validation — throws before any client call >2000 chars → ChatException.too_long
+00:05 +71: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatRepository.sendMessage validation — throws before any client call senderId empty → ChatException.invalid_participants
+00:05 +72: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatRepository.sendMessage validation — throws before any client call receiverId empty → ChatException.invalid_participants
+00:05 +73: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatRepository.sendMessage validation — throws before any client call both IDs empty → ChatException.invalid_participants
+00:06 +74: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatRepository.sendMessage validation — throws before any client call client null → ChatException.send_failed
+00:06 +75: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatRepository.watchConversation empty stream when currentUserId is empty
+00:06 +76: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatRepository.watchConversation empty stream when otherUserId is empty
+00:06 +77: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatRepository.watchConversation empty stream when client is null
+00:06 +78: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatRepository.markConversationAsRead silent no-op when currentUserId is empty
+00:06 +79: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatRepository.markConversationAsRead silent no-op when friendId is empty
+00:06 +80: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatRepository.markConversationAsRead silent no-op when client is null
+00:06 +81: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatMessage fromMap parses all fields
+00:06 +82: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatMessage fromMap handles null read_at
+00:06 +83: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatMessage fromMap coerces numeric IDs to String
+00:06 +84: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatMessage fromMap falls back to now() on malformed created_at
+00:06 +85: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatMessage toMap omits read_at when null
+00:06 +86: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatMessage toMap includes read_at when set
+00:06 +87: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatMessage copyWith creates modified copy, preserves rest
+00:06 +88: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatMessage copyWith with all nulls preserves original
+00:06 +89: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatMessage equality based on all fields
+00:06 +90: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatMessage inequality when any field differs
+00:06 +91: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatException empty → chat_error_empty
+00:06 +92: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatException too_long → chat_error_too_long
+00:06 +93: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatException not_friends → chat_error_not_friends
+00:06 +94: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatException invalid_participants → chat_error_generic
+00:06 +95: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatException send_failed → chat_error_generic
+00:06 +96: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatException unknown code → chat_error_generic fallback
+00:06 +97: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatException toString is readable
+00:06 +98: /home/claude/tipsterino/app/test/unit/chat_repository_test.dart: ChatException equality by code
+00:11 +99: /home/claude/tipsterino/app/test/unit/error_reporting_test.dart: being offline and expired links are not reported
+00:11 +100: /home/claude/tipsterino/app/test/unit/error_reporting_test.dart: other errors are reported without the user
+00:11 +101: /home/claude/tipsterino/app/test/unit/error_reporting_test.dart: nothing is started without an address
+00:12 +102: /home/claude/tipsterino/app/test/unit/verify_email_pending_provider_test.dart: VerifyEmailPendingState.copyWith keeps errorMessage when omitted
+00:12 +103: /home/claude/tipsterino/app/test/unit/verify_email_pending_provider_test.dart: VerifyEmailPendingState.copyWith allows explicit errorMessage reset to null
+00:12 +104: /home/claude/tipsterino/app/test/unit/verify_email_pending_provider_test.dart: VerifyEmailPendingState.copyWith updates errorMessage when a new message is provided
+00:12 +105: /home/claude/tipsterino/app/test/unit/user_events_provider_test.dart: not_configured guard keeps state offline
+00:12 +106: /home/claude/tipsterino/app/test/unit/user_events_provider_test.dart: loadInitial loads items and toggles hasMore
+00:12 +107: /home/claude/tipsterino/app/test/unit/user_events_provider_test.dart: refresh reloads page 0
+00:12 +108: /home/claude/tipsterino/app/test/unit/user_events_provider_test.dart: loadMore appends next page and stops when hasMore false
+00:12 +109: /home/claude/tipsterino/app/test/unit/user_events_provider_test.dart: loadMore guard stops fetching when no more pages
+00:12 +110: /home/claude/tipsterino/app/test/unit/user_events_provider_test.dart: markRead updates state once and remains idempotent
+00:12 +111: /home/claude/tipsterino/app/test/unit/user_events_provider_test.dart: error handling fetch failure sets errorMessage without mutating loading flag
+00:12 +112: /home/claude/tipsterino/app/test/unit/user_events_provider_test.dart: error handling loadMore failure leaves existing items and clears loadingMore
+00:12 +113: /home/claude/tipsterino/app/test/unit/user_events_provider_test.dart: error handling markRead failure keeps readAt null and surfaces error
+00:12 +114: /home/claude/tipsterino/app/test/widget/events_inbox_filter_test.dart: filter bar toggles events
+00:14 +115: /home/claude/tipsterino/app/test/widget/delete_account_test.dart: nothing happens without a password and a confirmation
+00:14 +116: /home/claude/tipsterino/app/test/widget/delete_account_test.dart: nothing happens without a password and a confirmation
+00:14 +117: /home/claude/tipsterino/app/test/widget/delete_account_test.dart: nothing happens without a password and a confirmation
+00:15 +118: /home/claude/tipsterino/app/test/widget/delete_account_test.dart: a refusal or an error keeps the user signed in
+00:15 +119: /home/claude/tipsterino/app/test/widget/auth_signup_wizard_step1_test.dart: Step 1 Next button enables after email+password rules
+00:15 +120: /home/claude/tipsterino/app/test/widget/auth_signup_wizard_step1_test.dart: Step 1 Next button enables after email+password rules
+00:16 +121: /home/claude/tipsterino/app/test/widget/profile_screens_test.dart: own profile: statistics and a new avatar
+00:18 +122: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_refresh_lock_test.dart: refresh controls disabled while markAllRead in progress
+00:19 +123: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_refresh_lock_test.dart: refresh controls disabled while markAllRead in progress
+00:19 +124: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_refresh_lock_test.dart: refresh controls disabled while markAllRead in progress
+00:19 +125: /home/claude/tipsterino/app/test/widget/profile_screens_test.dart: the button follows the relation
+00:19 +126: /home/claude/tipsterino/app/test/widget/profile_screens_test.dart: a blocked user becomes unavailable
+00:20 +127: /home/claude/tipsterino/app/test/widget/blocked_users_test.dart: a blocked user can be unblocked
+00:20 +128: /home/claude/tipsterino/app/test/widget/blocked_users_test.dart: a blocked user can be unblocked
+00:21 +129: /home/claude/tipsterino/app/test/widget/profile_screens_test.dart: language and theme apply at once and are remembered
+00:21 +130: /home/claude/tipsterino/app/test/widget/profile_screens_test.dart: a released app does not show developer texts
+00:22 +131: /home/claude/tipsterino/app/test/widget/events_inbox_route_test.dart: /events renders offline inbox content
+00:23 +132: /home/claude/tipsterino/app/test/widget/auth_signup_wizard_step3_test.dart: Step 3 submits only with consents and navigates
+00:24 +133: /home/claude/tipsterino/app/test/widget/home_screen_test.dart: shows who is signed in, the tickets and the next matches
+00:25 +134: /home/claude/tipsterino/app/test/widget/home_screen_test.dart: shows who is signed in, the tickets and the next matches
+00:25 +135: /home/claude/tipsterino/app/test/widget/home_screen_test.dart: shows who is signed in, the tickets and the next matches
+00:25 +136: /home/claude/tipsterino/app/test/widget/home_screen_test.dart: shows who is signed in, the tickets and the next matches
+00:26 +137: /home/claude/tipsterino/app/test/widget/home_screen_test.dart: empty blocks and old results are left out
+00:26 +138: /home/claude/tipsterino/app/test/widget/home_screen_test.dart: a failed block leaves the others usable
+00:26 +139: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_test.dart: mark all read honors current filter and shows snackbar
+00:26 +140: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_test.dart: mark all read honors current filter and shows snackbar
+00:28 +141: /home/claude/tipsterino/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:29 +142: /home/claude/tipsterino/app/test/widget/auth_verify_pending_resend_test.dart: Verify pending resend throttles and shows feedback
+00:30 +143: /home/claude/tipsterino/app/test/widget/auth_verify_pending_resend_test.dart: Auth callback route handles errors gracefully
+AuthCallbackHandler outcome: AuthCallbackOutcome.expired
+00:30 +144: /home/claude/tipsterino/app/test/widget/wallet_screens_test.dart: the balance on the home screen opens the transactions
+00:31 +145: /home/claude/tipsterino/app/test/widget/events_inbox_daily_bonus_test.dart: daily bonus events render localized copy and mark read flows
+00:32 +146: /home/claude/tipsterino/app/test/widget/events_inbox_daily_bonus_test.dart: daily bonus events render localized copy and mark read flows
+00:32 +147: /home/claude/tipsterino/app/test/widget/wallet_screens_test.dart: transactions: error, retry, empty state
+00:32 +148: /home/claude/tipsterino/app/test/widget/wallet_screens_test.dart: transactions: scrolling loads the older ones
+00:33 +149: /home/claude/tipsterino/app/test/widget/events_inbox_polling_refresh_test.dart: polling refresh triggers while visible and cancels on navigate away
+00:34 +150: /home/claude/tipsterino/app/test/widget/auth_signup_wizard_step2_test.dart: Step 2 enables Next only when nickname is available
+00:35 +151: /home/claude/tipsterino/app/test/widget/wide_window_test.dart: a narrow window has the menu at the bottom
+00:36 +152: /home/claude/tipsterino/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:37 +153: /home/claude/tipsterino/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:37 +154: /home/claude/tipsterino/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:37 +155: /home/claude/tipsterino/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:38 +156: /home/claude/tipsterino/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:38 +157: /home/claude/tipsterino/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:38 +158: /home/claude/tipsterino/app/test/widget/look_test.dart: light and dark mode follow the setting
+00:39 +159: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: success state surfaces continue CTA
+00:39 +160: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: success state surfaces continue CTA
+00:39 +161: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: success state surfaces continue CTA
+00:39 +162: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: success state surfaces continue CTA
+00:39 +163: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: success state surfaces continue CTA
+00:39 +164: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: success state surfaces continue CTA
+00:39 +165: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: success state surfaces continue CTA
+00:39 +166: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: success state surfaces continue CTA
+00:39 +167: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: success state surfaces continue CTA
+00:39 +168: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: success state surfaces continue CTA
+00:39 +169: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: success state surfaces continue CTA
+00:39 +170: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: success state surfaces continue CTA
+00:39 +171: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: success state surfaces continue CTA
+AuthCallbackHandler outcome: AuthCallbackOutcome.success
+00:40 +172: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: expired state shows login and resend actions
+AuthCallbackHandler outcome: AuthCallbackOutcome.expired
+00:40 +173: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: login opens the request, which waits before sending again
+00:41 +174: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: login opens the request, which waits before sending again
+00:41 +175: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: login opens the request, which waits before sending again
+00:41 +176: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: login opens the request, which waits before sending again
+00:41 +177: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: login opens the request, which waits before sending again
+00:41 +178: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: login opens the request, which waits before sending again
+00:41 +179: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: login opens the request, which waits before sending again
+00:41 +180: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: login opens the request, which waits before sending again
+00:42 +181: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: a failed request can be repeated at once
+00:42 +182: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: the link opens the form and a valid password is saved
+00:43 +183: /home/claude/tipsterino/app/test/widget/app_smoke_test.dart: Guest-first boot lands on Home with CTA
+00:43 +184: /home/claude/tipsterino/app/test/widget/app_smoke_test.dart: Guest-first boot lands on Home with CTA
+00:43 +185: /home/claude/tipsterino/app/test/widget/app_smoke_test.dart: Guest-first boot lands on Home with CTA
+00:43 +186: /home/claude/tipsterino/app/test/widget/app_smoke_test.dart: Guest-first boot lands on Home with CTA
+00:44 +187: /home/claude/tipsterino/app/test/widget/l10n_test.dart: AppLocalizations supports English and Hungarian labels
+00:44 +188: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: submits the slip, opens the ticket and empties the slip
+00:46 +189: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: submits the slip, opens the ticket and empties the slip
+00:47 +190: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: submits the slip, opens the ticket and empties the slip
+00:47 +191: /home/claude/tipsterino/app/test/widget/events_inbox_data_flow_test.dart: RefreshIndicator present and AppBar refresh triggers fetch again
+00:47 +192: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: the stake is checked against the limits and the balance
+00:48 +193: /home/claude/tipsterino/app/test/widget/events_inbox_data_flow_test.dart: Scrolling near end triggers loadMore (fetch page 20)
+00:48 +194: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: changed odds need approval before a ticket is created
+00:49 +195: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: changed odds need approval before a ticket is created
+00:49 +196: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: a closed match blocks the submission until it is removed
+00:50 +197: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: groups by day and league, then sorts by kickoff
+00:50 +198: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: groups by day and league, then sorts by kickoff
+00:51 +199: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: groups by day and league, then sorts by kickoff
+00:51 +199: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: a lost answer is asked again with the same request
+Submitting the ticket got no answer: Exception: offline
+Submitting the ticket got no answer: Exception: offline
+00:51 +200: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: a lost answer is asked again with the same request
+00:51 +201: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: one pick per match: replace, then remove
+00:51 +202: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: a guest builds a slip and is asked to sign in
+00:52 +203: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: a wide window has the slip beside the matches
+00:52 +204: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: signing in returns to the slip, other targets go home
+00:52 +205: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: the bar multiplies the odds of all picks
+00:52 +206: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: the ticket list: both tabs, details, paging
+00:52 +207: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: the ticket list: both tabs, details, paging
+00:53 +208: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: the ticket list: both tabs, details, paging
+00:53 +209: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: a match closes while the list is open
+00:53 +210: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: the ticket list: error, retry, empty state
+00:53 +211: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: a filter without matches can be cleared
+00:53 +212: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: an unknown ticket and a failed load are told apart
+00:53 +213: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: the league chip filters and is remembered
+00:53 +214: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: a stake among the movements opens its ticket
+00:53 +215: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: a failed load can be repeated
+00:53 +216: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: a failed pull-to-refresh shows the error
+00:54 +217: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: no matches at all
+00:54 +218: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest settings route redirects to login
+00:56 +219: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+00:56 +220: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+00:56 +221: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Auth bottom nav shows the same tabs, settings open from the profile
+00:56 +222: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest opens the matches tab without login
+00:57 +223: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest legacy routes redirect to shell tabs
+00:57 +224: /home/claude/tipsterino/app/test/widgets/friends_screen_test.dart: FriendsScreen renders with AppBar title
+00:57 +225: /home/claude/tipsterino/app/test/widgets/friends_screen_test.dart: FriendsScreen renders with AppBar title
+00:58 +226: /home/claude/tipsterino/app/test/widgets/friends_screen_test.dart: FriendsScreen renders with AppBar title
+00:58 +227: /home/claude/tipsterino/app/test/widgets/friends_screen_test.dart: FriendsScreen renders with AppBar title
+00:58 +228: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting someone who is not a friend cannot be written to
+00:59 +229: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting someone who is not a friend cannot be written to
+00:59 +230: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting someone who is not a friend cannot be written to
+00:59 +231: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting someone who is not a friend cannot be written to
+00:59 +232: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting someone who is not a friend cannot be written to
+01:00 +233: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting the friend can be blocked after a confirmation
+01:01 +234: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting the friend can be blocked after a confirmation
+01:01 +235: /home/claude/tipsterino/app/test/widgets/friend_search_result_item_test.dart: a request can be accepted, withdrawn or answered later
+01:01 +236: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting only a received message can be reported
+01:01 +237: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — rendering renders empty state when no messages
+01:02 +238: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — rendering shows send button
+01:02 +239: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — rendering input field is present
+01:02 +240: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — rendering calls markConversationAsRead on screen mount
+01:02 +241: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — multiple messages renders multiple messages from both participants
+01:02 +242: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction send button is disabled when input is empty
+01:03 +243: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction send button is enabled when input has text
+01:03 +244: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction tapping send calls repository.sendMessage
+01:03 +245: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction send button shows loading indicator while sending
+01:04 +246: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction shows error snackbar when sendMessage throws ChatException
+01:04 +247: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction locks the field when the friendship has ended
+01:04 +248: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction a failed message can be sent again
+01:04 +249: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction shows generic error snackbar on unknown exception
+01:05 +250: All tests passed!
+[DONE] app/ analyze + test OK

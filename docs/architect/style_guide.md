@@ -1,0 +1,85 @@
+# Tipsterino – Stílusszabály
+
+Az app kinézete két részből áll:
+
+* **Közös:** az elrendezés, az elemek és a viselkedésük. Minden kinézetben ugyanaz.
+* **Kinézetenként cserélhető:** a színek, a betűk, a sarkok és a rajzok.
+
+A felhasználó a beállításokban választ kinézetet, és külön azt, hogy világos vagy sötét legyen, vagy kövesse az eszközt. Az alapértelmezett a Matricás.
+
+| | Matricás (`stickers`) | Lelátó (`stands`) |
+| --- | --- | --- |
+| Hangulat | matricagyűjtés | esti meccs a lelátón |
+| Fő színek | sárga, kék, piros | petrol, korall, halványsárga |
+| Címek, gombok, számok | Baloo 2 | Barlow Condensed |
+| Szöveg | Nunito Sans | Barlow |
+| Sarkok (kártya / gomb) | 20 / 14 | 14 / 10 |
+| Csapat rajza | mez | sál |
+| Avatarok | állatok | szurkolók |
+
+A pontos értékek egyetlen helyen vannak: `app/lib/src/shared/theme/looks/`. Itt szándékosan nem ismételjük őket.
+
+## Színek
+
+Képernyőn nincs színkód, csak szerep. `final palette = AppSkin.of(context).palette;`
+
+| Szerep | Mire való |
+| --- | --- |
+| `ground`, `card`, `raised` | háttér, kártya, kártyából kiemelkedő felület |
+| `ink`, `muted` | szöveg, mellékes szöveg |
+| `line`, `cardBorder` | mező és gomb széle, elválasztó |
+| `primary` / `onPrimary` | a képernyő fő gombja és a kiválasztott odds |
+| `link` | koppintható szöveg, ikon, haladás. A `primary` szövegnek nem jó, mert a Lelátóban világos háttéren nem olvasható |
+| `accent` / `onAccent` | második felhívás, például a napi bónusz |
+| `hero` / `onHero` / `heroFigure` | képernyőnként legfeljebb egy kiemelt doboz és benne a nagy szám |
+| `tint` | a saját sor, a saját üzenet, a szelvénysáv |
+| `success`, `error` | nyert és elérhető, vesztett és hiba |
+| `bar`, `nav` | címsor és oldalsó menü, alsó menü |
+
+Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre a `look_test.dart` ellenőrzi. Szín egyedül nem hordoz jelentést, mindig van mellette szó.
+
+## Szöveg
+
+* `titleLarge`: blokk címe. `titleMedium`: csapat, szám a kártyán. `titleSmall`: kiemelt sor.
+* `bodyMedium`: alap (16). `bodySmall`: mellékes (14). Ennél kisebb szöveg csak menüben és mezőcímként van.
+* Egy oldal címe egyszer szerepel, a címsorban.
+
+## Elrendezés
+
+* Közök: 4, 8, 12, 16, 24.
+* Keskeny ablakban alul, 840 képponttól oldalt van a menü.
+* A főoldal és a meccsek legfeljebb 1240 széles, és egymás mellé teszi a blokkokat. Minden más oldal legfeljebb 760, az űrlapok 480.
+* Gomb közvetlenül az után jön, amire vonatkozik, nem az ablak alján. A legkisebb koppintható méret 48.
+* Széles ablakban a címsor a háttér színét kapja (`PlainAppBar`), hogy ne maradjon félbevágott sáv.
+
+## Elemek
+
+| Elem | Hol |
+| --- | --- |
+| `LookBanner`, `LookPanel` | a kinézet széles és álló képe, csak díszítés |
+| `TeamPicture`, `TeamPairPicture` | csapat rajza, mindig a neve mellett |
+| `ProfileAvatar`, `AvatarChoices` | avatar és a választó |
+| `CoinIcon` | TippCoin jele |
+| `HeroBox` | a kiemelt doboz |
+| `SectionTitle` | blokk címe, mellette hivatkozással |
+| `ProgressSegments` | haladás lépésenként |
+| `AuthPage` | belépés előtti oldalak kerete |
+
+Klubok címerét nem használjuk, csak a színeiket. Új klub egy sor a `team_colors.dart` fájlban; ami nincs benne, szürke rajzot kap.
+
+## Minta a ranglistára, a feladatokra és a kihívásokra
+
+* **Ranglista:** `RankingRow`, soronként helyezés, avatar, név, pont. A saját sor `isMe`, háttere `tint`. Ha a saját hely nem fér a listába, a sora a lista alatt külön is látszik.
+* **Feladat és kihívás:** `ChallengeCard`. Sorrend: fajta és határidő, mit kell tenni, haladás, jutalom.
+* A jutalom XP, nem TippCoin, és kihívásban nincs tét.
+* Egy képernyőn legfeljebb egy kártya `isFeatured`; ilyenkor nincs másik `HeroBox`.
+* Üres állapot: egy mondat arról, mi jelenik meg itt, és egy gomb a következő lépéshez.
+
+## Új kinézet hozzáadása
+
+1. `looks/<név>_look.dart`: egy `LookStyle` világos és sötét palettával, betűkkel, sarkokkal és a csapat rajzával.
+2. Egy sor az `AppLook` felsorolásban. A neve mentésre kerül, később ne nevezd át.
+3. Rajzok: `app/assets/looks/<név>/` alatt `banner.svg` (1200 × 300), `panel.svg` (720 × 900) és `avatars/` minden `ProfileAvatar.drawnKeys` kulcshoz. A mappák a `pubspec.yaml` fájlba is bekerülnek.
+4. Új betű: a `.ttf` és a licence az `app/fonts/` mappába, a család a `pubspec.yaml` fájlba. Külső szerverről nem tölthető.
+5. A kinézet és az avatarok neve magyarul és angolul: `look_labels.dart` és a két `.arb` fájl.
+6. A `look_test.dart` minden kinézetet végigellenőriz.
