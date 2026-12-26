@@ -2284,6 +2284,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fan in a purple cap'**
   String get avatar_fan_purple;
+
+  /// No description provided for @leaderboardTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaderboard'**
+  String get leaderboardTab;
+
+  /// No description provided for @leaderboard_week.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get leaderboard_week;
+
+  /// No description provided for @leaderboard_month.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get leaderboard_month;
+
+  /// No description provided for @leaderboard_all.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get leaderboard_all;
+
+  /// No description provided for @leaderboard_everyone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get leaderboard_everyone;
+
+  /// No description provided for @leaderboard_friends.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get leaderboard_friends;
+
+  /// No description provided for @leaderboard_rules.
+  ///
+  /// In en, this message translates to:
+  /// **'The net result of won and lost tickets counts, in TippCoins. A place needs at least {count} of them.'**
+  String leaderboard_rules(int count);
+
+  /// No description provided for @leaderboard_ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends: {time}.'**
+  String leaderboard_ends(String time);
+
+  /// No description provided for @leaderboard_tickets.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 ticket} other{{count} tickets}}'**
+  String leaderboard_tickets(int count);
+
+  /// No description provided for @leaderboard_hit_rate.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} hits'**
+  String leaderboard_hit_rate(String rate);
+
+  /// No description provided for @leaderboard_me.
+  ///
+  /// In en, this message translates to:
+  /// **'{nickname} (you)'**
+  String leaderboard_me(String nickname);
+
+  /// No description provided for @leaderboard_missing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more settled ticket} other{{count} more settled tickets}} needed for a place.'**
+  String leaderboard_missing(int count);
+
+  /// No description provided for @leaderboard_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has a place in this period yet. You could be the first!'**
+  String get leaderboard_empty;
+
+  /// No description provided for @leaderboard_no_friends.
+  ///
+  /// In en, this message translates to:
+  /// **'Add friends to see here who predicts better.'**
+  String get leaderboard_no_friends;
+
+  /// No description provided for @leaderboard_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The leaderboard could not be loaded.'**
+  String get leaderboard_load_error;
+
+  /// No description provided for @home_leaderboard.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get home_leaderboard;
+
+  /// No description provided for @home_leaderboard_all.
+  ///
+  /// In en, this message translates to:
+  /// **'Full list'**
+  String get home_leaderboard_all;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

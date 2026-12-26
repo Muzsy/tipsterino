@@ -104,6 +104,11 @@ class AppShell extends StatelessWidget {
     ),
     _ShellTab(path: '/bets', icon: Icons.receipt_long, label: loc.betsTab),
     _ShellTab(
+      path: '/leaderboard',
+      icon: Icons.emoji_events,
+      label: loc.leaderboardTab,
+    ),
+    _ShellTab(
       path: '/profile',
       subPaths: ['/settings', '/events', '/transactions'],
       icon: Icons.person,

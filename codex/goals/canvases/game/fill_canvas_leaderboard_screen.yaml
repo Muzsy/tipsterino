@@ -1,0 +1,38 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/leaderboard_screen.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/app/router/app_router.dart"
+      - "app/lib/src/app/router/app_shell.dart"
+      - "app/lib/src/features/home/presentation/screens/home_screen.dart"
+      - "app/lib/src/features/leaderboard/data/leaderboard_repository.dart"
+      - "app/lib/src/features/leaderboard/domain/leaderboard.dart"
+      - "app/lib/src/features/leaderboard/presentation/screens/leaderboard_screen.dart"
+      - "app/lib/src/features/leaderboard/presentation/state/leaderboard_providers.dart"
+      - "app/lib/src/features/leaderboard/presentation/widgets/leaderboard_row.dart"
+      - "app/lib/src/features/leaderboard/presentation/widgets/weekly_leaderboard_block.dart"
+      - "app/lib/src/shared/widgets/ranking_row.dart"
+      - "app/test/support/fake_leaderboard_repository.dart"
+      - "app/test/widget/guest_routing_shells_test.dart"
+      - "app/test/widget/leaderboard_test.dart"
+
+  - name: "Ellenőrzés és riport"
+    description: >
+      Futtasd a verify.sh szkriptet, és töltsd ki a riportot.
+    outputs:
+      - "codex/codex_checklist/game/leaderboard_screen.md"
+      - "codex/goals/canvases/game/fill_canvas_leaderboard_screen.yaml"
+      - "codex/reports/game/leaderboard_screen.md"
+      - "codex/reports/game/leaderboard_screen.verify.log"

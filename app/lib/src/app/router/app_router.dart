@@ -19,6 +19,7 @@ import 'package:tipsterino/src/features/bets/presentation/screens/ticket_screen.
 import 'package:tipsterino/src/features/forum/presentation/screens/forum_screen.dart';
 import 'package:tipsterino/src/features/guest_info/presentation/screens/guest_info_screen.dart';
 import 'package:tipsterino/src/features/home/presentation/screens/home_screen.dart';
+import 'package:tipsterino/src/features/leaderboard/presentation/screens/leaderboard_screen.dart';
 import 'package:tipsterino/src/features/matches/presentation/screens/matches_screen.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/profile_screen.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/user_profile_screen.dart';
@@ -120,11 +121,6 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
         name: 'ticketsRedirect',
         redirect: (context, state) => '/bets',
       ),
-      GoRoute(
-        path: '/leaderboard',
-        name: 'leaderboardRedirect',
-        redirect: (context, state) => '/home',
-      ),
       // Chat — 1:1 direct messaging (auth-gated via global redirect).
       // Not in the guest allowlist, so unauthenticated users are redirected to /auth/login.
       GoRoute(
@@ -182,6 +178,11 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
                     TicketScreen(ticketId: state.pathParameters['ticketId']!),
               ),
             ],
+          ),
+          GoRoute(
+            path: '/leaderboard',
+            name: 'leaderboard',
+            builder: (context, state) => const LeaderboardScreen(),
           ),
           GoRoute(
             path: '/forum',

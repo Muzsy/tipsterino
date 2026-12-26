@@ -9,20 +9,26 @@ class RankingRow extends StatelessWidget {
     required this.place,
     required this.avatar,
     required this.name,
+    this.detail,
     required this.score,
     this.isMe = false,
     this.onTap,
   });
 
-  final int place;
+  /// Null for a user without a place yet.
+  final int? place;
   final Widget avatar;
   final String name;
+
+  /// Small text below the name.
+  final String? detail;
   final String score;
   final bool isMe;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
+    final detail = this.detail;
     final skin = AppSkin.of(context);
     final textTheme = Theme.of(context).textTheme;
     return Material(
@@ -38,14 +44,25 @@ class RankingRow extends StatelessWidget {
             children: [
               ConstrainedBox(
                 constraints: const BoxConstraints(minWidth: 28),
-                child: Text('$place', style: textTheme.titleMedium),
+                child: Text(
+                  place?.toString() ?? '–',
+                  style: textTheme.titleMedium,
+                ),
               ),
               avatar,
               Expanded(
-                child: Text(
-                  name,
-                  overflow: TextOverflow.ellipsis,
-                  style: isMe ? textTheme.titleSmall : textTheme.bodyMedium,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: isMe ? textTheme.titleSmall : textTheme.bodyMedium,
+                    ),
+                    if (detail != null)
+                      Text(detail, style: textTheme.bodySmall),
+                  ],
                 ),
               ),
               Text(score, style: textTheme.titleMedium),

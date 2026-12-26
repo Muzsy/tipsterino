@@ -1,0 +1,21 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'package:tipsterino/src/core/clients/supabase_provider.dart';
+import 'package:tipsterino/src/features/auth/auth.dart';
+
+import '../../data/leaderboard_repository.dart';
+import '../../domain/leaderboard.dart';
+
+/// Null when Supabase is not configured. Guests can read it too.
+final leaderboardRepositoryProvider = Provider<LeaderboardRepository?>((ref) {
+  final client = ref.watch(supabaseConfigProvider).client;
+  return client == null ? null : SupabaseLeaderboardRepository(client);
+});
+
+/// Null when Supabase is not configured.
+final leaderboardProvider = FutureProvider.autoDispose
+    .family<Leaderboard?, LeaderboardQuery>((ref, query) async {
+      // Another user has another own row and other friends.
+      ref.watch(currentUserIdProvider);
+      return ref.watch(leaderboardRepositoryProvider)?.fetch(query);
+    });

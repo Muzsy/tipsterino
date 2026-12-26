@@ -9,6 +9,8 @@ import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/bets/domain/ticket.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/ticket_card.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
+import 'package:tipsterino/src/features/leaderboard/presentation/widgets/weekly_leaderboard_block.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_rows.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
@@ -43,6 +45,7 @@ class HomeScreen extends ConsumerWidget {
         const DailyBonusTile(),
       const _OpenTickets(),
       const _LastResult(),
+      const WeeklyLeaderboardBlock(),
     ];
 
     return Scaffold(
@@ -57,7 +60,8 @@ class HomeScreen extends ConsumerWidget {
             ..invalidate(walletBalanceProvider)
             ..invalidate(unreadEventCountProvider)
             ..invalidate(homeOpenTicketsProvider)
-            ..invalidate(homeLastSettledProvider);
+            ..invalidate(homeLastSettledProvider)
+            ..invalidate(leaderboardProvider);
           // A failed block shows its own error.
           await ref
               .refresh(upcomingMatchesProvider.future)
