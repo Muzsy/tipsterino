@@ -1,9 +1,9 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Address in the reset email. It must be on the redirect list of the Supabase
-/// project, and it must match the intent filter in AndroidManifest.xml.
-const passwordResetRedirectUri =
-    'io.tipsterino://auth-callback/auth/callback/reset';
+import 'package:tipsterino/src/core/navigation/auth_redirect.dart';
+
+/// Address in the reset email.
+String get passwordResetRedirectUri => authRedirectUri('/auth/callback/reset');
 
 enum PasswordResetFailure {
   /// The link expired, was used already or was requested on another device.

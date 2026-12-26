@@ -24,6 +24,8 @@ Future<void> startErrorReporting() async {
         ..environment = _environment
         // Log lines can hold personal data.
         ..enablePrintBreadcrumbs = false
+        // In a browser this would load a script from the servers of Sentry.
+        ..autoInitializeNativeSdk = !kIsWeb
         ..beforeSend = (event, hint) => prepareErrorEvent(event);
     });
   } catch (error) {

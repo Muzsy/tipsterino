@@ -389,7 +389,7 @@ void main() {
       expect(sendButton, findsOneWidget);
 
       // The button should be disabled (onPressed: null) when text is empty
-      final iconButton = tester.widget<IconButton>(find.byType(IconButton));
+      final iconButton = tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.send));
       expect(iconButton.onPressed, isNull);
     });
 
@@ -411,7 +411,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Now the button should be enabled
-      final iconButton = tester.widget<IconButton>(find.byType(IconButton));
+      final iconButton = tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.send));
       expect(iconButton.onPressed, isNotNull);
     });
 

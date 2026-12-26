@@ -37,6 +37,7 @@ legacy/
 app/.env
 .env.local
 app/.env.local
+app/.env.production
 
 # Supabase CLI helyi állapot (migrációk commitolhatóak, de a CLI cache és állapot nem)
 supabase/.temp/

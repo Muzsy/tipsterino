@@ -1,13 +1,12 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
+import 'package:tipsterino/src/core/navigation/auth_redirect.dart';
 
 import '../../domain/password_policy.dart';
 
-const _authCallbackRedirectUri = 'io.tipsterino://auth-callback/auth/callback';
 
 enum NicknameAvailabilityStatus {
   idle,
@@ -283,7 +282,6 @@ final signupSubmitterProvider = Provider<SignupSubmitter>((ref) {
     required String nickname,
     required String avatarKey,
   }) async {
-    final redirectUrl = kIsWeb ? null : _authCallbackRedirectUri;
     await client.auth.signUp(
       email: email,
       password: password,
@@ -293,7 +291,7 @@ final signupSubmitterProvider = Provider<SignupSubmitter>((ref) {
         'avatar_key': avatarKey,
         'consents': ['adult', 'terms', 'privacy'],
       },
-      emailRedirectTo: redirectUrl,
+      emailRedirectTo: authRedirectUri('/auth/callback'),
     );
   };
 });

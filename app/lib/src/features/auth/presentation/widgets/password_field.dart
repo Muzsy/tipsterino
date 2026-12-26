@@ -11,6 +11,7 @@ class PasswordField extends StatefulWidget {
     this.isNew = false,
     this.errorText,
     this.onChanged,
+    this.onSubmitted,
     this.validator,
   });
 
@@ -22,6 +23,9 @@ class PasswordField extends StatefulWidget {
   final bool isNew;
   final String? errorText;
   final ValueChanged<String>? onChanged;
+
+  /// Runs on the Enter key.
+  final VoidCallback? onSubmitted;
   final FormFieldValidator<String>? validator;
 
   @override
@@ -51,6 +55,7 @@ class _PasswordFieldState extends State<PasswordField> {
         widget.isNew ? AutofillHints.newPassword : AutofillHints.password,
       ],
       onChanged: widget.onChanged,
+      onFieldSubmitted: (_) => widget.onSubmitted?.call(),
       validator: widget.validator,
     );
   }

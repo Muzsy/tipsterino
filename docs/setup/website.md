@@ -2,7 +2,7 @@
 
 | Oldal | Forrás | Cím |
 | --- | --- | --- |
-| Kezdőlap, impresszum | `site/pages/index.html` | `/` |
+| Impresszum | `site/pages/impresszum.html` | `/impresszum/` |
 | ÁSZF | `site/pages/aszf.html` | `/aszf/` |
 | Adatkezelési tájékoztató | `site/pages/adatkezeles.html` | `/adatkezeles/` |
 | Fióktörlés | `site/pages/fioktorles.html` | `/fioktorles/` |
@@ -23,7 +23,7 @@ A repó nyilvános, ezért az üzemeltető neve, címe és e-mail-címe nincs be
 ./scripts/build_site.py --preview   # build/site-preview, a hiányzó adat kiemelve
 ./scripts/build_site.py             # build/site, hiányzó adatnál hibával leáll
 ```
-A `build/site` tartalmát a VPS webszerverének kell kiszolgálnia, a domain gyökeréből. A címeknek HTTPS-en, bejelentkezés nélkül kell megnyílniuk.
+A gyökérben (`/`) a böngészős alkalmazás fut. A kettőt együtt a `./scripts/build_web.sh` készíti el, a feltöltés leírása: `docs/setup/web_release.md`. A címeknek HTTPS-en, bejelentkezés nélkül kell megnyílniuk.
 
 ## Amit a szövegek ígérnek
 Ha ezek közül valami változik, a szöveget is módosítani kell:

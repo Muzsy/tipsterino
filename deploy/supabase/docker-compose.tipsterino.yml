@@ -23,3 +23,13 @@ services:
     ports: !override
       - 127.0.0.1:${POSTGRES_PORT}:5432
       - 127.0.0.1:${POOLER_PROXY_PORT_TRANSACTION}:6543
+
+  # Needs the official "caddy" file too (sh run.sh config add caddy). It also
+  # serves tipsterino.hu, because only one program can use ports 80 and 443.
+  caddy:
+    volumes: !override
+      - ./volumes/proxy/caddy:/etc/caddy/supabase:ro
+      - ./tipsterino.Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./www:/srv/www:ro
+      - caddy_data:/data
+      - caddy_config:/config

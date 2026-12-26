@@ -101,7 +101,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get auth_forgot_password_sent => 'Ha van fiók ezzel a címmel, elküldtük a linket. Ezen a telefonon nyisd meg, mert máshol nem működik.';
+  String get auth_forgot_password_sent => 'Ha van fiók ezzel a címmel, elküldtük a linket. Ugyanitt nyisd meg, ezen az eszközön, mert máshol nem működik.';
 
   @override
   String get auth_reset_password_title => 'Új jelszó';
@@ -125,7 +125,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_reset_password_weak => 'Ez a jelszó túl gyenge. Válassz másikat.';
 
   @override
-  String get auth_reset_password_link_expired => 'A link lejárt, vagy már felhasználták. Az is lehet, hogy másik telefonon kérted.';
+  String get auth_reset_password_link_expired => 'A link lejárt, vagy már felhasználták. Az is lehet, hogy másik eszközön vagy böngészőben kérted.';
 
   @override
   String get auth_reset_password_request_new => 'Új link kérése';
@@ -149,13 +149,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settings_language => 'Nyelv';
 
   @override
-  String get settings_language_system => 'A telefon nyelve';
+  String get settings_language_system => 'Az eszköz nyelve';
 
   @override
   String get settings_theme => 'Megjelenés';
 
   @override
-  String get settings_theme_system => 'A telefon beállítása';
+  String get settings_theme_system => 'Az eszköz beállítása';
 
   @override
   String get settings_theme_light => 'Világos';
@@ -337,6 +337,9 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get auth_callback_success => 'Hitelesítés sikeres';
+
+  @override
+  String get auth_callback_sign_in_needed => 'Az e-mail-címedet megerősítettük. Már be tudsz lépni.';
 
   @override
   String get auth_callback_continue => 'Folytatás';
@@ -688,6 +691,9 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get home_guest_intro => 'Tippelj valódi meccsekre TippCoinnal, valódi pénz nélkül. Regisztrálj, és kezdd bónusszal.';
+
+  @override
+  String get home_imprint => 'Impresszum';
 
   @override
   String get home_open_tickets => 'Nyitott szelvények';

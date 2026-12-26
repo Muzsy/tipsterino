@@ -1,0 +1,56 @@
+# The websites on top of the official Caddyfile of the Supabase stack, which
+# serves api.tipsterino.hu. Setup: docs/setup/web_release.md
+import /etc/caddy/supabase/Caddyfile
+
+tipsterino.hu {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		# The links in the emails carry a one-time code in the address.
+		Referrer-Policy no-referrer
+		Content-Security-Policy "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://{$PROXY_DOMAIN} wss://{$PROXY_DOMAIN} https://*.ingest.de.sentry.io; manifest-src 'self'; worker-src 'self' blob:; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+		-server
+	}
+
+	# Rare letters and emoji of the app. The request goes on without anything
+	# that identifies the visitor.
+	handle_path /fallback-fonts/* {
+		rewrite * /s{uri}
+		reverse_proxy https://fonts.gstatic.com {
+			header_up Host {upstream_hostport}
+			header_up -X-Forwarded-For
+			header_up -X-Forwarded-Host
+			header_up -X-Forwarded-Proto
+			header_up -Cookie
+			header_up -Referer
+			header_up -Origin
+			header_up -User-Agent
+			header_up -Accept-Language
+			# These would make the browser send reports to Google.
+			header_down -Report-To
+			header_down -Content-Security-Policy-Report-Only
+			header_down -Cross-Origin-Opener-Policy
+		}
+	}
+
+	handle {
+		root * /srv/www
+		# File names stay the same in every release, so the browser has to ask
+		# whether they have changed.
+		header Cache-Control no-cache
+
+		# Addresses inside the app are not files. A missing file is an error.
+		@screen {
+			not file {path} {path}/index.html
+			not path_regexp \.\w+$
+		}
+		rewrite @screen /index.html
+		file_server
+	}
+}
+
+www.tipsterino.hu, tipsterino.com, www.tipsterino.com {
+	redir https://tipsterino.hu{uri} permanent
+}

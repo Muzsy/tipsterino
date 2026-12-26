@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
+import 'package:tipsterino/src/core/navigation/auth_redirect.dart';
 
 class VerifyEmailPendingState {
   static const Object _undefined = Object();
@@ -51,7 +52,11 @@ final verifyEmailPendingResenderProvider = Provider<VerifyEmailResender>((ref) {
   }
   final client = config.client!;
   return ({required String email}) async {
-    await client.auth.resend(type: OtpType.signup, email: email);
+    await client.auth.resend(
+      type: OtpType.signup,
+      email: email,
+      emailRedirectTo: authRedirectUri('/auth/callback'),
+    );
   };
 });
 
