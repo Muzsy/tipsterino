@@ -74,6 +74,8 @@
    Team coverage:
    - `supabase/sql_checks/teams_checks.sql`
      (off by default, one team per user, the captain's rights, removed and blocked users stay out, succession, deleted accounts).
+   - `supabase/sql_checks/team_matches_checks.sql`
+     (opening times, pairing, no answer gives away the other tips before the kickoff, averages, teams without a pair, changing teams, XP once).
    Friends and chat permission coverage:
    - `supabase/sql_checks/friends_chat_permissions_checks.sql`
      (every forbidden `friends`/`messages` operation must fail, realtime publication must contain both tables).

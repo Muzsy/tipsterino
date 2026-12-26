@@ -9,7 +9,7 @@ steps:
     description: >
       A canvas szerint.
     outputs:
-      - "supabase/migrations/20261227101000_match_feed.sql"
+      - "supabase/migrations/20261227115000_match_feed.sql"
       - "supabase/sql_checks/match_feed_checks.sql"
       - "docs/core_logic/match_feed.md"
       - "docs/data_model/app_settings_table_doc.md"

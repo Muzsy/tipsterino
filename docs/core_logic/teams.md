@@ -13,6 +13,9 @@ A csapatok alapból rejtve vannak. Bekapcsolás a kezelőfelületen: `app_settin
 | `join_team(kód)` | bejelentkezett | `joined`, `member`, `in_team`, `full`, `invalid` vagy `rate_limited` |
 | `leave_team()` | tag | kilépés |
 | `get_team_invite_code()` | tag | a saját csapatkódja |
+| `get_team_match(forduló)` | bejelentkezett | a csapat heti meccse, forduló nélkül a legutóbbi; ha nincs, `null` |
+| `submit_team_tips(forduló, tippek)` | tag | `saved`, vagy `rejected`: `not_found`, `closed`, `next_round` |
+| `list_team_matches(darab, előtte)` | bejelentkezett | a csapat lezárt meccsei, a legújabb elöl |
 | `rename_team(név)`, `remove_team_member(tagság)`, `hand_over_team(tagság)`, `reset_team_invites()` | kapitány | `false`, ha nem lehet |
 
 ## Szabályok
@@ -20,12 +23,23 @@ A csapatok alapból rejtve vannak. Bekapcsolás a kezelőfelületen: `app_settin
 - **Tagság:** a `team_members` egy sora egy ott töltött időszak. Kilépéskor megmarad, így a korábbi hetek eredménye nem változik.
 - **Meghívó:** minden tagnak saját kódja van, a link oldala ezért tudja, ki hív. Kilépéskor a kód megszűnik. A `reset_team_invites()` minden linket érvénytelenít.
 - **Eltávolított tag** csak a kapitány linkjével térhet vissza.
-- **Kapitány:** az alapító. Ha kilép vagy törli a fiókját, a legutóbb aktív tag követi. Ha `team_idle_days` napja tétlen, naponta egyszer ugyanígy cserélődik, de csak aktív tagra.
-- **Tétlenség:** az utolsó szelvény, bónusz, kihívás és csatlakozás számít (`last_active_at()`). A tétlen tag „pihen”, senkit nem dob ki a rendszer.
+- **Kapitány:** az alapító. Ha kilép vagy törli a fiókját, az az aktív tag követi, aki az utolsó négy fordulóban a legtöbbször tippelt, egyenlőségnél a legutóbb aktív. Ha `team_idle_days` napja tétlen, naponta egyszer ugyanígy cserélődik, de csak aktív tagra.
+- **Tétlenség:** az utolsó szelvény, bónusz, kihívás, csapattipp és csatlakozás számít (`last_active_at()`). A tétlen tag „pihen”, senkit nem dob ki a rendszer.
 - **Üres csapat** bezárul, és a neve törlődik.
 - **Tiltás:** akit a csapat bármelyik tagja letiltott, vagy aki letiltotta valamelyiküket, annak a link érvénytelen. Csapaton belüli tiltásnál a másik név és azonosító nélkül látszik. A műveletek ezért a tagság azonosítóját kérik.
 - **Regisztráció** csapatkóddal: a megerősítés után a felhasználó a csapatba kerül, barátkérés nem készül.
 - **Értesítés** (`team`): `captain`, ha valaki kapitány lett, `removed`, ha eltávolították.
 
+## Heti csapatmeccs
+- **Indulás:** kedd 10 órától, amint van öt meccs péntek és vasárnap között (`team_round_matches`). Péntektől három is elég (`team_round_min_matches`), mert a meccsforrás csak a közeli napokat ismerheti. Bajnokságonként a legnyitottabb meccs kerül be először. Az oddsok az induláskor rögzülnek.
+- **Tippelés:** mindenki minden meccsre, tét nélkül, az első meccs zárásáig módosítható. Hogy ki tippelt, a csapat látja; hogy mit, csak a kezdés után. Az ellenfélnek csak a pontja látszik.
+- **Pont:** egy találat az oddsát éri. A csapat eredménye a tippelők átlaga, de legalább hárommal osztva (`team_min_tippers`), így egy-két ember nem nyerhet a többiek helyett. Aki nem tippel, nem ront az átlagon.
+- **Párosítás:** a legalább háromfős, nem pihenő csapatok közül az, amelyikkel a legrégebben játszott, azon belül a hasonló létszámú.
+- **Pár nélkül** (`field`) az ellenfél a többi csapat összes tippelőjének átlaga. Ha ők háromnál kevesebben vannak, a mindig esélyesre tippelő sor (`favourites`).
+- **Később alapított vagy visszatérő csapat** pár nélkül játszik, ha a tippelés még nyitva van.
+- **Csapatváltás:** aki az indulás óta más csapatban is volt, a következő fordulótól tippelhet. A leadott tipp a régi csapaté marad.
+- **Lezárás:** ha minden meccs eldőlt, a halasztás szabálya a szelvényével azonos. Törölt meccs senkinek nem ad pontot. Ha egyik oldalon sem tippelt senki, a meccs törlődik.
+- **Jutalom:** a győztes csapat tippelői XP-t kapnak (`team_win_xp`). TippCoin nem mozog.
+
 ## Ellenőrzés
-`supabase/sql_checks/teams_checks.sql`
+`supabase/sql_checks/teams_checks.sql`, `supabase/sql_checks/team_matches_checks.sql`
