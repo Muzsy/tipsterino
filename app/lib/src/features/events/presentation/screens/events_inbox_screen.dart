@@ -361,13 +361,20 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
   }
 
   VoidCallback? _onTap(UserEvent event, UserEventsNotifier notifier) {
-    final ticketId = event.ticketId;
-    if (ticketId == null) {
+    final (route, parameters) = switch (event) {
+      UserEvent(:final ticketId?) => ('ticket', {'ticketId': ticketId}),
+      UserEvent(:final challengeId?) => (
+        'challenge',
+        {'challengeId': challengeId},
+      ),
+      _ => (null, const <String, String>{}),
+    };
+    if (route == null) {
       return event.isUnread ? () => notifier.markRead(event) : null;
     }
     return () {
       if (event.isUnread) notifier.markRead(event);
-      context.pushNamed('ticket', pathParameters: {'ticketId': ticketId});
+      context.pushNamed(route, pathParameters: parameters);
     };
   }
 

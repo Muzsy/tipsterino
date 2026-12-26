@@ -238,5 +238,43 @@ void main() {
     expect(find.text('Challenge'), findsNWidgets(2));
     expect(find.text('A friend challenged you.'), findsOneWidget);
     expect(find.text('You won! +30 XP'), findsOneWidget);
+
+    final router = GoRouter(
+      initialLocation: '/events',
+      routes: [
+        GoRoute(
+          path: '/events',
+          builder: (context, state) => const EventsInboxScreen(),
+        ),
+        GoRoute(
+          path: '/challenges/:challengeId',
+          name: 'challenge',
+          builder: (context, state) =>
+              Text('opened ${state.pathParameters['challengeId']}'),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      ProviderScope(
+        key: UniqueKey(),
+        overrides: [
+          userEventsRepositoryProvider.overrideWithValue(repo),
+          supabaseConfigProvider.overrideWithValue(
+            const SupabaseConfiguration(isConfigured: true),
+          ),
+        ],
+        child: MaterialApp.router(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('A friend challenged you.'));
+    await tester.pumpAndSettle();
+    expect(find.text('opened challenge-1'), findsOneWidget);
   });
 }

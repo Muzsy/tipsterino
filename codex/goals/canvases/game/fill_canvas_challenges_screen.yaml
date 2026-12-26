@@ -1,0 +1,28 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/challenges_screen.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/features/leaderboard/presentation/screens/leaderboard_screen.dart"
+      - "app/lib/src/features/leaderboard/presentation/state/leaderboard_providers.dart"
+      - "app/test/widget/leaderboard_test.dart"
+
+  - name: "Ellenőrzés és riport"
+    description: >
+      Futtasd a verify.sh szkriptet, és töltsd ki a riportot.
+    outputs:
+      - "codex/codex_checklist/game/challenges_screen.md"
+      - "codex/goals/canvases/game/fill_canvas_challenges_screen.yaml"
+      - "codex/reports/game/challenges_screen.md"
+      - "codex/reports/game/challenges_screen.verify.log"

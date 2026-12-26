@@ -1358,4 +1358,196 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get challenges_title => 'Challenges';
+
+  @override
+  String get challenges_one => 'Challenge';
+
+  @override
+  String get challenges_new => 'New challenge';
+
+  @override
+  String get challenges_start => 'Challenge';
+
+  @override
+  String get challenges_open => 'Open';
+
+  @override
+  String get challenges_closed => 'Closed';
+
+  @override
+  String get challenges_empty_open => 'You have no open challenges. Challenge a friend!';
+
+  @override
+  String get challenges_empty_closed => 'You have no closed challenges yet.';
+
+  @override
+  String get challenges_load_error => 'The challenges could not be loaded.';
+
+  @override
+  String get challenges_not_found => 'This challenge is no longer available.';
+
+  @override
+  String get challenges_pick_friend => 'Who do you challenge?';
+
+  @override
+  String get challenges_no_friends => 'You need a friend to challenge first.';
+
+  @override
+  String get challenges_find_friends => 'Find friends';
+
+  @override
+  String challenges_versus(String name) {
+    return 'You and $name';
+  }
+
+  @override
+  String get challenges_you => 'You';
+
+  @override
+  String challenges_choose(int min, int max, String name) {
+    return 'Pick $min–$max matches and tip on them. $name will tip on the same ones.';
+  }
+
+  @override
+  String challenges_choose_any(String name) {
+    return 'Pick matches and tip on them. $name will tip on the same ones.';
+  }
+
+  @override
+  String challenges_chosen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count matches chosen',
+      one: '1 match chosen',
+      zero: 'No match chosen yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get challenges_send => 'Send challenge';
+
+  @override
+  String challenges_max(int max) {
+    return 'A challenge can have at most $max matches.';
+  }
+
+  @override
+  String get challenges_accept => 'Accept';
+
+  @override
+  String get challenges_accept_hint => 'Tip on every match to accept.';
+
+  @override
+  String get challenges_decline => 'Decline';
+
+  @override
+  String challenges_decline_question(String name) {
+    return 'Decline the challenge of $name? This cannot be undone.';
+  }
+
+  @override
+  String get challenges_save => 'Save tips';
+
+  @override
+  String get challenges_saved => 'Your tips are saved.';
+
+  @override
+  String challenges_deadline(String time) {
+    return 'Until $time';
+  }
+
+  @override
+  String challenges_status_invited_me(String name) {
+    return '$name challenged you. Your turn to tip!';
+  }
+
+  @override
+  String challenges_status_invited(String name) {
+    return 'Waiting for $name';
+  }
+
+  @override
+  String get challenges_status_ready => 'You have both tipped';
+
+  @override
+  String get challenges_status_running => 'In progress';
+
+  @override
+  String get challenges_status_won => 'You won!';
+
+  @override
+  String challenges_status_lost(String name) {
+    return '$name won';
+  }
+
+  @override
+  String get challenges_status_draw => 'Draw';
+
+  @override
+  String get challenges_status_declined => 'Declined';
+
+  @override
+  String get challenges_status_expired => 'Not answered in time';
+
+  @override
+  String challenges_score(String mine, String theirs) {
+    return '$mine – $theirs';
+  }
+
+  @override
+  String challenges_points(String outcome, String points) {
+    return '$outcome, $points points';
+  }
+
+  @override
+  String get challenges_hidden => 'Hidden until kickoff';
+
+  @override
+  String get challenges_no_tip => 'No tip';
+
+  @override
+  String challenges_record(int won, int draw, int lost) {
+    return 'Against each other: $won won, $draw drawn, $lost lost';
+  }
+
+  @override
+  String get challenges_rules => 'Every hit is worth its odds in points. The one with more points wins. No TippCoins are at stake.';
+
+  @override
+  String challenges_rules_xp(int xp) {
+    return 'The winner gets $xp XP.';
+  }
+
+  @override
+  String challenges_error_count(int min, int max) {
+    return 'Pick $min–$max matches.';
+  }
+
+  @override
+  String get challenges_error_not_friends => 'You can only challenge your friends.';
+
+  @override
+  String challenges_error_limit(int limit) {
+    return 'You can start at most $limit challenges a day.';
+  }
+
+  @override
+  String get challenges_error_unavailable => 'One of the matches is no longer open. Pick another one.';
+
+  @override
+  String get challenges_error_over => 'This challenge is over, tips are closed.';
+
+  @override
+  String get challenges_error_generic => 'It did not work. Try again.';
+
+  @override
+  String get challenges_friend => 'Your friend';
+
+  @override
+  String get leaderboard_guest_notice => 'Sign in to see the leaderboard.';
 }

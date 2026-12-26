@@ -28,10 +28,20 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
     final loc = AppLocalizations.of(context)!;
     final isSignedIn =
         ref.watch(authNotifierProvider).status == AuthStatus.authenticated;
-    final LeaderboardQuery query = (
-      period: _period,
-      scope: isSignedIn ? _scope : LeaderboardScope.everyone,
-    );
+    if (!isSignedIn) {
+      return Scaffold(
+        appBar: AppBar(title: Text(loc.leaderboardTab)),
+        body: MessageView(
+          text: loc.leaderboard_guest_notice,
+          actionLabel: loc.logInButton,
+          onAction: () => context.goNamed(
+            'login',
+            queryParameters: {'from': '/leaderboard'},
+          ),
+        ),
+      );
+    }
+    final LeaderboardQuery query = (period: _period, scope: _scope);
     final state = ref.watch(leaderboardProvider(query));
     final leaderboard = state.valueOrNull;
 
@@ -60,21 +70,20 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
                   onSelectionChanged: (selection) =>
                       setState(() => _period = selection.single),
                 ),
-                if (isSignedIn)
-                  Wrap(
-                    spacing: 8,
-                    children: [
-                      for (final (scope, label) in [
-                        (LeaderboardScope.everyone, loc.leaderboard_everyone),
-                        (LeaderboardScope.friends, loc.leaderboard_friends),
-                      ])
-                        ChoiceChip(
-                          label: Text(label),
-                          selected: _scope == scope,
-                          onSelected: (_) => setState(() => _scope = scope),
-                        ),
-                    ],
-                  ),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final (scope, label) in [
+                      (LeaderboardScope.everyone, loc.leaderboard_everyone),
+                      (LeaderboardScope.friends, loc.leaderboard_friends),
+                    ])
+                      ChoiceChip(
+                        label: Text(label),
+                        selected: _scope == scope,
+                        onSelected: (_) => setState(() => _scope = scope),
+                      ),
+                  ],
+                ),
               ],
             ),
           ),

@@ -33,6 +33,12 @@ class UserEvent {
     return isTicketSettled && id is String ? id : null;
   }
 
+  /// The challenge this event is about.
+  String? get challengeId {
+    final id = payload?['challenge_id'];
+    return type == 'challenge' && id is String ? id : null;
+  }
+
   /// The title of the completed task, stored with the event in both languages.
   String? taskTitle(String languageCode) {
     if (type != 'task_completed') return null;

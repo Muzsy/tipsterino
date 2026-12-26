@@ -1,0 +1,59 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
+import 'package:tipsterino/src/shared/widgets/home_button.dart';
+
+/// First step of a new challenge: which friend.
+class ChallengeFriendScreen extends ConsumerWidget {
+  const ChallengeFriendScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
+    return Scaffold(
+      appBar: AppBar(
+        leading: homeButtonWithoutBack(context),
+        title: Text(loc.challenges_pick_friend),
+      ),
+      body: ref
+          .watch(acceptedFriendsProvider)
+          .when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (_, _) => MessageView(
+              text: loc.challenges_error_generic,
+              actionLabel: loc.common_retry,
+              onAction: () => ref.invalidate(acceptedFriendsProvider),
+            ),
+            data: (friends) => friends.isEmpty
+                ? MessageView(
+                    text: loc.challenges_no_friends,
+                    actionLabel: loc.challenges_find_friends,
+                    onAction: () => context.pushNamed('friends'),
+                  )
+                : ListView(
+                    padding: const EdgeInsets.all(16),
+                    children: [
+                      for (final friend in friends)
+                        Card(
+                          clipBehavior: Clip.antiAlias,
+                          child: ListTile(
+                            leading: ProfileAvatar(profile: friend.profile),
+                            title: Text(friend.profile.nickname),
+                            trailing: const Icon(Icons.chevron_right),
+                            onTap: () => context.pushNamed(
+                              'newChallengeFor',
+                              pathParameters: {'friendId': friend.otherUserId},
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+          ),
+    );
+  }
+}

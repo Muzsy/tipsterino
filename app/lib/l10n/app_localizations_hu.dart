@@ -1322,4 +1322,195 @@ class AppLocalizationsHu extends AppLocalizations {
   String tasks_minutes_left(int count) {
     return 'még $count perc';
   }
+
+  @override
+  String get challenges_title => 'Kihívások';
+
+  @override
+  String get challenges_one => 'Kihívás';
+
+  @override
+  String get challenges_new => 'Új kihívás';
+
+  @override
+  String get challenges_start => 'Kihívom';
+
+  @override
+  String get challenges_open => 'Nyitott';
+
+  @override
+  String get challenges_closed => 'Lezárt';
+
+  @override
+  String get challenges_empty_open => 'Nincs nyitott kihívásod. Hívd ki egy barátodat!';
+
+  @override
+  String get challenges_empty_closed => 'Még nincs lezárt kihívásod.';
+
+  @override
+  String get challenges_load_error => 'A kihívásokat nem sikerült betölteni.';
+
+  @override
+  String get challenges_not_found => 'Ez a kihívás már nem érhető el.';
+
+  @override
+  String get challenges_pick_friend => 'Kit hívsz ki?';
+
+  @override
+  String get challenges_no_friends => 'Kihíváshoz először barát kell.';
+
+  @override
+  String get challenges_find_friends => 'Barátok keresése';
+
+  @override
+  String challenges_versus(String name) {
+    return 'Te és $name';
+  }
+
+  @override
+  String get challenges_you => 'Te';
+
+  @override
+  String challenges_choose(int min, int max, String name) {
+    return 'Válassz $min–$max meccset, és tippelj! $name ugyanezekre tippel majd.';
+  }
+
+  @override
+  String challenges_choose_any(String name) {
+    return 'Válassz meccseket, és tippelj! $name ugyanezekre tippel majd.';
+  }
+
+  @override
+  String challenges_chosen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meccs kiválasztva',
+      zero: 'Még nincs kiválasztott meccs',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get challenges_send => 'Kihívás küldése';
+
+  @override
+  String challenges_max(int max) {
+    return 'Legfeljebb $max meccs lehet egy kihívásban.';
+  }
+
+  @override
+  String get challenges_accept => 'Elfogadom';
+
+  @override
+  String get challenges_accept_hint => 'Tippelj mindegyik meccsre az elfogadáshoz!';
+
+  @override
+  String get challenges_decline => 'Elutasítom';
+
+  @override
+  String challenges_decline_question(String name) {
+    return 'Elutasítod $name kihívását? Ezt nem lehet visszavonni.';
+  }
+
+  @override
+  String get challenges_save => 'Tippek mentése';
+
+  @override
+  String get challenges_saved => 'A tippjeidet elmentettük.';
+
+  @override
+  String challenges_deadline(String time) {
+    return 'Határidő: $time';
+  }
+
+  @override
+  String challenges_status_invited_me(String name) {
+    return '$name kihívott. Tippelj te is!';
+  }
+
+  @override
+  String challenges_status_invited(String name) {
+    return '$name válaszára vár';
+  }
+
+  @override
+  String get challenges_status_ready => 'Mindketten tippeltetek';
+
+  @override
+  String get challenges_status_running => 'Folyamatban';
+
+  @override
+  String get challenges_status_won => 'Nyertél!';
+
+  @override
+  String challenges_status_lost(String name) {
+    return '$name nyert';
+  }
+
+  @override
+  String get challenges_status_draw => 'Döntetlen';
+
+  @override
+  String get challenges_status_declined => 'Elutasítva';
+
+  @override
+  String get challenges_status_expired => 'Nem jött időben válasz';
+
+  @override
+  String challenges_score(String mine, String theirs) {
+    return '$mine – $theirs';
+  }
+
+  @override
+  String challenges_points(String outcome, String points) {
+    return '$outcome, $points pont';
+  }
+
+  @override
+  String get challenges_hidden => 'A kezdésig rejtve';
+
+  @override
+  String get challenges_no_tip => 'Nem tippelt';
+
+  @override
+  String challenges_record(int won, int draw, int lost) {
+    return 'Egymás ellen: $won győzelem, $draw döntetlen, $lost vereség';
+  }
+
+  @override
+  String get challenges_rules => 'Minden találat annyi pontot ér, amennyi a tipp oddsa. Akinek több pontja van, az nyer. TippCoint nem kell feltenni.';
+
+  @override
+  String challenges_rules_xp(int xp) {
+    return 'A győztes $xp XP-t kap.';
+  }
+
+  @override
+  String challenges_error_count(int min, int max) {
+    return '$min–$max meccset válassz!';
+  }
+
+  @override
+  String get challenges_error_not_friends => 'Csak a barátaidat hívhatod ki.';
+
+  @override
+  String challenges_error_limit(int limit) {
+    return 'Egy nap legfeljebb $limit kihívást indíthatsz.';
+  }
+
+  @override
+  String get challenges_error_unavailable => 'Az egyik meccsre már nem lehet tippelni. Válassz másikat!';
+
+  @override
+  String get challenges_error_over => 'Ez a kihívás már lezárult, nem lehet tippelni.';
+
+  @override
+  String get challenges_error_generic => 'Nem sikerült. Próbáld újra!';
+
+  @override
+  String get challenges_friend => 'A barátod';
+
+  @override
+  String get leaderboard_guest_notice => 'Jelentkezz be, hogy lásd a ranglistát.';
 }
