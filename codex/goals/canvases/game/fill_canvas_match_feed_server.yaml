@@ -1,0 +1,27 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/match_feed_server.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "supabase/migrations/20261227115000_match_feed.sql"
+      - "supabase/sql_checks/match_feed_checks.sql"
+      - "docs/core_logic/match_feed.md"
+      - "docs/data_model/app_settings_table_doc.md"
+      - "docs/data_model/profile_stats_doc.md"
+      - "docs/data_model/user_events_table_doc.md"
+      - "docs/qa/db_checks.md"
+
+  - name: "Ellenőrzés és riport"
+    description: >
+      Futtasd a verify.sh szkriptet, és töltsd ki a riportot.
+    outputs:
+      - "codex/codex_checklist/game/match_feed_server.md"
+      - "codex/goals/canvases/game/fill_canvas_match_feed_server.yaml"
+      - "codex/reports/game/match_feed_server.md"
+      - "codex/reports/game/match_feed_server.verify.log"
