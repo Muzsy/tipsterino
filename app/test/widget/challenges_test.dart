@@ -16,12 +16,15 @@ import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 import 'package:tipsterino/src/features/challenges/presentation/screens/challenge_screen.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
+import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
+import 'package:tipsterino/src/features/events/domain/user_event.dart';
 import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/matches/domain/match.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
 
 import '../support/fake_challenges_repository.dart';
+import '../support/test_event.dart';
 
 final _now = DateTime.utc(2030, 1, 10, 12);
 const _friend = FriendProfile(id: 'zsofi', nickname: 'Zsófi');
@@ -48,10 +51,12 @@ void main() {
   final loc = AppLocalizationsEn();
   late FakeChallengesRepository repository;
   late List<Friendship> friends;
+  late List<UserEvent> events;
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     repository = FakeChallengesRepository();
+    events = [];
     friends = [
       Friendship(
         userId: 'me',
@@ -91,6 +96,7 @@ void main() {
           ),
           clockProvider.overrideWith((_) => Stream.value(_now)),
           challengesRepositoryProvider.overrideWithValue(repository),
+          unreadEventsProvider.overrideWith((_) => Stream.value(events)),
           acceptedFriendsProvider.overrideWith((_) => Stream.value(friends)),
           publicProfileProvider.overrideWith((_, _) async => _friend),
           upcomingMatchesProvider.overrideWith(
@@ -155,6 +161,48 @@ void main() {
     expect(find.byType(ChallengeScreen), findsOneWidget);
     expect(find.text(loc.challenges_status_invited('Zsófi')), findsOneWidget);
     expect(find.text(loc.challenges_decline), findsNothing);
+  });
+
+  group('something new on a closed challenge', () {
+    int selectedTab(WidgetTester tester) =>
+        tester.widget<TabBar>(find.byType(TabBar)).controller!.index;
+
+    Finder badgeOn(String label) => find.descendant(
+      of: find.ancestor(of: find.text(label), matching: find.byType(Tab)),
+      matching: find.byType(Badge),
+    );
+
+    setUp(() {
+      repository.closed = [testChallenge('old', status: 'finished')];
+      events = [
+        testEvent('e1', type: 'challenge', payload: {'challenge_id': 'old'}),
+      ];
+    });
+
+    testWidgets('opens the closed ones when none is open', (tester) async {
+      await open(tester, '/challenges');
+      expect(selectedTab(tester), 1);
+      expect(badgeOn(loc.challenges_closed), findsOneWidget);
+      expect(badgeOn(loc.challenges_open), findsNothing);
+
+      await tap(tester, loc.challenges_open);
+      expect(selectedTab(tester), 0);
+      expect(find.text(loc.challenges_empty_open), findsOneWidget);
+    });
+
+    testWidgets('is only marked when there is an open one', (tester) async {
+      repository.open = [testChallenge('current')];
+      await open(tester, '/challenges');
+      expect(selectedTab(tester), 0);
+      expect(badgeOn(loc.challenges_closed), findsOneWidget);
+    });
+
+    testWidgets('without news the open ones come first', (tester) async {
+      events = [];
+      await open(tester, '/challenges');
+      expect(selectedTab(tester), 0);
+      expect(badgeOn(loc.challenges_closed), findsNothing);
+    });
   });
 
   testWidgets('the server can refuse a challenge', (tester) async {
