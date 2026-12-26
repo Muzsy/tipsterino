@@ -17,7 +17,7 @@ extension EventsFilterMatch on EventsFilter {
       case EventsFilter.tickets:
         return event.isTicketSettled;
       case EventsFilter.social:
-        return event.type == 'challenge';
+        return event.type == 'challenge' || event.isTeam;
       case EventsFilter.system:
         return false;
     }

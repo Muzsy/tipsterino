@@ -21,7 +21,7 @@ A saját link a Barátok képernyőről nyíló „Barátok meghívása” oldal
 - Fióktörléskor a kód is törlődik.
 
 ## Csapatmeghívó
-A `team` típusú kód csapatba hív: `docs/core_logic/teams.md`. A `get_invite` ilyenkor a csapat nevét és létszámát is adja, a `redeem_invite` helyett pedig a `join_team` váltja be.
+A `team` típusú kód csapatba hív: `docs/core_logic/teams.md`. A `get_invite` ilyenkor a csapat nevét és létszámát is adja, a `redeem_invite` helyett pedig a `join_team` váltja be. Az oldal és a regisztráció ugyanaz, a csapatlink a csapat oldaláról küldhető.
 
 ## Ellenőrzés
 `supabase/sql_checks/invites_checks.sql`, `app/test/integration/invites_integration_test.dart`

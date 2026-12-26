@@ -69,12 +69,18 @@ class _ReportDialogState extends ConsumerState<ReportDialog> {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final isMessage = widget.target == ReportTarget.message;
+    final isMessage = switch (widget.target) {
+      ReportTarget.message || ReportTarget.teamMessage => true,
+      ReportTarget.profile || ReportTarget.team => false,
+    };
     return AlertDialog(
       scrollable: true,
-      title: Text(
-        isMessage ? loc.safety_report_message : loc.safety_report_profile,
-      ),
+      title: Text(switch (widget.target) {
+        ReportTarget.message ||
+        ReportTarget.teamMessage => loc.safety_report_message,
+        ReportTarget.profile => loc.safety_report_profile,
+        ReportTarget.team => loc.safety_report_team,
+      }),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

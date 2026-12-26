@@ -205,6 +205,9 @@ BEGIN
   PERFORM pg_temp.expect('resting', (
     SELECT string_agg(right(m ->> 'nickname', 1), '') FROM jsonb_array_elements(pg_temp.run('a', 'get_team()') -> 'members') m
      WHERE (m ->> 'is_resting')::boolean), 'b');
+  UPDATE public.app_settings SET value = 0 WHERE key = 'teams_enabled';
+  PERFORM pg_temp.expect('idle captain while off', public.replace_idle_captains()::text, '0');
+  UPDATE public.app_settings SET value = 1 WHERE key = 'teams_enabled';
   PERFORM pg_temp.expect('idle captain', public.replace_idle_captains()::text, '1');
   PERFORM pg_temp.expect('the most active takes over', pg_temp.team('c'), 'Abc');
   PERFORM pg_temp.expect('nothing more to do', public.replace_idle_captains()::text, '0');

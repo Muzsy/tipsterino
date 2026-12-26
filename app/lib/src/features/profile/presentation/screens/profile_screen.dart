@@ -8,6 +8,7 @@ import 'package:tipsterino/src/features/friends/presentation/widgets/profile_ava
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
+import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
 
 import '../../domain/user_profile.dart';
@@ -83,6 +84,19 @@ class ProfileScreen extends ConsumerWidget {
                 onTap: () => context.pushNamed('challenges'),
               ),
             ),
+            if (ref.watch(teamsEnabledProvider))
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  leading: NewsBadge(
+                    count: news.team,
+                    child: const Icon(Icons.groups),
+                  ),
+                  title: Text(loc.teams_title),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.pushNamed('team'),
+                ),
+              ),
             Card(
               clipBehavior: Clip.antiAlias,
               child: ListTile(

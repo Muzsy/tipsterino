@@ -9,6 +9,8 @@ import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/chat/providers/chat_providers.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
+import 'package:tipsterino/src/features/teams/data/team_chat_repository.dart';
+import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
 import 'package:tipsterino/src/features/events/domain/events_filter.dart';
@@ -85,10 +87,12 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     final showsPeople = state.filter.showsPeople;
     final people = state.isNotConfigured ? const <_InboxRow>[] : _people(loc);
     final unreadSenders = ref.watch(unreadMessageCountsProvider).valueOrNull;
+    final unreadInTeam = ref.watch(unreadTeamMessagesProvider).valueOrNull ?? 0;
     final hasUnreadInView =
         filteredItems.any((event) => event.isUnread) ||
         unreadEvents.any(state.filter.matches) ||
-        (showsPeople && (unreadSenders?.isNotEmpty ?? false));
+        (showsPeople &&
+            ((unreadSenders?.isNotEmpty ?? false) || unreadInTeam > 0));
     ref.listen(unreadEventsProvider, (previous, next) {
       if (next case AsyncData(:final value, isLoading: false)) {
         notifier.syncUnread(previous?.valueOrNull ?? const [], value);
@@ -177,6 +181,8 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     final showsPeople = ref.read(userEventsProvider).filter.showsPeople;
     final userId = ref.read(currentUserIdProvider);
     final chat = ref.read(chatRepositoryProvider);
+    final teamChat = ref.read(teamChatRepositoryProvider);
+    final unreadInTeam = ref.read(unreadTeamMessagesProvider).valueOrNull ?? 0;
     final senders =
         ref.read(unreadMessageCountsProvider).valueOrNull?.keys ?? const [];
     final (result, _) = await (
@@ -190,22 +196,35 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
               currentUserId: userId,
               friendId: sender,
             ),
+        if (showsPeople && teamChat != null && unreadInTeam > 0)
+          teamChat.markRead(TeamChatRepository.allMessages),
       ]),
     ).wait;
     container
       ..invalidate(unreadEventsProvider)
-      ..invalidate(unreadMessageCountsProvider);
+      ..invalidate(unreadMessageCountsProvider)
+      ..invalidate(unreadTeamMessagesProvider);
     return result;
   }
 
-  /// The friend requests that wait for an answer, and one row for each
-  /// conversation in which the user got a message.
+  /// The friend requests that wait for an answer, one row for the unread
+  /// messages of the team, and one for each conversation in which the user got
+  /// a message.
   List<_InboxRow> _people(AppLocalizations loc) {
     final requests = ref.watch(incomingFriendRequestsProvider).valueOrNull;
     final unread =
         ref.watch(unreadMessageCountsProvider).valueOrNull ?? const {};
     final latest = ref.watch(latestReceivedProvider).valueOrNull ?? const {};
+    final inTeam = ref.watch(unreadTeamMessagesProvider).valueOrNull ?? 0;
     final rows = [
+      if (inTeam > 0)
+        _InboxRow(
+          time: null,
+          isUnread: true,
+          title: loc.notice_team_message,
+          body: loc.friends_unread(inTeam),
+          onTap: () => context.pushNamed('teamChat'),
+        ),
       for (final request in receivedRequests(requests ?? const []))
         _InboxRow(
           time: request.createdAt,
@@ -495,6 +514,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
         'challenge',
         {'challengeId': challengeId},
       ),
+      UserEvent(isTeam: true) => ('team', const <String, String>{}),
       UserEvent(type: 'tip_reactions') => (
         'matchFeed',
         const <String, String>{},
@@ -531,6 +551,9 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     if (event.type == 'challenge') {
       return loc.event_challenge_title;
     }
+    if (event.isTeam) {
+      return event.payload?['team_name']?.toString() ?? loc.teams_title;
+    }
     if (event.type == 'tip_reactions') {
       return loc.event_reactions_title;
     }
@@ -566,6 +589,9 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     }
     if (event.type == 'challenge') {
       return loc.event_challenge_body(event.code ?? '', '${event.amount ?? 0}');
+    }
+    if (event.isTeam) {
+      return loc.event_team_body(event.code ?? '', '${event.amount ?? 0}');
     }
     if (event.type == 'tip_reactions') {
       return loc.event_reactions_body(event.amount ?? 0);

@@ -12,12 +12,13 @@ import 'package:tipsterino/src/features/events/application/user_events_provider.
 import 'package:tipsterino/src/features/events/domain/user_event.dart';
 import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
+import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 
 import '../state/news_provider.dart';
 
 /// Shows a short notice above any screen when a message, a friend request or
-/// news of a challenge arrives. What was already there at the start is only
+/// news of a challenge or of the team arrives. What was already there at the start is only
 /// counted in the menu.
 class NoticeHost extends ConsumerStatefulWidget {
   const NoticeHost({super.key, required this.router, required this.child});
@@ -40,6 +41,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
   Map<String, int>? _messages;
   Set<String>? _requesters;
   DateTime? _latestEvent;
+  int? _teamMessages;
 
   @override
   void initState() {
@@ -49,7 +51,8 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
       onShow: () => ref
         ..invalidate(unreadMessageCountsProvider)
         ..invalidate(incomingFriendRequestsProvider)
-        ..invalidate(unreadEventsProvider),
+        ..invalidate(unreadEventsProvider)
+        ..invalidate(unreadTeamMessagesProvider),
     );
   }
 
@@ -64,6 +67,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
     _messages = null;
     _requesters = null;
     _latestEvent = null;
+    _teamMessages = null;
     _close();
   }
 
@@ -123,6 +127,13 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
     );
   }
 
+  void _onTeamMessages(int count) {
+    final known = _teamMessages;
+    _teamMessages = count;
+    if (known == null || count <= known) return;
+    _show('/team/chat', AppLocalizations.of(context)!.notice_team_message);
+  }
+
   void _onEvents(List<UserEvent> events) {
     final known = _latestEvent;
     // By time, because the list may be cut off at its older end.
@@ -135,18 +146,27 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
     _latestEvent = latest;
     final event = events
         .where((event) => event.createdAt.isAfter(known))
-        .where((event) => event.challengeId != null)
+        .where((event) => event.challengeId != null || event.isTeam)
         .firstOrNull;
     if (event == null) return;
+    final loc = AppLocalizations.of(context)!;
+    if (event.isTeam) {
+      ref
+        ..invalidate(teamProvider)
+        ..invalidate(teamMatchProvider);
+      _show(
+        '/team',
+        loc.event_team_body(event.code ?? '', '${event.amount ?? 0}'),
+      );
+      return;
+    }
     // The challenge changed too, wherever it is on screen.
     ref
       ..invalidate(challengesProvider)
       ..invalidate(challengeProvider);
     _show(
       '/challenges/${event.challengeId}',
-      AppLocalizations.of(
-        context,
-      )!.event_challenge_body(event.code ?? '', '${event.amount ?? 0}'),
+      loc.event_challenge_body(event.code ?? '', '${event.amount ?? 0}'),
     );
   }
 
@@ -165,6 +185,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
     _listen(unreadMessageCountsProvider, _onMessages);
     _listen(incomingFriendRequestsProvider, _onRequests);
     _listen(unreadEventsProvider, _onEvents);
+    _listen(unreadTeamMessagesProvider, _onTeamMessages);
 
     final notice = _notice;
     return Stack(

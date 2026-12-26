@@ -1645,6 +1645,376 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invites_to_friends => 'My friends';
 
   @override
+  String get safety_report_team => 'Report team name';
+
+  @override
+  String event_team_body(String code, String xp) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'round': 'The weekly team match is on. Send your tips!',
+        'won': 'Your team won this week! +$xp XP',
+        'lost': 'Your opponent won this week.',
+        'draw': 'The weekly team match ended in a draw.',
+        'captain': 'You are now the captain.',
+        'removed': 'You are no longer in the team.',
+        'other': 'Team news',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teams_title => 'My team';
+
+  @override
+  String get teams_unavailable => 'Teams are not available yet.';
+
+  @override
+  String get teams_load_error => 'The team could not be loaded.';
+
+  @override
+  String get teams_intro_title => 'Play in a team with your friends!';
+
+  @override
+  String get teams_intro => 'One match a week against another team: everybody tips on the same games, and the average of the tippers counts. No stakes, no real money.';
+
+  @override
+  String get teams_create => 'Create a team';
+
+  @override
+  String get teams_join_hint => 'You can join with an invite from a friend. Open the link they sent you!';
+
+  @override
+  String get teams_name => 'Team name';
+
+  @override
+  String get teams_match => 'Weekly team match';
+
+  @override
+  String teams_versus(String name) {
+    return 'Opponent: $name';
+  }
+
+  @override
+  String get teams_no_match => 'The next team match starts on Tuesday, once the weekend games are known.';
+
+  @override
+  String get teams_average => 'Average points of the tippers';
+
+  @override
+  String get teams_opponent_ended => 'A team that ended';
+
+  @override
+  String get teams_opponent_field => 'Average of all other teams';
+
+  @override
+  String get teams_opponent_favourites => 'The favourites';
+
+  @override
+  String teams_status_open(String time) {
+    return 'You have not tipped yet. Deadline: $time';
+  }
+
+  @override
+  String teams_status_tipped(String time) {
+    return 'You have tipped. You can change it until $time';
+  }
+
+  @override
+  String get teams_status_next_round => 'You were in another team this week. You can tip from next week.';
+
+  @override
+  String teams_status_running(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count games to go',
+      one: '1 game to go',
+      zero: 'The final result is coming soon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teams_status_won => 'Your team won!';
+
+  @override
+  String teams_status_won_xp(int xp) {
+    return 'Your team won! +$xp XP';
+  }
+
+  @override
+  String get teams_status_lost => 'Your opponent won.';
+
+  @override
+  String get teams_status_draw => 'It ended in a draw.';
+
+  @override
+  String get teams_tip => 'Send my tips';
+
+  @override
+  String get teams_change_tips => 'Change my tips';
+
+  @override
+  String get teams_show_tips => 'Games and tips';
+
+  @override
+  String get teams_invite_title => 'Team invite';
+
+  @override
+  String get teams_players_open => 'Who has tipped?';
+
+  @override
+  String get teams_players => 'Who scored what?';
+
+  @override
+  String teams_me(String name) {
+    return '$name (you)';
+  }
+
+  @override
+  String get teams_hidden_member => 'Hidden member';
+
+  @override
+  String get teams_player_tipped => 'Has tipped';
+
+  @override
+  String get teams_player_waiting => 'Has not tipped yet';
+
+  @override
+  String teams_player_hits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hits',
+      one: '1 hit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teams_player_out => 'Sat this one out, does not lower the average';
+
+  @override
+  String teams_min_tippers(int count) {
+    return 'The points are divided by at least $count, so it is better if at least that many of you tip.';
+  }
+
+  @override
+  String get teams_record_title => 'Record so far';
+
+  @override
+  String teams_record(int won, int draw, int lost) {
+    return '$won won, $draw drawn, $lost lost';
+  }
+
+  @override
+  String get teams_letter_won => 'W';
+
+  @override
+  String get teams_letter_draw => 'D';
+
+  @override
+  String get teams_letter_lost => 'L';
+
+  @override
+  String get teams_tips_title => 'Weekly tips';
+
+  @override
+  String get teams_rules => 'Every hit is worth the odds of the tip. There is no stake. You see the tips of the others after the kickoff.';
+
+  @override
+  String teams_tippers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members of the team have tipped so far.',
+      one: '1 member of the team has tipped so far.',
+      zero: 'Nobody in the team has tipped yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String teams_tip_all(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more games to tip on',
+      one: '1 more game to tip on',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teams_others => 'Others';
+
+  @override
+  String get teams_members => 'Members';
+
+  @override
+  String get teams_captain => 'Captain';
+
+  @override
+  String get teams_resting => 'Resting';
+
+  @override
+  String teams_member_menu(String name) {
+    return 'Manage $name';
+  }
+
+  @override
+  String get teams_rename => 'Rename team';
+
+  @override
+  String get teams_leave => 'Leave the team';
+
+  @override
+  String get teams_leave_question => 'Leave the team? You can only come back with a new invite.';
+
+  @override
+  String get teams_leave_last_question => 'You are the last member. If you leave, the team ends.';
+
+  @override
+  String get teams_hand_over => 'Make captain';
+
+  @override
+  String teams_hand_over_question(String name) {
+    return 'Make $name the captain instead of you?';
+  }
+
+  @override
+  String get teams_remove => 'Remove from the team';
+
+  @override
+  String teams_remove_question(String name) {
+    return 'Remove $name from the team? They can only come back with your invite.';
+  }
+
+  @override
+  String get teams_invite => 'Invite a friend to the team';
+
+  @override
+  String teams_invite_intro(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places are left. Send the link to those you would like in the team!',
+      one: '1 place is left. Send the link to somebody you would like in the team!',
+      zero: 'The team is full, nobody else can join now.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String teams_invite_message(String team, String link) {
+    return 'Join my team on Tipsterino: $team! It is free, with no real money. $link';
+  }
+
+  @override
+  String get teams_reset_invites => 'Cancel all invites';
+
+  @override
+  String get teams_reset_invites_question => 'Every link sent for the team so far stops working, also those of the other members. Continue?';
+
+  @override
+  String get teams_reset_invites_done => 'The old links no longer work, here is a new one.';
+
+  @override
+  String teams_landing_heading(String name, String team) {
+    return '$name invites you to the team $team';
+  }
+
+  @override
+  String teams_landing_size(int count, int max) {
+    return '$count of $max places are taken.';
+  }
+
+  @override
+  String get teams_landing_guest => 'You will be in the team right after signing up.';
+
+  @override
+  String get teams_join => 'Join';
+
+  @override
+  String get teams_not_now => 'Not now';
+
+  @override
+  String get teams_error_name => 'The name must be 3–30 characters long.';
+
+  @override
+  String get teams_error_in_team => 'You are already in a team. You have to leave it first.';
+
+  @override
+  String get teams_error_full => 'This team is full.';
+
+  @override
+  String get teams_error_closed => 'The time for tips is over.';
+
+  @override
+  String get teams_error_rate_limited => 'Too many tries. Try again later!';
+
+  @override
+  String get notice_team_message => 'New message in the team chat.';
+
+  @override
+  String get teams_chat => 'Team chat';
+
+  @override
+  String get teams_chat_load_error => 'The chat could not be loaded.';
+
+  @override
+  String get teams_chat_empty => 'Talk about your tips here. News of the team match arrives here too. Write the first message!';
+
+  @override
+  String get teams_chat_deleted => 'The captain deleted this message.';
+
+  @override
+  String get teams_chat_delete => 'Delete message';
+
+  @override
+  String get teams_chat_delete_question => 'Delete this message? Nobody will see it any more.';
+
+  @override
+  String teams_chat_joined(String name) {
+    return '$name joined the team.';
+  }
+
+  @override
+  String teams_chat_left(String name) {
+    return '$name is no longer in the team.';
+  }
+
+  @override
+  String teams_chat_round(String name) {
+    return 'New team match! Opponent: $name';
+  }
+
+  @override
+  String teams_chat_result(String score, String status) {
+    return 'The team match is over: $score. $status';
+  }
+
+  @override
+  String teams_chat_fixture(String home, String away, String score) {
+    return 'Full time: $home – $away $score';
+  }
+
+  @override
+  String teams_chat_fixture_void(String home, String away) {
+    return 'Not played: $home – $away. Nobody gets points for it.';
+  }
+
+  @override
+  String teams_chat_hits(String names) {
+    return 'Tipped it right: $names';
+  }
+
+  @override
+  String get teams_chat_no_hits => 'Nobody tipped it right.';
+
+  @override
   String get feed_title => 'Friends\' tips';
 
   @override

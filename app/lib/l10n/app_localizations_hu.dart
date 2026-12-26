@@ -1608,6 +1608,371 @@ class AppLocalizationsHu extends AppLocalizations {
   String get invites_to_friends => 'Barátaim';
 
   @override
+  String get safety_report_team => 'Csapatnév jelentése';
+
+  @override
+  String event_team_body(String code, String xp) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'round': 'Elindult a heti csapatmeccs. Tippelj!',
+        'won': 'Nyertetek a héten! +$xp XP',
+        'lost': 'A héten az ellenfél nyert.',
+        'draw': 'A heti csapatmeccs döntetlen lett.',
+        'captain': 'Te lettél a csapat kapitánya.',
+        'removed': 'Már nem vagy a csapat tagja.',
+        'other': 'Csapathír',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teams_title => 'Csapatom';
+
+  @override
+  String get teams_unavailable => 'A csapatok még nem érhetők el.';
+
+  @override
+  String get teams_load_error => 'A csapatot nem sikerült betölteni.';
+
+  @override
+  String get teams_intro_title => 'Játssz a barátaiddal egy csapatban!';
+
+  @override
+  String get teams_intro => 'Hetente egy közös meccs egy másik csapat ellen: mindenki ugyanazokra a meccsekre tippel, és a tippelők átlaga számít. Tét és valódi pénz nincs.';
+
+  @override
+  String get teams_create => 'Csapat alapítása';
+
+  @override
+  String get teams_join_hint => 'Csatlakozni egy barátod meghívójával lehet. Nyisd meg a linket, amit küldött!';
+
+  @override
+  String get teams_name => 'A csapat neve';
+
+  @override
+  String get teams_match => 'Heti csapatmeccs';
+
+  @override
+  String teams_versus(String name) {
+    return 'Ellenfél: $name';
+  }
+
+  @override
+  String get teams_no_match => 'A következő csapatmeccs kedden indul, amint megvannak a hétvégi meccsek.';
+
+  @override
+  String get teams_average => 'A tippelők pontjainak átlaga';
+
+  @override
+  String get teams_opponent_ended => 'Megszűnt csapat';
+
+  @override
+  String get teams_opponent_field => 'A többi csapat átlaga';
+
+  @override
+  String get teams_opponent_favourites => 'Az esélyesek';
+
+  @override
+  String teams_status_open(String time) {
+    return 'Még nem tippeltél. Határidő: $time';
+  }
+
+  @override
+  String teams_status_tipped(String time) {
+    return 'Tippeltél. Módosíthatod eddig: $time';
+  }
+
+  @override
+  String get teams_status_next_round => 'Ezen a héten már más csapatban voltál, a következő héttől tippelhetsz.';
+
+  @override
+  String teams_status_running(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Még $count meccs van hátra',
+      zero: 'Hamarosan kiderül a végeredmény',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teams_status_won => 'Nyertetek!';
+
+  @override
+  String teams_status_won_xp(int xp) {
+    return 'Nyertetek! +$xp XP';
+  }
+
+  @override
+  String get teams_status_lost => 'Az ellenfél nyert.';
+
+  @override
+  String get teams_status_draw => 'Döntetlen.';
+
+  @override
+  String get teams_tip => 'Tippelek';
+
+  @override
+  String get teams_change_tips => 'Tippjeim módosítása';
+
+  @override
+  String get teams_show_tips => 'Meccsek és tippek';
+
+  @override
+  String get teams_invite_title => 'Meghívó a csapatba';
+
+  @override
+  String get teams_players_open => 'Ki tippelt már?';
+
+  @override
+  String get teams_players => 'Ki mennyit hozott?';
+
+  @override
+  String teams_me(String name) {
+    return '$name (te)';
+  }
+
+  @override
+  String get teams_hidden_member => 'Rejtett tag';
+
+  @override
+  String get teams_player_tipped => 'Már tippelt';
+
+  @override
+  String get teams_player_waiting => 'Még nem tippelt';
+
+  @override
+  String teams_player_hits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count találat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teams_player_out => 'Most kihagyta, nem rontja az átlagot';
+
+  @override
+  String teams_min_tippers(int count) {
+    return 'A pontokat legalább $count felé osztjuk, ezért jobb, ha legalább ennyien tippeltek.';
+  }
+
+  @override
+  String get teams_record_title => 'Eddigi mérleg';
+
+  @override
+  String teams_record(int won, int draw, int lost) {
+    return '$won győzelem, $draw döntetlen, $lost vereség';
+  }
+
+  @override
+  String get teams_letter_won => 'Ny';
+
+  @override
+  String get teams_letter_draw => 'D';
+
+  @override
+  String get teams_letter_lost => 'V';
+
+  @override
+  String get teams_tips_title => 'Heti tippek';
+
+  @override
+  String get teams_rules => 'Minden találat annyi pontot ér, amennyi a tipp oddsa. Tét nincs. A többiek tippjét a kezdés után látod.';
+
+  @override
+  String teams_tippers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A csapatból eddig $count tag tippelt.',
+      zero: 'A csapatból még senki nem tippelt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String teams_tip_all(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Még $count meccsre kell tippelned',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teams_others => 'Többiek';
+
+  @override
+  String get teams_members => 'Tagok';
+
+  @override
+  String get teams_captain => 'Kapitány';
+
+  @override
+  String get teams_resting => 'Pihen';
+
+  @override
+  String teams_member_menu(String name) {
+    return '$name kezelése';
+  }
+
+  @override
+  String get teams_rename => 'Csapat átnevezése';
+
+  @override
+  String get teams_leave => 'Kilépés a csapatból';
+
+  @override
+  String get teams_leave_question => 'Kilépsz a csapatból? Visszatérni csak új meghívóval lehet.';
+
+  @override
+  String get teams_leave_last_question => 'Te vagy az utolsó tag. Ha kilépsz, a csapat megszűnik.';
+
+  @override
+  String get teams_hand_over => 'Legyen ő a kapitány';
+
+  @override
+  String teams_hand_over_question(String name) {
+    return 'Átadod a kapitányságot neki: $name?';
+  }
+
+  @override
+  String get teams_remove => 'Eltávolítás a csapatból';
+
+  @override
+  String teams_remove_question(String name) {
+    return 'Eltávolítod a csapatból: $name? Visszatérni csak a te meghívóddal tud.';
+  }
+
+  @override
+  String get teams_invite => 'Barát meghívása a csapatba';
+
+  @override
+  String teams_invite_intro(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Még $count hely van. Küldd el a linket annak, akit szívesen látnál a csapatban!',
+      zero: 'A csapat megtelt, most nem tud más csatlakozni.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String teams_invite_message(String team, String link) {
+    return 'Gyere a csapatomba a Tipsterinóban: $team! Ingyenes, valódi pénz nincs benne. $link';
+  }
+
+  @override
+  String get teams_reset_invites => 'Minden meghívó érvénytelenítése';
+
+  @override
+  String get teams_reset_invites_question => 'A csapat összes eddig elküldött linkje megszűnik, a többi tagé is. Folytatod?';
+
+  @override
+  String get teams_reset_invites_done => 'A régi linkek nem működnek többé, itt az új.';
+
+  @override
+  String teams_landing_heading(String name, String team) {
+    return '$name a csapatába hív: $team';
+  }
+
+  @override
+  String teams_landing_size(int count, int max) {
+    return '$count tag van a $max helyre.';
+  }
+
+  @override
+  String get teams_landing_guest => 'Regisztráció után rögtön a csapatban leszel.';
+
+  @override
+  String get teams_join => 'Csatlakozom';
+
+  @override
+  String get teams_not_now => 'Most nem';
+
+  @override
+  String get teams_error_name => 'A név 3–30 karakter hosszú legyen!';
+
+  @override
+  String get teams_error_in_team => 'Már egy csapat tagja vagy. Előbb ki kell lépned belőle.';
+
+  @override
+  String get teams_error_full => 'Ez a csapat megtelt.';
+
+  @override
+  String get teams_error_closed => 'Lejárt a tippelés ideje.';
+
+  @override
+  String get teams_error_rate_limited => 'Túl sok próbálkozás. Próbáld újra később!';
+
+  @override
+  String get notice_team_message => 'Új üzenet a csapatchatben.';
+
+  @override
+  String get teams_chat => 'Csapatchat';
+
+  @override
+  String get teams_chat_load_error => 'A chatet nem sikerült betölteni.';
+
+  @override
+  String get teams_chat_empty => 'Itt beszélhetitek meg a tippeket, és ide érkeznek a csapatmeccs hírei is. Írd meg az első üzenetet!';
+
+  @override
+  String get teams_chat_deleted => 'A kapitány törölte ezt az üzenetet.';
+
+  @override
+  String get teams_chat_delete => 'Üzenet törlése';
+
+  @override
+  String get teams_chat_delete_question => 'Törlöd ezt az üzenetet? Senki sem látja többé.';
+
+  @override
+  String teams_chat_joined(String name) {
+    return '$name csatlakozott a csapathoz.';
+  }
+
+  @override
+  String teams_chat_left(String name) {
+    return '$name már nem tagja a csapatnak.';
+  }
+
+  @override
+  String teams_chat_round(String name) {
+    return 'Új csapatmeccs! Ellenfél: $name';
+  }
+
+  @override
+  String teams_chat_result(String score, String status) {
+    return 'Vége a csapatmeccsnek: $score. $status';
+  }
+
+  @override
+  String teams_chat_fixture(String home, String away, String score) {
+    return 'Vége: $home – $away $score';
+  }
+
+  @override
+  String teams_chat_fixture_void(String home, String away) {
+    return 'Elmaradt: $home – $away. Senki nem kap rá pontot.';
+  }
+
+  @override
+  String teams_chat_hits(String names) {
+    return 'Eltalálta: $names';
+  }
+
+  @override
+  String get teams_chat_no_hits => 'Senki nem találta el.';
+
+  @override
   String get feed_title => 'Barátaid tippjei';
 
   @override

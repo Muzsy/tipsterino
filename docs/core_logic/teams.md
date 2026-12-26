@@ -3,7 +3,7 @@
 3–10 fős, meghívásos csapat. Egyszerre mindenki egy csapat tagja lehet.
 
 ## Kapcsoló
-A csapatok alapból rejtve vannak. Bekapcsolás a kezelőfelületen: `app_settings`, `teams_enabled` = 1. Az app a `get_app_settings()` válaszából tudja, hogy megmutassa-e őket. Kikapcsolva minden csapatfüggvény `teams_disabled` (`55000`) hibát ad, a csapatmeghívó pedig ismeretlen kódként viselkedik; a meglévő adat megmarad.
+A csapatok alapból rejtve vannak. Bekapcsolás a kezelőfelületen: `app_settings`, `teams_enabled` = 1. Az app a `get_app_settings()` válaszából tudja, hogy megmutassa-e őket. Kikapcsolva minden csapatfüggvény `teams_disabled` (`55000`) hibát ad, a csapatmeghívó pedig ismeretlen kódként viselkedik; a meglévő adat megmarad. Az ütemezett feladatok sem indítanak fordulót és nem cserélnek kapitányt; csak egy már elindult forduló elszámolása fut végig.
 
 ## Függvények
 | Függvény | Ki hívhatja | Feladat |
@@ -16,6 +16,10 @@ A csapatok alapból rejtve vannak. Bekapcsolás a kezelőfelületen: `app_settin
 | `get_team_match(forduló)` | bejelentkezett | a csapat heti meccse, forduló nélkül a legutóbbi; ha nincs, `null` |
 | `submit_team_tips(forduló, tippek)` | tag | `saved`, vagy `rejected`: `not_found`, `closed`, `next_round` |
 | `list_team_matches(darab, előtte)` | bejelentkezett | a csapat lezárt meccsei, a legújabb elöl |
+| `get_team_messages(darab, előtte)` | bejelentkezett | a chat, a legújabb elöl, `seq` szerint lapozva |
+| `send_team_message(szöveg)` | tag | `sent`, vagy `rejected`: `no_team`, `invalid`, `rate_limited` |
+| `unread_team_message_count()`, `mark_team_chat_read(seq)` | bejelentkezett | olvasatlan üzenetek |
+| `delete_team_message(üzenet)` | kapitány | `false`, ha nem lehet |
 | `rename_team(név)`, `remove_team_member(tagság)`, `hand_over_team(tagság)`, `reset_team_invites()` | kapitány | `false`, ha nem lehet |
 
 ## Szabályok
@@ -41,5 +45,23 @@ A csapatok alapból rejtve vannak. Bekapcsolás a kezelőfelületen: `app_settin
 - **Lezárás:** ha minden meccs eldőlt, a halasztás szabálya a szelvényével azonos. Törölt meccs senkinek nem ad pontot. Ha egyik oldalon sem tippelt senki, a meccs törlődik.
 - **Jutalom:** a győztes csapat tippelői XP-t kapnak (`team_win_xp`). TippCoin nem mozog.
 
+## Csapatchat
+- **Ki látja:** a mostani tagok, a csatlakozásuk óta írt üzeneteket. A letiltott pár egyik tagja sem látja a másik üzeneteit.
+- **Élő frissítés:** a `team_messages` táblából a kliens csak az azonosítót és a csapatot olvashatja. A realtime ezért csak azt jelzi, hogy változott valami; a tartalom mindig a `get_team_messages()` válasza.
+- **Események** ugyanitt: `joined`, `left`, `round` (indul a forduló), `match` (vége egy meccsnek, és ki találta el), `result` (a csapatmeccs vége). Olvasatlannak nem számítanak.
+- **Korlát:** legfeljebb 2000 karakter, percenként 20 üzenet.
+- **Törlés:** csak a kapitány törölhet, a helye megmarad. A jelentés a szöveg másolatát őrzi.
+- **Megőrzés:** a fiókkal együtt a saját üzenetek, a csapat bezárásával az egész chat törlődik.
+
+## Képernyők
+Kikapcsolt állapotban egyik sem látszik (`teamsEnabledProvider`), és közvetlen címről sem nyílik meg (`TeamsGate`).
+- **Főoldal** (`TeamBlock`): a heti csapatmeccs, ha van. **Profil:** „Csapatom” sor.
+- **`/team`**: csapat nélkül alapítás, csapattal a heti meccs, a tagok pontjai és az eddigi mérleg.
+- **`/team/tips`**: a hét meccsei, tippelés, majd a kezdés után mindenki tippje.
+- **`/team/members`**: tagok, kilépés, a név jelentése; a kapitánynak átnevezés, átadás, eltávolítás.
+- **`/team/invite`**: a saját csapatlink. Megnyitni a `/meghivo/<kód>` oldalon lehet.
+- **`/team/chat`**: üzenetek és csapathírek. Hosszú nyomásra jelentés, a kapitánynak törlés is. Az olvasatlan üzenetek száma a csapat oldalán és az értesítések közt (egy közös sorban) látszik; a profil fület pötty, az új üzenetet felugró jelzés mutatja.
+- A `team` típusú értesítések a csapat oldalára visznek, és annak megnyitása olvassa el őket.
+
 ## Ellenőrzés
-`supabase/sql_checks/teams_checks.sql`, `supabase/sql_checks/team_matches_checks.sql`
+`supabase/sql_checks/teams_checks.sql`, `supabase/sql_checks/team_matches_checks.sql`, `supabase/sql_checks/team_chat_checks.sql`, `app/test/widget/teams_test.dart`

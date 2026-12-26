@@ -5,9 +5,9 @@ import 'package:share_plus/share_plus.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/config/app_links.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
-import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 
 import '../../data/invites_repository.dart';
+import '../../domain/invite.dart';
 
 /// Null when Supabase is not configured.
 final invitesRepositoryProvider = Provider<InvitesRepository?>((ref) {
@@ -23,13 +23,15 @@ final inviteCodeProvider = FutureProvider.autoDispose<String>((ref) {
   return repository.fetchCode();
 });
 
-/// Who sent an invite, null for an unknown code.
-final inviterProvider = FutureProvider.autoDispose
-    .family<FriendProfile?, String>((ref, code) {
-      final repository = ref.watch(invitesRepositoryProvider);
-      if (repository == null) throw StateError('Supabase is not configured');
-      return repository.fetchInviter(code);
-    });
+/// The invite behind a code, null for an unknown one.
+final inviteProvider = FutureProvider.autoDispose.family<Invite?, String>((
+  ref,
+  code,
+) {
+  final repository = ref.watch(invitesRepositoryProvider);
+  if (repository == null) throw StateError('Supabase is not configured');
+  return repository.fetchInvite(code);
+});
 
 /// Code of the invite a guest opened. The registration sends it along.
 final pendingInviteCodeProvider = StateProvider<String?>((_) => null);

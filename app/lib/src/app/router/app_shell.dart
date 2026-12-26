@@ -135,6 +135,7 @@ class AppShell extends ConsumerWidget {
             '/users',
             '/chat',
             '/challenges',
+            '/team',
           ],
           icon: Icons.person,
           label: loc.profileTab,

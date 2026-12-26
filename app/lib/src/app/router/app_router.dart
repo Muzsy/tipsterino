@@ -33,6 +33,12 @@ import 'package:tipsterino/src/features/profile/presentation/screens/user_profil
 import 'package:tipsterino/src/features/safety/presentation/blocked_users_screen.dart';
 import 'package:tipsterino/src/features/settings/presentation/screens/settings_screen.dart';
 import 'package:tipsterino/src/features/tasks/presentation/screens/tasks_screen.dart';
+import 'package:tipsterino/src/features/teams/presentation/screens/team_chat_screen.dart';
+import 'package:tipsterino/src/features/teams/presentation/screens/team_invite_screen.dart';
+import 'package:tipsterino/src/features/teams/presentation/screens/team_members_screen.dart';
+import 'package:tipsterino/src/features/teams/presentation/screens/team_screen.dart';
+import 'package:tipsterino/src/features/teams/presentation/screens/team_tips_screen.dart';
+import 'package:tipsterino/src/features/teams/presentation/widgets/teams_gate.dart';
 import 'package:tipsterino/src/features/wallet/presentation/screens/coin_transactions_screen.dart';
 
 GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
@@ -263,6 +269,38 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
             path: '/invite-friends',
             name: 'inviteFriends',
             builder: (context, state) => const InviteFriendsScreen(),
+          ),
+          // The user's team, auth-gated.
+          GoRoute(
+            path: '/team',
+            name: 'team',
+            builder: (context, state) => const TeamsGate(child: TeamScreen()),
+            routes: [
+              GoRoute(
+                path: 'tips',
+                name: 'teamTips',
+                builder: (context, state) =>
+                    const TeamsGate(child: TeamTipsScreen()),
+              ),
+              GoRoute(
+                path: 'chat',
+                name: 'teamChat',
+                builder: (context, state) =>
+                    const TeamsGate(child: TeamChatScreen()),
+              ),
+              GoRoute(
+                path: 'members',
+                name: 'teamMembers',
+                builder: (context, state) =>
+                    const TeamsGate(child: TeamMembersScreen()),
+              ),
+              GoRoute(
+                path: 'invite',
+                name: 'teamInvite',
+                builder: (context, state) =>
+                    const TeamsGate(child: TeamInviteScreen()),
+              ),
+            ],
           ),
           // Challenges, auth-gated.
           GoRoute(

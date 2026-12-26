@@ -9,6 +9,7 @@ import 'package:tipsterino/l10n/app_localizations_en.dart';
 import 'package:tipsterino/src/app/app.dart';
 import 'package:tipsterino/src/app/router/app_router.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
+import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
@@ -21,8 +22,11 @@ import 'package:tipsterino/src/features/friends/data/friends_repository.dart';
 import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
+import 'package:tipsterino/src/features/teams/data/team_chat_repository.dart';
+import 'package:tipsterino/src/features/teams/teams.dart';
 
 import '../support/fake_challenges_repository.dart';
+import '../support/fake_team_chat_repository.dart';
 import '../support/test_event.dart';
 
 class _FakeFriends extends FriendsRepository {
@@ -95,6 +99,8 @@ void main() {
   late StreamController<Map<String, int>> messages;
   late StreamController<List<Friendship>> requests;
   late StreamController<List<UserEvent>> events;
+  late StreamController<int> teamMessages;
+  late FakeTeamChatRepository teamChat;
   late _FakeEvents eventsRepository;
   late _FakeChat chat;
   late ProviderContainer container;
@@ -104,6 +110,8 @@ void main() {
     messages = StreamController.broadcast();
     requests = StreamController.broadcast();
     events = StreamController.broadcast();
+    teamMessages = StreamController.broadcast();
+    teamChat = FakeTeamChatRepository();
     eventsRepository = _FakeEvents();
     chat = _FakeChat();
   });
@@ -132,6 +140,9 @@ void main() {
           const SupabaseConfiguration(isConfigured: false),
         ),
         clockProvider.overrideWith((_) => Stream.value(DateTime.utc(2030))),
+        appSettingsProvider.overrideWith(
+          (_) async => const AppSettings({'teams_enabled': 1}),
+        ),
         currentUserIdProvider.overrideWith((ref) => ref.watch(_userId)),
         chatRepositoryProvider.overrideWithValue(chat),
         friendsRepositoryProvider.overrideWithValue(_FakeFriends()),
@@ -145,6 +156,8 @@ void main() {
         }),
         incomingFriendRequestsProvider.overrideWith((_) => requests.stream),
         unreadEventsProvider.overrideWith((_) => events.stream),
+        unreadTeamMessagesProvider.overrideWith((_) => teamMessages.stream),
+        teamChatRepositoryProvider.overrideWithValue(teamChat),
       ],
     );
     addTearDown(container.dispose);
@@ -272,6 +285,27 @@ void main() {
     expect(eventsRepository.read, [invited.id]);
   });
 
+  testWidgets('news of the team opens it, which reads the news', (
+    tester,
+  ) async {
+    await pump(tester);
+    final started = testEvent(
+      'team-round',
+      type: 'team',
+      code: 'round',
+      payload: {'team_id': 't', 'team_name': 'Keddi Kispad'},
+      createdAt: DateTime.utc(2030, 1, 1, 12),
+    );
+    events.add([started]);
+    await tester.pumpAndSettle();
+    expect(menuHasDot(tester), isTrue);
+    expect(find.byTooltip(loc.home_unread_events(1)), findsOneWidget);
+    await tester.tap(find.text(loc.event_team_body('round', '0')));
+    await tester.pumpAndSettle();
+    expect(path(), '/team');
+    expect(eventsRepository.read, [started.id]);
+  });
+
   testWidgets('another user signing in gets no notice of old messages', (
     tester,
   ) async {
@@ -297,6 +331,31 @@ void main() {
       await tester.pumpAndSettle();
       expect(path(), '/events');
     }
+
+    testWidgets('show the unread messages of the team in one row', (
+      tester,
+    ) async {
+      await pump(tester);
+      teamMessages.add(0);
+      await tester.pumpAndSettle();
+      expect(menuHasDot(tester), isFalse);
+      teamMessages.add(2);
+      await tester.pumpAndSettle();
+      expect(menuHasDot(tester), isTrue);
+      expect(find.byTooltip(loc.home_unread_events(1)), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel(loc.notice_close));
+      await tester.pumpAndSettle();
+      await openBell(tester);
+
+      expect(find.text(loc.friends_unread(2)), findsOneWidget);
+      await tester.tap(find.byTooltip(loc.eventsMarkAllReadTooltip));
+      await tester.pumpAndSettle();
+      expect(teamChat.read, [TeamChatRepository.allMessages]);
+
+      await tester.tap(find.text(loc.notice_team_message));
+      await tester.pumpAndSettle();
+      expect(path(), '/team/chat');
+    });
 
     testWidgets('open a conversation with one tap', (tester) async {
       eventsRepository.page = [settled];

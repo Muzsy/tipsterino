@@ -15,6 +15,8 @@ import 'package:tipsterino/src/features/safety/data/safety_repository.dart';
 import 'package:tipsterino/src/features/safety/presentation/safety_actions.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 
+import '../widgets/message_input_bar.dart';
+
 /// 1:1 direct messaging screen.
 ///
 /// Accessible at `/chat/:friendId` for authenticated users.
@@ -304,7 +306,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   style: TextStyle(color: colorScheme.error),
                 ),
               ),
-            _MessageInputBar(
+            MessageInputBar(
               controller: _textController,
               isEnabled: areFriends && !_isSending,
               isSending: _isSending,
@@ -379,83 +381,6 @@ class _MessageBubble extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _MessageInputBar extends StatelessWidget {
-  const _MessageInputBar({
-    required this.controller,
-    required this.isEnabled,
-    required this.isSending,
-    required this.onSend,
-  });
-
-  final TextEditingController controller;
-  final bool isEnabled;
-  final bool isSending;
-  final VoidCallback onSend;
-
-  @override
-  Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Container(
-      decoration: BoxDecoration(
-        color: colorScheme.surface,
-        border: Border(top: BorderSide(color: colorScheme.outlineVariant)),
-      ),
-      padding: EdgeInsets.only(
-        left: 16,
-        right: 8,
-        top: 8,
-        bottom: MediaQuery.of(context).viewInsets.bottom + 8,
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: TextField(
-              controller: controller,
-              enabled: isEnabled,
-              maxLines: 4,
-              minLines: 1,
-              textInputAction: TextInputAction.send,
-              onSubmitted: (_) => onSend(),
-              decoration: InputDecoration(
-                hintText: loc.chat_message_hint,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(24),
-                  borderSide: BorderSide.none,
-                ),
-                filled: true,
-                fillColor: colorScheme.surfaceContainerHighest,
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 10,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
-          ValueListenableBuilder<TextEditingValue>(
-            valueListenable: controller,
-            builder: (context, value, _) {
-              final canSend = isEnabled && value.text.trim().isNotEmpty;
-              return IconButton.filled(
-                onPressed: canSend ? onSend : null,
-                icon: !isSending
-                    ? const Icon(Icons.send)
-                    : const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-              );
-            },
-          ),
-        ],
       ),
     );
   }

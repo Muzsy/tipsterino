@@ -4,10 +4,8 @@ import 'package:tipsterino/src/features/invites/domain/invite.dart';
 
 class FakeInvitesRepository implements InvitesRepository {
   String code = 'abcdefghij';
-  FriendProfile? inviter = const FriendProfile(
-    id: '',
-    nickname: 'Zsófi',
-    avatarKey: 'owl',
+  Invite? invite = const Invite(
+    inviter: FriendProfile(id: '', nickname: 'Zsófi', avatarKey: 'owl'),
   );
   RedeemResult? result = RedeemResult.requested;
   final redeemed = <String>[];
@@ -23,9 +21,9 @@ class FakeInvitesRepository implements InvitesRepository {
   Future<String> replaceCode() async => code = 'kmnpqrstuv';
 
   @override
-  Future<FriendProfile?> fetchInviter(String code) async {
+  Future<Invite?> fetchInvite(String code) async {
     if (fails) throw Exception('offline');
-    return inviter;
+    return invite;
   }
 
   @override

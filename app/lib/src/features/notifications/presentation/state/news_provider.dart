@@ -4,6 +4,7 @@ import 'package:tipsterino/src/features/chat/providers/chat_providers.dart';
 import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
 import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
+import 'package:tipsterino/src/features/teams/teams.dart';
 
 /// What other users did and the user has not dealt with yet.
 class News {
@@ -12,6 +13,8 @@ class News {
     required this.conversations,
     required this.friendRequests,
     required this.challengeIds,
+    required this.hasTeamNews,
+    required this.teamMessages,
     required this.events,
   });
 
@@ -27,17 +30,27 @@ class News {
   /// Challenges with something new.
   final Set<String> challengeIds;
 
+  /// Whether something happened to the user's team.
+  final bool hasTeamNews;
+
+  /// Unread messages in the team chat.
+  final int teamMessages;
+
   /// Unread events of any kind, those of challenges too.
   final int events;
 
   /// What waits on the friends screen.
   int get friends => messages + friendRequests;
 
+  /// What waits on the team screen.
+  int get team => teamMessages + (hasTeamNews ? 1 : 0);
+
   /// Whether something waits on the screens of the profile tab.
-  bool get isAny => friends > 0 || challengeIds.isNotEmpty;
+  bool get isAny => friends > 0 || challengeIds.isNotEmpty || team > 0;
 
   /// The unread rows of the notifications: one for each conversation.
-  int get notifications => conversations + friendRequests + events;
+  int get notifications =>
+      conversations + friendRequests + events + (teamMessages > 0 ? 1 : 0);
 }
 
 /// Kept up to date. What could not be loaded counts as nothing new.
@@ -45,11 +58,14 @@ final newsProvider = Provider.autoDispose<News>((ref) {
   final messages = ref.watch(unreadMessageCountsProvider).valueOrNull;
   final requests = ref.watch(incomingFriendRequestsProvider).valueOrNull;
   final events = ref.watch(unreadEventsProvider).valueOrNull;
+  final teamMessages = ref.watch(unreadTeamMessagesProvider).valueOrNull;
   return News(
+    teamMessages: teamMessages ?? 0,
     messages: (messages ?? const {}).values.fold(0, (sum, n) => sum + n),
     conversations: messages?.length ?? 0,
     friendRequests: receivedRequests(requests ?? const []).length,
     challengeIds: {for (final event in events ?? const []) ?event.challengeId},
+    hasTeamNews: (events ?? const []).any((event) => event.isTeam),
     events: events?.length ?? 0,
   );
 });
