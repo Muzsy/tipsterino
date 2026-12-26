@@ -15,8 +15,7 @@ A repó nyilvános, ezért az üzemeltető neve, címe és e-mail-címe nincs be
 | `OPERATOR_NAME`, `OPERATOR_ADDRESS`, `CONTACT_EMAIL` | az üzemeltető adatai |
 | `OPERATOR_REGISTRATION` | nyilvántartási szám, adószám; üresen a sor kimarad |
 | `EMAIL_PROVIDER` | a megerősítő leveleket küldő (SMTP) szolgáltató cégneve és országa |
-| `SERVER_PROVIDER` | az adatbázis szerverét (VPS) adó szolgáltató cégneve és országa |
-| `HOSTING_PROVIDER` | a weboldal tárhelyszolgáltatójának neve, címe, elérhetősége és országa |
+| `HOSTING_PROVIDER` | a szervert (VPS) adó szolgáltató neve, címe, elérhetősége és országa; ezen fut a weboldal és az adatbázis is |
 | `EFFECTIVE_DATE` | a hatálybalépés napja, például `2027. január 15.` |
 
 ## Elkészítés
@@ -24,7 +23,7 @@ A repó nyilvános, ezért az üzemeltető neve, címe és e-mail-címe nincs be
 ./scripts/build_site.py --preview   # build/site-preview, a hiányzó adat kiemelve
 ./scripts/build_site.py             # build/site, hiányzó adatnál hibával leáll
 ```
-A `build/site` tartalma bármilyen statikus tárhelyre feltölthető, a domain gyökerébe. A címeknek HTTPS-en, bejelentkezés nélkül kell megnyílniuk.
+A `build/site` tartalmát a VPS webszerverének kell kiszolgálnia, a domain gyökeréből. A címeknek HTTPS-en, bejelentkezés nélkül kell megnyílniuk.
 
 ## Amit a szövegek ígérnek
 Ha ezek közül valami változik, a szöveget is módosítani kell:
