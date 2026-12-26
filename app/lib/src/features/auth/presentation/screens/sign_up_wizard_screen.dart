@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/shared/widgets/home_button.dart';
 
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/profile/presentation/widgets/avatar_picker.dart';
@@ -72,7 +73,10 @@ class _SignUpWizardScreenState extends ConsumerState<SignUpWizardScreen> {
     final isOffline = !ref.watch(supabaseConfigProvider).isConfigured;
 
     return Scaffold(
-      appBar: AppBar(title: Text(loc.registerTitle)),
+      appBar: AppBar(
+        leading: homeButtonWithoutBack(context),
+        title: Text(loc.registerTitle),
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),

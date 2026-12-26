@@ -48,6 +48,25 @@ jobs:
       - name: Check Edge Functions
         run: ./scripts/check_functions.sh
 
+  web_build:
+    name: Web release build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2.23.0
+        with:
+          flutter-version: 3.41.5
+          cache: true
+
+      # Without a server address: it only proves that the release build works.
+      - name: Build
+        run: ./scripts/flutter.sh build web --release --no-web-resources-cdn
+
   android_build:
     name: Android release build
     runs-on: ubuntu-24.04

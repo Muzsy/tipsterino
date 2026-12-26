@@ -14,6 +14,7 @@ import 'package:tipsterino/src/features/matches/presentation/widgets/match_card.
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/features/rewards/rewards.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
+import 'package:tipsterino/src/shared/widgets/legal_links.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
 
 import '../state/home_providers.dart';
@@ -62,6 +63,7 @@ class HomeScreen extends ConsumerWidget {
               const _LastResult(),
             ],
             const _TodayMatches(),
+            if (isGuest) const LegalLinks(),
           ],
         ),
       ),

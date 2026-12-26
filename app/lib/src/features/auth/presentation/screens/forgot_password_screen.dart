@@ -96,6 +96,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                   decoration: InputDecoration(labelText: loc.emailLabel),
                   keyboardType: TextInputType.emailAddress,
                   autofillHints: const [AutofillHints.email],
+                  onFieldSubmitted: canSend ? (_) => _send() : null,
                   validator: (value) => (value ?? '').contains('@')
                       ? null
                       : loc.invalidEmailError,

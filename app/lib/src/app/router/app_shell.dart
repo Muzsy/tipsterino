@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/shared/widgets/content_width.dart';
 
 class AppShell extends StatelessWidget {
   final Widget child;
   const AppShell({super.key, required this.child});
+
+  /// From this window width the menu is at the side.
+  static const _sideMenuWidth = 840.0;
+
+  /// From this window width the side menu has room for the name of the app.
+  static const _wideMenuWidth = 1200.0;
 
   @override
   Widget build(BuildContext context) {
@@ -18,17 +25,57 @@ class AppShell extends StatelessWidget {
     );
     final currentIndex = selectedIndex == -1 ? 0 : selectedIndex;
 
+    void open(int index) {
+      final destination = tabs[index].path;
+      if (router.state.uri.path != destination) {
+        router.go(destination);
+      }
+    }
+
+    final width = MediaQuery.sizeOf(context).width;
+    if (width >= _sideMenuWidth) {
+      final isWide = width >= _wideMenuWidth;
+      return Scaffold(
+        body: SafeArea(
+          child: Row(
+            children: [
+              NavigationRail(
+                extended: isWide,
+                scrollable: true,
+                labelType: isWide ? null : NavigationRailLabelType.all,
+                leading: isWide
+                    ? Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Text(
+                          'Tipsterino',
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                      )
+                    : null,
+                selectedIndex: currentIndex,
+                onDestinationSelected: open,
+                destinations: [
+                  for (final tab in tabs)
+                    NavigationRailDestination(
+                      icon: Icon(tab.icon),
+                      label: Text(tab.label),
+                    ),
+                ],
+              ),
+              const VerticalDivider(width: 1),
+              Expanded(child: ContentWidth(child: child)),
+            ],
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
-      body: SafeArea(child: child),
+      body: SafeArea(child: ContentWidth(child: child)),
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         currentIndex: currentIndex,
-        onTap: (index) {
-          final destination = tabs[index].path;
-          if (router.state.uri.path != destination) {
-            router.go(destination);
-          }
-        },
+        onTap: open,
         items: tabs
             .map(
               (tab) => BottomNavigationBarItem(

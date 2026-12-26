@@ -1,12 +1,12 @@
 {
-    "name": "tipsterino",
-    "short_name": "tipsterino",
-    "start_url": ".",
+    "name": "Tipsterino",
+    "short_name": "Tipsterino",
+    "start_url": "/home",
+    "lang": "hu",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#fafafa",
+    "theme_color": "#3f51b5",
+    "description": "Játékpénzes focitippelő 18 éven felülieknek.",
     "prefer_related_applications": false,
     "icons": [
         {

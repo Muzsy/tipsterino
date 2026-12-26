@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/shared/widgets/home_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -69,9 +70,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final isOffline = !ref.watch(supabaseConfigProvider).isConfigured;
+    final canSubmit = !isOffline && !_isSubmitting;
 
     return Scaffold(
-      appBar: AppBar(title: Text(loc.loginTitle)),
+      appBar: AppBar(
+        leading: homeButtonWithoutBack(context),
+        title: Text(loc.loginTitle),
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -97,6 +102,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     decoration: InputDecoration(labelText: loc.emailLabel),
                     keyboardType: TextInputType.emailAddress,
                     autofillHints: const [AutofillHints.email],
+                    textInputAction: TextInputAction.next,
                     validator: (value) {
                       if (value == null ||
                           value.isEmpty ||
@@ -110,6 +116,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   PasswordField(
                     controller: _passwordController,
                     label: loc.passwordLabel,
+                    onSubmitted: canSubmit ? _submit : null,
                     validator: (value) =>
                         (value ?? '').isEmpty ? loc.enterPasswordError : null,
                   ),
@@ -122,7 +129,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ),
                   const SizedBox(height: 8),
                   ElevatedButton(
-                    onPressed: isOffline || _isSubmitting ? null : _submit,
+                    onPressed: canSubmit ? _submit : null,
                     child: Text(loc.logInButton),
                   ),
                 ],

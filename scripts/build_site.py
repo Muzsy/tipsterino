@@ -76,7 +76,7 @@ def main() -> int:
         if left := re.findall(r"\{\{\w+\}\}", page):
             print(f"{path.name}: unknown placeholder {left[0]}", file=sys.stderr)
             return 1
-        folder = target if path.stem == "index" else target / path.stem
+        folder = target / path.stem
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(page, "utf-8")
     print(target.relative_to(ROOT))

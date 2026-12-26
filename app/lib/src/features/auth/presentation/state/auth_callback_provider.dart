@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show AuthException;
+import 'package:supabase_flutter/supabase_flutter.dart' show AuthException, AuthPKCEGrantCodeExchangeError;
 
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 
-enum AuthCallbackStatus { processing, success, expired, error }
+enum AuthCallbackStatus { processing, success, signInNeeded, expired, error }
 
 class AuthCallbackState {
   final AuthCallbackStatus status;
@@ -30,7 +30,14 @@ class AuthCallbackState {
   }
 }
 
-enum AuthCallbackOutcome { success, expired, error }
+enum AuthCallbackOutcome {
+  success,
+
+  /// The address is confirmed, but this device cannot sign in with the link.
+  signInNeeded,
+  expired,
+  error,
+}
 
 class AuthCallbackHandlerResult {
   final AuthCallbackOutcome outcome;
@@ -60,6 +67,11 @@ final authCallbackHandlerProvider = Provider<AuthCallbackHandler>((ref) {
       debugPrint(
         'AuthCallbackHandler AuthException code=${error.code} status=${error.statusCode}',
       );
+      if (_isConfirmedWithoutSession(uri, error)) {
+        return const AuthCallbackHandlerResult(
+          AuthCallbackOutcome.signInNeeded,
+        );
+      }
       if (_isExpiredDeepLink(error)) {
         return AuthCallbackHandlerResult(
           AuthCallbackOutcome.expired,
@@ -79,6 +91,15 @@ final authCallbackHandlerProvider = Provider<AuthCallbackHandler>((ref) {
     }
   };
 });
+
+/// The server confirms the address before it opens the link, so these are not
+/// failures. The link of a registration signs in only where the user signed up,
+/// and the link of a repeated email (with a token in the fragment) nowhere.
+bool _isConfirmedWithoutSession(Uri uri, AuthException error) =>
+    uri.queryParameters.containsKey('code')
+    ? error.message.startsWith('Code verifier could not be found')
+    : error is AuthPKCEGrantCodeExchangeError &&
+          Uri.splitQueryString(uri.fragment).containsKey('access_token');
 
 bool _isExpiredDeepLink(AuthException error) {
   final message = error.message.toLowerCase();
@@ -130,6 +151,8 @@ class AuthCallbackNotifier extends StateNotifier<AuthCallbackState> {
     switch (outcome) {
       case AuthCallbackOutcome.success:
         return AuthCallbackStatus.success;
+      case AuthCallbackOutcome.signInNeeded:
+        return AuthCallbackStatus.signInNeeded;
       case AuthCallbackOutcome.expired:
         return AuthCallbackStatus.expired;
       case AuthCallbackOutcome.error:

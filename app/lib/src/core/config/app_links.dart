@@ -3,5 +3,6 @@
 abstract final class AppLinks {
   static const terms = String.fromEnvironment('TERMS_URL');
   static const privacy = String.fromEnvironment('PRIVACY_URL');
+  static const imprint = String.fromEnvironment('IMPRINT_URL');
   static const contactEmail = String.fromEnvironment('CONTACT_EMAIL');
 }

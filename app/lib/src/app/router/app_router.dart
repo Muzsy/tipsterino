@@ -25,6 +25,7 @@ import 'package:tipsterino/src/features/profile/presentation/screens/user_profil
 import 'package:tipsterino/src/features/safety/presentation/blocked_users_screen.dart';
 import 'package:tipsterino/src/features/settings/presentation/screens/settings_screen.dart';
 import 'package:tipsterino/src/features/wallet/presentation/screens/coin_transactions_screen.dart';
+import 'package:tipsterino/src/shared/widgets/content_width.dart';
 
 GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
   final refreshNotifier = ref.watch(authRefreshNotifierProvider);
@@ -48,6 +49,8 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
   return GoRouter(
     initialLocation: initialLocation,
     refreshListenable: refreshNotifier,
+    // An address that does not exist, typed into a browser or from an old link.
+    onException: (_, _, router) => router.go('/home'),
     debugLogDiagnostics: false,
     redirect: (context, state) {
       final authState = ref.read(authNotifierProvider);
@@ -80,37 +83,44 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
       GoRoute(
         path: '/auth/login',
         name: 'login',
-        builder: (context, state) => const LoginScreen(),
+        builder: (context, state) =>
+            const ContentWidth.form(child: LoginScreen()),
       ),
       GoRoute(
         path: '/auth/verify-pending',
         name: 'verifyPending',
-        builder: (context, state) => VerifyEmailPendingScreen(
-          email: state.uri.queryParameters['email'] ?? '',
+        builder: (context, state) => ContentWidth.form(
+          child: VerifyEmailPendingScreen(
+            email: state.uri.queryParameters['email'] ?? '',
+          ),
         ),
       ),
       GoRoute(
         path: '/auth/callback',
         name: 'authCallback',
-        builder: (context, state) => AuthCallbackScreen(uri: state.uri),
+        builder: (context, state) =>
+            ContentWidth.form(child: AuthCallbackScreen(uri: state.uri)),
       ),
       GoRoute(
         path: '/auth/forgot-password',
         name: 'forgotPassword',
-        builder: (context, state) => const ForgotPasswordScreen(),
+        builder: (context, state) =>
+            const ContentWidth.form(child: ForgotPasswordScreen()),
       ),
       // Target of the password reset email. Not nested under /auth/callback,
       // because that screen would use up the code of the link.
       GoRoute(
         path: '/auth/callback/reset',
         name: 'resetPassword',
-        builder: (context, state) => ResetPasswordScreen(link: state.uri),
+        builder: (context, state) =>
+            ContentWidth.form(child: ResetPasswordScreen(link: state.uri)),
       ),
       GoRoute(
         path: '/auth/register',
         name: 'register',
         // Registration v2 single source: /auth/register always opens the wizard.
-        builder: (context, state) => const SignUpWizardScreen(),
+        builder: (context, state) =>
+            const ContentWidth.form(child: SignUpWizardScreen()),
       ),
       GoRoute(
         path: '/tickets',
@@ -129,21 +139,22 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
         name: 'chat',
         builder: (context, state) {
           final friendId = state.pathParameters['friendId'] ?? '';
-          return ChatScreen(friendId: friendId);
+          return ContentWidth(child: ChatScreen(friendId: friendId));
         },
       ),
       // Outside the shell, because friends and chat open it.
       GoRoute(
         path: '/users/:userId',
         name: 'userProfile',
-        builder: (context, state) =>
-            UserProfileScreen(userId: state.pathParameters['userId']!),
+        builder: (context, state) => ContentWidth(
+          child: UserProfileScreen(userId: state.pathParameters['userId']!),
+        ),
       ),
       // Friends — auth-gated (not in guest allowlist, so redirect applies).
       GoRoute(
         path: '/friends',
         name: 'friends',
-        builder: (context, state) => const FriendsScreen(),
+        builder: (context, state) => const ContentWidth(child: FriendsScreen()),
       ),
       ShellRoute(
         builder: (context, state, child) => AppShell(child: child),

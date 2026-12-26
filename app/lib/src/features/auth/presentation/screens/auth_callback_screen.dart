@@ -78,6 +78,8 @@ class _AuthCallbackScreenState extends ConsumerState<AuthCallbackScreen> {
         return loc.auth_callback_processing;
       case AuthCallbackStatus.success:
         return loc.auth_callback_success;
+      case AuthCallbackStatus.signInNeeded:
+        return loc.auth_callback_sign_in_needed;
       case AuthCallbackStatus.expired:
         return loc.auth_callback_expired;
       case AuthCallbackStatus.error:
@@ -99,6 +101,13 @@ class _AuthCallbackScreenState extends ConsumerState<AuthCallbackScreen> {
           child: ElevatedButton(
             onPressed: () => context.go('/home'),
             child: Text(loc.auth_callback_continue),
+          ),
+        );
+      case AuthCallbackStatus.signInNeeded:
+        return Center(
+          child: ElevatedButton(
+            onPressed: () => context.go('/auth/login'),
+            child: Text(loc.logInButton),
           ),
         );
       case AuthCallbackStatus.expired:

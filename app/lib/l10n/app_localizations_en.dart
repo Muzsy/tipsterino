@@ -101,7 +101,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get auth_forgot_password_sent => 'If there is an account with this address, we have sent the link. Open it on this phone, it does not work elsewhere.';
+  String get auth_forgot_password_sent => 'If there is an account with this address, we have sent the link. Open it here, on this device, it does not work elsewhere.';
 
   @override
   String get auth_reset_password_title => 'New password';
@@ -125,7 +125,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_reset_password_weak => 'This password is too weak. Choose another one.';
 
   @override
-  String get auth_reset_password_link_expired => 'The link has expired or was already used. It may also have been requested on another phone.';
+  String get auth_reset_password_link_expired => 'The link has expired or was already used. It may also have been requested on another device or in another browser.';
 
   @override
   String get auth_reset_password_request_new => 'Request a new link';
@@ -149,13 +149,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings_language => 'Language';
 
   @override
-  String get settings_language_system => 'Phone language';
+  String get settings_language_system => 'Device language';
 
   @override
   String get settings_theme => 'Appearance';
 
   @override
-  String get settings_theme_system => 'Phone setting';
+  String get settings_theme_system => 'Device setting';
 
   @override
   String get settings_theme_light => 'Light';
@@ -337,6 +337,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get auth_callback_success => 'Authentication succeeded!';
+
+  @override
+  String get auth_callback_sign_in_needed => 'Your email address is confirmed. You can sign in now.';
 
   @override
   String get auth_callback_continue => 'Continue';
@@ -694,6 +697,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get home_guest_intro => 'Bet on real matches with TippCoins, no real money involved. Sign up and start with a bonus.';
+
+  @override
+  String get home_imprint => 'Imprint';
 
   @override
   String get home_open_tickets => 'Open tickets';

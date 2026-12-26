@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/shared/widgets/home_button.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
 import 'package:tipsterino/src/features/chat/providers/chat_providers.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_operation_exception.dart';
@@ -268,7 +269,11 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
     final hasQuery = query.length >= 2;
 
     return Scaffold(
-      appBar: AppBar(title: Text(loc.friends_title), centerTitle: true),
+      appBar: AppBar(
+        leading: homeButtonWithoutBack(context),
+        title: Text(loc.friends_title),
+        centerTitle: true,
+      ),
       body: SafeArea(
         child: CustomScrollView(
           slivers: [

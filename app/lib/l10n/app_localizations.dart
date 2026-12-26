@@ -278,7 +278,7 @@ abstract class AppLocalizations {
   /// No description provided for @auth_forgot_password_sent.
   ///
   /// In en, this message translates to:
-  /// **'If there is an account with this address, we have sent the link. Open it on this phone, it does not work elsewhere.'**
+  /// **'If there is an account with this address, we have sent the link. Open it here, on this device, it does not work elsewhere.'**
   String get auth_forgot_password_sent;
 
   /// No description provided for @auth_reset_password_title.
@@ -326,7 +326,7 @@ abstract class AppLocalizations {
   /// No description provided for @auth_reset_password_link_expired.
   ///
   /// In en, this message translates to:
-  /// **'The link has expired or was already used. It may also have been requested on another phone.'**
+  /// **'The link has expired or was already used. It may also have been requested on another device or in another browser.'**
   String get auth_reset_password_link_expired;
 
   /// No description provided for @auth_reset_password_request_new.
@@ -374,7 +374,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_language_system.
   ///
   /// In en, this message translates to:
-  /// **'Phone language'**
+  /// **'Device language'**
   String get settings_language_system;
 
   /// No description provided for @settings_theme.
@@ -386,7 +386,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_theme_system.
   ///
   /// In en, this message translates to:
-  /// **'Phone setting'**
+  /// **'Device setting'**
   String get settings_theme_system;
 
   /// No description provided for @settings_theme_light.
@@ -742,6 +742,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Authentication succeeded!'**
   String get auth_callback_success;
+
+  /// No description provided for @auth_callback_sign_in_needed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email address is confirmed. You can sign in now.'**
+  String get auth_callback_sign_in_needed;
 
   /// No description provided for @auth_callback_continue.
   ///
@@ -1372,6 +1378,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bet on real matches with TippCoins, no real money involved. Sign up and start with a bonus.'**
   String get home_guest_intro;
+
+  /// No description provided for @home_imprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Imprint'**
+  String get home_imprint;
 
   /// No description provided for @home_open_tickets.
   ///

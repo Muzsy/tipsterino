@@ -54,7 +54,7 @@ A Codex workflow és szabályrendszer a `docs/` alatt van rögzítve.
 
 * `app/` – Flutter app (minden implementáció ide kerül)
 * `scripts/` – futtatási/ellenőrzési belépési pontok
-* `site/` – a tipsterino.hu jogi oldalai (`docs/setup/website.md`)
+* `site/` – a tipsterino.hu jogi oldalai (`docs/setup/website.md`), a böngészős app mellett (`docs/setup/web_release.md`)
 * `docs/` – szabályok, architektúra, Codex workflow (source of truth, canonical)
 * `documents/` – deprecated/archív specifikációk, átirányító stubok
 * `canvases/` – feladat specifikációk (canvasok)

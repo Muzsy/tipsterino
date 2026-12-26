@@ -122,6 +122,7 @@ class _NewPasswordFormState extends ConsumerState<_NewPasswordForm> {
     final loc = AppLocalizations.of(context)!;
     final policy = PasswordPolicy(_controller.text);
     final error = _error;
+    final canSave = policy.isValid && !_isSaving;
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -134,10 +135,11 @@ class _NewPasswordFormState extends ConsumerState<_NewPasswordForm> {
             isNew: true,
             errorText: error == null ? null : loc.passwordResetError(error),
             onChanged: (_) => setState(() => _error = null),
+            onSubmitted: canSave ? _save : null,
           ),
           PasswordRules(policy: policy),
           FilledButton(
-            onPressed: policy.isValid && !_isSaving ? _save : null,
+            onPressed: canSave ? _save : null,
             child: Text(loc.auth_reset_password_save),
           ),
         ],

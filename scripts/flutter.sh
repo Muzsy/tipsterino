@@ -2,7 +2,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-ENV_FILE="$ROOT/app/.env"
+# Another file for the live server: see scripts/build_web.sh
+ENV_FILE="${APP_ENV_FILE:-$ROOT/app/.env}"
 
 # Load optional local env (not committed)
 if [[ -f "$ENV_FILE" ]]; then

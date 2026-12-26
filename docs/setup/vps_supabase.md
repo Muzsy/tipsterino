@@ -20,10 +20,11 @@ A kulcsokat és jelszavakat a telepítő hozza létre a szerveren lévő `.env` 
 
 A repóból másold a `supabase` mappába:
 ```bash
-scp deploy/supabase/docker-compose.tipsterino.yml deploy/supabase/backup.sh <szerver>:supabase/
+scp deploy/supabase/docker-compose.tipsterino.yml deploy/supabase/tipsterino.Caddyfile deploy/supabase/backup.sh <szerver>:supabase/
+ssh <szerver> mkdir -p supabase/www
 scp -r supabase/functions/sync-fixtures <szerver>:supabase/volumes/functions/
 ```
-A `docker-compose.tipsterino.yml` tartalma: 8 karakteres legrövidebb jelszó, kikapcsolt belépési napló az adatbázisban, óránként 300 levél, korlátozott belépési próbálkozás, és csak a szerverről elérhető adatbázis.
+A `docker-compose.tipsterino.yml` tartalma: 8 karakteres legrövidebb jelszó, kikapcsolt belépési napló az adatbázisban, óránként 300 levél, korlátozott belépési próbálkozás, csak a szerverről elérhető adatbázis, és a weboldal kiszolgálása.
 
 ### A `.env` értékei
 | Név | Érték |
@@ -32,7 +33,7 @@ A `docker-compose.tipsterino.yml` tartalma: 8 karakteres legrövidebb jelszó, k
 | `API_EXTERNAL_URL` | `https://api.tipsterino.hu/auth/v1` |
 | `PROXY_DOMAIN` | `api.tipsterino.hu` |
 | `SITE_URL` | `https://tipsterino.hu` |
-| `ADDITIONAL_REDIRECT_URLS` | `io.tipsterino://auth-callback/auth/callback,io.tipsterino://auth-callback/auth/callback/reset` |
+| `ADDITIONAL_REDIRECT_URLS` | `io.tipsterino://auth-callback/auth/callback,io.tipsterino://auth-callback/auth/callback/reset,https://tipsterino.hu/auth/callback,https://tipsterino.hu/auth/callback/reset` |
 | `ENABLE_EMAIL_AUTOCONFIRM` | `false` |
 | `ENABLE_ANONYMOUS_USERS`, `ENABLE_PHONE_SIGNUP` | `false` |
 | `POOLER_TENANT_ID` | `tipsterino` |
@@ -85,7 +86,7 @@ select vault.create_secret('<FIXTURES_SYNC_SECRET értéke>', 'fixtures_sync_sec
 A függvény módosítása után a mappáját újra át kell másolni, majd `sh run.sh restart functions`.
 
 ## Weboldal ugyanezen a szerveren
-A `tipsterino.hu` és a `tipsterino.com` is ide kerül. A 80-as és a 443-as portot egyszerre csak egy program használhatja, ezért a weboldalt is a fenti Caddynek kell kiszolgálnia. A beállítása még nincs elkészítve.
+A `tipsterino.hu` és a `tipsterino.com` is ide kerül. A 80-as és a 443-as portot egyszerre csak egy program használhatja, ezért a weboldalt is a fenti Caddy szolgálja ki, a `tipsterino.Caddyfile` alapján. A feltöltés és a DNS leírása: `docs/setup/web_release.md`.
 
 ## Mentés és karbantartás
 - **Mentés:** a szerver cronjában, naponta. A mentés 28 napig marad meg, mert a tájékoztató legfeljebb 30 napot ígér.
@@ -100,4 +101,5 @@ A `tipsterino.hu` és a `tipsterino.com` is ide kerül. A 80-as és a 443-as por
 ## Kapcsolódások
 - `docs/setup/beta_release.md`
 - `docs/setup/fixtures_sync.md`
+- `docs/setup/web_release.md`
 - `docs/setup/website.md`

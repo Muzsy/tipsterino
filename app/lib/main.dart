@@ -2,6 +2,8 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
+import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'src/app/app.dart';
@@ -13,6 +15,11 @@ const _supabaseUrlDefine = String.fromEnvironment('SUPABASE_URL');
 const _supabaseAnonKeyDefine = String.fromEnvironment('SUPABASE_ANON_KEY');
 
 Future<void> main() async {
+  // Browser only. Plain addresses, because the links in the emails need them.
+  // Those links can bring an error after the #, so that part is kept.
+  setUrlStrategy(PathUrlStrategy(BrowserPlatformLocation(), true));
+  // Reloading the page then keeps a screen that was opened from another one.
+  GoRouter.optionURLReflectsImperativeAPIs = true;
   WidgetsFlutterBinding.ensureInitialized();
   PlatformDispatcher.instance.onError = _handleUncaughtError;
   // Keeps the handler above and calls it after reporting.
