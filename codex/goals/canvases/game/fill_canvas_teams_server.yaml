@@ -1,0 +1,26 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/teams_server.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      Írd meg a táblákat, a függvényeket, a tesztjüket és a leírást.
+    outputs:
+      - "docs/core_logic/invites.md"
+      - "docs/core_logic/teams.md"
+      - "docs/data_model/app_settings_table_doc.md"
+      - "docs/data_model/user_events_table_doc.md"
+      - "docs/qa/db_checks.md"
+      - "supabase/migrations/20261227100000_teams.sql"
+      - "supabase/sql_checks/teams_checks.sql"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/teams_server.md
+    outputs:
+      - "codex/codex_checklist/game/teams_server.md"
+      - "codex/reports/game/teams_server.md"
+      - "codex/reports/game/teams_server.verify.log"

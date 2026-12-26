@@ -68,6 +68,9 @@
    Invite coverage:
    - `supabase/sql_checks/invites_checks.sql`
      (one request at the confirmation, a wrong code or a failure never stops a registration, blocks, limited guessing).
+   Team coverage:
+   - `supabase/sql_checks/teams_checks.sql`
+     (off by default, one team per user, the captain's rights, removed and blocked users stay out, succession, deleted accounts).
    Friends and chat permission coverage:
    - `supabase/sql_checks/friends_chat_permissions_checks.sql`
      (every forbidden `friends`/`messages` operation must fail, realtime publication must contain both tables).
