@@ -23,6 +23,7 @@ A napi API-keret miatt nem minden futás kérdez. Az első kérés a kezdés ut�
 
 - **Határidő:** a leadáskori kezdés (`original_kickoff_at`) plusz a szelvényen tárolt `postponed_wait_hours` (48 óra).
 - A határidő után kezdett meccs eredménye nem számít. Az időben lejátszott, de később letöltött eredmény igen.
+- **Előrehozott meccs:** a változást csak a következő letöltés hozza el, addig a régi kezdésig lehet tippelni. Ha a szelvény a tényleges kezdéskor vagy utána érkezett, a tipp érvénytelen. Ez a meccs végén dől el, mert addig a forrás még javíthatja a kezdést.
 - Határidő miatt csak akkor lesz érvénytelen a tipp, ha a forrás a határidő után is válaszolt (`synced_at`). Ha a forrás nem elérhető, a szelvény nyitva marad.
 - A kódlista forrása két független kliens dokumentációja: [apisports](https://apisports.readthedocs.io/en/latest/sports-classes.html) és [api-sports-football-go](https://pkg.go.dev/github.com/pilflo/api-sports-football-go/api). A hivatalos oldal a fejlesztői környezetből nem volt olvasható, az első éles kulccsal ellenőrizni kell.
 
