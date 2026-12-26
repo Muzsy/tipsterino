@@ -36,6 +36,7 @@ Ha ezek közül valami változik, a szöveget is módosítani kell:
 - **Amit ezen a szerveren nekünk kell beállítani:** a mentések törlése 30 nap után, a naplóké legkésőbb 1 év után, titkosított kapcsolat (HTTPS), és a belépési napló kikapcsolása az adatbázisban (`GOTRUE_AUDIT_LOG_DISABLE_POSTGRES=true` az auth szolgáltatásnál), mert az `auth.audit_log_entries` táblában a fiók törlése után is megmaradna.
 - **Sentry:** az adatok az EU-ban vannak (`docs/setup/beta_release.md`).
 - **Változás:** a lényeges módosításról és az egyenlegek nullázásáról 15 nappal előbb értesítés megy.
+- **Ranglista:** csak bejelentkezett felhasználó látja, a privát profil csak a barátoknál szerepel. **XP:** nem váltható be, és nyeremény nem jár érte.
 - **Postafiók:** a kapcsolati cím Gmail-fiók.
 
-Új adat gyűjtésekor, új szolgáltatónál, valamint a ranglista és a fórum megjelenésekor az adatkezelési tájékoztatót és az ÁSZF-et is frissíteni kell. Módosításkor új `EFFECTIVE_DATE` kell.
+Új adat gyűjtésekor, új szolgáltatónál, valamint a csapatok és a fórum megjelenésekor az adatkezelési tájékoztatót és az ÁSZF-et is frissíteni kell. Módosításkor új `EFFECTIVE_DATE` kell.

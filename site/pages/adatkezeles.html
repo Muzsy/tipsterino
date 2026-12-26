@@ -8,6 +8,7 @@
     <li>Csak annyi adatot kezelünk, amennyi a játékhoz és a biztonsághoz kell.</li>
     <li>Nem adjuk el az adataidat, nem mutatunk hirdetést, és nem követünk más alkalmazásokban.</li>
     <li>Nem kérünk valódi nevet, születési dátumot, telefonszámot vagy bankkártyaadatot.</li>
+    <li>A ranglistán a felhasználóneved és az eredményed a bejelentkezett felhasználók számára látható, hacsak privátra nem állítod a profilodat.</li>
     <li>A fiókodat bármikor törölheted az alkalmazásban vagy a <a href="/fioktorles/">fióktörlési oldalon</a>.</li>
   </ul>
 </div>
@@ -28,8 +29,10 @@
     <tr><td>E-mail-cím, a jelszó titkosított lenyomata</td><td data-label="Cél">Regisztráció, belépés, jelszó-visszaállítás, a fiókkal kapcsolatos levelek</td><td data-label="Jogalap">szerződés</td><td data-label="Meddig">a fiók törléséig</td></tr>
     <tr><td>Felhasználónév, avatar, láthatósági beállítás</td><td data-label="Cél">Megjelenés a többi felhasználó előtt, keresés</td><td data-label="Jogalap">szerződés</td><td data-label="Meddig">a fiók törléséig</td></tr>
     <tr><td>A 18+ nyilatkozat, valamint az ÁSZF és a tájékoztató elfogadásának ideje</td><td data-label="Cél">A korhatár betartása, az elfogadás igazolása</td><td data-label="Jogalap">jogos érdek</td><td data-label="Meddig">a fiók törléséig</td></tr>
-    <tr><td>TippCoin-egyenleg és mozgások, szelvények, statisztika, értesítések</td><td data-label="Cél">A játék működtetése és elszámolása</td><td data-label="Jogalap">szerződés</td><td data-label="Meddig">a fiók törléséig</td></tr>
+    <tr><td>TippCoin-egyenleg és mozgások, szelvények, statisztika, ranglistás helyezés, XP, szint, teljesített feladatok, értesítések</td><td data-label="Cél">A játék működtetése és elszámolása</td><td data-label="Jogalap">szerződés</td><td data-label="Meddig">a fiók törléséig</td></tr>
     <tr><td>Barátok, barátkérések, üzenetek és olvasottságuk</td><td data-label="Cél">Kapcsolattartás más felhasználókkal</td><td data-label="Jogalap">szerződés</td><td data-label="Meddig">bármelyik érintett fiók törléséig; a barátság megszüntetése az üzeneteket nem törli</td></tr>
+    <tr><td>Kihívások, azaz a két résztvevő, a tippjeik, a pontok és az eredmény</td><td data-label="Cél">A baráti kihívások lebonyolítása</td><td data-label="Jogalap">szerződés</td><td data-label="Meddig">bármelyik résztvevő fiókjának törléséig; a nyitott kihívás a másik fél letiltásakor is törlődik</td></tr>
+    <tr><td>Saját meghívókód, és a regisztrációkor felhasznált meghívókód</td><td data-label="Cél">Ismerősök meghívása, barátkérés küldése a meghívó nevében</td><td data-label="Jogalap">szerződés</td><td data-label="Meddig">a saját kód a lecseréléséig vagy a fiók törléséig, a felhasznált kód a fiók törléséig</td></tr>
     <tr><td>Tiltások; jelentések, azaz a jelentett üzenet vagy felhasználónév másolata, az ok és a megjegyzés</td><td data-label="Cél">A felhasználók védelme, szabálysértések kivizsgálása</td><td data-label="Jogalap">jogos érdek</td><td data-label="Meddig">a tiltás feloldásáig vagy valamelyik fiók törléséig; a jelentés a bejelentett felhasználó fiókjának törléséig</td></tr>
     <tr><td>IP-cím, az eszköz és az alkalmazás technikai adatai a belépésekhez, szervernaplók, a próbálkozások száma</td><td data-label="Cél">Biztonság, visszaélések megelőzése, hibakeresés</td><td data-label="Jogalap">jogos érdek</td><td data-label="Meddig">a belépés adatai annak megszűnéséig, a próbálkozások száma a fiók törléséig, a naplók legfeljebb 1 évig</td></tr>
     <tr><td>Hibajelentés: a hiba leírása és helye a programban, az eszköz típusa, az operációs rendszer és az alkalmazás verziója, az alkalmazás indításai, véletlenszerű telepítési azonosító</td><td data-label="Cél">Hibák felderítése és javítása</td><td data-label="Jogalap">jogos érdek</td><td data-label="Meddig">legfeljebb 90 nap</td></tr>
@@ -49,9 +52,12 @@
   <thead><tr><th>Adat</th><th>Ki láthatja</th></tr></thead>
   <tbody>
     <tr><td>Felhasználónév, avatar</td><td>Bárki, regisztráció nélkül is. Akit letiltasz, az bejelentkezve nem látja.</td></tr>
-    <tr><td>Statisztika</td><td>A bejelentkezett felhasználók. Privát profilnál csak a barátaid.</td></tr>
+    <tr><td>Statisztika, szint</td><td>A bejelentkezett felhasználók. Privát profilnál csak a barátaid.</td></tr>
+    <tr><td>Ranglista, azaz helyezés, felhasználónév, avatar, nettó eredmény, a nyert és a vesztett szelvények száma</td><td>A bejelentkezett felhasználók. Privát profilnál csak a barátaid. Akit letiltasz, az nem lát rajta.</td></tr>
+    <tr><td>Kihívás</td><td>Te és a másik résztvevő. A tippedet a másik fél csak a meccs kezdése után látja.</td></tr>
+    <tr><td>Meghívólink</td><td>Aki megnyitja, regisztráció nélkül is látja a felhasználónevedet és az avatarodat. A linket bármikor lecserélheted, a régi ekkor megszűnik.</td></tr>
     <tr><td>Üzenetek</td><td>Te és a beszélgetőtársad.</td></tr>
-    <tr><td>E-mail-cím, egyenleg, szelvények, barátlista</td><td>Más felhasználó nem láthatja.</td></tr>
+    <tr><td>E-mail-cím, egyenleg, szelvények, barátlista, feladatok, az XP pontos száma</td><td>Más felhasználó nem láthatja.</td></tr>
   </tbody>
 </table>
 <p>Az üzenetek nem végpontok között titkosítottak, vagyis technikailag hozzáférhetők a szerveren. Nem olvassuk őket. Kivétel a jelentett üzenet, amelyről másolatot kapunk, és az, ha jogszabály kötelez rá. Kérjük, érzékeny adatot ne küldj üzenetben.</p>
@@ -89,7 +95,7 @@
   <li><strong>Tiltakozás:</strong> a jogos érdeken alapuló adatkezelés ellen a helyzetedre hivatkozva tiltakozhatsz. Ilyenkor abbahagyjuk, kivéve, ha kényszerítő jogos okunk van rá, vagy jogi igényhez kell az adat.</li>
 </ul>
 <p>Írj a <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> címre. Egy hónapon belül, ingyen válaszolunk. Összetett kérelemnél ez két hónappal meghosszabbítható, erről az első hónapban szólunk. Ha nem vagyunk biztosak abban, hogy tényleg te írsz, megerősítést kérünk a regisztrált e-mail-címedről.</p>
-<p>A szelvények elszámolása automatikus, de csak játékpénzt érint. Olyan automatizált döntést vagy profilalkotást, amely joghatással járna rád, nem végzünk.</p>
+<p>A szelvények és a kihívások elszámolása, az XP jóváírása és a ranglista számítása automatikus, de csak a játékot érinti. Olyan automatizált döntést vagy profilalkotást, amely joghatással járna rád, nem végzünk.</p>
 
 <h2>8. Hova fordulhatsz panasszal?</h2>
 <p>Kérjük, először nekünk írj, hátha gyorsan meg tudjuk oldani. Panaszt közvetlenül is tehetsz a hatóságnál:</p>

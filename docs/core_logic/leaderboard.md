@@ -4,7 +4,7 @@ A lezárt szelvények nettó eredménye szerint rangsorol. XP, bónusz és egyen
 
 ## Olvasás: `get_leaderboard(p_period, p_scope)`
 - `p_period`: `week`, `month` vagy `all`. `p_scope`: `everyone` (alap) vagy `friends` (a hívóval együtt).
-- Vendég is hívhatja, de csak `everyone` körrel.
+- Csak bejelentkezve hívható. Vendégnek a név és az eredmény alapból nem lehet nyitott (GDPR 25. cikk (2) bekezdés).
 
 | Mező | Tartalom |
 | --- | --- |
@@ -12,7 +12,7 @@ A lezárt szelvények nettó eredménye szerint rangsorol. XP, bónusz és egyen
 | `updated_at` | a számítás ideje; a lista minden hívásnál frissen készül |
 | `min_tickets` | ennyi nyert vagy vesztett szelvénytől jár helyezés (`leaderboard_min_tickets`) |
 | `entries` | az első 100 sor: `rank`, `user_id`, `nickname`, `avatar_key`, `net`, `won`, `lost` |
-| `me` | a hívó saját sora akkor is, ha nincs az első 100-ban; a minimum alatt a `rank` `null`; vendégnél `null` |
+| `me` | a hívó saját sora akkor is, ha nincs az első 100-ban; a minimum alatt a `rank` `null` |
 
 A találati arányt az app számolja: `won / (won + lost)`, ahogy a profilon.
 

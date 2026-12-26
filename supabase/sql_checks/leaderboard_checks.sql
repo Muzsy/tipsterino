@@ -25,13 +25,12 @@ CREATE FUNCTION pg_temp.ticket(p_key text, p_status text, p_stake integer, p_pay
           p_status, p_payout, CASE WHEN p_status <> 'open' THEN p_settled_at END);
 $$;
 
--- Null viewer: a guest.
 CREATE FUNCTION pg_temp.board(p_viewer text, p_period text, p_scope text) RETURNS jsonb
   LANGUAGE plpgsql AS $$
 DECLARE v_answer jsonb;
 BEGIN
-  PERFORM set_config('request.jwt.claim.sub', coalesce(pg_temp.uid(p_viewer)::text, ''), true);
-  IF p_viewer IS NULL THEN SET LOCAL ROLE anon; ELSE SET LOCAL ROLE authenticated; END IF;
+  PERFORM set_config('request.jwt.claim.sub', pg_temp.uid(p_viewer)::text, true);
+  SET LOCAL ROLE authenticated;
   v_answer := public.get_leaderboard(p_period, p_scope);
   RESET ROLE;
   RETURN v_answer;
@@ -47,7 +46,7 @@ BEGIN
          WITH ORDINALITY AS x(e, n);
   IF v_list IS DISTINCT FROM p_list THEN
     RAISE EXCEPTION '% % for %: expected %, got %', p_period, p_scope,
-      coalesce(p_viewer, 'a guest'), p_list, v_list;
+      p_viewer, p_list, v_list;
   END IF;
 END $$;
 
@@ -67,19 +66,35 @@ BEGIN
     END IF;
   END LOOP;
 
+  -- Guests are kept out by the grant and by the function itself.
+  IF has_function_privilege('anon', 'public.get_leaderboard(text, text)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'a guest can call the leaderboard';
+  END IF;
   PERFORM set_config('request.jwt.claim.sub', '', true);
   FOREACH v_call IN ARRAY ARRAY[
-    $c$get_leaderboard('day')$c$, $c$get_leaderboard(NULL)$c$,
-    $c$get_leaderboard('week', 'team')$c$, $c$get_leaderboard('week', NULL)$c$,
-    $c$get_leaderboard('week', 'friends')$c$
+    $c$get_leaderboard('week')$c$, $c$get_leaderboard('all', 'friends')$c$
   ] LOOP
     v_state := NULL;
     BEGIN
       EXECUTE 'SELECT public.' || v_call;
     EXCEPTION WHEN OTHERS THEN v_state := SQLSTATE;
     END;
-    IF v_state IS DISTINCT FROM
-       (CASE WHEN v_call LIKE '%friends%' THEN '28000' ELSE '22023' END) THEN
+    IF v_state IS DISTINCT FROM '28000' THEN
+      RAISE EXCEPTION '% answered a guest: %', v_call, coalesce(v_state, 'without an error');
+    END IF;
+  END LOOP;
+
+  PERFORM set_config('request.jwt.claim.sub', pg_temp.uid('a')::text, true);
+  FOREACH v_call IN ARRAY ARRAY[
+    $c$get_leaderboard('day')$c$, $c$get_leaderboard(NULL)$c$,
+    $c$get_leaderboard('week', 'team')$c$, $c$get_leaderboard('week', NULL)$c$
+  ] LOOP
+    v_state := NULL;
+    BEGIN
+      EXECUTE 'SELECT public.' || v_call;
+    EXCEPTION WHEN OTHERS THEN v_state := SQLSTATE;
+    END;
+    IF v_state IS DISTINCT FROM '22023' THEN
       RAISE EXCEPTION '% answered %', v_call, coalesce(v_state, 'without an error');
     END IF;
   END LOOP;
@@ -126,8 +141,7 @@ DECLARE
   v_week record;
 BEGIN
   IF pg_temp.board('a', 'week', 'everyone') -> 'entries' <> '[]'
-     OR pg_temp.board('a', 'week', 'everyone') -> 'me' ->> 'rank' IS NOT NULL
-     OR pg_temp.board(NULL, 'week', 'everyone') -> 'me' <> 'null' THEN
+     OR pg_temp.board('a', 'week', 'everyone') -> 'me' ->> 'rank' IS NOT NULL THEN
     RAISE EXCEPTION 'wrong empty list';
   END IF;
 
@@ -146,7 +160,7 @@ BEGIN
 
   -- Equal results: the rate decides, then the number of tickets, then a shared rank.
   PERFORM pg_temp.expect('a', 'week', 'everyone', '1d 2b 2c 4a');
-  PERFORM pg_temp.expect(NULL, 'month', 'everyone', '1d 2b 2c 4a');
+  PERFORM pg_temp.expect('e', 'month', 'everyone', '1d 2b 2c 4a');
 
   v_me := pg_temp.board('e', 'week', 'everyone') -> 'me';
   IF v_me ->> 'rank' IS NOT NULL OR v_me @> '{"net": 1600, "won": 2, "lost": 0}' IS NOT TRUE THEN
@@ -202,7 +216,7 @@ BEGIN
   -- d becomes private: on the own list and on those of friends only.
   PERFORM set_config('request.jwt.claim.sub', pg_temp.uid('d')::text, true);
   PERFORM public.set_private_profile(true);
-  PERFORM pg_temp.expect(NULL, 'all', 'everyone', '1b 1c 3a');
+  PERFORM pg_temp.expect('e', 'all', 'everyone', '1b 1c 3a');
   PERFORM pg_temp.expect('a', 'all', 'everyone', '1b 1c 3a');
   PERFORM pg_temp.expect('a', 'all', 'friends', '1d 2b 3a');
   PERFORM pg_temp.expect('d', 'all', 'everyone', '1d 2b 2c 4a');
