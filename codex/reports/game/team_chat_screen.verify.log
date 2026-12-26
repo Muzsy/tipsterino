@@ -167,7 +167,7 @@ Got dependencies!
 75 packages have newer versions incompatible with dependency constraints.
 Try `flutter pub outdated` for more information.
 Analyzing app...                                                
-No issues found! (ran in 2.9s)
+No issues found! (ran in 3.9s)
    Woah! You appear to be trying to run flutter as root.
    We strongly recommend running the flutter tool without superuser privileges.
   /
@@ -384,247 +384,221 @@ AuthCallbackHandler AuthException code=null status=null
 00:09 +116: /home/claude/tipsterino/app/test/unit/user_events_provider_test.dart: error handling markRead failure keeps readAt null and surfaces error
 00:10 +117: /home/claude/tipsterino/app/test/widget/leaderboard_test.dart: shows places, results and what the user still needs
 00:11 +118: /home/claude/tipsterino/app/test/widget/tasks_test.dart: shows the level, and the tasks with progress and time left
-00:11 +119: /home/claude/tipsterino/app/test/widget/leaderboard_test.dart: the own row is not repeated below a list that has it
-00:12 +120: /home/claude/tipsterino/app/test/widget/tasks_test.dart: a failed load can be repeated
+00:12 +119: /home/claude/tipsterino/app/test/widget/tasks_test.dart: shows the level, and the tasks with progress and time left
+00:12 +120: /home/claude/tipsterino/app/test/widget/leaderboard_test.dart: period and friends are asked from the server
 00:12 +121: /home/claude/tipsterino/app/test/widget/leaderboard_test.dart: period and friends are asked from the server
 00:12 +122: /home/claude/tipsterino/app/test/widget/tasks_test.dart: home shows the next task, and opens all of them
-00:12 +123: /home/claude/tipsterino/app/test/widget/leaderboard_test.dart: a guest is asked to sign in, on the home screen too
-00:12 +124: /home/claude/tipsterino/app/test/widget/leaderboard_test.dart: a guest is asked to sign in, on the home screen too
-00:13 +125: /home/claude/tipsterino/app/test/widget/leaderboard_test.dart: a guest is asked to sign in, on the home screen too
+00:13 +123: /home/claude/tipsterino/app/test/widget/leaderboard_test.dart: a guest is asked to sign in, on the home screen too
+00:13 +124: /home/claude/tipsterino/app/test/widget/leaderboard_test.dart: a guest is asked to sign in, on the home screen too
+00:13 +125: /home/claude/tipsterino/app/test/widget/tasks_test.dart: a guest is asked to sign in
 00:13 +126: /home/claude/tipsterino/app/test/widget/leaderboard_test.dart: a failed load can be repeated
 00:13 +127: /home/claude/tipsterino/app/test/widget/leaderboard_test.dart: home shows the first 3 of the week and the own row
-00:13 +128: /home/claude/tipsterino/app/test/widget/leaderboard_test.dart: home leaves out a week without places
+00:14 +128: /home/claude/tipsterino/app/test/widget/leaderboard_test.dart: home leaves out a week without places
 00:14 +129: /home/claude/tipsterino/app/test/widget/events_inbox_filter_test.dart: filter bar toggles events
 00:15 +130: /home/claude/tipsterino/app/test/widget/delete_account_test.dart: nothing happens without a password and a confirmation
 00:15 +131: /home/claude/tipsterino/app/test/widget/delete_account_test.dart: nothing happens without a password and a confirmation
-00:15 +132: /home/claude/tipsterino/app/test/widget/delete_account_test.dart: nothing happens without a password and a confirmation
-00:15 +133: /home/claude/tipsterino/app/test/widget/delete_account_test.dart: nothing happens without a password and a confirmation
-00:15 +134: /home/claude/tipsterino/app/test/widget/events_inbox_filter_test.dart: challenge events are readable
+00:16 +132: /home/claude/tipsterino/app/test/widget/events_inbox_filter_test.dart: settled tickets have their own filter and open the ticket
+00:16 +133: /home/claude/tipsterino/app/test/widget/delete_account_test.dart: a refusal or an error keeps the user signed in
+00:16 +134: /home/claude/tipsterino/app/test/widget/delete_account_test.dart: a refusal or an error keeps the user signed in
 00:16 +135: /home/claude/tipsterino/app/test/widget/delete_account_test.dart: a refusal or an error keeps the user signed in
-00:16 +136: /home/claude/tipsterino/app/test/widget/delete_account_test.dart: a refusal or an error keeps the user signed in
+00:16 +136: /home/claude/tipsterino/app/test/widget/events_inbox_filter_test.dart: reactions to tips are readable
 00:16 +137: /home/claude/tipsterino/app/test/widget/delete_account_test.dart: a deleted account is signed out
-00:16 +138: /home/claude/tipsterino/app/test/widget/auth_signup_wizard_step1_test.dart: Step 1 Next button enables after email+password rules
+00:17 +138: /home/claude/tipsterino/app/test/widget/auth_signup_wizard_step1_test.dart: Step 1 Next button enables after email+password rules
 00:18 +139: /home/claude/tipsterino/app/test/widget/profile_screens_test.dart: own profile: statistics and a new avatar
 00:19 +140: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_refresh_lock_test.dart: refresh controls disabled while markAllRead in progress
-00:20 +141: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_refresh_lock_test.dart: refresh controls disabled while markAllRead in progress
+00:19 +141: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_refresh_lock_test.dart: refresh controls disabled while markAllRead in progress
 00:20 +142: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_refresh_lock_test.dart: refresh controls disabled while markAllRead in progress
-00:21 +143: /home/claude/tipsterino/app/test/widget/profile_screens_test.dart: own profile without a settled ticket
-00:21 +144: /home/claude/tipsterino/app/test/widget/profile_screens_test.dart: a private profile hides the statistics
+00:20 +143: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_refresh_lock_test.dart: refresh controls disabled while markAllRead in progress
+00:20 +144: /home/claude/tipsterino/app/test/widget/profile_screens_test.dart: a private profile hides the statistics
 00:21 +145: /home/claude/tipsterino/app/test/widget/profile_screens_test.dart: the button follows the relation
-00:22 +146: /home/claude/tipsterino/app/test/widget/blocked_users_test.dart: a blocked user can be unblocked
+00:21 +146: /home/claude/tipsterino/app/test/widget/blocked_users_test.dart: a blocked user can be unblocked
 00:22 +147: /home/claude/tipsterino/app/test/widget/blocked_users_test.dart: a blocked user can be unblocked
 00:22 +148: /home/claude/tipsterino/app/test/widget/profile_screens_test.dart: the private switch is saved, a failure is told
 00:22 +149: /home/claude/tipsterino/app/test/widget/profile_screens_test.dart: language and theme apply at once and are remembered
-00:23 +150: /home/claude/tipsterino/app/test/widget/events_inbox_route_test.dart: /events renders offline inbox content
+00:23 +150: /home/claude/tipsterino/app/test/widget/profile_screens_test.dart: a released app does not show developer texts
 00:23 +151: /home/claude/tipsterino/app/test/widget/events_inbox_route_test.dart: /events renders offline inbox content
 00:24 +152: /home/claude/tipsterino/app/test/widget/challenges_test.dart: a friend is challenged on the chosen matches
 Creating the challenge failed: Exception: offline
 00:26 +153: /home/claude/tipsterino/app/test/widget/auth_signup_wizard_step3_test.dart: Step 3 submits only with consents and navigates
-00:27 +154: /home/claude/tipsterino/app/test/widget/challenges_test.dart: something new on a closed challenge opens the closed ones when none is open
-00:27 +155: /home/claude/tipsterino/app/test/widget/auth_signup_wizard_step3_test.dart: Step 3 clears stale submit error before successful retry
+00:26 +154: /home/claude/tipsterino/app/test/widget/auth_signup_wizard_step3_test.dart: Step 3 submits only with consents and navigates
+00:26 +155: /home/claude/tipsterino/app/test/widget/challenges_test.dart: something new on a closed challenge is only marked when there is an open one
 00:27 +156: /home/claude/tipsterino/app/test/widget/auth_signup_wizard_step3_test.dart: Step 3 clears stale submit error before successful retry
-00:28 +157: /home/claude/tipsterino/app/test/widget/auth_signup_wizard_step3_test.dart: Step 3 clears stale submit error before successful retry
-00:28 +158: /home/claude/tipsterino/app/test/widget/challenges_test.dart: the server can refuse a challenge
-00:28 +159: /home/claude/tipsterino/app/test/widget/challenges_test.dart: the server can refuse a challenge
-00:28 +160: /home/claude/tipsterino/app/test/widget/challenges_test.dart: the server can refuse a challenge
-00:28 +161: /home/claude/tipsterino/app/test/widget/challenges_test.dart: without friends the friend search is offered
+00:27 +157: /home/claude/tipsterino/app/test/widget/auth_signup_wizard_step3_test.dart: Step 3 clears stale submit error before successful retry
+00:27 +158: /home/claude/tipsterino/app/test/widget/challenges_test.dart: the server can refuse a challenge
+00:27 +159: /home/claude/tipsterino/app/test/widget/challenges_test.dart: the server can refuse a challenge
+00:27 +160: /home/claude/tipsterino/app/test/widget/challenges_test.dart: the server can refuse a challenge
+00:27 +161: /home/claude/tipsterino/app/test/widget/challenges_test.dart: without friends the friend search is offered
 00:28 +162: /home/claude/tipsterino/app/test/widget/challenges_test.dart: an invitation is accepted with a tip on every match
-00:29 +163: /home/claude/tipsterino/app/test/widget/home_screen_test.dart: shows who is signed in, the tickets and the next matches
+00:28 +163: /home/claude/tipsterino/app/test/widget/home_screen_test.dart: shows who is signed in, the tickets and the next matches
 00:29 +164: /home/claude/tipsterino/app/test/widget/home_screen_test.dart: shows who is signed in, the tickets and the next matches
-00:30 +165: /home/claude/tipsterino/app/test/widget/challenges_test.dart: a finished challenge shows points, tips and the record
-00:30 +166: /home/claude/tipsterino/app/test/widget/home_screen_test.dart: empty blocks and old results are left out
-00:30 +167: /home/claude/tipsterino/app/test/widget/challenges_test.dart: the tip of the friend is hidden until the kickoff
-00:30 +168: /home/claude/tipsterino/app/test/widget/home_screen_test.dart: a failed block leaves the others usable
-00:30 +169: /home/claude/tipsterino/app/test/widget/challenges_test.dart: a failed list can be loaded again, a lost challenge is told
-00:30 +170: /home/claude/tipsterino/app/test/widget/home_screen_test.dart: a guest sees the introduction and the matches
+00:29 +165: /home/claude/tipsterino/app/test/widget/home_screen_test.dart: shows who is signed in, the tickets and the next matches
+00:29 +166: /home/claude/tipsterino/app/test/widget/challenges_test.dart: the tip of the friend is hidden until the kickoff
+00:29 +167: /home/claude/tipsterino/app/test/widget/home_screen_test.dart: empty blocks and old results are left out
+00:29 +168: /home/claude/tipsterino/app/test/widget/challenges_test.dart: a failed list can be loaded again, a lost challenge is told
+00:30 +169: /home/claude/tipsterino/app/test/widget/home_screen_test.dart: a failed block leaves the others usable
+00:30 +170: /home/claude/tipsterino/app/test/widget/challenges_test.dart: the menu stays while friends, chat and challenges open
 00:30 +171: /home/claude/tipsterino/app/test/widget/challenges_test.dart: the menu stays while friends, chat and challenges open
-00:32 +172: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_test.dart: mark all read honors current filter and shows snackbar
+00:31 +172: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_test.dart: mark all read honors current filter and shows snackbar
 00:33 +173: /home/claude/tipsterino/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
-00:35 +174: /home/claude/tipsterino/app/test/widget/auth_verify_pending_resend_test.dart: Verify pending resend throttles and shows feedback
-00:35 +175: /home/claude/tipsterino/app/test/widget/auth_verify_pending_resend_test.dart: Auth callback route handles errors gracefully
+00:33 +174: /home/claude/tipsterino/app/test/widget/auth_verify_pending_resend_test.dart: Verify pending resend throttles and shows feedback
+00:34 +175: /home/claude/tipsterino/app/test/widget/wallet_screens_test.dart: the balance on the home screen opens the transactions
+00:34 +175: /home/claude/tipsterino/app/test/widget/auth_verify_pending_resend_test.dart: Auth callback route handles errors gracefully
 AuthCallbackHandler outcome: AuthCallbackOutcome.expired
-00:35 +176: /home/claude/tipsterino/app/test/widget/wallet_screens_test.dart: the balance on the home screen opens the transactions
-00:37 +177: /home/claude/tipsterino/app/test/widget/events_inbox_daily_bonus_test.dart: daily bonus events render localized copy and mark read flows
-00:37 +178: /home/claude/tipsterino/app/test/widget/wallet_screens_test.dart: a balance that failed to load can be retried
-00:37 +179: /home/claude/tipsterino/app/test/widget/wallet_screens_test.dart: transactions: error, retry, empty state
-00:37 +180: /home/claude/tipsterino/app/test/widget/wallet_screens_test.dart: transactions: scrolling loads the older ones
-00:38 +181: /home/claude/tipsterino/app/test/widget/events_inbox_polling_refresh_test.dart: polling refresh triggers while visible and cancels on navigate away
-00:39 +182: /home/claude/tipsterino/app/test/widget/auth_signup_wizard_step2_test.dart: Step 2 enables Next only when nickname is available
-00:40 +183: /home/claude/tipsterino/app/test/widget/wide_window_test.dart: a narrow window has the menu at the bottom
-00:41 +184: /home/claude/tipsterino/app/test/widget/notices_test.dart: what was there at the start is only counted
-00:42 +185: /home/claude/tipsterino/app/test/widget/notices_test.dart: what was there at the start is only counted
-00:42 +186: /home/claude/tipsterino/app/test/widget/notices_test.dart: what was there at the start is only counted
-00:42 +187: /home/claude/tipsterino/app/test/widget/wide_window_test.dart: an unknown address opens the home screen
-00:42 +188: /home/claude/tipsterino/app/test/widget/notices_test.dart: a new message shows its sender and opens the chat
-00:43 +189: /home/claude/tipsterino/app/test/widget/notices_test.dart: a new message shows its sender and opens the chat
-00:43 +190: /home/claude/tipsterino/app/test/widget/notices_test.dart: a new message shows its sender and opens the chat
-00:43 +191: /home/claude/tipsterino/app/test/widget/notices_test.dart: a message without a visible sender is announced too
-00:43 +192: /home/claude/tipsterino/app/test/widget/notices_test.dart: a new friend request opens the friends
-00:44 +193: /home/claude/tipsterino/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
-00:44 +194: /home/claude/tipsterino/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
-00:45 +194: /home/claude/tipsterino/app/test/widget/notices_test.dart: news of the team opens it, which reads the news
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: ['team-round']
-  Actual: []
-   Which: at location [0] is [] which shorter than expected
-
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///home/claude/tipsterino/app/test/widget/notices_test.dart:302:5)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1682:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-This was caught by the test expectation on the following line:
-  file:///home/claude/tipsterino/app/test/widget/notices_test.dart line 302
-The test description was:
-  news of the team opens it, which reads the news
-════════════════════════════════════════════════════════════════════════════════════════════════════
-00:45 +194 -1: /home/claude/tipsterino/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
-00:45 +194 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: news of the team opens it, which reads the news [E]
-  Test failed. See exception logs above.
-  The test description was: news of the team opens it, which reads the news
-  
-00:45 +195 -1: /home/claude/tipsterino/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
-00:46 +196 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications show the unread messages of the team in one row
-00:46 +197 -1: /home/claude/tipsterino/app/test/widget/look_test.dart: light and dark mode follow the setting
-00:46 +198 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications open a conversation with one tap
-00:46 +199 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications open a conversation with one tap
-00:46 +200 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications open a conversation with one tap
-00:46 +201 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications open a conversation with one tap
-00:46 +202 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications open a conversation with one tap
-00:46 +203 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications open a conversation with one tap
-00:46 +204 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications open a conversation with one tap
-00:46 +205 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications open a conversation with one tap
-00:46 +206 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications open a conversation with one tap
-00:46 +207 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications open a conversation with one tap
-00:46 +208 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications open a conversation with one tap
-00:46 +209 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications open a conversation with one tap
-00:46 +210 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications open a conversation with one tap
-00:46 +211 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications open a friend request
-00:47 +212 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications are all read with one button
-00:47 +213 -1: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: success state surfaces continue CTA
-00:47 +214 -1: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: success state surfaces continue CTA
+00:34 +176: /home/claude/tipsterino/app/test/widget/wallet_screens_test.dart: the balance on the home screen opens the transactions
+00:35 +177: /home/claude/tipsterino/app/test/widget/events_inbox_daily_bonus_test.dart: daily bonus events render localized copy and mark read flows
+00:36 +178: /home/claude/tipsterino/app/test/widget/events_inbox_daily_bonus_test.dart: daily bonus events render localized copy and mark read flows
+00:36 +179: /home/claude/tipsterino/app/test/widget/events_inbox_daily_bonus_test.dart: daily bonus events render localized copy and mark read flows
+00:36 +180: /home/claude/tipsterino/app/test/widget/wallet_screens_test.dart: transactions: scrolling loads the older ones
+00:37 +181: /home/claude/tipsterino/app/test/widget/events_inbox_polling_refresh_test.dart: polling refresh triggers while visible and cancels on navigate away
+00:38 +182: /home/claude/tipsterino/app/test/widget/auth_signup_wizard_step2_test.dart: Step 2 enables Next only when nickname is available
+00:39 +183: /home/claude/tipsterino/app/test/widget/wide_window_test.dart: a narrow window has the menu at the bottom
+00:40 +184: /home/claude/tipsterino/app/test/widget/notices_test.dart: what was there at the start is only counted
+00:41 +185: /home/claude/tipsterino/app/test/widget/notices_test.dart: what was there at the start is only counted
+00:41 +186: /home/claude/tipsterino/app/test/widget/wide_window_test.dart: a 1400.0 wide window has a side menu that works
+00:41 +187: /home/claude/tipsterino/app/test/widget/notices_test.dart: a new message shows its sender and opens the chat
+00:41 +188: /home/claude/tipsterino/app/test/widget/notices_test.dart: a new message shows its sender and opens the chat
+00:41 +189: /home/claude/tipsterino/app/test/widget/wide_window_test.dart: the login screen has a way home without a back button
+00:41 +190: /home/claude/tipsterino/app/test/widget/notices_test.dart: a message without a visible sender is announced too
+00:42 +191: /home/claude/tipsterino/app/test/widget/wide_window_test.dart: legal links without an address are left out
+00:42 +192: /home/claude/tipsterino/app/test/widget/notices_test.dart: a new friend request opens the friends
+00:42 +193: /home/claude/tipsterino/app/test/widget/notices_test.dart: news of a challenge opens it, which reads the news
+00:42 +194: /home/claude/tipsterino/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:43 +195: /home/claude/tipsterino/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:43 +196: /home/claude/tipsterino/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:44 +197: /home/claude/tipsterino/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:44 +198: /home/claude/tipsterino/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:44 +199: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications open a friend request
+00:44 +200: /home/claude/tipsterino/app/test/widget/look_test.dart: light and dark mode follow the setting
+00:45 +201: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications are all read with one button
+00:45 +202: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications are all read with one button
+00:45 +203: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications are all read with one button
+00:45 +204: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications are all read with one button
+00:45 +205: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications are all read with one button
+00:45 +206: /home/claude/tipsterino/app/test/widget/look_test.dart: stickers dark shows the ranking and challenge patterns
+00:45 +207: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications other filters leave messages alone
+00:45 +208: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications other filters leave messages alone
+00:45 +209: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications other filters leave messages alone
+00:45 +210: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications other filters leave messages alone
+00:45 +211: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications other filters leave messages alone
+00:45 +212: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications other filters leave messages alone
+00:45 +213: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications other filters leave messages alone
+00:45 +214: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications other filters leave messages alone
+00:45 +215: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications follow what happens elsewhere
+00:45 +216: /home/claude/tipsterino/app/test/widget/notices_test.dart: opening a ticket reads its result
+00:46 +217: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: success state surfaces continue CTA
 AuthCallbackHandler outcome: AuthCallbackOutcome.success
-00:48 +215 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications follow what happens elsewhere
-00:48 +215 -1: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: expired state shows login and resend actions
+00:46 +218: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: success state surfaces continue CTA
+00:46 +219: /home/claude/tipsterino/app/test/widget/auth_callback_screen_test.dart: expired state shows login and resend actions
 AuthCallbackHandler outcome: AuthCallbackOutcome.expired
-00:48 +216 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the notifications follow what happens elsewhere
-00:48 +217 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: opening a ticket reads its result
-00:48 +218 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the bell is on every main screen
-00:48 +219 -1: /home/claude/tipsterino/app/test/widget/notices_test.dart: the bell is on every main screen
-00:49 +220 -1: /home/claude/tipsterino/app/test/widget/invites_test.dart: the own link can be shared, copied and replaced
+00:47 +220: /home/claude/tipsterino/app/test/widget/invites_test.dart: the link leads to this website, from the app to the public one
+00:47 +221: /home/claude/tipsterino/app/test/widget/invites_test.dart: the own link can be shared, copied and replaced
 Sharing the invite failed: Exception: not supported
-00:50 +221 -1: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: login opens the request, which waits before sending again
-00:51 +222 -1: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: login opens the request, which waits before sending again
-00:51 +223 -1: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: login opens the request, which waits before sending again
-00:51 +224 -1: /home/claude/tipsterino/app/test/widget/invites_test.dart: a member gets the friend request
-00:51 +225 -1: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: a failed request can be repeated at once
-00:51 +226 -1: /home/claude/tipsterino/app/test/widget/invites_test.dart: an own, a wrong and a failing invite are explained
-00:52 +227 -1: /home/claude/tipsterino/app/test/widget/invites_test.dart: an own, a wrong and a failing invite are explained
-00:52 +228 -1: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: an expired link offers a new one
-00:52 +229 -1: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: without a connection the same link can be opened again
-00:52 +230 -1: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: the password is hidden until it is revealed
-00:53 +231 -1: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
-00:54 +232 -1: /home/claude/tipsterino/app/test/widget/daily_bonus_tile_test.dart: default state shows CTA and available text
-00:54 +233 -1: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: home shows three cards and leads to all
-00:54 +234 -1: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: home shows three cards and leads to all
-00:54 +235 -1: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: home shows three cards and leads to all
-00:54 +236 -1: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: home shows three cards and leads to all
-00:54 +237 -1: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: home shows three cards and leads to all
-00:54 +238 -1: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: home shows three cards and leads to all
-00:54 +239 -1: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: home shows three cards and leads to all
-00:55 +240 -1: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: tips are hidden until the kickoff
-00:55 +241 -1: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: the summary tells who got it right
-00:55 +242 -1: /home/claude/tipsterino/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
-00:56 +243 -1: /home/claude/tipsterino/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
-00:56 +244 -1: /home/claude/tipsterino/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
-00:57 +245 -1: /home/claude/tipsterino/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
-00:58 +246 -1: /home/claude/tipsterino/app/test/widget/app_smoke_test.dart: Guest-first boot lands on Home with CTA
-00:59 +247 -1: /home/claude/tipsterino/app/test/widget/app_smoke_test.dart: Guest-first boot lands on Home with CTA
-00:59 +248 -1: /home/claude/tipsterino/app/test/widget/teams_test.dart: tips are sent for every match of the week
-01:00 +249 -1: /home/claude/tipsterino/app/test/widget/l10n_test.dart: AppLocalizations supports English and Hungarian labels
-01:00 +250 -1: /home/claude/tipsterino/app/test/widget/teams_test.dart: who changed team waits for the next week
-01:00 +251 -1: /home/claude/tipsterino/app/test/widget/teams_test.dart: after the kickoff the points and the tips are shown
-01:01 +252 -1: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: submits the slip, opens the ticket and empties the slip
-01:02 +253 -1: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: submits the slip, opens the ticket and empties the slip
-01:02 +254 -1: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: submits the slip, opens the ticket and empties the slip
-01:03 +255 -1: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: submits the slip, opens the ticket and empties the slip
-01:03 +256 -1: /home/claude/tipsterino/app/test/widget/teams_test.dart: a team invite leads into the team
-01:03 +257 -1: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: the stake is checked against the limits and the balance
-01:03 +258 -1: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: the stake is checked against the limits and the balance
-01:04 +259 -1: /home/claude/tipsterino/app/test/widget/teams_test.dart: the chat shows messages and what happened
-01:04 +260 -1: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: changed odds need approval before a ticket is created
-01:04 +261 -1: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: changed odds need approval before a ticket is created
-01:04 +262 -1: /home/claude/tipsterino/app/test/widget/teams_test.dart: older messages load while scrolling back
-01:05 +263 -1: /home/claude/tipsterino/app/test/widget/teams_test.dart: older messages load while scrolling back
-01:05 +264 -1: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: stale odds can be tried again
-01:05 +265 -1: /home/claude/tipsterino/app/test/widget/teams_test.dart: only the captain deletes, others can report
-01:06 +266 -1: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: a balance spent on another phone is shown at the stake
-01:06 +267 -1: /home/claude/tipsterino/app/test/widget/teams_test.dart: a new team message is announced elsewhere
-01:06 +267 -1: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: a lost answer is asked again with the same request
+00:48 +222: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: login opens the request, which waits before sending again
+00:49 +223: /home/claude/tipsterino/app/test/widget/invites_test.dart: a guest signs up with the invite
+00:49 +224: /home/claude/tipsterino/app/test/widget/invites_test.dart: a guest signs up with the invite
+00:49 +225: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: the link opens the form and a valid password is saved
+00:49 +226: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: the link opens the form and a valid password is saved
+00:49 +227: /home/claude/tipsterino/app/test/widget/invites_test.dart: a member gets the friend request
+00:49 +228: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: an expired link offers a new one
+00:50 +229: /home/claude/tipsterino/app/test/widget/invites_test.dart: an own, a wrong and a failing invite are explained
+00:50 +230: /home/claude/tipsterino/app/test/widget/invites_test.dart: an own, a wrong and a failing invite are explained
+00:50 +231: /home/claude/tipsterino/app/test/widget/password_reset_test.dart: the password is hidden until it is revealed
+00:51 +232: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+00:52 +233: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+00:52 +234: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+00:52 +235: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+00:52 +236: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+00:52 +237: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+00:52 +238: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+00:52 +239: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+00:52 +240: /home/claude/tipsterino/app/test/widget/match_feed_test.dart: home shows three cards and leads to all
+00:53 +241: /home/claude/tipsterino/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+00:53 +242: /home/claude/tipsterino/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+00:53 +243: /home/claude/tipsterino/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+00:54 +244: /home/claude/tipsterino/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+00:54 +245: /home/claude/tipsterino/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+00:55 +246: /home/claude/tipsterino/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+00:55 +247: /home/claude/tipsterino/app/test/widget/teams_test.dart: a team is created from the profile
+00:56 +248: /home/claude/tipsterino/app/test/widget/app_smoke_test.dart: Guest-first boot lands on Home with CTA
+00:57 +249: /home/claude/tipsterino/app/test/widget/teams_test.dart: tips are sent for every match of the week
+00:57 +250: /home/claude/tipsterino/app/test/widget/teams_test.dart: who changed team waits for the next week
+00:57 +251: /home/claude/tipsterino/app/test/widget/teams_test.dart: after the kickoff the points and the tips are shown
+00:57 +252: /home/claude/tipsterino/app/test/widget/teams_test.dart: after the kickoff the points and the tips are shown
+00:58 +253: /home/claude/tipsterino/app/test/widget/teams_test.dart: the captain manages the team
+00:59 +254: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: submits the slip, opens the ticket and empties the slip
+00:59 +255: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: submits the slip, opens the ticket and empties the slip
+01:00 +256: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: submits the slip, opens the ticket and empties the slip
+01:00 +257: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: submits the slip, opens the ticket and empties the slip
+01:00 +258: /home/claude/tipsterino/app/test/widget/teams_test.dart: a team that failed to load can be loaded again
+01:00 +259: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: the stake is checked against the limits and the balance
+01:01 +260: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: the stake is checked against the limits and the balance
+01:01 +261: /home/claude/tipsterino/app/test/widget/teams_test.dart: a message is sent, a refused one stays in the field
+01:01 +262: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: changed odds need approval before a ticket is created
+01:02 +263: /home/claude/tipsterino/app/test/widget/teams_test.dart: older messages load while scrolling back
+01:02 +264: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: a closed match blocks the submission until it is removed
+01:02 +265: /home/claude/tipsterino/app/test/widget/teams_test.dart: only the captain deletes, others can report
+01:02 +266: /home/claude/tipsterino/app/test/widget/teams_test.dart: only the captain deletes, others can report
+01:03 +267: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: a balance spent on another phone is shown at the stake
+01:03 +268: /home/claude/tipsterino/app/test/widget/teams_test.dart: a new team message is announced elsewhere
+01:03 +269: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: a lost answer is asked again with the same request
 Submitting the ticket got no answer: Exception: offline
+01:03 +270: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: a lost answer is asked again with the same request
 Submitting the ticket got no answer: Exception: offline
-01:06 +268 -1: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: a lost answer is asked again with the same request
-01:06 +269 -1: /home/claude/tipsterino/app/test/widget/teams_test.dart: without a team there is no chat
-01:06 +270 -1: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: a guest builds a slip and is asked to sign in
-01:07 +271 -1: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: signing in returns to the slip, other targets go home
-01:07 +272 -1: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: the ticket list: both tabs, details, paging
-01:08 +273 -1: /home/claude/tipsterino/app/test/widget/events_inbox_data_flow_test.dart: Initial load shows signup bonus and fetches page 0
-01:08 +274 -1: /home/claude/tipsterino/app/test/widget/events_inbox_data_flow_test.dart: Initial load shows signup bonus and fetches page 0
-01:08 +275 -1: /home/claude/tipsterino/app/test/widget/events_inbox_data_flow_test.dart: Initial load shows signup bonus and fetches page 0
-01:09 +276 -1: /home/claude/tipsterino/app/test/widget/events_inbox_data_flow_test.dart: Initial load shows signup bonus and fetches page 0
-01:09 +277 -1: /home/claude/tipsterino/app/test/widget/events_inbox_data_flow_test.dart: Null code event renders fallback text without crash
-01:09 +278 -1: /home/claude/tipsterino/app/test/widget/events_inbox_data_flow_test.dart: RefreshIndicator present and AppBar refresh triggers fetch again
-01:09 +279 -1: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: groups by day and league, then sorts by kickoff
-01:10 +280 -1: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: groups by day and league, then sorts by kickoff
-01:11 +281 -1: /home/claude/tipsterino/app/test/widget/events_inbox_data_flow_test.dart: MarkRead is idempotent (called once)
-01:11 +282 -1: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: one pick per match: replace, then remove
-01:11 +283 -1: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: a wide window has the slip beside the matches
-01:11 +284 -1: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: the bar multiplies the odds of all picks
-01:11 +285 -1: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest settings route redirects to login
-01:12 +286 -1: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest settings route redirects to login
-01:12 +287 -1: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest settings route redirects to login
-01:12 +288 -1: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest settings route redirects to login
-01:12 +289 -1: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest settings route redirects to login
-01:13 +290 -1: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest settings route redirects to login
-01:13 +291 -1: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest settings route redirects to login
-01:13 +292 -1: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: a failed pull-to-refresh shows the error
-01:13 +293 -1: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest bottom nav shows Home-Matches-Tickets-Profile
-01:13 +294 -1: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest bottom nav shows Home-Matches-Tickets-Profile
-01:13 +295 -1: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Auth bottom nav shows the same tabs, settings open from the profile
-01:14 +296 -1: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest opens the matches tab without login
-01:14 +297 -1: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
-01:14 +298 -1: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
-01:14 +299 -1: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
-01:15 +300 -1: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
-01:15 +301 -1: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
-01:16 +302 -1: /home/claude/tipsterino/app/test/widgets/friends_screen_test.dart: FriendsScreen renders with AppBar title
-01:17 +303 -1: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting someone who is not a friend cannot be written to
-01:18 +304 -1: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting someone who is not a friend cannot be written to
-01:18 +305 -1: /home/claude/tipsterino/app/test/widgets/friends_screen_test.dart: FriendsScreen shows empty state for accepted friends section
-01:18 +306 -1: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting the friend can be blocked after a confirmation
-01:18 +307 -1: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting the friend can be blocked after a confirmation
-01:19 +308 -1: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting the friend can be blocked after a confirmation
-01:19 +309 -1: /home/claude/tipsterino/app/test/widgets/friends_screen_test.dart: FriendsScreen a friend opens the chat, the avatar the profile
-01:19 +310 -1: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting only a received message can be reported
-01:20 +311 -1: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — rendering renders empty state when no messages
-01:20 +312 -1: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — rendering shows send button
-01:20 +313 -1: /home/claude/tipsterino/app/test/widgets/friend_search_result_item_test.dart: rejected requester sees "request sent" and no button
-01:21 +314 -1: /home/claude/tipsterino/app/test/widgets/friend_search_result_item_test.dart: rejected requester sees "request sent" and no button
-01:21 +315 -1: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — rendering calls markConversationAsRead on screen mount
-01:21 +316 -1: /home/claude/tipsterino/app/test/widgets/friend_search_result_item_test.dart: a request can be accepted, withdrawn or answered later
-01:21 +317 -1: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — multiple messages renders multiple messages from both participants
-01:21 +318 -1: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction send button is disabled when input is empty
-01:21 +319 -1: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction send button is enabled when input has text
-01:22 +320 -1: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction tapping send calls repository.sendMessage
-01:22 +321 -1: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction send button shows loading indicator while sending
-01:22 +322 -1: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction shows error snackbar when sendMessage throws ChatException
-01:23 +323 -1: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction locks the field when the friendship has ended
-01:23 +324 -1: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction a failed message can be sent again
-01:23 +325 -1: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction shows generic error snackbar on unknown exception
-01:24 +326 -1: Some tests failed.
+01:03 +271: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: a guest builds a slip and is asked to sign in
+01:04 +272: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: signing in returns to the slip, other targets go home
+01:04 +273: /home/claude/tipsterino/app/test/widget/events_inbox_data_flow_test.dart: Initial load shows signup bonus and fetches page 0
+01:05 +274: /home/claude/tipsterino/app/test/widget/events_inbox_data_flow_test.dart: Initial load shows signup bonus and fetches page 0
+01:05 +275: /home/claude/tipsterino/app/test/widget/events_inbox_data_flow_test.dart: Initial load shows signup bonus and fetches page 0
+01:05 +276: /home/claude/tipsterino/app/test/widget/events_inbox_data_flow_test.dart: Initial load shows signup bonus and fetches page 0
+01:05 +277: /home/claude/tipsterino/app/test/widget/bet_slip_screen_test.dart: a stake among the movements opens its ticket
+01:05 +278: /home/claude/tipsterino/app/test/widget/events_inbox_data_flow_test.dart: Null code event renders fallback text without crash
+01:06 +279: /home/claude/tipsterino/app/test/widget/events_inbox_data_flow_test.dart: RefreshIndicator present and AppBar refresh triggers fetch again
+01:06 +280: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: groups by day and league, then sorts by kickoff
+01:07 +281: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: groups by day and league, then sorts by kickoff
+01:07 +282: /home/claude/tipsterino/app/test/widget/events_inbox_data_flow_test.dart: MarkRead is idempotent (called once)
+01:07 +283: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: one pick per match: replace, then remove
+01:07 +284: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: a wide window has the slip beside the matches
+01:08 +285: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: the bar multiplies the odds of all picks
+01:08 +286: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest settings route redirects to login
+01:08 +287: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest settings route redirects to login
+01:09 +288: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest settings route redirects to login
+01:09 +289: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest settings route redirects to login
+01:09 +290: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest settings route redirects to login
+01:09 +291: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest settings route redirects to login
+01:09 +292: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest settings route redirects to login
+01:09 +293: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: a failed pull-to-refresh shows the error
+01:09 +294: /home/claude/tipsterino/app/test/widget/matches_screen_test.dart: a failed pull-to-refresh shows the error
+01:09 +295: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Auth bottom nav shows the same tabs, settings open from the profile
+01:10 +296: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Auth bottom nav shows the same tabs, settings open from the profile
+01:10 +297: /home/claude/tipsterino/app/test/widget/guest_routing_shells_test.dart: Guest opens the matches tab without login
+01:10 +298: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+01:11 +299: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+01:11 +300: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+01:11 +301: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+01:11 +302: /home/claude/tipsterino/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+01:12 +303: /home/claude/tipsterino/app/test/widgets/friends_screen_test.dart: FriendsScreen renders with AppBar title
+01:14 +304: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting someone who is not a friend cannot be written to
+01:14 +305: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting someone who is not a friend cannot be written to
+01:14 +306: /home/claude/tipsterino/app/test/widgets/friends_screen_test.dart: FriendsScreen shows empty state for accepted friends section
+01:14 +307: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting the friend can be blocked after a confirmation
+01:14 +308: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting the friend can be blocked after a confirmation
+01:15 +309: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting the friend can be blocked after a confirmation
+01:15 +310: /home/claude/tipsterino/app/test/widgets/friends_screen_test.dart: FriendsScreen a friend opens the chat, the avatar the profile
+01:15 +311: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen: blocking and reporting only a received message can be reported
+01:16 +312: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — rendering renders empty state when no messages
+01:16 +313: /home/claude/tipsterino/app/test/widgets/friend_search_result_item_test.dart: rejected requester sees "request sent" and no button
+01:16 +314: /home/claude/tipsterino/app/test/widgets/friend_search_result_item_test.dart: rejected requester sees "request sent" and no button
+01:17 +315: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — rendering input field is present
+01:17 +316: /home/claude/tipsterino/app/test/widgets/friend_search_result_item_test.dart: a request can be accepted, withdrawn or answered later
+01:17 +317: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — rendering calls markConversationAsRead on screen mount
+01:17 +318: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — multiple messages renders multiple messages from both participants
+01:17 +319: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction send button is disabled when input is empty
+01:17 +320: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction send button is enabled when input has text
+01:18 +321: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction tapping send calls repository.sendMessage
+01:18 +322: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction send button shows loading indicator while sending
+01:18 +323: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction shows error snackbar when sendMessage throws ChatException
+01:19 +324: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction locks the field when the friendship has ended
+01:19 +325: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction a failed message can be sent again
+01:19 +326: /home/claude/tipsterino/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction shows generic error snackbar on unknown exception
+01:20 +327: All tests passed!
+[DONE] app/ analyze + test OK

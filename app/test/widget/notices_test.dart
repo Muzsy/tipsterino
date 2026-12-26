@@ -9,6 +9,7 @@ import 'package:tipsterino/l10n/app_localizations_en.dart';
 import 'package:tipsterino/src/app/app.dart';
 import 'package:tipsterino/src/app/router/app_router.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
+import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
@@ -139,6 +140,9 @@ void main() {
           const SupabaseConfiguration(isConfigured: false),
         ),
         clockProvider.overrideWith((_) => Stream.value(DateTime.utc(2030))),
+        appSettingsProvider.overrideWith(
+          (_) async => const AppSettings({'teams_enabled': 1}),
+        ),
         currentUserIdProvider.overrideWith((ref) => ref.watch(_userId)),
         chatRepositoryProvider.overrideWithValue(chat),
         friendsRepositoryProvider.overrideWithValue(_FakeFriends()),
