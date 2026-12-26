@@ -39,7 +39,9 @@ class AppShell extends ConsumerWidget {
     const roomyPaths = ['/home', '/matches'];
     final content = ContentWidth(
       maxWidth: roomyPaths.contains(location) ? 1240 : 760,
-      child: child,
+      // Messages appear on the screen itself, so they do not cover the buttons
+      // at its bottom.
+      child: ScaffoldMessenger(child: child),
     );
 
     final width = MediaQuery.sizeOf(context).width;
@@ -120,7 +122,16 @@ class AppShell extends ConsumerWidget {
     ),
     _ShellTab(
       path: '/profile',
-      subPaths: ['/settings', '/events', '/transactions'],
+      subPaths: [
+        '/settings',
+        '/events',
+        '/transactions',
+        '/friends',
+        '/invite-friends',
+        '/users',
+        '/chat',
+        '/challenges',
+      ],
       icon: Icons.person,
       label: loc.profileTab,
       news: news,

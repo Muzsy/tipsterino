@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
-import 'package:tipsterino/src/shared/widgets/home_button.dart';
 
 import '../state/challenges_providers.dart';
 import '../widgets/challenge_tile.dart';
@@ -21,7 +20,6 @@ class ChallengesScreen extends StatelessWidget {
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-          leading: homeButtonWithoutBack(context),
           title: Text(loc.challenges_title),
           bottom: TabBar(
             tabs: [

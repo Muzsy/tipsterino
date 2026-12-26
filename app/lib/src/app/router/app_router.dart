@@ -33,7 +33,6 @@ import 'package:tipsterino/src/features/safety/presentation/blocked_users_screen
 import 'package:tipsterino/src/features/settings/presentation/screens/settings_screen.dart';
 import 'package:tipsterino/src/features/tasks/presentation/screens/tasks_screen.dart';
 import 'package:tipsterino/src/features/wallet/presentation/screens/coin_transactions_screen.dart';
-import 'package:tipsterino/src/shared/widgets/content_width.dart';
 
 GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
   final refreshNotifier = ref.watch(authRefreshNotifierProvider);
@@ -132,30 +131,6 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
         name: 'ticketsRedirect',
         redirect: (context, state) => '/bets',
       ),
-      // Chat — 1:1 direct messaging (auth-gated via global redirect).
-      // Not in the guest allowlist, so unauthenticated users are redirected to /auth/login.
-      GoRoute(
-        path: '/chat/:friendId',
-        name: 'chat',
-        builder: (context, state) {
-          final friendId = state.pathParameters['friendId'] ?? '';
-          return ContentWidth(child: ChatScreen(friendId: friendId));
-        },
-      ),
-      // Outside the shell, because friends and chat open it.
-      GoRoute(
-        path: '/users/:userId',
-        name: 'userProfile',
-        builder: (context, state) => ContentWidth(
-          child: UserProfileScreen(userId: state.pathParameters['userId']!),
-        ),
-      ),
-      // Friends — auth-gated (not in guest allowlist, so redirect applies).
-      GoRoute(
-        path: '/friends',
-        name: 'friends',
-        builder: (context, state) => const ContentWidth(child: FriendsScreen()),
-      ),
       // Page of an invite link, for guests too. The address is in links that
       // were sent, so it must not change.
       GoRoute(
@@ -163,45 +138,6 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
         name: 'invite',
         builder: (context, state) =>
             InviteLandingScreen(code: state.pathParameters['code']!),
-      ),
-      GoRoute(
-        path: '/invite-friends',
-        name: 'inviteFriends',
-        builder: (context, state) =>
-            const ContentWidth(child: InviteFriendsScreen()),
-      ),
-      // Challenges, auth-gated. Outside the shell, because profiles open them.
-      GoRoute(
-        path: '/challenges',
-        name: 'challenges',
-        builder: (context, state) =>
-            const ContentWidth(child: ChallengesScreen()),
-        routes: [
-          GoRoute(
-            path: 'new',
-            name: 'newChallenge',
-            builder: (context, state) =>
-                const ContentWidth(child: ChallengeFriendScreen()),
-          ),
-          GoRoute(
-            path: 'new/:friendId',
-            name: 'newChallengeFor',
-            builder: (context, state) => ContentWidth(
-              child: NewChallengeScreen(
-                friendId: state.pathParameters['friendId']!,
-              ),
-            ),
-          ),
-          GoRoute(
-            path: ':challengeId',
-            name: 'challenge',
-            builder: (context, state) => ContentWidth(
-              child: ChallengeScreen(
-                challengeId: state.pathParameters['challengeId']!,
-              ),
-            ),
-          ),
-        ],
       ),
       ShellRoute(
         builder: (context, state, child) => AppShell(child: child),
@@ -291,6 +227,62 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
             path: '/transactions',
             name: 'transactions',
             builder: (context, state) => const CoinTransactionsScreen(),
+          ),
+          // These open each other, so all of them are inside the shell: a second
+          // shell cannot be pushed over the first.
+          // Chat — 1:1 direct messaging (auth-gated via global redirect).
+          // Not in the guest allowlist, so unauthenticated users are redirected to /auth/login.
+          GoRoute(
+            path: '/chat/:friendId',
+            name: 'chat',
+            builder: (context, state) {
+              final friendId = state.pathParameters['friendId'] ?? '';
+              return ChatScreen(friendId: friendId);
+            },
+          ),
+          GoRoute(
+            path: '/users/:userId',
+            name: 'userProfile',
+            builder: (context, state) =>
+                UserProfileScreen(userId: state.pathParameters['userId']!),
+          ),
+          // Friends — auth-gated (not in guest allowlist, so redirect applies).
+          GoRoute(
+            path: '/friends',
+            name: 'friends',
+            builder: (context, state) => const FriendsScreen(),
+          ),
+          GoRoute(
+            path: '/invite-friends',
+            name: 'inviteFriends',
+            builder: (context, state) => const InviteFriendsScreen(),
+          ),
+          // Challenges, auth-gated.
+          GoRoute(
+            path: '/challenges',
+            name: 'challenges',
+            builder: (context, state) => const ChallengesScreen(),
+            routes: [
+              GoRoute(
+                path: 'new',
+                name: 'newChallenge',
+                builder: (context, state) => const ChallengeFriendScreen(),
+              ),
+              GoRoute(
+                path: 'new/:friendId',
+                name: 'newChallengeFor',
+                builder: (context, state) => NewChallengeScreen(
+                  friendId: state.pathParameters['friendId']!,
+                ),
+              ),
+              GoRoute(
+                path: ':challengeId',
+                name: 'challenge',
+                builder: (context, state) => ChallengeScreen(
+                  challengeId: state.pathParameters['challengeId']!,
+                ),
+              ),
+            ],
           ),
         ],
       ),

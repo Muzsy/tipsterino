@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/widgets/look_picture.dart';
 
 import '../../domain/bet_pick.dart';

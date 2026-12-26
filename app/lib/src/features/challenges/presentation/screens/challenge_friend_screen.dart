@@ -6,7 +6,6 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
-import 'package:tipsterino/src/shared/widgets/home_button.dart';
 
 /// First step of a new challenge: which friend.
 class ChallengeFriendScreen extends ConsumerWidget {
@@ -16,10 +15,7 @@ class ChallengeFriendScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(
-        leading: homeButtonWithoutBack(context),
-        title: Text(loc.challenges_pick_friend),
-      ),
+      appBar: AppBar(title: Text(loc.challenges_pick_friend)),
       body: ref
           .watch(acceptedFriendsProvider)
           .when(

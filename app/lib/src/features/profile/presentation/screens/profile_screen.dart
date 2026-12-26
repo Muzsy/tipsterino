@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
@@ -108,6 +109,7 @@ class _Header extends ConsumerWidget {
   Future<void> _changeAvatar(BuildContext context, WidgetRef ref) async {
     final loc = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.of(context);
+    final container = ProviderScope.containerOf(context);
     final key = await showAvatarPicker(
       context,
       nickname: profile.profile.nickname,
@@ -118,7 +120,11 @@ class _Header extends ConsumerWidget {
     }
     try {
       await ref.read(profileRepositoryProvider)!.setAvatar(key);
-      if (context.mounted) ref.invalidate(profileProvider(null));
+      // Through the container: the user may have opened another screen by now,
+      // which then shows the avatar from before.
+      container
+        ..invalidate(profileProvider)
+        ..invalidate(leaderboardProvider);
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(loc.profile_avatar_error)));
     }

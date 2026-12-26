@@ -15,9 +15,6 @@ extension BetLabels on AppLocalizations {
 
   String coins(int amount) => wallet_amount(number(amount));
 
-  String dateTime(DateTime time) =>
-      DateFormat.MMMEd(localeName).add_Hm().format(time.toLocal());
-
   String outcome(BetOutcome outcome) => switch (outcome) {
     BetOutcome.home => bet_outcome_home,
     BetOutcome.draw => bet_outcome_draw,

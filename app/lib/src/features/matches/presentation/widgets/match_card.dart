@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
+import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 
 import '../../domain/match.dart';
 import 'match_frame.dart';
@@ -44,7 +44,7 @@ class MatchCard extends ConsumerWidget {
       },
       homeTeam: match.homeTeam,
       awayTeam: match.awayTeam,
-      center: DateFormat.Hm(loc.localeName).format(match.kickoffAt.toLocal()),
+      center: loc.time(match.kickoffAt),
       child: odds == null
           ? Text(loc.matches_no_odds, style: muted)
           : Column(
@@ -65,11 +65,7 @@ class MatchCard extends ConsumerWidget {
                       : null,
                 ),
                 Text(
-                  loc.matches_odds_updated(
-                    DateFormat.MMMd(
-                      loc.localeName,
-                    ).add_Hm().format(odds.updatedAt.toLocal()),
-                  ),
+                  loc.matches_odds_updated(loc.dateTime(odds.updatedAt)),
                   style: muted,
                 ),
               ],

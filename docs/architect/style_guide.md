@@ -43,11 +43,12 @@ Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre
 * `titleLarge`: blokk címe. `titleMedium`: csapat, szám a kártyán. `titleSmall`: kiemelt sor.
 * `bodyMedium`: alap (16). `bodySmall`: mellékes (14). Ennél kisebb szöveg csak menüben és mezőcímként van.
 * Egy oldal címe egyszer szerepel, a címsorban.
+* Dátum és idő csak a `date_labels.dart` függvényeivel írható ki (`loc.dateTime`, `loc.time`, `loc.day`, `loc.fullDay`). A sorrendet, a szavakat és a 12 vagy 24 órás kijelzést az app nyelve adja, ezért új nyelvhez nem kell hozzányúlni.
 
 ## Elrendezés
 
 * Közök: 4, 8, 12, 16, 24.
-* Keskeny ablakban alul, 840 képponttól oldalt van a menü.
+* Keskeny ablakban alul, 840 képponttól oldalt van a menü. Belépés után minden oldalon látszik, a barátoknál, a csevegésnél és a kihívásoknál is.
 * A főoldal és a meccsek legfeljebb 1240 széles, és egymás mellé teszi a blokkokat. Minden más oldal legfeljebb 760, az űrlapok 480.
 * Gomb közvetlenül az után jön, amire vonatkozik, nem az ablak alján. A legkisebb koppintható méret 48.
 * Széles ablakban a címsor a háttér színét kapja (`PlainAppBar`), hogy ne maradjon félbevágott sáv.
