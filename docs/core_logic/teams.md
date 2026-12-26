@@ -60,6 +60,7 @@ Kikapcsolt állapotban egyik sem látszik (`teamsEnabledProvider`).
 - **`/team/tips`**: a hét meccsei, tippelés, majd a kezdés után mindenki tippje.
 - **`/team/members`**: tagok, kilépés, a név jelentése; a kapitánynak átnevezés, átadás, eltávolítás.
 - **`/team/invite`**: a saját csapatlink. Megnyitni a `/meghivo/<kód>` oldalon lehet.
+- **`/team/chat`**: üzenetek és csapathírek. Hosszú nyomásra jelentés, a kapitánynak törlés is. Az olvasatlan üzenet a profil fülön és a csapat oldalán számmal, máshol felugró jelzéssel látszik.
 - A `team` típusú értesítések a csapat oldalára visznek, és annak megnyitása olvassa el őket.
 
 ## Ellenőrzés

@@ -1,0 +1,40 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/team_chat_screen.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      Írd meg a képernyőt, a jelzéseket, a szövegeket két nyelven, a teszteket és a leírást.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/app/router/app_router.dart"
+      - "app/lib/src/features/chat/presentation/screens/chat_screen.dart"
+      - "app/lib/src/features/chat/presentation/widgets/message_input_bar.dart"
+      - "app/lib/src/features/notifications/presentation/state/news_provider.dart"
+      - "app/lib/src/features/notifications/presentation/widgets/notice_host.dart"
+      - "app/lib/src/features/profile/presentation/screens/profile_screen.dart"
+      - "app/lib/src/features/teams/data/team_chat_repository.dart"
+      - "app/lib/src/features/teams/domain/team_message.dart"
+      - "app/lib/src/features/teams/presentation/screens/team_chat_screen.dart"
+      - "app/lib/src/features/teams/presentation/screens/team_screen.dart"
+      - "app/lib/src/features/teams/presentation/state/teams_providers.dart"
+      - "app/lib/src/features/teams/presentation/team_labels.dart"
+      - "app/test/support/fake_team_chat_repository.dart"
+      - "app/test/widget/teams_test.dart"
+      - "docs/architect/style_guide.md"
+      - "docs/core_logic/teams.md"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/team_chat_screen.md
+    outputs:
+      - "codex/codex_checklist/game/team_chat_screen.md"
+      - "codex/reports/game/team_chat_screen.md"
+      - "codex/reports/game/team_chat_screen.verify.log"

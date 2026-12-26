@@ -4,9 +4,11 @@ import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 
+import '../../data/team_chat_repository.dart';
 import '../../data/teams_repository.dart';
 import '../../domain/team.dart';
 import '../../domain/team_match.dart';
+import '../../domain/team_message.dart';
 
 /// Whether teams are switched on, on the server. Nothing of them is on screen
 /// until then.
@@ -42,6 +44,40 @@ final teamProvider = FutureProvider.autoDispose<Team?>((ref) async {
 final teamMatchProvider = FutureProvider.autoDispose<TeamMatch?>((ref) async {
   final repository = await _enabledRepository(ref);
   return repository?.fetchMatch();
+});
+
+/// Null when Supabase is not configured or nobody is signed in.
+final teamChatRepositoryProvider = Provider<TeamChatRepository?>((ref) {
+  final client = ref.watch(supabaseConfigProvider).client;
+  final userId = ref.watch(currentUserIdProvider);
+  if (client == null || userId == null) return null;
+  return SupabaseTeamChatRepository(client);
+});
+
+/// Stays the same while the team is loaded again, so the chat keeps running.
+final _teamIdProvider = Provider.autoDispose<String?>(
+  (ref) => ref.watch(teamProvider).valueOrNull?.id,
+);
+
+/// The latest entries of the team chat, newest first, kept up to date.
+final teamChatProvider = StreamProvider.autoDispose<List<TeamChatEntry>>((ref) {
+  final teamId = ref.watch(_teamIdProvider);
+  final repository = ref.watch(teamChatRepositoryProvider);
+  if (teamId == null || repository == null) return const Stream.empty();
+  return repository.watchLatest(teamId);
+});
+
+/// Number of unread messages in the team chat, kept up to date.
+final unreadTeamMessagesProvider = StreamProvider.autoDispose<int>((ref) {
+  final teamId = ref.watch(_teamIdProvider);
+  final repository = ref.watch(teamChatRepositoryProvider);
+  if (teamId != null && repository != null) {
+    return repository.watchUnread(teamId);
+  }
+  // Not 0 before the team is known: the old messages would look like new ones.
+  return ref.watch(teamProvider.select((team) => team.hasValue))
+      ? Stream.value(0)
+      : const Stream.empty();
 });
 
 final teamInviteCodeProvider = FutureProvider.autoDispose<String>((ref) {

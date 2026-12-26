@@ -41,6 +41,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
   Map<String, int>? _messages;
   Set<String>? _requesters;
   DateTime? _latestEvent;
+  int? _teamMessages;
 
   @override
   void initState() {
@@ -50,7 +51,8 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
       onShow: () => ref
         ..invalidate(unreadMessageCountsProvider)
         ..invalidate(incomingFriendRequestsProvider)
-        ..invalidate(unreadEventsProvider),
+        ..invalidate(unreadEventsProvider)
+        ..invalidate(unreadTeamMessagesProvider),
     );
   }
 
@@ -65,6 +67,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
     _messages = null;
     _requesters = null;
     _latestEvent = null;
+    _teamMessages = null;
     _close();
   }
 
@@ -124,6 +127,13 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
     );
   }
 
+  void _onTeamMessages(int count) {
+    final known = _teamMessages;
+    _teamMessages = count;
+    if (known == null || count <= known) return;
+    _show('/team/chat', AppLocalizations.of(context)!.notice_team_message);
+  }
+
   void _onEvents(List<UserEvent> events) {
     final known = _latestEvent;
     // By time, because the list may be cut off at its older end.
@@ -175,6 +185,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
     _listen(unreadMessageCountsProvider, _onMessages);
     _listen(incomingFriendRequestsProvider, _onRequests);
     _listen(unreadEventsProvider, _onEvents);
+    _listen(unreadTeamMessagesProvider, _onTeamMessages);
 
     final notice = _notice;
     return Stack(

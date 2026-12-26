@@ -3409,6 +3409,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too many tries. Try again later!'**
   String get teams_error_rate_limited;
+
+  /// No description provided for @notice_team_message.
+  ///
+  /// In en, this message translates to:
+  /// **'New message in the team chat.'**
+  String get notice_team_message;
+
+  /// No description provided for @teams_chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Team chat'**
+  String get teams_chat;
+
+  /// No description provided for @teams_chat_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The chat could not be loaded.'**
+  String get teams_chat_load_error;
+
+  /// No description provided for @teams_chat_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk about your tips here. News of the team match arrives here too. Write the first message!'**
+  String get teams_chat_empty;
+
+  /// No description provided for @teams_chat_deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'The captain deleted this message.'**
+  String get teams_chat_deleted;
+
+  /// No description provided for @teams_chat_delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete message'**
+  String get teams_chat_delete;
+
+  /// No description provided for @teams_chat_delete_question.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this message? Nobody will see it any more.'**
+  String get teams_chat_delete_question;
+
+  /// No description provided for @teams_chat_joined.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} joined the team.'**
+  String teams_chat_joined(String name);
+
+  /// No description provided for @teams_chat_left.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is no longer in the team.'**
+  String teams_chat_left(String name);
+
+  /// No description provided for @teams_chat_round.
+  ///
+  /// In en, this message translates to:
+  /// **'New team match! Opponent: {name}'**
+  String teams_chat_round(String name);
+
+  /// No description provided for @teams_chat_result.
+  ///
+  /// In en, this message translates to:
+  /// **'The team match is over: {score}. {status}'**
+  String teams_chat_result(String score, String status);
+
+  /// No description provided for @teams_chat_fixture.
+  ///
+  /// In en, this message translates to:
+  /// **'Full time: {home} – {away} {score}'**
+  String teams_chat_fixture(String home, String away, String score);
+
+  /// No description provided for @teams_chat_fixture_void.
+  ///
+  /// In en, this message translates to:
+  /// **'Not played: {home} – {away}. Nobody gets points for it.'**
+  String teams_chat_fixture_void(String home, String away);
+
+  /// No description provided for @teams_chat_hits.
+  ///
+  /// In en, this message translates to:
+  /// **'Tipped it right: {names}'**
+  String teams_chat_hits(String names);
+
+  /// No description provided for @teams_chat_no_hits.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody tipped it right.'**
+  String get teams_chat_no_hits;
 }
 
 class _AppLocalizationsDelegate

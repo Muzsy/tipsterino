@@ -87,8 +87,8 @@ class ProfileScreen extends ConsumerWidget {
               Card(
                 clipBehavior: Clip.antiAlias,
                 child: ListTile(
-                  leading: Badge(
-                    isLabelVisible: news.hasTeamNews,
+                  leading: NewsBadge(
+                    count: news.team,
                     child: const Icon(Icons.groups),
                   ),
                   title: Text(loc.teams_title),

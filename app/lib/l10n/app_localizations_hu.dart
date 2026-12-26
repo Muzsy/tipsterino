@@ -1983,4 +1983,65 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get teams_error_rate_limited =>
       'Túl sok próbálkozás. Próbáld újra később!';
+
+  @override
+  String get notice_team_message => 'Új üzenet a csapatchatben.';
+
+  @override
+  String get teams_chat => 'Csapatchat';
+
+  @override
+  String get teams_chat_load_error => 'A chatet nem sikerült betölteni.';
+
+  @override
+  String get teams_chat_empty =>
+      'Itt beszélhetitek meg a tippeket, és ide érkeznek a csapatmeccs hírei is. Írd meg az első üzenetet!';
+
+  @override
+  String get teams_chat_deleted => 'A kapitány törölte ezt az üzenetet.';
+
+  @override
+  String get teams_chat_delete => 'Üzenet törlése';
+
+  @override
+  String get teams_chat_delete_question =>
+      'Törlöd ezt az üzenetet? Senki sem látja többé.';
+
+  @override
+  String teams_chat_joined(String name) {
+    return '$name csatlakozott a csapathoz.';
+  }
+
+  @override
+  String teams_chat_left(String name) {
+    return '$name már nem tagja a csapatnak.';
+  }
+
+  @override
+  String teams_chat_round(String name) {
+    return 'Új csapatmeccs! Ellenfél: $name';
+  }
+
+  @override
+  String teams_chat_result(String score, String status) {
+    return 'Vége a csapatmeccsnek: $score. $status';
+  }
+
+  @override
+  String teams_chat_fixture(String home, String away, String score) {
+    return 'Vége: $home – $away $score';
+  }
+
+  @override
+  String teams_chat_fixture_void(String home, String away) {
+    return 'Elmaradt: $home – $away. Senki nem kap rá pontot.';
+  }
+
+  @override
+  String teams_chat_hits(String names) {
+    return 'Eltalálta: $names';
+  }
+
+  @override
+  String get teams_chat_no_hits => 'Senki nem találta el.';
 }

@@ -32,6 +32,7 @@ import 'package:tipsterino/src/features/profile/presentation/screens/user_profil
 import 'package:tipsterino/src/features/safety/presentation/blocked_users_screen.dart';
 import 'package:tipsterino/src/features/settings/presentation/screens/settings_screen.dart';
 import 'package:tipsterino/src/features/tasks/presentation/screens/tasks_screen.dart';
+import 'package:tipsterino/src/features/teams/presentation/screens/team_chat_screen.dart';
 import 'package:tipsterino/src/features/teams/presentation/screens/team_invite_screen.dart';
 import 'package:tipsterino/src/features/teams/presentation/screens/team_members_screen.dart';
 import 'package:tipsterino/src/features/teams/presentation/screens/team_screen.dart';
@@ -271,6 +272,11 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
                 path: 'tips',
                 name: 'teamTips',
                 builder: (context, state) => const TeamTipsScreen(),
+              ),
+              GoRoute(
+                path: 'chat',
+                name: 'teamChat',
+                builder: (context, state) => const TeamChatScreen(),
               ),
               GoRoute(
                 path: 'members',

@@ -19,6 +19,7 @@ import 'package:tipsterino/src/features/teams/teams.dart';
 
 import '../support/fake_challenges_repository.dart';
 import '../support/fake_invites_repository.dart';
+import '../support/fake_team_chat_repository.dart';
 import '../support/fake_teams_repository.dart';
 
 final _beforeKickoff = DateTime.utc(2030, 1, 10, 12);
@@ -27,12 +28,14 @@ final _afterKickoff = DateTime.utc(2030, 1, 10, 18);
 void main() {
   final loc = AppLocalizationsEn();
   late FakeTeamsRepository repository;
+  late FakeTeamChatRepository chat;
   late FakeInvitesRepository invites;
   late List<String> shared;
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     repository = FakeTeamsRepository();
+    chat = FakeTeamChatRepository();
     invites = FakeInvitesRepository();
     shared = [];
   });
@@ -70,6 +73,7 @@ void main() {
             (_) => Stream.value(now ?? _beforeKickoff),
           ),
           teamsRepositoryProvider.overrideWithValue(repository),
+          teamChatRepositoryProvider.overrideWithValue(chat),
           invitesRepositoryProvider.overrideWithValue(invites),
           shareTextProvider.overrideWithValue((text) async => shared.add(text)),
         ],
@@ -298,5 +302,156 @@ void main() {
     repository.fails = false;
     await tap(tester, loc.common_retry);
     expect(find.text('Keddi Kispad'), findsOneWidget);
+  });
+
+  testWidgets('the chat shows messages and what happened', (tester) async {
+    repository.team = testTeam();
+    chat.latest = [
+      testChatEntry(
+        9,
+        kind: 'result',
+        from: null,
+        data: {
+          'opponent_kind': 'team',
+          'opponent_name': 'Iroda FC',
+          'my_points': 2.5,
+          'their_points': 1,
+          'result': 'won',
+        },
+      ),
+      testChatEntry(
+        8,
+        kind: 'match',
+        from: null,
+        data: {
+          'home_team': 'Paks',
+          'away_team': 'MTK',
+          'home_goals': 2,
+          'away_goals': 1,
+          'result': 'home',
+          'hits': ['Me', 'Zsófi'],
+        },
+      ),
+      testChatEntry(7, content: 'Paks!'),
+      testChatEntry(6, from: 'Me', content: 'mine'),
+      testChatEntry(5),
+      testChatEntry(
+        4,
+        kind: 'round',
+        from: null,
+        data: {'opponent_kind': 'favourites', 'result': 'won'},
+      ),
+      testChatEntry(3, kind: 'joined'),
+    ];
+    chat.unread = 1;
+    await open(tester, '/team');
+    expect(find.text('1'), findsWidgets, reason: 'the badges');
+    await tap(tester, loc.teams_chat);
+
+    for (final text in [
+      loc.teams_chat_result('2.50 – 1.00', loc.teams_status_won),
+      '${loc.teams_chat_fixture('Paks', 'MTK', '2–1')}\n'
+          '${loc.teams_chat_hits('Me, Zsófi')}',
+      'Paks!',
+      'mine',
+      loc.teams_chat_deleted,
+      loc.teams_chat_round(loc.teams_opponent_favourites),
+      loc.teams_chat_joined('Zsófi'),
+    ]) {
+      expect(find.text(text), findsOneWidget);
+    }
+    expect(chat.read, [9]);
+
+    // A new message is on screen, so it is read and gets no notice.
+    chat
+      ..latest = [testChatEntry(10, content: 'new'), ...chat.latest]
+      ..unread = 1
+      ..change();
+    await tester.pumpAndSettle();
+    expect(find.text('new'), findsOneWidget);
+    expect(find.text(loc.notice_team_message), findsNothing);
+    expect(chat.read, [9, 10]);
+  });
+
+  testWidgets('a message is sent, a refused one stays in the field', (
+    tester,
+  ) async {
+    repository.team = testTeam();
+    await open(tester, '/team/chat');
+    expect(find.text(loc.teams_chat_empty), findsOneWidget);
+    await tester.enterText(find.byType(TextField), ' hi ');
+    await tester.pump();
+    chat.refusal = 'rate_limited';
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+    expect(find.text(loc.teams_error_rate_limited), findsOneWidget);
+    expect(find.text(' hi '), findsOneWidget);
+    chat.refusal = null;
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+    expect(chat.sent, ['hi']);
+    expect(find.text(' hi '), findsNothing);
+  });
+
+  testWidgets('older messages load while scrolling back', (tester) async {
+    repository.team = testTeam();
+    chat
+      ..latest = [
+        for (var seq = 100; seq > 50; seq--)
+          testChatEntry(seq, content: 'message $seq'),
+      ]
+      ..older = [
+        for (var seq = 50; seq > 0; seq--)
+          testChatEntry(seq, content: 'message $seq'),
+      ];
+    await open(tester, '/team/chat');
+    await tester.scrollUntilVisible(
+      find.text('message 1'),
+      500,
+      scrollable: find
+          .descendant(
+            of: find.byType(ListView),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+      maxScrolls: 100,
+    );
+    expect(find.text('message 2'), findsOneWidget);
+  });
+
+  testWidgets('only the captain deletes, others can report', (tester) async {
+    chat.latest = [testChatEntry(1, content: 'rude')];
+    repository.team = testTeam(isCaptain: false);
+    await open(tester, '/team/chat');
+    await tester.longPress(find.text('rude'));
+    await tester.pumpAndSettle();
+    expect(find.text(loc.teams_chat_delete), findsNothing);
+    await tap(tester, loc.safety_report_message);
+    expect(find.text(loc.safety_report_message_info), findsOneWidget);
+
+    repository.team = testTeam();
+    await open(tester, '/team/chat');
+    await tester.longPress(find.text('rude'));
+    await tester.pumpAndSettle();
+    await tap(tester, loc.teams_chat_delete);
+    await tap(tester, loc.teams_chat_delete);
+    expect(chat.deleted, ['id1']);
+  });
+
+  testWidgets('a new team message is announced elsewhere', (tester) async {
+    repository.team = testTeam();
+    await open(tester, '/matches');
+    chat
+      ..unread = 1
+      ..latest = [testChatEntry(1, content: 'hello')]
+      ..change();
+    await tester.pumpAndSettle();
+    await tap(tester, loc.notice_team_message);
+    expect(find.text('hello'), findsOneWidget);
+  });
+
+  testWidgets('without a team there is no chat', (tester) async {
+    await open(tester, '/team/chat');
+    expect(find.text(loc.teams_join_hint), findsOneWidget);
   });
 }

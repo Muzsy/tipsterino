@@ -10,6 +10,7 @@ import 'package:tipsterino/src/features/events/application/user_events_provider.
 import 'package:tipsterino/src/features/events/domain/user_event.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/notifications/presentation/widgets/news_badge.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/hero_box.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
@@ -222,6 +223,15 @@ class _TeamView extends ConsumerWidget {
           ),
         ],
         const SizedBox(height: 24),
+        OutlinedButton.icon(
+          onPressed: () => context.pushNamed('teamChat'),
+          icon: NewsBadge(
+            count: ref.watch(unreadTeamMessagesProvider).valueOrNull ?? 0,
+            child: const Icon(Icons.chat_bubble_outline),
+          ),
+          label: Text(loc.teams_chat),
+        ),
+        const SizedBox(height: 8),
         if (team.freePlaces > 0)
           OutlinedButton.icon(
             onPressed: () => context.pushNamed('teamInvite'),

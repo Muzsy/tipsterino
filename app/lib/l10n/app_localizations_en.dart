@@ -2024,4 +2024,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get teams_error_rate_limited => 'Too many tries. Try again later!';
+
+  @override
+  String get notice_team_message => 'New message in the team chat.';
+
+  @override
+  String get teams_chat => 'Team chat';
+
+  @override
+  String get teams_chat_load_error => 'The chat could not be loaded.';
+
+  @override
+  String get teams_chat_empty =>
+      'Talk about your tips here. News of the team match arrives here too. Write the first message!';
+
+  @override
+  String get teams_chat_deleted => 'The captain deleted this message.';
+
+  @override
+  String get teams_chat_delete => 'Delete message';
+
+  @override
+  String get teams_chat_delete_question =>
+      'Delete this message? Nobody will see it any more.';
+
+  @override
+  String teams_chat_joined(String name) {
+    return '$name joined the team.';
+  }
+
+  @override
+  String teams_chat_left(String name) {
+    return '$name is no longer in the team.';
+  }
+
+  @override
+  String teams_chat_round(String name) {
+    return 'New team match! Opponent: $name';
+  }
+
+  @override
+  String teams_chat_result(String score, String status) {
+    return 'The team match is over: $score. $status';
+  }
+
+  @override
+  String teams_chat_fixture(String home, String away, String score) {
+    return 'Full time: $home – $away $score';
+  }
+
+  @override
+  String teams_chat_fixture_void(String home, String away) {
+    return 'Not played: $home – $away. Nobody gets points for it.';
+  }
+
+  @override
+  String teams_chat_hits(String names) {
+    return 'Tipped it right: $names';
+  }
+
+  @override
+  String get teams_chat_no_hits => 'Nobody tipped it right.';
 }
