@@ -7,10 +7,10 @@
 - **Minden új, más felhasználót mutató funkciónak** (ranglista, fórum) a `public_profiles` nézetből kell dolgoznia, vagy magának kell szűrnie a tiltásokra.
 
 ## Jelentés: `public.reports`
-- A `report_content` függvény veszi fel. Csak kapott üzenet és más profilja jelenthető, óránként legfeljebb 20.
+- A `report_content` függvény veszi fel. Kapott üzenet, más profilja, a saját csapat chatjének látható üzenete (`team_message`) és a csapat neve (`team`, a kapitányhoz rögzül) jelenthető, óránként legfeljebb 20.
 - Okok: `spam`, `offensive`, `off_topic`, `other` (megjegyzéssel).
 - A sor tartalmazza a jelentett üzenet másolatát. A beszélgetés többi része nem kerül bele.
-- Ugyanaz az üzenet egyszer, ugyanaz a profil a lezárásig egyszer jelenthető.
+- Ugyanaz az üzenet egyszer, ugyanaz a profil és csapatnév a lezárásig egyszer jelenthető.
 
 ### Jelentések kezelése a zárt bétában
 Moderátori képernyő a 7. szakaszban készül. Addig az adatbázis tulajdonosa a Supabase SQL-szerkesztőjében nézi át őket, naponta legalább egyszer, mert 24 órán belüli elbírálást ígérünk:

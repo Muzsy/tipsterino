@@ -1,0 +1,24 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/team_chat_server.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      Írd meg a táblát, a függvényeket, a tesztjüket és a leírást.
+    outputs:
+      - "docs/core_logic/teams.md"
+      - "docs/data_model/blocks_and_reports_doc.md"
+      - "docs/qa/db_checks.md"
+      - "supabase/migrations/20261227120000_team_chat.sql"
+      - "supabase/sql_checks/team_chat_checks.sql"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/team_chat_server.md
+    outputs:
+      - "codex/codex_checklist/game/team_chat_server.md"
+      - "codex/reports/game/team_chat_server.md"
+      - "codex/reports/game/team_chat_server.verify.log"

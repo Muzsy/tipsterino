@@ -16,6 +16,10 @@ A csapatok alapból rejtve vannak. Bekapcsolás a kezelőfelületen: `app_settin
 | `get_team_match(forduló)` | bejelentkezett | a csapat heti meccse, forduló nélkül a legutóbbi; ha nincs, `null` |
 | `submit_team_tips(forduló, tippek)` | tag | `saved`, vagy `rejected`: `not_found`, `closed`, `next_round` |
 | `list_team_matches(darab, előtte)` | bejelentkezett | a csapat lezárt meccsei, a legújabb elöl |
+| `get_team_messages(darab, előtte)` | bejelentkezett | a chat, a legújabb elöl, `seq` szerint lapozva |
+| `send_team_message(szöveg)` | tag | `sent`, vagy `rejected`: `no_team`, `invalid`, `rate_limited` |
+| `unread_team_message_count()`, `mark_team_chat_read(seq)` | bejelentkezett | olvasatlan üzenetek |
+| `delete_team_message(üzenet)` | kapitány | `false`, ha nem lehet |
 | `rename_team(név)`, `remove_team_member(tagság)`, `hand_over_team(tagság)`, `reset_team_invites()` | kapitány | `false`, ha nem lehet |
 
 ## Szabályok
@@ -41,5 +45,13 @@ A csapatok alapból rejtve vannak. Bekapcsolás a kezelőfelületen: `app_settin
 - **Lezárás:** ha minden meccs eldőlt, a halasztás szabálya a szelvényével azonos. Törölt meccs senkinek nem ad pontot. Ha egyik oldalon sem tippelt senki, a meccs törlődik.
 - **Jutalom:** a győztes csapat tippelői XP-t kapnak (`team_win_xp`). TippCoin nem mozog.
 
+## Csapatchat
+- **Ki látja:** a mostani tagok, a csatlakozásuk óta írt üzeneteket. A letiltott pár egyik tagja sem látja a másik üzeneteit.
+- **Élő frissítés:** a `team_messages` táblából a kliens csak az azonosítót és a csapatot olvashatja. A realtime ezért csak azt jelzi, hogy változott valami; a tartalom mindig a `get_team_messages()` válasza.
+- **Események** ugyanitt: `joined`, `left`, `round` (indul a forduló), `match` (vége egy meccsnek, és ki találta el), `result` (a csapatmeccs vége). Olvasatlannak nem számítanak.
+- **Korlát:** legfeljebb 2000 karakter, percenként 20 üzenet.
+- **Törlés:** csak a kapitány törölhet, a helye megmarad. A jelentés a szöveg másolatát őrzi.
+- **Megőrzés:** a fiókkal együtt a saját üzenetek, a csapat bezárásával az egész chat törlődik.
+
 ## Ellenőrzés
-`supabase/sql_checks/teams_checks.sql`, `supabase/sql_checks/team_matches_checks.sql`
+`supabase/sql_checks/teams_checks.sql`, `supabase/sql_checks/team_matches_checks.sql`, `supabase/sql_checks/team_chat_checks.sql`
