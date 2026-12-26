@@ -33,6 +33,12 @@ services:
       GOTRUE_AUDIT_LOG_DISABLE_POSTGRES: "true"
       # The default is 30 emails an hour. The mail provider allows 1000.
       GOTRUE_RATE_LIMIT_EMAIL_SENT: "300"
+      # Auth reads the texts over HTTP. Without them it sends its English ones.
+      GOTRUE_MAILER_TEMPLATES_CONFIRMATION: http://web/confirmation.html
+      GOTRUE_MAILER_TEMPLATES_RECOVERY: http://web/recovery.html
+      # The same subjects as in supabase/config.toml.
+      GOTRUE_MAILER_SUBJECTS_CONFIRMATION: Erősítsd meg az e-mail-címedet
+      GOTRUE_MAILER_SUBJECTS_RECOVERY: Új jelszó beállítása
       # Without this there is no limit on password guessing. Safe only behind
       # "web", which overwrites whatever the client sends in this header.
       GOTRUE_RATE_LIMIT_HEADER: X-Forwarded-For
@@ -97,6 +103,7 @@ services:
       - ./tipsterino.Caddyfile:/etc/caddy/Caddyfile:ro
       - ./site-access.caddy:/etc/caddy/site-access.caddy:ro
       - ./www:/srv/www:ro
+      - ./email-templates:/srv/email-templates:ro
     networks:
       default:
       edge:

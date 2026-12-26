@@ -79,6 +79,12 @@ http://{$SITE_DOMAIN} {
 	}
 }
 
+# The texts of the emails, for the auth service of this copy.
+http://web {
+	root * /srv/email-templates
+	file_server
+}
+
 http://www.{$SITE_DOMAIN}, http://tipsterino.com, http://www.tipsterino.com {
 	redir https://{$SITE_DOMAIN}{uri} permanent
 }
