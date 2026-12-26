@@ -83,44 +83,37 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
       GoRoute(
         path: '/auth/login',
         name: 'login',
-        builder: (context, state) =>
-            const ContentWidth.form(child: LoginScreen()),
+        builder: (context, state) => const LoginScreen(),
       ),
       GoRoute(
         path: '/auth/verify-pending',
         name: 'verifyPending',
-        builder: (context, state) => ContentWidth.form(
-          child: VerifyEmailPendingScreen(
-            email: state.uri.queryParameters['email'] ?? '',
-          ),
+        builder: (context, state) => VerifyEmailPendingScreen(
+          email: state.uri.queryParameters['email'] ?? '',
         ),
       ),
       GoRoute(
         path: '/auth/callback',
         name: 'authCallback',
-        builder: (context, state) =>
-            ContentWidth.form(child: AuthCallbackScreen(uri: state.uri)),
+        builder: (context, state) => AuthCallbackScreen(uri: state.uri),
       ),
       GoRoute(
         path: '/auth/forgot-password',
         name: 'forgotPassword',
-        builder: (context, state) =>
-            const ContentWidth.form(child: ForgotPasswordScreen()),
+        builder: (context, state) => const ForgotPasswordScreen(),
       ),
       // Target of the password reset email. Not nested under /auth/callback,
       // because that screen would use up the code of the link.
       GoRoute(
         path: '/auth/callback/reset',
         name: 'resetPassword',
-        builder: (context, state) =>
-            ContentWidth.form(child: ResetPasswordScreen(link: state.uri)),
+        builder: (context, state) => ResetPasswordScreen(link: state.uri),
       ),
       GoRoute(
         path: '/auth/register',
         name: 'register',
         // Registration v2 single source: /auth/register always opens the wizard.
-        builder: (context, state) =>
-            const ContentWidth.form(child: SignUpWizardScreen()),
+        builder: (context, state) => const SignUpWizardScreen(),
       ),
       GoRoute(
         path: '/tickets',

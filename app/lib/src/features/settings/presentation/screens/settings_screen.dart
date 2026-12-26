@@ -9,6 +9,8 @@ import 'package:tipsterino/src/core/config/app_links.dart';
 import 'package:tipsterino/src/core/settings/display_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
+import 'package:tipsterino/src/shared/theme/app_look.dart';
+import 'package:tipsterino/src/shared/theme/look_labels.dart';
 import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -52,6 +54,15 @@ class SettingsScreen extends ConsumerWidget {
               const Locale('en'): 'English',
             },
             onChanged: displayNotifier.setLocale,
+          ),
+          _Choice<AppLook>(
+            icon: Icons.palette_outlined,
+            title: loc.settings_look,
+            value: display.look,
+            options: {
+              for (final look in AppLook.values) look: loc.lookName(look),
+            },
+            onChanged: displayNotifier.setLook,
           ),
           _Choice<ThemeMode>(
             icon: Icons.dark_mode_outlined,

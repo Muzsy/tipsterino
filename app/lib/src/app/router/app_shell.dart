@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/content_width.dart';
 
 class AppShell extends StatelessWidget {
@@ -32,9 +33,17 @@ class AppShell extends StatelessWidget {
       }
     }
 
+    // These screens put blocks beside each other.
+    const roomyPaths = ['/home', '/matches'];
+    final content = ContentWidth(
+      maxWidth: roomyPaths.contains(location) ? 1240 : 760,
+      child: child,
+    );
+
     final width = MediaQuery.sizeOf(context).width;
     if (width >= _sideMenuWidth) {
       final isWide = width >= _wideMenuWidth;
+      final palette = AppSkin.of(context).palette;
       return Scaffold(
         body: SafeArea(
           child: Row(
@@ -48,7 +57,8 @@ class AppShell extends StatelessWidget {
                         padding: const EdgeInsets.all(16),
                         child: Text(
                           'Tipsterino',
-                          style: Theme.of(context).textTheme.titleLarge,
+                          style: Theme.of(context).textTheme.headlineSmall
+                              ?.copyWith(color: palette.onBar),
                         ),
                       )
                     : null,
@@ -62,8 +72,8 @@ class AppShell extends StatelessWidget {
                     ),
                 ],
               ),
-              const VerticalDivider(width: 1),
-              Expanded(child: ContentWidth(child: child)),
+              // The menu already has the colour of the title bar.
+              Expanded(child: PlainAppBar(child: content)),
             ],
           ),
         ),
@@ -71,19 +81,14 @@ class AppShell extends StatelessWidget {
     }
 
     return Scaffold(
-      body: SafeArea(child: ContentWidth(child: child)),
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        currentIndex: currentIndex,
-        onTap: open,
-        items: tabs
-            .map(
-              (tab) => BottomNavigationBarItem(
-                icon: Icon(tab.icon),
-                label: tab.label,
-              ),
-            )
-            .toList(),
+      body: SafeArea(child: content),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: currentIndex,
+        onDestinationSelected: open,
+        destinations: [
+          for (final tab in tabs)
+            NavigationDestination(icon: Icon(tab.icon), label: tab.label),
+        ],
       ),
     );
   }

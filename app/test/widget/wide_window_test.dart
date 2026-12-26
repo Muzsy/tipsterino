@@ -52,7 +52,7 @@ void main() {
 
   testWidgets('a narrow window has the menu at the bottom', (tester) async {
     await pumpApp(tester, width: 400);
-    expect(find.byType(BottomNavigationBar), findsOneWidget);
+    expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.byType(NavigationRail), findsNothing);
   });
 
@@ -61,7 +61,7 @@ void main() {
       tester,
     ) async {
       await pumpApp(tester, width: width);
-      expect(find.byType(BottomNavigationBar), findsNothing);
+      expect(find.byType(NavigationBar), findsNothing);
 
       await tester.tap(
         find.descendant(
@@ -71,7 +71,10 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(router(tester).state.uri.path, '/matches');
-      expect(tester.getSize(find.byType(AppBar)).width, lessThanOrEqualTo(760));
+      expect(
+        tester.getSize(find.byType(AppBar)).width,
+        lessThanOrEqualTo(1240),
+      );
     });
   }
 

@@ -115,12 +115,11 @@ void main() {
 
     // The first 3 of today that have not started, by kickoff.
     final tops = [
-      for (final id in [2, 3, 4])
-        tester.getTopLeft(find.text('Home$id – Away')).dy,
+      for (final id in [2, 3, 4]) tester.getTopLeft(find.text('Home$id')).dy,
     ];
     expect(tops, [...tops]..sort());
     for (final id in [1, 5, 6]) {
-      expect(find.text('Home$id – Away'), findsNothing);
+      expect(find.text('Home$id'), findsNothing);
     }
   });
 
@@ -148,7 +147,7 @@ void main() {
     tickets.fails = true;
     await pump(tester);
     expect(find.text(loc.home_block_error), findsNWidgets(2));
-    expect(find.text('Home2 – Away'), findsOneWidget);
+    expect(find.text('Home2'), findsOneWidget);
 
     tickets
       ..fails = false
@@ -162,7 +161,7 @@ void main() {
   testWidgets('a guest sees the introduction and the matches', (tester) async {
     await pump(tester, status: AuthStatus.unauthenticated);
     expect(find.text(loc.home_guest_intro), findsOneWidget);
-    expect(find.text('Home2 – Away'), findsOneWidget);
+    expect(find.text('Home2'), findsOneWidget);
     expect(find.text('nick_me'), findsNothing);
     expect(find.text(loc.home_open_tickets), findsNothing);
   });

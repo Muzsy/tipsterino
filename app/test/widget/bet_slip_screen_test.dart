@@ -51,7 +51,7 @@ void main() {
     int? stake,
     bool isGuest = false,
   }) async {
-    tester.view.physicalSize = const Size(1200, 2700);
+    tester.view.physicalSize = const Size(1200, 3300);
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(

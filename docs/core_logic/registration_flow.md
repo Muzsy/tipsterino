@@ -7,7 +7,7 @@ A Tipsterino regisztráció **3 lépéses wizard** formában történik, úgy ho
 * Email
 * Jelszó
 * Nickname (kötelező + egyedi)
-* Avatar (kötelező; először preset, neutral defaultból indul)
+* Avatar (kötelező; először preset, a róka az előre kiválasztott)
 * ÁSZF + Adatkezelés elfogadás
 
 Sikeres regisztráció után a felhasználó **VerifyEmailPending** képernyőre kerül, és email verifikáció (magic link / deep link) után lép be.
@@ -115,7 +115,7 @@ Javasolt szabályok:
   * `Foglalt`
 * Foglalt esetén: javaslatok (suffix szám, pl. `akos_12`)
 
-### Avatar választás (kötelező, neutral defaultból indul)
+### Avatar választás (kötelező, a róka az előre kiválasztott)
 
 #### Alapállapot
 
@@ -133,7 +133,7 @@ Javasolt szabályok:
 
 #### Tárolt érték
 
-  * `avatar_key` (preset azonosító, pl. `neutral`, `golden_mask`) kerül eltárolásra és később a `signUp` metadata része; a kliens a preset listából választja ki, nem Storage útvonalat küld.
+  * `avatar_key` (preset azonosító, pl. `fox`, `neutral`) kerül eltárolásra és később a `signUp` metadata része; a kliens a preset listából választja ki, nem Storage útvonalat küld.
 
 ### CTA
 
@@ -141,7 +141,7 @@ Javasolt szabályok:
 * Disabled amíg:
 
   * nickname valid + szabad
-  * avatar_key be van állítva (neutral default már teljesíti)
+  * avatar_key be van állítva (az előre kiválasztott róka már teljesíti)
 
 ---
 
@@ -239,7 +239,7 @@ Ezért:
 * [ ] 1. lépés: nincs jelszó megerősítés, jelszó látható beíráskor
 * [ ] 2. lépés: nickname format követelmények látszanak
 * [ ] 2. lépés: nickname availability check állapotok működnek
-* [ ] 2. lépés: neutral avatar alapból be van állítva
+* [ ] 2. lépés: a róka avatar alapból ki van választva
 * [ ] 2. lépés: avatar grid felugrik, kiválasztás mentődik
 * [ ] 3. lépés: kötelező checkboxok nélkül nem lehet submit
 * [ ] Submit: `signUp` payload tartalmazza `nickname` + `avatar_key`

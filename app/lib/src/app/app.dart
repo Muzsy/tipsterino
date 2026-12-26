@@ -22,11 +22,12 @@ class TipsterinoApp extends ConsumerWidget {
     // Kept alive from the start, so that signing out deletes the saved slip even
     // if no screen has used it.
     ref.listen(betSlipProvider, (_, _) {});
+    final display = ref.watch(displaySettingsProvider);
     return MaterialApp.router(
       title: 'Tipsterino',
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: ref.watch(displaySettingsProvider).themeMode,
+      theme: AppTheme.of(display.look, Brightness.light),
+      darkTheme: AppTheme.of(display.look, Brightness.dark),
+      themeMode: display.themeMode,
       routerConfig: router,
       // With a mouse, the rows of filters could not be dragged sideways, nor a
       // list pulled down to refresh it.

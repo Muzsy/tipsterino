@@ -8,6 +8,7 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 
 import '../auth_error_text.dart';
 import '../state/password_reset_providers.dart';
+import '../widgets/auth_page.dart';
 
 /// Requests the password reset email. The answer is the same for unknown
 /// addresses, so the screen does not reveal who has an account.
@@ -79,48 +80,44 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
         !_isSending &&
         _cooldown <= 0;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(loc.auth_forgot_password_title)),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 16,
-              children: [
-                Text(loc.auth_forgot_password_body),
-                TextFormField(
-                  controller: _emailController,
-                  decoration: InputDecoration(labelText: loc.emailLabel),
-                  keyboardType: TextInputType.emailAddress,
-                  autofillHints: const [AutofillHints.email],
-                  onFieldSubmitted: canSend ? (_) => _send() : null,
-                  validator: (value) => (value ?? '').contains('@')
-                      ? null
-                      : loc.invalidEmailError,
+    return AuthPage(
+      title: loc.auth_forgot_password_title,
+      children: [
+        Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 16,
+            children: [
+              Text(loc.auth_forgot_password_body),
+              TextFormField(
+                controller: _emailController,
+                decoration: InputDecoration(labelText: loc.emailLabel),
+                keyboardType: TextInputType.emailAddress,
+                autofillHints: const [AutofillHints.email],
+                onFieldSubmitted: canSend ? (_) => _send() : null,
+                validator: (value) =>
+                    (value ?? '').contains('@') ? null : loc.invalidEmailError,
+              ),
+              FilledButton(
+                onPressed: canSend ? _send : null,
+                child: Text(
+                  _cooldown > 0
+                      ? loc.auth_forgot_password_send_again(_cooldown)
+                      : loc.auth_forgot_password_send,
                 ),
-                FilledButton(
-                  onPressed: canSend ? _send : null,
-                  child: Text(
-                    _cooldown > 0
-                        ? loc.auth_forgot_password_send_again(_cooldown)
-                        : loc.auth_forgot_password_send,
-                  ),
-                ),
-                if (_isSent) Text(loc.auth_forgot_password_sent),
-                if (error != null)
-                  Text(error, style: TextStyle(color: theme.colorScheme.error)),
-                TextButton(
-                  onPressed: () => context.go('/auth/login'),
-                  child: Text(loc.auth_callback_back_to_login),
-                ),
-              ],
-            ),
+              ),
+              if (_isSent) Text(loc.auth_forgot_password_sent),
+              if (error != null)
+                Text(error, style: TextStyle(color: theme.colorScheme.error)),
+              TextButton(
+                onPressed: () => context.go('/auth/login'),
+                child: Text(loc.auth_callback_back_to_login),
+              ),
+            ],
           ),
         ),
-      ),
+      ],
     );
   }
 }

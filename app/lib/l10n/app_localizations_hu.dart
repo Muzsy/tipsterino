@@ -152,7 +152,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settings_language_system => 'Az eszköz nyelve';
 
   @override
-  String get settings_theme => 'Megjelenés';
+  String get settings_theme => 'Világos vagy sötét mód';
 
   @override
   String get settings_theme_system => 'Az eszköz beállítása';
@@ -1143,4 +1143,52 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get events_screen_refresh => 'Újrapróbálás';
+
+  @override
+  String get settings_look => 'Kinézet';
+
+  @override
+  String get look_stickers => 'Matricás';
+
+  @override
+  String get look_stands => 'Lelátó';
+
+  @override
+  String get avatar_monogram => 'Monogram';
+
+  @override
+  String get avatar_fox => 'Róka';
+
+  @override
+  String get avatar_bear => 'Medve';
+
+  @override
+  String get avatar_owl => 'Bagoly';
+
+  @override
+  String get avatar_frog => 'Béka';
+
+  @override
+  String get avatar_bunny => 'Nyuszi';
+
+  @override
+  String get avatar_cat => 'Cica';
+
+  @override
+  String get avatar_fan_orange => 'Narancs sapkás szurkoló';
+
+  @override
+  String get avatar_fan_blue => 'Kék sapkás szurkoló';
+
+  @override
+  String get avatar_fan_yellow => 'Sárga sapkás szurkoló';
+
+  @override
+  String get avatar_fan_green => 'Zöld mezes szurkoló';
+
+  @override
+  String get avatar_fan_pink => 'Rózsaszín sapkás szurkoló';
+
+  @override
+  String get avatar_fan_purple => 'Lila sapkás szurkoló';
 }

@@ -5,10 +5,11 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/shared/widgets/home_button.dart';
 
-import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
-import 'package:tipsterino/src/features/profile/presentation/widgets/avatar_picker.dart';
+import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/widgets/progress_segments.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/signup_wizard_provider.dart';
+import 'package:tipsterino/src/features/auth/presentation/widgets/auth_page.dart';
 import 'package:tipsterino/src/features/auth/presentation/widgets/sign_up_wizard_step1.dart';
 import 'package:tipsterino/src/features/auth/presentation/widgets/sign_up_wizard_step2.dart';
 import 'package:tipsterino/src/features/auth/presentation/widgets/sign_up_wizard_step3.dart';
@@ -72,88 +73,66 @@ class _SignUpWizardScreenState extends ConsumerState<SignUpWizardScreen> {
     final state = ref.watch(signupWizardProvider);
     final isOffline = !ref.watch(supabaseConfigProvider).isConfigured;
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: homeButtonWithoutBack(context),
-        title: Text(loc.registerTitle),
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                _stepTitle(state.stepIndex, loc),
-                style: Theme.of(context).textTheme.headlineSmall,
+    final palette = AppSkin.of(context).palette;
+
+    return AuthPage(
+      title: loc.registerTitle,
+      leading: homeButtonWithoutBack(context),
+      children: [
+        ProgressSegments(
+          done: state.stepIndex + 1,
+          total: 3,
+          color: palette.link,
+          restColor: palette.raised,
+        ),
+        Text(
+          _stepTitle(state.stepIndex, loc),
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        _buildStepContent(state: state, loc: loc, isOffline: isOffline),
+        Row(
+          spacing: 12,
+          children: [
+            if (state.stepIndex > 0)
+              TextButton(
+                onPressed: () =>
+                    ref.read(signupWizardProvider.notifier).previousStep(),
+                child: Text(loc.common_back),
               ),
-              const SizedBox(height: 16),
-              Expanded(
-                child: _buildStepContent(
-                  state: state,
-                  loc: loc,
-                  isOffline: isOffline,
-                ),
-              ),
-              const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  if (state.stepIndex > 0)
-                    TextButton(
-                      onPressed: () => ref
-                          .read(signupWizardProvider.notifier)
-                          .previousStep(),
-                      child: Text(loc.common_back),
-                    )
-                  else
-                    const SizedBox(width: 88),
-                  if (state.stepIndex == 2)
-                    ElevatedButton(
+            Expanded(
+              child: state.stepIndex == 2
+                  ? ElevatedButton(
                       onPressed: _submitEnabled(state, isOffline)
-                          ? () async {
-                              await _onSubmit();
-                            }
+                          ? _onSubmit
                           : null,
                       child: state.isSubmitting
                           ? Row(
-                              mainAxisSize: MainAxisSize.min,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              spacing: 8,
                               children: [
-                                SizedBox(
-                                  width: 16,
-                                  height: 16,
+                                const SizedBox.square(
+                                  dimension: 16,
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2,
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onPrimary,
                                   ),
                                 ),
-                                const SizedBox(width: 8),
-                                Text(loc.auth_signup_submit_loading),
+                                Flexible(
+                                  child: Text(loc.auth_signup_submit_loading),
+                                ),
                               ],
                             )
                           : Text(loc.auth_signup_submit),
                     )
-                  else
-                    ElevatedButton(
+                  : ElevatedButton(
                       onPressed: _nextEnabled(state, isOffline)
-                          ? () {
-                              if (state.stepIndex < 2) {
-                                ref
-                                    .read(signupWizardProvider.notifier)
-                                    .nextStep();
-                              }
-                            }
+                          ? ref.read(signupWizardProvider.notifier).nextStep
                           : null,
                       child: Text(loc.common_next),
                     ),
-                ],
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
-      ),
+      ],
     );
   }
 
@@ -188,8 +167,9 @@ class _SignUpWizardScreenState extends ConsumerState<SignUpWizardScreen> {
           loc: loc,
           isOffline: isOffline,
           nicknameController: _nicknameController,
-          onAvatarPickerPressed: () => _pickAvatar(state),
-          avatarLabel: ProfileAvatar.label,
+          onAvatarSelected: ref
+              .read(signupWizardProvider.notifier)
+              .updateAvatarKey,
         );
       case 2:
         return SignUpWizardStep3(
@@ -203,7 +183,6 @@ class _SignUpWizardScreenState extends ConsumerState<SignUpWizardScreen> {
           onPrivacyChanged: (accepted) => ref
               .read(signupWizardProvider.notifier)
               .togglePrivacyAccepted(accepted),
-          avatarLabel: ProfileAvatar.label,
         );
       default:
         return const SizedBox.shrink();
@@ -224,16 +203,6 @@ class _SignUpWizardScreenState extends ConsumerState<SignUpWizardScreen> {
     final email = ref.read(signupWizardProvider).email;
     final encodedEmail = Uri.encodeComponent(email);
     context.go('/auth/verify-pending?email=$encodedEmail');
-  }
-
-  Future<void> _pickAvatar(SignupWizardState state) async {
-    final key = await showAvatarPicker(
-      context,
-      nickname: state.nickname,
-      selected: state.avatarKey,
-    );
-    if (key == null || !mounted) return;
-    ref.read(signupWizardProvider.notifier).updateAvatarKey(key);
   }
 
   bool _nextEnabled(SignupWizardState state, bool isOffline) {

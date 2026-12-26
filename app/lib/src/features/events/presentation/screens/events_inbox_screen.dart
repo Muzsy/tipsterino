@@ -348,7 +348,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
   }
 
   Widget _buildUnreadIndicator(UserEvent event, ThemeData theme) {
-    final primary = theme.colorScheme.primary;
+    final primary = theme.colorScheme.secondary;
     final transparentIndicator = theme.colorScheme.onSurface.withAlpha(0);
     return Container(
       width: 12,
