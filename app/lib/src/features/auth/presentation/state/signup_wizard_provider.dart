@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/navigation/auth_redirect.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/invites/presentation/state/invites_providers.dart';
 
 import '../../domain/password_policy.dart';
 
@@ -25,6 +26,7 @@ typedef SignupSubmitter =
       required String password,
       required String nickname,
       required String avatarKey,
+      required String? inviteCode,
     });
 
 class SignupWizardState {
@@ -165,7 +167,9 @@ class SignupWizardNotifier extends StateNotifier<SignupWizardState> {
         password: state.password,
         nickname: state.nickname,
         avatarKey: state.avatarKey,
+        inviteCode: _ref.read(pendingInviteCodeProvider),
       );
+      _ref.read(pendingInviteCodeProvider.notifier).state = null;
       state = state.copyWith(isSubmitting: false);
       return true;
     } catch (error) {
@@ -271,6 +275,7 @@ final signupSubmitterProvider = Provider<SignupSubmitter>((ref) {
       required String password,
       required String nickname,
       required String avatarKey,
+      required String? inviteCode,
     }) async {
       throw StateError('Supabase is not configured');
     };
@@ -281,6 +286,7 @@ final signupSubmitterProvider = Provider<SignupSubmitter>((ref) {
     required String password,
     required String nickname,
     required String avatarKey,
+    required String? inviteCode,
   }) async {
     await client.auth.signUp(
       email: email,
@@ -290,6 +296,7 @@ final signupSubmitterProvider = Provider<SignupSubmitter>((ref) {
         'nickname': nickname,
         'avatar_key': avatarKey,
         'consents': ['adult', 'terms', 'privacy'],
+        'invite_code': ?inviteCode,
       },
       emailRedirectTo: authRedirectUri('/auth/callback'),
     );

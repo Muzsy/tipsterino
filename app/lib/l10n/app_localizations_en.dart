@@ -1550,4 +1550,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leaderboard_guest_notice => 'Sign in to see the leaderboard.';
+
+  @override
+  String get invites_title => 'Invite friends';
+
+  @override
+  String get invites_intro => 'Send your link to your friends. Whoever signs up with it gets a friend request from you.';
+
+  @override
+  String get invites_share => 'Share';
+
+  @override
+  String get invites_copy => 'Copy link';
+
+  @override
+  String get invites_copied => 'The link is copied.';
+
+  @override
+  String invites_message(String link) {
+    return 'Tip with me on Tipsterino! It is free, with no real money. $link';
+  }
+
+  @override
+  String get invites_replace => 'Get a new link';
+
+  @override
+  String get invites_replace_question => 'The links you have sent so far will stop working. Get a new one?';
+
+  @override
+  String get invites_replaced => 'Your new link is ready.';
+
+  @override
+  String get invites_load_error => 'The invite could not be loaded.';
+
+  @override
+  String get invites_landing_title => 'Invite';
+
+  @override
+  String invites_landing_heading(String name) {
+    return '$name invited you to Tipsterino';
+  }
+
+  @override
+  String get invites_landing_text => 'Tip on real matches with virtual TippCoins, challenge your friends and climb the leaderboard. No real money is involved.';
+
+  @override
+  String invites_landing_request(String name) {
+    return 'After you sign up, a friend request from $name will be waiting.';
+  }
+
+  @override
+  String get invites_landing_member => 'Become friends and challenge each other.';
+
+  @override
+  String get invites_redeem => 'Let us be friends';
+
+  @override
+  String invites_redeem_requested(String name) {
+    return 'A friend request from $name is waiting among your friends.';
+  }
+
+  @override
+  String get invites_redeem_exists => 'You are already connected, see your friends.';
+
+  @override
+  String get invites_redeem_self => 'This is your own invite. Send it to a friend.';
+
+  @override
+  String get invites_redeem_rate_limited => 'Too many tries. Try again in an hour.';
+
+  @override
+  String get invites_invalid => 'This invite is not valid. Ask for a new one from whoever sent it.';
+
+  @override
+  String get invites_to_friends => 'My friends';
 }

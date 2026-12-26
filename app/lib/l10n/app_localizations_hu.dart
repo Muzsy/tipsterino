@@ -1513,4 +1513,78 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get leaderboard_guest_notice => 'Jelentkezz be, hogy lásd a ranglistát.';
+
+  @override
+  String get invites_title => 'Barátok meghívása';
+
+  @override
+  String get invites_intro => 'Küldd el a linkedet a barátaidnak! Aki ezzel regisztrál, barátkérést kap tőled.';
+
+  @override
+  String get invites_share => 'Megosztás';
+
+  @override
+  String get invites_copy => 'Link másolása';
+
+  @override
+  String get invites_copied => 'A linket a vágólapra másoltuk.';
+
+  @override
+  String invites_message(String link) {
+    return 'Tippelj velem a Tipsterinóban! Ingyenes, valódi pénz nincs benne. $link';
+  }
+
+  @override
+  String get invites_replace => 'Új link kérése';
+
+  @override
+  String get invites_replace_question => 'Az eddig elküldött linkjeid nem működnek többé. Kérsz újat?';
+
+  @override
+  String get invites_replaced => 'Kész az új linked.';
+
+  @override
+  String get invites_load_error => 'A meghívót nem sikerült betölteni.';
+
+  @override
+  String get invites_landing_title => 'Meghívó';
+
+  @override
+  String invites_landing_heading(String name) {
+    return '$name meghívott a Tipsterinóba';
+  }
+
+  @override
+  String get invites_landing_text => 'Tippelj valódi meccsekre virtuális TippCoinnal, hívd ki a barátaidat, és juss fel a ranglistára! Valódi pénz nincs benne.';
+
+  @override
+  String invites_landing_request(String name) {
+    return 'Regisztráció után $name barátkérése vár majd rád.';
+  }
+
+  @override
+  String get invites_landing_member => 'Legyetek barátok, és hívjátok ki egymást!';
+
+  @override
+  String get invites_redeem => 'Legyünk barátok';
+
+  @override
+  String invites_redeem_requested(String name) {
+    return '$name barátkérése vár rád a barátaidnál.';
+  }
+
+  @override
+  String get invites_redeem_exists => 'Már kapcsolatban vagytok, nézd meg a barátaidnál.';
+
+  @override
+  String get invites_redeem_self => 'Ez a saját meghívód. Küldd el egy barátodnak!';
+
+  @override
+  String get invites_redeem_rate_limited => 'Túl sok próbálkozás. Próbáld újra egy óra múlva!';
+
+  @override
+  String get invites_invalid => 'Ez a meghívó nem érvényes. Kérj újat attól, aki küldte!';
+
+  @override
+  String get invites_to_friends => 'Barátaim';
 }

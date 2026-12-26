@@ -23,6 +23,8 @@ import 'package:tipsterino/src/features/bets/presentation/screens/ticket_screen.
 import 'package:tipsterino/src/features/forum/presentation/screens/forum_screen.dart';
 import 'package:tipsterino/src/features/guest_info/presentation/screens/guest_info_screen.dart';
 import 'package:tipsterino/src/features/home/presentation/screens/home_screen.dart';
+import 'package:tipsterino/src/features/invites/presentation/screens/invite_friends_screen.dart';
+import 'package:tipsterino/src/features/invites/presentation/screens/invite_landing_screen.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/screens/leaderboard_screen.dart';
 import 'package:tipsterino/src/features/matches/presentation/screens/matches_screen.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/profile_screen.dart';
@@ -47,8 +49,12 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
     '/leaderboard',
   ];
 
+  /// Where a guest can be, and can return to after signing in.
+  bool isPublicRoute(String path) =>
+      guestAllowlist.contains(path) || path.startsWith('/meghivo/');
+
   bool isGuestRoute(String path) {
-    if (guestAllowlist.contains(path)) return true;
+    if (isPublicRoute(path)) return true;
     return path.startsWith('/auth');
   }
 
@@ -79,7 +85,7 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
         }
         if (currentPath == '/auth/login' || currentPath == '/auth/register') {
           final from = state.uri.queryParameters['from'];
-          return guestAllowlist.contains(from) ? from : '/home';
+          return from != null && isPublicRoute(from) ? from : '/home';
         }
       }
 
@@ -149,6 +155,20 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
         path: '/friends',
         name: 'friends',
         builder: (context, state) => const ContentWidth(child: FriendsScreen()),
+      ),
+      // Page of an invite link, for guests too. The address is in links that
+      // were sent, so it must not change.
+      GoRoute(
+        path: '/meghivo/:code',
+        name: 'invite',
+        builder: (context, state) =>
+            InviteLandingScreen(code: state.pathParameters['code']!),
+      ),
+      GoRoute(
+        path: '/invite-friends',
+        name: 'inviteFriends',
+        builder: (context, state) =>
+            const ContentWidth(child: InviteFriendsScreen()),
       ),
       // Challenges, auth-gated. Outside the shell, because profiles open them.
       GoRoute(

@@ -50,6 +50,7 @@ void main() {
             required String password,
             required String nickname,
             required String avatarKey,
+            required String? inviteCode,
           }) async {
             submitCalled = true;
             submittedData = {
@@ -160,6 +161,7 @@ void main() {
             required String password,
             required String nickname,
             required String avatarKey,
+            required String? inviteCode,
           }) async {
             submitCalls++;
             if (submitCalls == 1) {

@@ -2800,6 +2800,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign in to see the leaderboard.'**
   String get leaderboard_guest_notice;
+
+  /// No description provided for @invites_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get invites_title;
+
+  /// No description provided for @invites_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your link to your friends. Whoever signs up with it gets a friend request from you.'**
+  String get invites_intro;
+
+  /// No description provided for @invites_share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get invites_share;
+
+  /// No description provided for @invites_copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get invites_copy;
+
+  /// No description provided for @invites_copied.
+  ///
+  /// In en, this message translates to:
+  /// **'The link is copied.'**
+  String get invites_copied;
+
+  /// No description provided for @invites_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip with me on Tipsterino! It is free, with no real money. {link}'**
+  String invites_message(String link);
+
+  /// No description provided for @invites_replace.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a new link'**
+  String get invites_replace;
+
+  /// No description provided for @invites_replace_question.
+  ///
+  /// In en, this message translates to:
+  /// **'The links you have sent so far will stop working. Get a new one?'**
+  String get invites_replace_question;
+
+  /// No description provided for @invites_replaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Your new link is ready.'**
+  String get invites_replaced;
+
+  /// No description provided for @invites_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The invite could not be loaded.'**
+  String get invites_load_error;
+
+  /// No description provided for @invites_landing_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get invites_landing_title;
+
+  /// No description provided for @invites_landing_heading.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invited you to Tipsterino'**
+  String invites_landing_heading(String name);
+
+  /// No description provided for @invites_landing_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip on real matches with virtual TippCoins, challenge your friends and climb the leaderboard. No real money is involved.'**
+  String get invites_landing_text;
+
+  /// No description provided for @invites_landing_request.
+  ///
+  /// In en, this message translates to:
+  /// **'After you sign up, a friend request from {name} will be waiting.'**
+  String invites_landing_request(String name);
+
+  /// No description provided for @invites_landing_member.
+  ///
+  /// In en, this message translates to:
+  /// **'Become friends and challenge each other.'**
+  String get invites_landing_member;
+
+  /// No description provided for @invites_redeem.
+  ///
+  /// In en, this message translates to:
+  /// **'Let us be friends'**
+  String get invites_redeem;
+
+  /// No description provided for @invites_redeem_requested.
+  ///
+  /// In en, this message translates to:
+  /// **'A friend request from {name} is waiting among your friends.'**
+  String invites_redeem_requested(String name);
+
+  /// No description provided for @invites_redeem_exists.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already connected, see your friends.'**
+  String get invites_redeem_exists;
+
+  /// No description provided for @invites_redeem_self.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your own invite. Send it to a friend.'**
+  String get invites_redeem_self;
+
+  /// No description provided for @invites_redeem_rate_limited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Try again in an hour.'**
+  String get invites_redeem_rate_limited;
+
+  /// No description provided for @invites_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite is not valid. Ask for a new one from whoever sent it.'**
+  String get invites_invalid;
+
+  /// No description provided for @invites_to_friends.
+  ///
+  /// In en, this message translates to:
+  /// **'My friends'**
+  String get invites_to_friends;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
