@@ -55,6 +55,9 @@
    Profile and statistics coverage:
    - `supabase/sql_checks/profile_stats_checks.sql`
      (the formulas, a private profile hides its statistics from the API too, blocked users get no profile).
+   Leaderboard coverage:
+   - `supabase/sql_checks/leaderboard_checks.sql`
+     (order, ties, Hungarian week and month limits, private and blocked users, the own row outside the first 100).
    Friends and chat permission coverage:
    - `supabase/sql_checks/friends_chat_permissions_checks.sql`
      (every forbidden `friends`/`messages` operation must fail, realtime publication must contain both tables).
