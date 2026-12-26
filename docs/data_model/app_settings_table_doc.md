@@ -15,6 +15,8 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 | `odds_stale_hours` | 6 | 3–4 |
 | `postponed_wait_hours` | 48 | 5 |
 | `leaderboard_min_tickets` | 3 | 7 |
+| `feed_enabled` | 0 | 7 |
+| `feed_min_tippers` | 10 | 7 |
 | `tasks_per_day`, `tasks_per_week` | 3, 3 | 7 |
 | `xp_level_step` | 100 | 7 |
 | `challenge_min_matches`, `challenge_max_matches` | 3, 5 | 7 |
