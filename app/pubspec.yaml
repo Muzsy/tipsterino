@@ -23,6 +23,7 @@ dependencies:
   url_launcher: ^6.3.2
   sentry_flutter: ^9.30.2
   flutter_svg: ^2.3.4
+  share_plus: ^13.3.1
 
 dev_dependencies:
   flutter_test:

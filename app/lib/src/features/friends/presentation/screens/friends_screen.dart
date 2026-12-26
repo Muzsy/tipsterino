@@ -272,6 +272,13 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
       appBar: AppBar(
         leading: homeButtonWithoutBack(context),
         title: Text(loc.friends_title),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.person_add_outlined),
+            tooltip: loc.invites_title,
+            onPressed: () => context.pushNamed('inviteFriends'),
+          ),
+        ],
       ),
       body: SafeArea(
         child: CustomScrollView(
@@ -360,6 +367,17 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                           icon: Icons.group_outlined,
                           iconColor: colorScheme.secondary,
                           message: loc.friends_empty_state,
+                        ),
+                      ),
+                    ),
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                        child: Center(
+                          child: FilledButton(
+                            onPressed: () => context.pushNamed('inviteFriends'),
+                            child: Text(loc.invites_title),
+                          ),
                         ),
                       ),
                     ),

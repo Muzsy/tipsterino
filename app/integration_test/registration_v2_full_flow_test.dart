@@ -55,6 +55,7 @@ void main() {
               required String password,
               required String nickname,
               required String avatarKey,
+              required String? inviteCode,
             }) async {},
           ),
           verifyEmailPendingResenderProvider.overrideWithValue(

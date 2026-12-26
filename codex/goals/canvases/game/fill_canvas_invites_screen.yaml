@@ -1,0 +1,44 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/invites_screen.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/app/router/app_router.dart"
+      - "app/lib/src/core/config/app_links.dart"
+      - "app/lib/src/features/auth/presentation/state/signup_wizard_provider.dart"
+      - "app/lib/src/features/friends/presentation/screens/friends_screen.dart"
+      - "app/lib/src/features/invites/data/invites_repository.dart"
+      - "app/lib/src/features/invites/domain/invite.dart"
+      - "app/lib/src/features/invites/presentation/screens/invite_friends_screen.dart"
+      - "app/lib/src/features/invites/presentation/screens/invite_landing_screen.dart"
+      - "app/lib/src/features/invites/presentation/state/invites_providers.dart"
+      - "app/macos/Flutter/GeneratedPluginRegistrant.swift"
+      - "app/pubspec.lock"
+      - "app/pubspec.yaml"
+      - "app/test/support/fake_invites_repository.dart"
+      - "app/test/unit/signup_wizard_provider_test.dart"
+      - "app/test/widget/auth_signup_wizard_step3_test.dart"
+      - "app/test/widget/invites_test.dart"
+      - "app/windows/flutter/generated_plugin_registrant.cc"
+      - "app/windows/flutter/generated_plugins.cmake"
+      - "docs/core_logic/invites.md"
+
+  - name: "Ellenőrzés és riport"
+    description: >
+      Futtasd a verify.sh szkriptet, és töltsd ki a riportot.
+    outputs:
+      - "codex/codex_checklist/game/invites_screen.md"
+      - "codex/goals/canvases/game/fill_canvas_invites_screen.yaml"
+      - "codex/reports/game/invites_screen.md"
+      - "codex/reports/game/invites_screen.verify.log"

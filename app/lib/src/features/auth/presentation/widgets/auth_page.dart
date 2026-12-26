@@ -40,14 +40,16 @@ class AuthPage extends StatelessWidget {
                   !isKeyboardOpen &&
                   size.height >= _minHeightForPicture)
                 const LookBanner(height: 120),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: _maxFormWidth),
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: 16,
-                    children: children,
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: _maxFormWidth),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: 16,
+                      children: children,
+                    ),
                   ),
                 ),
               ),
