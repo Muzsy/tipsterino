@@ -8,6 +8,8 @@ import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/bets/domain/ticket.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/ticket_card.dart';
+import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
+import 'package:tipsterino/src/features/challenges/presentation/widgets/challenges_block.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/weekly_leaderboard_block.dart';
@@ -45,6 +47,7 @@ class HomeScreen extends ConsumerWidget {
             dailyBonusClaimProvider.select((state) => state.isClaimedNow),
           ))
         const DailyBonusTile(),
+      const ChallengesBlock(),
       const TasksBlock(),
       const _OpenTickets(),
       const _LastResult(),
@@ -64,6 +67,7 @@ class HomeScreen extends ConsumerWidget {
             ..invalidate(unreadEventCountProvider)
             ..invalidate(homeOpenTicketsProvider)
             ..invalidate(homeLastSettledProvider)
+            ..invalidate(challengesProvider)
             ..invalidate(taskBoardProvider)
             ..invalidate(leaderboardProvider);
           // A failed block shows its own error.

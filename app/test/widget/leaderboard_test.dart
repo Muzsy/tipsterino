@@ -8,8 +8,10 @@ import 'package:tipsterino/l10n/app_localizations_en.dart';
 import 'package:tipsterino/src/app/app.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
+import 'package:tipsterino/src/features/auth/presentation/screens/login_screen.dart';
 import 'package:tipsterino/src/features/leaderboard/domain/leaderboard.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
+import 'package:tipsterino/src/features/leaderboard/presentation/widgets/weekly_leaderboard_block.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/leaderboard_row.dart';
 
 import '../support/fake_leaderboard_repository.dart';
@@ -120,13 +122,24 @@ void main() {
     expect(find.text(loc.leaderboard_no_friends), findsOneWidget);
   });
 
-  testWidgets('a guest sees everyone, without the choice of friends', (
+  testWidgets('a guest is asked to sign in, on the home screen too', (
     tester,
   ) async {
     repository.leaderboard = _leaderboard(entries: [_row('a', 1)]);
     await open(tester, '/leaderboard', status: AuthStatus.unauthenticated);
-    expect(find.text('nick_a'), findsOneWidget);
-    expect(find.text(loc.leaderboard_friends), findsNothing);
+    expect(find.text(loc.leaderboard_guest_notice), findsOneWidget);
+    expect(find.text('nick_a'), findsNothing);
+
+    await tester.pumpWidget(const SizedBox());
+    await open(tester, '/home', status: AuthStatus.unauthenticated);
+    expect(find.text('nick_a'), findsNothing);
+    expect(find.byType(WeeklyLeaderboardBlock), findsNothing);
+
+    await tester.pumpWidget(const SizedBox());
+    await open(tester, '/leaderboard', status: AuthStatus.unauthenticated);
+    await tester.tap(find.text(loc.logInButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(LoginScreen), findsOneWidget);
   });
 
   testWidgets('a failed load can be repeated', (tester) async {

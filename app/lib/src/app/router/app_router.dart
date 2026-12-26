@@ -10,6 +10,10 @@ import 'package:tipsterino/src/features/auth/presentation/screens/login_screen.d
 import 'package:tipsterino/src/features/auth/presentation/screens/reset_password_screen.dart';
 import 'package:tipsterino/src/features/auth/presentation/screens/verify_email_pending_screen.dart';
 import 'package:tipsterino/src/features/auth/presentation/screens/sign_up_wizard_screen.dart';
+import 'package:tipsterino/src/features/challenges/presentation/screens/challenge_friend_screen.dart';
+import 'package:tipsterino/src/features/challenges/presentation/screens/challenge_screen.dart';
+import 'package:tipsterino/src/features/challenges/presentation/screens/challenges_screen.dart';
+import 'package:tipsterino/src/features/challenges/presentation/screens/new_challenge_screen.dart';
 import 'package:tipsterino/src/features/events/presentation/screens/events_inbox_screen.dart';
 import 'package:tipsterino/src/features/chat/presentation/screens/chat_screen.dart';
 import 'package:tipsterino/src/features/friends/presentation/screens/friends_screen.dart';
@@ -145,6 +149,39 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
         path: '/friends',
         name: 'friends',
         builder: (context, state) => const ContentWidth(child: FriendsScreen()),
+      ),
+      // Challenges, auth-gated. Outside the shell, because profiles open them.
+      GoRoute(
+        path: '/challenges',
+        name: 'challenges',
+        builder: (context, state) =>
+            const ContentWidth(child: ChallengesScreen()),
+        routes: [
+          GoRoute(
+            path: 'new',
+            name: 'newChallenge',
+            builder: (context, state) =>
+                const ContentWidth(child: ChallengeFriendScreen()),
+          ),
+          GoRoute(
+            path: 'new/:friendId',
+            name: 'newChallengeFor',
+            builder: (context, state) => ContentWidth(
+              child: NewChallengeScreen(
+                friendId: state.pathParameters['friendId']!,
+              ),
+            ),
+          ),
+          GoRoute(
+            path: ':challengeId',
+            name: 'challenge',
+            builder: (context, state) => ContentWidth(
+              child: ChallengeScreen(
+                challengeId: state.pathParameters['challengeId']!,
+              ),
+            ),
+          ),
+        ],
       ),
       ShellRoute(
         builder: (context, state, child) => AppShell(child: child),

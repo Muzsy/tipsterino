@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart' show DateUtils;
 
+import 'package:tipsterino/src/features/bets/domain/bet_pick.dart';
+
 /// 1X2 odds of a match, for regular time.
 class MatchOdds {
   const MatchOdds({
@@ -19,6 +21,12 @@ class MatchOdds {
 
   /// From this moment the server treats the odds as stale.
   final DateTime expiresAt;
+
+  double of(BetOutcome outcome) => switch (outcome) {
+    BetOutcome.home => home,
+    BetOutcome.draw => draw,
+    BetOutcome.away => away,
+  };
 }
 
 /// Whether a match can be put on the bet slip.

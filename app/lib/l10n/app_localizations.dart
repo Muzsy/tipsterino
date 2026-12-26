@@ -2494,6 +2494,312 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 minute left} other{{count} minutes left}}'**
   String tasks_minutes_left(int count);
+
+  /// No description provided for @challenges_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenges'**
+  String get challenges_title;
+
+  /// No description provided for @challenges_one.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge'**
+  String get challenges_one;
+
+  /// No description provided for @challenges_new.
+  ///
+  /// In en, this message translates to:
+  /// **'New challenge'**
+  String get challenges_new;
+
+  /// No description provided for @challenges_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge'**
+  String get challenges_start;
+
+  /// No description provided for @challenges_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get challenges_open;
+
+  /// No description provided for @challenges_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get challenges_closed;
+
+  /// No description provided for @challenges_empty_open.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no open challenges. Challenge a friend!'**
+  String get challenges_empty_open;
+
+  /// No description provided for @challenges_empty_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no closed challenges yet.'**
+  String get challenges_empty_closed;
+
+  /// No description provided for @challenges_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The challenges could not be loaded.'**
+  String get challenges_load_error;
+
+  /// No description provided for @challenges_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'This challenge is no longer available.'**
+  String get challenges_not_found;
+
+  /// No description provided for @challenges_pick_friend.
+  ///
+  /// In en, this message translates to:
+  /// **'Who do you challenge?'**
+  String get challenges_pick_friend;
+
+  /// No description provided for @challenges_no_friends.
+  ///
+  /// In en, this message translates to:
+  /// **'You need a friend to challenge first.'**
+  String get challenges_no_friends;
+
+  /// No description provided for @challenges_find_friends.
+  ///
+  /// In en, this message translates to:
+  /// **'Find friends'**
+  String get challenges_find_friends;
+
+  /// No description provided for @challenges_versus.
+  ///
+  /// In en, this message translates to:
+  /// **'You and {name}'**
+  String challenges_versus(String name);
+
+  /// No description provided for @challenges_you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get challenges_you;
+
+  /// No description provided for @challenges_choose.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick {min}–{max} matches and tip on them. {name} will tip on the same ones.'**
+  String challenges_choose(int min, int max, String name);
+
+  /// No description provided for @challenges_choose_any.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick matches and tip on them. {name} will tip on the same ones.'**
+  String challenges_choose_any(String name);
+
+  /// No description provided for @challenges_chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No match chosen yet} =1{1 match chosen} other{{count} matches chosen}}'**
+  String challenges_chosen(int count);
+
+  /// No description provided for @challenges_send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send challenge'**
+  String get challenges_send;
+
+  /// No description provided for @challenges_max.
+  ///
+  /// In en, this message translates to:
+  /// **'A challenge can have at most {max} matches.'**
+  String challenges_max(int max);
+
+  /// No description provided for @challenges_accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get challenges_accept;
+
+  /// No description provided for @challenges_accept_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip on every match to accept.'**
+  String get challenges_accept_hint;
+
+  /// No description provided for @challenges_decline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get challenges_decline;
+
+  /// No description provided for @challenges_decline_question.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline the challenge of {name}? This cannot be undone.'**
+  String challenges_decline_question(String name);
+
+  /// No description provided for @challenges_save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save tips'**
+  String get challenges_save;
+
+  /// No description provided for @challenges_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tips are saved.'**
+  String get challenges_saved;
+
+  /// No description provided for @challenges_deadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {time}'**
+  String challenges_deadline(String time);
+
+  /// No description provided for @challenges_status_invited_me.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} challenged you. Your turn to tip!'**
+  String challenges_status_invited_me(String name);
+
+  /// No description provided for @challenges_status_invited.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name}'**
+  String challenges_status_invited(String name);
+
+  /// No description provided for @challenges_status_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'You have both tipped'**
+  String get challenges_status_ready;
+
+  /// No description provided for @challenges_status_running.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get challenges_status_running;
+
+  /// No description provided for @challenges_status_won.
+  ///
+  /// In en, this message translates to:
+  /// **'You won!'**
+  String get challenges_status_won;
+
+  /// No description provided for @challenges_status_lost.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} won'**
+  String challenges_status_lost(String name);
+
+  /// No description provided for @challenges_status_draw.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw'**
+  String get challenges_status_draw;
+
+  /// No description provided for @challenges_status_declined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get challenges_status_declined;
+
+  /// No description provided for @challenges_status_expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered in time'**
+  String get challenges_status_expired;
+
+  /// No description provided for @challenges_score.
+  ///
+  /// In en, this message translates to:
+  /// **'{mine} – {theirs}'**
+  String challenges_score(String mine, String theirs);
+
+  /// No description provided for @challenges_points.
+  ///
+  /// In en, this message translates to:
+  /// **'{outcome}, {points} points'**
+  String challenges_points(String outcome, String points);
+
+  /// No description provided for @challenges_hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden until kickoff'**
+  String get challenges_hidden;
+
+  /// No description provided for @challenges_no_tip.
+  ///
+  /// In en, this message translates to:
+  /// **'No tip'**
+  String get challenges_no_tip;
+
+  /// No description provided for @challenges_record.
+  ///
+  /// In en, this message translates to:
+  /// **'Against each other: {won} won, {draw} drawn, {lost} lost'**
+  String challenges_record(int won, int draw, int lost);
+
+  /// No description provided for @challenges_rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Every hit is worth its odds in points. The one with more points wins. No TippCoins are at stake.'**
+  String get challenges_rules;
+
+  /// No description provided for @challenges_rules_xp.
+  ///
+  /// In en, this message translates to:
+  /// **'The winner gets {xp} XP.'**
+  String challenges_rules_xp(int xp);
+
+  /// No description provided for @challenges_error_count.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick {min}–{max} matches.'**
+  String challenges_error_count(int min, int max);
+
+  /// No description provided for @challenges_error_not_friends.
+  ///
+  /// In en, this message translates to:
+  /// **'You can only challenge your friends.'**
+  String get challenges_error_not_friends;
+
+  /// No description provided for @challenges_error_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can start at most {limit} challenges a day.'**
+  String challenges_error_limit(int limit);
+
+  /// No description provided for @challenges_error_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'One of the matches is no longer open. Pick another one.'**
+  String get challenges_error_unavailable;
+
+  /// No description provided for @challenges_error_over.
+  ///
+  /// In en, this message translates to:
+  /// **'This challenge is over, tips are closed.'**
+  String get challenges_error_over;
+
+  /// No description provided for @challenges_error_generic.
+  ///
+  /// In en, this message translates to:
+  /// **'It did not work. Try again.'**
+  String get challenges_error_generic;
+
+  /// No description provided for @challenges_friend.
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend'**
+  String get challenges_friend;
+
+  /// No description provided for @leaderboard_guest_notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to see the leaderboard.'**
+  String get leaderboard_guest_notice;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

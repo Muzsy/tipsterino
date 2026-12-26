@@ -70,6 +70,15 @@ class ProfileScreen extends ConsumerWidget {
             Card(
               clipBehavior: Clip.antiAlias,
               child: ListTile(
+                leading: const Icon(Icons.sports_score),
+                title: Text(loc.challenges_title),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.pushNamed('challenges'),
+              ),
+            ),
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: ListTile(
                 leading: const Icon(Icons.group_outlined),
                 title: Text(loc.friends_title),
                 trailing: const Icon(Icons.chevron_right),

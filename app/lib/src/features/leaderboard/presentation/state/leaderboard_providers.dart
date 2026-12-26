@@ -6,7 +6,7 @@ import 'package:tipsterino/src/features/auth/auth.dart';
 import '../../data/leaderboard_repository.dart';
 import '../../domain/leaderboard.dart';
 
-/// Null when Supabase is not configured. Guests can read it too.
+/// Null when Supabase is not configured. Only signed-in users can read it.
 final leaderboardRepositoryProvider = Provider<LeaderboardRepository?>((ref) {
   final client = ref.watch(supabaseConfigProvider).client;
   return client == null ? null : SupabaseLeaderboardRepository(client);

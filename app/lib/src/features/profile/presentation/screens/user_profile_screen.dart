@@ -158,6 +158,15 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                     ),
                     if (profile.level case final level?) LevelChip(level),
                     ?friendButton,
+                    if (profile.relation == ProfileRelation.friend)
+                      OutlinedButton.icon(
+                        onPressed: () => context.pushNamed(
+                          'newChallengeFor',
+                          pathParameters: {'friendId': widget.userId},
+                        ),
+                        icon: const Icon(Icons.sports_score),
+                        label: Text(loc.challenges_start),
+                      ),
                   ],
                 ),
                 const SizedBox(height: 16),
