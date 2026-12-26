@@ -46,6 +46,7 @@ void main() {
     bool isEnabled = true,
     AuthStatus status = AuthStatus.authenticated,
     DateTime? now,
+    Duration? settingsDelay,
   }) async {
     tester.view.physicalSize = const Size(1800, 6000);
     addTearDown(tester.view.reset);
@@ -66,9 +67,12 @@ void main() {
           supabaseConfigProvider.overrideWithValue(
             const SupabaseConfiguration(isConfigured: false),
           ),
-          appSettingsProvider.overrideWith(
-            (_) async => AppSettings({'teams_enabled': isEnabled ? 1 : 0}),
-          ),
+          appSettingsProvider.overrideWith((_) async {
+            if (settingsDelay != null) {
+              await Future<void>.delayed(settingsDelay);
+            }
+            return AppSettings({'teams_enabled': isEnabled ? 1 : 0});
+          }),
           clockProvider.overrideWith(
             (_) => Stream.value(now ?? _beforeKickoff),
           ),
@@ -101,10 +105,17 @@ void main() {
     expect(find.text(loc.teams_title), findsNothing);
 
     for (final page in ['', '/tips', '/chat', '/members', '/invite']) {
-      await open(tester, '/team$page', isEnabled: false);
+      // The page is opened before the settings are known.
+      await open(
+        tester,
+        '/team$page',
+        isEnabled: false,
+        settingsDelay: const Duration(seconds: 5),
+      );
       expect(find.text(loc.teams_unavailable), findsOneWidget, reason: page);
       expect(find.byType(FilledButton), findsNothing, reason: page);
     }
+    expect(repository.inviteCodeCalls, 0);
   });
 
   testWidgets('a team is created from the profile', (tester) async {
