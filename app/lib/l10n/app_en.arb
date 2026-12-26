@@ -404,6 +404,15 @@
   "@friends_unread": {
     "placeholders": {"count": {"type": "int"}}
   },
+  "notice_message": "{nickname} sent you a message.",
+  "@notice_message": {
+    "placeholders": {"nickname": {"type": "String"}}
+  },
+  "notice_friend_request": "{nickname} sent you a friend request.",
+  "@notice_friend_request": {
+    "placeholders": {"nickname": {"type": "String"}}
+  },
+  "notice_close": "Close",
   "safety_menu": "More actions",
   "safety_block": "Block",
   "safety_block_title": "Block {nickname}?",

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
+import 'package:tipsterino/src/features/auth/auth.dart';
 
 import '../data/user_events_repository.dart';
 import '../domain/events_filter.dart';
@@ -62,6 +63,14 @@ final userEventsRepositoryProvider = Provider<UserEventsRepository?>((ref) {
   }
 
   return UserEventsRepository(config.client!);
+});
+
+/// The user's newest unread events, kept up to date.
+final unreadEventsProvider = StreamProvider.autoDispose<List<UserEvent>>((ref) {
+  final userId = ref.watch(currentUserIdProvider);
+  final repository = ref.watch(userEventsRepositoryProvider);
+  if (userId == null || repository == null) return Stream.value(const []);
+  return repository.watchUnread(userId);
 });
 
 class UserEventsNotifier extends StateNotifier<UserEventsState> {

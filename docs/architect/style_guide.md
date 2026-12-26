@@ -63,6 +63,8 @@ Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre
 | `HeroBox` | a kiemelt doboz |
 | `SectionTitle` | blokk címe, mellette hivatkozással |
 | `ProgressSegments` | haladás lépésenként |
+| `NewsBadge` | új dolgok száma egy ikonon |
+| `NoticeHost` | felugró jelzés a képernyő tetején, ha más felhasználótól érkezett valami. Alul a beszélgetés szövegmezőjét takarná. A saját művelet visszajelzése `SnackBar` marad |
 | `AuthPage` | belépés előtti oldalak kerete |
 
 Klubok címerét nem használjuk, csak a színeiket. Új klub egy sor a `team_colors.dart` fájlban; ami nincs benne, szürke rajzot kap.

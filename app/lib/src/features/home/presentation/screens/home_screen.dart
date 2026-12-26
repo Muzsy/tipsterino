@@ -10,6 +10,7 @@ import 'package:tipsterino/src/features/bets/domain/ticket.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/ticket_card.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
 import 'package:tipsterino/src/features/challenges/presentation/widgets/challenges_block.dart';
+import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/weekly_leaderboard_block.dart';
@@ -64,7 +65,7 @@ class HomeScreen extends ConsumerWidget {
           ref
             ..invalidate(profileProvider(null))
             ..invalidate(walletBalanceProvider)
-            ..invalidate(unreadEventCountProvider)
+            ..invalidate(unreadEventsProvider)
             ..invalidate(homeOpenTicketsProvider)
             ..invalidate(homeLastSettledProvider)
             ..invalidate(challengesProvider)
@@ -157,7 +158,7 @@ class _Bell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
-    final count = ref.watch(unreadEventCountProvider).valueOrNull ?? 0;
+    final count = ref.watch(unreadEventsProvider).valueOrNull?.length ?? 0;
     return IconButton(
       icon: Badge.count(
         count: count,
@@ -165,10 +166,7 @@ class _Bell extends ConsumerWidget {
         child: const Icon(Icons.notifications_outlined),
       ),
       tooltip: count > 0 ? loc.home_unread_events(count) : loc.eventsInboxTitle,
-      onPressed: () async {
-        await context.pushNamed('events');
-        if (context.mounted) ref.invalidate(unreadEventCountProvider);
-      },
+      onPressed: () => context.pushNamed('events'),
     );
   }
 }

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
 
@@ -23,6 +24,7 @@ class ProfileScreen extends ConsumerWidget {
     final loc = AppLocalizations.of(context)!;
     final state = ref.watch(profileProvider(null));
     final profile = state.valueOrNull;
+    final news = ref.watch(newsProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -70,7 +72,10 @@ class ProfileScreen extends ConsumerWidget {
             Card(
               clipBehavior: Clip.antiAlias,
               child: ListTile(
-                leading: const Icon(Icons.sports_score),
+                leading: NewsBadge(
+                  count: news.challengeIds.length,
+                  child: const Icon(Icons.sports_score),
+                ),
                 title: Text(loc.challenges_title),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.pushNamed('challenges'),
@@ -79,7 +84,10 @@ class ProfileScreen extends ConsumerWidget {
             Card(
               clipBehavior: Clip.antiAlias,
               child: ListTile(
-                leading: const Icon(Icons.group_outlined),
+                leading: NewsBadge(
+                  count: news.friends,
+                  child: const Icon(Icons.group_outlined),
+                ),
                 title: Text(loc.friends_title),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.pushNamed('friends'),

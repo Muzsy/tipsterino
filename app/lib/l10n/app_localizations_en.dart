@@ -1074,6 +1074,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String notice_message(String nickname) {
+    return '$nickname sent you a message.';
+  }
+
+  @override
+  String notice_friend_request(String nickname) {
+    return '$nickname sent you a friend request.';
+  }
+
+  @override
+  String get notice_close => 'Close';
+
+  @override
   String get safety_menu => 'More actions';
 
   @override
