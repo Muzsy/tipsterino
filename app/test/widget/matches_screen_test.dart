@@ -82,8 +82,11 @@ void main() {
     clock = StateProvider((_) => _now);
   });
 
-  Future<ProviderContainer> pumpScreen(WidgetTester tester) async {
-    tester.view.physicalSize = const Size(3000, 3000);
+  Future<ProviderContainer> pumpScreen(
+    WidgetTester tester, {
+    double width = 800,
+  }) async {
+    tester.view.physicalSize = Size(width * 3, 3000);
     addTearDown(tester.view.resetPhysicalSize);
     await tester.pumpWidget(
       ProviderScope(
@@ -93,9 +96,7 @@ void main() {
           appSettingsProvider.overrideWith(
             (_) async => const AppSettings({'ticket_max_tips': 2}),
           ),
-          clockProvider.overrideWith(
-            (ref) => Stream.value(ref.watch(clock)),
-          ),
+          clockProvider.overrideWith((ref) => Stream.value(ref.watch(clock))),
         ],
         child: const MaterialApp(
           locale: Locale('hu'),
@@ -133,8 +134,7 @@ void main() {
 
     final order = ['Early', 'Late', 'Second league', 'Tomorrow'];
     final tops = [
-      for (final home in order)
-        tester.getTopLeft(find.text('$home – Away')).dy,
+      for (final home in order) tester.getTopLeft(find.text(home)).dy,
     ];
     expect(tops, [...tops]..sort());
     expect(find.text('január 10., csütörtök'), findsOneWidget);
@@ -160,6 +160,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(container.read(betSlipProvider).picks, isEmpty);
     expect(find.text(loc.bet_slip_open), findsNothing);
+  });
+
+  testWidgets('a wide window has the slip beside the matches', (tester) async {
+    repository.matches = [_match(1, 'First'), _match(2, 'Second')];
+    await pumpScreen(tester, width: 1100);
+    expect(find.text(loc.bet_slip_empty), findsOneWidget);
+
+    await tester.tap(find.text('1,50').first);
+    await tester.pumpAndSettle();
+    expect(find.byType(BetSlipForm), findsOneWidget);
+    expect(find.byType(BetSlipBar), findsNothing);
+    expect(
+      tester.getTopLeft(find.text('First')).dy,
+      tester.getTopLeft(find.text('Second')).dy,
+    );
   });
 
   testWidgets('the bar multiplies the odds of all picks', (tester) async {
@@ -188,10 +203,7 @@ void main() {
     // Replacing a pick does not make the slip longer.
     await tester.tap(find.text('3,40').first);
     await tester.pumpAndSettle();
-    expect(
-      container.read(betSlipProvider).picks[1]!.outcome,
-      BetOutcome.draw,
-    );
+    expect(container.read(betSlipProvider).picks[1]!.outcome, BetOutcome.draw);
   });
 
   testWidgets('missing and stale odds cannot be picked', (tester) async {
@@ -229,7 +241,7 @@ void main() {
       find.widgetWithText(FilledButton, loc.matches_filter_clear),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Home – Away'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
     expect(filterStore.filter.isActive, isFalse);
   });
 
@@ -239,8 +251,8 @@ void main() {
 
     await tester.tap(find.widgetWithText(ChoiceChip, 'League 40'));
     await tester.pumpAndSettle();
-    expect(find.text('One – Away'), findsNothing);
-    expect(find.text('Two – Away'), findsOneWidget);
+    expect(find.text('One'), findsNothing);
+    expect(find.text('Two'), findsOneWidget);
     expect(filterStore.filter, const MatchesFilter(leagueId: 40));
   });
 
@@ -254,7 +266,7 @@ void main() {
     repository.fails = false;
     await tester.tap(find.text(loc.matches_retry));
     await tester.pumpAndSettle();
-    expect(find.text('Home – Away'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
   });
 
   testWidgets('a failed pull-to-refresh shows the error', (tester) async {
@@ -262,7 +274,7 @@ void main() {
     await pumpScreen(tester);
 
     repository.fails = true;
-    await tester.fling(find.text('Home – Away'), const Offset(0, 500), 1000);
+    await tester.fling(find.text('Home'), const Offset(0, 500), 1000);
     await tester.pumpAndSettle();
     expect(find.text(loc.matches_load_error), findsOneWidget);
   });

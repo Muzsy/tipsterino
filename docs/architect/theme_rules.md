@@ -8,6 +8,8 @@ Ez a dokumentum rögzíti a Tipsterino app UI/theming szabályait (Material 3), 
 * a felület konzisztens maradjon,
 * a Codex ne vezessen be össze nem illő stílusmegoldásokat.
 
+A kinézetek, a színek szerepe és az elemek mintái: `docs/architect/style_guide.md`.
+
 **Cél:** minden UI a Theme/ColorScheme/Typography tokenekből épüljön, és a design döntések központosítva legyenek.
 
 ---
@@ -24,10 +26,9 @@ Ez a dokumentum rögzíti a Tipsterino app UI/theming szabályait (Material 3), 
 
 ## 2) Theme forrása és szerkezete
 
-A Codex felderítéssel azonosítja a valós theme fájlokat.
-Tipikusan (példa):
-
-* `app/lib/src/theme/app_theme.dart`
+* `app/lib/src/shared/theme/app_theme.dart`: a Material elemek stílusa
+* `app/lib/src/shared/theme/app_look.dart` és `looks/`: a választható kinézetek
+* `app/lib/src/shared/theme/app_skin.dart`: amire a `ThemeData`-ban nincs hely
 
 **Szabály:** a globális theme módosítások itt történnek, nem screenekben.
 
@@ -57,8 +58,8 @@ Példa:
 
 Ha a projektnek kell „success/warn/error” token:
 
-* azt központosítva kell bevezetni (pl. `AppColors` / theme extension), nem ad-hoc.
-* első körben az M3 `colorScheme.error` használható, de „success” nincs alapból.
+* hiba: `colorScheme.error`, siker: `AppSkin.of(context).palette.success`.
+* új szerep a `LookPalette` osztályba kerül, minden kinézetben, nem ad-hoc.
 
 ---
 
@@ -109,15 +110,7 @@ Alap irány:
 
 ## 7) Dark mode
 
-Ha a projekt támogatja:
-
-* legyen `lightTheme` + `darkTheme`
-* ugyanazok a tokenek konzisztensen
-
-Ha még nincs:
-
-* a Codex ne vezessen be félkész dark mode-ot.
-* dark mode bevezetése külön feladat.
+Minden kinézetnek van világos és sötét módja, ugyanazokkal a szerepekkel. Új elemet mindkettőben meg kell nézni.
 
 ---
 

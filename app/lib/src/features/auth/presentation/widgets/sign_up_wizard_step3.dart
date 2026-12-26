@@ -3,7 +3,10 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/config/app_links.dart';
+import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/theme/look_labels.dart';
 import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/signup_wizard_provider.dart';
 
 class SignUpWizardStep3 extends StatelessWidget {
@@ -15,7 +18,6 @@ class SignUpWizardStep3 extends StatelessWidget {
     required this.onAdultChanged,
     required this.onTermsChanged,
     required this.onPrivacyChanged,
-    required this.avatarLabel,
     this.termsUrl = AppLinks.terms,
     this.privacyUrl = AppLinks.privacy,
   });
@@ -26,64 +28,59 @@ class SignUpWizardStep3 extends StatelessWidget {
   final ValueChanged<bool> onAdultChanged;
   final ValueChanged<bool> onTermsChanged;
   final ValueChanged<bool> onPrivacyChanged;
-  final String Function(String key) avatarLabel;
   final String termsUrl;
   final String privacyUrl;
 
   @override
   Widget build(BuildContext context) {
     final errorText = state.submitError;
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _buildSummaryCard(context),
+        const SizedBox(height: 16),
+        CheckboxListTile(
+          value: state.isAdult,
+          onChanged: (value) => onAdultChanged(value ?? false),
+          title: Text(loc.auth_consent_adult_label),
+          controlAffinity: ListTileControlAffinity.leading,
+          contentPadding: EdgeInsets.zero,
+        ),
+        CheckboxListTile(
+          value: state.termsAccepted,
+          onChanged: (value) => onTermsChanged(value ?? false),
+          title: Text(loc.auth_consent_terms_label),
+          secondary: _openButton(loc.settings_terms, termsUrl),
+          controlAffinity: ListTileControlAffinity.leading,
+          contentPadding: EdgeInsets.zero,
+        ),
+        CheckboxListTile(
+          value: state.privacyAccepted,
+          onChanged: (value) => onPrivacyChanged(value ?? false),
+          title: Text(loc.auth_consent_privacy_label),
+          secondary: _openButton(loc.settings_privacy, privacyUrl),
+          controlAffinity: ListTileControlAffinity.leading,
+          contentPadding: EdgeInsets.zero,
+        ),
+        if (errorText != null) ...[
+          const SizedBox(height: 12),
           Text(
-            loc.auth_consent_title,
-            style: Theme.of(context).textTheme.titleLarge,
+            loc.auth_signup_submit_error,
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
-          const SizedBox(height: 16),
-          _buildSummaryCard(context),
-          const SizedBox(height: 16),
-          CheckboxListTile(
-            value: state.isAdult,
-            onChanged: (value) => onAdultChanged(value ?? false),
-            title: Text(loc.auth_consent_adult_label),
-            controlAffinity: ListTileControlAffinity.leading,
-          ),
-          CheckboxListTile(
-            value: state.termsAccepted,
-            onChanged: (value) => onTermsChanged(value ?? false),
-            title: Text(loc.auth_consent_terms_label),
-            secondary: _openButton(loc.settings_terms, termsUrl),
-            controlAffinity: ListTileControlAffinity.leading,
-          ),
-          CheckboxListTile(
-            value: state.privacyAccepted,
-            onChanged: (value) => onPrivacyChanged(value ?? false),
-            title: Text(loc.auth_consent_privacy_label),
-            secondary: _openButton(loc.settings_privacy, privacyUrl),
-            controlAffinity: ListTileControlAffinity.leading,
-          ),
-          if (errorText != null) ...[
-            const SizedBox(height: 12),
-            Text(
-              loc.auth_signup_submit_error,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
+          const SizedBox(height: 4),
+          Text(
+            errorText,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: Theme.of(context).colorScheme.error,
             ),
-            const SizedBox(height: 4),
-            Text(
-              errorText,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Theme.of(context).colorScheme.error,
-              ),
-            ),
-          ],
-          if (isOffline) ...[
-            const SizedBox(height: 16),
-            const NotConfiguredNotice(),
-          ],
+          ),
         ],
-      ),
+        if (isOffline) ...[
+          const SizedBox(height: 16),
+          const NotConfiguredNotice(),
+        ],
+      ],
     );
   }
 
@@ -119,7 +116,10 @@ class SignUpWizardStep3 extends StatelessWidget {
             _summaryRow(
               context,
               loc.auth_avatar_label,
-              avatarLabel(state.avatarKey),
+              loc.avatarName(
+                AppSkin.of(context).look,
+                ProfileAvatar.shownKey(state.avatarKey),
+              ),
             ),
           ],
         ),

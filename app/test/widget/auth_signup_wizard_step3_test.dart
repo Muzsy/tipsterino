@@ -225,6 +225,7 @@ void main() {
     expect(submitCalls, 1);
     expect(find.text('Exception: transient sign up failure'), findsOneWidget);
 
+    await tester.ensureVisible(submitButton);
     await tester.tap(submitButton);
     await tester.pump();
 
@@ -259,7 +260,6 @@ void main() {
               onAdultChanged: (_) => accepted.add('adult'),
               onTermsChanged: (_) => accepted.add('terms'),
               onPrivacyChanged: (_) => accepted.add('privacy'),
-              avatarLabel: (key) => key,
               termsUrl: termsUrl,
               privacyUrl: privacyUrl,
             ),

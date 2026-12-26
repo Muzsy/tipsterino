@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/shared/theme/app_skin.dart';
 
 import '../../domain/ticket.dart';
 import '../bet_labels.dart';
@@ -21,7 +22,6 @@ class TicketCard extends StatelessWidget {
     final settledAt = ticket.settledAt;
 
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () =>
@@ -100,7 +100,7 @@ class TicketStatusLabel extends StatelessWidget {
       AppLocalizations.of(context)!.ticketStatus(status),
       style: theme.textTheme.labelLarge?.copyWith(
         color: switch (status) {
-          TicketStatus.won => colors.primary,
+          TicketStatus.won => AppSkin.of(context).palette.success,
           TicketStatus.lost => colors.error,
           _ => colors.onSurfaceVariant,
         },

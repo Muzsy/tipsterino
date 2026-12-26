@@ -152,7 +152,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings_language_system => 'Device language';
 
   @override
-  String get settings_theme => 'Appearance';
+  String get settings_theme => 'Light or dark mode';
 
   @override
   String get settings_theme_system => 'Device setting';
@@ -1128,4 +1128,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get events_screen_refresh => 'Retry';
+
+  @override
+  String get settings_look => 'Look';
+
+  @override
+  String get look_stickers => 'Stickers';
+
+  @override
+  String get look_stands => 'Stands';
+
+  @override
+  String get avatar_monogram => 'Initials';
+
+  @override
+  String get avatar_fox => 'Fox';
+
+  @override
+  String get avatar_bear => 'Bear';
+
+  @override
+  String get avatar_owl => 'Owl';
+
+  @override
+  String get avatar_frog => 'Frog';
+
+  @override
+  String get avatar_bunny => 'Bunny';
+
+  @override
+  String get avatar_cat => 'Cat';
+
+  @override
+  String get avatar_fan_orange => 'Fan in an orange hat';
+
+  @override
+  String get avatar_fan_blue => 'Fan in a blue cap';
+
+  @override
+  String get avatar_fan_yellow => 'Fan in a yellow hat';
+
+  @override
+  String get avatar_fan_green => 'Fan in a green shirt';
+
+  @override
+  String get avatar_fan_pink => 'Fan in a pink hat';
+
+  @override
+  String get avatar_fan_purple => 'Fan in a purple cap';
 }

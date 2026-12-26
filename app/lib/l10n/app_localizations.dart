@@ -380,7 +380,7 @@ abstract class AppLocalizations {
   /// No description provided for @settings_theme.
   ///
   /// In en, this message translates to:
-  /// **'Appearance'**
+  /// **'Light or dark mode'**
   String get settings_theme;
 
   /// No description provided for @settings_theme_system.
@@ -2176,6 +2176,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get events_screen_refresh;
+
+  /// No description provided for @settings_look.
+  ///
+  /// In en, this message translates to:
+  /// **'Look'**
+  String get settings_look;
+
+  /// No description provided for @look_stickers.
+  ///
+  /// In en, this message translates to:
+  /// **'Stickers'**
+  String get look_stickers;
+
+  /// No description provided for @look_stands.
+  ///
+  /// In en, this message translates to:
+  /// **'Stands'**
+  String get look_stands;
+
+  /// No description provided for @avatar_monogram.
+  ///
+  /// In en, this message translates to:
+  /// **'Initials'**
+  String get avatar_monogram;
+
+  /// No description provided for @avatar_fox.
+  ///
+  /// In en, this message translates to:
+  /// **'Fox'**
+  String get avatar_fox;
+
+  /// No description provided for @avatar_bear.
+  ///
+  /// In en, this message translates to:
+  /// **'Bear'**
+  String get avatar_bear;
+
+  /// No description provided for @avatar_owl.
+  ///
+  /// In en, this message translates to:
+  /// **'Owl'**
+  String get avatar_owl;
+
+  /// No description provided for @avatar_frog.
+  ///
+  /// In en, this message translates to:
+  /// **'Frog'**
+  String get avatar_frog;
+
+  /// No description provided for @avatar_bunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Bunny'**
+  String get avatar_bunny;
+
+  /// No description provided for @avatar_cat.
+  ///
+  /// In en, this message translates to:
+  /// **'Cat'**
+  String get avatar_cat;
+
+  /// No description provided for @avatar_fan_orange.
+  ///
+  /// In en, this message translates to:
+  /// **'Fan in an orange hat'**
+  String get avatar_fan_orange;
+
+  /// No description provided for @avatar_fan_blue.
+  ///
+  /// In en, this message translates to:
+  /// **'Fan in a blue cap'**
+  String get avatar_fan_blue;
+
+  /// No description provided for @avatar_fan_yellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Fan in a yellow hat'**
+  String get avatar_fan_yellow;
+
+  /// No description provided for @avatar_fan_green.
+  ///
+  /// In en, this message translates to:
+  /// **'Fan in a green shirt'**
+  String get avatar_fan_green;
+
+  /// No description provided for @avatar_fan_pink.
+  ///
+  /// In en, this message translates to:
+  /// **'Fan in a pink hat'**
+  String get avatar_fan_pink;
+
+  /// No description provided for @avatar_fan_purple.
+  ///
+  /// In en, this message translates to:
+  /// **'Fan in a purple cap'**
+  String get avatar_fan_purple;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

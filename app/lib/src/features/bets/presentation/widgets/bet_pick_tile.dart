@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/shared/widgets/look_picture.dart';
 
 import '../../domain/bet_pick.dart';
 import '../../domain/submit_result.dart';
@@ -37,6 +38,10 @@ class BetPickTile extends StatelessWidget {
 
     return ListTile(
       contentPadding: const EdgeInsets.only(left: 16, right: 4),
+      leading: TeamPairPicture(
+        homeTeam: pick.homeTeam,
+        awayTeam: pick.awayTeam,
+      ),
       title: Text('${pick.homeTeam} – ${pick.awayTeam}'),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
