@@ -104,7 +104,7 @@ void main() {
 
     router.go('/leaderboard');
     await tester.pumpAndSettle();
-    expect(find.text(loc.homeTab), findsWidgets);
+    expect(find.widgetWithText(AppBar, loc.leaderboardTab), findsOneWidget);
   });
 
   testWidgets('Guest /auth/register opens registration wizard', (tester) async {
@@ -136,7 +136,7 @@ void main() {
 
     router.go('/leaderboard');
     await tester.pumpAndSettle();
-    expect(find.text(loc.homeTab), findsWidgets);
+    expect(find.widgetWithText(AppBar, loc.leaderboardTab), findsOneWidget);
   });
 
   testWidgets('Auth /auth/register redirects to home shell', (tester) async {

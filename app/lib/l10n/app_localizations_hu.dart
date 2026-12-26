@@ -362,7 +362,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_callback_back_to_login => 'Vissza a bejelentkezéshez';
 
   @override
-  String get betsTab => 'Szelvényeim';
+  String get betsTab => 'Szelvények';
 
   @override
   String get matchesTab => 'Meccsek';
@@ -1170,4 +1170,67 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get avatar_fan_purple => 'Lila sapkás szurkoló';
+
+  @override
+  String get leaderboardTab => 'Ranglista';
+
+  @override
+  String get leaderboard_week => 'Heti';
+
+  @override
+  String get leaderboard_month => 'Havi';
+
+  @override
+  String get leaderboard_all => 'Összes';
+
+  @override
+  String get leaderboard_everyone => 'Mindenki';
+
+  @override
+  String get leaderboard_friends => 'Barátok';
+
+  @override
+  String leaderboard_rules(int count) {
+    return 'A nyert és vesztett szelvények nettó eredménye számít, TippCoinban. Helyezés $count ilyen szelvénytől jár.';
+  }
+
+  @override
+  String leaderboard_ends(String time) {
+    return 'Vége: $time.';
+  }
+
+  @override
+  String leaderboard_tickets(int count) {
+    return '$count szelvény';
+  }
+
+  @override
+  String leaderboard_hit_rate(String rate) {
+    return '$rate találat';
+  }
+
+  @override
+  String leaderboard_me(String nickname) {
+    return '$nickname (te)';
+  }
+
+  @override
+  String leaderboard_missing(int count) {
+    return 'Még $count lezárt szelvény kell a helyezéshez.';
+  }
+
+  @override
+  String get leaderboard_empty => 'Ebben az időszakban még senkinek nincs helyezése. Lehetsz te az első!';
+
+  @override
+  String get leaderboard_no_friends => 'Hívd meg a barátaidat, és itt látod majd, ki tippel jobban.';
+
+  @override
+  String get leaderboard_load_error => 'A ranglistát nem sikerült betölteni.';
+
+  @override
+  String get home_leaderboard => 'Heti ranglista';
+
+  @override
+  String get home_leaderboard_all => 'Teljes lista';
 }

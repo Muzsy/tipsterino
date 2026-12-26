@@ -1176,4 +1176,79 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get avatar_fan_purple => 'Fan in a purple cap';
+
+  @override
+  String get leaderboardTab => 'Leaderboard';
+
+  @override
+  String get leaderboard_week => 'Week';
+
+  @override
+  String get leaderboard_month => 'Month';
+
+  @override
+  String get leaderboard_all => 'All time';
+
+  @override
+  String get leaderboard_everyone => 'Everyone';
+
+  @override
+  String get leaderboard_friends => 'Friends';
+
+  @override
+  String leaderboard_rules(int count) {
+    return 'The net result of won and lost tickets counts, in TippCoins. A place needs at least $count of them.';
+  }
+
+  @override
+  String leaderboard_ends(String time) {
+    return 'Ends: $time.';
+  }
+
+  @override
+  String leaderboard_tickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tickets',
+      one: '1 ticket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String leaderboard_hit_rate(String rate) {
+    return '$rate hits';
+  }
+
+  @override
+  String leaderboard_me(String nickname) {
+    return '$nickname (you)';
+  }
+
+  @override
+  String leaderboard_missing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more settled tickets',
+      one: '1 more settled ticket',
+    );
+    return '$_temp0 needed for a place.';
+  }
+
+  @override
+  String get leaderboard_empty => 'Nobody has a place in this period yet. You could be the first!';
+
+  @override
+  String get leaderboard_no_friends => 'Add friends to see here who predicts better.';
+
+  @override
+  String get leaderboard_load_error => 'The leaderboard could not be loaded.';
+
+  @override
+  String get home_leaderboard => 'This week';
+
+  @override
+  String get home_leaderboard_all => 'Full list';
 }
