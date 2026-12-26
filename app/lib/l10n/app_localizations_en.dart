@@ -1272,4 +1272,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get home_leaderboard_all => 'Full list';
+
+  @override
+  String get tasks_title => 'Tasks';
+
+  @override
+  String get tasks_all => 'All';
+
+  @override
+  String get tasks_day => 'Today';
+
+  @override
+  String get tasks_week => 'This week';
+
+  @override
+  String get tasks_kind_day => 'Today\'s task';
+
+  @override
+  String get tasks_kind_week => 'Weekly task';
+
+  @override
+  String tasks_progress(int done, int target) {
+    return '$done of $target done';
+  }
+
+  @override
+  String get tasks_completed => 'Completed';
+
+  @override
+  String tasks_level(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String tasks_xp(String xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String tasks_next_level(String xp) {
+    return '$xp XP to the next level';
+  }
+
+  @override
+  String get tasks_xp_note => 'XP comes from tasks. It cannot be spent and does not count on the leaderboard.';
+
+  @override
+  String get tasks_none => 'No tasks right now. New ones start tomorrow.';
+
+  @override
+  String get tasks_all_done => 'All your tasks are done. New ones start tomorrow.';
+
+  @override
+  String get tasks_load_error => 'The tasks could not be loaded.';
+
+  @override
+  String tasks_days_left(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasks_hours_left(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours left',
+      one: '1 hour left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasks_minutes_left(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes left',
+      one: '1 minute left',
+    );
+    return '$_temp0';
+  }
 }

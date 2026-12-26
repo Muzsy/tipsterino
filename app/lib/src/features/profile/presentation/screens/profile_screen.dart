@@ -11,6 +11,7 @@ import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
 import '../../domain/user_profile.dart';
 import '../state/profile_providers.dart';
 import '../widgets/avatar_picker.dart';
+import '../widgets/level_chip.dart';
 import '../widgets/stats_card.dart';
 
 /// The signed-in user's own profile.
@@ -57,6 +58,15 @@ class ProfileScreen extends ConsumerWidget {
               ),
             const BalanceCard(),
             if (profile != null) StatsCard(profile: profile),
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: ListTile(
+                leading: const Icon(Icons.task_alt),
+                title: Text(loc.tasks_title),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.pushNamed('tasks'),
+              ),
+            ),
             Card(
               clipBehavior: Clip.antiAlias,
               child: ListTile(
@@ -113,6 +123,7 @@ class _Header extends ConsumerWidget {
         ),
         Text(profile.profile.nickname, style: textTheme.headlineSmall),
         if (email != null) Text(email, style: textTheme.bodySmall),
+        if (profile.level case final level?) LevelChip(level),
         if (profile.isPrivate)
           Chip(
             avatar: const Icon(Icons.lock_outline, size: 18),

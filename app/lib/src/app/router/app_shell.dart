@@ -96,7 +96,12 @@ class AppShell extends StatelessWidget {
   // Guests see the same menu; the router asks them to sign in for the profile.
   // The forum joins it once it is built.
   static List<_ShellTab> _tabs(AppLocalizations loc) => [
-    _ShellTab(path: '/home', icon: Icons.home, label: loc.homeTab),
+    _ShellTab(
+      path: '/home',
+      subPaths: ['/tasks'],
+      icon: Icons.home,
+      label: loc.homeTab,
+    ),
     _ShellTab(
       path: '/matches',
       icon: Icons.sports_soccer,

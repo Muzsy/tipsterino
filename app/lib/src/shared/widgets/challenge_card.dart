@@ -17,6 +17,7 @@ class ChallengeCard extends StatelessWidget {
     required this.rewardText,
     this.deadlineText,
     this.isFeatured = false,
+    this.isCompleted = false,
   });
 
   /// For example "Weekly challenge".
@@ -30,6 +31,8 @@ class ChallengeCard extends StatelessWidget {
 
   /// At most one card of a screen stands out.
   final bool isFeatured;
+
+  final bool isCompleted;
 
   /// Above this a bar for each step would be too thin.
   static const _maxSegments = 10;
@@ -65,6 +68,11 @@ class ChallengeCard extends StatelessWidget {
             Row(
               spacing: 8,
               children: [
+                if (isCompleted)
+                  Icon(
+                    Icons.check_circle,
+                    color: isFeatured ? foreground : palette.success,
+                  ),
                 Expanded(child: Text(progressText)),
                 Text(rewardText, style: textTheme.titleMedium),
               ],

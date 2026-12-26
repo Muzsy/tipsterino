@@ -1,0 +1,81 @@
+/// The names are what the server sends.
+enum TaskPeriod { day, week }
+
+class GameTask {
+  const GameTask({
+    required this.id,
+    required this.period,
+    required this.titles,
+    required this.progress,
+    required this.target,
+    required this.xp,
+    required this.isCompleted,
+    required this.endsAt,
+  });
+
+  factory GameTask.fromMap(Map<String, dynamic> map) => GameTask(
+    id: map['id'].toString(),
+    period: TaskPeriod.values.byName(map['period'] as String),
+    titles: {'hu': map['title_hu'] as String, 'en': map['title_en'] as String},
+    progress: map['progress'] as int,
+    target: map['target'] as int,
+    xp: map['xp'] as int,
+    isCompleted: map['completed'] as bool,
+    endsAt: DateTime.parse(map['ends_at'] as String),
+  );
+
+  final String id;
+  final TaskPeriod period;
+
+  /// By language code. New tasks arrive without a new version of the app.
+  final Map<String, String> titles;
+  final int progress;
+  final int target;
+  final int xp;
+  final bool isCompleted;
+  final DateTime endsAt;
+
+  String title(String languageCode) => titles[languageCode] ?? titles['en']!;
+}
+
+/// Answer of the `get_tasks` database function. See
+/// docs/core_logic/xp_and_tasks.md.
+class TaskBoard {
+  const TaskBoard({
+    required this.xp,
+    required this.level,
+    required this.levelXp,
+    required this.nextLevelXp,
+    required this.tasks,
+  });
+
+  factory TaskBoard.fromMap(Map<String, dynamic> map) => TaskBoard(
+    xp: map['xp'] as int,
+    level: map['level'] as int,
+    levelXp: map['level_xp'] as int,
+    nextLevelXp: map['next_level_xp'] as int,
+    tasks: [
+      for (final task in map['tasks'] as List<dynamic>)
+        GameTask.fromMap(task as Map<String, dynamic>),
+    ],
+  );
+
+  final int xp;
+  final int level;
+
+  /// Where the current and the next level start.
+  final int levelXp;
+  final int nextLevelXp;
+
+  /// Of today and of this week.
+  final List<GameTask> tasks;
+
+  /// Way to the next level, from 0 to 1.
+  double get levelProgress => (xp - levelXp) / (nextLevelXp - levelXp);
+
+  /// The next one to do, today's before the week's.
+  GameTask? get next => TaskPeriod.values
+      .expand((period) => tasks.where((task) => task.period == period))
+      .where((task) => !task.isCompleted)
+      .firstOrNull;
+}

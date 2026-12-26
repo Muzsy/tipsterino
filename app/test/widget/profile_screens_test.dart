@@ -78,6 +78,21 @@ void main() {
     expect(repository.avatars, ['owl']);
   });
 
+  testWidgets('the level is on the own and on another profile', (tester) async {
+    repository.profile = testProfile(level: 3);
+    await open(tester, '/profile');
+    expect(find.text(loc.tasks_level(3)), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    repository.profile = testProfile(
+      id: 'other',
+      relation: ProfileRelation.none,
+      level: 4,
+    );
+    await open(tester, '/users/other');
+    expect(find.text(loc.tasks_level(4)), findsOneWidget);
+  });
+
   testWidgets('own profile without a settled ticket', (tester) async {
     await open(tester, '/profile');
     expect(find.text(loc.profile_stats_empty), findsOneWidget);

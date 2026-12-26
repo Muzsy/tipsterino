@@ -15,6 +15,7 @@ import 'package:tipsterino/src/features/safety/presentation/safety_actions.dart'
 
 import '../../domain/user_profile.dart';
 import '../state/profile_providers.dart';
+import '../widgets/level_chip.dart';
 import '../widgets/stats_card.dart';
 
 /// The profile of another user.
@@ -155,6 +156,7 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                       profile.profile.nickname,
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
+                    if (profile.level case final level?) LevelChip(level),
                     ?friendButton,
                   ],
                 ),

@@ -21,6 +21,7 @@ class UserProfile {
     required this.relation,
     required this.isPrivate,
     required this.stats,
+    this.level,
   });
 
   /// Parses the answer of the `get_profile` database function.
@@ -33,6 +34,7 @@ class UserProfile {
       ),
       isPrivate: map['is_private'] as bool,
       stats: stats == null ? null : TicketStats.fromMap(stats),
+      level: map['level'] as int?,
     );
   }
 
@@ -42,6 +44,9 @@ class UserProfile {
 
   /// Null when the owner hides them from the viewer.
   final TicketStats? stats;
+
+  /// From the XP. Null when the owner hides it, like the statistics.
+  final int? level;
 }
 
 /// Computed on the server from settled tickets only.

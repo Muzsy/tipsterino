@@ -2386,6 +2386,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Full list'**
   String get home_leaderboard_all;
+
+  /// No description provided for @tasks_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tasks_title;
+
+  /// No description provided for @tasks_all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get tasks_all;
+
+  /// No description provided for @tasks_day.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get tasks_day;
+
+  /// No description provided for @tasks_week.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get tasks_week;
+
+  /// No description provided for @tasks_kind_day.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s task'**
+  String get tasks_kind_day;
+
+  /// No description provided for @tasks_kind_week.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly task'**
+  String get tasks_kind_week;
+
+  /// No description provided for @tasks_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {target} done'**
+  String tasks_progress(int done, int target);
+
+  /// No description provided for @tasks_completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get tasks_completed;
+
+  /// No description provided for @tasks_level.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String tasks_level(int level);
+
+  /// No description provided for @tasks_xp.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP'**
+  String tasks_xp(String xp);
+
+  /// No description provided for @tasks_next_level.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP to the next level'**
+  String tasks_next_level(String xp);
+
+  /// No description provided for @tasks_xp_note.
+  ///
+  /// In en, this message translates to:
+  /// **'XP comes from tasks. It cannot be spent and does not count on the leaderboard.'**
+  String get tasks_xp_note;
+
+  /// No description provided for @tasks_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks right now. New ones start tomorrow.'**
+  String get tasks_none;
+
+  /// No description provided for @tasks_all_done.
+  ///
+  /// In en, this message translates to:
+  /// **'All your tasks are done. New ones start tomorrow.'**
+  String get tasks_all_done;
+
+  /// No description provided for @tasks_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The tasks could not be loaded.'**
+  String get tasks_load_error;
+
+  /// No description provided for @tasks_days_left.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day left} other{{count} days left}}'**
+  String tasks_days_left(int count);
+
+  /// No description provided for @tasks_hours_left.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour left} other{{count} hours left}}'**
+  String tasks_hours_left(int count);
+
+  /// No description provided for @tasks_minutes_left.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute left} other{{count} minutes left}}'**
+  String tasks_minutes_left(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

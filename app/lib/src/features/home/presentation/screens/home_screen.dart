@@ -15,6 +15,8 @@ import 'package:tipsterino/src/features/matches/presentation/state/matches_provi
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_rows.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/features/rewards/rewards.dart';
+import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
+import 'package:tipsterino/src/features/tasks/presentation/widgets/tasks_block.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
 import 'package:tipsterino/src/shared/widgets/legal_links.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
@@ -43,6 +45,7 @@ class HomeScreen extends ConsumerWidget {
             dailyBonusClaimProvider.select((state) => state.isClaimedNow),
           ))
         const DailyBonusTile(),
+      const TasksBlock(),
       const _OpenTickets(),
       const _LastResult(),
       const WeeklyLeaderboardBlock(),
@@ -61,6 +64,7 @@ class HomeScreen extends ConsumerWidget {
             ..invalidate(unreadEventCountProvider)
             ..invalidate(homeOpenTicketsProvider)
             ..invalidate(homeLastSettledProvider)
+            ..invalidate(taskBoardProvider)
             ..invalidate(leaderboardProvider);
           // A failed block shows its own error.
           await ref
