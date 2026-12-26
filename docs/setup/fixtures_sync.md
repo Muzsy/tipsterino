@@ -25,7 +25,7 @@ Utána a stack újraindítása és a `./scripts/sync_fixtures.sh` ugyanaz. Az in
 - Odds futásonként legfeljebb 12 meccshez jön, a többinél „Nincs odds” látszik.
 - A tegnapinál régebbi vagy a holnapnál későbbre halasztott meccs állapota nem kérhető le. Az ilyen meccs tippje nem záródik le magától, mert az elszámolás csak a 48 óra után kapott válasz alapján érvénytelenít. Ilyenkor a `settlement_alerts` jelez, és a `fixtures.status` kézzel `CANC`-ra állítható. A Pro csomaggal ez a korlát megszűnik.
 
-Pro csomagra váltáskor az `API_FOOTBALL_PLAN` sort törölni kell. A 6 óránkénti ütemezés csak a helyi adatbázisba kerül be; távoli projektben ne használj ingyenes kulcsot, mert ott 30 percenként fut.
+Pro csomagra váltáskor az `API_FOOTBALL_PLAN` sort törölni kell. A 6 óránkénti ütemezés csak a helyi adatbázisba kerül be; az éles szerveren ne használj ingyenes kulcsot, mert ott 30 percenként fut.
 
 ### Titkok
 | Hol | Név | Tartalom |
@@ -38,7 +38,7 @@ Pro csomagra váltáskor az `API_FOOTBALL_PLAN` sort törölni kell. A 6 óránk
 | Vault | `fixtures_sync_secret` | ugyanaz a közös jelszó |
 | Vault | `settlement_alert_url` | nem kötelező: ide megy a riasztás (Slack- vagy Discord-webhook) |
 
-Távoli projektnél a függvény titkai `supabase secrets set` paranccsal, a Vault-értékek a kezelőfelületen állíthatók be. Amíg a két Vault-érték hiányzik, az ütemezett feladat nem csinál semmit.
+Az éles szerveren a függvény titkai az `.env.functions` fájlba, a Vault-értékek az SQL-szerkesztőben kerülnek be (`docs/setup/vps_supabase.md`). Amíg a két Vault-érték hiányzik, az ütemezett feladat nem csinál semmit.
 
 ### Kérések száma
 Futásonként 8 meccskérés (naponta egy), bajnokságonként nagyjából 1–3 oldal odds, és 20 áthelyezett meccsenként egy kérés. Hét bajnoksággal ez legfeljebb kb. 30, naponta kb. 1400. Az eredménykérés csak nyitott tippre váró meccsnél fut: kezdési időpontonként jellemzően 1–3, elhalasztott meccsnél a 48 óra alatt kb. 35. A Pro csomag 7500-at enged, az ingyenes 100-hoz a fenti `free` beállítás kell.

@@ -32,6 +32,9 @@
      (clients cannot write, invalid values fail, every balance equals the sum of its movements).
    - `scripts/check_db_concurrency.sh`, called by `check_db.sh`
      (10 parallel claims, stakes, payouts, ticket submissions and settlements; it creates and removes its own data).
+   New objects stay closed to clients:
+   - `supabase/sql_checks/default_privileges_checks.sql`
+     (a new table or sequence needs an explicit grant, as on the self-hosted server).
    Match list coverage:
    - `supabase/sql_checks/fixtures_and_odds_checks.sql`
      (clients cannot reach the tables, the list applies the betting settings, the sync job is scheduled).

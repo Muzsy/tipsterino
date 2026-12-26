@@ -2,7 +2,9 @@
 // results that open tickets wait for. Started by the "sync-fixtures" and
 // "sync-results" cron jobs; see docs/setup/fixtures_sync.md.
 
-import { createClient } from "@supabase/supabase-js";
+// Named in full: a self-hosted server does not read this function's deno.json.
+// deno-lint-ignore no-import-prefix
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 
 import { ApiFootballSource, type FixtureSource } from "./api_football.ts";
 import { FreePlanSource } from "./free_plan_source.ts";

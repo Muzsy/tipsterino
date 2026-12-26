@@ -4,7 +4,7 @@ Ez a mappa a Supabase CLI migrációk, trigger-ek és kapcsolódó fájlok ottho
 
 ## Következő lépések
 1. `supabase init` (külön task). 
-2. `supabase link <project-ref>` + migrációk létrehozása.
+2. Migrációk létrehozása. Az éles szerverre a `docs/setup/vps_supabase.md` szerint kerülnek.
 3. RLS/trigger/SQL tartalom committed migráció fájlokban.
 
 ## Titkok kezelése
