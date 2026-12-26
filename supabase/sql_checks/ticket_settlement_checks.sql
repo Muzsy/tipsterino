@@ -82,7 +82,8 @@ BEGIN
 END;
 $$;
 
--- Time passes: the match kicked off p_ago ago, for its tickets too.
+-- Time passes: the match kicked off p_ago ago, for its tickets too, which were
+-- submitted before that.
 CREATE FUNCTION pg_temp.play(p_match integer, p_status text, p_home integer, p_away integer,
                              p_ago interval DEFAULT interval '3 hours') RETURNS void
   LANGUAGE sql AS $$
@@ -91,6 +92,8 @@ CREATE FUNCTION pg_temp.play(p_match integer, p_status text, p_home integer, p_a
          kickoff_at = now() - p_ago, synced_at = now()
    WHERE id = -p_match;
   UPDATE public.ticket_tips SET original_kickoff_at = now() - p_ago WHERE fixture_id = -p_match;
+  UPDATE public.tickets SET created_at = least(created_at, now() - p_ago - interval '1 hour')
+   WHERE id IN (SELECT ticket_id FROM public.ticket_tips WHERE fixture_id = -p_match);
 $$;
 
 CREATE FUNCTION pg_temp.expect(p_name text, p_status text, p_payout integer, p_tips text[])
@@ -209,6 +212,49 @@ BEGIN
   PERFORM pg_temp.play(7, 'FT', 1, 0);
   PERFORM public.settle_tickets();
   PERFORM pg_temp.expect('waiting', 'won', 250, '{won,won}');
+END;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- Matches brought forward: a tip submitted after the real kickoff is void
+-- ---------------------------------------------------------------------------
+DO $$
+DECLARE
+  v_kickoff timestamptz := now() - interval '3 hours';
+BEGIN
+  PERFORM public.post_coin_transaction(
+    'd1000000-0000-0000-0000-00000000000a', 'adjustment', 1000, 'settlement_checks 3', 'settlement_checks');
+  PERFORM pg_temp.submit('late winner', '{"13": "home"}');
+  PERFORM pg_temp.submit('late loser', '{"13": "away"}');
+  PERFORM pg_temp.submit('late with a good one', '{"13": "home", "14": "home"}');
+  PERFORM pg_temp.submit('at kickoff', '{"13": "home", "15": "home"}');
+  PERFORM pg_temp.submit('just before kickoff', '{"13": "home", "16": "home"}');
+  PERFORM pg_temp.play(14, 'FT', 1, 0, interval '1 hour');
+  PERFORM pg_temp.play(15, 'FT', 1, 0, interval '1 hour');
+  PERFORM pg_temp.play(16, 'FT', 1, 0, interval '1 hour');
+
+  -- Match 13 started 3 hours ago, but the tickets still knew the old kickoff.
+  UPDATE public.fixtures SET status = '2H', kickoff_at = v_kickoff, synced_at = now() WHERE id = -13;
+  UPDATE public.tickets t
+     SET created_at = v_kickoff + CASE n.name
+           WHEN 'at kickoff' THEN interval '0'
+           WHEN 'just before kickoff' THEN interval '-1 second'
+           ELSE interval '10 minutes' END
+    FROM pg_temp.test_tickets n
+   WHERE n.id = t.id
+     AND n.name IN ('late winner', 'late loser', 'late with a good one', 'at kickoff', 'just before kickoff');
+
+  -- Until the match is over the source may still correct the kickoff.
+  PERFORM public.settle_tickets();
+  PERFORM pg_temp.expect('late winner', 'open', NULL, '{open}');
+
+  UPDATE public.fixtures SET status = 'FT', home_goals = 2, away_goals = 0 WHERE id = -13;
+  PERFORM public.settle_tickets();
+  PERFORM pg_temp.expect('late winner', 'refunded', 100, '{void}');
+  PERFORM pg_temp.expect('late loser', 'refunded', 100, '{void}');
+  PERFORM pg_temp.expect('late with a good one', 'won', 300, '{void,won}');
+  PERFORM pg_temp.expect('at kickoff', 'won', 300, '{void,won}');
+  PERFORM pg_temp.expect('just before kickoff', 'won', 900, '{won,won}');
 END;
 $$;
 

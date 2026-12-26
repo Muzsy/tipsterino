@@ -1,0 +1,25 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/bets/late_tips.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "supabase/migrations/20261226210000_void_tips_after_kickoff.sql"
+      - "supabase/sql_checks/ticket_settlement_checks.sql"
+      - "scripts/check_settlement.sh"
+      - "scripts/check_db_concurrency.sh"
+      - "docs/core_logic/ticket_settlement.md"
+      - "site/pages/aszf.html"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/bets/late_tips.md
+    outputs:
+      - "codex/codex_checklist/bets/late_tips.md"
+      - "codex/reports/bets/late_tips.md"
+      - "codex/reports/bets/late_tips.verify.log"
