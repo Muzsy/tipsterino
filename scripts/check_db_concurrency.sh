@@ -103,7 +103,8 @@ expect "tickets, stakes and balance" \
 
 echo "Parallel check: 7 winning tickets settled by 10 runs"
 sql "UPDATE public.fixtures SET status = 'FT', home_goals = 1, away_goals = 0,
-       kickoff_at = now() - interval '3 hours', synced_at = now() WHERE id = $FIXTURE_ID"
+       kickoff_at = now() - interval '3 hours', synced_at = now() WHERE id = $FIXTURE_ID;
+     UPDATE public.tickets SET created_at = now() - interval '4 hours' WHERE user_id = '$USER_ID'"
 parallel "SELECT public.settle_tickets()" >/dev/null
 expect "payouts, notifications and balance" \
   "$(sql "SELECT (SELECT count(*) FROM public.coins_ledger l JOIN public.tickets t ON l.reference_id = t.id::text
