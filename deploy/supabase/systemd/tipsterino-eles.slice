@@ -1,0 +1,4 @@
+# Upper limit for the whole "eles" copy. Another project runs on this server.
+[Slice]
+MemoryMax=3500M
+CPUQuota=250%

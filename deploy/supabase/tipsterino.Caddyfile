@@ -1,8 +1,36 @@
-# The websites on top of the official Caddyfile of the Supabase stack, which
-# serves api.tipsterino.hu. Setup: docs/setup/web_release.md
-import /etc/caddy/supabase/Caddyfile
+# The websites and the public API of one copy (teszt or eles). It speaks plain
+# HTTP: HTTPS ends at the shared Caddy of the server, the only one that can reach
+# this container. Setup: docs/setup/web_release.md
+{
+	admin off
+	auto_https off
+	servers {
+		# The shared Caddy tells the address of the visitor. Nobody else is believed.
+		trusted_proxies static {$EDGE_SUBNET}
+		trusted_proxies_strict
+	}
+}
 
-tipsterino.hu {
+# Only what the app uses. Studio and everything else stay behind the SSH tunnel.
+http://{$API_DOMAIN} {
+	header -server
+	@app path /auth/v1/* /rest/v1/* /realtime/v1/*
+	handle @app {
+		reverse_proxy api-gw:8000 {
+			# One address, so that the limit on sign-in attempts counts per visitor.
+			header_up X-Forwarded-For {client_ip}
+			header_up X-Forwarded-Proto https
+		}
+	}
+	handle {
+		respond 404
+	}
+}
+
+http://{$SITE_DOMAIN} {
+	# Password on the test site, nothing on the live one. Written by install.sh.
+	import /etc/caddy/site-access.caddy
+
 	encode zstd gzip
 
 	header {
@@ -10,7 +38,7 @@ tipsterino.hu {
 		X-Content-Type-Options nosniff
 		# The links in the emails carry a one-time code in the address.
 		Referrer-Policy no-referrer
-		Content-Security-Policy "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://{$PROXY_DOMAIN} wss://{$PROXY_DOMAIN} https://*.ingest.de.sentry.io; manifest-src 'self'; worker-src 'self' blob:; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://{$API_DOMAIN} wss://{$API_DOMAIN} https://*.ingest.de.sentry.io; manifest-src 'self'; worker-src 'self' blob:; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
 		-server
 	}
 
@@ -36,7 +64,7 @@ tipsterino.hu {
 	}
 
 	handle {
-		root * /srv/www
+		root * /srv/www/current
 		# File names stay the same in every release, so the browser has to ask
 		# whether they have changed.
 		header Cache-Control no-cache
@@ -51,6 +79,6 @@ tipsterino.hu {
 	}
 }
 
-www.tipsterino.hu, tipsterino.com, www.tipsterino.com {
-	redir https://tipsterino.hu{uri} permanent
+http://www.{$SITE_DOMAIN}, http://tipsterino.com, http://www.tipsterino.com {
+	redir https://{$SITE_DOMAIN}{uri} permanent
 }

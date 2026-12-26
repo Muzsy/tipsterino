@@ -2,61 +2,79 @@
 
 Az éles adatbázis nem a Supabase felhőjében, hanem egy bérelt szerveren (VPS) fut, a Supabase hivatalos Docker-csomagjával. Fejlesztés és tesztelés továbbra is a saját gépen futó Supabase-zel történik (`docs/setup/supabase_setup.md`).
 
-> A leírás a `self-hosted/v0.8.7` kiadás alapján készült. Valódi szerveren még nem próbáltuk ki.
+> A telepítést, a kiadást, a mentést és a visszaállítást 2026-12-26-án fejlesztői gépen próbáltuk ki, a `self-hosted/v0.8.7` kiadással. A memória- és processzorkorlátot csak a szerveren lehet ellenőrizni.
+
+## Felépítés
+A szerveren más projekt is fut, és két Tipsterino-példány lesz rajta, külön adatbázissal és kulcsokkal:
+
+| | `teszt` | `eles` |
+| --- | --- | --- |
+| Weboldal | `teszt.tipsterino.hu`, jelszóval | `tipsterino.hu` |
+| API | `api-teszt.tipsterino.hu` | `api.tipsterino.hu` |
+| Meccsek | mintaadat | API-Football Pro |
+| Mappa | `/srv/tipsterino/teszt` | `/srv/tipsterino/eles` |
+| Korlát | 2,5 GB, 1,5 mag | 3,5 GB, 2,5 mag |
+| Studio a szerveren | `127.0.0.1:18000` | `127.0.0.1:18001` |
+
+- **HTTPS:** a 80-as és a 443-as portot a szerver közös Caddyje tartja. A mi címeinket a `tipsterino_edge` hálózaton adja tovább a példány saját Caddyjének (`web`), minden más beállítás abban van (`tipsterino.Caddyfile`).
+- **Kívülről elérhető API:** csak a belépés, az adatok és az élő frissítés (`/auth/v1`, `/rest/v1`, `/realtime/v1`). Az adatbázisnak nincs portja, a Studio csak SSH-alagúton érhető el.
+- **Nem futó részek:** a Storage, az imgproxy és a Supavisor, mert az app nem használja őket.
 
 ## Mi kell hozzá
-- **Szerver az EU-ban**, mert az adatkezelési tájékoztató ezt ígéri. Debian vagy Ubuntu, legalább 4 GB memória, 2 mag és 40 GB SSD, ajánlott a 8 GB, 4 mag és 80 GB ([forrás](https://supabase.com/docs/guides/self-hosting/docker)).
-- **Cím:** `api.tipsterino.hu`, a Forpsi DNS-kezelőjében A rekorddal a szerver IP-címére.
-- **Nyitott portok:** 22, 80 és 443, más semmi.
+- **Szerver az EU-ban**, mert az adatkezelési tájékoztató ezt ígéri. Debian vagy Ubuntu, Docker, `age`, `git`, `python3`.
+- **DNS:** A rekord a fenti címekre. AAAA rekord ne legyen, mert a Docker az IPv6-os látogatók címét elfedheti, és akkor a belépési korlát nem látogatónként számolna.
+- **A fejlesztői gépen:** SSH-név a szerverhez a `~/.ssh/config` fájlban, és `export TIPSTERINO_HOST=<ssh-név>`.
 
 ## Telepítés
-A szerveren:
+A leírásban `teszt` helyett `eles` is állhat.
 ```bash
-curl -fsSL https://supabase.link/setup.sh -o setup.sh   # futtatás előtt nézd át
-sh setup.sh --ref self-hosted/v0.8.7 --project-dir supabase
-cd supabase
+rsync -a --mkpath deploy/supabase/ $TIPSTERINO_HOST:/srv/tipsterino/install/
+ssh $TIPSTERINO_HOST /srv/tipsterino/install/install.sh teszt
 ```
-A kulcsokat és jelszavakat a telepítő hozza létre a szerveren lévő `.env` fájlban. Ezt a fájlt jelszókezelőben is őrizd meg, repóba nem kerülhet.
+Az `install.sh` letölti a rögzített Supabase-kiadást, létrehozza a kulcsokat, a `.env` fájlt, a korlátokat és a hálózatot. Semmit nem indít el, és meglévő példányhoz nem nyúl. A `.env` és az `.env.functions` fájlt jelszókezelőben is őrizd meg, repóba nem kerülhet.
 
-A repóból másold a `supabase` mappába:
+Az `eles` példánynál indítás előtt a szerveren be kell írni:
+- `.env`: `SMTP_PASS`, a postafiók jelszava;
+- `.env.functions`: `API_FOOTBALL_KEY`, a Pro csomag kulcsa. Az ingyenes kulcs itt nem elég, mert a szerver 30 percenként frissít.
+
+Indítás a példány mappájában, majd az első kiadás a fejlesztői gépről:
 ```bash
-scp deploy/supabase/docker-compose.tipsterino.yml deploy/supabase/tipsterino.Caddyfile deploy/supabase/backup.sh <szerver>:supabase/
-ssh <szerver> mkdir -p supabase/www
-scp -r supabase/functions/sync-fixtures <szerver>:supabase/volumes/functions/
-```
-A `docker-compose.tipsterino.yml` tartalma: 8 karakteres legrövidebb jelszó, kikapcsolt belépési napló az adatbázisban, óránként 300 levél, korlátozott belépési próbálkozás, csak a szerverről elérhető adatbázis, és a weboldal kiszolgálása.
-
-### A `.env` értékei
-| Név | Érték |
-| --- | --- |
-| `SUPABASE_PUBLIC_URL` | `https://api.tipsterino.hu` |
-| `API_EXTERNAL_URL` | `https://api.tipsterino.hu/auth/v1` |
-| `PROXY_DOMAIN` | `api.tipsterino.hu` |
-| `SITE_URL` | `https://tipsterino.hu` |
-| `ADDITIONAL_REDIRECT_URLS` | `io.tipsterino://auth-callback/auth/callback,io.tipsterino://auth-callback/auth/callback/reset,https://tipsterino.hu/auth/callback,https://tipsterino.hu/auth/callback/reset` |
-| `ENABLE_EMAIL_AUTOCONFIRM` | `false` |
-| `ENABLE_ANONYMOUS_USERS`, `ENABLE_PHONE_SIGNUP` | `false` |
-| `POOLER_TENANT_ID` | `tipsterino` |
-| `DASHBOARD_PASSWORD` | hosszú, egyedi jelszó: a kezelőfelület az internetről is elérhető, és mindenhez hozzáfér |
-| `SMTP_…` | lásd: Levelezés a Forpsinál |
-
-### Az `.env.functions` fájl
-```
-API_FOOTBALL_KEY=<Pro csomag kulcsa>
-FIXTURES_SYNC_SECRET=<hosszú véletlen szöveg>
-```
-Jogosultsága legyen `chmod 600`. Az ingyenes API-kulcs itt nem elég, mert a szerver 30 percenként frissít.
-
-### Indítás
-```bash
-sh run.sh config add caddy        # HTTPS, magától megújuló tanúsítvánnyal
-sh run.sh config add tipsterino   # a mi beállításaink
 sh run.sh start
-curl -I https://api.tipsterino.hu/auth/v1/   # 401 a jó válasz
+cat /sys/fs/cgroup/tipsterino.slice/tipsterino-teszt.slice/memory.max   # 2621440000, nem „max”
 ```
+```bash
+./scripts/vps_release.sh teszt
+```
+A próbaoldal felhasználóneve és jelszava a szerveren, a `.site-password` fájlban van.
+
+### A közös Caddy
+A Caddy konténere legyen a `tipsterino_edge` hálózaton, a beállításában pedig ez kell:
+```
+teszt.tipsterino.hu, api-teszt.tipsterino.hu {
+	reverse_proxy tipsterino-teszt-web:80
+}
+```
+Az éles példánynál: `tipsterino.hu`, `www.tipsterino.hu`, `api.tipsterino.hu`, `tipsterino.com`, `www.tipsterino.com`, a cél `tipsterino-eles-web:80`. Csak akkor vedd fel őket, amikor a DNS már a szerverre mutat, különben a tanúsítványkérés sokáig újra és újra elbukik.
+
+`docker network connect` és `caddy reload` használatával a másik projekt nem esik ki.
+
+## Kiadás
+```bash
+./scripts/vps_release.sh teszt                  # adatbázis, függvény, weboldal
+./scripts/vps_release.sh teszt --previous-web   # vissza az előző weboldalra
+```
+- Csak a `main` ágon lévő, commitolt változat adható ki. Az `eles` kiadás mindig friss mentéssel indul.
+- Minden migráció egy tranzakció: a hibás nem hagy nyomot, és megállítja a kiadást. Kiadott migrációt visszavonni csak új migrációval vagy mentésből lehet.
+- Az `eles` weboldalhoz a `site/operator.json` is kell (`docs/setup/website.md`).
+
+## Studio
+```bash
+ssh -N -L 18000:127.0.0.1:18000 $TIPSTERINO_HOST
+```
+Amíg fut, a `http://127.0.0.1:18000` címen nyílik meg. A név és a jelszó a `.env` `DASHBOARD_USERNAME` és `DASHBOARD_PASSWORD` értéke.
 
 ## Levelezés a Forpsinál
-Hozz létre egy külön postafiókot a rendszerleveleknek, például `noreply@tipsterino.hu`. A `.env` értékei:
+Hozz létre egy külön postafiókot a rendszerleveleknek, például `noreply@tipsterino.hu`. A `.env` értékei a jelszó kivételével már be vannak írva:
 
 | Név | Érték |
 | --- | --- |
@@ -72,31 +90,39 @@ Hozz létre egy külön postafiókot a rendszerleveleknek, például `noreply@ti
 - Az SPF-, DKIM- és DMARC-rekordot a Forpsi új tárhelynél magától beállítja, ha a domain az ő névszervereit használja ([Forpsi](https://support.forpsi.com/kb/a4558/odeslane-emaily-padaji-u-prijemce-do-spamu-nebo-se-vubec-nedoruci.aspx)). Domainenként csak egy SPF-rekord lehet.
 - Próba: regisztrálj egy Gmail-címmel, és nézd meg, hogy a levél nem a levélszemétbe érkezik.
 
-## Adatbázis és meccsletöltés
-A migrációk a saját gépről futnak, SSH-alagúton át:
+A próbakörnyezetben a postafiók elkészültéig `ENABLE_EMAIL_AUTOCONFIRM=true`: a regisztráció levél nélkül is érvényes, jelszót viszont nem lehet visszaállítani. Utána írd be az `SMTP_PASS` értékét, állítsd az előbbit `false`-ra, és futtasd: `sh run.sh recreate auth`.
+
+## Mentés
+A mentés a szerveren titkosítva készül. A visszafejtő kulcs csak a fejlesztői gépen és a jelszókezelőben van meg; nélküle a mentés olvashatatlan.
 ```bash
-ssh -N -L 15432:127.0.0.1:5432 <szerver>     # egy másik ablakban maradjon nyitva
-supabase db push --db-url 'postgresql://postgres.tipsterino:<POSTGRES_PASSWORD>@127.0.0.1:15432/postgres'
+age-keygen -o ~/.config/tipsterino-backup.txt
+age-keygen -y ~/.config/tipsterino-backup.txt | ssh $TIPSTERINO_HOST 'cat > /srv/tipsterino/backup-recipient.txt'
 ```
-Utána a kezelőfelület SQL-szerkesztőjében, egyszer:
-```sql
-select vault.create_secret('http://api-gw:8000/functions/v1/sync-fixtures', 'fixtures_sync_url');
-select vault.create_secret('<FIXTURES_SYNC_SECRET értéke>', 'fixtures_sync_secret');
+A szerver cronjában:
 ```
-A függvény módosítása után a mappáját újra át kell másolni, majd `sh run.sh restart functions`.
+0 2 * * * cd /srv/tipsterino/eles && ./backup.sh
+```
+A fejlesztői gépen naponta:
+```bash
+TIPSTERINO_BACKUP_IDENTITY=~/.config/tipsterino-backup.txt ./scripts/vps_offsite.sh
+```
+Ez letölti az új mentéseket, a legfrissebbet eldobható adatbázisba visszaállítja, és hibát jelez, ha az 36 óránál régebbi. A mentések mindkét helyen 28 napig maradnak meg, mert a tájékoztató legfeljebb 30 napot ígér.
 
-## Weboldal ugyanezen a szerveren
-A `tipsterino.hu` és a `tipsterino.com` is ide kerül. A 80-as és a 443-as portot egyszerre csak egy program használhatja, ezért a weboldalt is a fenti Caddy szolgálja ki, a `tipsterino.Caddyfile` alapján. A feltöltés és a DNS leírása: `docs/setup/web_release.md`.
+## Visszaállítás
+Új szerveren, a `install.sh eles` után, a példány mappájában. A két mentett fájlt a fejlesztői gépen kell visszafejteni (`age --decrypt --identity …`).
+```bash
+tar -xf config.tar                  # a régi kulcsok és jelszavak, az első indítás előtt
+sh run.sh start
+docker compose stop studio auth rest realtime meta functions
+docker compose exec -T db psql -h 127.0.0.1 -U supabase_admin -d template1 -c 'drop database postgres with (force)'
+docker compose exec -T db pg_restore -h 127.0.0.1 -U supabase_admin -d template1 --create --exit-on-error < adatbazis.dump
+sh run.sh start
+```
+Utána egy `./scripts/vps_release.sh eles` kell: ez teszi fel újra a függvényt, a weboldalt és a Vault két értékét. A felhasználók a régi jelszavukkal tudnak belépni.
 
-## Mentés és karbantartás
-- **Mentés:** a szerver cronjában, naponta. A mentés 28 napig marad meg, mert a tájékoztató legfeljebb 30 napot ígér.
-  ```
-  0 3 * * * cd /home/<felhasználó>/supabase && ./backup.sh
-  ```
-- **Másolat a szerveren kívül:** a mentést más gépre is át kell másolni, különben a szerverrel együtt elveszhet. Ott is legfeljebb 30 napig maradhat meg.
-- **Visszaállítás:** a béta indulása előtt egyszer ki kell próbálni. A két Vault-értéket új szerveren újra fel kell venni.
-- **Naplók:** az `/etc/docker/daemon.json` fájlban `{"log-opts": {"max-size": "50m", "max-file": "3"}}`, különben korlátlanul nőnek.
-- **Frissítés:** havonta, és biztonsági javításkor. Mentés után `sh update.sh --dry-run`, majd `sh update.sh`. Előtte olvasd el a [változáslistát](https://github.com/supabase/supabase/blob/master/docker/CHANGELOG.md).
+## Karbantartás
+- **Naplók:** a szerver `/etc/docker/daemon.json` fájljában legyen méretkorlát. Ha nincs, a módosítása Docker-újraindítással jár, ami a másik projektet is érinti.
+- **Frissítés:** havonta, és biztonsági javításkor, előbb a `teszt` példányon. Mentés után `sh update.sh --dry-run`, majd `sh update.sh`. Előtte olvasd el a [változáslistát](https://github.com/supabase/supabase/blob/master/docker/CHANGELOG.md). Az `install.sh` elején lévő kiadást is át kell írni, a `vps_offsite.sh` fájlban pedig a Postgres verzióját.
 
 ## Kapcsolódások
 - `docs/setup/beta_release.md`

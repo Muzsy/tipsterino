@@ -1,0 +1,31 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/beta/shared_vps.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "deploy/supabase/backup.sh"
+      - "deploy/supabase/docker-compose.tipsterino.yml"
+      - "deploy/supabase/install.sh"
+      - "deploy/supabase/systemd/tipsterino-eles.slice"
+      - "deploy/supabase/systemd/tipsterino-teszt.slice"
+      - "deploy/supabase/tipsterino.Caddyfile"
+      - "docs/setup/fixtures_sync.md"
+      - "docs/setup/vps_supabase.md"
+      - "docs/setup/web_release.md"
+      - "scripts/build_web.sh"
+      - "scripts/vps_offsite.sh"
+      - "scripts/vps_release.sh"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/beta/shared_vps.md
+    outputs:
+      - "codex/codex_checklist/beta/shared_vps.md"
+      - "codex/reports/beta/shared_vps.md"
+      - "codex/reports/beta/shared_vps.verify.log"

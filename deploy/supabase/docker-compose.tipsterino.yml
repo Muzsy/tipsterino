@@ -1,8 +1,32 @@
 # Our settings on top of the official self-hosted Supabase stack.
 # Setup: docs/setup/vps_supabase.md. No secrets here: they live in .env and
 # .env.functions on the server.
+#
+# Two copies run on the same server (teszt and eles). COMPOSE_PROJECT_NAME in
+# .env keeps them apart, so the fixed container names of the official file have
+# to go. Only ports on 127.0.0.1 are published: Docker opens published ports
+# past the ufw firewall, so a rule there is not enough.
+
+# The slice limits the memory and the CPU of the whole copy together.
+x-common: &common
+  cgroup_parent: ${TIPSTERINO_SLICE:?}
+  security_opt: ["no-new-privileges:true"]
+
 services:
+  studio:
+    <<: *common
+    container_name: !reset null
+
+  # Studio and the API for the SSH tunnel. Visitors come through "web".
+  api-gw:
+    <<: *common
+    container_name: !reset null
+    ports: !override
+      - 127.0.0.1:${API_GW_HTTP_PORT}:8000
+
   auth:
+    <<: *common
+    container_name: !reset null
     environment:
       GOTRUE_PASSWORD_MIN_LENGTH: "8"
       # Otherwise the log would keep the email address after an account is deleted.
@@ -10,26 +34,79 @@ services:
       # The default is 30 emails an hour. The mail provider allows 1000.
       GOTRUE_RATE_LIMIT_EMAIL_SENT: "300"
       # Without this there is no limit on password guessing. Safe only behind
-      # Caddy, which overwrites whatever the client sends in this header.
+      # "web", which overwrites whatever the client sends in this header.
       GOTRUE_RATE_LIMIT_HEADER: X-Forwarded-For
 
+  rest:
+    <<: *common
+    container_name: !reset null
+
+  realtime:
+    <<: *common
+    container_name: !reset null
+    # Realtime reads the tenant from this host name, and the gateway uses it.
+    networks:
+      default:
+        aliases: [realtime-dev.supabase-realtime]
+
+  meta:
+    <<: *common
+    container_name: !reset null
+
   functions:
+    <<: *common
+    container_name: !reset null
     env_file:
       - .env.functions
 
-  # The database is reachable from the server itself only (SSH tunnel). Docker
-  # opens published ports past the ufw firewall, so a rule there is not enough.
-  supavisor:
-    ports: !override
-      - 127.0.0.1:${POSTGRES_PORT}:5432
-      - 127.0.0.1:${POOLER_PROXY_PORT_TRANSACTION}:6543
+  # No port: "docker compose exec db psql" is the way in.
+  db:
+    <<: *common
+    container_name: !reset null
 
-  # Needs the official "caddy" file too (sh run.sh config add caddy). It also
-  # serves tipsterino.hu, because only one program can use ports 80 and 443.
-  caddy:
-    volumes: !override
-      - ./volumes/proxy/caddy:/etc/caddy/supabase:ro
+  # The app does not use these.
+  storage:
+    <<: *common
+    container_name: !reset null
+    profiles: [unused]
+  imgproxy:
+    <<: *common
+    container_name: !reset null
+    profiles: [unused]
+  supavisor:
+    <<: *common
+    container_name: !reset null
+    profiles: [unused]
+    ports: !reset []
+
+  # The website, the app in the browser and the public part of the API. HTTPS
+  # ends at the shared Caddy of the server, which owns ports 80 and 443 and
+  # forwards our names here over the "edge" network.
+  web:
+    image: caddy:2.10.2
+    restart: unless-stopped
+    cgroup_parent: ${TIPSTERINO_SLICE:?}
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?}
+      API_DOMAIN: ${PROXY_DOMAIN:?}
+      EDGE_SUBNET: ${EDGE_SUBNET:?}
+    volumes:
       - ./tipsterino.Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site-access.caddy:/etc/caddy/site-access.caddy:ro
       - ./www:/srv/www:ro
-      - caddy_data:/data
-      - caddy_config:/config
+    networks:
+      default:
+      edge:
+        aliases: ["${COMPOSE_PROJECT_NAME:?}-web"]
+    depends_on:
+      api-gw:
+        condition: service_healthy
+
+networks:
+  # Created by install.sh. The shared Caddy is on it too, nothing else.
+  edge:
+    name: tipsterino_edge
+    external: true
