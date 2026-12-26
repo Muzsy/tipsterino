@@ -65,6 +65,7 @@ Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre
 | `SectionTitle` | blokk címe, mellette hivatkozással |
 | `ProgressSegments` | haladás lépésenként |
 | `NewsBadge` | új dolgok száma egy ikonon |
+| `NotificationsBell` | harang a fő oldalak fejlécében, az olvasatlanok számával |
 | `NoticeHost` | felugró jelzés a képernyő tetején, ha más felhasználótól érkezett valami. Alul a beszélgetés szövegmezőjét takarná. A saját művelet visszajelzése `SnackBar` marad |
 | `AuthPage` | belépés előtti oldalak kerete |
 

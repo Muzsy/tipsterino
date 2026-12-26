@@ -1889,6 +1889,18 @@ abstract class AppLocalizations {
   /// **'Open chat'**
   String get friends_open_chat;
 
+  /// No description provided for @friends_open_profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open profile'**
+  String get friends_open_profile;
+
+  /// No description provided for @friends_answer_request.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to answer.'**
+  String get friends_answer_request;
+
   /// No description provided for @friends_remove.
   ///
   /// In en, this message translates to:

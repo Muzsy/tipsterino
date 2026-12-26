@@ -9,10 +9,13 @@ A dokumentum összefoglalja az Events Inbox képernyő UX finomításait, a filt
 - **Empty state + load-more:** ha a `state.items` teljesen üres, akkor az `eventsEmptyTitle` + `eventsEmptyBody` jelennek meg a képernyőn; ha viszont csak a kiválasztott filter miatt nincs elem (pl. social/system), akkor csak az `eventsEmptyBody` látszik a listában. Görgetésnél, ha `extentAfter < 300` és a `userEventsProvider` nincs blokkolva (`isLoading`, `isLoadingMore`, `isMarkingAllRead`, `!hasMore`), akkor indul `loadMore`.
 
 ## Filter logika
-A `EventsFilter` enum (`all`, `credits`, `tickets`, `social`, `system`) a `matches` kiterjesztéssel dönt az események láthatóságáról. A `credits` a `tippcoin_credit` és `tippcoin_debit`, a `tickets` a `ticket_settled` típust engedi át, utóbbira koppintva a szelvény nyílik meg. A `social` és `system` filterek explicit `false` visszatéréssel 0 elemet szolgáltatnak (előre létrehozott, még nem bekötött szűrők). Az `all` minden eseményt enged.
+A `EventsFilter` enum (`all`, `credits`, `tickets`, `social`, `system`) a `matches` kiterjesztéssel dönt az események láthatóságáról. A `credits` a `tippcoin_credit` és `tippcoin_debit`, a `tickets` a `ticket_settled` típust engedi át, utóbbira koppintva a szelvény nyílik meg. A `social` a kihívásokat adja, és az `all` mellett ez mutatja a beszélgetéseket és a barátkéréseket is (`showsPeople`). A `system` még nincs bekötve, 0 elemet ad. Az `all` minden eseményt enged.
 
 ## Mark all read
-A gomb csak az éppen aktív filterrel szűrt, olvasatlan eseményekre hat. A `UserEventsNotifier.markAllRead()` optimista módon beállítja minden célelem `readAt` mezőjét, majd sorban hívja a `UserEventsRepository.markRead()` metódust. Ha bármelyik API hívás sikertelen, az érintett eseményből visszaállítjuk az `readAt`-ot (partial rollback); végül a `isMarkingAllRead` flag false-ra vált. A felhasználó sikeres/hibás összegzését snack bar mutatja (`eventsMarkAllReadSuccess` / `eventsMarkAllReadPartial`).
+A gomb csak az éppen aktív filterrel szűrt, olvasatlan eseményekre hat, a még be nem töltöttekre is; `all` és `social` mellett az üzenetekre is. A `UserEventsNotifier.markAllRead()` optimista módon beállítja minden célelem `readAt` mezőjét, majd egyszerre hívja a `UserEventsRepository.markRead()` metódust. Ha bármelyik API hívás sikertelen, az érintett eseményből visszaállítjuk az `readAt`-ot (partial rollback); végül a `isMarkingAllRead` flag false-ra vált. A felhasználó sikeres/hibás összegzését snack bar mutatja (`eventsMarkAllReadSuccess` / `eventsMarkAllReadPartial`).
+
+## Beszélgetések és barátkérések
+Nem a `user_events` sorai: a `messages` és a `friends` táblából jönnek, időrendben az események között. A szabályok: `docs/core_logic/notifications.md`.
 
 ## Polling + route visibility guard
 A `Timer.periodic(Duration(seconds: 45))` (`_pollingTimer`) a `userEventsProvider.refresh()`-t hívja, de csak ha:

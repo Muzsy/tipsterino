@@ -187,13 +187,48 @@ class UserEventsNotifier extends StateNotifier<UserEventsState> {
     state = state.copyWith(filter: value);
   }
 
-  Future<MarkAllReadResult> markAllRead() async {
+  /// Follows the unread events: what was read elsewhere is read in the list
+  /// too, and new ones are added to its top.
+  void syncUnread(List<UserEvent> previous, List<UserEvent> next) {
+    if (state.isLoading || state.isMarkingAllRead) return;
+    final nextIds = {for (final event in next) event.id};
+    // A full list may have pushed out old ones that are still unread.
+    final read = next.length < UserEventsRepository.unreadLimit
+        ? {for (final event in previous) event.id}.difference(nextIds)
+        : const <String>{};
+    final known = {for (final event in state.items) event.id};
+    final newest = state.items.firstOrNull?.createdAt;
+    final added = next.where(
+      (event) =>
+          !known.contains(event.id) &&
+          (newest == null || event.createdAt.isAfter(newest)),
+    );
+    final now = DateTime.now().toUtc();
+    state = state.copyWith(
+      items: [
+        ...added,
+        for (final event in state.items)
+          event.isUnread && read.contains(event.id)
+              ? event.copyWith(readAt: now)
+              : event,
+      ],
+    );
+  }
+
+  /// Marks the unread ones of the loaded events and of [others] that the
+  /// filter shows.
+  Future<MarkAllReadResult> markAllRead({
+    List<UserEvent> others = const [],
+  }) async {
     final repository = _repository;
     if (repository == null || state.isMarkingAllRead) {
       return const MarkAllReadResult();
     }
 
-    final targets = state.filteredItems.where((event) => event.isUnread).toList();
+    final targets = {
+      for (final event in [...state.filteredItems, ...others.where(state.filter.matches)])
+        if (event.isUnread) event.id: event,
+    }.values.toList();
     if (targets.isEmpty) {
       return const MarkAllReadResult();
     }
@@ -208,14 +243,15 @@ class UserEventsNotifier extends StateNotifier<UserEventsState> {
     final succeeded = <String>{};
     final failed = <String>{};
     try {
-      for (final event in targets) {
-        try {
-          await repository.markRead(id: event.id);
-          succeeded.add(event.id);
-        } catch (_) {
-          failed.add(event.id);
-        }
-      }
+      await Future.wait([
+        for (final event in targets)
+          repository
+              .markRead(id: event.id)
+              .then<void>(
+                (_) => succeeded.add(event.id),
+                onError: (_) => failed.add(event.id),
+              ),
+      ]);
     } finally {
       final finalItems = state.items.map((event) {
         if (failed.contains(event.id)) {

@@ -9,12 +9,17 @@ import 'package:tipsterino/src/features/friends/providers/friends_providers.dart
 class News {
   const News({
     required this.messages,
+    required this.conversations,
     required this.friendRequests,
     required this.challengeIds,
+    required this.events,
   });
 
   /// Unread messages.
   final int messages;
+
+  /// Friends with unread messages.
+  final int conversations;
 
   /// Friend requests without an answer.
   final int friendRequests;
@@ -22,10 +27,17 @@ class News {
   /// Challenges with something new.
   final Set<String> challengeIds;
 
+  /// Unread events of any kind, those of challenges too.
+  final int events;
+
   /// What waits on the friends screen.
   int get friends => messages + friendRequests;
 
-  int get total => friends + challengeIds.length;
+  /// Whether something waits on the screens of the profile tab.
+  bool get isAny => friends > 0 || challengeIds.isNotEmpty;
+
+  /// The unread rows of the notifications: one for each conversation.
+  int get notifications => conversations + friendRequests + events;
 }
 
 /// Kept up to date. What could not be loaded counts as nothing new.
@@ -35,8 +47,10 @@ final newsProvider = Provider.autoDispose<News>((ref) {
   final events = ref.watch(unreadEventsProvider).valueOrNull;
   return News(
     messages: (messages ?? const {}).values.fold(0, (sum, n) => sum + n),
+    conversations: messages?.length ?? 0,
     friendRequests: receivedRequests(requests ?? const []).length,
     challengeIds: {for (final event in events ?? const []) ?event.challengeId},
+    events: events?.length ?? 0,
   );
 });
 

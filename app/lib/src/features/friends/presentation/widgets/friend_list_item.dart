@@ -7,8 +7,7 @@ import 'profile_avatar.dart';
 
 /// List item for an accepted friend row.
 ///
-/// Shows friend nickname with initials-based avatar fallback,
-/// a chat action button, and a remove action.
+/// Opens the chat, the avatar opens the profile.
 class FriendListItem extends StatelessWidget {
   const FriendListItem({
     super.key,
@@ -38,8 +37,13 @@ class FriendListItem extends StatelessWidget {
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
       child: ListTile(
-        onTap: onOpenProfile,
-        leading: ProfileAvatar(profile: friendship.profile),
+        onTap: onMessage,
+        leading: IconButton(
+          padding: EdgeInsets.zero,
+          tooltip: loc.friends_open_profile,
+          onPressed: onOpenProfile,
+          icon: ProfileAvatar(profile: friendship.profile),
+        ),
         title: Text(nickname, style: theme.textTheme.bodyLarge),
         trailing: isRemovalInProgress
             ? const SizedBox(

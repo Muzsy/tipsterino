@@ -59,6 +59,11 @@ class FakeChatRepository implements ChatRepository {
   String? lastFriendId;
 
   @override
+  Future<Map<String, DateTime>> fetchLatestReceived(
+    String currentUserId,
+  ) async => const {};
+
+  @override
   Stream<Map<String, int>> watchUnreadCounts(String currentUserId) =>
       Stream.value(const {});
 

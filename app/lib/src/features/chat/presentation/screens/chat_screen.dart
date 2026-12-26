@@ -42,16 +42,19 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _markRead());
   }
 
-  void _markRead() {
+  Future<void> _markRead() async {
     if (!mounted) return;
     final authState = ref.read(authNotifierProvider);
     final currentUserId = authState.session?.user.id;
     if (currentUserId == null || currentUserId.isEmpty) return;
     final repository = ref.read(chatRepositoryProvider);
-    repository.markConversationAsRead(
+    // The user may leave the screen before the answer.
+    final container = ProviderScope.containerOf(context, listen: false);
+    await repository.markConversationAsRead(
       currentUserId: currentUserId,
       friendId: widget.friendId,
     );
+    container.invalidate(unreadMessageCountsProvider);
   }
 
   @override
