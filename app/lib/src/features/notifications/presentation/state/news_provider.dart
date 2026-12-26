@@ -10,14 +10,19 @@ import 'package:tipsterino/src/features/teams/teams.dart';
 class News {
   const News({
     required this.messages,
+    required this.conversations,
     required this.friendRequests,
     required this.challengeIds,
     required this.hasTeamNews,
     required this.teamMessages,
+    required this.events,
   });
 
   /// Unread messages.
   final int messages;
+
+  /// Friends with unread messages.
+  final int conversations;
 
   /// Friend requests without an answer.
   final int friendRequests;
@@ -31,13 +36,21 @@ class News {
   /// Unread messages in the team chat.
   final int teamMessages;
 
+  /// Unread events of any kind, those of challenges too.
+  final int events;
+
   /// What waits on the friends screen.
   int get friends => messages + friendRequests;
 
   /// What waits on the team screen.
   int get team => teamMessages + (hasTeamNews ? 1 : 0);
 
-  int get total => friends + challengeIds.length + team;
+  /// Whether something waits on the screens of the profile tab.
+  bool get isAny => friends > 0 || challengeIds.isNotEmpty || team > 0;
+
+  /// The unread rows of the notifications: one for each conversation.
+  int get notifications =>
+      conversations + friendRequests + events + (teamMessages > 0 ? 1 : 0);
 }
 
 /// Kept up to date. What could not be loaded counts as nothing new.
@@ -49,9 +62,11 @@ final newsProvider = Provider.autoDispose<News>((ref) {
   return News(
     teamMessages: teamMessages ?? 0,
     messages: (messages ?? const {}).values.fold(0, (sum, n) => sum + n),
+    conversations: messages?.length ?? 0,
     friendRequests: receivedRequests(requests ?? const []).length,
     challengeIds: {for (final event in events ?? const []) ?event.challengeId},
     hasTeamNews: (events ?? const []).any((event) => event.isTeam),
+    events: events?.length ?? 0,
   );
 });
 

@@ -3,6 +3,10 @@ import 'package:tipsterino/src/features/events/domain/user_event.dart';
 enum EventsFilter { all, credits, tickets, social, system }
 
 extension EventsFilterMatch on EventsFilter {
+  /// Whether messages and friend requests are shown, which are not events.
+  bool get showsPeople =>
+      this == EventsFilter.all || this == EventsFilter.social;
+
   bool matches(UserEvent event) {
     switch (this) {
       case EventsFilter.all:
@@ -13,6 +17,7 @@ extension EventsFilterMatch on EventsFilter {
       case EventsFilter.tickets:
         return event.isTicketSettled;
       case EventsFilter.social:
+        return event.type == 'challenge' || event.isTeam;
       case EventsFilter.system:
         return false;
     }

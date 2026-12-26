@@ -100,9 +100,11 @@ void main() {
     expect(find.text(loc.challenges_title), findsOneWidget);
     expect(find.text(loc.teams_title), findsNothing);
 
-    await open(tester, '/team', isEnabled: false);
-    expect(find.text(loc.teams_unavailable), findsOneWidget);
-    expect(find.text(loc.teams_create), findsNothing);
+    for (final page in ['', '/tips', '/chat', '/members', '/invite']) {
+      await open(tester, '/team$page', isEnabled: false);
+      expect(find.text(loc.teams_unavailable), findsOneWidget, reason: page);
+      expect(find.byType(FilledButton), findsNothing, reason: page);
+    }
   });
 
   testWidgets('a team is created from the profile', (tester) async {

@@ -3,7 +3,7 @@
 3–10 fős, meghívásos csapat. Egyszerre mindenki egy csapat tagja lehet.
 
 ## Kapcsoló
-A csapatok alapból rejtve vannak. Bekapcsolás a kezelőfelületen: `app_settings`, `teams_enabled` = 1. Az app a `get_app_settings()` válaszából tudja, hogy megmutassa-e őket. Kikapcsolva minden csapatfüggvény `teams_disabled` (`55000`) hibát ad, a csapatmeghívó pedig ismeretlen kódként viselkedik; a meglévő adat megmarad.
+A csapatok alapból rejtve vannak. Bekapcsolás a kezelőfelületen: `app_settings`, `teams_enabled` = 1. Az app a `get_app_settings()` válaszából tudja, hogy megmutassa-e őket. Kikapcsolva minden csapatfüggvény `teams_disabled` (`55000`) hibát ad, a csapatmeghívó pedig ismeretlen kódként viselkedik; a meglévő adat megmarad. Az ütemezett feladatok sem indítanak fordulót és nem cserélnek kapitányt; csak egy már elindult forduló elszámolása fut végig.
 
 ## Függvények
 | Függvény | Ki hívhatja | Feladat |
@@ -54,13 +54,13 @@ A csapatok alapból rejtve vannak. Bekapcsolás a kezelőfelületen: `app_settin
 - **Megőrzés:** a fiókkal együtt a saját üzenetek, a csapat bezárásával az egész chat törlődik.
 
 ## Képernyők
-Kikapcsolt állapotban egyik sem látszik (`teamsEnabledProvider`).
+Kikapcsolt állapotban egyik sem látszik (`teamsEnabledProvider`), és közvetlen címről sem nyílik meg (`TeamsGate`).
 - **Főoldal** (`TeamBlock`): a heti csapatmeccs, ha van. **Profil:** „Csapatom” sor.
 - **`/team`**: csapat nélkül alapítás, csapattal a heti meccs, a tagok pontjai és az eddigi mérleg.
 - **`/team/tips`**: a hét meccsei, tippelés, majd a kezdés után mindenki tippje.
 - **`/team/members`**: tagok, kilépés, a név jelentése; a kapitánynak átnevezés, átadás, eltávolítás.
 - **`/team/invite`**: a saját csapatlink. Megnyitni a `/meghivo/<kód>` oldalon lehet.
-- **`/team/chat`**: üzenetek és csapathírek. Hosszú nyomásra jelentés, a kapitánynak törlés is. Az olvasatlan üzenet a profil fülön és a csapat oldalán számmal, máshol felugró jelzéssel látszik.
+- **`/team/chat`**: üzenetek és csapathírek. Hosszú nyomásra jelentés, a kapitánynak törlés is. Az olvasatlan üzenetek száma a csapat oldalán és az értesítések közt (egy közös sorban) látszik; a profil fület pötty, az új üzenetet felugró jelzés mutatja.
 - A `team` típusú értesítések a csapat oldalára visznek, és annak megnyitása olvassa el őket.
 
 ## Ellenőrzés

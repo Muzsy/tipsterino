@@ -5,6 +5,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/auth/auth.dart';
+import 'package:tipsterino/src/features/chat/providers/chat_providers.dart';
+import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
+import 'package:tipsterino/src/features/notifications/notifications.dart';
+import 'package:tipsterino/src/features/teams/data/team_chat_repository.dart';
+import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
 import 'package:tipsterino/src/features/events/domain/events_filter.dart';
@@ -76,27 +82,43 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     );
     final bodyStyle = theme.textTheme.bodyMedium;
     final filteredItems = state.filteredItems;
-    final hasUnreadInView = filteredItems.any((event) => event.isUnread);
+    final unreadEvents =
+        ref.watch(unreadEventsProvider).valueOrNull ?? const [];
+    final showsPeople = state.filter.showsPeople;
+    final people = state.isNotConfigured ? const <_InboxRow>[] : _people(loc);
+    final unreadSenders = ref.watch(unreadMessageCountsProvider).valueOrNull;
+    final unreadInTeam = ref.watch(unreadTeamMessagesProvider).valueOrNull ?? 0;
+    final hasUnreadInView =
+        filteredItems.any((event) => event.isUnread) ||
+        unreadEvents.any(state.filter.matches) ||
+        (showsPeople &&
+            ((unreadSenders?.isNotEmpty ?? false) || unreadInTeam > 0));
+    ref.listen(unreadEventsProvider, (previous, next) {
+      if (next case AsyncData(:final value, isLoading: false)) {
+        notifier.syncUnread(previous?.valueOrNull ?? const [], value);
+      }
+    });
     final canMarkAll =
         !state.isNotConfigured && !state.isMarkingAllRead && hasUnreadInView;
     final canRefresh = !state.isNotConfigured && !state.isMarkingAllRead;
 
+    final isEmpty = state.items.isEmpty && people.isEmpty;
     Widget content;
     if (state.isNotConfigured) {
       content = const Center(
         child: NotConfiguredNotice(textAlign: TextAlign.center),
       );
-    } else if (state.isLoading && state.items.isEmpty) {
+    } else if (state.isLoading && isEmpty) {
       content = const Center(child: CircularProgressIndicator());
-    } else if (state.errorMessage != null && state.items.isEmpty) {
+    } else if (state.errorMessage != null && isEmpty) {
       content = _buildErrorState(state.errorMessage!, bodyStyle);
-    } else if (state.items.isEmpty) {
+    } else if (isEmpty) {
       content = _buildEmptyState(loc, titleStyle, bodyStyle);
     } else {
       content = _buildList(
         context,
         state,
-        filteredItems,
+        _rows(state, showsPeople ? people : const [], loc, notifier),
         loc,
         notifier,
         state.isMarkingAllRead,
@@ -116,7 +138,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
             tooltip: loc.eventsMarkAllReadTooltip,
             onPressed: canMarkAll
                 ? () async {
-                    final result = await notifier.markAllRead();
+                    final result = await _markAllRead(notifier);
                     if (!context.mounted) {
                       return;
                     }
@@ -144,6 +166,128 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
       ),
       body: Padding(padding: const EdgeInsets.all(16), child: content),
     );
+  }
+
+  Future<void> _markRead(UserEvent event, UserEventsNotifier notifier) async {
+    final container = ProviderScope.containerOf(context, listen: false);
+    await notifier.markRead(event);
+    container.invalidate(unreadEventsProvider);
+  }
+
+  /// Everything that the filter shows, loaded or not. A friend request stays
+  /// until it is answered.
+  Future<MarkAllReadResult> _markAllRead(UserEventsNotifier notifier) async {
+    final container = ProviderScope.containerOf(context, listen: false);
+    final showsPeople = ref.read(userEventsProvider).filter.showsPeople;
+    final userId = ref.read(currentUserIdProvider);
+    final chat = ref.read(chatRepositoryProvider);
+    final teamChat = ref.read(teamChatRepositoryProvider);
+    final unreadInTeam = ref.read(unreadTeamMessagesProvider).valueOrNull ?? 0;
+    final senders =
+        ref.read(unreadMessageCountsProvider).valueOrNull?.keys ?? const [];
+    final (result, _) = await (
+      notifier.markAllRead(
+        others: ref.read(unreadEventsProvider).valueOrNull ?? const [],
+      ),
+      Future.wait([
+        if (showsPeople && userId != null)
+          for (final sender in senders)
+            chat.markConversationAsRead(
+              currentUserId: userId,
+              friendId: sender,
+            ),
+        if (showsPeople && teamChat != null && unreadInTeam > 0)
+          teamChat.markRead(TeamChatRepository.allMessages),
+      ]),
+    ).wait;
+    container
+      ..invalidate(unreadEventsProvider)
+      ..invalidate(unreadMessageCountsProvider)
+      ..invalidate(unreadTeamMessagesProvider);
+    return result;
+  }
+
+  /// The friend requests that wait for an answer, one row for the unread
+  /// messages of the team, and one for each conversation in which the user got
+  /// a message.
+  List<_InboxRow> _people(AppLocalizations loc) {
+    final requests = ref.watch(incomingFriendRequestsProvider).valueOrNull;
+    final unread =
+        ref.watch(unreadMessageCountsProvider).valueOrNull ?? const {};
+    final latest = ref.watch(latestReceivedProvider).valueOrNull ?? const {};
+    final inTeam = ref.watch(unreadTeamMessagesProvider).valueOrNull ?? 0;
+    final rows = [
+      if (inTeam > 0)
+        _InboxRow(
+          time: null,
+          isUnread: true,
+          title: loc.notice_team_message,
+          body: loc.friends_unread(inTeam),
+          onTap: () => context.pushNamed('teamChat'),
+        ),
+      for (final request in receivedRequests(requests ?? const []))
+        _InboxRow(
+          time: request.createdAt,
+          isUnread: true,
+          title: loc.notice_friend_request(request.profile.nickname),
+          body: loc.friends_answer_request,
+          onTap: () => context.pushNamed('friends'),
+        ),
+    ];
+    for (final sender in {...unread.keys, ...latest.keys}) {
+      final count = unread[sender] ?? 0;
+      final nickname = ref
+          .watch(publicProfileProvider(sender))
+          .valueOrNull
+          ?.nickname;
+      // Nobody can be written to without a visible profile.
+      if (nickname == null && count == 0) continue;
+      rows.add(
+        _InboxRow(
+          time: latest[sender],
+          isUnread: count > 0,
+          title: nickname == null
+              ? loc.chat_title
+              : loc.notice_message(nickname),
+          body: count > 0 ? loc.friends_unread(count) : loc.friends_open_chat,
+          onTap: () =>
+              context.pushNamed('chat', pathParameters: {'friendId': sender}),
+        ),
+      );
+    }
+    return rows;
+  }
+
+  /// The newest first. What has no time yet has just arrived.
+  List<_InboxRow> _rows(
+    UserEventsState state,
+    List<_InboxRow> people,
+    AppLocalizations loc,
+    UserEventsNotifier notifier,
+  ) {
+    // Older ones have their place among events that are not loaded yet.
+    final end = state.hasMore ? state.items.lastOrNull?.createdAt : null;
+    final rows = [
+      for (final event in state.filteredItems)
+        _InboxRow(
+          time: event.createdAt,
+          isUnread: event.isUnread,
+          title: _mapTitle(event, loc),
+          body: _mapBody(event, loc),
+          onTap: _onTap(event, notifier),
+        ),
+      for (final row in people)
+        if (row.isUnread || end == null || !row.time!.isBefore(end)) row,
+    ];
+    rows.sort(
+      (a, b) => switch ((a.time, b.time)) {
+        (final a?, final b?) => b.compareTo(a),
+        (null, null) => 0,
+        (null, _) => -1,
+        (_, null) => 1,
+      },
+    );
+    return rows;
   }
 
   @override
@@ -235,7 +379,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
   Widget _buildList(
     BuildContext context,
     UserEventsState state,
-    List<UserEvent> filteredItems,
+    List<_InboxRow> rows,
     AppLocalizations loc,
     UserEventsNotifier notifier,
     bool isMarkingAllRead,
@@ -244,9 +388,9 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
         ? const NeverScrollableScrollPhysics()
         : const AlwaysScrollableScrollPhysics();
     final theme = Theme.of(context);
-    final hasItems = filteredItems.isNotEmpty;
+    final hasItems = rows.isNotEmpty;
     final loadingExtras = hasItems && state.isLoadingMore ? 1 : 0;
-    final itemCount = hasItems ? filteredItems.length + loadingExtras : 1;
+    final itemCount = hasItems ? rows.length + loadingExtras : 1;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -281,20 +425,20 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
                   );
                 }
 
-                if (index >= filteredItems.length) {
+                if (index >= rows.length) {
                   return const Padding(
                     padding: EdgeInsets.symmetric(vertical: 16),
                     child: Center(child: CircularProgressIndicator()),
                   );
                 }
 
-                final event = filteredItems[index];
+                final row = rows[index];
                 return ListTile(
                   contentPadding: const EdgeInsets.symmetric(vertical: 8),
-                  leading: _buildUnreadIndicator(event, theme),
+                  leading: _buildUnreadIndicator(row.isUnread, theme),
                   title: Text(
-                    _mapTitle(event, loc),
-                    style: event.isUnread
+                    row.title,
+                    style: row.isUnread
                         ? theme.textTheme.bodyLarge?.copyWith(
                             fontWeight: FontWeight.w600,
                           )
@@ -303,15 +447,17 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
                   subtitle: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(_mapBody(event, loc)),
-                      const SizedBox(height: 4),
-                      Text(
-                        loc.dateTime(event.createdAt),
-                        style: theme.textTheme.bodySmall,
-                      ),
+                      Text(row.body),
+                      if (row.time case final time?) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          loc.dateTime(time),
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ],
                     ],
                   ),
-                  onTap: _onTap(event, notifier),
+                  onTap: row.onTap,
                 );
               },
             ),
@@ -348,14 +494,14 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     );
   }
 
-  Widget _buildUnreadIndicator(UserEvent event, ThemeData theme) {
+  Widget _buildUnreadIndicator(bool isUnread, ThemeData theme) {
     final primary = theme.colorScheme.secondary;
     final transparentIndicator = theme.colorScheme.onSurface.withAlpha(0);
     return Container(
       width: 12,
       height: 12,
       decoration: BoxDecoration(
-        color: event.isUnread ? primary : transparentIndicator,
+        color: isUnread ? primary : transparentIndicator,
         shape: BoxShape.circle,
       ),
     );
@@ -376,10 +522,10 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
       _ => (null, const <String, String>{}),
     };
     if (route == null) {
-      return event.isUnread ? () => notifier.markRead(event) : null;
+      return event.isUnread ? () => _markRead(event, notifier) : null;
     }
     return () {
-      if (event.isUnread) notifier.markRead(event);
+      if (event.isUnread) _markRead(event, notifier);
       context.pushNamed(route, pathParameters: parameters);
     };
   }
@@ -485,4 +631,21 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
         return loc.eventsFilterSystem;
     }
   }
+}
+
+/// An event, a conversation or a friend request.
+class _InboxRow {
+  const _InboxRow({
+    required this.time,
+    required this.isUnread,
+    required this.title,
+    required this.body,
+    required this.onTap,
+  });
+
+  final DateTime? time;
+  final bool isUnread;
+  final String title;
+  final String body;
+  final VoidCallback? onTap;
 }

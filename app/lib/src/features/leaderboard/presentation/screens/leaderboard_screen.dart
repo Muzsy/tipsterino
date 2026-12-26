@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
+import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 
 import '../../domain/leaderboard.dart';
@@ -46,7 +47,10 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
     final leaderboard = state.valueOrNull;
 
     return Scaffold(
-      appBar: AppBar(title: Text(loc.leaderboardTab)),
+      appBar: AppBar(
+        title: Text(loc.leaderboardTab),
+        actions: const [NotificationsBell()],
+      ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

@@ -7,8 +7,10 @@ import 'package:tipsterino/src/app/app.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/friends/domain/friendship.dart';
+import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 
-Widget _buildFriendsScreen() {
+Widget _buildFriendsScreen([List<Override> overrides = const []]) {
   return ProviderScope(
     overrides: [
       authNotifierProvider.overrideWith(
@@ -23,6 +25,7 @@ Widget _buildFriendsScreen() {
       supabaseConfigProvider.overrideWithValue(
         const SupabaseConfiguration(isConfigured: false),
       ),
+      ...overrides,
     ],
     child: const TipsterinoApp(),
   );
@@ -101,6 +104,42 @@ void main() {
         ),
         findsOneWidget,
       );
+    });
+
+    testWidgets('a friend opens the chat, the avatar the profile', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _buildFriendsScreen([
+          acceptedFriendsProvider.overrideWith(
+            (_) => Stream.value([
+              Friendship(
+                userId: 'me',
+                friendId: 'zsofi',
+                status: FriendStatus.accepted,
+                createdAt: DateTime.utc(2030),
+                profile: const FriendProfile(id: 'zsofi', nickname: 'Zsófi'),
+                isRequester: true,
+              ),
+            ]),
+          ),
+        ]),
+      );
+      await tester.pumpAndSettle();
+      final loc = await AppLocalizations.delegate.load(const Locale('en'));
+      final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
+      router.go('/friends');
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Zsófi'));
+      await tester.pumpAndSettle();
+      expect(router.state.uri.path, '/chat/zsofi');
+
+      router.pop();
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(loc.friends_open_profile));
+      await tester.pumpAndSettle();
+      expect(router.state.uri.path, '/users/zsofi');
     });
   });
 }

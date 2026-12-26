@@ -6,8 +6,7 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
-import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
-import 'package:tipsterino/src/features/events/domain/user_event.dart';
+import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/notifications/presentation/widgets/news_badge.dart';
@@ -32,27 +31,6 @@ class TeamScreen extends ConsumerStatefulWidget {
 
 class _TeamScreenState extends ConsumerState<TeamScreen> {
   bool _isCreating = false;
-
-  @override
-  void initState() {
-    super.initState();
-    ref.listenManual(unreadEventsProvider, (_, next) {
-      if (!next.isLoading) _markRead(next.valueOrNull ?? const []);
-    }, fireImmediately: true);
-  }
-
-  /// Seeing the team is reading the notices about it.
-  Future<void> _markRead(List<UserEvent> events) async {
-    final repository = ref.read(userEventsRepositoryProvider);
-    try {
-      for (final event in events) {
-        if (event.isTeam) await repository?.markRead(id: event.id);
-      }
-    } catch (error) {
-      // They stay unread until the screen is opened again.
-      debugPrint('Marking the notices as read failed: $error');
-    }
-  }
 
   void _refresh() => ref
     ..invalidate(teamProvider)
@@ -85,41 +63,42 @@ class _TeamScreenState extends ConsumerState<TeamScreen> {
     final loc = AppLocalizations.of(context)!;
     final state = ref.watch(teamProvider);
     final team = state.valueOrNull;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(team?.name ?? loc.teams_title),
-        actions: [
-          if (team != null)
-            IconButton(
-              icon: const Icon(Icons.manage_accounts_outlined),
-              tooltip: loc.teams_members,
-              onPressed: () => context.pushNamed('teamMembers'),
-            ),
-        ],
+    return ReadsEvents(
+      isShown: (event) => event.isTeam,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(team?.name ?? loc.teams_title),
+          actions: [
+            if (team != null)
+              IconButton(
+                icon: const Icon(Icons.manage_accounts_outlined),
+                tooltip: loc.teams_members,
+                onPressed: () => context.pushNamed('teamMembers'),
+              ),
+          ],
+        ),
+        body: team != null
+            ? RefreshIndicator(
+                onRefresh: () async {
+                  _refresh();
+                  try {
+                    await ref.read(teamMatchProvider.future);
+                  } catch (_) {
+                    // The block shows its own error.
+                  }
+                },
+                child: _TeamView(team: team),
+              )
+            : state.isLoading
+            ? const Center(child: CircularProgressIndicator())
+            : state.hasError
+            ? MessageView(
+                text: loc.teams_load_error,
+                actionLabel: loc.common_retry,
+                onAction: _refresh,
+              )
+            : _WithoutTeam(onCreate: _isCreating ? null : _create),
       ),
-      body: team != null
-          ? RefreshIndicator(
-              onRefresh: () async {
-                _refresh();
-                try {
-                  await ref.read(teamMatchProvider.future);
-                } catch (_) {
-                  // The block shows its own error.
-                }
-              },
-              child: _TeamView(team: team),
-            )
-          : state.isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : state.hasError
-          ? MessageView(
-              text: loc.teams_load_error,
-              actionLabel: loc.common_retry,
-              onAction: _refresh,
-            )
-          : !ref.watch(teamsEnabledProvider)
-          ? MessageView(text: loc.teams_unavailable)
-          : _WithoutTeam(onCreate: _isCreating ? null : _create),
     );
   }
 }

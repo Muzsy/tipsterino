@@ -220,6 +220,42 @@ BEGIN
 END;
 $$;
 
+-- ---------------------------------------------------------------------------
+-- Switched off, even a member of a team can call nothing
+-- ---------------------------------------------------------------------------
+UPDATE public.app_settings SET value = 0 WHERE key = 'teams_enabled';
+DO $$
+DECLARE
+  v_function record;
+  v_answer text;
+  v_count integer := 0;
+BEGIN
+  FOR v_function IN
+    SELECT p.proname, (SELECT coalesce(string_agg('NULL::' || format_type(t, NULL), ', '), '')
+                         FROM unnest(p.proargtypes) t) AS args
+      FROM pg_proc p
+     WHERE p.pronamespace = 'public'::regnamespace AND p.proname LIKE '%team%'
+       AND has_function_privilege('authenticated', p.oid, 'EXECUTE')
+       AND p.proname <> 'is_team_member' -- Of the policy, tested below.
+  LOOP
+    v_answer := 'an answer';
+    BEGIN
+      PERFORM pg_temp.run('d', format('SELECT count(*) FROM public.%I(%s)', v_function.proname, v_function.args));
+    EXCEPTION WHEN OTHERS THEN
+      v_answer := SQLERRM;
+    END;
+    RESET ROLE;
+    PERFORM pg_temp.expect(v_function.proname || ' while off', v_answer, 'teams_disabled');
+    v_count := v_count + 1;
+  END LOOP;
+  IF v_count < 15 THEN
+    RAISE EXCEPTION 'only % functions of teams were tried', v_count;
+  END IF;
+  PERFORM pg_temp.expect('signals while off',
+    pg_temp.run('d', 'SELECT count(id) FROM public.team_messages')::text, '0');
+END;
+$$;
+
 ROLLBACK;
 
 \echo 'team chat checks: PASS'

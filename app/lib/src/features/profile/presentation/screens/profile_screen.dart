@@ -32,6 +32,7 @@ class ProfileScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(loc.profileTab),
         actions: [
+          const NotificationsBell(),
           IconButton(
             icon: const Icon(Icons.settings),
             tooltip: loc.settingsTab,

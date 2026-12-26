@@ -13,6 +13,8 @@ import '../domain/chat_message.dart';
 class ChatRepository {
   ChatRepository(this._config);
 
+  static const _latestReceivedLimit = 200;
+
   final SupabaseConfiguration _config;
 
   /// Watches the 1:1 conversation between [currentUserId] and [otherUserId].
@@ -73,6 +75,29 @@ class ChatRepository {
         };
       },
     );
+  }
+
+  /// When the newest message arrived from each sender. Looks back
+  /// [_latestReceivedLimit] messages.
+  Future<Map<String, DateTime>> fetchLatestReceived(
+    String currentUserId,
+  ) async {
+    final client = _config.client;
+    if (client == null) return const {};
+    final rows = await client
+        .from('messages')
+        .select('sender_id, created_at')
+        .eq('receiver_id', currentUserId)
+        .order('created_at', ascending: false)
+        .limit(_latestReceivedLimit);
+    final latest = <String, DateTime>{};
+    for (final row in rows) {
+      latest.putIfAbsent(
+        row['sender_id'] as String,
+        () => DateTime.parse(row['created_at'] as String),
+      );
+    }
+    return latest;
   }
 
   /// Sends a trimmed text message from [senderId] to [receiverId].

@@ -42,3 +42,15 @@ final unreadMessageCountsProvider =
       if (currentUserId == null) return Stream.value(const {});
       return ref.watch(chatRepositoryProvider).watchUnreadCounts(currentUserId);
     });
+
+/// When the newest message arrived from each sender.
+final latestReceivedProvider =
+    FutureProvider.autoDispose<Map<String, DateTime>>((ref) async {
+      final currentUserId = ref.watch(currentUserIdProvider);
+      // A new message changes the counts.
+      ref.watch(unreadMessageCountsProvider);
+      if (currentUserId == null) return const {};
+      return ref
+          .watch(chatRepositoryProvider)
+          .fetchLatestReceived(currentUserId);
+    });

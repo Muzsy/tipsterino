@@ -1,0 +1,51 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/notifications/notifications_inbox.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/app/router/app_shell.dart"
+      - "app/lib/src/features/bets/presentation/screens/bets_screen.dart"
+      - "app/lib/src/features/bets/presentation/screens/ticket_screen.dart"
+      - "app/lib/src/features/challenges/presentation/screens/challenge_screen.dart"
+      - "app/lib/src/features/chat/data/chat_repository.dart"
+      - "app/lib/src/features/chat/presentation/screens/chat_screen.dart"
+      - "app/lib/src/features/chat/providers/chat_providers.dart"
+      - "app/lib/src/features/events/application/user_events_provider.dart"
+      - "app/lib/src/features/events/domain/events_filter.dart"
+      - "app/lib/src/features/events/presentation/screens/events_inbox_screen.dart"
+      - "app/lib/src/features/friends/presentation/widgets/friend_list_item.dart"
+      - "app/lib/src/features/home/presentation/screens/home_screen.dart"
+      - "app/lib/src/features/leaderboard/presentation/screens/leaderboard_screen.dart"
+      - "app/lib/src/features/matches/presentation/screens/matches_screen.dart"
+      - "app/lib/src/features/notifications/notifications.dart"
+      - "app/lib/src/features/notifications/presentation/state/news_provider.dart"
+      - "app/lib/src/features/profile/presentation/screens/profile_screen.dart"
+      - "app/test/integration/safety_integration_test.dart"
+      - "app/test/widget/notices_test.dart"
+      - "app/test/widgets/chat_screen_test.dart"
+      - "app/test/widgets/friends_screen_test.dart"
+      - "docs/architect/style_guide.md"
+      - "docs/core_logic/notifications.md"
+      - "docs/screens/events_inbox_screen.md"
+      - "app/lib/src/features/events/presentation/widgets/reads_events.dart"
+      - "app/lib/src/features/notifications/presentation/widgets/notifications_bell.dart"
+
+  - name: "Ellenőrzés és riport"
+    description: >
+      Futtasd a verify.sh szkriptet, és töltsd ki a riportot.
+    outputs:
+      - "codex/codex_checklist/notifications/notifications_inbox.md"
+      - "codex/goals/canvases/notifications/fill_canvas_notifications_inbox.yaml"
+      - "codex/reports/notifications/notifications_inbox.md"
+      - "codex/reports/notifications/notifications_inbox.verify.log"

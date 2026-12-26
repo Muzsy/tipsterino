@@ -989,6 +989,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get friends_open_chat => 'Csevegés megnyitása';
 
   @override
+  String get friends_open_profile => 'Profil megnyitása';
+
+  @override
+  String get friends_answer_request => 'Koppints, és válaszolj rá.';
+
+  @override
   String get friends_remove => 'Barát eltávolítása';
 
   @override

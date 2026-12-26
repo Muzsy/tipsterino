@@ -1,26 +1,33 @@
 # Jelzések az appon belül
 
-Üzenet, barátkérés és kihívás akkor is feltűnik, ha a felhasználó éppen más oldalon van. Bezárt app vagy böngésző mellett nincs értesítés.
+Üzenet, barátkérés, kihívás és csapathír akkor is feltűnik, ha a felhasználó éppen más oldalon van. Bezárt app vagy böngésző mellett nincs értesítés.
 
 ## Mi látszik
 | Hol | Mi |
 | --- | --- |
-| Profil a menüben | olvasatlan üzenetek + válaszra váró barátkérések + kihívások, amelyekben új történt |
-| Profil oldal, Barátok és Kihívások sora | ugyanez, szétbontva |
+| Harang minden fő oldalon (`NotificationsBell`) | az Események olvasatlan sorainak száma |
+| Események | minden esemény, a válaszra váró barátkérések, és beszélgetésenként egy sor, ha a másik fél írt; a már olvasott beszélgetés is; a csapatchat olvasatlan üzenetei egy sorban |
+| Profil a menüben | csak pont, ha üzenet, barátkérés, kihívás vagy csapathír vár; a szám a harangon van |
+| Profil oldal, Barátok és Kihívások sora | olvasatlan üzenetek + barátkérések, illetve kihívások, amelyekben új történt |
 | Kihívások oldal, Nyitott és Lezárt fül | hány ottani kihívásban történt új; ha nincs nyitott, de egy lezártban van új, az oldal a Lezárt fülön nyílik |
 | Kihívás a listában | pont az avataron, ha új történt benne |
-| Harang a főoldalon | minden olvasatlan esemény, legfeljebb 100 |
 | Felugró jelzés minden képernyő tetején (`NoticeHost`) | az éppen megérkezett üzenet, barátkérés vagy kihíváshír, 6 másodpercig; koppintásra megnyílik |
+
+Az Események egy sora egy koppintással a beszélgetést, a barátkéréseket, a kihívást vagy a szelvényt nyitja meg. A Barátok listában a sor a beszélgetést, az avatar a profilt nyitja meg.
 
 Ami az app indításakor már ott volt, azt csak a számláló mutatja. A nyitva lévő beszélgetésről és kihívásról nincs felugró jelzés.
 
 ## Mikor tűnik el
 * Üzenet: a beszélgetés megnyitásakor.
-* Kihívás: a kihívás megnyitásakor, a rá vonatkozó események olvasottak lesznek.
-* Barátkérés: amikor a felhasználó válaszol rá.
+* Csapatchat: a chat megnyitásakor. Csapathír: a csapat oldalának megnyitásakor.
+* Kihívás és szelvény: a megnyitásakor, akárhonnan nyílt meg, a rá vonatkozó események olvasottak lesznek (`ReadsEvents`).
+* A „Mindet olvasottként jelöl” gomb a szűrőnek megfelelő összes eseményt és üzenetet olvasottá teszi, a be nem töltötteket is.
+* Barátkérés: csak amikor a felhasználó válaszol rá.
+
+Olvasottá tétel után a számlálók azonnal újra lekérdeznek, nem várnak a Realtime-ra.
 
 ## Honnan jön
-A `messages`, a `friends` és a `user_events` tábla Realtime-változásaiból (`supabase_realtime` publikáció). A `watchUserRows()` minden változás és minden újracsatlakozás után újra lekérdez, és az app előtérbe kerülésekor is frissül, mert alvás közben a kapcsolat megszakadhat.
+A `messages`, a `team_messages`, a `friends` és a `user_events` tábla Realtime-változásaiból (`supabase_realtime` publikáció). A `watchUserRows()` minden változás és minden újracsatlakozás után újra lekérdez, és az app előtérbe kerülésekor is frissül, mert alvás közben a kapcsolat megszakadhat.
 
 ## Ellenőrzés
 `app/test/widget/notices_test.dart`, `app/test/widget/challenges_test.dart`, `app/test/integration/profile_integration_test.dart`, `supabase/sql_checks/bonus_system_user_events_db_contract_checks.sql`

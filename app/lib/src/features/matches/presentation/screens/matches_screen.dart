@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
+import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
@@ -44,6 +45,7 @@ class MatchesScreen extends ConsumerWidget {
                 tooltip: loc.matches_refresh,
                 onPressed: () => ref.invalidate(upcomingMatchesProvider),
               ),
+              const NotificationsBell(),
             ],
           ),
           body: filter == null

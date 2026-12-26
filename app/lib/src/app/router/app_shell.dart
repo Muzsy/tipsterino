@@ -20,7 +20,7 @@ class AppShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = GoRouter.of(context);
     final loc = AppLocalizations.of(context)!;
-    final tabs = _tabs(loc, news: ref.watch(newsProvider).total);
+    final tabs = _tabs(loc, hasNews: ref.watch(newsProvider).isAny);
     final location = router.state.uri.path;
 
     final selectedIndex = tabs.indexWhere(
@@ -71,7 +71,10 @@ class AppShell extends ConsumerWidget {
                 destinations: [
                   for (final tab in tabs)
                     NavigationRailDestination(
-                      icon: NewsBadge(count: tab.news, child: Icon(tab.icon)),
+                      icon: Badge(
+                        isLabelVisible: tab.hasNews,
+                        child: Icon(tab.icon),
+                      ),
                       label: Text(tab.label),
                     ),
                 ],
@@ -92,7 +95,7 @@ class AppShell extends ConsumerWidget {
         destinations: [
           for (final tab in tabs)
             NavigationDestination(
-              icon: NewsBadge(count: tab.news, child: Icon(tab.icon)),
+              icon: Badge(isLabelVisible: tab.hasNews, child: Icon(tab.icon)),
               label: tab.label,
             ),
         ],
@@ -102,42 +105,43 @@ class AppShell extends ConsumerWidget {
 
   // Guests see the same menu; the router asks them to sign in for the profile.
   // The forum joins it once it is built.
-  static List<_ShellTab> _tabs(AppLocalizations loc, {required int news}) => [
-    _ShellTab(
-      path: '/home',
-      subPaths: ['/tasks'],
-      icon: Icons.home,
-      label: loc.homeTab,
-    ),
-    _ShellTab(
-      path: '/matches',
-      icon: Icons.sports_soccer,
-      label: loc.matchesTab,
-    ),
-    _ShellTab(path: '/bets', icon: Icons.receipt_long, label: loc.betsTab),
-    _ShellTab(
-      path: '/leaderboard',
-      icon: Icons.emoji_events,
-      label: loc.leaderboardTab,
-    ),
-    _ShellTab(
-      path: '/profile',
-      subPaths: [
-        '/settings',
-        '/events',
-        '/transactions',
-        '/friends',
-        '/invite-friends',
-        '/users',
-        '/chat',
-        '/challenges',
-        '/team',
-      ],
-      icon: Icons.person,
-      label: loc.profileTab,
-      news: news,
-    ),
-  ];
+  static List<_ShellTab> _tabs(AppLocalizations loc, {required bool hasNews}) =>
+      [
+        _ShellTab(
+          path: '/home',
+          subPaths: ['/tasks'],
+          icon: Icons.home,
+          label: loc.homeTab,
+        ),
+        _ShellTab(
+          path: '/matches',
+          icon: Icons.sports_soccer,
+          label: loc.matchesTab,
+        ),
+        _ShellTab(path: '/bets', icon: Icons.receipt_long, label: loc.betsTab),
+        _ShellTab(
+          path: '/leaderboard',
+          icon: Icons.emoji_events,
+          label: loc.leaderboardTab,
+        ),
+        _ShellTab(
+          path: '/profile',
+          subPaths: [
+            '/settings',
+            '/events',
+            '/transactions',
+            '/friends',
+            '/invite-friends',
+            '/users',
+            '/chat',
+            '/challenges',
+            '/team',
+          ],
+          icon: Icons.person,
+          label: loc.profileTab,
+          hasNews: hasNews,
+        ),
+      ];
 }
 
 class _ShellTab {
@@ -148,13 +152,14 @@ class _ShellTab {
   final IconData icon;
   final String label;
 
-  /// How many new things wait on the screens of this tab.
-  final int news;
+  /// Whether something new waits on the screens of this tab. Only a dot, as
+  /// the number is on the bell.
+  final bool hasNews;
   const _ShellTab({
     required this.path,
     this.subPaths = const [],
     required this.icon,
     required this.label,
-    this.news = 0,
+    this.hasNews = false,
   });
 }

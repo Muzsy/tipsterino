@@ -9,6 +9,9 @@ abstract class TeamChatRepository {
   /// How many entries are given at once.
   static const pageSize = 50;
 
+  /// Later than any message; the server stops at the last one.
+  static const allMessages = 9007199254740991;
+
   /// The latest entries, newest first, again after every change.
   Stream<List<TeamChatEntry>> watchLatest(String teamId);
 
@@ -18,6 +21,7 @@ abstract class TeamChatRepository {
   /// How many messages of others the user has not read yet.
   Stream<int> watchUnread(String teamId);
 
+  /// Everything up to [seq], or with [allMessages] everything there is.
   Future<void> markRead(int seq);
 
   /// Null when it was sent, otherwise the reason of the server.
