@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/shared/theme/app_skin.dart';
 
 import '../../application/wallet_providers.dart';
 import '../../domain/coin_transaction.dart';
@@ -127,7 +128,7 @@ class _TransactionTile extends StatelessWidget {
             style: theme.textTheme.titleMedium?.copyWith(
               color: transaction.amount < 0
                   ? theme.colorScheme.error
-                  : theme.colorScheme.primary,
+                  : AppSkin.of(context).palette.success,
             ),
           ),
           Text(

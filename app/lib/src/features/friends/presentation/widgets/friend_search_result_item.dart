@@ -104,7 +104,7 @@ class FriendSearchResultItem extends StatelessWidget {
 
     if (result.canAccept) {
       return IconButton(
-        icon: Icon(Icons.check_circle_outline, color: colorScheme.primary),
+        icon: Icon(Icons.check_circle_outline, color: colorScheme.secondary),
         tooltip: loc.friends_accept,
         onPressed: onAccept,
       );
@@ -120,7 +120,7 @@ class FriendSearchResultItem extends StatelessWidget {
 
     if (result.canSendRequest) {
       return IconButton(
-        icon: Icon(Icons.person_add_outlined, color: colorScheme.primary),
+        icon: Icon(Icons.person_add_outlined, color: colorScheme.secondary),
         tooltip: loc.friends_send_request,
         onPressed: onSendRequest,
       );

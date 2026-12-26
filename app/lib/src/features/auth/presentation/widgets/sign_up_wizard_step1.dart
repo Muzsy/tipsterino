@@ -24,38 +24,33 @@ class SignUpWizardStep1 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            loc.auth_signup_step_account,
-            style: Theme.of(context).textTheme.titleLarge,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: emailController,
+          decoration: InputDecoration(
+            labelText: loc.emailLabel,
+            errorText: state.email.isEmpty
+                ? null
+                : (state.isEmailValid ? null : loc.invalidEmailError),
           ),
+          keyboardType: TextInputType.emailAddress,
+          autofillHints: const [AutofillHints.email],
+        ),
+        const SizedBox(height: 16),
+        PasswordField(
+          controller: passwordController,
+          label: loc.passwordLabel,
+          isNew: true,
+        ),
+        const SizedBox(height: 16),
+        PasswordRules(policy: state.passwordPolicy),
+        if (isOffline) ...[
           const SizedBox(height: 16),
-          TextField(
-            controller: emailController,
-            decoration: InputDecoration(
-              labelText: loc.emailLabel,
-              errorText: state.email.isEmpty
-                  ? null
-                  : (state.isEmailValid ? null : loc.invalidEmailError),
-            ),
-            keyboardType: TextInputType.emailAddress,
-            autofillHints: const [AutofillHints.email],
-          ),
-          const SizedBox(height: 16),
-          PasswordField(
-            controller: passwordController,
-            label: loc.passwordLabel,
-            isNew: true,
-          ),
-          const SizedBox(height: 16),
-          PasswordRules(policy: state.passwordPolicy),
-          const SizedBox(height: 24),
-          if (isOffline) ...[const NotConfiguredNotice()],
+          const NotConfiguredNotice(),
         ],
-      ),
+      ],
     );
   }
 }

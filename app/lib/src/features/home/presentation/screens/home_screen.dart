@@ -10,12 +10,14 @@ import 'package:tipsterino/src/features/bets/domain/ticket.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/ticket_card.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
-import 'package:tipsterino/src/features/matches/presentation/widgets/match_card.dart';
+import 'package:tipsterino/src/features/matches/presentation/widgets/match_rows.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/features/rewards/rewards.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
 import 'package:tipsterino/src/shared/widgets/legal_links.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
+import 'package:tipsterino/src/shared/widgets/look_picture.dart';
+import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../state/home_providers.dart';
 
@@ -23,12 +25,25 @@ import '../state/home_providers.dart';
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
+  /// From this width the user's own things are beside the matches.
+  static const _twoColumnWidth = 900.0;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     final status = ref.watch(authNotifierProvider).status;
     final isGuest =
         status == AuthStatus.offline || status == AuthStatus.unauthenticated;
+    final account = [
+      const BalanceCard(),
+      if (!isGuest &&
+          !ref.watch(
+            dailyBonusClaimProvider.select((state) => state.isClaimedNow),
+          ))
+        const DailyBonusTile(),
+      const _OpenTickets(),
+      const _LastResult(),
+    ];
 
     return Scaffold(
       appBar: isGuest
@@ -48,37 +63,57 @@ class HomeScreen extends ConsumerWidget {
               .refresh(upcomingMatchesProvider.future)
               .then((_) {}, onError: (_) {});
         },
-        child: ListView(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          children: [
-            if (isGuest)
-              const _GuestIntro()
-            else ...[
-              const _Inset(BalanceCard()),
-              if (!ref.watch(
-                dailyBonusClaimProvider.select((state) => state.isClaimedNow),
-              ))
-                const _Inset(DailyBonusTile()),
-              const _OpenTickets(),
-              const _LastResult(),
-            ],
-            const _TodayMatches(),
-            if (isGuest) const LegalLinks(),
-          ],
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final isWide = constraints.maxWidth >= _twoColumnWidth;
+            return ListView(
+              children: [
+                LookBanner(height: isWide ? 220 : 128),
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: isWide
+                      ? Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: 24,
+                          children: [
+                            const Expanded(child: _TodayMatches()),
+                            SizedBox(
+                              width: 340,
+                              child: _Column([
+                                if (isGuest)
+                                  const _GuestIntro()
+                                else
+                                  ...account,
+                              ]),
+                            ),
+                          ],
+                        )
+                      : _Column([
+                          if (isGuest) const _GuestIntro() else ...account,
+                          const _TodayMatches(),
+                        ]),
+                ),
+                if (isGuest) const LegalLinks(),
+              ],
+            );
+          },
         ),
       ),
     );
   }
 }
 
-class _Inset extends StatelessWidget {
-  const _Inset(this.child);
+class _Column extends StatelessWidget {
+  const _Column(this.children);
 
-  final Widget child;
+  final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) =>
-      Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: child);
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: 8,
+    children: children,
+  );
 }
 
 class _Header extends ConsumerWidget {
@@ -132,40 +167,25 @@ class _GuestIntro extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
-        children: [
-          Text(
-            loc.home_guest_intro,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          ElevatedButton(
-            onPressed: () => context.go('/auth/login'),
-            child: Text(loc.homeGuestLoginCta),
-          ),
-          OutlinedButton(
-            onPressed: () => context.go('/auth/register'),
-            child: Text(loc.homeGuestRegisterCta),
-          ),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 12,
+      children: [
+        Text(
+          loc.home_guest_intro,
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        ElevatedButton(
+          onPressed: () => context.go('/auth/login'),
+          child: Text(loc.homeGuestLoginCta),
+        ),
+        OutlinedButton(
+          onPressed: () => context.go('/auth/register'),
+          child: Text(loc.homeGuestRegisterCta),
+        ),
+      ],
     );
   }
-}
-
-class _Title extends StatelessWidget {
-  const _Title(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-    child: Text(text, style: Theme.of(context).textTheme.titleMedium),
-  );
 }
 
 /// Shows tickets under a title, nothing while there are none.
@@ -189,9 +209,9 @@ class _TicketBlock extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Title(title),
+        SectionTitle(title),
         if (hasError)
-          _Inset(LoadErrorCard(onRetry: onRetry))
+          LoadErrorCard(onRetry: onRetry)
         else
           for (final ticket in items) TicketCard(ticket: ticket, now: now),
       ],
@@ -242,33 +262,32 @@ class _TodayMatches extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Title(loc.home_today_matches),
+        SectionTitle(
+          loc.home_today_matches,
+          actionLabel: loc.home_all_matches,
+          onAction: () => context.go('/matches'),
+        ),
         if (matches.hasError && !matches.isLoading)
-          _Inset(
-            LoadErrorCard(
-              onRetry: () => ref.invalidate(upcomingMatchesProvider),
-            ),
-          )
+          LoadErrorCard(onRetry: () => ref.invalidate(upcomingMatchesProvider))
         else if (!matches.hasValue)
           const Padding(
             padding: EdgeInsets.all(24),
             child: Center(child: CircularProgressIndicator()),
           )
         else if (today.isEmpty)
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(loc.home_no_matches_today),
-          )
+          Text(loc.home_no_matches_today)
         else
-          for (final match in today)
-            MatchCard(key: ValueKey(match.id), match: match, now: now),
-        Align(
-          alignment: Alignment.centerRight,
-          child: TextButton(
-            onPressed: () => context.go('/matches'),
-            child: Text(loc.home_all_matches),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final columns = MatchRow.columnsFor(constraints.maxWidth);
+              return Column(
+                children: [
+                  for (final row in MatchRow.split(today, columns))
+                    MatchRow(matches: row, columns: columns, now: now),
+                ],
+              );
+            },
           ),
-        ),
       ],
     );
   }

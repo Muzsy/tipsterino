@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/shared/widgets/coin_icon.dart';
 
 import '../../application/wallet_providers.dart';
 
@@ -20,7 +21,7 @@ class BalanceCard extends ConsumerWidget {
     if (balance.hasError && !balance.isLoading) {
       return Card(
         child: ListTile(
-          leading: const Icon(Icons.toll),
+          leading: const CoinIcon(size: 36),
           title: Text(loc.wallet_balance_error),
           trailing: TextButton(
             onPressed: () => ref.invalidate(walletBalanceProvider),
@@ -38,7 +39,7 @@ class BalanceCard extends ConsumerWidget {
     return Card(
       clipBehavior: Clip.antiAlias,
       child: ListTile(
-        leading: const Icon(Icons.toll),
+        leading: const CoinIcon(size: 36),
         title: Text(loc.wallet_balance_label),
         subtitle: Text(
           value == null ? '…' : loc.wallet_amount(numbers.formatDecimal(value)),

@@ -272,7 +272,6 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
       appBar: AppBar(
         leading: homeButtonWithoutBack(context),
         title: Text(loc.friends_title),
-        centerTitle: true,
       ),
       body: SafeArea(
         child: CustomScrollView(
@@ -359,7 +358,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: _EmptyState(
                           icon: Icons.group_outlined,
-                          iconColor: colorScheme.primary,
+                          iconColor: colorScheme.secondary,
                           message: loc.friends_empty_state,
                         ),
                       ),
@@ -492,7 +491,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: _EmptyState(
               icon: Icons.search_off,
-              iconColor: Theme.of(context).colorScheme.tertiary,
+              iconColor: Theme.of(context).colorScheme.secondary,
               message: loc.friends_search_no_results,
             ),
           ),

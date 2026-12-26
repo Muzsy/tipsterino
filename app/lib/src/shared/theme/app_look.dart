@@ -1,0 +1,80 @@
+import 'package:flutter/material.dart';
+
+import 'look_palette.dart';
+import 'looks/stands_look.dart';
+import 'looks/stickers_look.dart';
+import 'team_colors.dart';
+
+/// A look the user can choose in the settings. The screens and their layout are
+/// the same in all of them; a look brings the colours, letters, corners and
+/// drawings. How to add one: docs/architect/style_guide.md.
+enum AppLook {
+  stickers(stickersLook),
+  stands(standsLook);
+
+  const AppLook(this.style);
+
+  final LookStyle style;
+
+  /// Of an install that has not chosen yet.
+  static const initial = AppLook.stickers;
+
+  String get _folder => 'assets/looks/$name';
+
+  /// Wide strip, cropped at its sides.
+  String get bannerAsset => '$_folder/banner.svg';
+
+  /// Tall picture beside a form in a wide window.
+  String get panelAsset => '$_folder/panel.svg';
+
+  /// [key] is one of `ProfileAvatar.keys`; every look draws all of them.
+  String avatarAsset(String key) => '$_folder/avatars/$key.svg';
+}
+
+/// What a look defines in code.
+@immutable
+class LookStyle {
+  const LookStyle({
+    required this.light,
+    required this.dark,
+    required this.displayFont,
+    required this.bodyFont,
+    required this.displayHeight,
+    required this.cardRadius,
+    required this.controlRadius,
+    required this.cardBorderWidth,
+    required this.coin,
+    required this.onCoin,
+    required this.teamSvg,
+    required this.teamAspectRatio,
+    required this.teamHeight,
+  });
+
+  final LookPalette light;
+  final LookPalette dark;
+
+  /// Titles, buttons and big numbers. Needs weights 700 and 800.
+  final String displayFont;
+
+  /// Everything else. Needs weights 400, 600 and 700.
+  final String bodyFont;
+
+  /// Line height of titles.
+  final double displayHeight;
+  final double cardRadius;
+  final double controlRadius;
+  final double cardBorderWidth;
+
+  /// The TippCoin sign.
+  final Color coin;
+  final Color onCoin;
+
+  /// Draws a team in its colours, as SVG source.
+  final String Function(TeamColors colors) teamSvg;
+
+  /// Width of the drawing for a height of 1.
+  final double teamAspectRatio;
+
+  /// Height of the drawing on a match card.
+  final double teamHeight;
+}

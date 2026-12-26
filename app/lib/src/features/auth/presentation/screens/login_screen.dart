@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
 import 'package:tipsterino/src/features/auth/presentation/auth_error_text.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
+import 'package:tipsterino/src/features/auth/presentation/widgets/auth_page.dart';
 import 'package:tipsterino/src/features/auth/presentation/widgets/password_field.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 
@@ -72,82 +73,58 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final isOffline = !ref.watch(supabaseConfigProvider).isConfigured;
     final canSubmit = !isOffline && !_isSubmitting;
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: homeButtonWithoutBack(context),
-        title: Text(loc.loginTitle),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              loc.loginTitle,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              loc.loginSubtitle,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            const SizedBox(height: 24),
-            Form(
-              key: _formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  TextFormField(
-                    controller: _emailController,
-                    decoration: InputDecoration(labelText: loc.emailLabel),
-                    keyboardType: TextInputType.emailAddress,
-                    autofillHints: const [AutofillHints.email],
-                    textInputAction: TextInputAction.next,
-                    validator: (value) {
-                      if (value == null ||
-                          value.isEmpty ||
-                          !value.contains('@')) {
-                        return loc.invalidEmailError;
-                      }
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  PasswordField(
-                    controller: _passwordController,
-                    label: loc.passwordLabel,
-                    onSubmitted: canSubmit ? _submit : null,
-                    validator: (value) =>
-                        (value ?? '').isEmpty ? loc.enterPasswordError : null,
-                  ),
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: TextButton(
-                      onPressed: () => context.push('/auth/forgot-password'),
-                      child: Text(loc.auth_forgot_password_link),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  ElevatedButton(
-                    onPressed: canSubmit ? _submit : null,
-                    child: Text(loc.logInButton),
-                  ),
-                ],
+    return AuthPage(
+      title: loc.loginTitle,
+      leading: homeButtonWithoutBack(context),
+      children: [
+        Text(loc.loginSubtitle),
+        Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextFormField(
+                controller: _emailController,
+                decoration: InputDecoration(labelText: loc.emailLabel),
+                keyboardType: TextInputType.emailAddress,
+                autofillHints: const [AutofillHints.email],
+                textInputAction: TextInputAction.next,
+                validator: (value) {
+                  if (value == null || value.isEmpty || !value.contains('@')) {
+                    return loc.invalidEmailError;
+                  }
+                  return null;
+                },
               ),
-            ),
-            const SizedBox(height: 12),
-            if (isOffline) ...[const NotConfiguredNotice()],
-            const SizedBox(height: 12),
-            Align(
-              alignment: Alignment.center,
-              child: TextButton(
-                onPressed: () => context.go('/auth/register'),
-                child: Text(loc.dontHaveAccountPrompt),
+              const SizedBox(height: 16),
+              PasswordField(
+                controller: _passwordController,
+                label: loc.passwordLabel,
+                onSubmitted: canSubmit ? _submit : null,
+                validator: (value) =>
+                    (value ?? '').isEmpty ? loc.enterPasswordError : null,
               ),
-            ),
-          ],
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton(
+                  onPressed: () => context.push('/auth/forgot-password'),
+                  child: Text(loc.auth_forgot_password_link),
+                ),
+              ),
+              const SizedBox(height: 8),
+              ElevatedButton(
+                onPressed: canSubmit ? _submit : null,
+                child: Text(loc.logInButton),
+              ),
+            ],
+          ),
         ),
-      ),
+        if (isOffline) const NotConfiguredNotice(),
+        TextButton(
+          onPressed: () => context.go('/auth/register'),
+          child: Text(loc.dontHaveAccountPrompt),
+        ),
+      ],
     );
   }
 }

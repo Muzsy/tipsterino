@@ -1,39 +1,48 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import 'package:tipsterino/src/shared/theme/app_skin.dart';
 
 import '../../domain/friend_profile.dart';
 
-/// Round avatar of a user. Falls back to the initials of the nickname.
+/// Round avatar of a user, drawn by the current look. Without a drawing it shows
+/// the initials of the nickname.
 class ProfileAvatar extends StatelessWidget {
   const ProfileAvatar({super.key, required this.profile, this.radius = 20});
 
-  /// Values of `avatar_key` that can be chosen.
-  static const keys = ['neutral', 'golden_mask', 'arcade'];
+  /// Values of `avatar_key` that every look has a drawing for.
+  static const drawnKeys = ['fox', 'bear', 'owl', 'frog', 'bunny', 'cat'];
 
-  /// Readable form of an avatar key.
-  static String label(String key) => key
-      .split('_')
-      .where((part) => part.isNotEmpty)
-      .map((part) => part[0].toUpperCase() + part.substring(1))
-      .join(' ');
+  /// The initials.
+  static const monogramKey = 'neutral';
+
+  /// Values of `avatar_key` that can be chosen.
+  static const keys = [...drawnKeys, monogramKey];
+
+  /// Of a new user.
+  static const initialKey = 'fox';
+
+  /// The entry of [keys] that is shown for a stored value.
+  static String shownKey(String? stored) => switch (stored) {
+    // Avatars of the first version.
+    'golden_mask' => 'owl',
+    'arcade' => 'cat',
+    _ when drawnKeys.contains(stored) => stored!,
+    _ => monogramKey,
+  };
 
   final FriendProfile profile;
   final double radius;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final (icon, background) = switch (profile.avatarKey) {
-      'golden_mask' => (Icons.theater_comedy, const Color(0xFFB8860B)),
-      'arcade' => (Icons.sports_esports, const Color(0xFF6A1B9A)),
-      _ => (null, theme.colorScheme.primaryContainer),
-    };
+    final skin = AppSkin.of(context);
+    final key = shownKey(profile.avatarKey);
     return CircleAvatar(
       radius: radius,
-      backgroundColor: background,
-      foregroundColor: icon == null
-          ? theme.colorScheme.onPrimaryContainer
-          : Colors.white,
-      child: icon == null
+      backgroundColor: skin.palette.tint,
+      foregroundColor: skin.palette.ink,
+      child: key == monogramKey
           ? Text(
               profile.initials,
               style: TextStyle(
@@ -41,7 +50,15 @@ class ProfileAvatar extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             )
-          : Icon(icon, size: radius * 1.2),
+          : ClipOval(
+              child: SvgPicture.asset(
+                skin.look.avatarAsset(key),
+                width: radius * 2,
+                height: radius * 2,
+                fit: BoxFit.cover,
+                excludeFromSemantics: true,
+              ),
+            ),
     );
   }
 }

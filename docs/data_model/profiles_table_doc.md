@@ -61,12 +61,12 @@ Következmény:
 
 #### 3) `avatar_key` (text)
 **Szerep:**
-- a felhasználó avatar presetjének kulcsazonosítója (pl. `neutral`, `golden_mask`, `arcade`)
+- a felhasználó avatar presetjének kulcsazonosítója (`fox`, `bear`, `owl`, `frog`, `bunny`, `cat`, vagy `neutral` a névből vett betűkhöz; a régi `golden_mask` és `arcade` bagolyként és cicaként látszik)
 
 **Logika:**
 - **kötelező** (nem lehet `NULL`).
 - a kliens az előre definiált preset listából választ, a kiválasztott `avatar_key` kerül a Supabase metadata mezőibe (`raw_user_meta_data`) és a trigger is ebből dolgozik.
-- ha a user nem választ egyedi avatart, a default `neutral` marad, így az alkalmazásbeli preview sem marad üres.
+- ha a kliens nem küld avatart, a default `neutral` marad, így az alkalmazásbeli preview sem marad üres.
 
 **Default avatar kezelése regisztrációkor:**
 - a profil rekord létrehozásakor az `avatar_key` mindig értéket kap; a DB trigger a `raw_user_meta_data->>'avatar_key'` mezőt használva írja be a preset kulcsot.
@@ -170,7 +170,7 @@ A Supabase `auth.users` INSERT után a `create_profile_on_signup` trigger automa
 Kötelező sorrend:
 1) Auth signup sikeres → elérhető a `userId`.
 2) A kliens kiválasztja a `nickname`-et (format validation a kliens oldalon is).
-3) A kliens beállítja az `avatar_key` értéket a preset listából (default `neutral`).
+3) A kliens beállítja az `avatar_key` értéket a preset listából (a regisztrációnál `fox` az előre kiválasztott).
 4) A `signUp` metadata mezői (`nickname`, `avatar_key`) átkerülnek a `auth.users` rekordba, a trigger pedig ezeket használva beszúrja a `profiles` rekordot.
 
 Hibakezelés (kötelező):
@@ -180,7 +180,7 @@ Hibakezelés (kötelező):
 
 ## 🖼️ Default avatar szabály
 - A default avatar preset kulcsa: `neutral`. A preset asset a kliensben található, a Supabase oldalra csak az `avatar_key` kerül.
-- Ha a felhasználó nem választ saját avatart, a `profiles.avatar_key` **mindig** `neutral`.
+- Ha a kliens nem küld avatart, a `profiles.avatar_key` **mindig** `neutral`.
 - A presetek (including `neutral`) public preview képek lehetnek a kliensben, de az adatbázis nem tárol Storage útvonalat.
 
 ## 🔐 Publikus adatok szabálya

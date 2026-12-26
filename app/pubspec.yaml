@@ -22,6 +22,7 @@ dependencies:
   shared_preferences: ^2.5.4
   url_launcher: ^6.3.2
   sentry_flutter: ^9.30.2
+  flutter_svg: ^2.3.4
 
 dev_dependencies:
   flutter_test:
@@ -43,3 +44,36 @@ flutter:
           weight: 500
         - asset: fonts/Roboto-Bold.ttf
           weight: 700
+    # Look "Matricás" (stickers).
+    - family: Baloo 2
+      fonts:
+        - asset: fonts/Baloo2-Bold.ttf
+          weight: 700
+        - asset: fonts/Baloo2-ExtraBold.ttf
+          weight: 800
+    - family: Nunito Sans
+      fonts:
+        - asset: fonts/NunitoSans-Regular.ttf
+        - asset: fonts/NunitoSans-SemiBold.ttf
+          weight: 600
+        - asset: fonts/NunitoSans-Bold.ttf
+          weight: 700
+    # Look "Lelátó" (stands).
+    - family: Barlow Condensed
+      fonts:
+        - asset: fonts/BarlowCondensed-Bold.ttf
+          weight: 700
+        - asset: fonts/BarlowCondensed-ExtraBold.ttf
+          weight: 800
+    - family: Barlow
+      fonts:
+        - asset: fonts/Barlow-Regular.ttf
+        - asset: fonts/Barlow-SemiBold.ttf
+          weight: 600
+        - asset: fonts/Barlow-Bold.ttf
+          weight: 700
+  assets:
+    - assets/looks/stickers/
+    - assets/looks/stickers/avatars/
+    - assets/looks/stands/
+    - assets/looks/stands/avatars/

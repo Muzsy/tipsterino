@@ -95,12 +95,12 @@ class _StakeFieldState extends State<StakeField> {
                 : loc.bet_slip_stake_range(loc.number(min), loc.number(max)),
             errorText: widget.errorText,
             errorMaxLines: 3,
-            border: const OutlineInputBorder(),
           ),
           onChanged: (text) => widget.onChanged(int.tryParse(text)),
         ),
         Wrap(
           spacing: 8,
+          runSpacing: 8,
           children: [
             for (final amount in quickAmounts)
               ActionChip(

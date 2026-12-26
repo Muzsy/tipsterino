@@ -6,6 +6,7 @@ import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/rewards/application/daily_bonus_claim_provider.dart';
 import 'package:tipsterino/src/features/rewards/domain/daily_bonus_grant_result.dart';
+import 'package:tipsterino/src/shared/theme/app_skin.dart';
 
 class DailyBonusTile extends ConsumerWidget {
   const DailyBonusTile({super.key});
@@ -47,7 +48,8 @@ class DailyBonusTile extends ConsumerWidget {
         : ((showOffline || isRateLimited)
               ? loc.daily_bonus_cta_retry
               : loc.daily_bonus_cta_claim);
-    final canClaim = !isRunning &&
+    final canClaim =
+        !isRunning &&
         !isClaimedNow &&
         !showNotConfigured &&
         reason != DailyBonusReason.disabled &&
@@ -55,57 +57,61 @@ class DailyBonusTile extends ConsumerWidget {
         reason != DailyBonusReason.profileIncomplete &&
         reason != DailyBonusReason.notConfigured;
 
+    final theme = Theme.of(context);
+    final palette = AppSkin.of(context).palette;
+
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
+          spacing: 12,
           children: [
-            Text(
-              loc.daily_bonus_title,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              bodyText,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            if (isRunning) ...[
-              const SizedBox(height: 12),
-              const Center(
-                child: SizedBox(
-                  width: 16,
-                  height: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
+            Icon(Icons.redeem, size: 32, color: palette.link),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    loc.daily_bonus_title,
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  Text(bodyText, style: theme.textTheme.bodySmall),
+                ],
               ),
-            ],
-            const SizedBox(height: 16),
-            Align(
-              alignment: Alignment.centerRight,
-              child: FilledButton(
-                onPressed: canClaim
-                    ? () async {
-                        final claimResult = await notifier.claim();
-                        if (claimResult == null || !claimResult.granted) {
-                          return;
-                        }
-                        if (!context.mounted) {
-                          return;
-                        }
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              loc.daily_bonus_snackbar_granted(claimResult.amount),
-                            ),
-                          ),
-                        );
-                      }
-                    : null,
-                child: Text(buttonLabel),
+            ),
+            if (isRunning)
+              const SizedBox.square(
+                dimension: 16,
+                child: CircularProgressIndicator(strokeWidth: 2),
               ),
+            FilledButton(
+              style: canClaim
+                  ? FilledButton.styleFrom(
+                      backgroundColor: palette.accent,
+                      foregroundColor: palette.onAccent,
+                    )
+                  : null,
+              onPressed: canClaim ? () => _claim(context, notifier) : null,
+              child: Text(buttonLabel),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _claim(
+    BuildContext context,
+    DailyBonusClaimNotifier notifier,
+  ) async {
+    final result = await notifier.claim();
+    if (result == null || !result.granted || !context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          AppLocalizations.of(
+            context,
+          )!.daily_bonus_snackbar_granted(result.amount),
         ),
       ),
     );
