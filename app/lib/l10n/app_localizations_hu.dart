@@ -325,7 +325,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_verify_pending_resend => 'Újraküldés';
 
   @override
-  String get auth_verify_pending_resend_sent => 'Megerősítő email elküldve';
+  String get auth_verify_pending_resend_sent => 'Ha ez a cím még megerősítésre vár, elküldtük a levelet.';
 
   @override
   String auth_verify_pending_resend_cooldown(Object seconds) {
@@ -333,33 +333,34 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get auth_callback_title => 'Hitelesítés visszahívás';
+  String get auth_verify_request_title => 'Új megerősítő levél';
 
   @override
-  String get auth_callback_processing => 'Hitelesítési visszahívás feldolgozása...';
+  String get auth_verify_request_body => 'Add meg az e-mail-címet, amellyel regisztráltál, és küldünk egy új linket.';
 
   @override
-  String get auth_callback_success => 'Hitelesítés sikeres';
+  String get auth_callback_title => 'E-mail-cím megerősítése';
 
   @override
-  String get auth_callback_sign_in_needed => 'Az e-mail-címedet megerősítettük. Már be tudsz lépni.';
+  String get auth_callback_processing => 'Megerősítjük az e-mail-címedet…';
+
+  @override
+  String get auth_callback_success => 'Kész a fiókod, és ezen az eszközön már be is jelentkeztél. Ha máshol regisztráltál, ott az e-mail-címeddel és a jelszavaddal léphetsz be.';
+
+  @override
+  String get auth_callback_sign_in_needed => 'Kész a fiókod, az e-mail-címedet megerősítettük. Már be tudsz lépni.';
 
   @override
   String get auth_callback_continue => 'Folytatás';
 
   @override
-  String get auth_callback_expired => 'A link lejárt vagy érvénytelen.';
+  String get auth_callback_expired => 'Ez a link már nem használható: lejárt, vagy egyszer már megnyitották. Ha korábban megerősítetted a címedet, egyszerűen lépj be. Ha még nem, kérj új levelet.';
 
   @override
-  String get auth_callback_error_generic => 'Nem sikerült befejezni a hitelesítést. Próbáld újra.';
+  String get auth_callback_error_generic => 'Ezzel a linkkel nem sikerült megerősíteni a címedet. Próbálj meg belépni, vagy kérj új levelet.';
 
   @override
-  String get auth_callback_resend => 'Újraküldés';
-
-  @override
-  String auth_callback_error(Object error) {
-    return 'Hiba a visszahívás során: $error';
-  }
+  String get auth_callback_resend => 'Új levelet kérek';
 
   @override
   String get auth_callback_back_to_login => 'Vissza a bejelentkezéshez';

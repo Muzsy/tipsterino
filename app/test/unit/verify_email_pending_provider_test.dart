@@ -4,29 +4,29 @@ import 'package:tipsterino/src/features/auth/presentation/state/verify_email_pen
 
 void main() {
   group('VerifyEmailPendingState.copyWith', () {
-    test('keeps errorMessage when omitted', () {
-      const initial = VerifyEmailPendingState(errorMessage: 'previous error');
+    test('keeps error when omitted', () {
+      const initial = VerifyEmailPendingState(error: 'previous error');
 
       final next = initial.copyWith(isSending: true);
 
-      expect(next.errorMessage, 'previous error');
+      expect(next.error, 'previous error');
       expect(next.isSending, isTrue);
     });
 
-    test('allows explicit errorMessage reset to null', () {
-      const initial = VerifyEmailPendingState(errorMessage: 'previous error');
+    test('allows explicit error reset to null', () {
+      const initial = VerifyEmailPendingState(error: 'previous error');
 
-      final next = initial.copyWith(errorMessage: null);
+      final next = initial.copyWith(error: null);
 
-      expect(next.errorMessage, isNull);
+      expect(next.error, isNull);
     });
 
-    test('updates errorMessage when a new message is provided', () {
-      const initial = VerifyEmailPendingState(errorMessage: 'previous error');
+    test('updates error when a new message is provided', () {
+      const initial = VerifyEmailPendingState(error: 'previous error');
 
-      final next = initial.copyWith(errorMessage: 'new error');
+      final next = initial.copyWith(error: 'new error');
 
-      expect(next.errorMessage, 'new error');
+      expect(next.error, 'new error');
     });
   });
 }

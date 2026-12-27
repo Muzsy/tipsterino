@@ -216,6 +216,9 @@ jobs:
       - name: Run password reset integration test (email, link, new password)
         run: ./scripts/flutter.sh test test/integration/password_reset_integration_test.dart
 
+      - name: Run email confirmation integration test (email, link in another browser)
+        run: ./scripts/flutter.sh test test/integration/email_confirmation_integration_test.dart
+
       - name: Run account deletion integration test
         run: ./scripts/flutter.sh test test/integration/account_deletion_integration_test.dart
 

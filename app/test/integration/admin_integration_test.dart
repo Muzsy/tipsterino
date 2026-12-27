@@ -6,8 +6,6 @@
 @Tags(['live-supabase'])
 library;
 
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -15,24 +13,12 @@ import 'package:tipsterino/src/features/admin/data/admin_repository.dart';
 import 'package:tipsterino/src/features/admin/domain/staff_decision.dart';
 import 'package:tipsterino/src/features/safety/data/safety_repository.dart';
 
+import '../support/live_database.dart';
 import '../support/live_supabase.dart';
 
-/// The local stack, see supabase/config.toml.
-const _databaseUrl = String.fromEnvironment(
-  'IT_DATABASE_URL',
-  defaultValue: 'postgresql://postgres:postgres@127.0.0.1:54322/postgres',
+Future<void> _makeAdmin(String userId) => runSql(
+  "insert into public.staff (user_id, role) values ('$userId', 'admin')",
 );
-
-Future<void> _makeAdmin(String userId) async {
-  final result = await Process.run('psql', [
-    _databaseUrl,
-    '-v',
-    'ON_ERROR_STOP=1',
-    '-c',
-    "insert into public.staff (user_id, role) values ('$userId', 'admin')",
-  ]);
-  expect(result.exitCode, 0, reason: '${result.stderr}');
-}
 
 void main() {
   test('an admin decides about a report, and the server enforces it', () async {

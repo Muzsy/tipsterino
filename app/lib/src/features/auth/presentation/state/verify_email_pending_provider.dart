@@ -11,29 +11,27 @@ class VerifyEmailPendingState {
 
   final bool isSending;
   final int cooldownRemainingSeconds;
-  final String? errorMessage;
+  final Object? error;
   final DateTime? lastSuccess;
 
   const VerifyEmailPendingState({
     this.isSending = false,
     this.cooldownRemainingSeconds = 0,
-    this.errorMessage,
+    this.error,
     this.lastSuccess,
   });
 
   VerifyEmailPendingState copyWith({
     bool? isSending,
     int? cooldownRemainingSeconds,
-    Object? errorMessage = _undefined,
+    Object? error = _undefined,
     DateTime? lastSuccess,
   }) {
     return VerifyEmailPendingState(
       isSending: isSending ?? this.isSending,
       cooldownRemainingSeconds:
           cooldownRemainingSeconds ?? this.cooldownRemainingSeconds,
-      errorMessage: identical(errorMessage, _undefined)
-          ? this.errorMessage
-          : errorMessage as String?,
+      error: identical(error, _undefined) ? this.error : error,
       lastSuccess: lastSuccess ?? this.lastSuccess,
     );
   }
@@ -52,11 +50,17 @@ final verifyEmailPendingResenderProvider = Provider<VerifyEmailResender>((ref) {
   }
   final client = config.client!;
   return ({required String email}) async {
-    await client.auth.resend(
-      type: OtpType.signup,
-      email: email,
-      emailRedirectTo: authRedirectUri('/auth/callback'),
-    );
+    try {
+      await client.auth.resend(
+        type: OtpType.signup,
+        email: email,
+        emailRedirectTo: authRedirectUri('/auth/callback'),
+      );
+    } on AuthException catch (error) {
+      // Only an address waiting for confirmation can run into this limit, so
+      // reporting it would reveal that the account exists.
+      if (error.code != 'over_email_send_rate_limit') rethrow;
+    }
   };
 });
 
@@ -76,19 +80,15 @@ class VerifyEmailPendingNotifier
     }
 
     final sender = _ref.read(verifyEmailPendingResenderProvider);
-    state = state.copyWith(isSending: true, errorMessage: null);
+    state = state.copyWith(isSending: true, error: null);
     try {
       await sender(email: email);
       final now = DateTime.now();
-      state = state.copyWith(
-        isSending: false,
-        lastSuccess: now,
-        errorMessage: null,
-      );
+      state = state.copyWith(isSending: false, lastSuccess: now, error: null);
       _startCooldown();
       return true;
     } catch (error) {
-      state = state.copyWith(isSending: false, errorMessage: error.toString());
+      state = state.copyWith(isSending: false, error: error);
       return false;
     }
   }

@@ -722,7 +722,7 @@ abstract class AppLocalizations {
   /// No description provided for @auth_verify_pending_resend_sent.
   ///
   /// In en, this message translates to:
-  /// **'Verification email resent'**
+  /// **'If this address is still waiting for confirmation, the email is on its way.'**
   String get auth_verify_pending_resend_sent;
 
   /// No description provided for @auth_verify_pending_resend_cooldown.
@@ -731,28 +731,40 @@ abstract class AppLocalizations {
   /// **'Resend available in {seconds}s'**
   String auth_verify_pending_resend_cooldown(Object seconds);
 
+  /// No description provided for @auth_verify_request_title.
+  ///
+  /// In en, this message translates to:
+  /// **'New confirmation email'**
+  String get auth_verify_request_title;
+
+  /// No description provided for @auth_verify_request_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the email address you signed up with, and we will send you a new link.'**
+  String get auth_verify_request_body;
+
   /// No description provided for @auth_callback_title.
   ///
   /// In en, this message translates to:
-  /// **'Authentication callback'**
+  /// **'Confirm your email'**
   String get auth_callback_title;
 
   /// No description provided for @auth_callback_processing.
   ///
   /// In en, this message translates to:
-  /// **'Processing authentication callback...'**
+  /// **'Confirming your email address…'**
   String get auth_callback_processing;
 
   /// No description provided for @auth_callback_success.
   ///
   /// In en, this message translates to:
-  /// **'Authentication succeeded!'**
+  /// **'Your account is ready, and you are signed in on this device. If you signed up on another one, sign in there with your email address and password.'**
   String get auth_callback_success;
 
   /// No description provided for @auth_callback_sign_in_needed.
   ///
   /// In en, this message translates to:
-  /// **'Your email address is confirmed. You can sign in now.'**
+  /// **'Your account is ready and your email address is confirmed. You can sign in now.'**
   String get auth_callback_sign_in_needed;
 
   /// No description provided for @auth_callback_continue.
@@ -764,26 +776,20 @@ abstract class AppLocalizations {
   /// No description provided for @auth_callback_expired.
   ///
   /// In en, this message translates to:
-  /// **'The link is invalid or has expired.'**
+  /// **'This link no longer works: it has expired or was opened before. If you have already confirmed your address, just sign in. If not, request a new email.'**
   String get auth_callback_expired;
 
   /// No description provided for @auth_callback_error_generic.
   ///
   /// In en, this message translates to:
-  /// **'Unable to complete authentication. Please try logging in again.'**
+  /// **'This link could not confirm your address. Try signing in, or request a new email.'**
   String get auth_callback_error_generic;
 
   /// No description provided for @auth_callback_resend.
   ///
   /// In en, this message translates to:
-  /// **'Resend verification'**
+  /// **'Send a new email'**
   String get auth_callback_resend;
-
-  /// No description provided for @auth_callback_error.
-  ///
-  /// In en, this message translates to:
-  /// **'Callback failed: {error}'**
-  String auth_callback_error(Object error);
 
   /// No description provided for @auth_callback_back_to_login.
   ///

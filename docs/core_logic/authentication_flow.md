@@ -172,7 +172,8 @@ SignUp után:
   * bejövő URI parse
   * session recover/verify
   * siker → belépés (AUTH_READY)
-  * hiba → lokalizált hibaüzenet + újraküldés opció
+  * hiba → lokalizált hibaüzenet + újraküldés opció; a szerver szövegét nem írjuk ki
+* A weboldalról indított regisztráció levele `token_hash` értéket küld, amely bármelyik böngészőben beváltható. Az appból indítotté `code` értéket: a cím ekkor is megerősített, de a link csak a regisztráló eszközön léptet be.
 
 #### 6.5.1 Redirect URI + Supabase allowlist
 

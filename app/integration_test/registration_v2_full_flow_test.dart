@@ -65,12 +65,9 @@ void main() {
           authCallbackHandlerProvider.overrideWith(
             (_) => (uri) async {
               if (uri.queryParameters['expired'] == 'true') {
-                return AuthCallbackHandlerResult(
-                  AuthCallbackOutcome.expired,
-                  message: 'expired',
-                );
+                return AuthCallbackStatus.expired;
               }
-              return const AuthCallbackHandlerResult(AuthCallbackOutcome.success);
+              return AuthCallbackStatus.success;
             },
           ),
           appLocaleProvider.overrideWithValue(const Locale('en')),
