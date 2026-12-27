@@ -5,7 +5,7 @@ A Tipsterino böngészőben indul, a `https://tipsterino.hu` címen. Az androido
 A lépések ebben a sorrendben következnek. Az éles példány telepítéséhez és minden éles kiadáshoz a projekt tulajdonosának külön engedélye kell.
 
 ## 1. Javítandó az indulás előtt
-Kész: a jelszó-visszaállító link bármelyik böngészőben, a kezdőképernyő ikonja és útmutatója, a megosztott link előnézete (`docs/setup/web_release.md`).
+Kész: a jelszó-visszaállító link bármelyik böngészőben, a kezdőképernyő ikonja és útmutatója (a Beállításokban, mobilböngészőben), a megosztott link előnézete (`docs/setup/web_release.md`).
 
 Az adatkezelési tájékoztatóból kikerült a Google Playről szóló mondat, az androidos kiadáskor kell visszatenni (`docs/setup/android_release.md`).
 

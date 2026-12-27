@@ -1427,23 +1427,23 @@ abstract class AppLocalizations {
   /// **'This could not be loaded.'**
   String get home_block_error;
 
-  /// No description provided for @home_install_title.
+  /// No description provided for @settings_install.
   ///
   /// In en, this message translates to:
-  /// **'Add it to your home screen'**
-  String get home_install_title;
+  /// **'Add to home screen'**
+  String get settings_install;
 
-  /// No description provided for @home_install_body_ios.
+  /// No description provided for @settings_install_body_ios.
   ///
   /// In en, this message translates to:
   /// **'Tap the Share button of the browser, then “Add to Home Screen”. Opened from the icon, it asks you to sign in once more.'**
-  String get home_install_body_ios;
+  String get settings_install_body_ios;
 
-  /// No description provided for @home_install_body_android.
+  /// No description provided for @settings_install_body_android.
   ///
   /// In en, this message translates to:
   /// **'Open the menu of the browser, then choose “Add to Home screen”.'**
-  String get home_install_body_android;
+  String get settings_install_body_android;
 
   /// No description provided for @home_unread_events.
   ///

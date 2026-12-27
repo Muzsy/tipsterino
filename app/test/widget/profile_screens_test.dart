@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -16,6 +17,7 @@ import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/profile/domain/user_profile.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
+import 'package:tipsterino/src/features/settings/presentation/widgets/install_tile.dart';
 import 'package:tipsterino/src/features/safety/presentation/safety_providers.dart';
 import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
 
@@ -39,7 +41,11 @@ void main() {
     repository = FakeProfileRepository(testProfile());
   });
 
-  Future<void> open(WidgetTester tester, String location) async {
+  Future<void> open(
+    WidgetTester tester,
+    String location, {
+    bool inMobileBrowser = false,
+  }) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -56,6 +62,7 @@ void main() {
             const SupabaseConfiguration(isConfigured: true),
           ),
           profileRepositoryProvider.overrideWithValue(repository),
+          isInMobileBrowserProvider.overrideWithValue(inMobileBrowser),
           safetyRepositoryProvider.overrideWithValue(FakeSafetyRepository()),
         ],
         child: const TipsterinoApp(),
@@ -181,6 +188,37 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(loc.settings_save_error), findsOneWidget);
     expect(isOn(), isTrue);
+  });
+
+  testWidgets(
+    'the settings tell how to get to the home screen of the phone',
+    (tester) async {
+      await open(tester, '/home', inMobileBrowser: true);
+      expect(find.text(loc.settings_install), findsNothing);
+
+      await open(tester, '/settings', inMobileBrowser: true);
+      await tester.tap(find.text(loc.settings_install));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          defaultTargetPlatform == TargetPlatform.iOS
+              ? loc.settings_install_body_ios
+              : loc.settings_install_body_android,
+        ),
+        findsOneWidget,
+      );
+    },
+    variant: const TargetPlatformVariant({
+      TargetPlatform.iOS,
+      TargetPlatform.android,
+    }),
+  );
+
+  testWidgets('the settings of the app do not mention the home screen', (
+    tester,
+  ) async {
+    await open(tester, '/settings');
+    expect(find.text(loc.settings_install), findsNothing);
   });
 
   testWidgets('language and theme apply at once and are remembered', (
