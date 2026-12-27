@@ -29,7 +29,7 @@ A gyökérben (`/`) a böngészős alkalmazás fut. A kettőt együtt a `./scrip
 Ha ezek közül valami változik, a szöveget is módosítani kell:
 
 - **Törlési kérelem e-mailben:** egy hónapon belül. A regisztrált címre küldött megerősítés után a kezelőfelületen (`/admin`, Felhasználók) kell törölni a fiókot; a többi adata ezzel együtt törlődik.
-- **Jelentések:** lehetőleg 24 órán belül. **Panaszok:** 30 napon belül.
+- **Jelentések:** lehetőleg 24 órán belül. **Panaszok:** 30 napon belül. **Intézkedések:** e-mailes értesítés indoklással; a moderátor nem láthat e-mail-címet, egyenleget és bejelentőt (`docs/core_logic/admin.md`).
 - **Levelezés:** az ügy lezárása után 1 évvel törlendő.
 - **Mentések:** legfeljebb 30 napig. **Naplók:** legfeljebb 1 évig. **Hibajelentések:** legfeljebb 90 napig.
 - **Szerver:** az éles Supabase saját üzemeltetésű, bérelt szerveren (VPS) fut, amely az EU-ban van. Ezért a Supabase cég nem adatfeldolgozó. Ha mégis a felhős Supabase-t vagy EU-n kívüli szervert használnánk, a tájékoztató 5. pontját át kell írni.
