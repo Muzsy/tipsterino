@@ -274,9 +274,9 @@
   "home_no_matches_today": "No more matches today.",
   "home_all_matches": "All matches",
   "home_block_error": "This could not be loaded.",
-  "home_install_title": "Add it to your home screen",
-  "home_install_body_ios": "Tap the Share button of the browser, then “Add to Home Screen”. Opened from the icon, it asks you to sign in once more.",
-  "home_install_body_android": "Open the menu of the browser, then choose “Add to Home screen”.",
+  "settings_install": "Add to home screen",
+  "settings_install_body_ios": "Tap the Share button of the browser, then “Add to Home Screen”. Opened from the icon, it asks you to sign in once more.",
+  "settings_install_body_android": "Open the menu of the browser, then choose “Add to Home screen”.",
   "home_unread_events": "Notifications, {count} unread",
   "@home_unread_events": {
     "placeholders": {"count": {"type": "int"}}

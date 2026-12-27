@@ -717,13 +717,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get home_block_error => 'Ezt most nem sikerült betölteni.';
 
   @override
-  String get home_install_title => 'Tedd ki a kezdőképernyőre';
+  String get settings_install => 'Kitétel a kezdőképernyőre';
 
   @override
-  String get home_install_body_ios => 'Koppints a böngésző Megosztás gombjára, majd a „Főképernyőhöz adás” pontra. Az ikonról megnyitva egyszer újra be kell jelentkezned.';
+  String get settings_install_body_ios => 'Koppints a böngésző Megosztás gombjára, majd a „Főképernyőhöz adás” pontra. Az ikonról megnyitva egyszer újra be kell jelentkezned.';
 
   @override
-  String get home_install_body_android => 'Nyisd meg a böngésző menüjét, majd válaszd a „Hozzáadás a kezdőképernyőhöz” pontot.';
+  String get settings_install_body_android => 'Nyisd meg a böngésző menüjét, majd válaszd a „Hozzáadás a kezdőképernyőhöz” pontot.';
 
   @override
   String home_unread_events(int count) {

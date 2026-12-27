@@ -273,9 +273,9 @@
   "home_no_matches_today": "Ma már nincs több meccs.",
   "home_all_matches": "Összes meccs",
   "home_block_error": "Ezt most nem sikerült betölteni.",
-  "home_install_title": "Tedd ki a kezdőképernyőre",
-  "home_install_body_ios": "Koppints a böngésző Megosztás gombjára, majd a „Főképernyőhöz adás” pontra. Az ikonról megnyitva egyszer újra be kell jelentkezned.",
-  "home_install_body_android": "Nyisd meg a böngésző menüjét, majd válaszd a „Hozzáadás a kezdőképernyőhöz” pontot.",
+  "settings_install": "Kitétel a kezdőképernyőre",
+  "settings_install_body_ios": "Koppints a böngésző Megosztás gombjára, majd a „Főképernyőhöz adás” pontra. Az ikonról megnyitva egyszer újra be kell jelentkezned.",
+  "settings_install_body_android": "Nyisd meg a böngésző menüjét, majd válaszd a „Hozzáadás a kezdőképernyőhöz” pontot.",
   "home_unread_events": "Értesítések, {count} olvasatlan",
   "@home_unread_events": {
     "placeholders": {"count": {"type": "int"}}
