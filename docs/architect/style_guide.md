@@ -10,7 +10,7 @@ A felhasználó a beállításokban választ kinézetet, és külön azt, hogy v
 | Kinézet | Hangulat | Fő színek | Címek / szöveg | Sarkok (kártya / gomb) | Csapat rajza | Avatarok |
 | --- | --- | --- | --- | --- | --- | --- |
 | Matricás (`stickers`) | matricagyűjtés | sárga, kék, piros | Baloo 2 / Nunito Sans | 20 / 14 | mez | állatok |
-| Lelátó (`stands`) | esti meccs a lelátón | petrol, korall, halványsárga | Barlow Condensed / Barlow | 14 / 10 | sál | szurkolók |
+| Lelátó (`stands`) | esti meccs a lelátón | petrol, korall, halványsárga | Barlow Condensed / Barlow | 14 / 10 | bojtos sapka | szurkolók |
 | Gombfoci (`buttons`) | gombfoci a szőnyegen | posztózöld, piros, barna | Rokkitt / Cabin | 16 / 24 | gomb | mintás gombok |
 | Képregény (`comic`) | képregény, vastag fekete vonalak | lila, pink, sárga, világoskék | Kanit / Comic Neue | 6 / 6 | zászló | álarcos hősök |
 | Játékterem (`arcade`) | régi játékgép | sötétlila, neonzöld | Jersey 15 / Chakra Petch | 0 / 0 | pixeles mez | pixelfigurák |
@@ -86,7 +86,7 @@ Klubok címerét nem használjuk, csak a színeiket. Új klub egy sor a `team_co
 * **Feladat és kihívás:** `ChallengeCard`. Sorrend: fajta és határidő, mit kell tenni, haladás, jutalom. Ha kész, pipa és „Teljesítve” áll a haladás helyén, határidő nincs.
 * **Baráti kihívás:** a listában `ChallengeTile` (barát, állapot, pontok), a képernyőn `HeroBox` a két féllel. A gombok alul, `ChallengeActions`.
 * **Csapat:** a csapat oldalán `HeroBox` a heti meccsel, alatta a tagok pontjai. A meghívó oldal `InviteLinkView`, a szövegmező `MessageInputBar`, a barátokéval közös. A csapathír a chatben keretes, középre zárt doboz.
-* **Meccs:** `MatchFrame`, a tippgombok benne `OutcomeButtons`. A szelvényhez és a kihíváshoz ugyanaz.
+* **Meccs:** `MatchFrame`, a tippgombok benne `OutcomeButtons`. A szelvényhez és a kihíváshoz ugyanaz. Felül a két csapat rajza a klubja színén (`TeamColors.fieldOn`), köztük az idő vagy az eredmény; szöveg nem kerülhet a klubszínre, mert ott a kontraszt nem biztos. Az odds frissítésének ideje csak a meccs oldalán látszik (`isLarge`).
 * A jutalom XP, nem TippCoin, és kihívásban nincs tét.
 * Egy képernyőn legfeljebb egy kártya `isFeatured`; ilyenkor nincs másik `HeroBox`.
 * Üres állapot: egy mondat arról, mi jelenik meg itt, és egy gomb a következő lépéshez.

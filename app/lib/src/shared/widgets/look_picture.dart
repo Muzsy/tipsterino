@@ -89,15 +89,12 @@ class TeamPairPicture extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ratio = AppSkin.of(context).style.teamAspectRatio;
-    // Side by side, unless the drawing is so wide that it needs its own line.
-    final isWide = ratio > 1.5;
-    final height = (isWide ? _width : _width / 2 - 1) / ratio;
+    final height = (_width / 2 - 1) / ratio;
     return SizedBox(
       width: _width,
-      child: Flex(
-        direction: isWide ? Axis.vertical : Axis.horizontal,
+      child: Row(
         mainAxisSize: MainAxisSize.min,
-        spacing: isWide ? 4 : 2,
+        spacing: 2,
         children: [
           TeamPicture(homeTeam, height: height),
           TeamPicture(awayTeam, height: height),

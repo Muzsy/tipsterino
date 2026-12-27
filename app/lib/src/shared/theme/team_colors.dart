@@ -33,6 +33,21 @@ class TeamColors {
   });
 
   static final _cache = <String, TeamColors>{};
+
+  /// Calm background for the picture of the club on a [card]: a colour of the
+  /// club that differs from the card. White only when there is no other.
+  Color fieldOn(Color card) {
+    final cardLight = card.computeLuminance() + 0.05;
+    final visible = [main, second].where((color) {
+      final ratio = (color.computeLuminance() + 0.05) / cardLight;
+      return ratio >= 1.4 || ratio <= 1 / 1.4;
+    });
+    final color =
+        visible.where((color) => color != _white).firstOrNull ??
+        visible.firstOrNull ??
+        main;
+    return Color.lerp(card, color, 0.62)!;
+  }
 }
 
 /// `#rrggbb`, for SVG source.

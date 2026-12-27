@@ -58,7 +58,15 @@ class OutcomeButtons extends StatelessWidget {
       selected: isSelected,
       child: isSelected
           ? FilledButton(onPressed: onPressed, style: style, child: child)
-          : OutlinedButton(onPressed: onPressed, style: style, child: child),
+          : OutlinedButton(
+              onPressed: onPressed,
+              style: style.copyWith(
+                backgroundColor: WidgetStatePropertyAll(
+                  colors.surfaceContainerHighest,
+                ),
+              ),
+              child: child,
+            ),
     );
   }
 }

@@ -24,7 +24,7 @@ class FeedCardView extends StatelessWidget {
     final FeedCard(:homeGoals, :awayGoals, :kickoffAt) = card;
     return MatchFrame(
       linkedFixtureId: card.fixtureId,
-      leagueName: card.leagueName,
+      caption: card.leagueName,
       status: !card.isRevealed
           ? loc.day(kickoffAt.toLocal())
           : card.result == null

@@ -134,15 +134,14 @@ class _MachineScreenState extends ConsumerState<MachineScreen> {
     return MatchFrame(
       linkedFixtureId: match.fixtureId,
       key: ValueKey(match.fixtureId),
-      leagueName: match.leagueName,
-      status: match.isVoid
-          ? loc.tip_status_void
-          : loc.dateTime(match.kickoffAt),
+      caption: match.leagueName,
+      status: match.isVoid ? loc.tip_status_void : null,
       homeTeam: match.homeTeam,
       awayTeam: match.awayTeam,
       center: homeGoals == null || awayGoals == null
-          ? null
+          ? loc.time(match.kickoffAt)
           : '$homeGoals–$awayGoals',
+      centerNote: loc.day(match.kickoffAt.toLocal()),
       child: round.isOpenAt(now)
           ? OutcomeButtons(
               odds: (outcome) => match.odds[outcome]!,

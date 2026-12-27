@@ -4,7 +4,7 @@ import '../app_look.dart';
 import '../look_palette.dart';
 import '../team_colors.dart';
 
-/// "Lelátó": an evening match in the stands. Petrol, coral, scarves, fans.
+/// "Lelátó": an evening match in the stands. Petrol, coral, knitted hats, fans.
 const standsLook = LookStyle(
   light: LookPalette(
     brightness: Brightness.light,
@@ -68,35 +68,39 @@ const standsLook = LookStyle(
   cardBorderWidth: 0,
   coin: Color(0xFFFFD98A),
   onCoin: Color(0xFF0E2A33),
-  teamSvg: _scarf,
-  teamAspectRatio: 3.4,
-  teamHeight: 28,
+  teamSvg: _hat,
+  teamAspectRatio: 60 / 56,
+  teamHeight: 54,
 );
 
-String _scarf(TeamColors colors) {
+const _dome = 'M9 44V33C9 19 18 11.5 30 11.5S51 19 51 33v11z';
+
+/// A knitted hat with a bobble.
+String _hat(TeamColors colors) {
   final main = svgColor(colors.main);
   final second = svgColor(colors.second);
   final pattern = switch (colors.pattern) {
     TeamPattern.plain => '',
     TeamPattern.stripes => [
-      for (var x = 14; x < 96; x += 20)
-        '<rect x="$x" width="9" height="30" fill="$second"/>',
+      for (final x in [15, 27, 39])
+        '<rect x="$x" y="8" width="6" height="36" fill="$second"/>',
     ].join(),
     TeamPattern.hoops => [
-      for (var x = 14; x < 96; x += 28)
-        '<rect x="$x" width="14" height="30" fill="$second"/>',
+      for (final y in [17, 29])
+        '<rect x="6" y="$y" width="48" height="6" fill="$second"/>',
     ].join(),
     TeamPattern.sleeves =>
-      '<path d="M6 0h90v7H6zM6 23h90v7H6z" fill="$second"/>',
+      '<path d="M6 8h13v36H6zM41 8h13v36H41z" fill="$second"/>',
   };
-  final fringe = [
-    for (var i = 0; i < 6; i++)
-      '<path d="M0 ${3 + i * 5}h6M96 ${3 + i * 5}h6" '
-          'stroke="${i.isEven ? main : second}" stroke-width="3"/>',
-  ].join();
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 30">'
-      '$fringe<rect x="6" width="90" height="30" fill="$main"/>$pattern'
-      '<path d="M6 25h90v5H6z" opacity=".16"/>'
-      '<rect x="6.5" y=".5" width="89" height="29" fill="none" '
-      'stroke="#0e2a33" stroke-opacity=".35"/></svg>';
+  final ribs = [for (var x = 12; x < 54; x += 6) 'M$x 41.5v11'].join();
+  const outline = 'stroke="#0e2a33" stroke-opacity=".6" stroke-width="1.5"';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 56">'
+      '<clipPath id="c"><path d="$_dome"/></clipPath>'
+      '<g clip-path="url(#c)"><path d="$_dome" fill="$main"/>$pattern</g>'
+      '<path d="$_dome" fill="none" $outline/>'
+      '<circle cx="30" cy="8" r="7" fill="$second" $outline/>'
+      '<rect x="5" y="40" width="50" height="14" rx="5" fill="$second" '
+      '$outline/>'
+      '<path d="$ribs" stroke="#0e2a33" stroke-opacity=".25" '
+      'stroke-width="1.5"/></svg>';
 }

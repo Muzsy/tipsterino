@@ -170,11 +170,13 @@ void main() {
         },
       ];
     await open(tester, '/matches');
+    expect(find.textContaining('Odds updated'), findsNothing);
     await tester.tap(find.text('Hosts'));
     await tester.pumpAndSettle();
 
     expect(find.byType(MatchScreen), findsOneWidget);
-    expect(find.text(loc.fullDay(tomorrow)), findsOneWidget);
+    expect(find.textContaining('Odds updated'), findsOneWidget);
+    expect(find.text(loc.day(tomorrow)), findsOneWidget);
     expect(find.text(loc.match_place(3, 1)), findsOneWidget);
     // Only the last five results.
     expect(find.text(loc.league_won), findsNWidgets(3));
