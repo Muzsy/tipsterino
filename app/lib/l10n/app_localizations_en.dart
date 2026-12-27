@@ -2532,4 +2532,146 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get question_send_error => 'Could not send your answer.';
+
+  @override
+  String get badges_title => 'Badges';
+
+  @override
+  String get badges_load_error => 'Could not load the badges.';
+
+  @override
+  String badges_progress(int progress, int threshold) {
+    return '$progress/$threshold';
+  }
+
+  @override
+  String badges_earned_at(String time) {
+    return 'Earned: $time';
+  }
+
+  @override
+  String badges_xp(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String get badge_first_hit => 'First hit';
+
+  @override
+  String get badge_hits_25 => 'Good eye';
+
+  @override
+  String get badge_hits_100 => 'Sharpshooter';
+
+  @override
+  String get badge_long_odds => 'Bold pick';
+
+  @override
+  String get badge_goal_feast => 'Goal feast';
+
+  @override
+  String get badge_comeback => 'Big comeback';
+
+  @override
+  String get badge_tasks_10 => 'Busy bee';
+
+  @override
+  String get badge_tasks_50 => 'Persistent';
+
+  @override
+  String get badge_streak_3 => 'Warming up';
+
+  @override
+  String get badge_streak_7 => 'On a roll';
+
+  @override
+  String get badge_streak_15 => 'Unstoppable';
+
+  @override
+  String get badge_challenge_wins_5 => 'Duel hero';
+
+  @override
+  String badge_hits_description(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Get $count matches right.',
+      one: 'Get a match right.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badge_long_odds_description(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Get $count matches right at odds of 3 or more.',
+      one: 'Get a match right at odds of 3 or more.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badge_goal_feast_description(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Get $count matches with at least four goals right.',
+      one: 'Get a match with at least four goals right.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badge_comeback_description(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Get $count matches right that the half-time leader does not win.',
+      one: 'Get a match right that the half-time leader does not win.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badge_tasks_description(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Complete $count tasks.',
+      one: 'Complete a task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badge_streak_description(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Get $count daily questions right in a row.',
+      one: 'Get a daily question right.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badge_challenge_wins_description(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Win $count challenges.',
+      one: 'Win a challenge.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get event_badge_title => 'New badge';
+
+  @override
+  String event_badge_body(String name, int xp) {
+    return '$name (+$xp XP)';
+  }
 }

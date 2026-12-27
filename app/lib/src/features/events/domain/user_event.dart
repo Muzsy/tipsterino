@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'package:tipsterino/src/features/badges/domain/badge.dart';
+
 const Object _readAtNotProvided = Object();
 const Object _codeNotProvided = Object();
 
@@ -48,6 +50,10 @@ class UserEvent {
     final title = payload?['title_$languageCode'] ?? payload?['title_en'];
     return title is String ? title : null;
   }
+
+  /// The badge this event is about.
+  BadgeCode? get badge =>
+      type == 'badge_earned' ? BadgeCode.tryParse(code) : null;
 
   factory UserEvent.fromMap(Map<String, dynamic> map) {
     final id = map['id'];

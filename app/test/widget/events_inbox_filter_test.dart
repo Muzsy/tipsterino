@@ -221,6 +221,25 @@ void main() {
     expect(find.text('Get a match right (+20 XP)'), findsOneWidget);
   });
 
+  testWidgets('a new badge shows its name and XP', (tester) async {
+    final repo = FakeUserEventsRepository([
+      UserEvent(
+        id: 'badge-1',
+        type: 'badge_earned',
+        code: 'first_hit',
+        amount: 20,
+        payload: null,
+        createdAt: DateTime.now(),
+        readAt: null,
+      ),
+    ]);
+    await tester.pumpWidget(_buildTestScreen(repo));
+    await tester.pumpAndSettle();
+
+    expect(find.text('New badge'), findsOneWidget);
+    expect(find.text('First hit (+20 XP)'), findsOneWidget);
+  });
+
   testWidgets('challenge events are readable', (tester) async {
     UserEvent challenge(String code, [int? xp]) => UserEvent(
       id: code,

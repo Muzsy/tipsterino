@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
+import 'package:tipsterino/src/features/badges/presentation/widgets/badges_card.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/friends/data/friends_repository.dart';
 import 'package:tipsterino/src/features/friends/presentation/friend_error_text.dart';
@@ -169,6 +170,7 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                 ),
                 const SizedBox(height: 16),
                 StatsCard(profile: profile),
+                BadgesCard(userId: widget.userId),
               ],
             )
           : state.isLoading

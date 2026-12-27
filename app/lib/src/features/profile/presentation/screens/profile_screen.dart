@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
+import 'package:tipsterino/src/features/badges/presentation/state/badges_providers.dart';
+import 'package:tipsterino/src/features/badges/presentation/widgets/badges_card.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
@@ -44,6 +46,7 @@ class ProfileScreen extends ConsumerWidget {
         onRefresh: () => Future.wait([
           ref.refresh(profileProvider(null).future),
           ref.refresh(walletBalanceProvider.future),
+          ref.refresh(badgesProvider(null).future),
         ]),
         child: ListView(
           padding: const EdgeInsets.all(16),
@@ -63,6 +66,7 @@ class ProfileScreen extends ConsumerWidget {
               ),
             const BalanceCard(),
             if (profile != null) StatsCard(profile: profile),
+            const BadgesCard(),
             Card(
               clipBehavior: Clip.antiAlias,
               child: ListTile(
