@@ -2012,7 +2012,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teams_chat_empty => 'Talk about your tips here. News of the team match arrives here too. Write the first message!';
 
   @override
-  String get teams_chat_deleted => 'The captain deleted this message.';
+  String get teams_chat_deleted => 'This message was deleted.';
 
   @override
   String get teams_chat_delete => 'Delete message';
@@ -2773,4 +2773,432 @@ class AppLocalizationsEn extends AppLocalizations {
   String match_questions_right(String points) {
     return 'You got it right! +$points points';
   }
+
+  @override
+  String get auth_error_suspended => 'Your account is suspended. We emailed you the reason, and you can reply to that email.';
+
+  @override
+  String get admin_title => 'Admin';
+
+  @override
+  String get admin_tab_reports => 'Reports';
+
+  @override
+  String get admin_tab_users => 'Users';
+
+  @override
+  String get admin_tab_decisions => 'Decisions';
+
+  @override
+  String get admin_tab_settings => 'Settings';
+
+  @override
+  String get admin_refresh => 'Refresh';
+
+  @override
+  String get admin_reports_open => 'Open';
+
+  @override
+  String get admin_reports_closed => 'Closed';
+
+  @override
+  String get admin_reports_none => 'There are no open reports.';
+
+  @override
+  String get admin_reports_none_closed => 'There are no closed reports yet.';
+
+  @override
+  String get admin_target_message => 'Message';
+
+  @override
+  String get admin_target_profile => 'Nickname';
+
+  @override
+  String get admin_target_team_message => 'Team chat';
+
+  @override
+  String get admin_target_team => 'Team name';
+
+  @override
+  String admin_earlier_decisions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count earlier decisions about this user',
+      one: '1 earlier decision about this user',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String admin_reported_user(String nickname) {
+    return 'Reported: $nickname';
+  }
+
+  @override
+  String get admin_decide => 'Take action';
+
+  @override
+  String get admin_dismiss => 'No action needed';
+
+  @override
+  String get admin_report_dismissed => 'Report closed';
+
+  @override
+  String get admin_resolution_dismissed => 'Closed without action';
+
+  @override
+  String get admin_resolution_actioned => 'Closed with action';
+
+  @override
+  String admin_decision_title(String nickname) {
+    return 'Take action: $nickname';
+  }
+
+  @override
+  String get admin_decision_submit => 'Apply';
+
+  @override
+  String get admin_decision_done => 'Done. The email to the user is waiting on the Decisions tab.';
+
+  @override
+  String get admin_decision_none => 'Choose at least one measure.';
+
+  @override
+  String get admin_decision_name_missing => 'Enter the new name.';
+
+  @override
+  String get admin_action_remove_content => 'Delete the message';
+
+  @override
+  String get admin_action_rename_user => 'Replace the nickname';
+
+  @override
+  String get admin_action_rename_team => 'Replace the team name';
+
+  @override
+  String get admin_new_name => 'New name';
+
+  @override
+  String get admin_new_name_rules => '3–20 characters: lowercase letters without accents, digits, dot and underscore.';
+
+  @override
+  String get admin_sanction_none => 'No warning or suspension';
+
+  @override
+  String get admin_sanction_warn => 'Warning';
+
+  @override
+  String get admin_sanction_suspend => 'Suspension';
+
+  @override
+  String admin_suspend_days(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admin_suspend_forever => 'Without an end';
+
+  @override
+  String get admin_reason => 'Reason';
+
+  @override
+  String get admin_reason_info => 'The user gets this in the email.';
+
+  @override
+  String get admin_reason_missing => 'Enter the reason.';
+
+  @override
+  String get admin_refusal_protected => 'You cannot take action against this user.';
+
+  @override
+  String get admin_refusal_already_resolved => 'This report has already been closed.';
+
+  @override
+  String get admin_refusal_content_gone => 'The message is already gone.';
+
+  @override
+  String get admin_refusal_invalid_name => 'This name is not valid.';
+
+  @override
+  String get admin_refusal_name_taken => 'This nickname is taken.';
+
+  @override
+  String get admin_refusal_no_team => 'This user is no longer the captain of a team.';
+
+  @override
+  String get admin_refusal_insufficient_balance => 'The balance is lower than this.';
+
+  @override
+  String get admin_refusal_wrong_name => 'This is not their nickname.';
+
+  @override
+  String get admin_refusal_out_of_range => 'The value is out of range.';
+
+  @override
+  String get admin_refusal_conflict => 'This conflicts with another setting. The smallest stake cannot exceed the largest, and that cannot exceed the largest payout.';
+
+  @override
+  String get admin_done_warn => 'Warning';
+
+  @override
+  String get admin_done_remove_content => 'The reported message was deleted';
+
+  @override
+  String admin_done_rename_user(String old, String name) {
+    return 'New nickname: $name instead of $old';
+  }
+
+  @override
+  String admin_done_rename_team(String old, String name) {
+    return 'New team name: $name instead of $old';
+  }
+
+  @override
+  String admin_done_suspend_until(String time) {
+    return 'The account is suspended until $time';
+  }
+
+  @override
+  String get admin_done_suspend => 'The account is suspended without an end';
+
+  @override
+  String get admin_done_lift_suspension => 'The suspension was lifted';
+
+  @override
+  String admin_done_adjust_balance(String amount) {
+    return 'Balance correction: $amount';
+  }
+
+  @override
+  String admin_decision_reason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get admin_decisions_none => 'There are no decisions yet.';
+
+  @override
+  String get admin_decisions_unsent => 'Email not sent';
+
+  @override
+  String get admin_decisions_none_unsent => 'Every email has been sent.';
+
+  @override
+  String admin_email_to(String email) {
+    return 'To: $email';
+  }
+
+  @override
+  String get admin_email_write => 'Write email';
+
+  @override
+  String get admin_email_mark_sent => 'I sent it';
+
+  @override
+  String get admin_email_copy => 'Copy text';
+
+  @override
+  String get admin_email_copied => 'The text of the email was copied.';
+
+  @override
+  String get admin_email_no_app => 'No email app opened. Copy the text and send it that way.';
+
+  @override
+  String get admin_email_waiting => 'The email has not been sent yet.';
+
+  @override
+  String admin_email_sent_at(String time) {
+    return 'Email sent: $time';
+  }
+
+  @override
+  String get admin_email_subject => 'Decision about your Tipsterino account';
+
+  @override
+  String admin_email_greeting(String nickname) {
+    return 'Hi $nickname,';
+  }
+
+  @override
+  String get admin_email_decision => 'We made this decision about your account:';
+
+  @override
+  String admin_email_reason(String reason) {
+    return 'The reason: $reason';
+  }
+
+  @override
+  String admin_email_content(String content) {
+    return 'The content concerned: \"$content\"';
+  }
+
+  @override
+  String get admin_email_appeal => 'The rules are in sections 8 and 9 of the Terms and Conditions. If you disagree with the decision, reply to this email and we will review it. You can also go to court.';
+
+  @override
+  String get admin_users_search => 'Nickname or email address';
+
+  @override
+  String get admin_nickname => 'Nickname';
+
+  @override
+  String get admin_users_suspended => 'Only suspended';
+
+  @override
+  String get admin_users_none => 'No such user.';
+
+  @override
+  String get admin_users_cut => 'Only the first 50 are shown. Narrow the search.';
+
+  @override
+  String admin_registered(String time) {
+    return 'Registered: $time';
+  }
+
+  @override
+  String get admin_staff => 'staff';
+
+  @override
+  String get admin_suspended => 'Suspended';
+
+  @override
+  String admin_open_reports(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open reports',
+      one: '1 open report',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String admin_until(String time) {
+    return 'until $time';
+  }
+
+  @override
+  String get admin_user_title => 'User';
+
+  @override
+  String get admin_user_gone => 'This user no longer exists.';
+
+  @override
+  String get admin_user_role => 'Role';
+
+  @override
+  String get admin_role_moderator => 'Moderator';
+
+  @override
+  String get admin_user_email => 'Email address';
+
+  @override
+  String admin_user_email_unconfirmed(String email) {
+    return '$email (not confirmed)';
+  }
+
+  @override
+  String get admin_user_registered => 'Registered';
+
+  @override
+  String get admin_user_last_sign_in => 'Last sign-in';
+
+  @override
+  String get admin_user_balance => 'Balance';
+
+  @override
+  String get admin_user_team => 'Team';
+
+  @override
+  String admin_user_captain(String team) {
+    return '$team (captain)';
+  }
+
+  @override
+  String get admin_user_reports => 'Reports about them';
+
+  @override
+  String admin_user_reports_count(int all, int open) {
+    return '$all, open: $open';
+  }
+
+  @override
+  String get admin_lift_suspension => 'Lift suspension';
+
+  @override
+  String get admin_adjust_balance => 'Correct balance';
+
+  @override
+  String get admin_adjust_balance_submit => 'Correct';
+
+  @override
+  String get admin_adjust_balance_amount => 'TippCoin';
+
+  @override
+  String get admin_adjust_balance_info => 'The balance changes by this much. Use a minus sign to take away.';
+
+  @override
+  String get admin_adjust_balance_reason_info => 'The user also sees it among their TippCoin movements.';
+
+  @override
+  String get admin_adjust_balance_invalid => 'Enter a whole number other than zero, at most one million.';
+
+  @override
+  String get admin_make_moderator => 'Make moderator';
+
+  @override
+  String get admin_remove_moderator => 'Remove as moderator';
+
+  @override
+  String get admin_moderator_info => 'A moderator decides about reports and can suspend for up to 30 days. They do not see email addresses, balances or settings.';
+
+  @override
+  String get admin_delete_user => 'Delete account';
+
+  @override
+  String get admin_delete_user_submit => 'Delete for good';
+
+  @override
+  String admin_delete_user_info(String nickname) {
+    return 'The account of $nickname is deleted for good with all its data, including the email address. If they have to be told, write to them first. To confirm, enter the nickname.';
+  }
+
+  @override
+  String get admin_delete_user_done => 'Account deleted';
+
+  @override
+  String get admin_setting_info => 'The change applies at once, to every player.';
+
+  @override
+  String get admin_setting_feed_info => 'Friends will only see tips made after this change. Earlier tips will not appear.';
+
+  @override
+  String admin_setting_range(String min, String max) {
+    return 'Between $min and $max';
+  }
+
+  @override
+  String get admin_setting_save => 'Save';
+
+  @override
+  String get admin_setting_turn_on => 'Turn on';
+
+  @override
+  String get admin_setting_turn_off => 'Turn off';
+
+  @override
+  String get admin_setting_saved => 'Saved';
+
+  @override
+  String get admin_setting_changes => 'Latest changes';
+
+  @override
+  String get admin_setting_changes_none => 'There are no changes yet.';
 }

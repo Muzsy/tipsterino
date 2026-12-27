@@ -29,7 +29,7 @@ iPhone-on Safariban és Chrome-ban, Androidon Chrome-ban, és kezdőképernyőre
 3. Ellenőrzés a `docs/setup/web_release.md` listája szerint.
 
 ## 5. Meghívottak
-Kis körrel, meghívólinkkel. Naponta át kell nézni a jelentéseket (`docs/data_model/blocks_and_reports_doc.md`) és a hibákat.
+Kis körrel, meghívólinkkel. Az első admint a szerveren kell felvenni (`docs/core_logic/admin.md`). Naponta át kell nézni a jelentéseket a kezelőfelületen és a hibákat.
 
 ## Ami nem tartja fel az indulást
 - **Android:** Google Play-fiók, aláíró kulcs, tesztelők, áruházi adatlap (`docs/setup/android_release.md`). A kód közös, ezért minden változtatásnál a CI az androidos csomagot is elkészíti.

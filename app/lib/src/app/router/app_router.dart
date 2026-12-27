@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'app_shell.dart';
+import 'package:tipsterino/src/features/admin/presentation/screens/admin_screen.dart';
+import 'package:tipsterino/src/features/admin/presentation/screens/admin_user_screen.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
 import 'package:tipsterino/src/features/auth/presentation/screens/auth_callback_screen.dart';
 import 'package:tipsterino/src/features/auth/presentation/screens/delete_account_screen.dart';
@@ -292,6 +294,20 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
                 path: 'delete-account',
                 name: 'deleteAccount',
                 builder: (context, state) => const DeleteAccountScreen(),
+              ),
+            ],
+          ),
+          // Auth-gated, and leads users who are not on the staff to the front page.
+          GoRoute(
+            path: '/admin',
+            name: 'admin',
+            builder: (context, state) => const AdminScreen(),
+            routes: [
+              GoRoute(
+                path: 'users/:userId',
+                name: 'adminUser',
+                builder: (context, state) =>
+                    AdminUserScreen(userId: state.pathParameters['userId']!),
               ),
             ],
           ),

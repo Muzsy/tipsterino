@@ -7,6 +7,8 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/config/app_links.dart';
 import 'package:tipsterino/src/core/settings/display_settings.dart';
+import 'package:tipsterino/src/features/admin/domain/staff_status.dart';
+import 'package:tipsterino/src/features/admin/presentation/state/admin_providers.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/match_feed/presentation/state/match_feed_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
@@ -36,9 +38,9 @@ class SettingsScreen extends ConsumerWidget {
     final display = ref.watch(displaySettingsProvider);
     final displayNotifier = ref.read(displaySettingsProvider.notifier);
     final isConfigured = ref.watch(supabaseConfigProvider).isConfigured;
-    final canUseAccount =
-        isConfigured &&
+    final isSignedIn =
         ref.watch(authNotifierProvider).status == AuthStatus.authenticated;
+    final canUseAccount = isConfigured && isSignedIn;
 
     return Scaffold(
       appBar: AppBar(title: Text(loc.settingsTab)),
@@ -82,9 +84,24 @@ class SettingsScreen extends ConsumerWidget {
           ),
           if (ref.watch(isInMobileBrowserProvider)) const InstallTile(),
           const Divider(),
+          if (isSignedIn)
+            if (ref.watch(staffStatusProvider).valueOrNull case StaffStatus(
+              isStaff: true,
+              :final openReports,
+              :final unsentEmails,
+            ))
+              ListTile(
+                leading: const Icon(Icons.admin_panel_settings_outlined),
+                title: Text(loc.admin_title),
+                trailing: Badge.count(
+                  count: openReports + unsentEmails,
+                  isLabelVisible: openReports + unsentEmails > 0,
+                  child: const Icon(Icons.chevron_right),
+                ),
+                onTap: () => context.pushNamed('admin'),
+              ),
           if (canUseAccount) const _PrivateProfileSwitch(),
-          if (ref.watch(isMatchFeedOnProvider))
-            const _TipsSharedSwitch(),
+          if (ref.watch(isMatchFeedOnProvider)) const _TipsSharedSwitch(),
           ListTile(
             leading: const Icon(Icons.block),
             title: Text(loc.safety_blocked_users),

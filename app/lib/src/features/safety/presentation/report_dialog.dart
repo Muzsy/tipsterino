@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 
 import '../data/safety_repository.dart';
+import 'safety_labels.dart';
 import 'safety_providers.dart';
 
 /// Reason and note of a report. Pops with the [ReportResult] once sent.
@@ -59,13 +60,6 @@ class _ReportDialogState extends ConsumerState<ReportDialog> {
     }
   }
 
-  String _label(AppLocalizations loc, ReportReason reason) => switch (reason) {
-    ReportReason.spam => loc.safety_report_reason_spam,
-    ReportReason.offensive => loc.safety_report_reason_offensive,
-    ReportReason.offTopic => loc.safety_report_reason_off_topic,
-    ReportReason.other => loc.safety_report_reason_other,
-  };
-
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
@@ -98,7 +92,7 @@ class _ReportDialogState extends ConsumerState<ReportDialog> {
                   RadioListTile(
                     contentPadding: EdgeInsets.zero,
                     value: reason,
-                    title: Text(_label(loc, reason)),
+                    title: Text(loc.reportReason(reason)),
                   ),
               ],
             ),

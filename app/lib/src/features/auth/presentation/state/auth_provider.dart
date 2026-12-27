@@ -26,6 +26,9 @@ enum SignInFailure {
   invalidCredentials,
   emailNotConfirmed,
   tooManyRequests,
+
+  /// By a decision of the staff.
+  suspended,
   connection,
   other,
 }
@@ -98,6 +101,7 @@ class AuthNotifier extends StateNotifier<AuthViewState> {
         'invalid_credentials' => SignInFailure.invalidCredentials,
         'email_not_confirmed' => SignInFailure.emailNotConfirmed,
         'over_request_rate_limit' => SignInFailure.tooManyRequests,
+        'user_banned' => SignInFailure.suspended,
         _ => SignInFailure.other,
       });
     }
