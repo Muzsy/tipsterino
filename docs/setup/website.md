@@ -34,7 +34,7 @@ Ha ezek közül valami változik, a szöveget is módosítani kell:
 - **Mentések:** legfeljebb 30 napig. **Naplók:** legfeljebb 1 évig. **Hibajelentések:** legfeljebb 90 napig.
 - **Szerver:** az éles Supabase saját üzemeltetésű, bérelt szerveren (VPS) fut, amely az EU-ban van. Ezért a Supabase cég nem adatfeldolgozó. Ha mégis a felhős Supabase-t vagy EU-n kívüli szervert használnánk, a tájékoztató 5. pontját át kell írni.
 - **Amit ezen a szerveren nekünk kell beállítani:** a mentések törlése 30 nap után, a naplóké legkésőbb 1 év után, titkosított kapcsolat (HTTPS), és a belépési napló kikapcsolása az adatbázisban (`GOTRUE_AUDIT_LOG_DISABLE_POSTGRES=true` az auth szolgáltatásnál), mert az `auth.audit_log_entries` táblában a fiók törlése után is megmaradna.
-- **Sentry:** az adatok az EU-ban vannak (`docs/setup/beta_release.md`).
+- **Sentry:** az adatok az EU-ban vannak (`docs/setup/web_release.md`).
 - **Változás:** a lényeges módosításról és az egyenlegek nullázásáról 15 nappal előbb értesítés megy.
 - **Ranglista:** csak bejelentkezett felhasználó látja, a privát profil csak a barátoknál szerepel. **XP:** nem váltható be, és nyeremény nem jár érte.
 - **Postafiók:** a kapcsolati cím Gmail-fiók.
