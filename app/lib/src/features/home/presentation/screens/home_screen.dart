@@ -10,6 +10,8 @@ import 'package:tipsterino/src/features/bets/domain/ticket.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/ticket_card.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
 import 'package:tipsterino/src/features/challenges/presentation/widgets/challenges_block.dart';
+import 'package:tipsterino/src/features/daily_question/presentation/state/daily_question_providers.dart';
+import 'package:tipsterino/src/features/daily_question/presentation/widgets/daily_question_block.dart';
 import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
@@ -56,6 +58,7 @@ class HomeScreen extends ConsumerWidget {
       if (!isGuest) const InstallHint(),
       const TeamBlock(),
       const MatchFeedBlock(),
+      const DailyQuestionBlock(),
       const ChallengesBlock(),
       const TasksBlock(),
       const _OpenTickets(),
@@ -81,6 +84,7 @@ class HomeScreen extends ConsumerWidget {
             ..invalidate(homeLastSettledProvider)
             ..invalidate(teamMatchProvider)
             ..invalidate(matchFeedProvider)
+            ..invalidate(dailyQuestionProvider)
             ..invalidate(challengesProvider)
             ..invalidate(taskBoardProvider)
             ..invalidate(leaderboardProvider);
