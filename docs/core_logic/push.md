@@ -3,7 +3,7 @@
 A böngésző akkor is szól új üzenetről, barátkérésről, kihívásról, csapatmeghívásról és csapatchatről, ha az oldal nincs nyitva. Külső szolgáltató (például Firebase) nem kell hozzá: a szerverünk közvetlenül a böngésző gyártójának kiszolgálójához küld (Apple, Google, Mozilla, Microsoft), a szöveget pedig csak a felhasználó böngészője tudja visszafejteni.
 
 ## Állapot
-A `push_enabled` beállítás 0, ezért a kapcsoló nem látszik, és a szerver semmit nem gyűjt vagy küld. Csak akkor kapcsold be, ha az adatkezelési tájékoztató már tartalmazza.
+Bekapcsolva, Ákos 2026-12-27-én jóváhagyta az adatkezelési tájékoztató szövegét. Ha a `push_enabled` beállítás 0, a kapcsoló nem látszik, és a szerver semmit nem gyűjt vagy küld.
 
 ## Bekapcsolás
 Beállítások, „Értesítés bezárt oldalnál is”. A böngésző csak erre a koppintásra kérdez, magától sehol nem kérünk engedélyt. Eszközönként külön kapcsolható.

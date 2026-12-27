@@ -1,0 +1,18 @@
+steps:
+  - name: "Szöveg és bekapcsolás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "canvases/notifications/web_push_enable.md"
+      - "site/pages/adatkezeles.html"
+      - "site/pages/fioktorles.html"
+      - "supabase/migrations/20261227230000_push_enabled.sql"
+      - "docs/core_logic/push.md"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/notifications/web_push_enable.md
+    outputs:
+      - "codex/codex_checklist/notifications/web_push_enable.md"
+      - "codex/reports/notifications/web_push_enable.md"
+      - "codex/reports/notifications/web_push_enable.verify.log"
