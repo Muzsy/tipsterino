@@ -1,0 +1,22 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/docs/legal_cards_teams.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "site/pages/adatkezeles.html"
+      - "site/pages/aszf.html"
+
+  - name: "Ellenőrzés és riport"
+    description: >
+      Futtasd a verify.sh szkriptet, és töltsd ki a riportot.
+    outputs:
+      - "codex/codex_checklist/docs/legal_cards_teams.md"
+      - "codex/goals/canvases/docs/fill_canvas_legal_cards_teams.yaml"
+      - "codex/reports/docs/legal_cards_teams.md"
+      - "codex/reports/docs/legal_cards_teams.verify.log"
