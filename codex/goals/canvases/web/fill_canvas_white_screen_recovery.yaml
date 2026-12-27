@@ -1,0 +1,20 @@
+steps:
+  - name: "Újratöltés fehér képernyő helyett"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "canvases/web/white_screen_recovery.md"
+      - "app/web/index.html"
+      - "app/web/flutter_bootstrap.js"
+      - "app/web/startup-guard.js"
+      - "app/web/error.html"
+      - "deploy/supabase/tipsterino.Caddyfile"
+      - "docs/setup/web_release.md"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/web/white_screen_recovery.md
+    outputs:
+      - "codex/codex_checklist/web/white_screen_recovery.md"
+      - "codex/reports/web/white_screen_recovery.md"
+      - "codex/reports/web/white_screen_recovery.verify.log"

@@ -45,6 +45,18 @@
       border: 4px solid; border-top-color: transparent;
       animation: spin 1s linear infinite;
     }
+    /* Appears by itself when the app does not start, even without any script. */
+    #stuck {
+      position: fixed; inset: auto 24px 12vh; text-align: center; visibility: hidden;
+      font: 16px/1.5 Roboto, system-ui, sans-serif; animation: appear 0s 20s forwards;
+    }
+    #stuck.now { visibility: visible; }
+    #stuck p { margin: 0 0 12px; }
+    #stuck a {
+      display: inline-block; padding: 12px 24px; border-radius: 12px;
+      background: #ffd02e; color: #14204a; font-weight: 700; text-decoration: none;
+    }
+    @keyframes appear { to { visibility: visible; } }
     @keyframes spin { to { transform: rotate(360deg); } }
     @media (prefers-color-scheme: dark) {
       body { background: #10183a; color: #ffd02e; }
@@ -56,7 +68,13 @@
     <svg width="96" height="96" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#ffd02e"/><circle cx="256" cy="256" r="198" fill="#14204a"/><circle cx="256" cy="256" r="178" fill="#ffffff"/><clipPath id="ball"><circle cx="256" cy="256" r="179.5"/></clipPath><g clip-path="url(#ball)"><path d="M256.0 394.8L305.1 430.5L286.3 488.2L225.7 488.2L206.9 430.5Z" fill="#14204a" stroke="#14204a" stroke-width="8.9" stroke-linejoin="round"/><path d="M124.0 298.9L105.2 356.6L44.5 356.6L25.8 298.9L74.9 263.2Z" fill="#14204a" stroke="#14204a" stroke-width="8.9" stroke-linejoin="round"/><path d="M174.4 143.7L113.7 143.7L95.0 86.0L144.1 50.3L193.1 86.0Z" fill="#14204a" stroke="#14204a" stroke-width="8.9" stroke-linejoin="round"/><path d="M337.6 143.7L318.9 86.0L367.9 50.3L417.0 86.0L398.3 143.7Z" fill="#14204a" stroke="#14204a" stroke-width="8.9" stroke-linejoin="round"/><path d="M388.0 298.9L437.1 263.2L486.2 298.9L467.5 356.6L406.8 356.6Z" fill="#14204a" stroke="#14204a" stroke-width="8.9" stroke-linejoin="round"/></g><ellipse cx="194" cy="232" rx="25" ry="38" fill="#14204a"/><circle cx="203" cy="218" r="9" fill="#ffffff"/><g fill="none" stroke="#14204a" stroke-linecap="round" stroke-width="26"><path d="M282 240q36-40 72 0"/><path d="M198 316q58 58 116 0"/></g></svg>
     Tipsterino
   </div>
+  <!-- startup-guard.js puts it into the language of the player. -->
+  <div id="stuck">
+    <p>Elakadt a betöltés. Töltsd újra, és játssz tovább.</p>
+    <a href="">Újratöltöm</a>
+  </div>
   <noscript>A Tipsterino használatához engedélyezd a JavaScriptet a böngésződben.</noscript>
+  <script src="startup-guard.js"></script>
   <script src="startup-image.js" defer></script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
