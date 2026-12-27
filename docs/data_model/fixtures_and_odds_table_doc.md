@@ -14,6 +14,7 @@ A kínált bajnokságok, a meccsek és az 1X2 oddsok. Csak a szerver írja őket
 - **Bajnokság ki- és bekapcsolása:** a `leagues.is_enabled` mezővel, a Supabase kezelőfelületén. Kikapcsolt bajnokságot a betöltés kihagy, a lista nem mutat. A meccseire leadott szelvények eredményét ilyenkor is lekérjük.
 - **Állapot:** `fixtures.status` az API-Football rövid kódja. Fogadni csak `NS` (nem kezdődött el) meccsre lehet.
 - **Eredmény:** a rendes játékidő gólszámai, hosszabbítás nélkül. Csak `FT`, `AET` és `PEN` állapotnál van kitöltve. Az állapotok jelentése: `docs/core_logic/ticket_settlement.md`.
+- **Csapatok:** `home_club_id` és `away_club_id` a `clubs` táblára mutat; a régebben tárolt meccseknél üres.
 - **Odds kora:** `odds.updated_at` a forrás ideje, nem a letöltésé. Az elavulás ebből számít.
 
 ### `list_upcoming_fixtures()`

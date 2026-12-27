@@ -3856,6 +3856,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Card'**
   String get avatar_calm_cat;
+
+  /// No description provided for @league_table.
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get league_table;
+
+  /// No description provided for @league_scorers.
+  ///
+  /// In en, this message translates to:
+  /// **'Top scorers'**
+  String get league_scorers;
+
+  /// No description provided for @league_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the table.'**
+  String get league_load_error;
+
+  /// No description provided for @league_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'This league has no table yet.'**
+  String get league_empty;
+
+  /// No description provided for @league_scorers_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has scored this season yet.'**
+  String get league_scorers_empty;
+
+  /// No description provided for @league_club.
+  ///
+  /// In en, this message translates to:
+  /// **'Club'**
+  String get league_club;
+
+  /// No description provided for @league_played.
+  ///
+  /// In en, this message translates to:
+  /// **'P'**
+  String get league_played;
+
+  /// No description provided for @league_won.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get league_won;
+
+  /// No description provided for @league_drawn.
+  ///
+  /// In en, this message translates to:
+  /// **'D'**
+  String get league_drawn;
+
+  /// No description provided for @league_lost.
+  ///
+  /// In en, this message translates to:
+  /// **'L'**
+  String get league_lost;
+
+  /// No description provided for @league_goals.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get league_goals;
+
+  /// No description provided for @league_goal_difference.
+  ///
+  /// In en, this message translates to:
+  /// **'GD'**
+  String get league_goal_difference;
+
+  /// No description provided for @league_points.
+  ///
+  /// In en, this message translates to:
+  /// **'Pts'**
+  String get league_points;
+
+  /// No description provided for @league_legend.
+  ///
+  /// In en, this message translates to:
+  /// **'P: played, GD: goal difference, Pts: points'**
+  String get league_legend;
+
+  /// No description provided for @league_legend_wide.
+  ///
+  /// In en, this message translates to:
+  /// **'P: played, W: won, D: drawn, L: lost, GD: goal difference, Pts: points'**
+  String get league_legend_wide;
+
+  /// No description provided for @league_zone_promotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Promotion or international cup'**
+  String get league_zone_promotion;
+
+  /// No description provided for @league_zone_relegation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relegation'**
+  String get league_zone_relegation;
+
+  /// No description provided for @league_updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated: {time}'**
+  String league_updated(String time);
+
+  /// No description provided for @league_scorer_goals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 goal} other{{count} goals}}'**
+  String league_scorer_goals(int count);
+
+  /// No description provided for @league_scorer_detail.
+  ///
+  /// In en, this message translates to:
+  /// **'{club} · {assists, plural, =1{1 assist} other{{assists} assists}}'**
+  String league_scorer_detail(String club, int assists);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

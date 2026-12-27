@@ -1,9 +1,19 @@
 // API-Football v3 access and mapping. Only the fields the app uses are typed.
 
+import type {
+  ApiFixtureDetails,
+  ApiScorer,
+  ApiStandings,
+  MatchDataSource,
+} from "./match_data.ts";
+
 export interface ApiFixture {
   fixture: { id: number; date: string; status: { short: string } };
   league: { id: number; season: number };
-  teams: { home: { name: string }; away: { name: string } };
+  teams: {
+    home: { id?: number; name: string };
+    away: { id?: number; name: string };
+  };
   score: { fulltime: { home: number | null; away: number | null } };
 }
 
@@ -38,6 +48,7 @@ export const MAX_IDS_PER_CALL = 20;
 const FINISHED_STATUSES = ["FT", "AET", "PEN"];
 
 const BASE_URL = "https://v3.football.api-sports.io";
+const CREST_URL = "https://media.api-sports.io/football/teams";
 const TIMEOUT_MS = 10_000;
 const RETRY_DELAY_MS = 500;
 
@@ -47,7 +58,7 @@ interface ApiBody {
   response?: unknown;
 }
 
-export class ApiFootballSource implements FixtureSource {
+export class ApiFootballSource implements FixtureSource, MatchDataSource {
   constructor(
     private readonly apiKey: string,
     private readonly fetchFn: typeof fetch = fetch,
@@ -83,6 +94,43 @@ export class ApiFootballSource implements FixtureSource {
       items: body.response as ApiOdds[],
       totalPages: body.paging?.total ?? 1,
     };
+  }
+
+  /** One match with its events, lineups and statistics, 20 at a time. */
+  async detailedFixtures(ids: number[]): Promise<ApiFixtureDetails[]> {
+    return await this.fixturesById(ids) as ApiFixtureDetails[];
+  }
+
+  async standings(leagueId: number, season: number): Promise<ApiStandings[]> {
+    const body = await this.get("/standings", {
+      league: String(leagueId),
+      season: String(season),
+    });
+    return body.response as ApiStandings[];
+  }
+
+  async scorers(leagueId: number, season: number): Promise<ApiScorer[]> {
+    const body = await this.get("/players/topscorers", {
+      league: String(leagueId),
+      season: String(season),
+    });
+    return body.response as ApiScorer[];
+  }
+
+  /** Served from the provider's file server, without the key and the quota. */
+  async crest(clubId: number): Promise<Uint8Array | null> {
+    const response = await this.fetchFn(`${CREST_URL}/${clubId}.png`, {
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (response.status === 404) {
+      await response.body?.cancel();
+      return null;
+    }
+    if (!response.ok) {
+      await response.body?.cancel();
+      throw new Error(`Crest of club ${clubId}: HTTP ${response.status}`);
+    }
+    return new Uint8Array(await response.arrayBuffer());
   }
 
   /** The odds of one match. */
@@ -143,6 +191,8 @@ export interface FixtureRow {
   status: string;
   home_team: string;
   away_team: string;
+  home_club_id: number | null;
+  away_club_id: number | null;
   /** Result of regular time; null until the match is over. */
   home_goals: number | null;
   away_goals: number | null;
@@ -161,6 +211,10 @@ export interface OddsRow {
 
 function isGoalCount(value: unknown): value is number {
   return typeof value === "number" && Number.isInteger(value) && value >= 0;
+}
+
+function clubId(value: unknown): number | null {
+  return Number.isInteger(value) ? value as number : null;
 }
 
 /** Returns null for an incomplete item, so that one bad match cannot stop the rest. */
@@ -189,6 +243,8 @@ export function toFixtureRow(item: ApiFixture, now: Date): FixtureRow | null {
     status,
     home_team: home,
     away_team: away,
+    home_club_id: clubId(item.teams.home.id),
+    away_club_id: clubId(item.teams.away.id),
     home_goals: hasResult ? homeGoals : null,
     away_goals: hasResult ? awayGoals : null,
     synced_at: now.toISOString(),

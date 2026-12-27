@@ -11,7 +11,12 @@ import {
   toOddsRow,
 } from "./api_football.ts";
 import { SampleSource } from "./sample_source.ts";
-import { type FixtureStore, syncFixtures, syncResults } from "./sync.ts";
+import {
+  type ClubRow,
+  type FixtureStore,
+  syncFixtures,
+  syncResults,
+} from "./sync.ts";
 
 const NOW = new Date("2026-12-25T10:00:00Z");
 
@@ -86,6 +91,7 @@ class FakeSource implements FixtureSource {
 class FakeStore implements FixtureStore {
   fixtures = new Map<number, FixtureRow>();
   odds = new Map<number, OddsRow>();
+  clubs = new Map<number, string>();
   awaiting: number[] = [];
 
   constructor(private readonly leagueIds = [39]) {}
@@ -108,11 +114,30 @@ class FakeStore implements FixtureStore {
     rows.forEach((row) => this.fixtures.set(row.id, row));
     return Promise.resolve();
   }
+  saveClubs(rows: ClubRow[]) {
+    rows.forEach((row) => this.clubs.set(row.id, row.name));
+    return Promise.resolve();
+  }
   saveOdds(rows: OddsRow[]) {
     rows.forEach((row) => this.odds.set(row.fixture_id, row));
     return Promise.resolve();
   }
 }
+
+Deno.test("stores the clubs of the matches once", async () => {
+  const source = new FakeSource();
+  const first = fixture(1, "2026-12-26T15:00:00+00:00");
+  first.teams = { home: { id: 10, name: "A" }, away: { id: 11, name: "B" } };
+  const second = fixture(2, "2026-12-26T17:00:00+00:00");
+  second.teams = { home: { id: 11, name: "B" }, away: { name: "No id" } };
+  source.days["2026-12-26"] = [first, second];
+  const store = new FakeStore();
+
+  await syncFixtures(source, store, NOW);
+
+  assertEquals([...store.clubs], [[10, "A"], [11, "B"]]);
+  assertEquals(store.fixtures.get(2)?.away_club_id, null);
+});
 
 Deno.test("stores enabled leagues and every odds page", async () => {
   const source = new FakeSource();

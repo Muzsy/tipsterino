@@ -2165,4 +2165,70 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get avatar_calm_cat => 'Lap';
+
+  @override
+  String get league_table => 'Tabella';
+
+  @override
+  String get league_scorers => 'Góllövők';
+
+  @override
+  String get league_load_error => 'Nem sikerült betölteni a tabellát.';
+
+  @override
+  String get league_empty => 'Ehhez a bajnoksághoz még nincs tabella.';
+
+  @override
+  String get league_scorers_empty => 'Ebben a szezonban még nincs góllövő.';
+
+  @override
+  String get league_club => 'Csapat';
+
+  @override
+  String get league_played => 'M';
+
+  @override
+  String get league_won => 'Gy';
+
+  @override
+  String get league_drawn => 'D';
+
+  @override
+  String get league_lost => 'V';
+
+  @override
+  String get league_goals => 'Gólok';
+
+  @override
+  String get league_goal_difference => 'GK';
+
+  @override
+  String get league_points => 'P';
+
+  @override
+  String get league_legend => 'M: meccs, GK: gólkülönbség, P: pont';
+
+  @override
+  String get league_legend_wide => 'M: meccs, Gy: győzelem, D: döntetlen, V: vereség, GK: gólkülönbség, P: pont';
+
+  @override
+  String get league_zone_promotion => 'Feljutás vagy nemzetközi kupa';
+
+  @override
+  String get league_zone_relegation => 'Kiesés';
+
+  @override
+  String league_updated(String time) {
+    return 'Frissítve: $time';
+  }
+
+  @override
+  String league_scorer_goals(int count) {
+    return '$count gól';
+  }
+
+  @override
+  String league_scorer_detail(String club, int assists) {
+    return '$club · $assists gólpassz';
+  }
 }

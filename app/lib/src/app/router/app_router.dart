@@ -27,6 +27,7 @@ import 'package:tipsterino/src/features/invites/presentation/screens/invite_frie
 import 'package:tipsterino/src/features/invites/presentation/screens/invite_landing_screen.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/screens/leaderboard_screen.dart';
 import 'package:tipsterino/src/features/match_feed/presentation/screens/match_feed_screen.dart';
+import 'package:tipsterino/src/features/matches/presentation/screens/league_screen.dart';
 import 'package:tipsterino/src/features/matches/presentation/screens/matches_screen.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/profile_screen.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/user_profile_screen.dart';
@@ -57,7 +58,9 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
 
   /// Where a guest can be, and can return to after signing in.
   bool isPublicRoute(String path) =>
-      guestAllowlist.contains(path) || path.startsWith('/meghivo/');
+      guestAllowlist.contains(path) ||
+      path.startsWith('/matches/league/') ||
+      path.startsWith('/meghivo/');
 
   bool isGuestRoute(String path) {
     if (isPublicRoute(path)) return true;
@@ -163,6 +166,17 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
                 path: 'slip',
                 name: 'betSlip',
                 builder: (context, state) => const BetSlipScreen(),
+              ),
+              GoRoute(
+                path: 'league/:leagueId',
+                name: 'league',
+                redirect: (_, state) =>
+                    int.tryParse(state.pathParameters['leagueId']!) == null
+                    ? '/matches'
+                    : null,
+                builder: (_, state) => LeagueScreen(
+                  leagueId: int.parse(state.pathParameters['leagueId']!),
+                ),
               ),
             ],
           ),
