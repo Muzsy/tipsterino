@@ -98,7 +98,7 @@
 ?? codex/reports/game/match_questions.md
 ?? codex/reports/game/match_questions.verify.log
 ?? docs/core_logic/match_questions.md
-?? supabase/migrations/20261227180000_match_questions.sql
+?? supabase/migrations/20261227190000_match_questions.sql
 ?? supabase/sql_checks/match_questions_checks.sql
 ```
 
