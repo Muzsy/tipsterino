@@ -1,0 +1,64 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a DoD pontokat.
+    outputs:
+      - "canvases/notifications/web_push.md"
+
+  - name: "Szerveroldal"
+    description: >
+      Feliratkozás, sor, küldő függvény, kulcsok, kiadás.
+    outputs:
+      - "supabase/migrations/20261227220000_push.sql"
+      - "supabase/sql_checks/push_checks.sql"
+      - "supabase/config.toml"
+      - "supabase/functions/.env.example"
+      - "supabase/functions/send-push/deno.json"
+      - "supabase/functions/send-push/index.ts"
+      - "supabase/functions/send-push/notification.ts"
+      - "supabase/functions/send-push/send.ts"
+      - "supabase/functions/send-push/send_test.ts"
+      - "supabase/functions/send-push/web_push.ts"
+      - "supabase/functions/send-push/web_push_test.ts"
+      - "scripts/push_keys.sh"
+      - "scripts/push_receiver.mjs"
+      - "scripts/check_push.sh"
+      - "scripts/vps_release.sh"
+      - ".github/workflows/ci_db.yml"
+
+  - name: "Böngésző és kapcsoló"
+    description: >
+      Service worker, feliratkozás, Beállítások, lokalizáció, tesztek.
+    outputs:
+      - "app/web/push-worker.js"
+      - "app/lib/src/core/browser/push_browser.dart"
+      - "app/lib/src/core/browser/push_browser_none.dart"
+      - "app/lib/src/core/browser/push_browser_web.dart"
+      - "app/lib/src/features/notifications/notifications.dart"
+      - "app/lib/src/features/notifications/data/push_repository.dart"
+      - "app/lib/src/features/notifications/presentation/state/push_provider.dart"
+      - "app/lib/src/features/notifications/presentation/widgets/notice_host.dart"
+      - "app/lib/src/features/settings/presentation/screens/settings_screen.dart"
+      - "app/lib/src/features/settings/presentation/widgets/install_tile.dart"
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/test/widget/push_test.dart"
+
+  - name: "Dokumentáció"
+    description: >
+      Működés, beállítás, kiadás.
+    outputs:
+      - "docs/core_logic/push.md"
+      - "docs/core_logic/notifications.md"
+      - "docs/setup/vps_supabase.md"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/notifications/web_push.md
+    outputs:
+      - "codex/codex_checklist/notifications/web_push.md"
+      - "codex/reports/notifications/web_push.md"
+      - "codex/reports/notifications/web_push.verify.log"

@@ -1,0 +1,126 @@
+// What a notification says. The same sentences as in the app (app/lib/l10n), but
+// the server has to write them, because the app is closed. A message is never
+// quoted: anybody may see the locked screen of a phone.
+
+import type { Subscription } from "./web_push.ts";
+
+export type Kind =
+  | "message"
+  | "friend_request"
+  | "challenge"
+  | "team_invitation"
+  | "team_message";
+
+/** One row of public.claim_pushes(). */
+export interface Push {
+  kind: Kind;
+  /** The sender of a message or the challenge, for the address. */
+  id: string | null;
+  code: string | null;
+  xp: number | null;
+  nickname: string | null;
+  team_name: string | null;
+  subscriptions: (Subscription & { locale: string })[];
+}
+
+/** What app/web/push-worker.js shows. */
+export interface Notification {
+  title: string;
+  body: string;
+  /** Where a tap leads inside the app. */
+  path: string;
+  /** A newer one with the same tag replaces the older one. */
+  tag: string;
+}
+
+interface Texts {
+  titles: Record<Kind, string>;
+  message: (push: Push) => string;
+  friend_request: (push: Push) => string;
+  team_invitation: (push: Push) => string;
+  team_message: (push: Push) => string;
+  challenge: Record<string, (push: Push) => string>;
+}
+
+const hu: Texts = {
+  titles: {
+    message: "Új üzenet",
+    friend_request: "Barátkérés",
+    challenge: "Kihívás",
+    team_invitation: "Csapatmeghívás",
+    team_message: "Csapatchat",
+  },
+  message: ({ nickname }) => `${nickname} üzenetet küldött.`,
+  friend_request: ({ nickname }) => `${nickname} barátnak jelölt.`,
+  team_invitation: ({ nickname, team_name }) =>
+    `${nickname} meghívott a csapatába: ${team_name}`,
+  team_message: ({ nickname, team_name }) =>
+    `${nickname} írt a csapatnak: ${team_name}`,
+  challenge: {
+    invited: () => "Egy barátod kihívott.",
+    accepted: () => "Elfogadták a kihívásodat.",
+    declined: () => "Elutasították a kihívásodat.",
+    expired: () => "A kihívásodra nem jött időben válasz.",
+    won: ({ xp }) => `Nyertél! +${xp ?? 0} XP`,
+    lost: () => "Az ellenfeled nyert.",
+    draw: () => "Döntetlen lett.",
+    other: () => "Változás történt a kihívásodban.",
+  },
+};
+
+const en: Texts = {
+  titles: {
+    message: "New message",
+    friend_request: "Friend request",
+    challenge: "Challenge",
+    team_invitation: "Team invitation",
+    team_message: "Team chat",
+  },
+  message: ({ nickname }) => `${nickname} sent you a message.`,
+  friend_request: ({ nickname }) => `${nickname} sent you a friend request.`,
+  team_invitation: ({ nickname, team_name }) =>
+    `${nickname} invited you to their team: ${team_name}`,
+  team_message: ({ nickname, team_name }) =>
+    `${nickname} wrote to the team: ${team_name}`,
+  challenge: {
+    invited: () => "A friend challenged you.",
+    accepted: () => "Your challenge was accepted.",
+    declined: () => "Your challenge was declined.",
+    expired: () => "Your challenge was not answered in time.",
+    won: ({ xp }) => `You won! +${xp ?? 0} XP`,
+    lost: () => "Your opponent won.",
+    draw: () => "It ended in a draw.",
+    other: () => "There is news about your challenge.",
+  },
+};
+
+/** The languages of the app. Any other one gets English. */
+const TEXTS: Record<string, Texts> = { hu, en };
+
+function pathOf(push: Push): string {
+  switch (push.kind) {
+    case "message":
+      return `/chat/${push.id}`;
+    case "friend_request":
+      return "/friends";
+    case "challenge":
+      return push.id ? `/challenges/${push.id}` : "/challenges";
+    case "team_invitation":
+      return "/team";
+    case "team_message":
+      return "/team/chat";
+  }
+}
+
+export function notificationOf(push: Push, locale: string): Notification {
+  const texts = TEXTS[locale] ?? en;
+  const path = pathOf(push);
+  return {
+    title: texts.titles[push.kind],
+    body: push.kind === "challenge"
+      ? (texts.challenge[push.code ?? ""] ?? texts.challenge.other)(push)
+      : texts[push.kind](push),
+    path,
+    tag: path,
+  };
+}

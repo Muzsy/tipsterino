@@ -2157,6 +2157,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feed_reaction_error => 'The reaction could not be sent.';
 
   @override
+  String get settings_push => 'Notifications while the page is closed';
+
+  @override
+  String get settings_push_info => 'About messages, friend requests, challenges and your team. Only on this device, switch it off at any time.';
+
+  @override
+  String get settings_push_install => 'On an iPhone, first add the page to your home screen. Opened from there, you can switch it on.';
+
+  @override
+  String get settings_push_blocked => 'You have blocked the notifications of this page in your browser. Allow them there, then reload the page.';
+
+  @override
   String get settings_tips_shared => 'Friends see my tips';
 
   @override

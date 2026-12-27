@@ -17,6 +17,7 @@ import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 
 import '../state/news_provider.dart';
+import '../state/push_provider.dart';
 
 /// Shows a short notice above any screen when a message, a friend request,
 /// an invitation into a team or news of a challenge or of the team arrives. What
@@ -35,6 +36,7 @@ class NoticeHost extends ConsumerStatefulWidget {
 
 class _NoticeHostState extends ConsumerState<NoticeHost> {
   late final AppLifecycleListener _lifecycle;
+  late final StreamSubscription<String> _openedPaths;
   Timer? _timer;
   _Notice? _notice;
 
@@ -57,11 +59,18 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
         ..invalidate(unreadTeamMessagesProvider)
         ..invalidate(teamInvitationsProvider),
     );
+    // Taps on the notifications of the browser.
+    _openedPaths = ref.read(pushBrowserProvider).openedPaths.listen((path) {
+      if (widget.router.state.uri.path == path) return;
+      _close();
+      widget.router.push(path);
+    });
   }
 
   @override
   void dispose() {
     _lifecycle.dispose();
+    _openedPaths.cancel();
     _timer?.cancel();
     super.dispose();
   }
@@ -210,6 +219,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
     _listen(unreadEventsProvider, _onEvents);
     _listen(unreadTeamMessagesProvider, _onTeamMessages);
     _listen(teamInvitationsProvider, _onTeamInvitations);
+    ref.listen(pushProvider, (_, _) {});
 
     final notice = _notice;
     return Stack(

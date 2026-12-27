@@ -44,7 +44,9 @@ jobs:
           sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev lld
 
       - name: Prepare Edge Function settings (sample matches)
-        run: cp supabase/functions/.env.example supabase/functions/.env
+        run: |
+          cp supabase/functions/.env.example supabase/functions/.env
+          ./scripts/push_keys.sh supabase/functions/.env
 
       - name: Start Supabase local stack
         run: supabase start
@@ -240,6 +242,9 @@ jobs:
 
       - name: Follow tickets from submission to payout (sample results)
         run: ./scripts/check_settlement.sh
+
+      - name: Follow a notification to a pretended browser
+        run: ./scripts/check_push.sh
 
       - name: Show Edge Function log
         if: failure()

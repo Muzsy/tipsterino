@@ -64,6 +64,7 @@ Az éles példánynál: `tipsterino.hu`, `www.tipsterino.hu`, `api.tipsterino.hu
 ./scripts/vps_release.sh teszt --previous-web   # vissza az előző weboldalra
 ```
 - Csak a `main` ágon lévő, commitolt változat adható ki. Az `eles` kiadás mindig friss mentéssel indul.
+- Az első kiadás létrehozza a böngészős értesítések kulcsait az `.env.functions` fájlban (`docs/core_logic/push.md`), kézi beállítás nem kell. Utána mentsd el újra a fájlt a jelszókezelőbe: új kulccsal mindenkinek újra be kellene kapcsolnia az értesítést.
 - Minden migráció egy tranzakció: a hibás nem hagy nyomot, és megállítja a kiadást. Kiadott migrációt visszavonni csak új migrációval vagy mentésből lehet.
 - Ha a `docker-compose.tipsterino.yml`, a `tipsterino.Caddyfile` vagy egy levél szövege változott, a kiadás a saját Caddyt és a belépést újraindítja, ez néhány másodperc kiesés. A közös Caddyhez nem nyúl.
 - Az `eles` weboldalhoz a `site/operator.json` is kell (`docs/setup/website.md`).

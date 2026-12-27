@@ -2114,6 +2114,18 @@ class AppLocalizationsHu extends AppLocalizations {
   String get feed_reaction_error => 'A reakciót nem sikerült elküldeni.';
 
   @override
+  String get settings_push => 'Értesítés bezárt oldalnál is';
+
+  @override
+  String get settings_push_info => 'Üzenetről, barátkérésről, kihívásról és a csapatodról. Csak ezen az eszközön, bármikor kikapcsolhatod.';
+
+  @override
+  String get settings_push_install => 'iPhone-on előbb tedd ki az oldalt a kezdőképernyőre, onnan megnyitva tudod bekapcsolni.';
+
+  @override
+  String get settings_push_blocked => 'A böngésződben letiltottad az oldal értesítéseit. Engedélyezd őket ott, majd töltsd újra az oldalt.';
+
+  @override
   String get settings_tips_shared => 'A barátaim látják a tippjeimet';
 
   @override

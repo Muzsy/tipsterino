@@ -1,0 +1,83 @@
+import { assertEquals } from "@std/assert";
+
+import { notificationOf, type Push } from "./notification.ts";
+import { sendPushes } from "./send.ts";
+
+function push(values: Partial<Push>): Push {
+  return {
+    kind: "message",
+    id: "u1",
+    code: null,
+    xp: null,
+    nickname: "Zsófi",
+    team_name: null,
+    subscriptions: [],
+    ...values,
+  };
+}
+
+function browser(name: string, locale = "hu") {
+  return {
+    endpoint: `https://push.example.com/${name}`,
+    p256dh: "",
+    auth: "",
+    locale,
+  };
+}
+
+Deno.test("tells what happened in the language of the browser", () => {
+  assertEquals(notificationOf(push({}), "hu"), {
+    title: "Új üzenet",
+    body: "Zsófi üzenetet küldött.",
+    path: "/chat/u1",
+    tag: "/chat/u1",
+  });
+  assertEquals(
+    notificationOf(push({}), "de").body,
+    "Zsófi sent you a message.",
+  );
+  const won = push({ kind: "challenge", id: "c1", code: "won", xp: 30 });
+  assertEquals(notificationOf(won, "hu").body, "Nyertél! +30 XP");
+  assertEquals(notificationOf(won, "hu").path, "/challenges/c1");
+  const unknown = push({ kind: "challenge", id: "c1", code: "new_code" });
+  assertEquals(
+    notificationOf(unknown, "en").body,
+    "There is news about your challenge.",
+  );
+  const team = push({ kind: "team_message", team_name: "Sasok" });
+  assertEquals(notificationOf(team, "hu").body, "Zsófi írt a csapatnak: Sasok");
+});
+
+Deno.test("sends to every browser and forgets the dead ones", async () => {
+  const batches = [
+    [
+      push({
+        subscriptions: [browser("ok"), browser("gone"), browser("error")],
+      }),
+    ],
+    [push({ kind: "friend_request", subscriptions: [browser("ok", "en")] })],
+  ];
+  const sent: string[] = [];
+  let dead: string[] = [];
+  const result = await sendPushes({
+    claim: () => Promise.resolve(batches.shift() ?? []),
+    deleteDead: (endpoints) => {
+      dead = endpoints;
+      return Promise.resolve();
+    },
+  }, {
+    push: ({ endpoint }, text, { topic }) => {
+      assertEquals(topic.length, 32);
+      if (endpoint.endsWith("error")) throw new Error("no answer");
+      if (endpoint.endsWith("gone")) return Promise.resolve("gone");
+      sent.push(JSON.parse(text).body);
+      return Promise.resolve("sent");
+    },
+  });
+  assertEquals(result, { sent: 2, gone: 1, failed: 1 });
+  assertEquals(sent, [
+    "Zsófi üzenetet küldött.",
+    "Zsófi sent you a friend request.",
+  ]);
+  assertEquals(dead, ["https://push.example.com/gone"]);
+});

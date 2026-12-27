@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Releases the checked-out commit to one copy on the server, in this order:
-# database, services, Edge Function, website. Runs on the developer's machine.
+# database, services, Edge Functions, website. Runs on the developer's machine.
 # Usage: ./scripts/vps_release.sh teszt|eles
 #        ./scripts/vps_release.sh teszt|eles --previous-web   # undo the website
 # Setup: docs/setup/vps_supabase.md
@@ -109,20 +109,30 @@ docker compose restart web auth
 SH
 fi
 
-echo "== Edge Function"
-rsync -rt --delete --chmod=D755,F644 --exclude '*_test.ts' \
-  supabase/functions/sync-fixtures/ "$HOST:$DIR/volumes/functions/sync-fixtures/"
+echo "== Edge Functions"
+for name in sync-fixtures send-push; do
+  rsync -rt --delete --chmod=D755,F644 --exclude '*_test.ts' \
+    "supabase/functions/$name/" "$HOST:$DIR/volumes/functions/$name/"
+done
+# Only the first time: with new keys every browser would have to subscribe again.
+SITE_DOMAIN="$(remote <<< "sed -n 's/^SITE_DOMAIN=//p' .env")"
+[[ -n "$SITE_DOMAIN" ]] || fail "SITE_DOMAIN is missing from .env"
+remote .env.functions "https://$SITE_DOMAIN" < scripts/push_keys.sh
 remote <<'SH'
 # Only "up" picks up a changed .env.functions, and only the restart new code.
 docker compose up -d --wait functions </dev/null
 docker compose restart functions
-# The database starts the function on a schedule and needs its address and secret.
-secret="$(sed -n 's/^FIXTURES_SYNC_SECRET=//p' .env.functions)"
+# The database starts the functions and needs their addresses and secrets.
+value() { sed -n "s/^$1=//p" .env.functions; }
 docker compose exec -T db psql -U postgres -d postgres -v ON_ERROR_STOP=1 -qAt >/dev/null <<SQL
 begin;
-delete from vault.secrets where name in ('fixtures_sync_url', 'fixtures_sync_secret');
+delete from vault.secrets where name in
+  ('fixtures_sync_url', 'fixtures_sync_secret', 'send_push_url', 'send_push_secret', 'push_public_key');
 select vault.create_secret('http://api-gw:8000/functions/v1/sync-fixtures', 'fixtures_sync_url') is not null;
-select vault.create_secret('$secret', 'fixtures_sync_secret') is not null;
+select vault.create_secret('$(value FIXTURES_SYNC_SECRET)', 'fixtures_sync_secret') is not null;
+select vault.create_secret('http://api-gw:8000/functions/v1/send-push', 'send_push_url') is not null;
+select vault.create_secret('$(value SEND_PUSH_SECRET)', 'send_push_secret') is not null;
+select vault.create_secret('$(value PUSH_PUBLIC_KEY)', 'push_public_key') is not null;
 commit;
 SQL
 SH

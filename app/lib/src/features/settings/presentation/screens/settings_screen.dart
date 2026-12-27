@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,11 +7,13 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/config/app_links.dart';
+import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/core/settings/display_settings.dart';
 import 'package:tipsterino/src/features/admin/domain/staff_status.dart';
 import 'package:tipsterino/src/features/admin/presentation/state/admin_providers.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/match_feed/presentation/state/match_feed_providers.dart';
+import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/shared/theme/app_look.dart';
 import 'package:tipsterino/src/shared/theme/look_labels.dart';
@@ -26,6 +29,7 @@ class SettingsScreen extends ConsumerWidget {
     final messenger = context
         .findRootAncestorStateOfType<ScaffoldMessengerState>()!;
     final message = AppLocalizations.of(context)!.logoutLabel;
+    await ref.read(pushProvider.notifier).forgetBrowser();
     await ref.read(authNotifierProvider.notifier).signOut();
     messenger
       ..clearSnackBars()
@@ -83,6 +87,7 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: displayNotifier.setThemeMode,
           ),
           if (ref.watch(isInMobileBrowserProvider)) const InstallTile(),
+          if (canUseAccount) const _PushSwitch(),
           const Divider(),
           if (isSignedIn)
             if (ref.watch(staffStatusProvider).valueOrNull case StaffStatus(
@@ -235,6 +240,41 @@ class _TipsSharedSwitch extends ConsumerWidget {
         if (!context.mounted) return;
         final _ = await ref.refresh(tipsSharedProvider.future);
       },
+    );
+  }
+}
+
+/// Notifications while the website is closed.
+class _PushSwitch extends ConsumerWidget {
+  const _PushSwitch();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
+    final status = ref.watch(pushProvider).valueOrNull;
+    if (status == null || status == PushStatus.unavailable) {
+      // An iPhone can do it only on a page opened from the home screen.
+      final canInstall =
+          defaultTargetPlatform == TargetPlatform.iOS &&
+          ref.watch(isInMobileBrowserProvider) &&
+          ref.watch(appSettingsProvider).valueOrNull?['push_enabled'] == 1;
+      if (!canInstall) return const SizedBox.shrink();
+      return ListTile(
+        leading: const Icon(Icons.notifications_active_outlined),
+        title: Text(loc.settings_push),
+        subtitle: Text(loc.settings_push_install),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => showInstallSteps(context),
+      );
+    }
+    final isBlocked = status == PushStatus.blocked;
+    final notifier = ref.read(pushProvider.notifier);
+    return _SavedSwitch(
+      icon: Icons.notifications_active_outlined,
+      title: loc.settings_push,
+      info: isBlocked ? loc.settings_push_blocked : loc.settings_push_info,
+      value: isBlocked ? null : status == PushStatus.on,
+      save: (isOn) => isOn ? notifier.turnOn() : notifier.turnOff(),
     );
   }
 }
