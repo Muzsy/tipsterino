@@ -45,10 +45,6 @@ class MatchCard extends ConsumerWidget {
 
     return MatchFrame(
       linkedFixtureId: hasLink ? match.id : null,
-      // The page has the league in its title, but would not say the day.
-      leagueName: hasLink
-          ? match.leagueName
-          : loc.fullDay(match.kickoffAt.toLocal()),
       status: switch (availability) {
         MatchAvailability.closed => loc.matches_betting_closed,
         MatchAvailability.staleOdds => loc.matches_odds_stale,
@@ -57,6 +53,9 @@ class MatchCard extends ConsumerWidget {
       homeTeam: match.homeTeam,
       awayTeam: match.awayTeam,
       center: loc.time(match.kickoffAt),
+      // The list has a title for each day.
+      centerNote: hasLink ? null : loc.day(match.kickoffAt.toLocal()),
+      isLarge: !hasLink,
       child: odds == null
           ? Text(loc.matches_no_odds, style: muted)
           : Column(
@@ -76,10 +75,12 @@ class MatchCard extends ConsumerWidget {
                         )
                       : null,
                 ),
-                Text(
-                  loc.matches_odds_updated(loc.dateTime(odds.updatedAt)),
-                  style: muted,
-                ),
+                if (!hasLink)
+                  Text(
+                    loc.matches_odds_updated(loc.dateTime(odds.updatedAt)),
+                    textAlign: TextAlign.center,
+                    style: muted,
+                  ),
               ],
             ),
     );

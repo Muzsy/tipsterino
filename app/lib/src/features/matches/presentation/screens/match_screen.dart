@@ -94,7 +94,8 @@ class _Top extends ConsumerWidget {
       if (phase == MatchPhase.finishedLate) loc.match_regular_time,
     ];
     return MatchFrame(
-      leagueName: loc.dateTime(match.kickoffAt),
+      isLarge: true,
+      caption: loc.dateTime(match.kickoffAt),
       status: switch (phase) {
         MatchPhase.scheduled => null,
         MatchPhase.finished ||

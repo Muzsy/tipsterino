@@ -136,8 +136,9 @@ class _NewChallengeScreenState extends ConsumerState<NewChallengeScreen> {
                 for (final match in matches)
                   MatchFrame(
                     key: ValueKey(match.id),
-                    leagueName: match.leagueName,
-                    status: loc.dateTime(match.kickoffAt),
+                    caption: match.leagueName,
+                    center: loc.time(match.kickoffAt),
+                    centerNote: loc.day(match.kickoffAt.toLocal()),
                     homeTeam: match.homeTeam,
                     awayTeam: match.awayTeam,
                     child: OutcomeButtons(

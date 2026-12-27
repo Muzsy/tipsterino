@@ -4,36 +4,48 @@ import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/theme/team_colors.dart';
 import 'package:tipsterino/src/shared/widgets/look_picture.dart';
 
 import '../state/league_table_providers.dart';
 
-/// Card of a match: league, the two teams, and [child] below them.
+/// Card of a match: the two teams on the colours of their clubs, and [child]
+/// below them.
 class MatchFrame extends ConsumerWidget {
   const MatchFrame({
     super.key,
-    required this.leagueName,
     required this.homeTeam,
     required this.awayTeam,
+    required this.center,
     required this.child,
+    this.centerNote,
+    this.caption,
     this.status,
-    this.center,
     this.linkedFixtureId,
+    this.isLarge = false,
   });
 
-  final String leagueName;
   final String homeTeam;
   final String awayTeam;
-  final Widget child;
-
-  /// Small text beside the league.
-  final String? status;
 
   /// Kickoff or score between the teams.
-  final String? center;
+  final String center;
+
+  /// Small text under [center], such as the day.
+  final String? centerNote;
+  final Widget child;
+
+  /// Small text above [child], such as the league.
+  final String? caption;
+
+  /// Small text at the end of the same line.
+  final String? status;
 
   /// A tap opens the page of this match, once the server has match pages.
   final int? linkedFixtureId;
+
+  /// For the top of a page.
+  final bool isLarge;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -41,54 +53,70 @@ class MatchFrame extends ConsumerWidget {
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
+    final nameStyle = theme.textTheme.titleMedium?.copyWith(fontSize: 18);
+    final caption = this.caption;
     final status = this.status;
-    final center = this.center;
     final linkedFixtureId = this.linkedFixtureId;
     final hasLink =
         linkedFixtureId != null && ref.watch(matchDataEnabledProvider);
-    final content = Padding(
-      padding: const EdgeInsets.all(12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _ColourBand(
+          homeTeam: homeTeam,
+          awayTeam: awayTeam,
+          center: center,
+          centerNote: centerNote,
+          isLarge: isLarge,
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 6, 12, 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 8,
             children: [
-              Expanded(
-                child: Text(
-                  leagueName,
-                  style: muted,
-                  overflow: TextOverflow.ellipsis,
-                ),
+              Row(
+                spacing: 8,
+                children: [
+                  Expanded(child: _TeamName(homeTeam, style: nameStyle)),
+                  if (hasLink)
+                    Icon(
+                      Icons.chevron_right,
+                      size: 20,
+                      color: theme.colorScheme.onSurfaceVariant,
+                      semanticLabel: AppLocalizations.of(context)!.match_open,
+                    ),
+                  Expanded(
+                    child: _TeamName(
+                      awayTeam,
+                      style: nameStyle,
+                      textAlign: TextAlign.end,
+                    ),
+                  ),
+                ],
               ),
-              if (status != null) Text(status, style: muted),
-              if (hasLink)
-                Icon(
-                  Icons.chevron_right,
-                  size: 20,
-                  color: theme.colorScheme.onSurfaceVariant,
-                  semanticLabel: AppLocalizations.of(context)!.match_open,
+              if (caption != null || status != null)
+                Row(
+                  spacing: 8,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        caption ?? '',
+                        style: muted,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    if (status != null) Text(status, style: muted),
+                  ],
                 ),
+              child,
             ],
           ),
-          const SizedBox(height: 8),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 8,
-            children: [
-              Expanded(child: _Team(homeTeam)),
-              if (center != null)
-                Text(center, style: theme.textTheme.titleLarge),
-              Expanded(child: _Team(awayTeam)),
-            ],
-          ),
-          const SizedBox(height: 12),
-          child,
-        ],
-      ),
+        ),
+      ],
     );
     return Card(
-      clipBehavior: hasLink ? Clip.antiAlias : null,
+      clipBehavior: Clip.antiAlias,
       child: hasLink
           ? InkWell(
               onTap: () => openMatch(context, linkedFixtureId),
@@ -102,23 +130,120 @@ class MatchFrame extends ConsumerWidget {
 void openMatch(BuildContext context, int fixtureId) =>
     context.pushNamed('match', pathParameters: {'fixtureId': '$fixtureId'});
 
-class _Team extends StatelessWidget {
-  const _Team(this.name);
+class _TeamName extends StatelessWidget {
+  const _TeamName(this.name, {required this.style, this.textAlign});
 
   final String name;
+  final TextStyle? style;
+  final TextAlign? textAlign;
 
   @override
-  Widget build(BuildContext context) => Column(
-    spacing: 6,
-    children: [
-      TeamPicture(name, height: AppSkin.of(context).style.teamHeight),
-      Text(
-        name,
-        textAlign: TextAlign.center,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 18),
-      ),
-    ],
+  Widget build(BuildContext context) => Text(
+    name,
+    textAlign: textAlign,
+    maxLines: 2,
+    overflow: TextOverflow.ellipsis,
+    style: style,
   );
+}
+
+/// The pictures of the teams, each on the colour of its club, with the kickoff
+/// or the score between them.
+class _ColourBand extends StatelessWidget {
+  const _ColourBand({
+    required this.homeTeam,
+    required this.awayTeam,
+    required this.center,
+    required this.centerNote,
+    required this.isLarge,
+  });
+
+  final String homeTeam;
+  final String awayTeam;
+  final String center;
+  final String? centerNote;
+  final bool isLarge;
+
+  @override
+  Widget build(BuildContext context) {
+    final skin = AppSkin.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final centerNote = this.centerNote;
+    final card = skin.palette.card;
+    final pictureHeight = skin.style.teamHeight * (isLarge ? 1.15 : 0.86);
+    return CustomPaint(
+      painter: _BandPainter(
+        home: TeamColors.of(homeTeam).fieldOn(card),
+        away: TeamColors.of(awayTeam).fieldOn(card),
+      ),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: isLarge ? 84 : 64),
+        child: Row(
+          children: [
+            Expanded(
+              flex: 35,
+              child: Center(
+                child: TeamPicture(homeTeam, height: pictureHeight),
+              ),
+            ),
+            Expanded(
+              flex: 30,
+              // Large system text and "12:30 PM" must not leave the middle.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Column(
+                  children: [
+                    Text(center, style: textTheme.titleLarge),
+                    if (centerNote != null)
+                      Text(centerNote, style: textTheme.bodySmall),
+                  ],
+                ),
+              ),
+            ),
+            Expanded(
+              flex: 35,
+              child: Center(
+                child: TeamPicture(awayTeam, height: pictureHeight),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Two slanted fields; the middle stays the colour of the card.
+class _BandPainter extends CustomPainter {
+  const _BandPainter({required this.home, required this.away});
+
+  final Color home;
+  final Color away;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Size(:width, :height) = size;
+    canvas
+      ..drawPath(
+        Path()
+          ..lineTo(width * 0.39, 0)
+          ..lineTo(width * 0.31, height)
+          ..lineTo(0, height)
+          ..close(),
+        Paint()..color = home,
+      )
+      ..drawPath(
+        Path()
+          ..moveTo(width, 0)
+          ..lineTo(width * 0.69, 0)
+          ..lineTo(width * 0.61, height)
+          ..lineTo(width, height)
+          ..close(),
+        Paint()..color = away,
+      );
+  }
+
+  @override
+  bool shouldRepaint(_BandPainter oldDelegate) =>
+      home != oldDelegate.home || away != oldDelegate.away;
 }

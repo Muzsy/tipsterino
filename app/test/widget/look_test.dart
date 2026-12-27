@@ -175,6 +175,27 @@ void main() {
     }
   });
 
+  test('the colour behind a club differs from the card', () {
+    final clubs = [
+      'Tottenham', // white and navy
+      'Leeds', // white and blue
+      'Newcastle', // black and white
+      'Manchester City',
+      'No such club',
+    ];
+    for (final look in AppLook.values) {
+      for (final palette in [look.style.light, look.style.dark]) {
+        for (final club in clubs) {
+          expect(
+            _contrast(TeamColors.of(club).fieldOn(palette.card), palette.card),
+            greaterThan(1.2),
+            reason: '$club, ${look.name} ${palette.brightness.name}',
+          );
+        }
+      }
+    }
+  });
+
   test('clubs are found by the name the match source gives', () {
     expect(TeamColors.of('Ferencvarosi TC').pattern, TeamPattern.hoops);
     expect(TeamColors.of('Győri ETO FC'), same(TeamColors.of('Gyor')));
