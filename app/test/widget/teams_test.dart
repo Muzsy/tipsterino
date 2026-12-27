@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +12,7 @@ import 'package:tipsterino/l10n/app_localizations_en.dart';
 import 'package:tipsterino/src/app/app.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
+import 'package:tipsterino/src/core/settings/display_settings.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
@@ -16,6 +21,8 @@ import 'package:tipsterino/src/features/invites/domain/invite.dart';
 import 'package:tipsterino/src/features/invites/presentation/state/invites_providers.dart';
 import 'package:tipsterino/src/features/teams/presentation/screens/team_screen.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
+import 'package:tipsterino/src/shared/theme/app_look.dart';
+import 'package:tipsterino/src/shared/widgets/hero_box.dart';
 
 import '../support/fake_challenges_repository.dart';
 import '../support/fake_invites_repository.dart';
@@ -476,6 +483,60 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Bence'), findsOneWidget);
     expect(find.text(loc.notice_team_message), findsNothing);
+  });
+
+  testWidgets('no look breaks the name of a team inside a word', (
+    tester,
+  ) async {
+    // The real letters: how wide a name is depends on them.
+    await tester.runAsync(() async {
+      final fonts = jsonDecode(
+        await rootBundle.loadString('FontManifest.json'),
+      );
+      for (final font in fonts as List) {
+        final loader = FontLoader(font['family'] as String);
+        for (final file in font['fonts'] as List) {
+          loader.addFont(rootBundle.load(file['asset'] as String));
+        }
+        await loader.load();
+      }
+    });
+    for (final (mine, theirs) in [
+      ('Próba Baglyok', 'Megszűnt csapat'),
+      ('Káposztásmegyeriek FC', 'Az esélyesek'),
+    ]) {
+      repository
+        ..team = testTeam(name: mine)
+        ..match = testTeamMatch(result: 'won', opponentName: theirs);
+      await open(tester, '/team', now: _afterKickoff);
+      // A small phone.
+      tester.view.physicalSize = const Size(1080, 6000);
+      final settings = ProviderScope.containerOf(
+        tester.element(find.byType(HeroBox)),
+      ).read(displaySettingsProvider.notifier);
+      for (final look in AppLook.values) {
+        await settings.setLook(look);
+        await tester.pumpAndSettle();
+        for (final name in [mine, theirs]) {
+          final text = tester.renderObject<RenderParagraph>(
+            find.descendant(
+              of: find.byType(HeroBox),
+              matching: find.text(name, findRichText: true),
+            ),
+          );
+          for (final word in RegExp(r'\S+').allMatches(name)) {
+            final boxes = text.getBoxesForSelection(
+              TextSelection(baseOffset: word.start, extentOffset: word.end),
+            );
+            expect(
+              {for (final box in boxes) box.top.round()},
+              hasLength(1),
+              reason: '${word[0]} in ${look.name}',
+            );
+          }
+        }
+      }
+    }
   });
 
   testWidgets('without a team there is no chat', (tester) async {
