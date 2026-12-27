@@ -4618,6 +4618,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{code, select, won{You beat the machine! +{xp} XP} lost{The machine won this time.} draw{It was a draw.} other{The round is over.}}'**
   String event_machine_body(String code, String xp);
+
+  /// No description provided for @match_questions_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Match questions'**
+  String get match_questions_title;
+
+  /// No description provided for @match_questions_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer is saved at once. It only counts if you tip on the matches too.'**
+  String get match_questions_hint;
+
+  /// No description provided for @match_questions_points.
+  ///
+  /// In en, this message translates to:
+  /// **'A right answer is worth {points} points.'**
+  String match_questions_points(String points);
+
+  /// No description provided for @match_questions_right.
+  ///
+  /// In en, this message translates to:
+  /// **'You got it right! +{points} points'**
+  String match_questions_right(String points);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

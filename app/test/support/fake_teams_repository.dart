@@ -71,6 +71,7 @@ TeamMatch testTeamMatch({
   String opponentKind = 'team',
   String? opponentName = 'Iroda FC',
   List<Map<String, dynamic>>? matches,
+  List<Map<String, dynamic>>? questions,
 }) => TeamMatch.fromMap({
   'round_id': 'round',
   'week': '2030-01-07',
@@ -84,6 +85,7 @@ TeamMatch testTeamMatch({
   'can_tip': canTip,
   'win_xp': 30,
   'min_tippers': 3,
+  'questions': ?questions,
   'players': [
     {
       ..._user('Me'),

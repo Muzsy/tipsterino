@@ -1,0 +1,45 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/match_questions.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      Tegyél fel kérdéseket a kihívás és a csapatmeccs meccseiről, kapcsoló mögött.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/features/challenges/domain/challenge.dart"
+      - "app/lib/src/features/challenges/presentation/screens/challenge_screen.dart"
+      - "app/lib/src/features/daily_question/domain/daily_question.dart"
+      - "app/lib/src/features/daily_question/presentation/widgets/answer_buttons.dart"
+      - "app/lib/src/features/daily_question/presentation/widgets/daily_question_block.dart"
+      - "app/lib/src/features/match_questions/data/match_questions_repository.dart"
+      - "app/lib/src/features/match_questions/domain/match_question.dart"
+      - "app/lib/src/features/match_questions/presentation/state/match_questions_providers.dart"
+      - "app/lib/src/features/match_questions/presentation/widgets/match_questions_section.dart"
+      - "app/lib/src/features/teams/domain/team_match.dart"
+      - "app/lib/src/features/teams/presentation/screens/team_tips_screen.dart"
+      - "app/test/support/fake_challenges_repository.dart"
+      - "app/test/support/fake_match_questions_repository.dart"
+      - "app/test/support/fake_teams_repository.dart"
+      - "app/test/widget/challenges_test.dart"
+      - "app/test/widget/teams_test.dart"
+      - "docs/core_logic/challenges.md"
+      - "docs/core_logic/match_questions.md"
+      - "docs/core_logic/teams.md"
+      - "supabase/migrations/20261227180000_match_questions.sql"
+      - "supabase/sql_checks/match_questions_checks.sql"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/match_questions.md
+    outputs:
+      - "codex/codex_checklist/game/match_questions.md"
+      - "codex/reports/game/match_questions.md"
+      - "codex/reports/game/match_questions.verify.log"

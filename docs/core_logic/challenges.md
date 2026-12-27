@@ -1,6 +1,6 @@
 # Baráti kihívás
 
-Két barát ugyanarra a 3–5 meccsre tippel. Minden találat a tipp oddsát éri pontban, a több pont nyer. TippCoin-tét nincs, a győztes XP-t kap.
+Két barát ugyanarra a 3–5 meccsre tippel. Minden találat a tipp oddsát éri pontban, a több pont nyer. TippCoin-tét nincs, a győztes XP-t kap. Meccskérdések is adhatnak pontot: `docs/core_logic/match_questions.md`.
 
 ## Menete
 | Állapot | Jelentés |

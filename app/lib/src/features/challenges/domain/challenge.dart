@@ -1,5 +1,6 @@
 import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
+import 'package:tipsterino/src/features/match_questions/domain/match_question.dart';
 
 /// The names are what the server sends.
 enum ChallengeStatus {
@@ -32,6 +33,7 @@ class Challenge {
     required this.theirPoints,
     required this.record,
     required this.matches,
+    required this.questions,
   });
 
   factory Challenge.fromMap(Map<String, dynamic> map) {
@@ -58,6 +60,7 @@ class Challenge {
         for (final match in map['matches'] as List<dynamic>)
           ChallengeMatch.fromMap(match as Map<String, dynamic>),
       ],
+      questions: MatchQuestion.listFrom(map['questions'] as List<dynamic>?),
     );
   }
 
@@ -77,6 +80,7 @@ class Challenge {
   /// Finished challenges of the two users against each other.
   final ({int won, int draw, int lost}) record;
   final List<ChallengeMatch> matches;
+  final List<MatchQuestion> questions;
 
   bool canTipAt(DateTime now) =>
       (status == ChallengeStatus.invited ||

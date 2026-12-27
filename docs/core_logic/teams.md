@@ -43,6 +43,7 @@ A csapatok alapból rejtve vannak. Bekapcsolás a kezelőfelületen: `app_settin
 - **Később alapított vagy visszatérő csapat** pár nélkül játszik, ha a tippelés még nyitva van.
 - **Csapatváltás:** aki az indulás óta más csapatban is volt, a következő fordulótól tippelhet. A leadott tipp a régi csapaté marad.
 - **Lezárás:** ha minden meccs eldőlt, a halasztás szabálya a szelvényével azonos. Törölt meccs senkinek nem ad pontot. Ha egyik oldalon sem tippelt senki, a meccs törlődik.
+- **Meccskérdések:** a tippek mellett pontot adhatnak, lásd `docs/core_logic/match_questions.md`.
 - **Jutalom:** a győztes csapat tippelői XP-t kapnak (`team_win_xp`). TippCoin nem mozog.
 
 ## Csapatchat

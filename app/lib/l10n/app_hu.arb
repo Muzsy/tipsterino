@@ -935,5 +935,11 @@
   "machine_record": "A gép ellen: {won} győzelem, {draw} döntetlen, {lost} vereség",
   "@machine_record": {"placeholders": {"won": {"type": "int"}, "draw": {"type": "int"}, "lost": {"type": "int"}}},
   "event_machine_body": "{code, select, won{Legyőzted a gépet! +{xp} XP} lost{Most a gép nyert.} draw{Döntetlen lett.} other{Véget ért a forduló.}}",
-  "@event_machine_body": {"placeholders": {"code": {"type": "String"}, "xp": {"type": "String"}}}
+  "@event_machine_body": {"placeholders": {"code": {"type": "String"}, "xp": {"type": "String"}}},
+  "match_questions_title": "Meccskérdések",
+  "match_questions_hint": "A válaszod rögtön elmentjük. Csak akkor számít, ha a meccsekre is tippelsz.",
+  "match_questions_points": "A helyes válasz {points} pontot ér.",
+  "@match_questions_points": {"placeholders": {"points": {"type": "String"}}},
+  "match_questions_right": "Eltaláltad! +{points} pont",
+  "@match_questions_right": {"placeholders": {"points": {"type": "String"}}}
 }

@@ -9,6 +9,7 @@ import 'package:tipsterino/src/features/bets/presentation/widgets/label_value_ro
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 import 'package:tipsterino/src/features/challenges/presentation/widgets/challenge_actions.dart';
+import 'package:tipsterino/src/features/match_questions/presentation/widgets/match_questions_section.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 
@@ -74,6 +75,13 @@ class _TeamTipsScreenState extends ConsumerState<TeamTipsScreen> {
                 const SizedBox(height: 8),
                 for (final fixture in match.fixtures)
                   _fixture(loc, match, fixture, now),
+                MatchQuestionsSection(
+                  questions: match.questions,
+                  matches: match.fixtures.map((fixture) => fixture.match),
+                  now: now,
+                  isOpen: match.canTipAt(now),
+                  onAnswered: () => ref.invalidate(teamMatchProvider),
+                ),
                 if (match.isOpenAt(now))
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),

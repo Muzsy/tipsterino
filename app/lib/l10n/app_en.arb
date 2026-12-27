@@ -936,5 +936,11 @@
   "machine_record": "Against the machine: {won} won, {draw} drawn, {lost} lost",
   "@machine_record": {"placeholders": {"won": {"type": "int"}, "draw": {"type": "int"}, "lost": {"type": "int"}}},
   "event_machine_body": "{code, select, won{You beat the machine! +{xp} XP} lost{The machine won this time.} draw{It was a draw.} other{The round is over.}}",
-  "@event_machine_body": {"placeholders": {"code": {"type": "String"}, "xp": {"type": "String"}}}
+  "@event_machine_body": {"placeholders": {"code": {"type": "String"}, "xp": {"type": "String"}}},
+  "match_questions_title": "Match questions",
+  "match_questions_hint": "Your answer is saved at once. It only counts if you tip on the matches too.",
+  "match_questions_points": "A right answer is worth {points} points.",
+  "@match_questions_points": {"placeholders": {"points": {"type": "String"}}},
+  "match_questions_right": "You got it right! +{points} points",
+  "@match_questions_right": {"placeholders": {"points": {"type": "String"}}}
 }

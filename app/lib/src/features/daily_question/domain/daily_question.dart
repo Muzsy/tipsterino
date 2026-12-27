@@ -12,6 +12,10 @@ enum QuestionKind {
   const QuestionKind(this.code);
 
   final String code;
+
+  /// Null for a kind that this version cannot ask yet.
+  static QuestionKind? tryParse(Object? code) =>
+      values.where((kind) => kind.code == code).firstOrNull;
 }
 
 /// The names are what the server sends.
@@ -45,9 +49,7 @@ class DailyQuestion {
 
   /// Null for a kind that this version cannot ask yet.
   static DailyQuestion? fromMap(Map<String, dynamic> map) {
-    final kind = QuestionKind.values
-        .where((kind) => kind.code == map['kind'])
-        .firstOrNull;
+    final kind = QuestionKind.tryParse(map['kind']);
     if (kind == null) return null;
     final answers = QuestionAnswer.values.asNameMap();
     return DailyQuestion(
