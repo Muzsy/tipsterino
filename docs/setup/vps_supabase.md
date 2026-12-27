@@ -45,7 +45,7 @@ cat /sys/fs/cgroup/tipsterino.slice/tipsterino-teszt.slice/memory.max   # 262144
 ```bash
 ./scripts/vps_release.sh teszt
 ```
-A próbaoldal felhasználóneve és jelszava a szerveren, a `.site-password` fájlban van.
+A próbaoldal felhasználóneve és jelszava a szerveren, a `.site-password` fájlban van. Egy böngészőben csak egyszer kell megadni: utána egy süti megjegyzi, amely minden megnyitáskor újabb egy évig érvényes. Erre az iPhone miatt van szükség, amely a kezdőképernyőről megnyitott oldal bezárásakor elfelejti a jelszót. Ha mindenkinek újra meg kell adnia (például jelszócsere után): `./site-access.sh --renew`, majd `docker compose restart web`.
 
 ### A közös Caddy
 A Caddy konténere legyen a `tipsterino_edge` hálózaton, a beállításában pedig ez kell:
