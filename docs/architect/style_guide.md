@@ -47,7 +47,7 @@ Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre
 ## Elrendezés
 
 * Közök: 4, 8, 12, 16, 24.
-* Keskeny ablakban alul, 840 képponttól oldalt van a menü. Belépés után minden oldalon látszik, a barátoknál, a csevegésnél és a kihívásoknál is.
+* Keskeny ablakban alul, 840 képponttól oldalt van a menü. Belépés után minden oldalon látszik, a barátoknál, a csevegésnél és a kihívásoknál is. Az alsó menü feliratai együtt kisebbek lesznek, ha a leghosszabb nem fér el egy sorban, ezért új nyelvben is rövid szót válassz.
 * A főoldal és a meccsek legfeljebb 1240 széles, és egymás mellé teszi a blokkokat. Minden más oldal legfeljebb 760, az űrlapok 480.
 * Gomb közvetlenül az után jön, amire vonatkozik, nem az ablak alján. A legkisebb koppintható méret 48.
 * Széles ablakban a címsor a háttér színét kapja (`PlainAppBar`), hogy ne maradjon félbevágott sáv.
