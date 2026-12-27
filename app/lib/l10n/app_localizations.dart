@@ -4546,6 +4546,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} (+{xp} XP)'**
   String event_badge_body(String name, int xp);
+
+  /// No description provided for @machine_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Beat the machine'**
+  String get machine_title;
+
+  /// No description provided for @machine_name.
+  ///
+  /// In en, this message translates to:
+  /// **'The machine'**
+  String get machine_name;
+
+  /// No description provided for @machine_versus.
+  ///
+  /// In en, this message translates to:
+  /// **'You and the machine'**
+  String get machine_versus;
+
+  /// No description provided for @machine_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No round this week yet. Check back after Tuesday!'**
+  String get machine_none;
+
+  /// No description provided for @machine_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the round.'**
+  String get machine_load_error;
+
+  /// No description provided for @machine_error_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'This round has closed, tips are no longer accepted.'**
+  String get machine_error_closed;
+
+  /// No description provided for @machine_rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Every hit is worth the odds of the tip. The machine tips from a forecast, and you see its tip only after kickoff. No TippCoins needed.'**
+  String get machine_rules;
+
+  /// No description provided for @machine_status_won_xp.
+  ///
+  /// In en, this message translates to:
+  /// **'You beat the machine! +{xp} XP'**
+  String machine_status_won_xp(int xp);
+
+  /// No description provided for @machine_status_lost.
+  ///
+  /// In en, this message translates to:
+  /// **'The machine won this time.'**
+  String get machine_status_lost;
+
+  /// No description provided for @machine_status_missed.
+  ///
+  /// In en, this message translates to:
+  /// **'You did not tip in this round.'**
+  String get machine_status_missed;
+
+  /// No description provided for @machine_record.
+  ///
+  /// In en, this message translates to:
+  /// **'Against the machine: {won} won, {draw} drawn, {lost} lost'**
+  String machine_record(int won, int draw, int lost);
+
+  /// No description provided for @event_machine_body.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, won{You beat the machine! +{xp} XP} lost{The machine won this time.} draw{It was a draw.} other{The round is over.}}'**
+  String event_machine_body(String code, String xp);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

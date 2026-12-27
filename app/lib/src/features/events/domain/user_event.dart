@@ -44,6 +44,9 @@ class UserEvent {
   /// About the user's team, now or then.
   bool get isTeam => type == 'team';
 
+  /// About a round against the machine.
+  bool get isMachine => type == 'machine';
+
   /// The title of the completed task, stored with the event in both languages.
   String? taskTitle(String languageCode) {
     if (type != 'task_completed') return null;

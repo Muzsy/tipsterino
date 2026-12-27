@@ -240,6 +240,25 @@ void main() {
     expect(find.text('First hit (+20 XP)'), findsOneWidget);
   });
 
+  testWidgets('a round against the machine is readable', (tester) async {
+    final repo = FakeUserEventsRepository([
+      UserEvent(
+        id: 'machine-1',
+        type: 'machine',
+        code: 'won',
+        amount: 30,
+        payload: const {'round_id': 'round-1'},
+        createdAt: DateTime.now(),
+        readAt: null,
+      ),
+    ]);
+    await tester.pumpWidget(_buildTestScreen(repo));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Beat the machine'), findsOneWidget);
+    expect(find.text('You beat the machine! +30 XP'), findsOneWidget);
+  });
+
   testWidgets('challenge events are readable', (tester) async {
     UserEvent challenge(String code, [int? xp]) => UserEvent(
       id: code,

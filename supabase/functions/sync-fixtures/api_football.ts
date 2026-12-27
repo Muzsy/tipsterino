@@ -3,6 +3,7 @@
 import type {
   ApiAbsence,
   ApiFixtureDetails,
+  ApiPrediction,
   ApiScorer,
   ApiStandings,
   MatchDataSource,
@@ -106,6 +107,14 @@ export class ApiFootballSource implements FixtureSource, MatchDataSource {
   async absences(ids: number[]): Promise<ApiAbsence[]> {
     const body = await this.get("/injuries", { ids: ids.join("-") });
     return body.response as ApiAbsence[];
+  }
+
+  /** One match in a call: the API takes no more. */
+  async predictions(fixtureId: number): Promise<ApiPrediction[]> {
+    const body = await this.get("/predictions", {
+      fixture: String(fixtureId),
+    });
+    return body.response as ApiPrediction[];
   }
 
   async standings(leagueId: number, season: number): Promise<ApiStandings[]> {

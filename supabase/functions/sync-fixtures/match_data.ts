@@ -91,13 +91,32 @@ export interface ApiAbsence {
   fixture: { id: number };
 }
 
+export interface ApiPrediction {
+  predictions?: {
+    /** Such as "45%". */
+    percent?: {
+      home: string | null;
+      draw: string | null;
+      away: string | null;
+    };
+  };
+}
+
 export interface MatchDataSource {
   absences(ids: number[]): Promise<ApiAbsence[]>;
   detailedFixtures(ids: number[]): Promise<ApiFixtureDetails[]>;
+  predictions(fixtureId: number): Promise<ApiPrediction[]>;
   standings(leagueId: number, season: number): Promise<ApiStandings[]>;
   scorers(leagueId: number, season: number): Promise<ApiScorer[]>;
   /** A PNG, or null when the club has none. */
   crest(clubId: number): Promise<Uint8Array | null>;
+}
+
+/** The chances of the outcomes in percents. */
+export interface Prediction {
+  home: number;
+  draw: number;
+  away: number;
 }
 
 export interface EventRow {
@@ -409,6 +428,17 @@ export function toAbsenceRows(
       synced_at: now.toISOString(),
     };
   });
+}
+
+/** Null without a usable prediction. */
+export function toPrediction(response: ApiPrediction[]): Prediction | null {
+  const percent = response[0]?.predictions?.percent;
+  const [home, draw, away] = [percent?.home, percent?.draw, percent?.away].map(
+    (text) => /^\d{1,3}%$/.test(text ?? "") ? parseInt(text!) : NaN,
+  );
+  const isUsable = [home, draw, away].every((value) => value <= 100) &&
+    home + draw + away > 0;
+  return isUsable ? { home, draw, away } : null;
 }
 
 function zone(description: string | null): StandingRow["zone"] {

@@ -7,6 +7,7 @@ import {
   type FixtureDetailsRow,
   isUsableCrest,
   type LeagueTableRow,
+  type Prediction,
   toDetailsRow,
   toScorerRows,
   toStandingRows,
@@ -16,6 +17,7 @@ import {
   syncAbsences,
   syncCrests,
   syncDetails,
+  syncPredictions,
   syncTables,
 } from "./match_data_sync.ts";
 import { SampleSource } from "./sample_source.ts";
@@ -94,11 +96,14 @@ class FakeStore implements MatchDataStore {
   crests = new Map<number, Uint8Array>();
   dueDetails: number[] = [];
   dueAbsences: number[] = [];
+  duePredictions: number[] = [];
+  predictions = new Map<number, Prediction>();
   dueTables: { league_id: number; season: number }[] = [];
   dueCrests: number[] = [];
 
   detailsDue = () => Promise.resolve(this.dueDetails);
   absencesDue = () => Promise.resolve(this.dueAbsences);
+  predictionsDue = () => Promise.resolve(this.duePredictions);
   tablesDue = () => Promise.resolve(this.dueTables);
   crestsDue = () => Promise.resolve(this.dueCrests);
   saveFixtures(rows: FixtureRow[]) {
@@ -111,6 +116,10 @@ class FakeStore implements MatchDataStore {
   }
   saveAbsences(rows: FixtureAbsencesRow[]) {
     this.absences.push(...rows);
+    return Promise.resolve();
+  }
+  savePrediction(fixtureId: number, prediction: Prediction) {
+    this.predictions.set(fixtureId, prediction);
     return Promise.resolve();
   }
   saveTable(row: LeagueTableRow) {
@@ -351,6 +360,27 @@ Deno.test("downloads crests without the key and refuses other files", async () =
   assertEquals(isUsableCrest(new Uint8Array(200_001)), false);
 });
 
+Deno.test("predictions: one call a match, unusable ones are left out", async () => {
+  const percents: Record<string, unknown> = {
+    "1": { home: "45%", draw: "45%", away: "10%" },
+    "2": { home: null, draw: null, away: null },
+    "3": { home: "0%", draw: "0%", away: "0%" },
+  };
+  const { source, requests } = apiSource((url) => {
+    const percent = percents[url.searchParams.get("fixture")!];
+    return Response.json({
+      errors: [],
+      response: percent ? [{ predictions: { percent } }] : [],
+    });
+  });
+  const store = new FakeStore();
+  store.duePredictions = [1, 2, 3, 4];
+
+  assertEquals(await syncPredictions(source, store), { saved: 1, errors: [] });
+  assertEquals([...store.predictions], [[1, { home: 45, draw: 45, away: 10 }]]);
+  assertEquals(requests.length, 4);
+});
+
 Deno.test("sample data fills every part", async () => {
   const source = new SampleSource(NOW);
   const store = new FakeStore();
@@ -363,6 +393,8 @@ Deno.test("sample data fills every part", async () => {
   assertEquals(store.absences[0].players.length, 3);
   assertEquals((await syncDetails(source, store, NOW)).errors, []);
   assertEquals(await syncTables(source, store, NOW), { saved: 1, errors: [] });
+  store.duePredictions = store.dueAbsences;
+  assertEquals((await syncPredictions(source, store)).saved, 1);
 
   assertEquals(store.details.some((row) => row.events.length > 0), true);
   assertEquals(store.details.some((row) => row.lineups !== null), true);

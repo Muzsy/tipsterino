@@ -4,8 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
-import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
-import 'package:tipsterino/src/features/bets/presentation/widgets/label_value_row.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
@@ -21,6 +19,7 @@ import '../challenge_labels.dart';
 import '../state/challenges_providers.dart';
 import '../widgets/challenge_actions.dart';
 import '../widgets/challenge_rules.dart';
+import '../widgets/challenge_tip_row.dart';
 
 /// One challenge: answering it, changing the tips, then following the result.
 class ChallengeScreen extends ConsumerStatefulWidget {
@@ -211,7 +210,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
             )
           : Column(
               children: [
-                _TipRow(
+                ChallengeTipRow(
                   name: loc.challenges_you,
                   match: match,
                   outcome: match.myOutcome,
@@ -219,7 +218,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                 ),
                 if (challenge.status == ChallengeStatus.accepted ||
                     challenge.status == ChallengeStatus.finished)
-                  _TipRow(
+                  ChallengeTipRow(
                     name: challenge.opponent.nickname,
                     match: match,
                     outcome: match.theirOutcome,
@@ -227,38 +226,6 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                   ),
               ],
             ),
-    );
-  }
-}
-
-class _TipRow extends StatelessWidget {
-  const _TipRow({
-    required this.name,
-    required this.match,
-    required this.outcome,
-    required this.missingText,
-  });
-
-  final String name;
-  final ChallengeMatch match;
-  final BetOutcome? outcome;
-  final String missingText;
-
-  @override
-  Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
-    final outcome = this.outcome;
-    return LabelValueRow(
-      name,
-      outcome == null
-          ? missingText
-          : match.isDecided
-          ? loc.challenges_points(
-              loc.outcome(outcome),
-              loc.odds(match.pointsFor(outcome)),
-            )
-          : '${loc.outcome(outcome)} (${loc.odds(match.odds[outcome]!)})',
-      isStrong: outcome != null && outcome == match.result,
     );
   }
 }
