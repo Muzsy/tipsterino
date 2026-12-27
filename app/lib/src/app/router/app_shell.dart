@@ -8,6 +8,7 @@ import 'package:tipsterino/src/shared/widgets/app_logo.dart';
 import 'package:tipsterino/src/shared/widgets/content_width.dart';
 
 import '../update/app_update_bar.dart';
+import 'one_line_labels.dart';
 
 class AppShell extends ConsumerWidget {
   final Widget child;
@@ -92,16 +93,19 @@ class AppShell extends ConsumerWidget {
 
     return Scaffold(
       body: SafeArea(child: content),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: currentIndex,
-        onDestinationSelected: open,
-        destinations: [
-          for (final tab in tabs)
-            NavigationDestination(
-              icon: Badge(isLabelVisible: tab.hasNews, child: Icon(tab.icon)),
-              label: tab.label,
-            ),
-        ],
+      bottomNavigationBar: OneLineLabels(
+        labels: [for (final tab in tabs) tab.label],
+        child: NavigationBar(
+          selectedIndex: currentIndex,
+          onDestinationSelected: open,
+          destinations: [
+            for (final tab in tabs)
+              NavigationDestination(
+                icon: Badge(isLabelVisible: tab.hasNews, child: Icon(tab.icon)),
+                label: tab.label,
+              ),
+          ],
+        ),
       ),
     );
   }

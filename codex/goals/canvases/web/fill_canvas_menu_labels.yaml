@@ -1,0 +1,23 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a DoD pontokat.
+    outputs:
+      - "canvases/web/menu_labels.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/src/app/router/app_shell.dart"
+      - "app/lib/src/app/router/one_line_labels.dart"
+      - "app/test/widget/one_line_labels_test.dart"
+      - "docs/architect/style_guide.md"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/web/menu_labels.md
+    outputs:
+      - "codex/codex_checklist/web/menu_labels.md"
+      - "codex/reports/web/menu_labels.md"
+      - "codex/reports/web/menu_labels.verify.log"
