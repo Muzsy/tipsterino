@@ -3,7 +3,7 @@
 A meccsek részletei, a bajnokságok tabellája és góllövőlistája, valamint a csapatok címere. Az API-Footballból jönnek, a saját adatbázisunkban tároljuk őket, az app a szolgáltatót sosem éri el.
 
 ## Be- és kikapcsolás
-Alapból minden ki van kapcsolva. Kikapcsolva nincs letöltés, és az appban sem látszik semmi belőle. A meglévő adat megmarad.
+Alapból minden ki van kapcsolva. Kikapcsolva nincs letöltés, és az appban sem látszik semmi belőle; a közvetlenül megnyitott cím a meccslistára visz (`FeatureGate`). A meglévő adat megmarad.
 
 | `app_settings` kulcs | Mit kapcsol |
 | --- | --- |

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:tipsterino/l10n/app_localizations_en.dart';
@@ -11,8 +12,10 @@ import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
+import 'package:tipsterino/src/features/home/presentation/screens/home_screen.dart';
 import 'package:tipsterino/src/features/machine/data/machine_repository.dart';
 import 'package:tipsterino/src/features/machine/domain/machine_round.dart';
+import 'package:tipsterino/src/features/machine/presentation/screens/machine_screen.dart';
 import 'package:tipsterino/src/features/machine/presentation/state/machine_providers.dart';
 
 final _now = DateTime.utc(2026, 12, 27, 12);
@@ -213,6 +216,11 @@ void main() {
     machine.round = _round(matches: [_match(1)]);
     await pump(tester, isEnabled: false);
     expect(find.text(loc.machine_title), findsNothing);
+    // Its address, typed into a browser, leads to the home screen.
+    GoRouter.of(tester.element(find.byType(HomeScreen))).go('/machine');
+    await tester.pumpAndSettle();
+    expect(find.byType(MachineScreen), findsNothing);
+    expect(find.byType(HomeScreen), findsOneWidget);
     expect(machine.fetches, 0);
 
     machine.round = _round(

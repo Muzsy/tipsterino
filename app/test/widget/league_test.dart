@@ -154,6 +154,11 @@ void main() {
     await open(tester, '/matches', isEnabled: false);
     expect(find.text('NB I'), findsWidgets);
     expect(find.text(loc.league_table), findsNothing);
+
+    // Its address, typed into a browser, leads to the matches.
+    await open(tester, '/matches/league/2', isEnabled: false);
+    expect(find.byType(LeagueScreen), findsNothing);
+    expect(find.byType(MatchesScreen), findsOneWidget);
   });
 
   testWidgets('a wide screen shows every column and the groups', (

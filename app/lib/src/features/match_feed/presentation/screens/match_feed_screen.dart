@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 
@@ -11,33 +10,13 @@ import '../state/match_feed_providers.dart';
 import '../widgets/feed_card_list.dart';
 import '../widgets/feed_invite_card.dart';
 
-/// Every match of the last days that the user or a friend tipped on. While the
-/// feature is off, its address leads to the home screen.
+/// Every match of the last days that the user or a friend tipped on.
 class MatchFeedScreen extends ConsumerWidget {
   const MatchFeedScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
-    final settings = ref.watch(appSettingsProvider);
-    // Not isMatchFeedOnProvider: that is also off while the session is loading.
-    if (settings.valueOrNull?['feed_enabled'] != 1) {
-      if (settings.hasValue && !settings.isLoading) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (context.mounted) context.go('/home');
-        });
-      }
-      return Scaffold(
-        appBar: AppBar(),
-        body: settings.hasError && !settings.isLoading
-            ? MessageView(
-                text: loc.feed_load_error,
-                actionLabel: loc.common_retry,
-                onAction: () => ref.invalidate(appSettingsProvider),
-              )
-            : const Center(child: CircularProgressIndicator()),
-      );
-    }
     final state = ref.watch(matchFeedProvider);
     final cards = state.valueOrNull;
     final hasNoFriends =
