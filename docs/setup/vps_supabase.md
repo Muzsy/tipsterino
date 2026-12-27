@@ -54,7 +54,7 @@ teszt.tipsterino.hu, api-teszt.tipsterino.hu {
 	reverse_proxy tipsterino-teszt-web:80
 }
 ```
-Az éles példánynál: `tipsterino.hu`, `www.tipsterino.hu`, `api.tipsterino.hu`, `tipsterino.com`, `www.tipsterino.com`, a cél `tipsterino-eles-web:80`. Csak akkor vedd fel őket, amikor a DNS már a szerverre mutat, különben a tanúsítványkérés sokáig újra és újra elbukik.
+Az éles példánynál: `tipsterino.hu`, `www.tipsterino.hu`, `api.tipsterino.hu`, a cél `tipsterino-eles-web:80`. A `tipsterino.com` és a `www.tipsterino.com` később jön hozzá, mert a cím még nincs megvéve. Csak akkor vedd fel őket, amikor a DNS már a szerverre mutat, különben a tanúsítványkérés sokáig újra és újra elbukik.
 
 `docker network connect` és `caddy reload` használatával a másik projekt nem esik ki.
 

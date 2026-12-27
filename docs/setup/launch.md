@@ -20,7 +20,7 @@ iPhone-on Safariban és Chrome-ban, Androidon Chrome-ban, és kezdőképernyőre
 ## 3. Éles adatok és jogi oldalak
 - API-Football Pro csomag, a bajnokságok megerősítése (`docs/setup/fixtures_sync.md`).
 - A `site/operator.json` kitöltése, benne az `EFFECTIVE_DATE` az indulás napja (`docs/setup/website.md`).
-- DNS: `docs/setup/vps_supabase.md`, „eles” oszlop.
+- DNS: `docs/setup/vps_supabase.md`, „eles” oszlop. A `.com` cím nem kell az induláshoz.
 - Ajánlott: Sentry-fiók, hogy a felhasználóknál történő hibák kiderüljenek (`docs/setup/web_release.md`).
 
 ## 4. Éles példány
@@ -38,8 +38,10 @@ Kis körrel, meghívólinkkel. Naponta át kell nézni a jelentéseket (`docs/da
 - **Kereső:** a Google az app képernyőit várhatóan gyengén látja, a meghívólinkes indulásnak ez nem baj.
 - **iOS-app:** Apple fejlesztői fiók kell hozzá, később.
 
-## Később: külföldi oldal a tipsterino.com címen
-A magyar indulást nem tartja fel. Addig a `.com` ideiglenes (302-es) átirányítással a `tipsterino.hu`-ra visz, mert a véglegeset a böngészők megjegyzik. Ami már most is több országra jó: az app magyar és angol, és a kezdési időket az eszköz időzónájában mutatja.
+## Utána: más országok a tipsterino.com címen
+Az oldal többnyelvű és több régiós lesz: ugyanez az oldal a `tipsterino.com` címen is elindul, legalább angolul. A magyar indulást ez nem tartja fel. A fejlesztési szabályok az `AGENTS.md` „Több nyelv és régió” részében vannak.
+
+A `tipsterino.com` még nincs megvéve. Ha megvan, a külföldi indulásig ideiglenes (302-es) átirányítással a `tipsterino.hu`-ra visz, mert a véglegeset a böngészők megjegyzik. Ami már most is több országra jó: az app magyar és angol, és a kezdési időket az eszköz időzónájában mutatja.
 
 Eldöntendő és megoldandó előtte:
 - **Közös vagy külön adatbázis:** ugyanazok a játékosok, barátok és ranglisták legyenek-e a két címen. A többi pont ettől függ.

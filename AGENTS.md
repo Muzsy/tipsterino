@@ -4,6 +4,8 @@
 
 A Tipsterino újraépítése tiszta `app/` Flutter struktúrával, a régi rendszerből átemelhető minták kontrollált újrahasznosításával.
 
+**Többnyelvű és több régiós termék.** Magyarországon indul a `tipsterino.hu` címen, utána ugyanez az oldal legalább angolul is elindul a `tipsterino.com` címen, más országoknak. Minden új munkának számolnia kell ezzel, lásd „Több nyelv és régió”.
+
 Ez a fájl az AI agent futás közbeni **elsődleges szabálygyűjteménye**. Minden Codex feladat előtt ezt kell elolvasni.
 
 ---
@@ -156,6 +158,19 @@ Tesztelési minimum: `docs/qa/testing_guidelines.md`
 * **Theme:** token alapú UI (ColorScheme/TextTheme); tilos hardcode hex színek widgetekben.
 
   * Részletek: `docs/architect/theme_rules.md`
+
+---
+
+## Több nyelv és régió
+
+Új funkciónál:
+
+* **Szöveg:** a szerver kódot és adatot ad, a mondatot az app írja ki a felhasználó nyelvén. Ami az appon kívül jelenik meg (levél, megosztott link előnézete, jogi oldal), annak is legyen hely angol változatra.
+* **Idő:** a szerver UTC-t ad, az app az eszköz időzónájában írja ki (`date_labels.dart`). Ha egy szabály naphoz vagy héthez kötött, írd le, melyik időzóna szerint, és ne szórd szét az értékét.
+* **Cím:** a weboldal címe a build `SITE_URL` értékéből jön (`AppLinks.site`), nem beégetve.
+* **Ország:** ami csak Magyarországon igaz (jogi szöveg, korhatár, pénznem, számlázás, bajnokságok sorrendje), az beállítás vagy adat legyen, ne feltétel a kódban.
+
+A külföldi indulás nyitott kérdései: `docs/setup/launch.md`.
 
 ---
 
