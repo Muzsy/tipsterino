@@ -14,13 +14,14 @@ Map<String, dynamic> _user(String? name) => {
 /// The answer of `get_team`: me, Zsófi, a member hidden by a block,
 /// and [newcomer].
 Team testTeam({
+  String name = 'Keddi Kispad',
   bool isCaptain = true,
   int maxMembers = 10,
   List<String> latest = const ['won', 'lost', 'won'],
   String? newcomer,
 }) => Team.fromMap({
   'id': 'team',
-  'name': 'Keddi Kispad',
+  'name': name,
   'is_captain': isCaptain,
   'max_members': maxMembers,
   'members': [
