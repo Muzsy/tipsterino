@@ -1,0 +1,23 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/team_live_members.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      A csapatchat realtime jelzésére töltsd újra a csapatot és a heti meccset, és írj rá tesztet.
+    outputs:
+      - "app/lib/src/features/teams/presentation/state/teams_providers.dart"
+      - "app/test/support/fake_teams_repository.dart"
+      - "app/test/widget/teams_test.dart"
+      - "docs/core_logic/teams.md"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/team_live_members.md
+    outputs:
+      - "codex/codex_checklist/game/team_live_members.md"
+      - "codex/reports/game/team_live_members.md"
+      - "codex/reports/game/team_live_members.verify.log"
