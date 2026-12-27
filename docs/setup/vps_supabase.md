@@ -129,7 +129,7 @@ Ez letölti az új mentéseket, a legfrissebbet eldobható adatbázisba visszaá
 
 **Két korlát:**
 - A mentés napi, ezért egy szerverhiba legfeljebb egynapi adatot vihet el.
-- A külső másolat csak akkor frissül, amikor a fejlesztői gép be van kapcsolva. Állandó külső tárhelynek a Hetzner Storage Box BX11 javasolt (1 TB, havi 3,20 euró áfa nélkül a [Hetzner oldalán](https://www.hetzner.com/storage/storage-box/bx11/) 2026-12-27-én, német vagy finn adatközpont). Még nincs megrendelve és bekötve. Előtte adatfeldolgozási szerződés kell, és a szolgáltató neve az adatkezelési tájékoztató 5. pontjába.
+- A külső másolat csak akkor frissül, amikor a fejlesztői gép be van kapcsolva. Ákos döntése (2026-12-27): a másolat erre a gépre megy, mert mindig be van kapcsolva; külső tárhely nem kell. Ha a gép kiesik, a `vps_offsite.sh` nem tud jelezni, ezért a szerveren lévő mentéseket ilyenkor kézzel kell elhozni.
 
 ### Próba, 2026-12-27
 A `teszt` példány valódi mentésével, egyszeri kulccsal, a fejlesztői gépen, internet nélküli ideiglenes konténerekben:
