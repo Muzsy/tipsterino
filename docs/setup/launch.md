@@ -7,7 +7,7 @@ A lépések ebben a sorrendben következnek. Az éles példány telepítéséhez
 ## 1. Javítandó az indulás előtt
 Kész: a jelszó-visszaállító link bármelyik böngészőben, a kezdőképernyő ikonja és útmutatója, a megosztott link előnézete (`docs/setup/web_release.md`).
 
-Hátravan: az adatkezelési tájékoztató a Google Playről is ír, pedig az app ott még nincs fent. A mondat kerüljön ki az androidos kiadásig.
+Az adatkezelési tájékoztatóból kikerült a Google Playről szóló mondat, az androidos kiadáskor kell visszatenni (`docs/setup/android_release.md`).
 
 ## 2. Próba valódi telefonon, a próbaoldalon
 iPhone-on Safariban és Chrome-ban, Androidon Chrome-ban, és kezdőképernyőre téve is:

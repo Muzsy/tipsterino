@@ -47,7 +47,7 @@ A `SUPABASE_URL` értéke `https://api.tipsterino.hu`, a `SUPABASE_ANON_KEY` a s
 A csomag az Actions, „Android release”, Run workflow gombbal készül, és a futás oldaláról tölthető le.
 
 ## 6. Google Play
-- Az adatkezelési tájékoztatóba kerüljön vissza a Google Playről szóló mondat, ha az indulásig kikerült.
+- Az áruházi megjelenés előtt kerüljön vissza az adatkezelési tájékoztató 5. pontjába, a meccsadatokról szóló mondat elé: „A Google Play saját adatkezelőként kezeli a letöltéssel kapcsolatos adatokat, a Google szabályzata szerint.” A webes indulás miatt került ki.
 - Adatkezelési szabályzat nyilvános címen. Ez, az ÁSZF és a fióktörlési oldal a `tipsterino.hu` alá kerülhet.
 - Nyilvános oldal, ahol a fiók törlése az app nélkül is kérhető, az app nevével ([követelmény](https://support.google.com/googleplay/android-developer/answer/13327111?hl=en)).
 - 2023. november 13. után nyitott személyes fejlesztői fióknál az éles kiadás előtt legalább 12 tesztelő kell, 14 egymást követő napon át ([követelmény](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)). Magához a zárt teszthez ez nem kell.
