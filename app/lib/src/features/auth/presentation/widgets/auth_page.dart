@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/widgets/app_logo.dart';
 import 'package:tipsterino/src/shared/widgets/content_width.dart';
 import 'package:tipsterino/src/shared/widgets/look_picture.dart';
 
-/// Frame of the screens before signing in: the picture of the look above the
-/// content, in a wide window beside it. The content scrolls as a whole, so
+/// Frame of the screens before signing in: the logo and the picture of the look
+/// above the content, in a wide window the picture is beside it. The content scrolls as a whole, so
 /// buttons stay right below what they belong to.
 class AuthPage extends StatelessWidget {
   const AuthPage({
@@ -29,6 +31,7 @@ class AuthPage extends StatelessWidget {
     final size = MediaQuery.sizeOf(context);
     final isWide = size.width >= _wideWidth;
     final isKeyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final hasRoom = !isKeyboardOpen && size.height >= _minHeightForPicture;
 
     final page = Scaffold(
       appBar: AppBar(leading: leading, title: Text(title)),
@@ -36,10 +39,12 @@ class AuthPage extends StatelessWidget {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              if (!isWide &&
-                  !isKeyboardOpen &&
-                  size.height >= _minHeightForPicture)
-                const LookBanner(height: 120),
+              if (!isWide && hasRoom) const LookBanner(height: 120),
+              if (hasRoom)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                  child: AppLogo(color: AppSkin.of(context).palette.ink),
+                ),
               Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: _maxFormWidth),
