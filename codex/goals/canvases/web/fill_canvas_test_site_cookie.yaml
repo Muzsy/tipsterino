@@ -1,0 +1,19 @@
+steps:
+  - name: "Tartós belépés a próbaoldalon"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "canvases/web/test_site_cookie.md"
+      - "deploy/supabase/site-access.sh"
+      - "deploy/supabase/install.sh"
+      - "deploy/supabase/tipsterino.Caddyfile"
+      - "scripts/vps_release.sh"
+      - "docs/setup/vps_supabase.md"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/web/test_site_cookie.md
+    outputs:
+      - "codex/codex_checklist/web/test_site_cookie.md"
+      - "codex/reports/web/test_site_cookie.md"
+      - "codex/reports/web/test_site_cookie.verify.log"

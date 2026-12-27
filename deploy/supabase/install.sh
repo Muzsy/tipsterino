@@ -118,13 +118,14 @@ set_env SMTP_PASS ""
 if [[ "$COPY" == teszt ]]; then
   SITE_PASSWORD="$(openssl rand -hex 8)"
   HASH="$(printf '%s\n' "$SITE_PASSWORD" | docker run --rm -i caddy:2.10.2 caddy hash-password)"
-  printf 'basic_auth {\n\tteszt %s\n}\nheader X-Robots-Tag noindex\n' "$HASH" > site-access.caddy
+  printf 'basic_auth {\n\tteszt %s\n}\n' "$HASH" > site-access.caddy
+  "$HERE/site-access.sh" >/dev/null
   printf 'teszt\n%s\n' "$SITE_PASSWORD" > .site-password
 else
   : > site-access.caddy
 fi
 
-cp "$HERE/docker-compose.tipsterino.yml" "$HERE/tipsterino.Caddyfile" "$HERE/backup.sh" .
+cp "$HERE/docker-compose.tipsterino.yml" "$HERE/tipsterino.Caddyfile" "$HERE/backup.sh" "$HERE/site-access.sh" .
 mkdir -p www/releases/empty email-templates
 ln -s releases/empty www/current
 echo 'Hamarosan.' > www/releases/empty/index.html

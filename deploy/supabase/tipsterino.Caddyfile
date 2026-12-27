@@ -4,6 +4,9 @@
 {
 	admin off
 	auto_https off
+	# Otherwise the cookie of the test site would also go to visitors who have not
+	# given the password. See site-access.sh
+	order header after basic_auth
 	servers {
 		# The shared Caddy tells the address of the visitor. Nobody else is believed.
 		trusted_proxies static {$EDGE_SUBNET}

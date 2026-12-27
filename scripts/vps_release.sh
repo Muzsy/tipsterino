@@ -96,11 +96,12 @@ changed="$(
   set -e # Not inherited here: a failed upload has to stop the release.
   rsync -rcti --chmod=F644 deploy/supabase/docker-compose.tipsterino.yml \
     deploy/supabase/tipsterino.Caddyfile "$HOST:$DIR/"
-  rsync -rcti --chmod=F755 deploy/supabase/backup.sh "$HOST:$DIR/"
+  rsync -rcti --chmod=F755 deploy/supabase/backup.sh deploy/supabase/site-access.sh "$HOST:$DIR/"
   rsync -rcti --delete --chmod=D755,F644 supabase/templates/ "$HOST:$DIR/email-templates/"
 )"
+access="$(remote <<< './site-access.sh')"
 # Files with only a new date do not count.
-if grep -qE '^(<f(\+|c)|\*deleting)' <<< "$changed"; then
+if [[ "$access" == changed ]] || grep -qE '^(<f(\+|c)|\*deleting)' <<< "$changed"; then
   # The restart is for the mounted files: a new Caddyfile or email text does
   # not make Compose recreate the container.
   remote <<'SH'
