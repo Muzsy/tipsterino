@@ -33,7 +33,8 @@
   "@auth_forgot_password_send_again": {
     "placeholders": {"seconds": {"type": "int"}}
   },
-  "auth_forgot_password_sent": "Ha van fiók ezzel a címmel, elküldtük a linket. Ugyanitt nyisd meg, ezen az eszközön, mert máshol nem működik.",
+  "auth_forgot_password_sent": "Ha van fiók ezzel a címmel, elküldtük a linket.",
+  "auth_forgot_password_sent_app": "Ha van fiók ezzel a címmel, elküldtük a linket. Ugyanitt nyisd meg, ezen az eszközön, mert máshol nem működik.",
   "auth_reset_password_title": "Új jelszó",
   "auth_reset_password_body": "Adj meg egy új jelszót a fiókodhoz.",
   "auth_reset_password_new_label": "Új jelszó",
@@ -41,7 +42,7 @@
   "auth_reset_password_saved": "Az új jelszavad él, be vagy jelentkezve.",
   "auth_reset_password_same": "Az új jelszó nem lehet azonos a régivel.",
   "auth_reset_password_weak": "Ez a jelszó túl gyenge. Válassz másikat.",
-  "auth_reset_password_link_expired": "A link lejárt, vagy már felhasználták. Az is lehet, hogy másik eszközön vagy böngészőben kérted.",
+  "auth_reset_password_link_expired": "A link lejárt, vagy már felhasználták. Az is lehet, hogy egy másik eszközön, az appban kérted.",
   "auth_reset_password_request_new": "Új link kérése",
   "common_retry": "Újra",
   "common_cancel": "Mégse",
@@ -272,6 +273,9 @@
   "home_no_matches_today": "Ma már nincs több meccs.",
   "home_all_matches": "Összes meccs",
   "home_block_error": "Ezt most nem sikerült betölteni.",
+  "home_install_title": "Tedd ki a kezdőképernyőre",
+  "home_install_body_ios": "Koppints a böngésző Megosztás gombjára, majd a „Főképernyőhöz adás” pontra. Az ikonról megnyitva egyszer újra be kell jelentkezned.",
+  "home_install_body_android": "Nyisd meg a böngésző menüjét, majd válaszd a „Hozzáadás a kezdőképernyőhöz” pontot.",
   "home_unread_events": "Értesítések, {count} olvasatlan",
   "@home_unread_events": {
     "placeholders": {"count": {"type": "int"}}

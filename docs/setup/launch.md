@@ -5,18 +5,14 @@ A Tipsterino böngészőben indul, a `https://tipsterino.hu` címen. Az androido
 A lépések ebben a sorrendben következnek. Az éles példány telepítéséhez és minden éles kiadáshoz a projekt tulajdonosának külön engedélye kell.
 
 ## 1. Javítandó az indulás előtt
-| Hiány | Miért számít | Megoldás |
-| --- | --- | --- |
-| A jelszó-visszaállító link csak ott működik, ahol kérték | iPhone-on a levél linkje az alapértelmezett böngészőben nyílik meg. Aki máshonnan (másik böngésző, kezdőképernyőre tett oldal) kérte, annak a link „lejárt”. | A levél sablonja `token_hash` értéket küldjön, az app `verifyOTP` hívással váltsa be (`supabase/templates/recovery.html`, `password_reset_repository.dart`) |
-| A kezdőképernyő ikonja | Az `apple-touch-icon` átlátszó sarkú és 192 képpontos | Kitöltött hátterű, 180 képpontos ikon |
-| A megosztott link előnézete | A meghívólinkhez a csevegőappokban nincs kép és saját cím | `og:title`, `og:description`, `og:image` az `app/web/index.html` fájlban |
-| Tanács a kezdőképernyőre tételhez | iPhone-on az oldal magától nem ajánlja fel, és a sokáig nem látogatott oldal tárolt adatait, így a belépést is, a Safari törölheti | Rövid, bezárható útmutató bejelentkezés után |
-| Jogi szövegek | Az adatkezelési tájékoztató a Google Playről is ír, pedig az app ott még nincs fent | A mondat kerüljön ki az androidos kiadásig |
+Kész: a jelszó-visszaállító link bármelyik böngészőben, a kezdőképernyő ikonja és útmutatója, a megosztott link előnézete (`docs/setup/web_release.md`).
+
+Hátravan: az adatkezelési tájékoztató a Google Playről is ír, pedig az app ott még nincs fent. A mondat kerüljön ki az androidos kiadásig.
 
 ## 2. Próba valódi telefonon, a próbaoldalon
 iPhone-on Safariban és Chrome-ban, Androidon Chrome-ban, és kezdőképernyőre téve is:
 1. Meghívólink megnyitása egy csevegőappból, regisztráció, megerősítő levél, belépés.
-2. Jelszó-visszaállítás.
+2. Jelszó-visszaállítás, úgy is, hogy a levél linkje másik böngészőben nyílik meg.
 3. Szelvény leadása és elszámolása valódi meccsel, napi bónusz.
 4. Üzenet, barátkérés és kihívás két telefon között, a kihívás lezárásáig.
 5. Fióktörlés.

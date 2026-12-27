@@ -42,7 +42,9 @@ import 'package:tipsterino/src/features/teams/presentation/widgets/teams_gate.da
 import 'package:tipsterino/src/features/wallet/presentation/screens/coin_transactions_screen.dart';
 
 GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
-  final refreshNotifier = ref.watch(authRefreshNotifierProvider);
+  // Not watched: every event of the session, even a refreshed token, would make
+  // a new router, which starts from the front page.
+  final refreshNotifier = ref.read(authRefreshNotifierProvider);
 
   const guestAllowlist = [
     '/home',

@@ -115,4 +115,38 @@ void main() {
       ),
     );
   });
+
+  test('a link requested on the website works in another browser', () async {
+    final runId = DateTime.now().millisecondsSinceEpoch.toRadixString(36);
+    final user = await LiveUser.register('webreset_$runId');
+    addTearDown(user.client.dispose);
+    final email = 'webreset_$runId@example.com';
+
+    // The site_url of supabase/config.toml.
+    const page = 'http://127.0.0.1:3000/auth/callback/reset';
+    final browser = createLiveSupabaseClient(storage: MemoryAuthStorage());
+    addTearDown(browser.dispose);
+    await browser.auth.resetPasswordForEmail(email, redirectTo: page);
+
+    final link = await _linkInEmail(email);
+    expect(link.toString(), startsWith('$page?token_hash='));
+
+    final other = createLiveSupabaseClient(storage: MemoryAuthStorage());
+    addTearDown(other.dispose);
+    final repository = SupabasePasswordResetRepository(other.auth);
+    await repository.openLink(link);
+    expect(other.auth.currentUser?.id, user.id);
+    await repository.setPassword('NewValidP@ss2');
+
+    await expectLater(
+      repository.openLink(link),
+      throwsA(
+        isA<PasswordResetException>().having(
+          (e) => e.failure,
+          'failure',
+          PasswordResetFailure.linkExpired,
+        ),
+      ),
+    );
+  });
 }

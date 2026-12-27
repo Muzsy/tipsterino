@@ -1,0 +1,46 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd az okokat és a DoD pontokat.
+    outputs:
+      - "canvases/web/web_launch_fixes.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/app/router/app_router.dart"
+      - "app/lib/src/features/auth/data/password_reset_repository.dart"
+      - "app/lib/src/features/auth/presentation/screens/forgot_password_screen.dart"
+      - "app/lib/src/features/home/presentation/screens/home_screen.dart"
+      - "app/pubspec.lock"
+      - "app/pubspec.yaml"
+      - "app/test/integration/password_reset_integration_test.dart"
+      - "app/test/unit/password_reset_repository_test.dart"
+      - "app/test/widget/guest_routing_shells_test.dart"
+      - "app/test/widget/password_reset_test.dart"
+      - "app/web/index.html"
+      - "docs/setup/launch.md"
+      - "docs/setup/web_release.md"
+      - "supabase/templates/recovery.html"
+      - "app/lib/src/core/browser/installed_page.dart"
+      - "app/lib/src/core/browser/installed_page_none.dart"
+      - "app/lib/src/core/browser/installed_page_web.dart"
+      - "app/lib/src/features/home/presentation/state/install_hint_provider.dart"
+      - "app/lib/src/features/home/presentation/widgets/install_hint.dart"
+      - "app/test/widget/install_hint_test.dart"
+      - "app/web/icons/apple-touch-icon.png"
+      - "app/web/icons/link-preview.png"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/web/web_launch_fixes.md
+    outputs:
+      - "codex/codex_checklist/web/web_launch_fixes.md"
+      - "codex/reports/web/web_launch_fixes.md"
+      - "codex/reports/web/web_launch_fixes.verify.log"
