@@ -1,0 +1,46 @@
+# Értesítés bezárt oldalnál (Web Push)
+
+A böngésző akkor is szól új üzenetről, barátkérésről, kihívásról, csapatmeghívásról és csapatchatről, ha az oldal nincs nyitva. Külső szolgáltató (például Firebase) nem kell hozzá: a szerverünk közvetlenül a böngésző gyártójának kiszolgálójához küld (Apple, Google, Mozilla, Microsoft), a szöveget pedig csak a felhasználó böngészője tudja visszafejteni.
+
+## Állapot
+A `push_enabled` beállítás 0, ezért a kapcsoló nem látszik, és a szerver semmit nem gyűjt vagy küld. Csak akkor kapcsold be, ha az adatkezelési tájékoztató már tartalmazza.
+
+## Bekapcsolás
+Beállítások, „Értesítés bezárt oldalnál is”. A böngésző csak erre a koppintásra kérdez, magától sehol nem kérünk engedélyt. Eszközönként külön kapcsolható.
+
+| Hol | Feltétel |
+| --- | --- |
+| iPhone, iPad | legalább iOS 16.4, és az oldalt a kezdőképernyőről kell megnyitni; böngészőben a kapcsoló helyén ennek a leírása van |
+| Android, számítógép | a mai Chrome, Edge és Firefox, valamint Safari 16-tól |
+
+Kijelentkezéskor, fióktörléskor és más belépésekor az adott böngésző feliratkozása megszűnik.
+
+## Hogyan működik
+1. Egy új sor (`messages`, `friends`, `user_events`, `team_invitations`, `team_messages`) triggere sort tesz a `push_queue` táblába, ha a címzettnek van feliratkozott böngészője.
+2. Az új sor elindítja a `send-push` függvényt. Az 5 másodpercet vár, majd a `claim_pushes()` csak azt adja oda, amit a felhasználó közben nem olvasott el.
+3. A függvény a böngésző nyelvén megírja a szöveget (`notification.ts`), titkosítja és elküldi (`web_push.ts`, RFC 8291 és 8292). A megszűnt böngészőket törli.
+4. Az `app/web/push-worker.js` megjeleníti, koppintásra pedig megnyitja a beszélgetést, a kihívást vagy a csapatot.
+
+- Az üzenet szövege soha nincs benne, mert a zárolt képernyőt más is láthatja.
+- Egy beszélgetésről vagy a csapatchatről egy értesítés megy, a következő csak olvasás után vagy egy óra múlva.
+- Ami egy órán belül nem ment el, törlődik. A `retry-push` feladat percenként pótolja a kimaradtakat. A sikertelen küldést nem ismételjük.
+- Új nyelv: a `notification.ts` `TEXTS` táblájába is fel kell venni, addig angolul megy.
+- A mentett cím csak a négy gyártó kiszolgálója lehet, mert a szerver oda küld kérést.
+
+## Beállítás
+| Hol | Név | Mi |
+| --- | --- | --- |
+| `.env.functions` | `PUSH_PUBLIC_KEY`, `PUSH_PRIVATE_KEY` | az oldal kulcspárja |
+| `.env.functions` | `PUSH_SUBJECT` | az oldal címe, a gyártók ezen érnek el |
+| `.env.functions` | `SEND_PUSH_SECRET` | közös jelszó az adatbázissal |
+| Vault | `send_push_url`, `send_push_secret`, `push_public_key` | ugyanezek az adatbázisnak |
+
+A szerveren mindet a `./scripts/vps_release.sh` hozza létre. Meglévő kulcsot nem cserél, mert új kulccsal minden feliratkozás megszűnne.
+
+Helyben: `./scripts/push_keys.sh supabase/functions/.env`, majd a stack újraindítása. Valódi böngészőhöz a három Vault-értéket is be kell írni, lásd `scripts/check_push.sh`.
+
+## Ellenőrzés
+- `supabase/sql_checks/push_checks.sql`: jogosultságok, mikor mi megy ki
+- `./scripts/check_functions.sh`: titkosítás az RFC példájával, aláírás, szövegek
+- `./scripts/check_push.sh`: üzenettől a visszafejtett értesítésig, egy színlelt böngészővel
+- `app/test/widget/push_test.dart`: a kapcsoló

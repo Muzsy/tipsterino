@@ -1,6 +1,6 @@
 # Jelzések az appon belül
 
-Üzenet, barátkérés, kihívás, csapatmeghívás és csapathír akkor is feltűnik, ha a felhasználó éppen más oldalon van. Bezárt app vagy böngésző mellett nincs értesítés.
+Üzenet, barátkérés, kihívás, csapatmeghívás és csapathír akkor is feltűnik, ha a felhasználó éppen más oldalon van. Bezárt oldal mellett a böngésző értesítése szól, ha a felhasználó bekapcsolta: `docs/core_logic/push.md`.
 
 ## Mi látszik
 | Hol | Mi |

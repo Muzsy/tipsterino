@@ -1,0 +1,252 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:tipsterino/l10n/app_localizations_en.dart';
+import 'package:tipsterino/src/app/app.dart';
+import 'package:tipsterino/src/app/router/app_router.dart';
+import 'package:tipsterino/src/core/browser/push_browser.dart';
+import 'package:tipsterino/src/core/clients/supabase_provider.dart';
+import 'package:tipsterino/src/core/settings/app_settings.dart';
+import 'package:tipsterino/src/features/auth/auth.dart';
+import 'package:tipsterino/src/features/notifications/data/push_repository.dart';
+import 'package:tipsterino/src/features/notifications/notifications.dart';
+import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
+import 'package:tipsterino/src/features/settings/presentation/widgets/install_tile.dart';
+
+import '../support/fake_profile_repository.dart';
+
+class _FakeBrowser implements PushBrowser {
+  @override
+  bool isSupported = true;
+  @override
+  bool isBlocked = false;
+
+  /// What the user answers when asked.
+  bool willAllow = true;
+  var questions = 0;
+  BrowserSubscription? subscription;
+  final opened = StreamController<String>.broadcast();
+
+  @override
+  Future<bool> requestPermission() async {
+    questions++;
+    isBlocked = !willAllow;
+    return willAllow;
+  }
+
+  @override
+  Future<BrowserSubscription?> currentSubscription() async => subscription;
+
+  @override
+  Future<BrowserSubscription> subscribe(String publicKey) async =>
+      subscription = testSubscription(publicKey);
+
+  @override
+  Future<void> unsubscribe() async => subscription = null;
+
+  @override
+  Stream<String> get openedPaths => opened.stream;
+}
+
+class _FakePushes implements PushRepository {
+  /// Language by address.
+  final saved = <String, String>{};
+  var isFailing = false;
+
+  @override
+  Future<String?> fetchPublicKey() async => 'key';
+
+  @override
+  Future<void> save(
+    BrowserSubscription subscription, {
+    required String locale,
+  }) async {
+    if (isFailing) throw Exception('no connection');
+    saved[subscription.endpoint] = locale;
+  }
+
+  @override
+  Future<bool> check(String endpoint, {required String locale}) async =>
+      saved.containsKey(endpoint);
+
+  @override
+  Future<void> delete(String endpoint) async => saved.remove(endpoint);
+}
+
+BrowserSubscription testSubscription(String publicKey) => BrowserSubscription(
+  endpoint: 'address',
+  p256dh: 'p',
+  auth: 'a',
+  publicKey: publicKey,
+);
+
+void main() {
+  final loc = AppLocalizationsEn();
+  final tile = find.widgetWithText(SwitchListTile, loc.settings_push);
+  late _FakeBrowser browser;
+  late _FakePushes pushes;
+  late ProviderContainer container;
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    browser = _FakeBrowser();
+    pushes = _FakePushes();
+  });
+
+  Future<void> openSettings(
+    WidgetTester tester, {
+    int isEnabled = 1,
+    bool inMobileBrowser = false,
+  }) async {
+    container = ProviderContainer(
+      overrides: [
+        authNotifierProvider.overrideWith(
+          (ref) => AuthNotifier(
+            ref,
+            initialState: const AuthViewState(status: AuthStatus.authenticated),
+            autoListen: false,
+          ),
+        ),
+        currentUserIdProvider.overrideWith(
+          (ref) =>
+              ref.watch(authNotifierProvider).status == AuthStatus.authenticated
+              ? 'me'
+              : null,
+        ),
+        supabaseConfigProvider.overrideWithValue(
+          const SupabaseConfiguration(isConfigured: true),
+        ),
+        appSettingsProvider.overrideWith(
+          (_) async => AppSettings({'push_enabled': isEnabled}),
+        ),
+        profileRepositoryProvider.overrideWithValue(
+          FakeProfileRepository(testProfile()),
+        ),
+        isInMobileBrowserProvider.overrideWithValue(inMobileBrowser),
+        pushBrowserProvider.overrideWithValue(browser),
+        pushRepositoryProvider.overrideWithValue(pushes),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const TipsterinoApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    container.read(goRouterProvider).go('/settings');
+    await tester.pumpAndSettle();
+  }
+
+  bool isOn(WidgetTester tester) => tester.widget<SwitchListTile>(tile).value;
+
+  testWidgets('asks only when switched on, and can be switched off', (
+    tester,
+  ) async {
+    await openSettings(tester);
+    expect(isOn(tester), isFalse);
+    expect(browser.questions, 0);
+
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(browser.questions, 1);
+    expect(isOn(tester), isTrue);
+    expect(pushes.saved, {'address': 'en'});
+
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(isOn(tester), isFalse);
+    expect(browser.subscription, isNull);
+    expect(pushes.saved, isEmpty);
+  });
+
+  testWidgets('a refusal is explained and not asked again', (tester) async {
+    browser.willAllow = false;
+    await openSettings(tester);
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(find.text(loc.settings_push_blocked), findsOneWidget);
+    expect(tester.widget<SwitchListTile>(tile).onChanged, isNull);
+  });
+
+  testWidgets('stays off when the server cannot save it', (tester) async {
+    pushes.isFailing = true;
+    await openSettings(tester);
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(find.text(loc.settings_save_error), findsOneWidget);
+    expect(isOn(tester), isFalse);
+    expect(browser.subscription, isNull);
+  });
+
+  testWidgets('forgets the browser when signing out', (tester) async {
+    browser.subscription = testSubscription('key');
+    pushes.saved['address'] = 'hu';
+    await openSettings(tester);
+    expect(isOn(tester), isTrue);
+
+    await tester.scrollUntilVisible(find.text(loc.logoutLabel), 100);
+    await tester.tap(find.text(loc.logoutLabel));
+    await tester.pumpAndSettle();
+    expect(pushes.saved, isEmpty);
+    expect(browser.subscription, isNull);
+  });
+
+  testWidgets('a session that ended elsewhere ends it too', (tester) async {
+    browser.subscription = testSubscription('key');
+    pushes.saved['address'] = 'en';
+    await openSettings(tester);
+    await container.read(authNotifierProvider.notifier).signOutLocally();
+    await tester.pumpAndSettle();
+    expect(browser.subscription, isNull);
+  });
+
+  testWidgets('drops what belongs to another user or an old key', (
+    tester,
+  ) async {
+    browser.subscription = testSubscription('key');
+    await openSettings(tester);
+    expect(isOn(tester), isFalse);
+    expect(browser.subscription, isNull);
+
+    browser.subscription = testSubscription('old key');
+    pushes.saved['address'] = 'en';
+    container.invalidate(pushProvider);
+    await tester.pumpAndSettle();
+    expect(isOn(tester), isFalse);
+    expect(browser.subscription, isNull);
+  });
+
+  testWidgets('is hidden while switched off on the server', (tester) async {
+    await openSettings(tester, isEnabled: 0, inMobileBrowser: true);
+    expect(find.text(loc.settings_push), findsNothing);
+  });
+
+  testWidgets(
+    'tells how to get it on an iPhone',
+    (tester) async {
+      browser.isSupported = false;
+      await openSettings(tester, inMobileBrowser: true);
+      expect(tile, findsNothing);
+      await tester.tap(find.text(loc.settings_push));
+      await tester.pumpAndSettle();
+      expect(find.text(loc.settings_install_body_ios), findsOneWidget);
+    },
+    variant: const TargetPlatformVariant({TargetPlatform.iOS}),
+  );
+
+  testWidgets('a tapped notification opens its screen', (tester) async {
+    await openSettings(tester);
+    browser.opened.add('/settings/blocked-users');
+    await tester.pumpAndSettle();
+    expect(
+      container.read(goRouterProvider).state.uri.path,
+      '/settings/blocked-users',
+    );
+  });
+}

@@ -3761,6 +3761,30 @@ abstract class AppLocalizations {
   /// **'The reaction could not be sent.'**
   String get feed_reaction_error;
 
+  /// No description provided for @settings_push.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications while the page is closed'**
+  String get settings_push;
+
+  /// No description provided for @settings_push_info.
+  ///
+  /// In en, this message translates to:
+  /// **'About messages, friend requests, challenges and your team. Only on this device, switch it off at any time.'**
+  String get settings_push_info;
+
+  /// No description provided for @settings_push_install.
+  ///
+  /// In en, this message translates to:
+  /// **'On an iPhone, first add the page to your home screen. Opened from there, you can switch it on.'**
+  String get settings_push_install;
+
+  /// No description provided for @settings_push_blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'You have blocked the notifications of this page in your browser. Allow them there, then reload the page.'**
+  String get settings_push_blocked;
+
   /// No description provided for @settings_tips_shared.
   ///
   /// In en, this message translates to:

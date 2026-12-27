@@ -15,33 +15,35 @@ final isInMobileBrowserProvider = Provider<bool>(
       !isInstalledPage(),
 );
 
-/// Opens the steps of putting the website on the home screen of the phone.
+/// The steps of putting the website on the home screen of the phone.
+Future<void> showInstallSteps(BuildContext context) {
+  final loc = AppLocalizations.of(context)!;
+  return showDialog<void>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(loc.settings_install),
+      content: Text(
+        defaultTargetPlatform == TargetPlatform.iOS
+            ? loc.settings_install_body_ios
+            : loc.settings_install_body_android,
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(MaterialLocalizations.of(context).okButtonLabel),
+        ),
+      ],
+    ),
+  );
+}
+
 class InstallTile extends StatelessWidget {
   const InstallTile({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
-    return ListTile(
-      leading: const Icon(Icons.add_to_home_screen),
-      title: Text(loc.settings_install),
-      onTap: () => showDialog<void>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text(loc.settings_install),
-          content: Text(
-            defaultTargetPlatform == TargetPlatform.iOS
-                ? loc.settings_install_body_ios
-                : loc.settings_install_body_android,
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(MaterialLocalizations.of(context).okButtonLabel),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ListTile(
+    leading: const Icon(Icons.add_to_home_screen),
+    title: Text(AppLocalizations.of(context)!.settings_install),
+    onTap: () => showInstallSteps(context),
+  );
 }
