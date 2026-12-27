@@ -7,6 +7,8 @@ import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/app_logo.dart';
 import 'package:tipsterino/src/shared/widgets/content_width.dart';
 
+import '../update/app_update_bar.dart';
+
 class AppShell extends ConsumerWidget {
   final Widget child;
   const AppShell({super.key, required this.child});
@@ -38,11 +40,17 @@ class AppShell extends ConsumerWidget {
 
     // These screens put blocks beside each other.
     const roomyPaths = ['/home', '/matches'];
-    final content = ContentWidth(
+    final screen = ContentWidth(
       maxWidth: roomyPaths.contains(location) ? 1240 : 760,
       // Messages appear on the screen itself, so they do not cover the buttons
       // at its bottom.
       child: ScaffoldMessenger(child: child),
+    );
+    final content = Column(
+      children: [
+        Expanded(child: screen),
+        AppUpdateBar(location: location),
+      ],
     );
 
     final width = MediaQuery.sizeOf(context).width;

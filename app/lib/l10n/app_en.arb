@@ -419,6 +419,8 @@
     "placeholders": {"nickname": {"type": "String"}}
   },
   "notice_close": "Close",
+  "update_available": "Fresh pitch! Reload and play on.",
+  "update_reload": "Reload",
   "safety_menu": "More actions",
   "safety_block": "Block",
   "safety_block_title": "Block {nickname}?",

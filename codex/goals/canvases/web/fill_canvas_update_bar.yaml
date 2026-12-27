@@ -1,0 +1,34 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a DoD pontokat.
+    outputs:
+      - "canvases/web/update_bar.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/app/router/app_shell.dart"
+      - "app/lib/src/app/update/app_update_bar.dart"
+      - "app/lib/src/app/update/app_update_provider.dart"
+      - "app/lib/src/core/browser/website.dart"
+      - "app/lib/src/core/browser/website_none.dart"
+      - "app/lib/src/core/browser/website_web.dart"
+      - "app/test/widget/app_update_test.dart"
+      - "docs/architect/style_guide.md"
+      - "docs/setup/web_release.md"
+      - "scripts/build_web.sh"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/web/update_bar.md
+    outputs:
+      - "codex/codex_checklist/web/update_bar.md"
+      - "codex/reports/web/update_bar.md"
+      - "codex/reports/web/update_bar.verify.log"

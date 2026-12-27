@@ -418,6 +418,8 @@
     "placeholders": {"nickname": {"type": "String"}}
   },
   "notice_close": "Bezárás",
+  "update_available": "Frissült a pálya! Töltsd újra, és játssz tovább.",
+  "update_reload": "Újratöltöm",
   "safety_menu": "További műveletek",
   "safety_block": "Letiltás",
   "safety_block_title": "Letiltod {nickname} felhasználót?",

@@ -1099,6 +1099,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get notice_close => 'Bezárás';
 
   @override
+  String get update_available => 'Frissült a pálya! Töltsd újra, és játssz tovább.';
+
+  @override
+  String get update_reload => 'Újratöltöm';
+
+  @override
   String get safety_menu => 'További műveletek';
 
   @override
