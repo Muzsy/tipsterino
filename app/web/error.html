@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- Sent by the server instead of an empty answer, for example when the password of
+     the test site is missing. Nothing else may be downloadable then, so everything
+     is in this file. See deploy/supabase/tipsterino.Caddyfile -->
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tipsterino</title>
+  <style>
+    body {
+      margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 24px; text-align: center;
+      font: 16px/1.5 system-ui, sans-serif; background: #ffffff; color: #14204a;
+    }
+    p { margin: 0 24px 12px; }
+    a {
+      display: inline-block; padding: 12px 24px; border-radius: 12px;
+      background: #ffd02e; color: #14204a; font-weight: 700; text-decoration: none;
+    }
+    @media (prefers-color-scheme: dark) { body { background: #10183a; color: #ffffff; } }
+  </style>
+</head>
+<body>
+  <!-- The same texts as in startup-guard.js. -->
+  <div lang="hu"><p>Elakadt a betöltés. Töltsd újra, és játssz tovább.</p><a href="">Újratöltöm</a></div>
+  <div lang="en"><p>Loading got stuck. Reload and play on.</p><a href="">Reload</a></div>
+</body>
+</html>

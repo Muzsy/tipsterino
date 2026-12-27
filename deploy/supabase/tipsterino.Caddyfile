@@ -77,6 +77,15 @@ http://{$SITE_DOMAIN} {
 		rewrite @screen /index.html
 		file_server
 	}
+
+	# These answers would be empty, which is a white page without a way out in an
+	# app opened from the home screen.
+	handle_errors 401 5xx {
+		root * /srv/www/current
+		header Cache-Control no-store
+		rewrite * /error.html
+		file_server
+	}
 }
 
 # The texts of the emails, for the auth service of this copy.

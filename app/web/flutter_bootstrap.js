@@ -11,7 +11,7 @@ _flutter.loader.load({
   config,
   onEntrypointLoaded: async (engineInitializer) => {
     const appRunner = await engineInitializer.initializeEngine(config);
+    // startup-guard.js removes the loading screen at the first frame.
     await appRunner.runApp();
-    document.getElementById('loading').remove();
   },
 });
