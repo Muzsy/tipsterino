@@ -17,6 +17,8 @@ extension FriendErrorText on AppLocalizations {
     FriendOperationException(code: 'not_pending') => friends_error_not_pending,
     FriendOperationException(code: 'friendship_not_found') =>
       friends_error_not_found,
+    FriendOperationException(code: 'search_limited') =>
+      friends_error_search_limited,
     _ => friends_error_generic,
   };
 }

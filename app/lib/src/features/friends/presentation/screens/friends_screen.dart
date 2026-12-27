@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -13,7 +11,7 @@ import 'package:tipsterino/src/features/friends/providers/friends_providers.dart
 import 'package:tipsterino/src/features/friends/presentation/friend_error_text.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/friend_list_item.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/friend_request_item.dart';
-import 'package:tipsterino/src/features/friends/presentation/widgets/friend_search_result_item.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/friend_search.dart';
 
 /// Friends management screen.
 ///
@@ -29,74 +27,12 @@ class FriendsScreen extends ConsumerStatefulWidget {
 }
 
 class _FriendsScreenState extends ConsumerState<FriendsScreen> {
-  final TextEditingController _searchController = TextEditingController();
-  Timer? _searchDebounce;
-
   // In-flight operation tracking.
-  final Set<String> _pendingRequests = {};
   final Set<String> _acceptingRequests = {};
   final Set<String> _decliningRequests = {};
   final Set<String> _removingFriends = {};
 
-  @override
-  void dispose() {
-    _searchController.dispose();
-    _searchDebounce?.cancel();
-    super.dispose();
-  }
-
-  // ─── Search ───────────────────────────────────────────────────────────────
-
-  void _onSearchChanged(String value) {
-    _searchDebounce?.cancel();
-    _searchDebounce = Timer(const Duration(milliseconds: 300), () {
-      if (!mounted) return;
-      ref.read(friendSearchQueryProvider.notifier).state = value;
-    });
-  }
-
-  void _clearSearch() {
-    _searchDebounce?.cancel();
-    _searchController.clear();
-    ref.read(friendSearchQueryProvider.notifier).state = '';
-  }
-
   // ─── Request actions ──────────────────────────────────────────────────────
-
-  Future<void> _handleSendRequest(FriendSearchResult result) async {
-    final authState = ref.read(authNotifierProvider);
-    final currentUid = authState.session?.user.id;
-    final loc = AppLocalizations.of(context)!;
-
-    if (currentUid == null) {
-      _showSnackBar(loc.unknown_error_try_again);
-      return;
-    }
-
-    setState(() => _pendingRequests.add(result.profile.id));
-
-    try {
-      await ref
-          .read(friendsRepositoryProvider)
-          .sendFriendRequest(
-            currentUserId: currentUid,
-            targetUserId: result.profile.id,
-          );
-      if (!mounted) return;
-      _showSnackBar(loc.friends_request_sent);
-      ref.invalidate(friendSearchResultsProvider);
-    } on FriendOperationException catch (e) {
-      if (!mounted) return;
-      _showSnackBar(loc.friendError(e));
-    } catch (_) {
-      if (!mounted) return;
-      _showSnackBar(loc.friends_request_error);
-    } finally {
-      if (mounted) {
-        setState(() => _pendingRequests.remove(result.profile.id));
-      }
-    }
-  }
 
   Future<void> _handleRespondToRequest(
     String requesterId, {
@@ -146,30 +82,6 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
           _acceptingRequests.remove(requesterId);
           _decliningRequests.remove(requesterId);
         });
-      }
-    }
-  }
-
-  Future<void> _handleWithdrawRequest(String addresseeId) async {
-    final loc = AppLocalizations.of(context)!;
-    final currentUid = ref.read(currentUserIdProvider);
-    if (currentUid == null) return;
-
-    setState(() => _pendingRequests.add(addresseeId));
-    try {
-      await ref
-          .read(friendsRepositoryProvider)
-          .removeFriendship(
-            currentUserId: currentUid,
-            friendUserId: addresseeId,
-          );
-      if (mounted) _showSnackBar(loc.friends_withdraw_success);
-    } catch (_) {
-      if (mounted) _showSnackBar(loc.friends_request_error);
-    } finally {
-      if (mounted) {
-        setState(() => _pendingRequests.remove(addresseeId));
-        ref.invalidate(friendSearchResultsProvider);
       }
     }
   }
@@ -263,9 +175,6 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
     final unread =
         ref.watch(unreadMessageCountsProvider).valueOrNull ?? const {};
     final requestsAsync = ref.watch(incomingFriendRequestsProvider);
-    final searchResultsAsync = ref.watch(friendSearchResultsProvider);
-    final query = ref.watch(friendSearchQueryProvider).trim();
-    final hasQuery = query.length >= 2;
 
     return Scaffold(
       appBar: AppBar(
@@ -281,61 +190,18 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
-            // Search field
-            SliverToBoxAdapter(
+            const SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                child: TextField(
-                  controller: _searchController,
-                  textInputAction: TextInputAction.search,
-                  onChanged: _onSearchChanged,
-                  decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.search),
-                    labelText: loc.friends_search_placeholder,
-                    suffixIcon: query.isNotEmpty
-                        ? IconButton(
-                            icon: const Icon(Icons.clear),
-                            tooltip: loc.friends_search_clear,
-                            onPressed: _clearSearch,
-                          )
-                        : null,
-                    border: const OutlineInputBorder(),
-                  ),
-                ),
+                padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
+                child: FriendSearch(),
               ),
             ),
-
-            // Search results (when query is active)
-            if (hasQuery)
-              ...searchResultsAsync.when(
-                data: (results) =>
-                    _buildSearchResultsSliver(context, loc, results),
-                loading: () => [
-                  const SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 24),
-                      child: Center(child: CircularProgressIndicator()),
-                    ),
-                  ),
-                ],
-                error: (error, _) => _errorSliver(
-                  loc,
-                  () => ref.invalidate(friendSearchResultsProvider),
-                ),
-              ),
 
             // Incoming requests section
             ...requestsAsync.when(
               data: (requests) =>
                   _buildIncomingRequestsSliver(context, loc, requests),
-              loading: () => [
-                const SliverToBoxAdapter(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(vertical: 24),
-                    child: Center(child: CircularProgressIndicator()),
-                  ),
-                ),
-              ],
+              loading: () => const [],
               error: (error, _) => _errorSliver(
                 loc,
                 () => ref.invalidate(incomingFriendRequestsProvider),
@@ -374,7 +240,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                         child: Center(
                           child: FilledButton(
                             onPressed: () => context.pushNamed('inviteFriends'),
-                            child: Text(loc.invites_title),
+                            child: Text(loc.invites_send_link),
                           ),
                         ),
                       ),
@@ -442,112 +308,38 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
     final incoming = requests
         .where((friendship) => !friendship.isRequester)
         .toList();
+    if (incoming.isEmpty) return const [];
 
     return [
       SliverToBoxAdapter(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 24, 16, 12),
           child: Text(
-            incoming.isNotEmpty
-                ? '${loc.friends_requests_title} (${incoming.length})'
-                : loc.friends_requests_title,
+            '${loc.friends_requests_title} (${incoming.length})',
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ),
       ),
-      if (incoming.isEmpty)
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: _EmptyState(
-              icon: Icons.inbox_outlined,
-              iconColor: Theme.of(context).colorScheme.secondary,
-              message: loc.friends_requests_empty,
-            ),
-          ),
-        )
-      else
-        SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          sliver: SliverList.builder(
-            itemCount: incoming.length,
-            itemBuilder: (context, index) {
-              final request = incoming[index];
-              final profileId = request.profile.id;
-              return Padding(
-                padding: EdgeInsets.only(
-                  bottom: index == incoming.length - 1 ? 0 : 8,
-                ),
-                child: FriendRequestItem(
-                  friendship: request,
-                  isAccepting: _acceptingRequests.contains(profileId),
-                  isDeclining: _decliningRequests.contains(profileId),
-                  onOpenProfile: () => _openProfile(profileId),
-                  onAccept: () =>
-                      _handleRespondToRequest(profileId, accept: true),
-                  onDecline: () =>
-                      _handleRespondToRequest(profileId, accept: false),
-                ),
-              );
-            },
-          ),
-        ),
-    ];
-  }
-
-  List<Widget> _buildSearchResultsSliver(
-    BuildContext context,
-    AppLocalizations loc,
-    List<FriendSearchResult> results,
-  ) {
-    if (results.isEmpty) {
-      return [
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: _EmptyState(
-              icon: Icons.search_off,
-              iconColor: Theme.of(context).colorScheme.secondary,
-              message: loc.friends_search_no_results,
-            ),
-          ),
-        ),
-      ];
-    }
-
-    return [
       SliverPadding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         sliver: SliverList.builder(
-          itemCount: results.length,
+          itemCount: incoming.length,
           itemBuilder: (context, index) {
-            final result = results[index];
+            final request = incoming[index];
+            final profileId = request.profile.id;
             return Padding(
               padding: EdgeInsets.only(
-                bottom: index == results.length - 1 ? 0 : 8,
+                bottom: index == incoming.length - 1 ? 0 : 8,
               ),
-              child: FriendSearchResultItem(
-                result: result,
-                isProcessing:
-                    _pendingRequests.contains(result.profile.id) ||
-                    _acceptingRequests.contains(result.profile.id),
-                isRemoveInProgress: _removingFriends.contains(
-                  result.profile.id,
-                ),
-                onSendRequest: () => _handleSendRequest(result),
-                onOpenProfile: () => _openProfile(result.profile.id),
+              child: FriendRequestItem(
+                friendship: request,
+                isAccepting: _acceptingRequests.contains(profileId),
+                isDeclining: _decliningRequests.contains(profileId),
+                onOpenProfile: () => _openProfile(profileId),
                 onAccept: () =>
-                    _handleRespondToRequest(result.profile.id, accept: true),
-                onWithdraw: () => _handleWithdrawRequest(result.profile.id),
-                onOpenChat: result.isFriend
-                    ? () => _openChat(result.profile.id)
-                    : null,
-                onRemoveFriend: result.isFriend
-                    ? () => _confirmAndRemoveFriend(
-                        friendId: result.profile.id,
-                        nickname: result.profile.nickname,
-                      )
-                    : null,
+                    _handleRespondToRequest(profileId, accept: true),
+                onDecline: () =>
+                    _handleRespondToRequest(profileId, accept: false),
               ),
             );
           },

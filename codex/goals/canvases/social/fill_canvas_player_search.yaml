@@ -1,0 +1,45 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a DoD pontokat.
+    outputs:
+      - "canvases/social/player_search.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/features/friends/data/friends_repository.dart"
+      - "app/lib/src/features/friends/domain/friend_operation_exception.dart"
+      - "app/lib/src/features/friends/presentation/friend_error_text.dart"
+      - "app/lib/src/features/friends/presentation/screens/friends_screen.dart"
+      - "app/lib/src/features/friends/presentation/widgets/friend_search_result_item.dart"
+      - "app/lib/src/features/friends/providers/friends_providers.dart"
+      - "app/lib/src/features/invites/presentation/screens/invite_friends_screen.dart"
+      - "app/test/integration/safety_integration_test.dart"
+      - "app/test/widgets/friend_search_result_item_test.dart"
+      - "app/test/widgets/friends_screen_test.dart"
+      - "docs/core_logic/invites.md"
+      - "docs/data_model/blocks_and_reports_doc.md"
+      - "docs/data_model/profiles_table_doc.md"
+      - "docs/qa/db_checks.md"
+      - "supabase/sql_checks/blocks_and_reports_checks.sql"
+      - "supabase/sql_checks/registration_v2_profiles_rls_trigger_checks.sql"
+      - "app/lib/src/features/friends/presentation/widgets/friend_search.dart"
+      - "app/test/support/fake_friends_repository.dart"
+      - "app/test/widget/friend_search_test.dart"
+      - "supabase/migrations/20261228000000_player_search.sql"
+      - "supabase/sql_checks/player_search_checks.sql"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/social/player_search.md
+    outputs:
+      - "codex/codex_checklist/social/player_search.md"
+      - "codex/reports/social/player_search.md"
+      - "codex/reports/social/player_search.verify.log"

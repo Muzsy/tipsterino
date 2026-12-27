@@ -57,25 +57,12 @@ final publicProfileProvider = FutureProvider.autoDispose
       return ref.watch(friendsRepositoryProvider).fetchProfile(userId);
     });
 
-/// Current search query for the friends search field.
-final friendSearchQueryProvider = StateProvider.autoDispose<String>(
-  (ref) => '',
-);
-
-/// Search results for the current [friendSearchQueryProvider] value.
-///
-/// Returns [FriendSearchResult] list. Excludes already-accepted friends.
-/// Uses `autoDispose` so results are cleared when leaving the screen.
-final friendSearchResultsProvider =
-    FutureProvider.autoDispose<List<FriendSearchResult>>((ref) async {
-      final query = ref.watch(friendSearchQueryProvider);
-      final authState = ref.watch(authNotifierProvider);
-      final currentUserId = authState.session?.user.id;
-
-      if (currentUserId == null || currentUserId.isEmpty) {
-        return const [];
-      }
-
-      final repository = ref.watch(friendsRepositoryProvider);
-      return repository.searchProfiles(query, currentUserId);
+/// The players found for a search text of at least two characters.
+final friendSearchResultsProvider = FutureProvider.autoDispose
+    .family<List<FriendSearchResult>, String>((ref, search) async {
+      final userId = ref.watch(currentUserIdProvider);
+      if (userId == null) return const [];
+      return ref
+          .watch(friendsRepositoryProvider)
+          .searchProfiles(search, userId);
     });

@@ -12,16 +12,17 @@ A `profiles` tábla a felhasználó alkalmazáson belüli identitását tárolja
 - Ezek az adatok **bárki számára elérhetők** (bejelentkezés nélkül is), mert az alkalmazás anon felhasználóinak is megjelenhetnek közösségi felületeken.
 
 Következmény:
-- A `public_profiles` view olvasása anon módon is engedélyezett.
+- Vendég csak ott látja őket, ahol egy függvény kiadja, például a meghívólink oldalán.
+- A teljes névsor senkinek nem tölthető le, lásd „Kereshetőség”.
 - A Storage-ban az avatarok (beleértve a default avatart) **public read** hozzáférésűek.
 
-### Privacy hardening döntés (2026-02-10)
-- A `public.public_profiles` nézet publikus olvashatósága **megmarad** `anon` és `authenticated` szerepköröknek.
+### Privacy hardening döntés (2026-02-10, módosítva 2026-12-28)
+- A `public.public_profiles` nézetet a kliens **nem olvassa közvetlenül**, mert úgy bárki letölthette a teljes névsort. A függvények használják, mert kiszűri a letiltott párokat.
 - A publikus kontraktus mezőszintje fix: csak `id`, `nickname`, `avatar_key`.
 - A nézeten nincs kliens oldali írási jogosultság (`INSERT/UPDATE/DELETE` tiltott).
 - A kontraktus enforce elemei:
-  - migráció: `supabase/migrations/20260215000000_public_profiles_privacy_hardening.sql`
-  - SQL check: `supabase/sql_checks/registration_v2_profiles_rls_trigger_checks.sql`
+  - migráció: `supabase/migrations/20260215000000_public_profiles_privacy_hardening.sql`, `supabase/migrations/20261228000000_player_search.sql`
+  - SQL check: `supabase/sql_checks/registration_v2_profiles_rls_trigger_checks.sql`, `supabase/sql_checks/player_search_checks.sql`
 
 ## 🧠 Fejlesztési részletek
 
@@ -98,7 +99,7 @@ Következmény:
 - **Írás:** minden felhasználó kizárólag a saját profil rekordját hozhatja létre és módosíthatja.
 
 ### Publikus olvasás: `public_profiles` view
-A közösségi használatra és keresésre a kliens nem közvetlenül a `profiles` táblát olvassa, hanem egy dedikált view-t.
+A közösségi használatra és keresésre a kliens nem közvetlenül a `profiles` táblát olvassa, hanem függvényeket hív, amelyek egy dedikált view-ból dolgoznak.
 
 - **View neve:** `public.public_profiles`
 - **A view kizárólag az alábbi mezőket adja vissza:**
@@ -107,13 +108,14 @@ A közösségi használatra és keresésre a kliens nem közvetlenül a `profile
 -  - `avatar_key`
 
 **Publikusság:**
-- A `public_profiles` view olvasása **anon** és **authenticated** felhasználók számára is engedélyezett.
+- A `public_profiles` view-t sem **anon**, sem **authenticated** nem olvashatja közvetlenül.
+- `get_public_profiles(ids)`: bejelentkezve az ismert azonosítókhoz tartozó profilok.
 - A view-ban szereplő adatok publikus profiladatnak minősülnek.
 - A `PUBLIC` grantee számára nincs közvetlen grant a nézeten.
 
 ### SELECT (olvasás)
 - **`public_profiles` view:**
-  - bárki olvashatja (anon + authenticated), de letiltás esetén a két fél nem látja egymást.
+  - csak függvényen keresztül; letiltás esetén a két fél nem látja egymást.
   - cél: keresés, lista, profil-kártyák.
 - **`profiles` tábla (közvetlen):**
   - a kliens csak a saját rekordját olvassa közvetlenül (profil beállítások, saját profil részletek).
@@ -145,13 +147,13 @@ A közösségi használatra és keresésre a kliens nem közvetlenül a `profile
 - felhasználó törlés esetén a kapcsolt rekord eltűnését az Auth törlés + cascade kezeli.
 
 ## 🔎 Kereshetőség (alkalmazáslogika)
-A nickname keresés kizárólag a `public_profiles` view-n történik.
+Bármelyik bejelentkezett játékos megtalál bármelyik másikat a `search_players(szöveg)` függvénnyel. A Barátok és a „Barátok hozzáadása” oldalon a találat egy gombbal barátnak jelölhető.
 
-Kötelező szabályok:
-- minimum keresési hossz: **3 karakter**
-- pagination: kötelező (limit + offset vagy cursor)
-- rendezés: `nickname` szerint
-- egyezés: prefix + részleges egyezés támogatott
+Szabályok:
+- legalább **2 karakter**, részleges egyezés is jó, a kis- és nagybetű nem számít
+- legfeljebb **20 találat**, lapozás nincs; elöl a pontos név, utána az ezzel kezdődők
+- óránként legfeljebb **200 keresés** játékosonként, a csapatmeghívás keresőjével együtt, hogy a névsort ne lehessen gyorsan összegyűjteni
+- letiltott pár nem találja meg egymást; a privát profil megtalálható, mert csak az eredményeit rejti el
 
 ### Nickname foglaltság és ütközéskezelés
 - A kliens végezhet foglaltsági előellenőrzést (pl. regisztráció közben) a `public.check_nickname_available(nickname)` RPC segítségével, de ez **nem** garantálja a foglalást.
@@ -184,7 +186,7 @@ Hibakezelés (kötelező):
 - A presetek (including `neutral`) public preview képek lehetnek a kliensben, de az adatbázis nem tárol Storage útvonalat.
 
 ## 🔐 Publikus adatok szabálya
-Mivel a `public_profiles` view anon módon is olvasható:
+Mivel a `public_profiles` view tartalmát minden játékos láthatja:
 - a view **kizárólag** publikus mezőket tartalmazhat (`id`, `nickname`, `avatar_key`).
 - tilos bármilyen későbbi, érzékeny mezőt ebbe a view-ba beemelni.
 
@@ -194,7 +196,7 @@ Kötelező ellenőrzések:
 - user nem tud más user profilját módosítani.
 - user nem tudja módosítani az `id` és `created_at` mezőket.
 - a `public_profiles` view csak `id`, `nickname`, `avatar_key` mezőket ad vissza.
-- keresésnél a minimum 3 karakteres szabály érvényesül a kliensben (UI/UX szinten).
+- a keresés szabályait a `player_search_checks.sql` ellenőrzi.
 
 ## 🌍 Lokalizáció
 Kötelező UI üzenetek (HU/EN):
@@ -212,4 +214,4 @@ Kötelező UI üzenetek (HU/EN):
 - UI képernyők:
   - regisztráció: nickname választás + avatar választás/feltöltés vagy default
   - profil/beállítások: avatar csere
-  - közösség: keresés `public_profiles` view-n keresztül
+  - közösség: keresés a `search_players` függvénnyel

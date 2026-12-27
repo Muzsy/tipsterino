@@ -119,8 +119,8 @@ BEGIN
   FOR v_user, v_other IN VALUES (v_a, v_b), (v_b, v_a) LOOP
     PERFORM pg_temp.act_as(v_user);
     SET LOCAL ROLE authenticated;
-    IF EXISTS (SELECT 1 FROM public.public_profiles WHERE id = v_other)
-       OR (SELECT count(*) FROM public.public_profiles WHERE id IN (v_user, v_c)) <> 2 THEN
+    IF EXISTS (SELECT 1 FROM public.get_public_profiles(ARRAY[v_other]))
+       OR (SELECT count(*) FROM public.get_public_profiles(ARRAY[v_user, v_c])) <> 2 THEN
       RAISE EXCEPTION 'wrong visible profiles after blocking';
     END IF;
     IF EXISTS (SELECT 1 FROM public.friends WHERE v_other IN (user_id, friend_id)) THEN
