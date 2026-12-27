@@ -35,7 +35,7 @@ Az `install.sh` letölti a rögzített Supabase-kiadást, létrehozza a kulcsoka
 
 Az `eles` példánynál indítás előtt a szerveren be kell írni:
 - `.env`: `SMTP_PASS`, a postafiók jelszava;
-- `.env.functions`: `API_FOOTBALL_KEY`, a Pro csomag kulcsa. Az ingyenes kulcs itt nem elég, mert a szerver 30 percenként frissít.
+- `.env.functions`: `API_FOOTBALL_KEY`, a Pro csomag kulcsa. Az ingyenes kulcs itt nem elég, mert a szerver 30 percenként frissít. A fájl későbbi módosítása a következő kiadáskor lép életbe.
 
 Indítás a példány mappájában, majd az első kiadás a fejlesztői gépről:
 ```bash
@@ -104,11 +104,40 @@ A szerver cronjában:
 ```
 0 2 * * * cd /srv/tipsterino/eles && ./backup.sh
 ```
-A fejlesztői gépen naponta:
+A fejlesztői gépen naponta, systemd-időzítővel, mert az a kikapcsolt gépen kimaradt futást bekapcsolás után pótolja:
 ```bash
-TIPSTERINO_BACKUP_IDENTITY=~/.config/tipsterino-backup.txt ./scripts/vps_offsite.sh
+mkdir -p ~/.config/systemd/user
+cat > ~/.config/systemd/user/tipsterino-mentes.service <<'UNIT'
+[Service]
+Type=oneshot
+WorkingDirectory=%h/projects/tipsterino
+Environment=TIPSTERINO_HOST=<ssh-név> TIPSTERINO_BACKUP_IDENTITY=%h/.config/tipsterino-backup.txt
+ExecStart=%h/projects/tipsterino/scripts/vps_offsite.sh
+UNIT
+cat > ~/.config/systemd/user/tipsterino-mentes.timer <<'UNIT'
+[Timer]
+OnCalendar=*-*-* 09:00
+Persistent=true
+[Install]
+WantedBy=timers.target
+UNIT
+systemctl --user daemon-reload && systemctl --user enable --now tipsterino-mentes.timer
 ```
 Ez letölti az új mentéseket, a legfrissebbet eldobható adatbázisba visszaállítja, és hibát jelez, ha az 36 óránál régebbi. A mentések mindkét helyen 28 napig maradnak meg, mert a tájékoztató legfeljebb 30 napot ígér.
+
+**Az éles indulás előtt kell:** a kulcspár (a titkos fele a jelszókezelőbe is), a szerver cronja, az időzítő, és egy kézi `./backup.sh` után egy sikeres `vps_offsite.sh`.
+
+**Két korlát:**
+- A mentés napi, ezért egy szerverhiba legfeljebb egynapi adatot vihet el.
+- A külső másolat csak akkor frissül, amikor a fejlesztői gép be van kapcsolva. Állandó külső tárhelynek a Hetzner Storage Box BX11 javasolt (1 TB, havi 3,20 euró áfa nélkül a [Hetzner oldalán](https://www.hetzner.com/storage/storage-box/bx11/) 2026-12-27-én, német vagy finn adatközpont). Még nincs megrendelve és bekötve. Előtte adatfeldolgozási szerződés kell, és a szolgáltató neve az adatkezelési tájékoztató 5. pontjába.
+
+### Próba, 2026-12-27
+A `teszt` példány valódi mentésével, egyszeri kulccsal, a fejlesztői gépen, internet nélküli ideiglenes konténerekben:
+- Mentés a szerveren: 0,3 másodperc, 0,9 MB. A `vps_offsite.sh` letöltéssel és ellenőrzéssel együtt: 20 másodperc.
+- Visszaállítás: 14 másodperc az üres adatbázis indítása, 7 másodperc a betöltés.
+- Minden `public`, `auth` és `supabase_migrations` tábla, a cron-feladatok, a függvények, a szabályok, a triggerek, az indexek és a jogosultságok ellenőrzőösszege egyezett az eredetivel.
+- A mentett `.env` kulcsaival és a régi jelszóval sikerült belépni és adatot lekérni.
+- Nem próbáltuk: a teljes telepítést új szerveren. Az időkből ezért nem következik, mennyi idő alatt indulna újra az éles oldal.
 
 ## Visszaállítás
 Új szerveren, a `install.sh eles` után, a példány mappájában. A két mentett fájlt a fejlesztői gépen kell visszafejteni (`age --decrypt --identity …`).
