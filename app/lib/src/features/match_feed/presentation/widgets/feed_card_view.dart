@@ -9,7 +9,7 @@ import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 
 import '../../domain/match_card.dart';
-import 'outcome_column.dart';
+import 'outcome_tippers.dart';
 
 /// One match: how many friends tipped, and from the kickoff who tipped what.
 class FeedCardView extends StatelessWidget {
@@ -111,7 +111,7 @@ class _HiddenTips extends StatelessWidget {
   }
 }
 
-/// From the kickoff: everybody under the outcome they tipped.
+/// From the kickoff: the odds, and below them who tipped what.
 class _Tips extends StatelessWidget {
   const _Tips(this.card);
 
@@ -124,17 +124,21 @@ class _Tips extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 8,
       children: [
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 8,
-            children: [
-              for (final outcome in BetOutcome.values)
-                Expanded(
-                  child: OutcomeColumn(card: card, outcome: outcome),
-                ),
-            ],
-          ),
+        Row(
+          spacing: 8,
+          children: [
+            for (final outcome in BetOutcome.values)
+              Expanded(
+                child: OutcomeOdds(card: card, outcome: outcome),
+              ),
+          ],
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final outcome in BetOutcome.values)
+              OutcomeTippers(card: card, outcome: outcome),
+          ],
         ),
         if (summary != null)
           Text(summary, style: Theme.of(context).textTheme.titleSmall),

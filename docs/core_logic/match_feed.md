@@ -33,6 +33,7 @@ A reakcióknál csak a darabszám látszik, a név nem. A tippelő naponta egy `
 ## Képernyők
 - Főoldal: „Barátaid tippjei”, legfeljebb három kártyával; az „Összes” a `/friends-tips` oldalra visz. Kikapcsolt állapotban (`feed_enabled` = 0) a blokk és a beállítás sem látszik, az oldal címe pedig a főoldalra visz.
 - Kezdés előtt lefordított kártyák, a kezdéskor az app magától újratölt. Barátra koppintva reagálni vagy írni lehet neki.
+- Kezdés után felül egysoros oddsok, alattuk csak azok a kimenetelek, amelyekre valaki tippelt, a tippelőkkel egymás mellett. Egy kimenetelnél legfeljebb öten látszanak, afölött négyen és egy gomb a többiekhez.
 - Barát nélkül meghívó látszik. A beállításokban a „A barátaim látják a tippjeimet” kapcsoló.
 - A reakciók rajzok (`app/assets/reactions/`, Noto Emoji), mert böngészőben az emojihoz külön betűkészlet kellene.
 

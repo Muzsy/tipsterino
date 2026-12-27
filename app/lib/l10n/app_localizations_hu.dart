@@ -2081,6 +2081,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get feed_everybody => 'Mindenki eltalálta!';
 
   @override
+  String feed_more_people(int count) {
+    return 'még $count';
+  }
+
+  @override
   String get feed_empty => 'Itt azokat a meccseket látod, amelyekre te vagy a barátaid tippeltetek.';
 
   @override

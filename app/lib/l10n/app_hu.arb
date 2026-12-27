@@ -752,6 +752,8 @@
   "feed_only_me": "Csak te találtad el!",
   "feed_nobody": "Ezt senki sem találta el.",
   "feed_everybody": "Mindenki eltalálta!",
+  "feed_more_people": "még {count}",
+  "@feed_more_people": {"placeholders": {"count": {"type": "int"}}},
   "feed_empty": "Itt azokat a meccseket látod, amelyekre te vagy a barátaid tippeltetek.",
   "feed_load_error": "A tippeket nem sikerült betölteni.",
   "feed_shared_info": "A kezdés után a barátaid is látják a tippjeidet. A beállításokban kikapcsolhatod.",

@@ -2124,6 +2124,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feed_everybody => 'Everybody got it right!';
 
   @override
+  String feed_more_people(int count) {
+    return '$count more';
+  }
+
+  @override
   String get feed_empty => 'Matches that you or your friends tipped on appear here.';
 
   @override

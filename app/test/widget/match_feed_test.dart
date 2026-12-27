@@ -19,6 +19,7 @@ import 'package:tipsterino/src/features/match_feed/domain/match_card.dart';
 import 'package:tipsterino/src/features/match_feed/presentation/screens/match_feed_screen.dart';
 import 'package:tipsterino/src/features/match_feed/presentation/state/match_feed_providers.dart';
 import 'package:tipsterino/src/features/match_feed/presentation/widgets/feed_card_view.dart';
+import 'package:tipsterino/src/features/match_feed/presentation/widgets/outcome_tippers.dart';
 
 import '../support/fake_match_feed_repository.dart';
 
@@ -225,6 +226,34 @@ void main() {
     expect(find.text(loc.feed_hit), findsOneWidget);
     expect(find.text(loc.feed_started), findsOneWidget);
     expect(find.byIcon(Icons.check_circle), findsNWidgets(6));
+  });
+
+  testWidgets('the odds stay one line high, however many tipped', (
+    tester,
+  ) async {
+    const names = ['Anna', 'Bence', 'Cili', 'Dani', 'Emma', 'Feri'];
+    repository.cards = [
+      _card(1, result: 'draw', friends: {for (final n in names) n: 'away'}),
+      _card(2, friends: {for (final n in names.take(5)) n: 'home'}),
+    ];
+    await open(tester, '/friends-tips');
+    for (final odds in find.byType(OutcomeOdds).evaluate()) {
+      expect(odds.size!.height, lessThan(48));
+    }
+
+    final first = find.byType(FeedCardView).first;
+    Finder inFirst(String text) =>
+        find.descendant(of: first, matching: find.text(text));
+    expect(inFirst('Dani'), findsOneWidget);
+    expect(inFirst('Emma'), findsNothing);
+    // For one more person there is no button.
+    expect(find.text('Emma'), findsOneWidget);
+
+    await tester.tap(find.text(loc.feed_more_people(2)));
+    await tester.pumpAndSettle();
+    expect(inFirst('Emma'), findsOneWidget);
+    expect(inFirst('Feri'), findsOneWidget);
+    expect(find.text(loc.feed_more_people(2)), findsNothing);
   });
 
   testWidgets('a friend gets a reaction, and it can be taken back', (

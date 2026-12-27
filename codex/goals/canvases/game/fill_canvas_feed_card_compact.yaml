@@ -1,0 +1,29 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a DoD pontokat.
+    outputs:
+      - "canvases/game/feed_card_compact.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/features/match_feed/presentation/widgets/feed_card_view.dart"
+      - "app/lib/src/features/match_feed/presentation/widgets/outcome_column.dart"
+      - "app/lib/src/features/match_feed/presentation/widgets/outcome_tippers.dart"
+      - "app/test/widget/match_feed_test.dart"
+      - "docs/core_logic/match_feed.md"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/game/feed_card_compact.md
+    outputs:
+      - "codex/codex_checklist/game/feed_card_compact.md"
+      - "codex/reports/game/feed_card_compact.md"
+      - "codex/reports/game/feed_card_compact.verify.log"
