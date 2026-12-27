@@ -1,0 +1,45 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/design/four_more_looks.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/fonts/BricolageGrotesque-Bold.ttf"
+      - "app/fonts/BricolageGrotesque-ExtraBold.ttf"
+      - "app/fonts/Cabin-Bold.ttf"
+      - "app/fonts/Cabin-OFL.txt"
+      - "app/fonts/Cabin-Regular.ttf"
+      - "app/fonts/Cabin-SemiBold.ttf"
+      - "app/fonts/ChakraPetch-Bold.ttf"
+      - "app/fonts/ChakraPetch-Regular.ttf"
+      - "app/fonts/ChakraPetch-SemiBold.ttf"
+      - "app/fonts/ComicNeue-Bold.ttf"
+      - "app/fonts/ComicNeue-Regular.ttf"
+      - "app/fonts/Figtree-Bold.ttf"
+      - "app/fonts/Figtree-Regular.ttf"
+      - "app/fonts/Figtree-SemiBold.ttf"
+      - "app/fonts/Jersey15-Regular.ttf"
+      - "app/fonts/Kanit-BoldItalic.ttf"
+      - "app/fonts/Kanit-ExtraBoldItalic.ttf"
+      - "app/fonts/Rokkitt-Bold.ttf"
+      - "app/fonts/Rokkitt-ExtraBold.ttf"
+      - "app/fonts/SourceSans3-Bold.ttf"
+      - "app/fonts/SourceSans3-Regular.ttf"
+      - "app/fonts/SourceSans3-SemiBold.ttf"
+      - "app/lib/src/shared/theme/looks/buttons_look.dart"
+      - "app/pubspec.yaml"
+      - "docs/architect/style_guide.md"
+
+  - name: "Ellenőrzés és riport"
+    description: >
+      Futtasd a verify.sh szkriptet, és töltsd ki a riportot.
+    outputs:
+      - "codex/codex_checklist/design/four_more_looks.md"
+      - "codex/goals/canvases/design/fill_canvas_four_more_looks.yaml"
+      - "codex/reports/design/four_more_looks.md"
+      - "codex/reports/design/four_more_looks.verify.log"

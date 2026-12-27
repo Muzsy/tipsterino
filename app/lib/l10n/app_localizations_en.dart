@@ -2125,4 +2125,88 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get look_buttons => 'Button football';
+
+  @override
+  String get look_comic => 'Comic book';
+
+  @override
+  String get look_arcade => 'Arcade';
+
+  @override
+  String get look_calm => 'Calm';
+
+  @override
+  String get avatar_buttons_fox => 'Star button';
+
+  @override
+  String get avatar_buttons_bear => 'Striped button';
+
+  @override
+  String get avatar_buttons_owl => 'Sun button';
+
+  @override
+  String get avatar_buttons_frog => 'Clover button';
+
+  @override
+  String get avatar_buttons_bunny => 'Heart button';
+
+  @override
+  String get avatar_buttons_cat => 'Lightning button';
+
+  @override
+  String get avatar_comic_fox => 'Flame';
+
+  @override
+  String get avatar_comic_bear => 'Armour';
+
+  @override
+  String get avatar_comic_owl => 'Lightning';
+
+  @override
+  String get avatar_comic_frog => 'Venom';
+
+  @override
+  String get avatar_comic_bunny => 'Star';
+
+  @override
+  String get avatar_comic_cat => 'Shadow';
+
+  @override
+  String get avatar_arcade_fox => 'Robot';
+
+  @override
+  String get avatar_arcade_bear => 'Knight';
+
+  @override
+  String get avatar_arcade_owl => 'Ghost';
+
+  @override
+  String get avatar_arcade_frog => 'Alien';
+
+  @override
+  String get avatar_arcade_bunny => 'Wizard';
+
+  @override
+  String get avatar_arcade_cat => 'Dragon';
+
+  @override
+  String get avatar_calm_fox => 'Whistle';
+
+  @override
+  String get avatar_calm_bear => 'Trophy';
+
+  @override
+  String get avatar_calm_owl => 'Ball';
+
+  @override
+  String get avatar_calm_frog => 'Pitch';
+
+  @override
+  String get avatar_calm_bunny => 'Flag';
+
+  @override
+  String get avatar_calm_cat => 'Card';
 }

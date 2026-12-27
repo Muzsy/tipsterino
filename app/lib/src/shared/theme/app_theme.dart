@@ -57,6 +57,11 @@ class AppTheme {
       ),
       elevation: const WidgetStatePropertyAll(0),
       shape: WidgetStatePropertyAll(control),
+      side: style.outlineWidth == 0
+          ? null
+          : WidgetStatePropertyAll(
+              BorderSide(color: palette.line, width: style.outlineWidth),
+            ),
       textStyle: WidgetStatePropertyAll(text.labelLarge),
       backgroundColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.disabled)
@@ -91,7 +96,7 @@ class AppTheme {
         centerTitle: false,
         titleTextStyle: text.titleLarge?.copyWith(
           color: palette.onBar,
-          fontSize: 26,
+          fontSize: 26 * style.displayScale,
         ),
       ),
       cardTheme: CardThemeData(
@@ -258,7 +263,7 @@ class AppTheme {
         TextStyle(
           fontFamily: style.displayFont,
           fontWeight: weight,
-          fontSize: size,
+          fontSize: size * style.displayScale,
           height: style.displayHeight,
           letterSpacing: 0,
           leadingDistribution: TextLeadingDistribution.even,

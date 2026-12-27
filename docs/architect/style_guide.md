@@ -7,15 +7,14 @@ Az app kinézete két részből áll:
 
 A felhasználó a beállításokban választ kinézetet, és külön azt, hogy világos vagy sötét legyen, vagy kövesse az eszközt. Az alapértelmezett a Matricás.
 
-| | Matricás (`stickers`) | Lelátó (`stands`) |
-| --- | --- | --- |
-| Hangulat | matricagyűjtés | esti meccs a lelátón |
-| Fő színek | sárga, kék, piros | petrol, korall, halványsárga |
-| Címek, gombok, számok | Baloo 2 | Barlow Condensed |
-| Szöveg | Nunito Sans | Barlow |
-| Sarkok (kártya / gomb) | 20 / 14 | 14 / 10 |
-| Csapat rajza | mez | sál |
-| Avatarok | állatok | szurkolók |
+| Kinézet | Hangulat | Fő színek | Címek / szöveg | Sarkok (kártya / gomb) | Csapat rajza | Avatarok |
+| --- | --- | --- | --- | --- | --- | --- |
+| Matricás (`stickers`) | matricagyűjtés | sárga, kék, piros | Baloo 2 / Nunito Sans | 20 / 14 | mez | állatok |
+| Lelátó (`stands`) | esti meccs a lelátón | petrol, korall, halványsárga | Barlow Condensed / Barlow | 14 / 10 | sál | szurkolók |
+| Gombfoci (`buttons`) | gombfoci a szőnyegen | posztózöld, piros, barna | Rokkitt / Cabin | 16 / 24 | gomb | mintás gombok |
+| Képregény (`comic`) | képregény, vastag fekete vonalak | lila, pink, sárga, világoskék | Kanit / Comic Neue | 6 / 6 | zászló | álarcos hősök |
+| Játékterem (`arcade`) | régi játékgép | sötétlila, neonzöld | Jersey 15 / Chakra Petch | 0 / 0 | pixeles mez | pixelfigurák |
+| Letisztult (`calm`) | visszafogott, felnőttes | szürke, borvörös | Bricolage Grotesque / Figtree | 18 / 24 | kis lobogó | sporteszközök |
 
 A pontos értékek egyetlen helyen vannak: `app/lib/src/shared/theme/looks/`. Itt szándékosan nem ismételjük őket.
 
@@ -87,6 +86,7 @@ Klubok címerét nem használjuk, csak a színeiket. Új klub egy sor a `team_co
 1. `looks/<név>_look.dart`: egy `LookStyle` világos és sötét palettával, betűkkel, sarkokkal és a csapat rajzával.
 2. Egy sor az `AppLook` felsorolásban. A neve mentésre kerül, később ne nevezd át.
 3. Rajzok: `app/assets/looks/<név>/` alatt `banner.svg` (1200 × 300), `panel.svg` (720 × 900) és `avatars/` minden `ProfileAvatar.drawnKeys` kulcshoz. A mappák a `pubspec.yaml` fájlba is bekerülnek.
-4. Új betű: a `.ttf` és a licence az `app/fonts/` mappába, a család a `pubspec.yaml` fájlba. Külső szerverről nem tölthető.
+4. Új betű: a `.ttf` és a licence az `app/fonts/` mappába, a család a `pubspec.yaml` fájlba. Külső szerverről nem tölthető. A böngésző induláskor minden betűt letölt, ezért a fájlban csak a latin betűk és az írásjelek maradjanak (nagyjából 80 kB alatt), ha a licenc engedi az átalakítást (nincs benne „Reserved Font Name”).
 5. A kinézet és az avatarok neve magyarul és angolul: `look_labels.dart` és a két `.arb` fájl.
-6. A `look_test.dart` minden kinézetet végigellenőriz.
+6. Ha kell: `outlineWidth` vonalat húz a fő gombok és a `HeroBox` köré, a `displayScale` kiegyenlíti a kicsinek vagy szélesnek látszó címbetűt.
+7. A `look_test.dart` minden kinézetet végigellenőriz.
