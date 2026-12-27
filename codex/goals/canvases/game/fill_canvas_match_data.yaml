@@ -1,0 +1,48 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/match_data.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      Tárold a meccsadatot, a tabellát és a címereket kapcsoló mögött, és mutasd meg az appban.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/app/router/app_router.dart"
+      - "app/lib/src/core/clients/club_crests.dart"
+      - "app/lib/src/features/matches/data/league_table_repository.dart"
+      - "app/lib/src/features/matches/domain/league_table.dart"
+      - "app/lib/src/features/matches/presentation/screens/league_screen.dart"
+      - "app/lib/src/features/matches/presentation/screens/matches_screen.dart"
+      - "app/lib/src/features/matches/presentation/state/league_table_providers.dart"
+      - "app/lib/src/features/matches/presentation/widgets/standings_table.dart"
+      - "app/lib/src/shared/widgets/look_picture.dart"
+      - "app/test/widget/league_test.dart"
+      - "docs/core_logic/match_data.md"
+      - "docs/data_model/app_settings_table_doc.md"
+      - "docs/data_model/fixtures_and_odds_table_doc.md"
+      - "docs/setup/fixtures_sync.md"
+      - "supabase/functions/sync-fixtures/api_football.ts"
+      - "supabase/functions/sync-fixtures/index.ts"
+      - "supabase/functions/sync-fixtures/match_data.ts"
+      - "supabase/functions/sync-fixtures/match_data_sync.ts"
+      - "supabase/functions/sync-fixtures/match_data_test.ts"
+      - "supabase/functions/sync-fixtures/sample_source.ts"
+      - "supabase/functions/sync-fixtures/sync.ts"
+      - "supabase/functions/sync-fixtures/sync_test.ts"
+      - "supabase/migrations/20261227130000_match_data.sql"
+      - "supabase/sql_checks/match_data_checks.sql"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/match_data.md
+    outputs:
+      - "codex/codex_checklist/game/match_data.md"
+      - "codex/reports/game/match_data.md"
+      - "codex/reports/game/match_data.verify.log"
