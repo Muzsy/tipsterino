@@ -33,7 +33,6 @@ import 'package:tipsterino/src/shared/widgets/look_picture.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../state/home_providers.dart';
-import '../widgets/install_hint.dart';
 
 /// What happened to the user's tickets, and what can be bet on today.
 class HomeScreen extends ConsumerWidget {
@@ -55,7 +54,6 @@ class HomeScreen extends ConsumerWidget {
             dailyBonusClaimProvider.select((state) => state.isClaimedNow),
           ))
         const DailyBonusTile(),
-      if (!isGuest) const InstallHint(),
       const TeamBlock(),
       const MatchFeedBlock(),
       const DailyQuestionBlock(),

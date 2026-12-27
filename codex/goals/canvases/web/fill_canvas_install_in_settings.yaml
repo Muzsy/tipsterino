@@ -1,0 +1,32 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a DoD pontokat.
+    outputs:
+      - "canvases/web/install_in_settings.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/features/home/presentation/screens/home_screen.dart"
+      - "app/lib/src/features/home/presentation/state/install_hint_provider.dart"
+      - "app/lib/src/features/home/presentation/widgets/install_hint.dart"
+      - "app/lib/src/features/settings/presentation/screens/settings_screen.dart"
+      - "app/test/widget/install_hint_test.dart"
+      - "app/test/widget/profile_screens_test.dart"
+      - "docs/setup/launch.md"
+      - "app/lib/src/features/settings/presentation/widgets/install_tile.dart"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/web/install_in_settings.md
+    outputs:
+      - "codex/codex_checklist/web/install_in_settings.md"
+      - "codex/reports/web/install_in_settings.md"
+      - "codex/reports/web/install_in_settings.verify.log"
