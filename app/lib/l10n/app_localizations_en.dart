@@ -2221,4 +2221,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get avatar_calm_cat => 'Card';
+
+  @override
+  String get league_table => 'Table';
+
+  @override
+  String get league_scorers => 'Top scorers';
+
+  @override
+  String get league_load_error => 'Could not load the table.';
+
+  @override
+  String get league_empty => 'This league has no table yet.';
+
+  @override
+  String get league_scorers_empty => 'Nobody has scored this season yet.';
+
+  @override
+  String get league_club => 'Club';
+
+  @override
+  String get league_played => 'P';
+
+  @override
+  String get league_won => 'W';
+
+  @override
+  String get league_drawn => 'D';
+
+  @override
+  String get league_lost => 'L';
+
+  @override
+  String get league_goals => 'Goals';
+
+  @override
+  String get league_goal_difference => 'GD';
+
+  @override
+  String get league_points => 'Pts';
+
+  @override
+  String get league_legend => 'P: played, GD: goal difference, Pts: points';
+
+  @override
+  String get league_legend_wide => 'P: played, W: won, D: drawn, L: lost, GD: goal difference, Pts: points';
+
+  @override
+  String get league_zone_promotion => 'Promotion or international cup';
+
+  @override
+  String get league_zone_relegation => 'Relegation';
+
+  @override
+  String league_updated(String time) {
+    return 'Updated: $time';
+  }
+
+  @override
+  String league_scorer_goals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count goals',
+      one: '1 goal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String league_scorer_detail(String club, int assists) {
+    String _temp0 = intl.Intl.pluralLogic(
+      assists,
+      locale: localeName,
+      other: '$assists assists',
+      one: '1 assist',
+    );
+    return '$club · $_temp0';
+  }
 }

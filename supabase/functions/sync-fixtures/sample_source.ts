@@ -10,6 +10,13 @@ import {
   type OddsPage,
 } from "./api_football.ts";
 
+import type {
+  ApiFixtureDetails,
+  ApiScorer,
+  ApiStandings,
+  MatchDataSource,
+} from "./match_data.ts";
+
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
 const FIRST_ID = 900_000_000;
@@ -24,14 +31,26 @@ const TEAMS: Record<number, string[]> = {
   78: ["Bayern München", "Dortmund", "Leipzig", "Leverkusen", "Mainz", "Köln"],
   61: ["PSG", "Marseille", "Lyon", "Monaco", "Lille", "Nice"],
 };
+/** The same club has the same id in every league. */
+const CLUBS = [...new Set(Object.values(TEAMS).flat())];
+const clubId = (name: string) => FIRST_ID + CLUBS.indexOf(name);
+const club = (name: string) => ({ id: clubId(name), name });
+/** One grey pixel. */
+const CREST = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNo" +
+  "AAAAggCBd81ytgAAAABJRU5ErkJggg==";
 const LEAGUE_IDS = Object.keys(TEAMS).map(Number);
+
+interface Club {
+  id: number;
+  name: string;
+}
 
 interface SampleMatch {
   fixture: ApiFixture;
   odds: ApiOdds | null;
 }
 
-export class SampleSource implements FixtureSource {
+export class SampleSource implements FixtureSource, MatchDataSource {
   constructor(private readonly now: Date) {}
 
   fixturesOn(date: string): Promise<ApiFixture[]> {
@@ -55,6 +74,106 @@ export class SampleSource implements FixtureSource {
       .filter((match) => match.fixture.league.id === leagueId)
       .flatMap((match) => match.odds ?? []);
     return Promise.resolve({ items, totalPages: 1 });
+  }
+
+  async detailedFixtures(ids: number[]): Promise<ApiFixtureDetails[]> {
+    return (await this.fixturesById(ids)).map((item) => {
+      const { home, away } = item.teams as { home: Club; away: Club };
+      const { home: homeGoals, away: awayGoals } = item.score.fulltime;
+      const hasLineups = item.fixture.status.short !== "PST" &&
+        Date.parse(item.fixture.date) - this.now.getTime() < HOUR_MS;
+      const player = (team: Club, number: number) => ({
+        id: team.id * 10 + number,
+        name: `${team.name} ${number}`,
+      });
+      const goals = (team: Club, count: number | null) =>
+        Array.from({ length: count ?? 0 }, (_, i) => ({
+          time: { elapsed: 12 + i * 20, extra: null },
+          team,
+          player: player(team, 9),
+          assist: player(team, 10),
+          type: "Goal",
+          detail: "Normal Goal",
+        }));
+      const isOver = homeGoals !== null;
+      return {
+        ...item,
+        fixture: {
+          ...item.fixture,
+          referee: "Minta Játékvezető",
+          venue: { name: `${home.name} Stadion`, city: "Mintaváros" },
+        },
+        league: { ...item.league, round: "Regular Season - 1" },
+        events: [...goals(home, homeGoals), ...goals(away, awayGoals)],
+        lineups: hasLineups
+          ? [home, away].map((team) => ({
+            team,
+            formation: "4-3-3",
+            coach: { name: `${team.name} edző` },
+            startXI: Array.from({ length: 11 }, (_, i) => ({
+              player: { ...player(team, i + 1), number: i + 1 },
+            })),
+            substitutes: [],
+          }))
+          : [],
+        statistics: isOver
+          ? [home, away].map((team) => ({
+            team,
+            statistics: [
+              { type: "Shots on Goal", value: 5 },
+              { type: "Ball Possession", value: "50%" },
+              { type: "expected_goals", value: "1.20" },
+            ],
+          }))
+          : [],
+      };
+    });
+  }
+
+  standings(leagueId: number, _season: number): Promise<ApiStandings[]> {
+    const teams = TEAMS[leagueId] ?? [];
+    return Promise.resolve([{
+      league: {
+        standings: [teams.map((name, i) => ({
+          rank: i + 1,
+          team: club(name),
+          points: 40 - i * 5,
+          form: "WDLWW",
+          description: i === 0
+            ? "Promotion - Champions League"
+            : i === teams.length - 1
+            ? "Relegation"
+            : null,
+          all: {
+            played: 18,
+            win: 12 - i,
+            draw: 4,
+            lose: 2 + i,
+            goals: { for: 35 - i * 3, against: 15 + i * 2 },
+          },
+        }))],
+      },
+    }]);
+  }
+
+  scorers(leagueId: number, _season: number): Promise<ApiScorer[]> {
+    return Promise.resolve(
+      (TEAMS[leagueId] ?? []).map((name, i) => ({
+        player: { id: clubId(name) * 10 + 9, name: `${name} 9` },
+        statistics: [{
+          team: club(name),
+          games: { appearences: 18 },
+          goals: { total: 14 - i * 2, assists: i },
+          penalty: { scored: i % 2 },
+        }],
+      })),
+    );
+  }
+
+  crest(_clubId: number): Promise<Uint8Array> {
+    return Promise.resolve(
+      Uint8Array.from(atob(CREST), (char) => char.charCodeAt(0)),
+    );
   }
 
   /** The same day always gives the same matches, so repeated syncs update them. */
@@ -109,7 +228,7 @@ export class SampleSource implements FixtureSource {
         },
       },
       league: { id: leagueId, season: 2026 },
-      teams: { home: { name: home }, away: { name: away } },
+      teams: { home: club(home), away: club(away) },
     };
 
     // Every 9th match has no odds, every 11th has odds the source stopped

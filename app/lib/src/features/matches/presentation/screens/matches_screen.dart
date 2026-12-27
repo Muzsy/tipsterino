@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
@@ -10,6 +11,7 @@ import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../../domain/match.dart';
 import '../../domain/matches_filter.dart';
+import '../state/league_table_providers.dart';
 import '../state/matches_providers.dart';
 import '../widgets/match_rows.dart';
 import '../widgets/matches_filter_bar.dart';
@@ -192,7 +194,8 @@ class _MatchList extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               if (isNewDay) _DayTitle(match.localDay),
-                              if (row.isFirst) _LeagueTitle(match.leagueName),
+                              if (row.isFirst)
+                                _LeagueTitle(match.leagueId, match.leagueName),
                               MatchRow(
                                 matches: row.matches,
                                 columns: columns,
@@ -242,21 +245,37 @@ class _DayTitle extends StatelessWidget {
   }
 }
 
-class _LeagueTitle extends StatelessWidget {
-  const _LeagueTitle(this.name);
+class _LeagueTitle extends ConsumerWidget {
+  const _LeagueTitle(this.id, this.name);
 
+  final int id;
   final String name;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
-      child: Text(
-        name,
-        style: theme.textTheme.titleSmall?.copyWith(
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
+      child: Row(
+        spacing: 8,
+        children: [
+          Expanded(
+            child: Text(
+              name,
+              style: theme.textTheme.titleSmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+          if (ref.watch(matchDataEnabledProvider))
+            TextButton(
+              onPressed: () => context.goNamed(
+                'league',
+                pathParameters: {'leagueId': '$id'},
+              ),
+              child: Text(AppLocalizations.of(context)!.league_table),
+            ),
+        ],
       ),
     );
   }

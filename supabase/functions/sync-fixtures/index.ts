@@ -1,6 +1,6 @@
-// Loads the coming week's matches and 1X2 odds, or with {"task": "results"} the
-// results that open tickets wait for. Started by the "sync-fixtures" and
-// "sync-results" cron jobs; see docs/setup/fixtures_sync.md.
+// Loads the coming week's matches and 1X2 odds. With {"task": …} it loads instead
+// the "results" that open tickets wait for, match "details", league "tables" or
+// club "crests". Started by cron jobs; see docs/setup/fixtures_sync.md.
 
 // Named in full: a self-hosted server does not read this function's deno.json.
 // deno-lint-ignore no-import-prefix
@@ -8,12 +8,24 @@ import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 
 import { ApiFootballSource, type FixtureSource } from "./api_football.ts";
 import { FreePlanSource } from "./free_plan_source.ts";
+import type { MatchDataSource } from "./match_data.ts";
+import {
+  type MatchDataStore,
+  syncCrests,
+  syncDetails,
+  syncTables,
+} from "./match_data_sync.ts";
 import { SampleSource } from "./sample_source.ts";
 import { type FixtureStore, syncFixtures, syncResults } from "./sync.ts";
 
 function env(name: string): string {
   return Deno.env.get(name)?.trim() ?? "";
 }
+
+const TASKS = ["fixtures", "results", "details", "tables", "crests"] as const;
+type Task = typeof TASKS[number];
+/** The free plan refuses the current season's tables and "ids" requests. */
+const PAID_TASKS = ["details", "tables"];
 
 function createSource(now: Date): FixtureSource {
   const apiKey = env("API_FOOTBALL_KEY");
@@ -32,7 +44,14 @@ function createSource(now: Date): FixtureSource {
   throw new Error("API_FOOTBALL_KEY is not set");
 }
 
-function createStore(): FixtureStore {
+function createMatchDataSource(now: Date): MatchDataSource {
+  // The crests are on a file server that knows no plans.
+  return env("API_FOOTBALL_SAMPLE") === "true"
+    ? new SampleSource(now)
+    : new ApiFootballSource(env("API_FOOTBALL_KEY"));
+}
+
+function createStore(): FixtureStore & MatchDataStore {
   const client = createClient(
     env("SUPABASE_URL"),
     env("SUPABASE_SERVICE_ROLE_KEY"),
@@ -70,6 +89,36 @@ function createStore(): FixtureStore {
     async saveOdds(rows) {
       check(await client.from("odds").upsert(rows));
     },
+    async saveClubs(rows) {
+      check(await client.from("clubs").upsert(rows));
+    },
+    async detailsDue() {
+      return check(await client.rpc("claim_details_due")) ?? [];
+    },
+    async tablesDue() {
+      return check(await client.rpc("claim_tables_due")) ?? [];
+    },
+    async crestsDue() {
+      return check(await client.rpc("claim_crests_due")) ?? [];
+    },
+    async saveDetails(rows) {
+      check(await client.from("fixture_details").upsert(rows));
+    },
+    async saveTable(row) {
+      check(await client.from("league_tables").upsert(row));
+    },
+    async saveCrest(clubId, image) {
+      const hex = Array.from(
+        image,
+        (byte) => byte.toString(16).padStart(2, "0"),
+      ).join("");
+      check(
+        await client.from("clubs").update({
+          crest: `\\x${hex}`,
+          crest_synced_at: new Date().toISOString(),
+        }).eq("id", clubId),
+      );
+    },
   };
 }
 
@@ -80,6 +129,22 @@ async function sameSecret(given: string, expected: string): Promise<boolean> {
     );
   const [a, b] = await Promise.all([digest(given), digest(expected)]);
   return a.reduce((diff, byte, i) => diff | (byte ^ b[i]), 0) === 0;
+}
+
+function run(task: Task, source: FixtureSource, now: Date) {
+  const store = createStore();
+  switch (task) {
+    case "fixtures":
+      return syncFixtures(source, store, now);
+    case "results":
+      return syncResults(source, store, now);
+    case "details":
+      return syncDetails(createMatchDataSource(now), store, now);
+    case "tables":
+      return syncTables(createMatchDataSource(now), store, now);
+    case "crests":
+      return syncCrests(createMatchDataSource(now), store);
+  }
 }
 
 Deno.serve(async (request) => {
@@ -98,12 +163,16 @@ Deno.serve(async (request) => {
 
   try {
     const { task = "fixtures" } = await request.json().catch(() => ({}));
-    if (task !== "fixtures" && task !== "results") {
+    if (!TASKS.includes(task)) {
       return Response.json({ error: "unknown_task" }, { status: 400 });
     }
     const now = new Date();
-    const sync = task === "results" ? syncResults : syncFixtures;
-    const result = await sync(createSource(now), createStore(), now);
+    // Also checks the settings, so it comes first for every task.
+    const source = createSource(now);
+    if (PAID_TASKS.includes(task) && env("API_FOOTBALL_PLAN") === "free") {
+      return Response.json({ skipped: "free_plan" });
+    }
+    const result = await run(task, source, now);
     if (result.errors.length > 0) {
       console.error(`sync-fixtures (${task}) finished with errors`, result);
       return Response.json(result, { status: 502 });

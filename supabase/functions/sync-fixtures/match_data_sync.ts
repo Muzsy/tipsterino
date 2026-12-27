@@ -1,0 +1,109 @@
+// Downloads what the database says is due: match details, league tables, crests.
+
+import {
+  type FixtureRow,
+  MAX_IDS_PER_CALL,
+  toFixtureRow,
+} from "./api_football.ts";
+import {
+  type FixtureDetailsRow,
+  isUsableCrest,
+  type LeagueTableRow,
+  type MatchDataSource,
+  toDetailsRow,
+  toScorerRows,
+  toStandingRows,
+} from "./match_data.ts";
+
+export interface MatchDataStore {
+  /** Each call marks what it returns as asked for. */
+  detailsDue(): Promise<number[]>;
+  tablesDue(): Promise<{ league_id: number; season: number }[]>;
+  crestsDue(): Promise<number[]>;
+  saveFixtures(rows: FixtureRow[]): Promise<void>;
+  saveDetails(rows: FixtureDetailsRow[]): Promise<void>;
+  saveTable(row: LeagueTableRow): Promise<void>;
+  saveCrest(clubId: number, image: Uint8Array): Promise<void>;
+}
+
+export interface MatchDataResult {
+  saved: number;
+  errors: string[];
+}
+
+/** One failure is reported and does not stop the others. */
+async function forEach<T>(
+  items: T[],
+  work: (item: T) => Promise<number>,
+): Promise<MatchDataResult> {
+  const result: MatchDataResult = { saved: 0, errors: [] };
+  for (const item of items) {
+    try {
+      result.saved += await work(item);
+    } catch (error) {
+      result.errors.push(
+        error instanceof Error ? error.message : String(error),
+      );
+    }
+  }
+  return result;
+}
+
+export async function syncDetails(
+  source: MatchDataSource,
+  store: MatchDataStore,
+  now: Date,
+): Promise<MatchDataResult> {
+  const ids = await store.detailsDue();
+  const batches: number[][] = [];
+  for (let i = 0; i < ids.length; i += MAX_IDS_PER_CALL) {
+    batches.push(ids.slice(i, i + MAX_IDS_PER_CALL));
+  }
+  return forEach(batches, async (batch) => {
+    const usable = (await source.detailedFixtures(batch)).flatMap((item) => {
+      const fixture = toFixtureRow(item, now);
+      return fixture ? [{ fixture, details: toDetailsRow(item, now) }] : [];
+    });
+    if (usable.length === 0) return 0;
+    // The same answer has the result too, also of matches without a tip.
+    await store.saveFixtures(usable.map(({ fixture }) => fixture));
+    await store.saveDetails(usable.map(({ details }) => details));
+    return usable.length;
+  });
+}
+
+export async function syncTables(
+  source: MatchDataSource,
+  store: MatchDataStore,
+  now: Date,
+): Promise<MatchDataResult> {
+  return forEach(await store.tablesDue(), async ({ league_id, season }) => {
+    const standings = toStandingRows(await source.standings(league_id, season));
+    const scorers = toScorerRows(await source.scorers(league_id, season));
+    // An empty answer must not wipe a table that was there before.
+    if (standings.length === 0 && scorers.length === 0) return 0;
+    await store.saveTable({
+      league_id,
+      season,
+      standings,
+      scorers,
+      synced_at: now.toISOString(),
+    });
+    return 1;
+  });
+}
+
+export async function syncCrests(
+  source: MatchDataSource,
+  store: MatchDataStore,
+): Promise<MatchDataResult> {
+  return forEach(await store.crestsDue(), async (clubId) => {
+    const image = await source.crest(clubId);
+    if (!image) return 0;
+    if (!isUsableCrest(image)) {
+      throw new Error(`Crest of club ${clubId}: not a usable PNG`);
+    }
+    await store.saveCrest(clubId, image);
+    return 1;
+  });
+}

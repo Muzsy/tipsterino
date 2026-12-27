@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
+import 'package:tipsterino/src/core/clients/club_crests.dart';
 
 import '../theme/app_skin.dart';
 import '../theme/team_colors.dart';
@@ -36,22 +39,36 @@ class LookPanel extends StatelessWidget {
   );
 }
 
-/// A team in its colours, the way the current look draws it. The name has to be
-/// beside it as text.
-class TeamPicture extends StatelessWidget {
+/// The crest of a team or, when the server has none, the team in its colours, the
+/// way the current look draws it. The name has to be beside it as text.
+class TeamPicture extends ConsumerWidget {
   const TeamPicture(this.team, {super.key, required this.height});
 
   final String team;
   final double height;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final style = AppSkin.of(context).style;
-    return SvgPicture.string(
+    final width = height * style.teamAspectRatio;
+    final drawing = SvgPicture.string(
       style.teamSvg(TeamColors.of(team)),
       height: height,
-      width: height * style.teamAspectRatio,
+      width: width,
       excludeFromSemantics: true,
+    );
+    final crests = ref.watch(clubCrestsProvider).valueOrNull;
+    final url = crests?.urls[team];
+    if (crests == null || url == null) return drawing;
+    return Image.network(
+      url,
+      headers: crests.headers,
+      height: height,
+      width: width,
+      fit: BoxFit.contain,
+      excludeFromSemantics: true,
+      frameBuilder: (_, child, frame, _) => frame == null ? drawing : child,
+      errorBuilder: (_, _, _) => drawing,
     );
   }
 }

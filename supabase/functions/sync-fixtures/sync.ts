@@ -14,14 +14,40 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 /** Safety stop: one league has about 3 pages of odds (10 matches per page). */
 const MAX_ODDS_PAGES = 10;
 
+export interface ClubRow {
+  id: number;
+  name: string;
+}
+
 export interface FixtureStore {
   enabledLeagueIds(): Promise<number[]>;
   /** Not started matches stored with a kickoff in [from, to). */
   openFixtureIds(from: Date, to: Date): Promise<number[]>;
   /** Matches whose result an open tip is waiting for. */
   awaitingResultIds(): Promise<number[]>;
+  saveClubs(rows: ClubRow[]): Promise<void>;
   saveFixtures(rows: FixtureRow[]): Promise<void>;
   saveOdds(rows: OddsRow[]): Promise<void>;
+}
+
+/** The clubs of the matches, each once. */
+export function clubsOf(rows: FixtureRow[]): ClubRow[] {
+  const clubs = new Map<number, ClubRow>();
+  for (const row of rows) {
+    if (row.home_club_id !== null) {
+      clubs.set(row.home_club_id, {
+        id: row.home_club_id,
+        name: row.home_team,
+      });
+    }
+    if (row.away_club_id !== null) {
+      clubs.set(row.away_club_id, {
+        id: row.away_club_id,
+        name: row.away_team,
+      });
+    }
+  }
+  return [...clubs.values()];
 }
 
 export interface SyncResult {
@@ -81,7 +107,11 @@ export async function syncFixtures(
     if (items) collect(items);
   }
 
-  if (fixtures.size > 0) await store.saveFixtures([...fixtures.values()]);
+  if (fixtures.size > 0) {
+    const rows = [...fixtures.values()];
+    await store.saveFixtures(rows);
+    await store.saveClubs(clubsOf(rows));
+  }
 
   const seasons = new Map<string, [number, number]>();
   for (const { status, league_id, season } of fixtures.values()) {

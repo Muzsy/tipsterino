@@ -3,6 +3,8 @@
 ## 🎯 Funkció
 A `sync-fixtures` cron feladat 30 percenként elindítja az azonos nevű Edge Functiont, amely letölti a következő hét meccseit és 1X2 oddsait. A `sync-results` 5 percenként ugyanezt a függvényt hívja `{"task": "results"}` törzzsel, és azoknak az esedékes meccseknek az eredményét kéri le, amelyekre nyitott tipp vár.
 
+A `sync-match-data` a meccsrészleteket, a tabellákat és a csapatcímereket tölti le, ha be vannak kapcsolva: `docs/core_logic/match_data.md`.
+
 ## 🧠 Fejlesztési részletek
 ### Helyi használat, API-kulcs nélkül
 ```bash
