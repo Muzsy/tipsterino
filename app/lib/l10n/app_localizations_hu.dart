@@ -1970,7 +1970,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get teams_chat_empty => 'Itt beszélhetitek meg a tippeket, és ide érkeznek a csapatmeccs hírei is. Írd meg az első üzenetet!';
 
   @override
-  String get teams_chat_deleted => 'A kapitány törölte ezt az üzenetet.';
+  String get teams_chat_deleted => 'Ezt az üzenetet törölték.';
 
   @override
   String get teams_chat_delete => 'Üzenet törlése';
@@ -2711,4 +2711,429 @@ class AppLocalizationsHu extends AppLocalizations {
   String match_questions_right(String points) {
     return 'Eltaláltad! +$points pont';
   }
+
+  @override
+  String get auth_error_suspended => 'A fiókodat felfüggesztettük. Az okát e-mailben megírtuk, arra a levélre válaszolhatsz.';
+
+  @override
+  String get admin_title => 'Kezelőfelület';
+
+  @override
+  String get admin_tab_reports => 'Jelentések';
+
+  @override
+  String get admin_tab_users => 'Felhasználók';
+
+  @override
+  String get admin_tab_decisions => 'Intézkedések';
+
+  @override
+  String get admin_tab_settings => 'Beállítások';
+
+  @override
+  String get admin_refresh => 'Frissítés';
+
+  @override
+  String get admin_reports_open => 'Nyitott';
+
+  @override
+  String get admin_reports_closed => 'Lezárt';
+
+  @override
+  String get admin_reports_none => 'Nincs nyitott jelentés.';
+
+  @override
+  String get admin_reports_none_closed => 'Még nincs lezárt jelentés.';
+
+  @override
+  String get admin_target_message => 'Üzenet';
+
+  @override
+  String get admin_target_profile => 'Felhasználónév';
+
+  @override
+  String get admin_target_team_message => 'Csapatchat';
+
+  @override
+  String get admin_target_team => 'Csapatnév';
+
+  @override
+  String admin_earlier_decisions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Korábbi intézkedés vele szemben: $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String admin_reported_user(String nickname) {
+    return 'Jelentett: $nickname';
+  }
+
+  @override
+  String get admin_decide => 'Intézkedés';
+
+  @override
+  String get admin_dismiss => 'Nincs teendő';
+
+  @override
+  String get admin_report_dismissed => 'Jelentés lezárva';
+
+  @override
+  String get admin_resolution_dismissed => 'Intézkedés nélkül lezárva';
+
+  @override
+  String get admin_resolution_actioned => 'Intézkedéssel lezárva';
+
+  @override
+  String admin_decision_title(String nickname) {
+    return 'Intézkedés: $nickname';
+  }
+
+  @override
+  String get admin_decision_submit => 'Végrehajtás';
+
+  @override
+  String get admin_decision_done => 'Kész. Az értesítő levél az Intézkedések fülön vár.';
+
+  @override
+  String get admin_decision_none => 'Válassz legalább egy intézkedést.';
+
+  @override
+  String get admin_decision_name_missing => 'Írd be az új nevet.';
+
+  @override
+  String get admin_action_remove_content => 'Üzenet törlése';
+
+  @override
+  String get admin_action_rename_user => 'Felhasználónév cseréje';
+
+  @override
+  String get admin_action_rename_team => 'Csapatnév cseréje';
+
+  @override
+  String get admin_new_name => 'Új név';
+
+  @override
+  String get admin_new_name_rules => '3–20 karakter: kisbetű ékezet nélkül, szám, pont és aláhúzás.';
+
+  @override
+  String get admin_sanction_none => 'Nincs figyelmeztetés vagy felfüggesztés';
+
+  @override
+  String get admin_sanction_warn => 'Figyelmeztetés';
+
+  @override
+  String get admin_sanction_suspend => 'Felfüggesztés';
+
+  @override
+  String admin_suspend_days(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days nap',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admin_suspend_forever => 'Határozatlan ideig';
+
+  @override
+  String get admin_reason => 'Indoklás';
+
+  @override
+  String get admin_reason_info => 'A felhasználó ezt kapja meg az értesítő levélben.';
+
+  @override
+  String get admin_reason_missing => 'Írd le az indoklást.';
+
+  @override
+  String get admin_refusal_protected => 'Ezzel a felhasználóval szemben te nem intézkedhetsz.';
+
+  @override
+  String get admin_refusal_already_resolved => 'Ezt a jelentést közben már lezárták.';
+
+  @override
+  String get admin_refusal_content_gone => 'Az üzenet már nincs meg.';
+
+  @override
+  String get admin_refusal_invalid_name => 'Ez a név nem megfelelő.';
+
+  @override
+  String get admin_refusal_name_taken => 'Ez a felhasználónév foglalt.';
+
+  @override
+  String get admin_refusal_no_team => 'A felhasználó már nem kapitánya egyetlen csapatnak sem.';
+
+  @override
+  String get admin_refusal_insufficient_balance => 'Ennyi TippCoin nincs az egyenlegén.';
+
+  @override
+  String get admin_refusal_wrong_name => 'Nem ez a felhasználóneve.';
+
+  @override
+  String get admin_refusal_out_of_range => 'Az érték a megengedett határokon kívül van.';
+
+  @override
+  String get admin_refusal_conflict => 'Ez ütközik egy másik beállítással. A legkisebb tét nem lehet nagyobb a legnagyobbnál, az pedig a legnagyobb nyereménynél.';
+
+  @override
+  String get admin_done_warn => 'Figyelmeztetés';
+
+  @override
+  String get admin_done_remove_content => 'A jelentett üzenet törlése';
+
+  @override
+  String admin_done_rename_user(String old, String name) {
+    return 'Új felhasználónév: $old helyett $name';
+  }
+
+  @override
+  String admin_done_rename_team(String old, String name) {
+    return 'Új csapatnév: $old helyett $name';
+  }
+
+  @override
+  String admin_done_suspend_until(String time) {
+    return 'A fiók felfüggesztése eddig: $time';
+  }
+
+  @override
+  String get admin_done_suspend => 'A fiók felfüggesztése határozatlan ideig';
+
+  @override
+  String get admin_done_lift_suspension => 'A felfüggesztés feloldása';
+
+  @override
+  String admin_done_adjust_balance(String amount) {
+    return 'Egyenleg helyesbítése: $amount';
+  }
+
+  @override
+  String admin_decision_reason(String reason) {
+    return 'Indoklás: $reason';
+  }
+
+  @override
+  String get admin_decisions_none => 'Még nem volt intézkedés.';
+
+  @override
+  String get admin_decisions_unsent => 'Levélre vár';
+
+  @override
+  String get admin_decisions_none_unsent => 'Minden értesítő levél elment.';
+
+  @override
+  String admin_email_to(String email) {
+    return 'Címzett: $email';
+  }
+
+  @override
+  String get admin_email_write => 'Levél írása';
+
+  @override
+  String get admin_email_mark_sent => 'Elküldtem';
+
+  @override
+  String get admin_email_copy => 'Szöveg másolása';
+
+  @override
+  String get admin_email_copied => 'A levél szövege a vágólapon van.';
+
+  @override
+  String get admin_email_no_app => 'Nem nyílt meg levelezőprogram. Másold ki a szöveget, és úgy küldd el.';
+
+  @override
+  String get admin_email_waiting => 'Az értesítő levél még nem ment el.';
+
+  @override
+  String admin_email_sent_at(String time) {
+    return 'Levél elküldve: $time';
+  }
+
+  @override
+  String get admin_email_subject => 'Döntés a Tipsterino-fiókodról';
+
+  @override
+  String admin_email_greeting(String nickname) {
+    return 'Szia $nickname!';
+  }
+
+  @override
+  String get admin_email_decision => 'A fiókoddal kapcsolatban ezt a döntést hoztuk:';
+
+  @override
+  String admin_email_reason(String reason) {
+    return 'Az indoklás: $reason';
+  }
+
+  @override
+  String admin_email_content(String content) {
+    return 'Az érintett tartalom: „$content”';
+  }
+
+  @override
+  String get admin_email_appeal => 'A szabályok az Általános Szerződési Feltételek 8. és 9. pontjában vannak. Ha nem értesz egyet a döntéssel, válaszolj erre a levélre, és újra megvizsgáljuk. Ettől függetlenül bírósághoz is fordulhatsz.';
+
+  @override
+  String get admin_users_search => 'Felhasználónév vagy e-mail-cím';
+
+  @override
+  String get admin_nickname => 'Felhasználónév';
+
+  @override
+  String get admin_users_suspended => 'Csak a felfüggesztettek';
+
+  @override
+  String get admin_users_none => 'Nincs ilyen felhasználó.';
+
+  @override
+  String get admin_users_cut => 'Csak az első 50 látszik. Szűkítsd a keresést.';
+
+  @override
+  String admin_registered(String time) {
+    return 'Regisztrált: $time';
+  }
+
+  @override
+  String get admin_staff => 'kezelő';
+
+  @override
+  String get admin_suspended => 'Felfüggesztve';
+
+  @override
+  String admin_open_reports(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nyitott jelentés',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String admin_until(String time) {
+    return 'eddig: $time';
+  }
+
+  @override
+  String get admin_user_title => 'Felhasználó';
+
+  @override
+  String get admin_user_gone => 'Ez a felhasználó már nem létezik.';
+
+  @override
+  String get admin_user_role => 'Szerep';
+
+  @override
+  String get admin_role_moderator => 'Moderátor';
+
+  @override
+  String get admin_user_email => 'E-mail-cím';
+
+  @override
+  String admin_user_email_unconfirmed(String email) {
+    return '$email (nincs megerősítve)';
+  }
+
+  @override
+  String get admin_user_registered => 'Regisztrált';
+
+  @override
+  String get admin_user_last_sign_in => 'Utolsó belépés';
+
+  @override
+  String get admin_user_balance => 'Egyenleg';
+
+  @override
+  String get admin_user_team => 'Csapat';
+
+  @override
+  String admin_user_captain(String team) {
+    return '$team (kapitány)';
+  }
+
+  @override
+  String get admin_user_reports => 'Jelentések róla';
+
+  @override
+  String admin_user_reports_count(int all, int open) {
+    return '$all, ebből nyitott: $open';
+  }
+
+  @override
+  String get admin_lift_suspension => 'Felfüggesztés feloldása';
+
+  @override
+  String get admin_adjust_balance => 'Egyenleg helyesbítése';
+
+  @override
+  String get admin_adjust_balance_submit => 'Helyesbítés';
+
+  @override
+  String get admin_adjust_balance_amount => 'TippCoin';
+
+  @override
+  String get admin_adjust_balance_info => 'Ennyivel változik az egyenleg. Levonásnál mínusz jellel írd.';
+
+  @override
+  String get admin_adjust_balance_reason_info => 'A felhasználó a TippCoin-mozgásai között is látja.';
+
+  @override
+  String get admin_adjust_balance_invalid => 'Adj meg egy nullától különböző egész számot, legfeljebb egymilliót.';
+
+  @override
+  String get admin_make_moderator => 'Moderátorrá teszem';
+
+  @override
+  String get admin_remove_moderator => 'Nem moderátor többé';
+
+  @override
+  String get admin_moderator_info => 'A moderátor elbírálja a jelentéseket, és legfeljebb 30 napra felfüggeszthet. E-mail-címet, egyenleget és beállítást nem lát.';
+
+  @override
+  String get admin_delete_user => 'Fiók törlése';
+
+  @override
+  String get admin_delete_user_submit => 'Végleges törlés';
+
+  @override
+  String admin_delete_user_info(String nickname) {
+    return '$nickname fiókja minden adatával együtt véglegesen törlődik, az e-mail-címe is. Ha értesíteni kell, előbb írj neki. A megerősítéshez írd be a felhasználónevét.';
+  }
+
+  @override
+  String get admin_delete_user_done => 'Fiók törölve';
+
+  @override
+  String get admin_setting_info => 'A változás azonnal, minden játékosnál érvényes.';
+
+  @override
+  String get admin_setting_feed_info => 'A barátok csak a mostani átkapcsolás utáni tippeket látják majd, a korábbiak nem jelennek meg.';
+
+  @override
+  String admin_setting_range(String min, String max) {
+    return '$min és $max között';
+  }
+
+  @override
+  String get admin_setting_save => 'Mentés';
+
+  @override
+  String get admin_setting_turn_on => 'Bekapcsolás';
+
+  @override
+  String get admin_setting_turn_off => 'Kikapcsolás';
+
+  @override
+  String get admin_setting_saved => 'Elmentve';
+
+  @override
+  String get admin_setting_changes => 'Legutóbbi módosítások';
+
+  @override
+  String get admin_setting_changes_none => 'Még nem volt módosítás.';
 }

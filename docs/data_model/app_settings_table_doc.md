@@ -38,9 +38,9 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 
 ## 🧠 Szabályok
 - Olvasás a szerveren: `public.app_setting('stake_max')`, ismeretlen kulcsnál hibát dob. Az appban: `appSettingsProvider` (`get_app_settings()`, vendég is hívhatja).
-- Módosítani csak az adatbázis tulajdonosa tud, vagyis a Supabase kezelőfelületén: a `value` oszlopot kell átírni.
+- Módosítani az admin tud a kezelőfelületen (`staff_change_setting()`, `docs/core_logic/admin.md`), vagy az adatbázis tulajdonosa a szerveren.
 - Az értéknek `min_value` és `max_value` közé kell esnie, továbbá `stake_min ≤ stake_max ≤ payout_max`. Ha két összefüggő érték együtt változik, egyetlen `UPDATE` utasításban kell.
-- Minden változás az `app_settings_log` táblába kerül, a `reward_definitions` módosításai is. A kezelőfelületről végzett módosításnál a `changed_by` értéke `postgres`, mert a felület nem adja át, ki van belépve.
+- Minden változás az `app_settings_log` táblába kerül, a `reward_definitions` módosításai is. A `changed_by` az admin azonosítója; a Supabase Studióból vagy SQL-ből végzett módosításnál `postgres`.
 - Új beállítás migrációval kerül be, alsó és felső határral.
 
 ## 🧪 Tesztek

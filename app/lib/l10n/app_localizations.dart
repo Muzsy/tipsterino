@@ -3530,7 +3530,7 @@ abstract class AppLocalizations {
   /// No description provided for @teams_chat_deleted.
   ///
   /// In en, this message translates to:
-  /// **'The captain deleted this message.'**
+  /// **'This message was deleted.'**
   String get teams_chat_deleted;
 
   /// No description provided for @teams_chat_delete.
@@ -4702,6 +4702,738 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You got it right! +{points} points'**
   String match_questions_right(String points);
+
+  /// No description provided for @auth_error_suspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is suspended. We emailed you the reason, and you can reply to that email.'**
+  String get auth_error_suspended;
+
+  /// No description provided for @admin_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get admin_title;
+
+  /// No description provided for @admin_tab_reports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get admin_tab_reports;
+
+  /// No description provided for @admin_tab_users.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get admin_tab_users;
+
+  /// No description provided for @admin_tab_decisions.
+  ///
+  /// In en, this message translates to:
+  /// **'Decisions'**
+  String get admin_tab_decisions;
+
+  /// No description provided for @admin_tab_settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get admin_tab_settings;
+
+  /// No description provided for @admin_refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get admin_refresh;
+
+  /// No description provided for @admin_reports_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get admin_reports_open;
+
+  /// No description provided for @admin_reports_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get admin_reports_closed;
+
+  /// No description provided for @admin_reports_none.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no open reports.'**
+  String get admin_reports_none;
+
+  /// No description provided for @admin_reports_none_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no closed reports yet.'**
+  String get admin_reports_none_closed;
+
+  /// No description provided for @admin_target_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get admin_target_message;
+
+  /// No description provided for @admin_target_profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Nickname'**
+  String get admin_target_profile;
+
+  /// No description provided for @admin_target_team_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Team chat'**
+  String get admin_target_team_message;
+
+  /// No description provided for @admin_target_team.
+  ///
+  /// In en, this message translates to:
+  /// **'Team name'**
+  String get admin_target_team;
+
+  /// No description provided for @admin_earlier_decisions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 earlier decision about this user} other{{count} earlier decisions about this user}}'**
+  String admin_earlier_decisions(int count);
+
+  /// No description provided for @admin_reported_user.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported: {nickname}'**
+  String admin_reported_user(String nickname);
+
+  /// No description provided for @admin_decide.
+  ///
+  /// In en, this message translates to:
+  /// **'Take action'**
+  String get admin_decide;
+
+  /// No description provided for @admin_dismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'No action needed'**
+  String get admin_dismiss;
+
+  /// No description provided for @admin_report_dismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Report closed'**
+  String get admin_report_dismissed;
+
+  /// No description provided for @admin_resolution_dismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed without action'**
+  String get admin_resolution_dismissed;
+
+  /// No description provided for @admin_resolution_actioned.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed with action'**
+  String get admin_resolution_actioned;
+
+  /// No description provided for @admin_decision_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Take action: {nickname}'**
+  String admin_decision_title(String nickname);
+
+  /// No description provided for @admin_decision_submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get admin_decision_submit;
+
+  /// No description provided for @admin_decision_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. The email to the user is waiting on the Decisions tab.'**
+  String get admin_decision_done;
+
+  /// No description provided for @admin_decision_none.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one measure.'**
+  String get admin_decision_none;
+
+  /// No description provided for @admin_decision_name_missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the new name.'**
+  String get admin_decision_name_missing;
+
+  /// No description provided for @admin_action_remove_content.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the message'**
+  String get admin_action_remove_content;
+
+  /// No description provided for @admin_action_rename_user.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the nickname'**
+  String get admin_action_rename_user;
+
+  /// No description provided for @admin_action_rename_team.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the team name'**
+  String get admin_action_rename_team;
+
+  /// No description provided for @admin_new_name.
+  ///
+  /// In en, this message translates to:
+  /// **'New name'**
+  String get admin_new_name;
+
+  /// No description provided for @admin_new_name_rules.
+  ///
+  /// In en, this message translates to:
+  /// **'3–20 characters: lowercase letters without accents, digits, dot and underscore.'**
+  String get admin_new_name_rules;
+
+  /// No description provided for @admin_sanction_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No warning or suspension'**
+  String get admin_sanction_none;
+
+  /// No description provided for @admin_sanction_warn.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get admin_sanction_warn;
+
+  /// No description provided for @admin_sanction_suspend.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspension'**
+  String get admin_sanction_suspend;
+
+  /// No description provided for @admin_suspend_days.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}}'**
+  String admin_suspend_days(int days);
+
+  /// No description provided for @admin_suspend_forever.
+  ///
+  /// In en, this message translates to:
+  /// **'Without an end'**
+  String get admin_suspend_forever;
+
+  /// No description provided for @admin_reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get admin_reason;
+
+  /// No description provided for @admin_reason_info.
+  ///
+  /// In en, this message translates to:
+  /// **'The user gets this in the email.'**
+  String get admin_reason_info;
+
+  /// No description provided for @admin_reason_missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the reason.'**
+  String get admin_reason_missing;
+
+  /// No description provided for @admin_refusal_protected.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot take action against this user.'**
+  String get admin_refusal_protected;
+
+  /// No description provided for @admin_refusal_already_resolved.
+  ///
+  /// In en, this message translates to:
+  /// **'This report has already been closed.'**
+  String get admin_refusal_already_resolved;
+
+  /// No description provided for @admin_refusal_content_gone.
+  ///
+  /// In en, this message translates to:
+  /// **'The message is already gone.'**
+  String get admin_refusal_content_gone;
+
+  /// No description provided for @admin_refusal_invalid_name.
+  ///
+  /// In en, this message translates to:
+  /// **'This name is not valid.'**
+  String get admin_refusal_invalid_name;
+
+  /// No description provided for @admin_refusal_name_taken.
+  ///
+  /// In en, this message translates to:
+  /// **'This nickname is taken.'**
+  String get admin_refusal_name_taken;
+
+  /// No description provided for @admin_refusal_no_team.
+  ///
+  /// In en, this message translates to:
+  /// **'This user is no longer the captain of a team.'**
+  String get admin_refusal_no_team;
+
+  /// No description provided for @admin_refusal_insufficient_balance.
+  ///
+  /// In en, this message translates to:
+  /// **'The balance is lower than this.'**
+  String get admin_refusal_insufficient_balance;
+
+  /// No description provided for @admin_refusal_wrong_name.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not their nickname.'**
+  String get admin_refusal_wrong_name;
+
+  /// No description provided for @admin_refusal_out_of_range.
+  ///
+  /// In en, this message translates to:
+  /// **'The value is out of range.'**
+  String get admin_refusal_out_of_range;
+
+  /// No description provided for @admin_refusal_conflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This conflicts with another setting. The smallest stake cannot exceed the largest, and that cannot exceed the largest payout.'**
+  String get admin_refusal_conflict;
+
+  /// No description provided for @admin_done_warn.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get admin_done_warn;
+
+  /// No description provided for @admin_done_remove_content.
+  ///
+  /// In en, this message translates to:
+  /// **'The reported message was deleted'**
+  String get admin_done_remove_content;
+
+  /// No description provided for @admin_done_rename_user.
+  ///
+  /// In en, this message translates to:
+  /// **'New nickname: {name} instead of {old}'**
+  String admin_done_rename_user(String old, String name);
+
+  /// No description provided for @admin_done_rename_team.
+  ///
+  /// In en, this message translates to:
+  /// **'New team name: {name} instead of {old}'**
+  String admin_done_rename_team(String old, String name);
+
+  /// No description provided for @admin_done_suspend_until.
+  ///
+  /// In en, this message translates to:
+  /// **'The account is suspended until {time}'**
+  String admin_done_suspend_until(String time);
+
+  /// No description provided for @admin_done_suspend.
+  ///
+  /// In en, this message translates to:
+  /// **'The account is suspended without an end'**
+  String get admin_done_suspend;
+
+  /// No description provided for @admin_done_lift_suspension.
+  ///
+  /// In en, this message translates to:
+  /// **'The suspension was lifted'**
+  String get admin_done_lift_suspension;
+
+  /// No description provided for @admin_done_adjust_balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance correction: {amount}'**
+  String admin_done_adjust_balance(String amount);
+
+  /// No description provided for @admin_decision_reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String admin_decision_reason(String reason);
+
+  /// No description provided for @admin_decisions_none.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no decisions yet.'**
+  String get admin_decisions_none;
+
+  /// No description provided for @admin_decisions_unsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Email not sent'**
+  String get admin_decisions_unsent;
+
+  /// No description provided for @admin_decisions_none_unsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Every email has been sent.'**
+  String get admin_decisions_none_unsent;
+
+  /// No description provided for @admin_email_to.
+  ///
+  /// In en, this message translates to:
+  /// **'To: {email}'**
+  String admin_email_to(String email);
+
+  /// No description provided for @admin_email_write.
+  ///
+  /// In en, this message translates to:
+  /// **'Write email'**
+  String get admin_email_write;
+
+  /// No description provided for @admin_email_mark_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'I sent it'**
+  String get admin_email_mark_sent;
+
+  /// No description provided for @admin_email_copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy text'**
+  String get admin_email_copy;
+
+  /// No description provided for @admin_email_copied.
+  ///
+  /// In en, this message translates to:
+  /// **'The text of the email was copied.'**
+  String get admin_email_copied;
+
+  /// No description provided for @admin_email_no_app.
+  ///
+  /// In en, this message translates to:
+  /// **'No email app opened. Copy the text and send it that way.'**
+  String get admin_email_no_app;
+
+  /// No description provided for @admin_email_waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'The email has not been sent yet.'**
+  String get admin_email_waiting;
+
+  /// No description provided for @admin_email_sent_at.
+  ///
+  /// In en, this message translates to:
+  /// **'Email sent: {time}'**
+  String admin_email_sent_at(String time);
+
+  /// No description provided for @admin_email_subject.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision about your Tipsterino account'**
+  String get admin_email_subject;
+
+  /// No description provided for @admin_email_greeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi {nickname},'**
+  String admin_email_greeting(String nickname);
+
+  /// No description provided for @admin_email_decision.
+  ///
+  /// In en, this message translates to:
+  /// **'We made this decision about your account:'**
+  String get admin_email_decision;
+
+  /// No description provided for @admin_email_reason.
+  ///
+  /// In en, this message translates to:
+  /// **'The reason: {reason}'**
+  String admin_email_reason(String reason);
+
+  /// No description provided for @admin_email_content.
+  ///
+  /// In en, this message translates to:
+  /// **'The content concerned: \"{content}\"'**
+  String admin_email_content(String content);
+
+  /// No description provided for @admin_email_appeal.
+  ///
+  /// In en, this message translates to:
+  /// **'The rules are in sections 8 and 9 of the Terms and Conditions. If you disagree with the decision, reply to this email and we will review it. You can also go to court.'**
+  String get admin_email_appeal;
+
+  /// No description provided for @admin_users_search.
+  ///
+  /// In en, this message translates to:
+  /// **'Nickname or email address'**
+  String get admin_users_search;
+
+  /// No description provided for @admin_nickname.
+  ///
+  /// In en, this message translates to:
+  /// **'Nickname'**
+  String get admin_nickname;
+
+  /// No description provided for @admin_users_suspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Only suspended'**
+  String get admin_users_suspended;
+
+  /// No description provided for @admin_users_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No such user.'**
+  String get admin_users_none;
+
+  /// No description provided for @admin_users_cut.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first 50 are shown. Narrow the search.'**
+  String get admin_users_cut;
+
+  /// No description provided for @admin_registered.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered: {time}'**
+  String admin_registered(String time);
+
+  /// No description provided for @admin_staff.
+  ///
+  /// In en, this message translates to:
+  /// **'staff'**
+  String get admin_staff;
+
+  /// No description provided for @admin_suspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get admin_suspended;
+
+  /// No description provided for @admin_open_reports.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 open report} other{{count} open reports}}'**
+  String admin_open_reports(int count);
+
+  /// No description provided for @admin_until.
+  ///
+  /// In en, this message translates to:
+  /// **'until {time}'**
+  String admin_until(String time);
+
+  /// No description provided for @admin_user_title.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get admin_user_title;
+
+  /// No description provided for @admin_user_gone.
+  ///
+  /// In en, this message translates to:
+  /// **'This user no longer exists.'**
+  String get admin_user_gone;
+
+  /// No description provided for @admin_user_role.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get admin_user_role;
+
+  /// No description provided for @admin_role_moderator.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderator'**
+  String get admin_role_moderator;
+
+  /// No description provided for @admin_user_email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get admin_user_email;
+
+  /// No description provided for @admin_user_email_unconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'{email} (not confirmed)'**
+  String admin_user_email_unconfirmed(String email);
+
+  /// No description provided for @admin_user_registered.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered'**
+  String get admin_user_registered;
+
+  /// No description provided for @admin_user_last_sign_in.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sign-in'**
+  String get admin_user_last_sign_in;
+
+  /// No description provided for @admin_user_balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get admin_user_balance;
+
+  /// No description provided for @admin_user_team.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get admin_user_team;
+
+  /// No description provided for @admin_user_captain.
+  ///
+  /// In en, this message translates to:
+  /// **'{team} (captain)'**
+  String admin_user_captain(String team);
+
+  /// No description provided for @admin_user_reports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports about them'**
+  String get admin_user_reports;
+
+  /// No description provided for @admin_user_reports_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{all}, open: {open}'**
+  String admin_user_reports_count(int all, int open);
+
+  /// No description provided for @admin_lift_suspension.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift suspension'**
+  String get admin_lift_suspension;
+
+  /// No description provided for @admin_adjust_balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct balance'**
+  String get admin_adjust_balance;
+
+  /// No description provided for @admin_adjust_balance_submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get admin_adjust_balance_submit;
+
+  /// No description provided for @admin_adjust_balance_amount.
+  ///
+  /// In en, this message translates to:
+  /// **'TippCoin'**
+  String get admin_adjust_balance_amount;
+
+  /// No description provided for @admin_adjust_balance_info.
+  ///
+  /// In en, this message translates to:
+  /// **'The balance changes by this much. Use a minus sign to take away.'**
+  String get admin_adjust_balance_info;
+
+  /// No description provided for @admin_adjust_balance_reason_info.
+  ///
+  /// In en, this message translates to:
+  /// **'The user also sees it among their TippCoin movements.'**
+  String get admin_adjust_balance_reason_info;
+
+  /// No description provided for @admin_adjust_balance_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number other than zero, at most one million.'**
+  String get admin_adjust_balance_invalid;
+
+  /// No description provided for @admin_make_moderator.
+  ///
+  /// In en, this message translates to:
+  /// **'Make moderator'**
+  String get admin_make_moderator;
+
+  /// No description provided for @admin_remove_moderator.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove as moderator'**
+  String get admin_remove_moderator;
+
+  /// No description provided for @admin_moderator_info.
+  ///
+  /// In en, this message translates to:
+  /// **'A moderator decides about reports and can suspend for up to 30 days. They do not see email addresses, balances or settings.'**
+  String get admin_moderator_info;
+
+  /// No description provided for @admin_delete_user.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get admin_delete_user;
+
+  /// No description provided for @admin_delete_user_submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete for good'**
+  String get admin_delete_user_submit;
+
+  /// No description provided for @admin_delete_user_info.
+  ///
+  /// In en, this message translates to:
+  /// **'The account of {nickname} is deleted for good with all its data, including the email address. If they have to be told, write to them first. To confirm, enter the nickname.'**
+  String admin_delete_user_info(String nickname);
+
+  /// No description provided for @admin_delete_user_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deleted'**
+  String get admin_delete_user_done;
+
+  /// No description provided for @admin_setting_info.
+  ///
+  /// In en, this message translates to:
+  /// **'The change applies at once, to every player.'**
+  String get admin_setting_info;
+
+  /// No description provided for @admin_setting_feed_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends will only see tips made after this change. Earlier tips will not appear.'**
+  String get admin_setting_feed_info;
+
+  /// No description provided for @admin_setting_range.
+  ///
+  /// In en, this message translates to:
+  /// **'Between {min} and {max}'**
+  String admin_setting_range(String min, String max);
+
+  /// No description provided for @admin_setting_save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get admin_setting_save;
+
+  /// No description provided for @admin_setting_turn_on.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get admin_setting_turn_on;
+
+  /// No description provided for @admin_setting_turn_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get admin_setting_turn_off;
+
+  /// No description provided for @admin_setting_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get admin_setting_saved;
+
+  /// No description provided for @admin_setting_changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest changes'**
+  String get admin_setting_changes;
+
+  /// No description provided for @admin_setting_changes_none.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no changes yet.'**
+  String get admin_setting_changes_none;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

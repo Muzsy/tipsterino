@@ -12,18 +12,8 @@
 - A sor tartalmazza a jelentett üzenet másolatát. A beszélgetés többi része nem kerül bele.
 - Ugyanaz az üzenet egyszer, ugyanaz a profil és csapatnév a lezárásig egyszer jelenthető.
 
-### Jelentések kezelése a zárt bétában
-Moderátori képernyő a 7. szakaszban készül. Addig az adatbázis tulajdonosa a Supabase SQL-szerkesztőjében nézi át őket, naponta legalább egyszer, mert 24 órán belüli elbírálást ígérünk:
-
-```sql
-select r.id, r.created_at, p.nickname as jelentett, r.target_type, r.reason, r.note, r.content
-from public.reports r
-join public.profiles p on p.id = r.reported_user_id
-where r.resolved_at is null
-order by r.created_at;
-
-update public.reports set resolved_at = now() where id = '...';
-```
+### Jelentések kezelése
+A kezelőfelületen (`/admin`), naponta legalább egyszer, mert 24 órán belüli elbírálást ígérünk. Leírás: `docs/core_logic/admin.md`.
 
 ## Ellenőrzés
 `supabase/sql_checks/blocks_and_reports_checks.sql`, `app/test/integration/safety_integration_test.dart`

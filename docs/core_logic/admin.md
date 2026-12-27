@@ -1,0 +1,37 @@
+# Kezelőfelület
+
+Az `/admin` oldalon, a Beállításokból nyílik, és csak a kezelőknek látszik. Négy fül: Jelentések, Felhasználók, Intézkedések, Beállítások.
+
+## Szerepek
+| | Moderátor | Admin |
+| --- | --- | --- |
+| Jelentések elbírálása | igen, a róla szólót nem látja | igen |
+| Figyelmeztetés, üzenet törlése, név cseréje | igen | igen |
+| Felfüggesztés | legfeljebb 30 nap | határozatlan ideig is |
+| Ki jelentett, e-mail-cím, egyenleg, utolsó belépés | nem | igen |
+| Egyenleg helyesbítése, fiók törlése, moderátor kijelölése, beállítások | nem | igen |
+
+Admin ellen senki, moderátor ellen csak admin intézkedhet. Saját maga ellen senki.
+
+**Az első admint a szerveren kell felvenni**, az app erre szándékosan nem képes:
+
+```sql
+insert into public.staff (user_id, role)
+select id, 'admin' from public.profiles where nickname = '...'
+on conflict (user_id) do update set role = 'admin';
+```
+
+Moderátort az admin jelöl ki a felhasználó oldalán.
+
+## Szabályok
+- A jogosultságot minden `staff_…` függvény elején a `require_staff()` ellenőrzi. A `staff` és a `staff_decisions` táblát a kliens nem éri el. Új kezelői függvénynél is ez legyen az első sor.
+- Ugyanarról az üzenetről, profilról vagy csapatnévről szóló jelentések egy kártyán vannak, és együtt zárulnak le.
+- Egy döntés több intézkedést is tartalmazhat. Vagy mind megtörténik, vagy egyik sem.
+- Az ÁSZF e-mailes értesítést ígér minden döntésről. Az app nem küld levelet: az admin az Intézkedések fülön kész szöveggel nyitja meg a levelezőjét, majd elküldöttnek jelöli. A moderátor döntése is itt várja az admint.
+- Fióktörlés előtt kell levelet írni, mert a törléssel a cím és a döntések is eltűnnek.
+- A felfüggesztés az `auth.users.banned_until` mező: a belépést és a token megújítását a Supabase utasítja el. A már kiadott token legfeljebb egy óráig él; addig triggerek tiltják az üzenetet, a csapatchatet, a barátkérést és a csapatnevet.
+- A változatlan beállítást a szerver nem írja újra. A `feed_enabled` módosításának ideje számít (`docs/core_logic/match_feed.md`).
+- A beállítások leírása az adatbázisból jön, ezért csak magyarul van meg, viszont új beállításhoz nem kell új app.
+
+## Ellenőrzés
+`supabase/sql_checks/staff_checks.sql`, `app/test/widget/admin_test.dart`, `app/test/integration/admin_integration_test.dart`

@@ -128,6 +128,7 @@ class AppShell extends ConsumerWidget {
           path: '/profile',
           subPaths: [
             '/settings',
+            '/admin',
             '/events',
             '/transactions',
             '/friends',

@@ -8,6 +8,7 @@ extension AuthErrorText on AppLocalizations {
     SignInFailure.invalidCredentials => auth_error_invalid_credentials,
     SignInFailure.emailNotConfirmed => auth_error_email_not_confirmed,
     SignInFailure.tooManyRequests => auth_error_try_later,
+    SignInFailure.suspended => auth_error_suspended,
     SignInFailure.connection => auth_error_connection,
     SignInFailure.other => authGenericError,
   };

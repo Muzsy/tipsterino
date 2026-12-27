@@ -1,0 +1,95 @@
+import 'package:tipsterino/src/features/admin/data/admin_repository.dart';
+import 'package:tipsterino/src/features/admin/domain/content_report.dart';
+import 'package:tipsterino/src/features/admin/domain/server_setting.dart';
+import 'package:tipsterino/src/features/admin/domain/staff_decision.dart';
+import 'package:tipsterino/src/features/admin/domain/staff_status.dart';
+import 'package:tipsterino/src/features/admin/domain/staff_user.dart';
+
+class FakeAdminRepository implements AdminRepository {
+  StaffStatus status = const StaffStatus(isStaff: true, isAdmin: true);
+  List<ContentReport> openReports = [];
+  List<ContentReport> closedReports = [];
+  List<StaffDecision> decisions = [];
+  List<StaffUserSummary> users = [];
+  StaffUser? user;
+  List<ServerSetting> settings = [];
+  List<SettingChange> changes = [];
+
+  /// Answer of every change.
+  StaffRefusal? refusal;
+
+  final requests = <DecisionRequest>[];
+
+  /// Every other change and every search, as text.
+  final calls = <String>[];
+
+  @override
+  Future<StaffStatus> fetchStatus() async => status;
+
+  @override
+  Future<List<ContentReport>> fetchReports({required bool isOpen}) async =>
+      isOpen ? openReports : closedReports;
+
+  @override
+  Future<StaffRefusal?> dismissReport(String reportId) async {
+    calls.add('dismiss $reportId');
+    openReports = [];
+    return refusal;
+  }
+
+  @override
+  Future<StaffRefusal?> decide(DecisionRequest request) async {
+    requests.add(request);
+    return refusal;
+  }
+
+  @override
+  Future<List<StaffDecision>> fetchDecisions({
+    String? userId,
+    bool isOnlyUnsent = false,
+  }) async => [
+    for (final decision in decisions)
+      if (!isOnlyUnsent || decision.notifiedAt == null) decision,
+  ];
+
+  @override
+  Future<void> markNotified(String decisionId) async =>
+      calls.add('notified $decisionId');
+
+  @override
+  Future<List<StaffUserSummary>> fetchUsers({
+    String query = '',
+    bool isOnlySuspended = false,
+  }) async {
+    calls.add('search "$query" $isOnlySuspended');
+    return users;
+  }
+
+  @override
+  Future<StaffUser?> fetchUser(String userId) async => user;
+
+  @override
+  Future<void> setModerator(String userId, {required bool isModerator}) async =>
+      calls.add('moderator $userId $isModerator');
+
+  @override
+  Future<StaffRefusal?> deleteUser(
+    String userId, {
+    required String nickname,
+  }) async {
+    calls.add('delete $userId $nickname');
+    return refusal;
+  }
+
+  @override
+  Future<List<ServerSetting>> fetchSettings() async => settings;
+
+  @override
+  Future<StaffRefusal?> changeSetting(String key, int value) async {
+    calls.add('set $key $value');
+    return refusal;
+  }
+
+  @override
+  Future<List<SettingChange>> fetchSettingChanges() async => changes;
+}
