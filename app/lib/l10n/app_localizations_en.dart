@@ -723,13 +723,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get home_block_error => 'This could not be loaded.';
 
   @override
-  String get home_install_title => 'Add it to your home screen';
+  String get settings_install => 'Add to home screen';
 
   @override
-  String get home_install_body_ios => 'Tap the Share button of the browser, then “Add to Home Screen”. Opened from the icon, it asks you to sign in once more.';
+  String get settings_install_body_ios => 'Tap the Share button of the browser, then “Add to Home Screen”. Opened from the icon, it asks you to sign in once more.';
 
   @override
-  String get home_install_body_android => 'Open the menu of the browser, then choose “Add to Home screen”.';
+  String get settings_install_body_android => 'Open the menu of the browser, then choose “Add to Home screen”.';
 
   @override
   String home_unread_events(int count) {

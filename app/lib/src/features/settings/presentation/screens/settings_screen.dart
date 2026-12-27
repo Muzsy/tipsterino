@@ -14,6 +14,8 @@ import 'package:tipsterino/src/shared/theme/app_look.dart';
 import 'package:tipsterino/src/shared/theme/look_labels.dart';
 import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
 
+import '../widgets/install_tile.dart';
+
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -78,6 +80,7 @@ class SettingsScreen extends ConsumerWidget {
             },
             onChanged: displayNotifier.setThemeMode,
           ),
+          if (ref.watch(isInMobileBrowserProvider)) const InstallTile(),
           const Divider(),
           if (canUseAccount) const _PrivateProfileSwitch(),
           if (ref.watch(isMatchFeedOnProvider))
