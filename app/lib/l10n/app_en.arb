@@ -753,6 +753,8 @@
   "feed_only_me": "Only you got it right!",
   "feed_nobody": "Nobody got it right.",
   "feed_everybody": "Everybody got it right!",
+  "feed_more_people": "{count} more",
+  "@feed_more_people": {"placeholders": {"count": {"type": "int"}}},
   "feed_empty": "Matches that you or your friends tipped on appear here.",
   "feed_load_error": "The tips could not be loaded.",
   "feed_shared_info": "After kickoff your friends see your tips too. You can turn this off in the settings.",

@@ -3695,6 +3695,12 @@ abstract class AppLocalizations {
   /// **'Everybody got it right!'**
   String get feed_everybody;
 
+  /// No description provided for @feed_more_people.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more'**
+  String feed_more_people(int count);
+
   /// No description provided for @feed_empty.
   ///
   /// In en, this message translates to:
