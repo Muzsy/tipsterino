@@ -9,6 +9,7 @@ steps:
     description: >
       A canvas szerint.
     outputs:
+      - ".github/workflows/ci.yml"
       - "app/lib/src/app/router/app_router.dart"
       - "app/test/widget/bet_slip_screen_test.dart"
       - "app/test/widget/guest_routing_shells_test.dart"

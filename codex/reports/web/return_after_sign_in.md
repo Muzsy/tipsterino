@@ -17,6 +17,7 @@
 
 ## 3) Változások összefoglalója
 * **Router:** a kért cím a `from` értékben megy tovább, a belépés utáni cél ellenőrzött.
+* **CI:** az androidos build gyorsítótárazza a Gradle-csomagokat, mert a Maven Central letöltési korlátja (429) többször megbuktatta.
 
 ## 4) Verifikáció
 * `verify.sh`: lásd az automatikus blokkot.
