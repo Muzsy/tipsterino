@@ -73,17 +73,44 @@ void main() {
       expect(find.text(loc.friends_empty_state), findsOneWidget);
     });
 
-    testWidgets('shows incoming requests section header', (tester) async {
-      await tester.pumpWidget(_buildFriendsScreen());
-      await tester.pumpAndSettle();
-
-      final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
-      router.go('/friends');
-      await tester.pumpAndSettle();
-
-      // Requests section header should be present.
+    testWidgets('incoming requests take place only when there are any', (
+      tester,
+    ) async {
       final loc = await AppLocalizations.delegate.load(const Locale('en'));
-      expect(find.text(loc.friends_requests_title), findsOneWidget);
+      for (final count in [0, 1]) {
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpWidget(
+          _buildFriendsScreen([
+            incomingFriendRequestsProvider.overrideWith(
+              (_) => Stream.value([
+                if (count > 0)
+                  Friendship(
+                    userId: 'zsofi',
+                    friendId: 'me',
+                    status: FriendStatus.pending,
+                    createdAt: DateTime.utc(2030),
+                    profile: const FriendProfile(
+                      id: 'zsofi',
+                      nickname: 'Zsófi',
+                    ),
+                    isRequester: false,
+                  ),
+              ]),
+            ),
+          ]),
+        );
+        await tester.pumpAndSettle();
+        GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/friends');
+        await tester.pumpAndSettle();
+        expect(
+          find.text('${loc.friends_requests_title} (1)'),
+          count > 0 ? findsOneWidget : findsNothing,
+        );
+        expect(
+          find.textContaining(loc.friends_requests_title),
+          count > 0 ? findsOneWidget : findsNothing,
+        );
+      }
     });
 
     testWidgets('shows friends section header', (tester) async {

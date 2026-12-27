@@ -3,7 +3,7 @@
 ## Tiltás: `public.blocks`
 - A kliens nem olvassa és nem írja a táblát, csak a függvényeket hívja: `block_user`, `unblock_user`, `list_blocked_users`. A letiltott így nem tudja lekérdezni a tiltást.
 - Tiltáskor a barátság és a függő kérés törlődik. A saját, elutasított kérés megmarad, különben a tiltás és feloldás új kérést tenne lehetővé.
-- A `public_profiles` nézet a két felet kölcsönösen elrejti. Kijelentkezve a név továbbra is látszik, mert a nézet vendégnek is olvasható.
+- A `public_profiles` nézet a két felet kölcsönösen elrejti. A nézetet a kliens nem olvassa közvetlenül, csak a függvények.
 - **Minden új, más felhasználót mutató funkciónak** (ranglista, fórum) a `public_profiles` nézetből kell dolgoznia, vagy magának kell szűrnie a tiltásokra.
 
 ## Jelentés: `public.reports`

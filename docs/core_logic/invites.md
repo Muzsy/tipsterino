@@ -4,7 +4,7 @@ Mindenkinek van egy cserélhető kódja. Aki ezzel regisztrál, a címe megerős
 
 A link alakja: `https://tipsterino.hu/meghivo/<kód>`. Az oldalt a webes app adja (`InviteLandingScreen`). Vendégnek regisztrációt és belépést, tagnak barátkérést ajánl. A telefonos app helyett egyelőre mindig a böngésző nyílik meg: az Android App Linkhez a kiadási aláíró kulcs ujjlenyomata kell a `/.well-known/assetlinks.json` fájlban.
 
-A saját link a Barátok képernyőről nyíló „Barátok meghívása” oldalon van. Onnan megosztható, másolható és cserélhető.
+A saját link a „Barátok hozzáadása” oldalon van, amely a Barátok képernyőről és a főoldalról nyílik. Az oldal tetején bármelyik játékos megkereshető a felhasználóneve alapján (`docs/data_model/profiles_table_doc.md`). Onnan megosztható, másolható és cserélhető.
 
 | Függvény | Ki hívhatja | Feladat |
 | --- | --- | --- |

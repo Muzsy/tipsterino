@@ -151,7 +151,6 @@ class FriendsRepository {
       if (targetId.isNotEmpty) profileIds.add(targetId);
     }
 
-    // Batch-fetch profiles from public_profiles view.
     final profileMap = await _fetchProfiles(client, profileIds);
 
     final list = <Friendship>[];
@@ -169,13 +168,12 @@ class FriendsRepository {
   ) async {
     if (ids.isEmpty) return {};
 
-    final idsLiteral = ids.map((e) => '"$e"').join(',');
-    final profileResponse = await client
-        .from('public_profiles')
-        .select('id, nickname, avatar_key')
-        .filter('id', 'in', '($idsLiteral)');
+    final profileResponse = await client.rpc<List<dynamic>>(
+      'get_public_profiles',
+      params: {'p_ids': ids.toList()},
+    );
 
-    final profileRows = (profileResponse as List).cast<Map<String, dynamic>>();
+    final profileRows = profileResponse.cast<Map<String, dynamic>>();
     final profileMap = <String, FriendProfile>{};
     for (final row in profileRows) {
       final profile = FriendProfile.fromMap(row);
@@ -193,11 +191,11 @@ class FriendsRepository {
     return (await _fetchProfiles(client, {userId}))[userId];
   }
 
-  /// Searches public profiles by nickname (case-insensitive) excluding
-  /// the current user.
+  /// Searches all other players by nickname, the best match first, with their
+  /// current friendship status relative to [currentUserId].
   ///
-  /// Returns up to 20 results with their current friendship status relative
-  /// to [currentUserId].
+  /// The server returns at most 20 players, and limits how many searches a user
+  /// can run in an hour, so that nobody can collect all the names.
   Future<List<FriendSearchResult>> searchProfiles(
     String query,
     String currentUserId,
@@ -208,17 +206,20 @@ class FriendsRepository {
     final client = _config.client;
     if (client == null) return const [];
 
-    final normalized = sanitized.replaceAll(RegExp(r'\s+'), ' ');
+    final List<dynamic> rows;
+    try {
+      rows = await client.rpc<List<dynamic>>(
+        'search_players',
+        params: {'p_search': sanitized},
+      );
+    } on sb.PostgrestException catch (error) {
+      if (error.message == 'rate_limited') {
+        throw const FriendOperationException('search_limited');
+      }
+      rethrow;
+    }
 
-    // Search public_profiles by nickname (ilike).
-    final rows = await client
-        .from('public_profiles')
-        .select('id, nickname, avatar_key')
-        .ilike('nickname', '%$normalized%')
-        .neq('id', currentUserId)
-        .limit(20);
-
-    final profiles = (rows as List)
+    final profiles = rows
         .cast<Map<String, dynamic>>()
         .map(FriendProfile.fromMap)
         .where((p) => p.id.isNotEmpty)
@@ -265,8 +266,6 @@ class FriendsRepository {
     final results = <FriendSearchResult>[];
     for (final profile in profiles) {
       final rel = statusMap[profile.id];
-      // Skip already-accepted friends from search results.
-      if (rel != null && rel.status == FriendStatus.accepted) continue;
       results.add(
         FriendSearchResult(
           profile: profile,

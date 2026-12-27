@@ -975,16 +975,22 @@ class AppLocalizationsHu extends AppLocalizations {
   String get friends_search_no_results => 'Nincs találat';
 
   @override
+  String get friends_search_title => 'Már játszik?';
+
+  @override
+  String get friends_search_intro => 'Keress rá a felhasználónevére, és jelöld barátnak!';
+
+  @override
+  String get friends_add => 'Jelölöm';
+
+  @override
   String get friends_section_friends => 'Barátok';
 
   @override
-  String get friends_empty_state => 'Még nincs barátod. Keress profilokat, és adj hozzá barátokat.';
+  String get friends_empty_state => 'Még nincs barátod. Keress rá valakire fent a felhasználóneve alapján, vagy küldj neki meghívólinket!';
 
   @override
   String get friends_requests_title => 'Bejövő kérések';
-
-  @override
-  String get friends_requests_empty => 'Nincs bejövő kérés';
 
   @override
   String get friends_request_subtitle => 'barátkozni szeretne';
@@ -1071,6 +1077,9 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get friends_error_not_found => 'A barátság nem található.';
+
+  @override
+  String get friends_error_search_limited => 'Most túl sokat kerestél. Próbáld újra egy óra múlva!';
 
   @override
   String get friends_error_generic => 'Valami hiba történt. Próbáld újra.';
@@ -1282,7 +1291,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get leaderboard_empty => 'Ebben az időszakban még senkinek nincs helyezése. Lehetsz te az első!';
 
   @override
-  String get leaderboard_no_friends => 'Hívd meg a barátaidat, és itt látod majd, ki tippel jobban.';
+  String get leaderboard_no_friends => 'Jelöld be a barátaidat, és itt látod majd, ki tippel jobban.';
 
   @override
   String get leaderboard_load_error => 'A ranglistát nem sikerült betölteni.';
@@ -1553,7 +1562,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get leaderboard_guest_notice => 'Jelentkezz be, hogy lásd a ranglistát.';
 
   @override
-  String get invites_title => 'Barátok meghívása';
+  String get invites_title => 'Barátok hozzáadása';
+
+  @override
+  String get invites_send_link => 'Meghívólink küldése';
 
   @override
   String get invites_intro => 'Küldd el a linkedet a barátaidnak! Aki ezzel regisztrál, barátkérést kap tőled.';
@@ -2099,7 +2111,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get feed_invite_title => 'Kíváncsi vagy, ki mire tippelt?';
 
   @override
-  String get feed_invite_text => 'Hívd meg az első barátodat, és itt látod majd a tippjeit.';
+  String get feed_invite_text => 'Keresd meg vagy hívd meg az első barátodat, és itt látod majd a tippjeit.';
 
   @override
   String get feed_reaction_clap => 'Taps';

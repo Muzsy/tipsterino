@@ -80,6 +80,9 @@
      (opening times, pairing, no answer gives away the other tips before the kickoff, averages, teams without a pair, changing teams, XP once).
    - `supabase/sql_checks/team_chat_checks.sql`
      (the table only signals, messages since joining, blocked pairs, unread count, the captain's deletion, reports, closed teams).
+   Player search coverage:
+   - `supabase/sql_checks/player_search_checks.sql`
+     (nobody can read the list of all users, order and limit of the results, blocks, the hourly limit).
    Friends and chat permission coverage:
    - `supabase/sql_checks/friends_chat_permissions_checks.sql`
      (every forbidden `friends`/`messages` operation must fail, realtime publication must contain both tables).

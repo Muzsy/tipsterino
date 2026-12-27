@@ -42,12 +42,10 @@ BEGIN
       coalesce(actual_columns, ARRAY[]::text[]);
   END IF;
 
-  IF NOT has_table_privilege('anon', 'public.public_profiles', 'SELECT') THEN
-    RAISE EXCEPTION 'anon is missing SELECT privilege on public.public_profiles';
-  END IF;
-
-  IF NOT has_table_privilege('authenticated', 'public.public_profiles', 'SELECT') THEN
-    RAISE EXCEPTION 'authenticated is missing SELECT privilege on public.public_profiles';
+  -- Clients reach profiles through functions: player_search_checks.sql.
+  IF has_table_privilege('anon', 'public.public_profiles', 'SELECT')
+     OR has_table_privilege('authenticated', 'public.public_profiles', 'SELECT') THEN
+    RAISE EXCEPTION 'clients can read the list of all users in public.public_profiles';
   END IF;
 
   IF has_table_privilege('anon', 'public.public_profiles', 'INSERT')

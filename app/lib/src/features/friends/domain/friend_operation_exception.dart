@@ -26,6 +26,8 @@ class FriendOperationException implements Exception {
         return 'friends_error_not_pending';
       case 'friendship_not_found':
         return 'friends_error_not_found';
+      case 'search_limited':
+        return 'friends_error_search_limited';
       case 'operation_failed':
       default:
         return 'friends_error_generic';

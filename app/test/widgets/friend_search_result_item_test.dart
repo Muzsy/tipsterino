@@ -31,14 +31,15 @@ void main() {
             onOpenProfile: () => calls.add('profile'),
             onAccept: () => calls.add('accept'),
             onWithdraw: () => calls.add('withdraw'),
-            onOpenChat: null,
-            onRemoveFriend: null,
+            onOpenChat: () => calls.add('chat'),
           ),
         ),
       ),
     );
     await tester.pumpAndSettle();
-    final button = find.byType(IconButton);
+    final button = find.byWidgetPredicate(
+      (widget) => widget is IconButton || widget is FilledButton,
+    );
     if (button.evaluate().isNotEmpty) await tester.tap(button);
     return calls;
   }
@@ -64,6 +65,9 @@ void main() {
     ]);
     expect(await tapButton(tester, FriendStatus.rejected, isRequester: false), [
       'send',
+    ]);
+    expect(await tapButton(tester, FriendStatus.accepted, isRequester: false), [
+      'chat',
     ]);
   });
 }

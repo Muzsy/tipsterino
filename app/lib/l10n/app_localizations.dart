@@ -1850,7 +1850,7 @@ abstract class AppLocalizations {
   /// No description provided for @friends_search_placeholder.
   ///
   /// In en, this message translates to:
-  /// **'Search by nickname...'**
+  /// **'Search by username...'**
   String get friends_search_placeholder;
 
   /// No description provided for @friends_search_clear.
@@ -1865,6 +1865,24 @@ abstract class AppLocalizations {
   /// **'No profiles found'**
   String get friends_search_no_results;
 
+  /// No description provided for @friends_search_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Already playing?'**
+  String get friends_search_title;
+
+  /// No description provided for @friends_search_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for their username and add them as a friend.'**
+  String get friends_search_intro;
+
+  /// No description provided for @friends_add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get friends_add;
+
   /// No description provided for @friends_section_friends.
   ///
   /// In en, this message translates to:
@@ -1874,7 +1892,7 @@ abstract class AppLocalizations {
   /// No description provided for @friends_empty_state.
   ///
   /// In en, this message translates to:
-  /// **'No friends yet. Search for profiles to add friends.'**
+  /// **'No friends yet. Search above by username, or send an invite link.'**
   String get friends_empty_state;
 
   /// No description provided for @friends_requests_title.
@@ -1882,12 +1900,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Incoming Requests'**
   String get friends_requests_title;
-
-  /// No description provided for @friends_requests_empty.
-  ///
-  /// In en, this message translates to:
-  /// **'No incoming requests'**
-  String get friends_requests_empty;
 
   /// No description provided for @friends_request_subtitle.
   ///
@@ -2056,6 +2068,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Friendship not found.'**
   String get friends_error_not_found;
+
+  /// No description provided for @friends_error_search_limited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many searches. Try again in an hour.'**
+  String get friends_error_search_limited;
 
   /// No description provided for @friends_error_generic.
   ///
@@ -2876,8 +2894,14 @@ abstract class AppLocalizations {
   /// No description provided for @invites_title.
   ///
   /// In en, this message translates to:
-  /// **'Invite friends'**
+  /// **'Add friends'**
   String get invites_title;
+
+  /// No description provided for @invites_send_link.
+  ///
+  /// In en, this message translates to:
+  /// **'Send an invite link'**
+  String get invites_send_link;
 
   /// No description provided for @invites_intro.
   ///
@@ -3734,7 +3758,7 @@ abstract class AppLocalizations {
   /// No description provided for @feed_invite_text.
   ///
   /// In en, this message translates to:
-  /// **'Invite your first friend, and you will see their tips here.'**
+  /// **'Find or invite your first friend, and you will see their tips here.'**
   String get feed_invite_text;
 
   /// No description provided for @feed_reaction_clap.

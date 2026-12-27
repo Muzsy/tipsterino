@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tipsterino/src/features/chat/data/chat_repository.dart';
 import 'package:tipsterino/src/features/friends/data/friends_repository.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_operation_exception.dart';
+import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/safety/data/safety_repository.dart';
 
 import '../support/live_supabase.dart';
@@ -23,6 +24,15 @@ void main() {
 
     final myFriends = FriendsRepository(me.config);
     final otherFriends = FriendsRepository(other.config);
+    Future<Iterable<(String, FriendStatus?)>> find() async => [
+      for (final player in await myFriends.searchProfiles(
+        'safe_b_$runId',
+        me.id,
+      ))
+        (player.profile.id, player.status),
+    ];
+    // Found by name, without any relationship.
+    expect(await find(), [(other.id, null)]);
     await otherFriends.sendFriendRequest(
       currentUserId: other.id,
       targetUserId: me.id,
@@ -32,6 +42,7 @@ void main() {
       requesterId: other.id,
       accept: true,
     );
+    expect(await find(), [(other.id, FriendStatus.accepted)]);
 
     // The count follows new messages.
     final counts = ChatRepository(me.config).watchUnreadCounts(me.id);
@@ -67,6 +78,7 @@ void main() {
 
     await safety.blockUser(other.id);
     expect((await safety.fetchBlockedUsers()).single.id, other.id);
+    expect(await find(), isEmpty);
     expect(await myFriends.fetchProfile(other.id), isNull);
     expect(await otherFriends.fetchProfile(me.id), isNull);
     expect(await otherFriends.watchAcceptedFriends(other.id).first, isEmpty);

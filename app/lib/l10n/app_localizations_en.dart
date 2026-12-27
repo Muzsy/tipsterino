@@ -972,7 +972,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get friends_title => 'Friends';
 
   @override
-  String get friends_search_placeholder => 'Search by nickname...';
+  String get friends_search_placeholder => 'Search by username...';
 
   @override
   String get friends_search_clear => 'Clear search';
@@ -981,16 +981,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get friends_search_no_results => 'No profiles found';
 
   @override
+  String get friends_search_title => 'Already playing?';
+
+  @override
+  String get friends_search_intro => 'Search for their username and add them as a friend.';
+
+  @override
+  String get friends_add => 'Add';
+
+  @override
   String get friends_section_friends => 'Friends';
 
   @override
-  String get friends_empty_state => 'No friends yet. Search for profiles to add friends.';
+  String get friends_empty_state => 'No friends yet. Search above by username, or send an invite link.';
 
   @override
   String get friends_requests_title => 'Incoming Requests';
-
-  @override
-  String get friends_requests_empty => 'No incoming requests';
 
   @override
   String get friends_request_subtitle => 'wants to be friends';
@@ -1077,6 +1083,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get friends_error_not_found => 'Friendship not found.';
+
+  @override
+  String get friends_error_search_limited => 'Too many searches. Try again in an hour.';
 
   @override
   String get friends_error_generic => 'Something went wrong. Please try again.';
@@ -1590,7 +1599,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get leaderboard_guest_notice => 'Sign in to see the leaderboard.';
 
   @override
-  String get invites_title => 'Invite friends';
+  String get invites_title => 'Add friends';
+
+  @override
+  String get invites_send_link => 'Send an invite link';
 
   @override
   String get invites_intro => 'Send your link to your friends. Whoever signs up with it gets a friend request from you.';
@@ -2142,7 +2154,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feed_invite_title => 'Curious who tipped what?';
 
   @override
-  String get feed_invite_text => 'Invite your first friend, and you will see their tips here.';
+  String get feed_invite_text => 'Find or invite your first friend, and you will see their tips here.';
 
   @override
   String get feed_reaction_clap => 'Applause';
