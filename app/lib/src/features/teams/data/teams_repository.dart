@@ -1,8 +1,10 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:tipsterino/src/core/clients/live_query.dart';
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 
 import '../domain/team.dart';
+import '../domain/team_invitation.dart';
 import '../domain/team_match.dart';
 
 /// See docs/core_logic/teams.md. Refusals are the codes of the server.
@@ -27,6 +29,19 @@ abstract class TeamsRepository {
   /// Null when the tips were saved, otherwise why not.
   Future<String?> submitTips(String roundId, ChallengeTips tips);
 
+  /// The invitations that wait for the user's answer, newest first, kept up to
+  /// date.
+  Stream<List<TeamInvitation>> watchInvitations();
+
+  /// `joined`, `declined`, `in_team`, `full` or `invalid`.
+  Future<String> answerInvitation(String id, {required bool accept});
+
+  /// The friends, or the players whose username contains [search].
+  Future<List<TeamInvitee>> fetchInvitees({String? search});
+
+  /// Null when the player is invited, otherwise why not.
+  Future<String?> invite(String userId);
+
   // The rights of the captain. Each returns whether it was done.
   Future<bool> rename(String name);
   Future<bool> remove(String memberId);
@@ -37,11 +52,12 @@ abstract class TeamsRepository {
 }
 
 class SupabaseTeamsRepository implements TeamsRepository {
-  const SupabaseTeamsRepository(this._client);
+  const SupabaseTeamsRepository(this._client, this._userId);
 
   static const _timeout = Duration(seconds: 15);
 
   final SupabaseClient _client;
+  final String _userId;
 
   Future<T> _call<T>(String function, [Map<String, dynamic>? params]) =>
       _client.rpc<T>(function, params: params).timeout(_timeout);
@@ -91,6 +107,37 @@ class SupabaseTeamsRepository implements TeamsRepository {
             {'fixture_id': key, 'outcome': value.name},
         ],
       });
+
+  @override
+  Stream<List<TeamInvitation>> watchInvitations() => watchUserRows(
+    _client,
+    table: 'team_invitations',
+    userColumn: 'invitee_id',
+    userId: _userId,
+    fetch: () async => [
+      for (final row in await _call<List<dynamic>>('list_team_invitations'))
+        TeamInvitation.fromMap(row as Map<String, dynamic>),
+    ],
+  );
+
+  @override
+  Future<String> answerInvitation(String id, {required bool accept}) =>
+      _call<String>('answer_team_invitation', {
+        'p_invitation_id': id,
+        'p_accept': accept,
+      });
+
+  @override
+  Future<List<TeamInvitee>> fetchInvitees({String? search}) async => [
+    for (final row in await _call<List<dynamic>>('list_team_invitees', {
+      'p_search': search,
+    }))
+      TeamInvitee.fromMap(row as Map<String, dynamic>),
+  ];
+
+  @override
+  Future<String?> invite(String userId) =>
+      _refusal('invite_to_team', {'p_user_id': userId});
 
   @override
   Future<bool> rename(String name) =>

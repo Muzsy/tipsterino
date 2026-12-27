@@ -1658,7 +1658,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get teams_create => 'Csapat alapítása';
 
   @override
-  String get teams_join_hint => 'Csatlakozni egy barátod meghívójával lehet. Nyisd meg a linket, amit küldött!';
+  String get teams_join_hint => 'Ha valaki meghív a csapatába, itt és a harang alatt tudsz válaszolni neki.';
 
   @override
   String get teams_name => 'A csapat neve';
@@ -1864,14 +1864,14 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get teams_invite => 'Barát meghívása a csapatba';
+  String get teams_invite => 'Játékos meghívása';
 
   @override
   String teams_invite_intro(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Még $count hely van. Küldd el a linket annak, akit szívesen látnál a csapatban!',
+      other: 'Még $count hely van a csapatban.',
       zero: 'A csapat megtelt, most nem tud más csatlakozni.',
     );
     return '$_temp0';
@@ -1883,7 +1883,39 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get teams_reset_invites => 'Minden meghívó érvénytelenítése';
+  String get teams_invite_one => 'Meghívom';
+
+  @override
+  String get teams_invite_invited => 'Meghívva';
+
+  @override
+  String get teams_invite_member => 'Csapattag';
+
+  @override
+  String get teams_invite_unavailable => 'Nem hívható meg';
+
+  @override
+  String get teams_invite_no_friends => 'Még nincs barátod. Keress rá valakire a felhasználóneve alapján!';
+
+  @override
+  String get teams_invite_rate_limited => 'Mára elfogytak a meghívásaid. Holnap újra hívhatsz játékosokat.';
+
+  @override
+  String get teams_invite_link_title => 'Még nincs fiókja?';
+
+  @override
+  String get teams_invite_link_intro => 'Küldd el neki ezt a linket. Regisztráció után a csapatodba kerül.';
+
+  @override
+  String teams_invitation(String nickname, String team) {
+    return '$nickname meghívott a csapatába: $team';
+  }
+
+  @override
+  String get teams_invitation_gone => 'Ez a meghívás már nem érvényes.';
+
+  @override
+  String get teams_reset_invites => 'Minden eddigi link érvénytelenítése';
 
   @override
   String get teams_reset_invites_question => 'A csapat összes eddig elküldött linkje megszűnik, a többi tagé is. Folytatod?';

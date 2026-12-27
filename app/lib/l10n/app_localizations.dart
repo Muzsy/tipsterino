@@ -3038,7 +3038,7 @@ abstract class AppLocalizations {
   /// No description provided for @teams_join_hint.
   ///
   /// In en, this message translates to:
-  /// **'You can join with an invite from a friend. Open the link they sent you!'**
+  /// **'When somebody invites you into their team, you can answer here and under the bell.'**
   String get teams_join_hint;
 
   /// No description provided for @teams_name.
@@ -3350,13 +3350,13 @@ abstract class AppLocalizations {
   /// No description provided for @teams_invite.
   ///
   /// In en, this message translates to:
-  /// **'Invite a friend to the team'**
+  /// **'Invite a player'**
   String get teams_invite;
 
   /// No description provided for @teams_invite_intro.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{The team is full, nobody else can join now.} =1{1 place is left. Send the link to somebody you would like in the team!} other{{count} places are left. Send the link to those you would like in the team!}}'**
+  /// **'{count, plural, =0{The team is full, nobody else can join now.} =1{1 place is left in the team.} other{{count} places are left in the team.}}'**
   String teams_invite_intro(int count);
 
   /// No description provided for @teams_invite_message.
@@ -3365,10 +3365,70 @@ abstract class AppLocalizations {
   /// **'Join my team on Tipsterino: {team}! It is free, with no real money. {link}'**
   String teams_invite_message(String team, String link);
 
+  /// No description provided for @teams_invite_one.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get teams_invite_one;
+
+  /// No description provided for @teams_invite_invited.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited'**
+  String get teams_invite_invited;
+
+  /// No description provided for @teams_invite_member.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get teams_invite_member;
+
+  /// No description provided for @teams_invite_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be invited'**
+  String get teams_invite_unavailable;
+
+  /// No description provided for @teams_invite_no_friends.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no friends yet. Search for somebody by username!'**
+  String get teams_invite_no_friends;
+
+  /// No description provided for @teams_invite_rate_limited.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no invitations left for today. You can invite players again tomorrow.'**
+  String get teams_invite_rate_limited;
+
+  /// No description provided for @teams_invite_link_title.
+  ///
+  /// In en, this message translates to:
+  /// **'No account yet?'**
+  String get teams_invite_link_title;
+
+  /// No description provided for @teams_invite_link_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Send them this link. They will be in your team after signing up.'**
+  String get teams_invite_link_intro;
+
+  /// No description provided for @teams_invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'{nickname} invited you to their team: {team}'**
+  String teams_invitation(String nickname, String team);
+
+  /// No description provided for @teams_invitation_gone.
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation is no longer valid.'**
+  String get teams_invitation_gone;
+
   /// No description provided for @teams_reset_invites.
   ///
   /// In en, this message translates to:
-  /// **'Cancel all invites'**
+  /// **'Cancel all links sent so far'**
   String get teams_reset_invites;
 
   /// No description provided for @teams_reset_invites_question.

@@ -1,0 +1,45 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/team_player_invitations.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      Építsd meg az appon belüli csapatmeghívást barátoknak és név szerint keresett játékosoknak, a linket hagyd utolsónak.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/features/auth/presentation/screens/auth_callback_screen.dart"
+      - "app/lib/src/features/events/presentation/screens/events_inbox_screen.dart"
+      - "app/lib/src/features/invites/presentation/screens/invite_friends_screen.dart"
+      - "app/lib/src/features/invites/presentation/state/invites_providers.dart"
+      - "app/lib/src/features/invites/presentation/widgets/invite_link_view.dart"
+      - "app/lib/src/features/notifications/presentation/state/news_provider.dart"
+      - "app/lib/src/features/notifications/presentation/widgets/notice_host.dart"
+      - "app/lib/src/features/teams/data/teams_repository.dart"
+      - "app/lib/src/features/teams/domain/team_invitation.dart"
+      - "app/lib/src/features/teams/presentation/screens/team_invite_screen.dart"
+      - "app/lib/src/features/teams/presentation/screens/team_screen.dart"
+      - "app/lib/src/features/teams/presentation/state/teams_providers.dart"
+      - "app/lib/src/features/teams/presentation/widgets/team_invitation_answer.dart"
+      - "app/test/support/fake_teams_repository.dart"
+      - "app/test/widget/notices_test.dart"
+      - "app/test/widget/teams_test.dart"
+      - "docs/core_logic/notifications.md"
+      - "docs/core_logic/teams.md"
+      - "docs/qa/db_checks.md"
+      - "supabase/migrations/20261227180000_team_invitations.sql"
+      - "supabase/sql_checks/team_invitations_checks.sql"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/team_player_invitations.md
+    outputs:
+      - "codex/codex_checklist/game/team_player_invitations.md"
+      - "codex/reports/game/team_player_invitations.md"
+      - "codex/reports/game/team_player_invitations.verify.log"

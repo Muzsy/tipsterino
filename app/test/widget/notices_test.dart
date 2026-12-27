@@ -23,10 +23,12 @@ import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/teams/data/team_chat_repository.dart';
+import 'package:tipsterino/src/features/teams/domain/team_invitation.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 
 import '../support/fake_challenges_repository.dart';
 import '../support/fake_team_chat_repository.dart';
+import '../support/fake_teams_repository.dart';
 import '../support/test_event.dart';
 
 class _FakeFriends extends FriendsRepository {
@@ -100,6 +102,8 @@ void main() {
   late StreamController<List<Friendship>> requests;
   late StreamController<List<UserEvent>> events;
   late StreamController<int> teamMessages;
+  late StreamController<List<TeamInvitation>> teamInvitations;
+  late FakeTeamsRepository teams;
   late FakeTeamChatRepository teamChat;
   late _FakeEvents eventsRepository;
   late _FakeChat chat;
@@ -111,6 +115,8 @@ void main() {
     requests = StreamController.broadcast();
     events = StreamController.broadcast();
     teamMessages = StreamController.broadcast();
+    teamInvitations = StreamController.broadcast();
+    teams = FakeTeamsRepository();
     teamChat = FakeTeamChatRepository();
     eventsRepository = _FakeEvents();
     chat = _FakeChat();
@@ -158,6 +164,8 @@ void main() {
         unreadEventsProvider.overrideWith((_) => events.stream),
         unreadTeamMessagesProvider.overrideWith((_) => teamMessages.stream),
         teamChatRepositoryProvider.overrideWithValue(teamChat),
+        teamsRepositoryProvider.overrideWithValue(teams),
+        teamInvitationsProvider.overrideWith((_) => teamInvitations.stream),
       ],
     );
     addTearDown(container.dispose);
@@ -306,6 +314,24 @@ void main() {
     expect(eventsRepository.read, [started.id]);
   });
 
+  testWidgets('a new invitation into a team opens the page of the team', (
+    tester,
+  ) async {
+    await pump(tester);
+    final old = testTeamInvitation('a', 'Old');
+    teamInvitations.add([old]);
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.close), findsNothing);
+    expect(menuHasDot(tester), isTrue);
+    expect(find.byTooltip(loc.home_unread_events(1)), findsOneWidget);
+
+    teamInvitations.add([testTeamInvitation('b', 'New'), old]);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(loc.teams_invitation('b', 'New')));
+    await tester.pumpAndSettle();
+    expect(path(), '/team');
+  });
+
   testWidgets('another user signing in gets no notice of old messages', (
     tester,
   ) async {
@@ -378,6 +404,18 @@ void main() {
       await tester.tap(find.text(loc.notice_message('n_a')));
       await tester.pumpAndSettle();
       expect(path(), '/chat/a');
+    });
+
+    testWidgets('answer an invitation into a team', (tester) async {
+      await pump(tester);
+      teamInvitations.add([testTeamInvitation('b', 'New')]);
+      await tester.pumpAndSettle();
+      await openBell(tester);
+      expect(find.text(loc.teams_invitation('b', 'New')), findsOneWidget);
+      await tester.tap(find.text(loc.teams_join));
+      await tester.pumpAndSettle();
+      expect(teams.calls, ['answer to New true']);
+      expect(path(), '/team');
     });
 
     testWidgets('open a friend request', (tester) async {

@@ -12,14 +12,15 @@ import 'package:tipsterino/src/features/events/application/user_events_provider.
 import 'package:tipsterino/src/features/events/domain/user_event.dart';
 import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
+import 'package:tipsterino/src/features/teams/domain/team_invitation.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 
 import '../state/news_provider.dart';
 
-/// Shows a short notice above any screen when a message, a friend request or
-/// news of a challenge or of the team arrives. What was already there at the start is only
-/// counted in the menu.
+/// Shows a short notice above any screen when a message, a friend request,
+/// an invitation into a team or news of a challenge or of the team arrives. What
+/// was already there at the start is only counted in the menu.
 class NoticeHost extends ConsumerStatefulWidget {
   const NoticeHost({super.key, required this.router, required this.child});
 
@@ -42,6 +43,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
   Set<String>? _requesters;
   DateTime? _latestEvent;
   int? _teamMessages;
+  Set<String>? _teamInvitations;
 
   @override
   void initState() {
@@ -52,7 +54,8 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
         ..invalidate(unreadMessageCountsProvider)
         ..invalidate(incomingFriendRequestsProvider)
         ..invalidate(unreadEventsProvider)
-        ..invalidate(unreadTeamMessagesProvider),
+        ..invalidate(unreadTeamMessagesProvider)
+        ..invalidate(teamInvitationsProvider),
     );
   }
 
@@ -68,6 +71,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
     _requesters = null;
     _latestEvent = null;
     _teamMessages = null;
+    _teamInvitations = null;
     _close();
   }
 
@@ -134,6 +138,25 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
     _show('/team/chat', AppLocalizations.of(context)!.notice_team_message);
   }
 
+  void _onTeamInvitations(List<TeamInvitation> invitations) {
+    final known = _teamInvitations;
+    // By time too: somebody may invite again after the first one ended.
+    String key(TeamInvitation invitation) =>
+        '${invitation.id} ${invitation.createdAt}';
+    _teamInvitations = {...invitations.map(key)};
+    if (known == null) return;
+    final invitation = invitations
+        .where((invitation) => !known.contains(key(invitation)))
+        .firstOrNull;
+    if (invitation == null) return;
+    _show(
+      '/team',
+      AppLocalizations.of(
+        context,
+      )!.teams_invitation(invitation.inviter.nickname, invitation.teamName),
+    );
+  }
+
   void _onEvents(List<UserEvent> events) {
     final known = _latestEvent;
     // By time, because the list may be cut off at its older end.
@@ -186,6 +209,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
     _listen(incomingFriendRequestsProvider, _onRequests);
     _listen(unreadEventsProvider, _onEvents);
     _listen(unreadTeamMessagesProvider, _onTeamMessages);
+    _listen(teamInvitationsProvider, _onTeamInvitations);
 
     final notice = _notice;
     return Stack(

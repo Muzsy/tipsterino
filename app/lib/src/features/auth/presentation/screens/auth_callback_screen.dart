@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_callback_provider.dart';
 import 'package:tipsterino/src/features/auth/presentation/widgets/auth_page.dart';
+import 'package:tipsterino/src/features/invites/presentation/state/invites_providers.dart';
 
 class AuthCallbackScreen extends ConsumerStatefulWidget {
   final Uri uri;
@@ -17,6 +18,7 @@ class AuthCallbackScreen extends ConsumerStatefulWidget {
 
 class _AuthCallbackScreenState extends ConsumerState<AuthCallbackScreen> {
   bool _initialized = false;
+  bool _isLeaving = false;
 
   @override
   void initState() {
@@ -30,6 +32,12 @@ class _AuthCallbackScreenState extends ConsumerState<AuthCallbackScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(authCallbackProvider.notifier).process(widget.uri);
     });
+  }
+
+  Future<void> _start() async {
+    setState(() => _isLeaving = true);
+    final path = await ref.read(startPathProvider)();
+    if (mounted) context.go(path);
   }
 
   @override
@@ -80,7 +88,7 @@ class _AuthCallbackScreenState extends ConsumerState<AuthCallbackScreen> {
         return const Center(child: CircularProgressIndicator());
       case AuthCallbackStatus.success:
         return ElevatedButton(
-          onPressed: () => context.go('/home'),
+          onPressed: _isLeaving ? null : _start,
           child: Text(loc.auth_callback_continue),
         );
       case AuthCallbackStatus.signInNeeded:
