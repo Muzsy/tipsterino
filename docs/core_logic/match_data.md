@@ -7,7 +7,7 @@ Alapból minden ki van kapcsolva. Kikapcsolva nincs letöltés, és az appban se
 
 | `app_settings` kulcs | Mit kapcsol |
 | --- | --- |
-| `match_data_enabled` | meccsrészletek, tabella, góllövőlista |
+| `match_data_enabled` | meccs oldala, hiányzók, tabella, góllövőlista |
 | `club_crests_enabled` | címerek a rajzolt mezek helyén |
 
 - **Ingyenes API-csomag:** a meccsadat nem érhető el rajta, a letöltés ilyenkor kihagyja (`skipped: free_plan`). A címerekhez nem kell csomag, azok nem fogyasztják a napi keretet.
@@ -18,13 +18,16 @@ Alapból minden ki van kapcsolva. Kikapcsolva nincs letöltés, és az appban se
 | --- | --- |
 | `clubs` | futballcsapat neve és címere (PNG); nem azonos a barátok csapataival (`teams`) |
 | `fixture_details` | félidei eredmény, forduló, stadion, játékvezető, események, felállás, statisztika |
+| `fixture_absences` | a meccsről hiányzó, kérdéses vagy eltiltott játékosok |
 | `league_tables` | bajnokságonként a mostani szezon tabellája és góllövőlistája |
 
 - A JSON-mezők alakját a `supabase/functions/sync-fixtures/match_data.ts` típusai írják le.
 - Csak kódok, nevek és számok tárolódnak, megjeleníthető mondat nem, így minden felirat fordítható. Kivétel a forduló (`round`) és a tabella csoportneve: ezek az API angol szövegei.
 - Az idők UTC-ben vannak, az app a készülék időzónájában mutatja őket.
 - Új bajnokság a `leagues` táblába felvett sorral jön, a tabellája magától letöltődik.
-- **Még nem ellenőrzött:** öngólnál az API melyik csapathoz írja az eseményt (`own_goal`). Megjelenítés előtt valódi mintán meg kell nézni.
+- **Hiányzók:** a sérülés vagy betegség okát nem tároljuk, mert egészségügyi adat; csak azt, hogy a játékos nem játszik, kérdéses vagy el van tiltva.
+- **Öngól:** az API nem írja le, melyik csapathoz sorolja. A letöltés ahhoz a csapathoz teszi, amellyel az események kiadják a végeredményt, vagyis amelyik a gólt kapta a javára.
+- **Csere:** az API nem egységes abban, melyik játékos jön be, ezért az app csak a két nevet írja ki.
 
 ## Letöltés
 A `sync-match-data` cron feladat ötpercenként megnézi, mi esedékes, és csak akkor hívja a `sync-fixtures` függvényt.
@@ -32,24 +35,27 @@ A `sync-match-data` cron feladat ötpercenként megnézi, mi esedékes, és csak
 | Feladat | Mikor esedékes |
 | --- | --- |
 | `details` | felállásért a kezdés előtti órában, 10 percenként; a végéért 110 perccel a kezdés után, egyre ritkábban, legfeljebb 3 napig; végül egyszer 6 óra múlva a javított statisztikáért |
+| `absences` | a következő két nap meccseire négyóránként |
 | `tables` | naponta egyszer, és a bajnokság meccsnapjain óránként |
 | `crests` | amíg egy csapatnak nincs címere; sikertelen letöltés után 7 nap szünet |
 
-- Egy `details` hívás 20 meccset ad vissza, az eredményükkel együtt. Egy tabella két hívás.
-- Hét bajnoksággal ez naponta nagyságrendileg 50–150 hívás a Pro csomag 7500-ából.
+- Egy `details` vagy `absences` hívás 20 meccset ad vissza, a `details` az eredményükkel együtt. Egy tabella két hívás.
+- Hét bajnoksággal ez naponta nagyságrendileg 60–180 hívás a Pro csomag 7500-ából.
 - Élő állás még nincs; a táblák és a letöltés erre bővíthető.
 
 ## Olvasás
 Vendég is hívhatja mindet.
+- `get_match(p_fixture_id)`: egy meccs minden adata, a két csapat tabellahelyével, vagy `null`. Ami nem ismert, az benne `null`.
 - `get_league_table(p_league_id)`: tabella és góllövők, vagy `null`.
 - `list_club_crests()`: a címerrel rendelkező csapatok neve, azonosítója és a kép verziója. Két azonos nevű csapat kimarad.
 - `club_crest(p_club_id, p_version)`: maga a kép (`Accept: image/png`). A böngésző tartósan megőrzi, új kép új verzióval jön.
 
 ## Az appban
+- Meccs oldala: `/matches/match/<azonosító>`. A meccskártyáról, a szelvény tippjéről, a kihívásból, a csapatmeccsből és a barátok tippjeiből nyílik. Csak azok a részei látszanak, amelyekhez van adat.
 - Bajnokság oldala: `/matches/league/<azonosító>`, a meccslista bajnokságcíméről nyílik.
 - A `TeamPicture` mindenhol a címert mutatja, ha van; betöltés közben és hiba esetén a rajzolt mez látszik.
 
 ## Ellenőrzés
-- `supabase/sql_checks/match_data_checks.sql`
+- `supabase/sql_checks/match_data_checks.sql`, `supabase/sql_checks/match_page_checks.sql`
 - `supabase/functions/sync-fixtures/match_data_test.ts`
-- `app/test/widget/league_test.dart`
+- `app/test/widget/league_test.dart`, `app/test/widget/match_page_test.dart`

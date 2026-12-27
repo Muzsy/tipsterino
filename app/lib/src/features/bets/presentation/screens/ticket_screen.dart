@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
+import 'package:tipsterino/src/features/matches/presentation/state/league_table_providers.dart';
+import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
@@ -105,14 +107,14 @@ class _TicketDetails extends ConsumerWidget {
   }
 }
 
-class _TipTile extends StatelessWidget {
+class _TipTile extends ConsumerWidget {
   const _TipTile(this.tip, {required this.now});
 
   final TicketTip tip;
   final DateTime now;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -122,6 +124,9 @@ class _TipTile extends StatelessWidget {
 
     return ListTile(
       contentPadding: EdgeInsets.zero,
+      onTap: ref.watch(matchDataEnabledProvider)
+          ? () => openMatch(context, tip.fixtureId)
+          : null,
       leading: TeamPairPicture(homeTeam: tip.homeTeam, awayTeam: tip.awayTeam),
       title: Text('${tip.homeTeam} – ${tip.awayTeam}'),
       subtitle: Text(

@@ -3,6 +3,7 @@ import { assertEquals } from "@std/assert";
 import { ApiFootballSource, type FixtureRow } from "./api_football.ts";
 import {
   type ApiFixtureDetails,
+  type FixtureAbsencesRow,
   type FixtureDetailsRow,
   isUsableCrest,
   type LeagueTableRow,
@@ -12,6 +13,7 @@ import {
 } from "./match_data.ts";
 import {
   type MatchDataStore,
+  syncAbsences,
   syncCrests,
   syncDetails,
   syncTables,
@@ -87,13 +89,16 @@ function details(id = 1): ApiFixtureDetails {
 class FakeStore implements MatchDataStore {
   details: FixtureDetailsRow[] = [];
   fixtures: FixtureRow[] = [];
+  absences: FixtureAbsencesRow[] = [];
   tables: LeagueTableRow[] = [];
   crests = new Map<number, Uint8Array>();
   dueDetails: number[] = [];
+  dueAbsences: number[] = [];
   dueTables: { league_id: number; season: number }[] = [];
   dueCrests: number[] = [];
 
   detailsDue = () => Promise.resolve(this.dueDetails);
+  absencesDue = () => Promise.resolve(this.dueAbsences);
   tablesDue = () => Promise.resolve(this.dueTables);
   crestsDue = () => Promise.resolve(this.dueCrests);
   saveFixtures(rows: FixtureRow[]) {
@@ -102,6 +107,10 @@ class FakeStore implements MatchDataStore {
   }
   saveDetails(rows: FixtureDetailsRow[]) {
     this.details.push(...rows);
+    return Promise.resolve();
+  }
+  saveAbsences(rows: FixtureAbsencesRow[]) {
+    this.absences.push(...rows);
     return Promise.resolve();
   }
   saveTable(row: LeagueTableRow) {
@@ -160,6 +169,67 @@ Deno.test("a match without details gives empty details", () => {
   assertEquals(row.statistics, null);
   assertEquals(row.lineups, null, "one team's lineup alone is not shown");
   assertEquals(row.halftime_home, null);
+});
+
+Deno.test("an own goal goes to the team that got it, wherever it is listed", () => {
+  const ownGoalAt = (team: number) => {
+    const item = details();
+    // 1–2, of which the second goal of the away team is an own goal.
+    item.goals = { home: 1, away: 2 };
+    item.events!.push({
+      ...item.events![0],
+      team: { id: team },
+      detail: "Own Goal",
+    });
+    return toDetailsRow(item, NOW).events.at(-1);
+  };
+
+  for (const team of [34, 50]) {
+    assertEquals(ownGoalAt(team)?.type, "own_goal");
+    assertEquals(ownGoalAt(team)?.side, "away");
+  }
+});
+
+Deno.test("keeps who is absent, but not what the matter is", async () => {
+  const absence = (
+    fixture: number,
+    id: number,
+    type: string,
+    reason: string,
+  ) => ({
+    player: { id, name: `Player ${id}`, type, reason },
+    team: { id: 34 },
+    fixture: { id: fixture },
+  });
+  const { source, requests } = apiSource(() =>
+    Response.json({
+      errors: [],
+      response: [
+        absence(1, 7, "Missing Fixture", "Broken ankle"),
+        absence(1, 7, "Missing Fixture", "Broken ankle"),
+        absence(1, 8, "Questionable", "Knock"),
+        absence(1, 9, "Missing Fixture", "Red Card"),
+        absence(1, 10, "Something new", "x"),
+      ],
+    })
+  );
+  const store = new FakeStore();
+  store.dueAbsences = [1, 2];
+
+  const result = await syncAbsences(source, store, NOW);
+
+  assertEquals(result, { saved: 2, errors: [] });
+  assertEquals(requests, ["v3.football.api-sports.io/injuries?ids=1-2"]);
+  assertEquals(
+    store.absences[0].players.map((player) => [
+      player.player_id,
+      player.is_doubtful,
+      player.is_suspended,
+    ]),
+    [[7, false, false], [8, true, false], [9, false, true]],
+  );
+  assertEquals(JSON.stringify(store.absences).includes("ankle"), false);
+  assertEquals(store.absences[1].players, [], "nobody is absent any more");
 });
 
 Deno.test("reads the table and what a place is worth", () => {
@@ -286,8 +356,11 @@ Deno.test("sample data fills every part", async () => {
   const store = new FakeStore();
   const matches = await source.fixturesOn("2026-12-25");
   store.dueDetails = matches.map((match) => match.fixture.id);
+  store.dueAbsences = store.dueDetails.slice(0, 1);
   store.dueTables = [{ league_id: 271, season: 2026 }];
 
+  assertEquals((await syncAbsences(source, store, NOW)).saved, 1);
+  assertEquals(store.absences[0].players.length, 3);
   assertEquals((await syncDetails(source, store, NOW)).errors, []);
   assertEquals(await syncTables(source, store, NOW), { saved: 1, errors: [] });
 
