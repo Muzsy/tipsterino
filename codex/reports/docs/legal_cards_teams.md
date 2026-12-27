@@ -13,10 +13,11 @@
 * Az ÁSZF és az adatkezelési tájékoztató leírja a baráti meccskártyákat és a csapatokat, az Ákos által 2026-12-27-én jóváhagyott szöveggel.
 
 ### 2.2 Nem-cél (explicit)
-* A funkciók bekapcsolása, a fióktörlési oldal módosítása, jogászi átnézés.
+* A funkciók bekapcsolása, jogászi átnézés.
 
 ## 3) Változások összefoglalója
 * `site/pages/adatkezeles.html`: összefoglaló, 2., 4. és 7. pont.
+* `site/pages/fioktorles.html`: mi törlődik, mi marad meg.
 * `site/pages/aszf.html`: 4., 7., 8., 9., 10. és 12. pont.
 * Jóváhagyott szövegek: https://claude.ai/artifact/QeUy5u9RSEzYFiDaELMaL1 és https://claude.ai/artifact/UUr46Q5XtQcvbFjMm14aPa
 
@@ -32,7 +33,7 @@
 | #3 Az oldalak előnézete felépül | PASS | `scripts/build_site.py` | `build_site.py --preview` |
 
 ## 8) Advisory notes
-* A fióktörlési oldal listája még nem említi a csapatokat és a reakciókat.
+* A fióktörlési oldal két sorát Ákos ugyanaznap külön hagyta jóvá.
 
 <!-- AUTO_VERIFY_START -->
 ### Automatikus repo gate (verify.sh)

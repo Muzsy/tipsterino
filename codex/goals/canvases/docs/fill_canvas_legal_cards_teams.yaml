@@ -11,6 +11,7 @@ steps:
     outputs:
       - "site/pages/adatkezeles.html"
       - "site/pages/aszf.html"
+      - "site/pages/fioktorles.html"
 
   - name: "Ellenőrzés és riport"
     description: >
