@@ -17,7 +17,7 @@ A 3000-es port kell, mert a helyi Supabase csak erre a címre küld vissza a lev
 ```
 A parancs az adatbázist és a függvényt is frissíti, részletek: `docs/setup/vps_supabase.md`. A szerver címét és az `ANON_KEY` értékét a szerverről olvassa ki. Az `eles` kiadáshoz ki kell tölteni a `site/operator.json` fájlt (`docs/setup/website.md`); a próbaoldalon a hiányzó adatok kiemelve látszanak.
 
-A `www.tipsterino.hu` és a két `.com` cím a `tipsterino.hu`-ra irányít át. A böngészők a következő megnyitáskor az új változatot töltik be.
+A `www.tipsterino.hu` és a két `.com` cím a `tipsterino.hu`-ra irányít át. A `.com` átirányítása szándékosan ideiglenes, mert később a külföldi oldal címe lesz (`docs/setup/launch.md`). A böngészők a következő megnyitáskor az új változatot töltik be.
 
 Csak a fájlok elkészítése, feltöltés nélkül: `app/.env.production` a minta alapján, majd `./scripts/build_web.sh`, az eredmény a `build/www`.
 

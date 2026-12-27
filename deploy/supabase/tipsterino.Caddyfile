@@ -85,6 +85,12 @@ http://web {
 	file_server
 }
 
-http://www.{$SITE_DOMAIN}, http://tipsterino.com, http://www.tipsterino.com {
+http://www.{$SITE_DOMAIN} {
 	redir https://{$SITE_DOMAIN}{uri} permanent
+}
+
+# Temporary: the .com is to become the site for other countries, and browsers
+# remember a permanent redirect for good.
+http://tipsterino.com, http://www.tipsterino.com {
+	redir https://{$SITE_DOMAIN}{uri} temporary
 }

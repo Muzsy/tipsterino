@@ -25,6 +25,7 @@ steps:
       - "app/test/widget/guest_routing_shells_test.dart"
       - "app/test/widget/password_reset_test.dart"
       - "app/web/index.html"
+      - "deploy/supabase/tipsterino.Caddyfile"
       - "docs/setup/launch.md"
       - "docs/setup/web_release.md"
       - "supabase/templates/recovery.html"

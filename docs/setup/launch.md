@@ -37,3 +37,13 @@ Kis körrel, meghívólinkkel. Naponta át kell nézni a jelentéseket (`docs/da
 - **Első betöltés:** kb. 4,3 MB, ismételt megnyitáskor szinte semmi. Mérve 2026-12-27-én Chromiumban, 10 Mbit/s és négyszeres processzorlassítás mellett: 4,1, majd 1,1 másodperc. iPhone-on nagyobb a letöltés, ott még nem mértük. Előre elkészített brotli tömörítéssel kb. 20 százalékkal kisebb lehetne.
 - **Kereső:** a Google az app képernyőit várhatóan gyengén látja, a meghívólinkes indulásnak ez nem baj.
 - **iOS-app:** Apple fejlesztői fiók kell hozzá, később.
+
+## Később: külföldi oldal a tipsterino.com címen
+A magyar indulást nem tartja fel. Addig a `.com` ideiglenes (302-es) átirányítással a `tipsterino.hu`-ra visz, mert a véglegeset a böngészők megjegyzik. Ami már most is több országra jó: az app magyar és angol, és a kezdési időket az eszköz időzónájában mutatja.
+
+Eldöntendő és megoldandó előtte:
+- **Közös vagy külön adatbázis:** ugyanazok a játékosok, barátok és ranglisták legyenek-e a két címen. A többi pont ettől függ.
+- **Időzóna:** a napi és heti határok (feladatok, ranglista, csapatmeccs) most a szerveren `Europe/Budapest` szerint vannak.
+- **Levelek:** a szövegük magyar. A `recovery.html` csak a `SITE_URL` címéről kért linket teszi bármelyik böngészőben használhatóvá, a második címet ott is fel kell venni.
+- **Linkek:** a meghívólink és a jogi oldalak címe a build `SITE_URL` értékéből jön, az előnézet szövege és képének címe viszont az `app/web/index.html` fájlban rögzített.
+- **Jogi oldalak:** csak magyarul vannak, magyar jogra írva. Az angol szöveg és a célországok szabályai (korhatár, tippjátékok megítélése) külön átnézést kérnek.
