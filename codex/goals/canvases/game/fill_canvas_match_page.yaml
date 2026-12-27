@@ -1,0 +1,48 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/match_page.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      Készítsd el a meccs oldalát és a hiányzók letöltését kapcsoló mögött.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/app/router/app_router.dart"
+      - "app/lib/src/features/bets/domain/ticket.dart"
+      - "app/lib/src/features/bets/presentation/screens/ticket_screen.dart"
+      - "app/lib/src/features/challenges/presentation/screens/challenge_screen.dart"
+      - "app/lib/src/features/match_feed/presentation/widgets/feed_card_view.dart"
+      - "app/lib/src/features/matches/data/match_details_repository.dart"
+      - "app/lib/src/features/matches/domain/match_details.dart"
+      - "app/lib/src/features/matches/presentation/screens/match_screen.dart"
+      - "app/lib/src/features/matches/presentation/state/match_details_providers.dart"
+      - "app/lib/src/features/matches/presentation/widgets/match_card.dart"
+      - "app/lib/src/features/matches/presentation/widgets/match_frame.dart"
+      - "app/lib/src/features/matches/presentation/widgets/match_sections.dart"
+      - "app/lib/src/features/teams/presentation/screens/team_tips_screen.dart"
+      - "app/test/support/fake_tickets_repository.dart"
+      - "app/test/widget/match_page_test.dart"
+      - "docs/core_logic/match_data.md"
+      - "supabase/functions/sync-fixtures/api_football.ts"
+      - "supabase/functions/sync-fixtures/index.ts"
+      - "supabase/functions/sync-fixtures/match_data.ts"
+      - "supabase/functions/sync-fixtures/match_data_sync.ts"
+      - "supabase/functions/sync-fixtures/match_data_test.ts"
+      - "supabase/functions/sync-fixtures/sample_source.ts"
+      - "supabase/migrations/20261227140000_match_page.sql"
+      - "supabase/sql_checks/match_page_checks.sql"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/match_page.md
+    outputs:
+      - "codex/codex_checklist/game/match_page.md"
+      - "codex/reports/game/match_page.md"
+      - "codex/reports/game/match_page.verify.log"

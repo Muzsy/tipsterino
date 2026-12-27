@@ -41,6 +41,7 @@ Ticket testTicket(
     nextKickoffAt: kickoff,
     tips: [
       TicketTip(
+        fixtureId: 1,
         leagueName: 'NB I',
         homeTeam: 'Paks',
         awayTeam: 'MTK',

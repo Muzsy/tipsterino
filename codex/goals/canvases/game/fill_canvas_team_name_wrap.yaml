@@ -1,0 +1,22 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/team_name_wrap.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      Rendezd át az eredménykártyát, és ellenőrizd valódi betűkkel mind a hat kinézetben.
+    outputs:
+      - "app/lib/src/features/teams/presentation/screens/team_screen.dart"
+      - "app/test/support/fake_teams_repository.dart"
+      - "app/test/widget/teams_test.dart"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/team_name_wrap.md
+    outputs:
+      - "codex/codex_checklist/game/team_name_wrap.md"
+      - "codex/reports/game/team_name_wrap.md"
+      - "codex/reports/game/team_name_wrap.verify.log"

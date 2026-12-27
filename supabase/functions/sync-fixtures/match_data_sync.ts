@@ -6,10 +6,12 @@ import {
   toFixtureRow,
 } from "./api_football.ts";
 import {
+  type FixtureAbsencesRow,
   type FixtureDetailsRow,
   isUsableCrest,
   type LeagueTableRow,
   type MatchDataSource,
+  toAbsenceRows,
   toDetailsRow,
   toScorerRows,
   toStandingRows,
@@ -18,10 +20,12 @@ import {
 export interface MatchDataStore {
   /** Each call marks what it returns as asked for. */
   detailsDue(): Promise<number[]>;
+  absencesDue(): Promise<number[]>;
   tablesDue(): Promise<{ league_id: number; season: number }[]>;
   crestsDue(): Promise<number[]>;
   saveFixtures(rows: FixtureRow[]): Promise<void>;
   saveDetails(rows: FixtureDetailsRow[]): Promise<void>;
+  saveAbsences(rows: FixtureAbsencesRow[]): Promise<void>;
   saveTable(row: LeagueTableRow): Promise<void>;
   saveCrest(clubId: number, image: Uint8Array): Promise<void>;
 }
@@ -49,17 +53,21 @@ async function forEach<T>(
   return result;
 }
 
+/** As many matches together as the API accepts in one call. */
+function inBatches(ids: number[]): number[][] {
+  const batches: number[][] = [];
+  for (let i = 0; i < ids.length; i += MAX_IDS_PER_CALL) {
+    batches.push(ids.slice(i, i + MAX_IDS_PER_CALL));
+  }
+  return batches;
+}
+
 export async function syncDetails(
   source: MatchDataSource,
   store: MatchDataStore,
   now: Date,
 ): Promise<MatchDataResult> {
-  const ids = await store.detailsDue();
-  const batches: number[][] = [];
-  for (let i = 0; i < ids.length; i += MAX_IDS_PER_CALL) {
-    batches.push(ids.slice(i, i + MAX_IDS_PER_CALL));
-  }
-  return forEach(batches, async (batch) => {
+  return forEach(inBatches(await store.detailsDue()), async (batch) => {
     const usable = (await source.detailedFixtures(batch)).flatMap((item) => {
       const fixture = toFixtureRow(item, now);
       return fixture ? [{ fixture, details: toDetailsRow(item, now) }] : [];
@@ -69,6 +77,19 @@ export async function syncDetails(
     await store.saveFixtures(usable.map(({ fixture }) => fixture));
     await store.saveDetails(usable.map(({ details }) => details));
     return usable.length;
+  });
+}
+
+export async function syncAbsences(
+  source: MatchDataSource,
+  store: MatchDataStore,
+  now: Date,
+): Promise<MatchDataResult> {
+  return forEach(inBatches(await store.absencesDue()), async (batch) => {
+    await store.saveAbsences(
+      toAbsenceRows(batch, await source.absences(batch), now),
+    );
+    return batch.length;
   });
 }
 

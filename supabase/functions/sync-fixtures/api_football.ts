@@ -1,6 +1,7 @@
 // API-Football v3 access and mapping. Only the fields the app uses are typed.
 
 import type {
+  ApiAbsence,
   ApiFixtureDetails,
   ApiScorer,
   ApiStandings,
@@ -99,6 +100,12 @@ export class ApiFootballSource implements FixtureSource, MatchDataSource {
   /** One match with its events, lineups and statistics, 20 at a time. */
   async detailedFixtures(ids: number[]): Promise<ApiFixtureDetails[]> {
     return await this.fixturesById(ids) as ApiFixtureDetails[];
+  }
+
+  /** Players who miss the matches or may miss them, 20 matches at a time. */
+  async absences(ids: number[]): Promise<ApiAbsence[]> {
+    const body = await this.get("/injuries", { ids: ids.join("-") });
+    return body.response as ApiAbsence[];
   }
 
   async standings(leagueId: number, season: number): Promise<ApiStandings[]> {

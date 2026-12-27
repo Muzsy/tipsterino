@@ -2243,4 +2243,139 @@ class AppLocalizationsHu extends AppLocalizations {
   String league_scorer_detail(String club, int assists) {
     return '$club · $assists gólpassz';
   }
+
+  @override
+  String get match_title => 'Meccs';
+
+  @override
+  String get match_open => 'Meccs oldala';
+
+  @override
+  String get match_load_error => 'Nem sikerült betölteni a meccset.';
+
+  @override
+  String get match_not_found => 'Ez a meccs nem található.';
+
+  @override
+  String match_halftime(String score) {
+    return 'Félidő: $score';
+  }
+
+  @override
+  String get match_regular_time => 'Az eredmény a rendes játékidőre szól.';
+
+  @override
+  String get match_status_finished => 'Vége';
+
+  @override
+  String get match_status_postponed => 'Elhalasztva';
+
+  @override
+  String get match_status_cancelled => 'Elmaradt vagy félbeszakadt';
+
+  @override
+  String get match_status_under_way => 'Az eredményre várunk';
+
+  @override
+  String get match_events => 'Események';
+
+  @override
+  String get match_event_goal => 'Gól';
+
+  @override
+  String get match_event_own_goal => 'Öngól';
+
+  @override
+  String get match_event_penalty => 'Büntetőből';
+
+  @override
+  String get match_event_missed_penalty => 'Kihagyott büntető';
+
+  @override
+  String get match_event_yellow => 'Sárga lap';
+
+  @override
+  String get match_event_red => 'Piros lap';
+
+  @override
+  String get match_event_substitution => 'Csere';
+
+  @override
+  String match_event_assist(String player) {
+    return 'Gólpassz: $player';
+  }
+
+  @override
+  String get match_statistics => 'Statisztika';
+
+  @override
+  String get match_stat_possession => 'Labdabirtoklás';
+
+  @override
+  String get match_stat_expected_goals => 'Várható gólok (xG)';
+
+  @override
+  String get match_stat_shots => 'Lövések';
+
+  @override
+  String get match_stat_shots_on => 'Kaput eltaláló lövések';
+
+  @override
+  String get match_stat_corners => 'Szögletek';
+
+  @override
+  String get match_stat_fouls => 'Szabálytalanságok';
+
+  @override
+  String get match_stat_offsides => 'Lesek';
+
+  @override
+  String get match_stat_saves => 'Védések';
+
+  @override
+  String get match_places => 'Hely a tabellán';
+
+  @override
+  String match_place(int rank, int points) {
+    return '$rank. hely · $points pont';
+  }
+
+  @override
+  String get match_absences => 'Hiányzók';
+
+  @override
+  String get match_absences_none => 'Nincs ismert hiányzó';
+
+  @override
+  String get match_absence_out => 'Nem játszik';
+
+  @override
+  String get match_absence_doubtful => 'Kérdéses';
+
+  @override
+  String get match_absence_suspended => 'Eltiltva';
+
+  @override
+  String get match_lineups => 'Felállás';
+
+  @override
+  String get match_lineups_later => 'A felállás általában a kezdés előtti órában jelenik meg.';
+
+  @override
+  String get match_substitutes => 'Cserék';
+
+  @override
+  String match_coach(String name) {
+    return 'Edző: $name';
+  }
+
+  @override
+  String match_venue(String name) {
+    return 'Stadion: $name';
+  }
+
+  @override
+  String match_referee(String name) {
+    return 'Játékvezető: $name';
+  }
 }

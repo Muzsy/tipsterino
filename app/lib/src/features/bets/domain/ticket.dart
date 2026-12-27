@@ -81,6 +81,7 @@ class Ticket {
 
 class TicketTip {
   const TicketTip({
+    required this.fixtureId,
     required this.leagueName,
     required this.homeTeam,
     required this.awayTeam,
@@ -93,6 +94,7 @@ class TicketTip {
   });
 
   factory TicketTip.fromMap(Map<String, dynamic> map) => TicketTip(
+    fixtureId: map['fixture_id'] as int,
     leagueName: map['league_name'] as String,
     homeTeam: map['home_team'] as String,
     awayTeam: map['away_team'] as String,
@@ -107,6 +109,7 @@ class TicketTip {
     awayGoals: map['away_goals'] as int?,
   );
 
+  final int fixtureId;
   final String leagueName;
   final String homeTeam;
   final String awayTeam;

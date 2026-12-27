@@ -11,10 +11,18 @@ import 'match_frame.dart';
 
 /// One match with its 1X2 odds. Tapping an odds button edits the bet slip.
 class MatchCard extends ConsumerWidget {
-  const MatchCard({super.key, required this.match, required this.now});
+  const MatchCard({
+    super.key,
+    required this.match,
+    required this.now,
+    this.hasLink = true,
+  });
 
   final Match match;
   final DateTime now;
+
+  /// Whether a tap opens the page of the match.
+  final bool hasLink;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -36,7 +44,11 @@ class MatchCard extends ConsumerWidget {
     );
 
     return MatchFrame(
-      leagueName: match.leagueName,
+      linkedFixtureId: hasLink ? match.id : null,
+      // The page has the league in its title, but would not say the day.
+      leagueName: hasLink
+          ? match.leagueName
+          : loc.fullDay(match.kickoffAt.toLocal()),
       status: switch (availability) {
         MatchAvailability.closed => loc.matches_betting_closed,
         MatchAvailability.staleOdds => loc.matches_odds_stale,

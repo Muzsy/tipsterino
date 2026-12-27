@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -240,32 +242,18 @@ class _MatchHero extends StatelessWidget {
       child: Builder(
         builder: (context) {
           final textTheme = Theme.of(context).textTheme;
-          Widget side(String name) => Expanded(
-            child: Text(
-              name,
-              textAlign: TextAlign.center,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-              style: textTheme.titleMedium,
-            ),
-          );
           return Column(
             spacing: 8,
             children: [
               Text(loc.teams_match),
-              Row(
-                spacing: 8,
-                children: [
-                  side(team.name),
-                  Text(
-                    match.isOpenAt(now) ? '–' : loc.teamScore(match),
-                    style: textTheme.headlineSmall?.copyWith(
-                      color: AppSkin.of(context).palette.heroFigure,
-                    ),
+              _Names(team.name, loc.teamOpponent(match)),
+              if (!match.isOpenAt(now))
+                Text(
+                  loc.teamScore(match),
+                  style: textTheme.headlineSmall?.copyWith(
+                    color: AppSkin.of(context).palette.heroFigure,
                   ),
-                  side(loc.teamOpponent(match)),
-                ],
-              ),
+                ),
               Text(
                 loc.teamStatus(match, now),
                 textAlign: TextAlign.center,
@@ -281,6 +269,69 @@ class _MatchHero extends StatelessWidget {
         },
       ),
     );
+  }
+}
+
+/// The two teams beside each other, in the same size. A long word makes both
+/// smaller, because it would be broken in the middle otherwise.
+class _Names extends StatelessWidget {
+  const _Names(this.first, this.second);
+
+  /// Below this a name is hard to read, so a longer word is broken after all.
+  static const _smallest = 0.55;
+
+  final String first;
+  final String second;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.titleMedium!;
+    final fontSize = style.fontSize!;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        const gap = 32.0;
+        final width = (constraints.maxWidth - gap) / 2;
+        final longest = '$first $second'
+            .split(RegExp(r'\s+'))
+            .map((word) => _widthOf(context, word, style))
+            .reduce(max);
+        final scale = (width / longest).clamp(_smallest, 1.0);
+        Widget name(String text) => Expanded(
+          child: Text(
+            text,
+            textAlign: TextAlign.center,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: style.copyWith(fontSize: fontSize * scale),
+          ),
+        );
+        return Row(
+          children: [
+            name(first),
+            SizedBox(
+              width: gap,
+              child: Text('–', textAlign: TextAlign.center, style: style),
+            ),
+            name(second),
+          ],
+        );
+      },
+    );
+  }
+
+  static double _widthOf(BuildContext context, String word, TextStyle style) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: word,
+        style: DefaultTextStyle.of(context).style.merge(style),
+      ),
+      textDirection: TextDirection.ltr,
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout();
+    // Rounding must not break the word after all.
+    final width = painter.width + 1;
+    painter.dispose();
+    return width;
   }
 }
 

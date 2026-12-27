@@ -23,6 +23,8 @@ export interface ApiFixtureDetails extends ApiFixture {
   score: ApiFixture["score"] & {
     halftime?: { home: number | null; away: number | null };
   };
+  /** With extra time, without a penalty shoot-out. */
+  goals?: { home: number | null; away: number | null };
   events?: {
     time: { elapsed: number | null; extra: number | null };
     team: { id: number };
@@ -77,7 +79,20 @@ export interface ApiScorer {
   }[];
 }
 
+export interface ApiAbsence {
+  player: {
+    id: number | null;
+    name: string | null;
+    /** "Missing Fixture" or "Questionable". */
+    type?: string | null;
+    reason?: string | null;
+  };
+  team: { id: number };
+  fixture: { id: number };
+}
+
 export interface MatchDataSource {
+  absences(ids: number[]): Promise<ApiAbsence[]>;
   detailedFixtures(ids: number[]): Promise<ApiFixtureDetails[]>;
   standings(leagueId: number, season: number): Promise<ApiStandings[]>;
   scorers(leagueId: number, season: number): Promise<ApiScorer[]>;
@@ -88,7 +103,7 @@ export interface MatchDataSource {
 export interface EventRow {
   minute: number;
   extra: number | null;
-  /** The team the source lists the event at. */
+  /** The team of the event. An own goal is at the team that got the goal. */
   side: Side;
   type: string;
   player_id: number | null;
@@ -112,6 +127,21 @@ export interface LineupRow {
   coach: string | null;
   starters: LineupPlayer[];
   substitutes: LineupPlayer[];
+}
+
+export interface AbsenceRow {
+  club_id: number;
+  player_id: number | null;
+  player: string;
+  is_doubtful: boolean;
+  /** The only reason that is kept: health data of players is not stored. */
+  is_suspended: boolean;
+}
+
+export interface FixtureAbsencesRow {
+  fixture_id: number;
+  players: AbsenceRow[];
+  synced_at: string;
 }
 
 export type StatisticsRow = Record<string, number>;
@@ -259,6 +289,29 @@ function bySide<T, R>(
     : null;
 }
 
+const GOALS = ["goal", "penalty", "own_goal"];
+
+/**
+ * The source does not say which team it lists an own goal at, so the side is the
+ * one that adds up to the final score.
+ */
+function placeOwnGoals(
+  events: EventRow[],
+  score: ApiFixtureDetails["goals"],
+): EventRow[] {
+  const turned = events.map((event): EventRow =>
+    event.type === "own_goal"
+      ? { ...event, side: event.side === "home" ? "away" : "home" }
+      : event
+  );
+  const addsUp = (list: EventRow[]) =>
+    (["home", "away"] as const).every((side) =>
+      list.filter((event) => event.side === side && GOALS.includes(event.type))
+        .length === score?.[side]
+    );
+  return !addsUp(events) && addsUp(turned) ? turned : events;
+}
+
 export function toDetailsRow(
   item: ApiFixtureDetails,
   now: Date,
@@ -303,7 +356,7 @@ export function toDetailsRow(
     venue: text(item.fixture.venue?.name),
     city: text(item.fixture.venue?.city),
     referee: text(item.fixture.referee),
-    events,
+    events: placeOwnGoals(events, item.goals),
     lineups: bySide(item.lineups, sideOf, (lineup) => {
       const players = (list?: { player: ApiPlayer }[]) =>
         (list ?? []).map(toPlayer).filter((player) => player !== null);
@@ -326,6 +379,36 @@ export function toDetailsRow(
     }),
     synced_at: now.toISOString(),
   };
+}
+
+/** One row for each asked match, so that a recovered player disappears. */
+export function toAbsenceRows(
+  ids: number[],
+  response: ApiAbsence[],
+  now: Date,
+): FixtureAbsencesRow[] {
+  return ids.map((id) => {
+    const players = new Map<string, AbsenceRow>();
+    for (const { player, team, fixture } of response) {
+      const name = text(player?.name);
+      const isDoubtful = player?.type === "Questionable";
+      if (fixture?.id !== id || !name || !Number.isInteger(team?.id)) continue;
+      if (!isDoubtful && player.type !== "Missing Fixture") continue;
+      // The source can list a player twice.
+      players.set(`${team.id} ${player.id ?? name}`, {
+        club_id: team.id,
+        player_id: player.id ?? null,
+        player: name,
+        is_doubtful: isDoubtful,
+        is_suspended: /suspended|\bcards?\b/i.test(player.reason ?? ""),
+      });
+    }
+    return {
+      fixture_id: id,
+      players: [...players.values()],
+      synced_at: now.toISOString(),
+    };
+  });
 }
 
 function zone(description: string | null): StandingRow["zone"] {
