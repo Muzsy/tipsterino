@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/app/app.dart';
+import 'package:tipsterino/src/app/router/app_router.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
 
@@ -152,5 +153,44 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(loc.homeTab), findsWidgets);
     expect(find.text(loc.auth_signup_step_account), findsNothing);
+  });
+
+  testWidgets('A session event keeps the open page', (
+    tester,
+  ) async {
+    final loc = await AppLocalizations.delegate.load(const Locale('en'));
+    await tester.pumpWidget(
+      _buildApp(state: const AuthViewState(status: AuthStatus.unauthenticated)),
+    );
+    await tester.pumpAndSettle();
+    final context = tester.element(find.byType(Scaffold).first);
+    final router = GoRouter.of(context);
+    final auth = ProviderScope.containerOf(
+      context,
+    ).read(authNotifierProvider.notifier);
+
+    router.go('/matches');
+    await tester.pumpAndSettle();
+    await auth.signOut();
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, loc.matchesTab), findsOneWidget);
+  });
+
+  testWidgets('Signing out of a private page leads to login', (tester) async {
+    await tester.pumpWidget(
+      _buildApp(state: const AuthViewState(status: AuthStatus.authenticated)),
+    );
+    await tester.pumpAndSettle();
+    final context = tester.element(find.byType(Scaffold).first);
+    final container = ProviderScope.containerOf(context);
+
+    GoRouter.of(context).go('/settings');
+    await tester.pumpAndSettle();
+    await container.read(authNotifierProvider.notifier).signOut();
+    await tester.pumpAndSettle();
+    expect(
+      container.read(goRouterProvider).state.uri.path,
+      '/auth/login',
+    );
   });
 }

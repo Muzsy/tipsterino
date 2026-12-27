@@ -463,6 +463,21 @@ void main() {
     expect(find.text('hello'), findsOneWidget);
   });
 
+  testWidgets('who joins appears without opening the page again', (
+    tester,
+  ) async {
+    repository.team = testTeam();
+    await open(tester, '/team/members');
+    expect(find.text('Bence'), findsNothing);
+
+    // Joining leaves an entry in the chat that does not count as unread.
+    repository.team = testTeam(newcomer: 'Bence');
+    chat.change();
+    await tester.pumpAndSettle();
+    expect(find.text('Bence'), findsOneWidget);
+    expect(find.text(loc.notice_team_message), findsNothing);
+  });
+
   testWidgets('without a team there is no chat', (tester) async {
     await open(tester, '/team/chat');
     expect(find.text(loc.teams_join_hint), findsOneWidget);

@@ -101,7 +101,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get auth_forgot_password_sent => 'If there is an account with this address, we have sent the link. Open it here, on this device, it does not work elsewhere.';
+  String get auth_forgot_password_sent => 'If there is an account with this address, we have sent the link.';
+
+  @override
+  String get auth_forgot_password_sent_app => 'If there is an account with this address, we have sent the link. Open it here, on this device, it does not work elsewhere.';
 
   @override
   String get auth_reset_password_title => 'New password';
@@ -125,7 +128,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_reset_password_weak => 'This password is too weak. Choose another one.';
 
   @override
-  String get auth_reset_password_link_expired => 'The link has expired or was already used. It may also have been requested on another device or in another browser.';
+  String get auth_reset_password_link_expired => 'The link has expired or was already used. It may also have been requested in the app on another device.';
 
   @override
   String get auth_reset_password_request_new => 'Request a new link';
@@ -718,6 +721,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get home_block_error => 'This could not be loaded.';
+
+  @override
+  String get home_install_title => 'Add it to your home screen';
+
+  @override
+  String get home_install_body_ios => 'Tap the Share button of the browser, then “Add to Home Screen”. Opened from the icon, it asks you to sign in once more.';
+
+  @override
+  String get home_install_body_android => 'Open the menu of the browser, then choose “Add to Home screen”.';
 
   @override
   String home_unread_events(int count) {

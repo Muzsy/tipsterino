@@ -47,7 +47,7 @@ A csapatok alapból rejtve vannak. Bekapcsolás a kezelőfelületen: `app_settin
 
 ## Csapatchat
 - **Ki látja:** a mostani tagok, a csatlakozásuk óta írt üzeneteket. A letiltott pár egyik tagja sem látja a másik üzeneteit.
-- **Élő frissítés:** a `team_messages` táblából a kliens csak az azonosítót és a csapatot olvashatja. A realtime ezért csak azt jelzi, hogy változott valami; a tartalom mindig a `get_team_messages()` válasza.
+- **Élő frissítés:** a `team_messages` táblából a kliens csak az azonosítót és a csapatot olvashatja. A realtime ezért csak azt jelzi, hogy változott valami; a tartalom mindig a `get_team_messages()` válasza. Belépéskor, kilépéskor és a csapatmeccs változásakor is kerül bejegyzés a chatbe, ezért a jelzésre a csapat és a heti meccs is újra betöltődik.
 - **Események** ugyanitt: `joined`, `left`, `round` (indul a forduló), `match` (vége egy meccsnek, és ki találta el), `result` (a csapatmeccs vége). Olvasatlannak nem számítanak.
 - **Korlát:** legfeljebb 2000 karakter, percenként 20 üzenet.
 - **Törlés:** csak a kapitány törölhet, a helye megmarad. A jelentés a szöveg másolatát őrzi.

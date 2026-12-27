@@ -278,8 +278,14 @@ abstract class AppLocalizations {
   /// No description provided for @auth_forgot_password_sent.
   ///
   /// In en, this message translates to:
-  /// **'If there is an account with this address, we have sent the link. Open it here, on this device, it does not work elsewhere.'**
+  /// **'If there is an account with this address, we have sent the link.'**
   String get auth_forgot_password_sent;
+
+  /// No description provided for @auth_forgot_password_sent_app.
+  ///
+  /// In en, this message translates to:
+  /// **'If there is an account with this address, we have sent the link. Open it here, on this device, it does not work elsewhere.'**
+  String get auth_forgot_password_sent_app;
 
   /// No description provided for @auth_reset_password_title.
   ///
@@ -326,7 +332,7 @@ abstract class AppLocalizations {
   /// No description provided for @auth_reset_password_link_expired.
   ///
   /// In en, this message translates to:
-  /// **'The link has expired or was already used. It may also have been requested on another device or in another browser.'**
+  /// **'The link has expired or was already used. It may also have been requested in the app on another device.'**
   String get auth_reset_password_link_expired;
 
   /// No description provided for @auth_reset_password_request_new.
@@ -1420,6 +1426,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This could not be loaded.'**
   String get home_block_error;
+
+  /// No description provided for @home_install_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Add it to your home screen'**
+  String get home_install_title;
+
+  /// No description provided for @home_install_body_ios.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the Share button of the browser, then “Add to Home Screen”. Opened from the icon, it asks you to sign in once more.'**
+  String get home_install_body_ios;
+
+  /// No description provided for @home_install_body_android.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the menu of the browser, then choose “Add to Home screen”.'**
+  String get home_install_body_android;
 
   /// No description provided for @home_unread_events.
   ///

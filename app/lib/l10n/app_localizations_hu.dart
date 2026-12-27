@@ -101,7 +101,10 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get auth_forgot_password_sent => 'Ha van fiók ezzel a címmel, elküldtük a linket. Ugyanitt nyisd meg, ezen az eszközön, mert máshol nem működik.';
+  String get auth_forgot_password_sent => 'Ha van fiók ezzel a címmel, elküldtük a linket.';
+
+  @override
+  String get auth_forgot_password_sent_app => 'Ha van fiók ezzel a címmel, elküldtük a linket. Ugyanitt nyisd meg, ezen az eszközön, mert máshol nem működik.';
 
   @override
   String get auth_reset_password_title => 'Új jelszó';
@@ -125,7 +128,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_reset_password_weak => 'Ez a jelszó túl gyenge. Válassz másikat.';
 
   @override
-  String get auth_reset_password_link_expired => 'A link lejárt, vagy már felhasználták. Az is lehet, hogy másik eszközön vagy böngészőben kérted.';
+  String get auth_reset_password_link_expired => 'A link lejárt, vagy már felhasználták. Az is lehet, hogy egy másik eszközön, az appban kérted.';
 
   @override
   String get auth_reset_password_request_new => 'Új link kérése';
@@ -712,6 +715,15 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get home_block_error => 'Ezt most nem sikerült betölteni.';
+
+  @override
+  String get home_install_title => 'Tedd ki a kezdőképernyőre';
+
+  @override
+  String get home_install_body_ios => 'Koppints a böngésző Megosztás gombjára, majd a „Főképernyőhöz adás” pontra. Az ikonról megnyitva egyszer újra be kell jelentkezned.';
+
+  @override
+  String get home_install_body_android => 'Nyisd meg a böngésző menüjét, majd válaszd a „Hozzáadás a kezdőképernyőhöz” pontot.';
 
   @override
   String home_unread_events(int count) {

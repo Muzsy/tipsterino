@@ -9,6 +9,7 @@ import 'package:tipsterino/l10n/app_localizations_en.dart';
 import 'package:tipsterino/src/app/app.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/features/auth/data/password_reset_repository.dart';
+import 'package:tipsterino/src/features/auth/presentation/screens/reset_password_screen.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/password_reset_providers.dart';
 import 'package:tipsterino/src/features/home/presentation/screens/home_screen.dart';
@@ -97,7 +98,7 @@ void main() {
     await tester.tap(button(loc.auth_forgot_password_send));
     await tester.pump();
     expect(repository.requested, ['me@example.com']);
-    expect(find.text(loc.auth_forgot_password_sent), findsOneWidget);
+    expect(find.text(loc.auth_forgot_password_sent_app), findsOneWidget);
     expect(
       isEnabled(tester, button(loc.auth_forgot_password_send_again(60))),
       isFalse,
@@ -116,7 +117,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(loc.auth_error_connection), findsOneWidget);
-    expect(find.text(loc.auth_forgot_password_sent), findsNothing);
+    expect(find.text(loc.auth_forgot_password_sent_app), findsNothing);
     expect(isEnabled(tester, button(loc.auth_forgot_password_send)), isTrue);
   });
 
@@ -146,6 +147,20 @@ void main() {
     expect(repository.opened, hasLength(1));
     expect(find.byType(HomeScreen), findsOneWidget);
     expect(find.text(loc.auth_reset_password_saved), findsOneWidget);
+  });
+
+  testWidgets('the form stays open when the session changes', (tester) async {
+    await pumpAt(tester, '/auth/callback/reset?token_hash=abc');
+    final screen = tester.element(find.byType(ResetPasswordScreen));
+
+    // Opening the link signs the user in. Any event of the session will do here.
+    await ProviderScope.containerOf(
+      screen,
+    ).read(authNotifierProvider.notifier).signOut();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ResetPasswordScreen), findsOneWidget);
+    expect(repository.opened, hasLength(1));
   });
 
   testWidgets('an expired link offers a new one', (tester) async {

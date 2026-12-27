@@ -33,7 +33,8 @@
   "@auth_forgot_password_send_again": {
     "placeholders": {"seconds": {"type": "int"}}
   },
-  "auth_forgot_password_sent": "If there is an account with this address, we have sent the link. Open it here, on this device, it does not work elsewhere.",
+  "auth_forgot_password_sent": "If there is an account with this address, we have sent the link.",
+  "auth_forgot_password_sent_app": "If there is an account with this address, we have sent the link. Open it here, on this device, it does not work elsewhere.",
   "auth_reset_password_title": "New password",
   "auth_reset_password_body": "Choose a new password for your account.",
   "auth_reset_password_new_label": "New password",
@@ -41,7 +42,7 @@
   "auth_reset_password_saved": "Your new password is set and you are signed in.",
   "auth_reset_password_same": "The new password must differ from the old one.",
   "auth_reset_password_weak": "This password is too weak. Choose another one.",
-  "auth_reset_password_link_expired": "The link has expired or was already used. It may also have been requested on another device or in another browser.",
+  "auth_reset_password_link_expired": "The link has expired or was already used. It may also have been requested in the app on another device.",
   "auth_reset_password_request_new": "Request a new link",
   "common_retry": "Retry",
   "common_cancel": "Cancel",
@@ -273,6 +274,9 @@
   "home_no_matches_today": "No more matches today.",
   "home_all_matches": "All matches",
   "home_block_error": "This could not be loaded.",
+  "home_install_title": "Add it to your home screen",
+  "home_install_body_ios": "Tap the Share button of the browser, then “Add to Home Screen”. Opened from the icon, it asks you to sign in once more.",
+  "home_install_body_android": "Open the menu of the browser, then choose “Add to Home screen”.",
   "home_unread_events": "Notifications, {count} unread",
   "@home_unread_events": {
     "placeholders": {"count": {"type": "int"}}

@@ -5,18 +5,14 @@ A Tipsterino böngészőben indul, a `https://tipsterino.hu` címen. Az androido
 A lépések ebben a sorrendben következnek. Az éles példány telepítéséhez és minden éles kiadáshoz a projekt tulajdonosának külön engedélye kell.
 
 ## 1. Javítandó az indulás előtt
-| Hiány | Miért számít | Megoldás |
-| --- | --- | --- |
-| A jelszó-visszaállító link csak ott működik, ahol kérték | iPhone-on a levél linkje az alapértelmezett böngészőben nyílik meg. Aki máshonnan (másik böngésző, kezdőképernyőre tett oldal) kérte, annak a link „lejárt”. | A levél sablonja `token_hash` értéket küldjön, az app `verifyOTP` hívással váltsa be (`supabase/templates/recovery.html`, `password_reset_repository.dart`) |
-| A kezdőképernyő ikonja | Az `apple-touch-icon` átlátszó sarkú és 192 képpontos | Kitöltött hátterű, 180 képpontos ikon |
-| A megosztott link előnézete | A meghívólinkhez a csevegőappokban nincs kép és saját cím | `og:title`, `og:description`, `og:image` az `app/web/index.html` fájlban |
-| Tanács a kezdőképernyőre tételhez | iPhone-on az oldal magától nem ajánlja fel, és a sokáig nem látogatott oldal tárolt adatait, így a belépést is, a Safari törölheti | Rövid, bezárható útmutató bejelentkezés után |
-| Jogi szövegek | Az adatkezelési tájékoztató a Google Playről is ír, pedig az app ott még nincs fent | A mondat kerüljön ki az androidos kiadásig |
+Kész: a jelszó-visszaállító link bármelyik böngészőben, a kezdőképernyő ikonja és útmutatója, a megosztott link előnézete (`docs/setup/web_release.md`).
+
+Hátravan: az adatkezelési tájékoztató a Google Playről is ír, pedig az app ott még nincs fent. A mondat kerüljön ki az androidos kiadásig.
 
 ## 2. Próba valódi telefonon, a próbaoldalon
 iPhone-on Safariban és Chrome-ban, Androidon Chrome-ban, és kezdőképernyőre téve is:
 1. Meghívólink megnyitása egy csevegőappból, regisztráció, megerősítő levél, belépés.
-2. Jelszó-visszaállítás.
+2. Jelszó-visszaállítás, úgy is, hogy a levél linkje másik böngészőben nyílik meg.
 3. Szelvény leadása és elszámolása valódi meccsel, napi bónusz.
 4. Üzenet, barátkérés és kihívás két telefon között, a kihívás lezárásáig.
 5. Fióktörlés.
@@ -24,7 +20,7 @@ iPhone-on Safariban és Chrome-ban, Androidon Chrome-ban, és kezdőképernyőre
 ## 3. Éles adatok és jogi oldalak
 - API-Football Pro csomag, a bajnokságok megerősítése (`docs/setup/fixtures_sync.md`).
 - A `site/operator.json` kitöltése, benne az `EFFECTIVE_DATE` az indulás napja (`docs/setup/website.md`).
-- DNS: `docs/setup/vps_supabase.md`, „eles” oszlop.
+- DNS: `docs/setup/vps_supabase.md`, „eles” oszlop. A `.com` cím nem kell az induláshoz.
 - Ajánlott: Sentry-fiók, hogy a felhasználóknál történő hibák kiderüljenek (`docs/setup/web_release.md`).
 
 ## 4. Éles példány
@@ -41,3 +37,15 @@ Kis körrel, meghívólinkkel. Naponta át kell nézni a jelentéseket (`docs/da
 - **Első betöltés:** kb. 4,3 MB, ismételt megnyitáskor szinte semmi. Mérve 2026-12-27-én Chromiumban, 10 Mbit/s és négyszeres processzorlassítás mellett: 4,1, majd 1,1 másodperc. iPhone-on nagyobb a letöltés, ott még nem mértük. Előre elkészített brotli tömörítéssel kb. 20 százalékkal kisebb lehetne.
 - **Kereső:** a Google az app képernyőit várhatóan gyengén látja, a meghívólinkes indulásnak ez nem baj.
 - **iOS-app:** Apple fejlesztői fiók kell hozzá, később.
+
+## Utána: más országok a tipsterino.com címen
+Az oldal többnyelvű és több régiós lesz: ugyanez az oldal a `tipsterino.com` címen is elindul, legalább angolul. A magyar indulást ez nem tartja fel. A fejlesztési szabályok az `AGENTS.md` „Több nyelv és régió” részében vannak.
+
+A `tipsterino.com` még nincs megvéve. Ha megvan, a külföldi indulásig ideiglenes (302-es) átirányítással a `tipsterino.hu`-ra visz, mert a véglegeset a böngészők megjegyzik. Ami már most is több országra jó: az app magyar és angol, és a kezdési időket az eszköz időzónájában mutatja.
+
+Eldöntendő és megoldandó előtte:
+- **Közös vagy külön adatbázis:** ugyanazok a játékosok, barátok és ranglisták legyenek-e a két címen. A többi pont ettől függ.
+- **Időzóna:** a napi és heti határok (feladatok, ranglista, csapatmeccs) most a szerveren `Europe/Budapest` szerint vannak.
+- **Levelek:** a szövegük magyar. A `recovery.html` csak a `SITE_URL` címéről kért linket teszi bármelyik böngészőben használhatóvá, a második címet ott is fel kell venni.
+- **Linkek:** a meghívólink és a jogi oldalak címe a build `SITE_URL` értékéből jön, az előnézet szövege és képének címe viszont az `app/web/index.html` fájlban rögzített.
+- **Jogi oldalak:** csak magyarul vannak, magyar jogra írva. Az angol szöveg és a célországok szabályai (korhatár, tippjátékok megítélése) külön átnézést kérnek.
