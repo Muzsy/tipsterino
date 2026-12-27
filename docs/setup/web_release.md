@@ -1,5 +1,7 @@
 # A böngészős verzió kiadása
 
+Az indulás teljes sorrendje: `docs/setup/launch.md`.
+
 A `https://tipsterino.hu` gyökerében az alkalmazás fut, mellette a jogi oldalak (`docs/setup/website.md`). Ugyanabból a Flutter-kódból készül, mint az androidos app, és a VPS-en a példány saját Caddyje szolgálja ki (`docs/setup/vps_supabase.md`).
 
 ## Fejlesztés
@@ -24,6 +26,9 @@ Csak a fájlok elkészítése, feltöltés nélkül: `app/.env.production` a min
 - **Jelszó-visszaállítás:** a link csak abban a böngészőben működik, amelyikben kérték. A regisztráció megerősítése máshol is sikerül, de ott külön be kell lépni.
 - **Google:** a böngésző nem kapcsolódik a Google-hoz. A betűtípus a csomagban van, a ritka betűket és az emojikat a mi szerverünk kéri le a látogató adatai nélkül (`/fallback-fonts/`).
 - **Tiltott külső címek:** a Caddyfile `Content-Security-Policy` sora csak a saját szervereinket és a Sentry EU-s címét engedi. Új külső szolgáltatást ide is fel kell venni.
+
+## Hibajelentés
+Az app a Sentryt használja. A Sentry-szervezet az EU-ban tárolja az adatokat; ezt a létrehozásakor kell kiválasztani. A `SENTRY_DSN` titok nélkül kikapcsolva marad, és semmit sem küld. Elküldött adat: a hiba, a hívási lánc, az eszköz típusa és az app verziója. A felhasználó adatait és a naplósorokat nem csatolja, a kapcsolati hibákat kihagyja. A szerver hibaüzenete ritkán tartalmazhat beírt értéket. A Sentry projektjében kapcsold ki az IP-cím tárolását (Security & Privacy). A használatát az adatkezelési tájékoztató már tartalmazza. Kiadáskor így kell megadni: `SENTRY_DSN=… ./scripts/vps_release.sh eles`.
 
 ## Ellenőrzés kiadás után
 1. `https://tipsterino.hu/matches` közvetlenül megnyitva is a meccseket mutatja.

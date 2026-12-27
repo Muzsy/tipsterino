@@ -1,4 +1,6 @@
-# Zárt béta kiadása Androidra
+# Az androidos app kiadása
+
+Az indulás a böngészős verzióval történik (`docs/setup/launch.md`), ez a kiadás később, attól függetlenül jön.
 
 Az alkalmazás és a build elő van készítve. Az alábbi lépésekhez fiók, fizetés vagy visszavonhatatlan döntés kell, ezért ezeket a projekt tulajdonosa végzi.
 
@@ -23,12 +25,12 @@ keyPassword=...
 A `storeFile` útvonala az `app/android` mappához képest értendő.
 
 ## 3. Supabase a saját szerveren
-Az éles Supabase egy bérelt szerveren (VPS) fut, nem a Supabase felhőjében. A telepítés, a levelezés, a mentés és a frissítés lépései: `docs/setup/vps_supabase.md`. Külön tesztszerver nincs, a tesztelés a saját gépen futó Supabase-zel történik.
+Az éles Supabase egy bérelt szerveren (VPS) fut, nem a Supabase felhőjében. A telepítés, a levelezés, a mentés és a frissítés lépései: `docs/setup/vps_supabase.md`. Az app az `eles` példányt használja, a próbához ott a `teszt` példány.
 
 A szerver `SERVICE_ROLE_KEY` kulcsa sehol sem kell a buildhez.
 
 ## 4. Hibajelentés
-Az app a Sentryt használja. A Sentry-szervezet az EU-ban tárolja az adatokat; ezt a létrehozásakor kell kiválasztani. A `SENTRY_DSN` titok nélkül kikapcsolva marad, és semmit sem küld. Elküldött adat: a hiba, a hívási lánc, az eszköz típusa és az app verziója. A felhasználó adatait és a naplósorokat nem csatolja, a kapcsolati hibákat kihagyja. A szerver hibaüzenete ritkán tartalmazhat beírt értéket. A Sentry projektjében kapcsold ki az IP-cím tárolását (Security & Privacy). A használatát az adatkezelési szabályzatban és a Google Play adatbiztonsági űrlapján is fel kell tüntetni.
+A webbel közös, leírása: `docs/setup/web_release.md`. A `SENTRY_DSN` titkot a GitHubon is meg kell adni, a használatát pedig a Google Play adatbiztonsági űrlapján fel kell tüntetni.
 
 ## 5. GitHub-beállítások
 Settings, Environments, `production`:
@@ -45,6 +47,7 @@ A `SUPABASE_URL` értéke `https://api.tipsterino.hu`, a `SUPABASE_ANON_KEY` a s
 A csomag az Actions, „Android release”, Run workflow gombbal készül, és a futás oldaláról tölthető le.
 
 ## 6. Google Play
+- Az adatkezelési tájékoztatóba kerüljön vissza a Google Playről szóló mondat, ha az indulásig kikerült.
 - Adatkezelési szabályzat nyilvános címen. Ez, az ÁSZF és a fióktörlési oldal a `tipsterino.hu` alá kerülhet.
 - Nyilvános oldal, ahol a fiók törlése az app nélkül is kérhető, az app nevével ([követelmény](https://support.google.com/googleplay/android-developer/answer/13327111?hl=en)).
 - 2023. november 13. után nyitott személyes fejlesztői fióknál az éles kiadás előtt legalább 12 tesztelő kell, 14 egymást követő napon át ([követelmény](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)). Magához a zárt teszthez ez nem kell.

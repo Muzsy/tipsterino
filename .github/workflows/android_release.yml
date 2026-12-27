@@ -1,7 +1,7 @@
 name: Android release
 
 # Builds the signed package for the store. Uploading it is a manual step.
-# Setup: docs/setup/beta_release.md
+# Setup: docs/setup/android_release.md
 on:
   workflow_dispatch:
 

@@ -127,7 +127,7 @@ Utána egy `./scripts/vps_release.sh eles` kell: ez teszi fel újra a függvény
 - **Frissítés:** havonta, és biztonsági javításkor, előbb a `teszt` példányon. Mentés után `sh update.sh --dry-run`, majd `sh update.sh`. Előtte olvasd el a [változáslistát](https://github.com/supabase/supabase/blob/master/docker/CHANGELOG.md). Az `install.sh` elején lévő kiadást is át kell írni, a `vps_offsite.sh` fájlban pedig a Postgres verzióját.
 
 ## Kapcsolódások
-- `docs/setup/beta_release.md`
+- `docs/setup/android_release.md`
 - `docs/setup/fixtures_sync.md`
 - `docs/setup/web_release.md`
 - `docs/setup/website.md`
