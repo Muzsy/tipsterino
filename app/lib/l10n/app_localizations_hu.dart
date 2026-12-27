@@ -2470,4 +2470,146 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get question_send_error => 'Nem sikerült elküldeni a válaszod.';
+
+  @override
+  String get badges_title => 'Jelvények';
+
+  @override
+  String get badges_load_error => 'Nem sikerült betölteni a jelvényeket.';
+
+  @override
+  String badges_progress(int progress, int threshold) {
+    return '$progress/$threshold';
+  }
+
+  @override
+  String badges_earned_at(String time) {
+    return 'Megszerezve: $time';
+  }
+
+  @override
+  String badges_xp(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String get badge_first_hit => 'Első találat';
+
+  @override
+  String get badge_hits_25 => 'Jó szem';
+
+  @override
+  String get badge_hits_100 => 'Mesterlövész';
+
+  @override
+  String get badge_long_odds => 'Merész tipp';
+
+  @override
+  String get badge_goal_feast => 'Gólzápor';
+
+  @override
+  String get badge_comeback => 'Nagy fordulat';
+
+  @override
+  String get badge_tasks_10 => 'Szorgos';
+
+  @override
+  String get badge_tasks_50 => 'Kitartó';
+
+  @override
+  String get badge_streak_3 => 'Bemelegítés';
+
+  @override
+  String get badge_streak_7 => 'Lendületben';
+
+  @override
+  String get badge_streak_15 => 'Megállíthatatlan';
+
+  @override
+  String get badge_challenge_wins_5 => 'Párbajhős';
+
+  @override
+  String badge_hits_description(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Találj el $count meccset.',
+      one: 'Találj el egy meccset.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badge_long_odds_description(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Találj el $count meccset legalább 3-as oddsszal.',
+      one: 'Találj el egy meccset legalább 3-as oddsszal.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badge_goal_feast_description(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Találj el $count meccset, amelyen legalább négy gól esik.',
+      one: 'Találj el egy meccset, amelyen legalább négy gól esik.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badge_comeback_description(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Találj el $count meccset, amelyet nem a félidőben vezető csapat nyer meg.',
+      one: 'Találj el egy meccset, amelyet nem a félidőben vezető csapat nyer meg.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badge_tasks_description(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Teljesíts $count feladatot.',
+      one: 'Teljesíts egy feladatot.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badge_streak_description(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Válaszolj helyesen $count napi kérdésre egymás után.',
+      one: 'Válaszolj helyesen egy napi kérdésre.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badge_challenge_wins_description(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nyerj meg $count kihívást.',
+      one: 'Nyerj meg egy kihívást.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get event_badge_title => 'Új jelvény';
+
+  @override
+  String event_badge_body(String name, int xp) {
+    return '$name (+$xp XP)';
+  }
 }

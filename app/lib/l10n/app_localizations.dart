@@ -4390,6 +4390,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not send your answer.'**
   String get question_send_error;
+
+  /// No description provided for @badges_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Badges'**
+  String get badges_title;
+
+  /// No description provided for @badges_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the badges.'**
+  String get badges_load_error;
+
+  /// No description provided for @badges_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{progress}/{threshold}'**
+  String badges_progress(int progress, int threshold);
+
+  /// No description provided for @badges_earned_at.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned: {time}'**
+  String badges_earned_at(String time);
+
+  /// No description provided for @badges_xp.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} XP'**
+  String badges_xp(int xp);
+
+  /// No description provided for @badge_first_hit.
+  ///
+  /// In en, this message translates to:
+  /// **'First hit'**
+  String get badge_first_hit;
+
+  /// No description provided for @badge_hits_25.
+  ///
+  /// In en, this message translates to:
+  /// **'Good eye'**
+  String get badge_hits_25;
+
+  /// No description provided for @badge_hits_100.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharpshooter'**
+  String get badge_hits_100;
+
+  /// No description provided for @badge_long_odds.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold pick'**
+  String get badge_long_odds;
+
+  /// No description provided for @badge_goal_feast.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal feast'**
+  String get badge_goal_feast;
+
+  /// No description provided for @badge_comeback.
+  ///
+  /// In en, this message translates to:
+  /// **'Big comeback'**
+  String get badge_comeback;
+
+  /// No description provided for @badge_tasks_10.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy bee'**
+  String get badge_tasks_10;
+
+  /// No description provided for @badge_tasks_50.
+  ///
+  /// In en, this message translates to:
+  /// **'Persistent'**
+  String get badge_tasks_50;
+
+  /// No description provided for @badge_streak_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Warming up'**
+  String get badge_streak_3;
+
+  /// No description provided for @badge_streak_7.
+  ///
+  /// In en, this message translates to:
+  /// **'On a roll'**
+  String get badge_streak_7;
+
+  /// No description provided for @badge_streak_15.
+  ///
+  /// In en, this message translates to:
+  /// **'Unstoppable'**
+  String get badge_streak_15;
+
+  /// No description provided for @badge_challenge_wins_5.
+  ///
+  /// In en, this message translates to:
+  /// **'Duel hero'**
+  String get badge_challenge_wins_5;
+
+  /// No description provided for @badge_hits_description.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Get a match right.} other{Get {count} matches right.}}'**
+  String badge_hits_description(int count);
+
+  /// No description provided for @badge_long_odds_description.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Get a match right at odds of 3 or more.} other{Get {count} matches right at odds of 3 or more.}}'**
+  String badge_long_odds_description(int count);
+
+  /// No description provided for @badge_goal_feast_description.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Get a match with at least four goals right.} other{Get {count} matches with at least four goals right.}}'**
+  String badge_goal_feast_description(int count);
+
+  /// No description provided for @badge_comeback_description.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Get a match right that the half-time leader does not win.} other{Get {count} matches right that the half-time leader does not win.}}'**
+  String badge_comeback_description(int count);
+
+  /// No description provided for @badge_tasks_description.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Complete a task.} other{Complete {count} tasks.}}'**
+  String badge_tasks_description(int count);
+
+  /// No description provided for @badge_streak_description.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Get a daily question right.} other{Get {count} daily questions right in a row.}}'**
+  String badge_streak_description(int count);
+
+  /// No description provided for @badge_challenge_wins_description.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Win a challenge.} other{Win {count} challenges.}}'**
+  String badge_challenge_wins_description(int count);
+
+  /// No description provided for @event_badge_title.
+  ///
+  /// In en, this message translates to:
+  /// **'New badge'**
+  String get event_badge_title;
+
+  /// No description provided for @event_badge_body.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (+{xp} XP)'**
+  String event_badge_body(String name, int xp);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
