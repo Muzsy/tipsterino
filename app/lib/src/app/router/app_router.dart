@@ -58,16 +58,22 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
     '/leaderboard',
   ];
 
-  /// Where a guest can be, and can return to after signing in.
-  bool isPublicRoute(String path) =>
+  bool isGuestRoute(String path) =>
       guestAllowlist.contains(path) ||
       path.startsWith('/matches/league/') ||
-      path.startsWith('/meghivo/');
+      path.startsWith('/meghivo/') ||
+      path.startsWith('/auth');
 
-  bool isGuestRoute(String path) {
-    if (isPublicRoute(path)) return true;
-    return path.startsWith('/auth');
-  }
+  /// Where signing in leads: back to [from] if it is a page of the app.
+  String afterSignIn(String? from) =>
+      from != null &&
+          from.startsWith('/') &&
+          !from.startsWith('//') &&
+          !from.startsWith('/auth')
+      ? from
+      : '/home';
+
+  var wasSignedIn = false;
 
   return GoRouter(
     initialLocation: initialLocation,
@@ -86,8 +92,16 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
       final isGuest =
           authState.status == AuthStatus.unauthenticated ||
           authState.status == AuthStatus.offline;
+      final hasSignedOut = isGuest && wasSignedIn;
+      wasSignedIn = authState.status == AuthStatus.authenticated;
       if (isGuest && !isGuestRoute(currentPath)) {
-        return '/auth/login';
+        // Whoever signs in after signing out starts from the front page: it may
+        // be somebody else.
+        if (hasSignedOut) return '/auth/login';
+        return Uri(
+          path: '/auth/login',
+          queryParameters: {'from': state.uri.toString()},
+        ).toString();
       }
 
       if (authState.status == AuthStatus.authenticated) {
@@ -95,8 +109,7 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
           return '/home';
         }
         if (currentPath == '/auth/login' || currentPath == '/auth/register') {
-          final from = state.uri.queryParameters['from'];
-          return from != null && isPublicRoute(from) ? from : '/home';
+          return afterSignIn(state.uri.queryParameters['from']);
         }
       }
 

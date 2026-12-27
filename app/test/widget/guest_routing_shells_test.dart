@@ -189,8 +189,45 @@ void main() {
     await container.read(authNotifierProvider.notifier).signOut();
     await tester.pumpAndSettle();
     expect(
-      container.read(goRouterProvider).state.uri.path,
+      container.read(goRouterProvider).state.uri.toString(),
       '/auth/login',
     );
+  });
+
+  testWidgets('A guest on a private page comes back to it by signing in', (
+    tester,
+  ) async {
+    final loc = await AppLocalizations.delegate.load(const Locale('en'));
+    await tester.pumpWidget(
+      _buildApp(state: const AuthViewState(status: AuthStatus.unauthenticated)),
+    );
+    await tester.pumpAndSettle();
+    final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
+
+    router.go('/settings?a=1');
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(ElevatedButton, loc.logInButton), findsOneWidget);
+    expect(router.state.uri.queryParameters, {'from': '/settings?a=1'});
+  });
+
+  testWidgets('Signing in leads only to pages of the app', (tester) async {
+    await tester.pumpWidget(
+      _buildApp(state: const AuthViewState(status: AuthStatus.authenticated)),
+    );
+    await tester.pumpAndSettle();
+    final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
+
+    for (final (from, target) in [
+      ('/settings?a=1', '/settings?a=1'),
+      ('/auth/login', '/home'),
+      ('//example.com/settings', '/home'),
+      ('https://example.com/settings', '/home'),
+    ]) {
+      router.go(
+        Uri(path: '/auth/login', queryParameters: {'from': from}).toString(),
+      );
+      await tester.pumpAndSettle();
+      expect(router.state.uri.toString(), target);
+    }
   });
 }

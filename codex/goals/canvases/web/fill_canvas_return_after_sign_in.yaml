@@ -1,0 +1,22 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályt és a DoD pontokat.
+    outputs:
+      - "canvases/web/return_after_sign_in.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/src/app/router/app_router.dart"
+      - "app/test/widget/bet_slip_screen_test.dart"
+      - "app/test/widget/guest_routing_shells_test.dart"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/web/return_after_sign_in.md
+    outputs:
+      - "codex/codex_checklist/web/return_after_sign_in.md"
+      - "codex/reports/web/return_after_sign_in.md"
+      - "codex/reports/web/return_after_sign_in.verify.log"

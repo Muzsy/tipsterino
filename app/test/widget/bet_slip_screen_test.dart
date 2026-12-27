@@ -318,19 +318,15 @@ void main() {
     expect(container.read(betSlipProvider).picks.keys, [1]);
   });
 
-  testWidgets('signing in returns to the slip, other targets go home', (
+  testWidgets('signing in returns to the slip', (
     tester,
   ) async {
-    final container = await pumpApp(
+    await pumpApp(
       tester,
       location: '/auth/login?from=%2Fmatches%2Fslip',
       picks: [testPick(1)],
     );
     expect(find.byType(BetSlipScreen), findsOneWidget);
-
-    container.read(goRouterProvider).go('/auth/login?from=%2Fsettings');
-    await tester.pumpAndSettle();
-    expect(container.read(goRouterProvider).state.uri.path, '/home');
   });
 
   testWidgets('the ticket list: both tabs, details, paging', (tester) async {
