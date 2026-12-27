@@ -1,116 +1,91 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show AuthException, AuthPKCEGrantCodeExchangeError;
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 
-enum AuthCallbackStatus { processing, success, signInNeeded, expired, error }
-
-class AuthCallbackState {
-  final AuthCallbackStatus status;
-  final String? message;
-  final String? email;
-
-  const AuthCallbackState({
-    this.status = AuthCallbackStatus.processing,
-    this.message,
-    this.email,
-  });
-
-  AuthCallbackState copyWith({
-    AuthCallbackStatus? status,
-    String? message,
-    String? email,
-  }) {
-    return AuthCallbackState(
-      status: status ?? this.status,
-      message: message ?? this.message,
-      email: email ?? this.email,
-    );
-  }
-}
-
-enum AuthCallbackOutcome {
+enum AuthCallbackStatus {
+  processing,
   success,
 
   /// The address is confirmed, but this device cannot sign in with the link.
   signInNeeded,
+
+  /// Expired or used already, the server does not tell which.
   expired,
+  tooManyRequests,
+  connection,
   error,
 }
 
-class AuthCallbackHandlerResult {
-  final AuthCallbackOutcome outcome;
-  final String? message;
+class AuthCallbackState {
+  final AuthCallbackStatus status;
+  final String? email;
 
-  const AuthCallbackHandlerResult(this.outcome, {this.message});
+  const AuthCallbackState({
+    this.status = AuthCallbackStatus.processing,
+    this.email,
+  });
 }
 
-typedef AuthCallbackHandler =
-  Future<AuthCallbackHandlerResult> Function(Uri uri);
+/// Uses up the link of the confirmation email.
+typedef AuthCallbackHandler = Future<AuthCallbackStatus> Function(Uri uri);
 
 final authCallbackHandlerProvider = Provider<AuthCallbackHandler>((ref) {
-  final config = ref.watch(supabaseConfigProvider);
+  final client = ref.watch(supabaseConfigProvider).client;
   return (Uri uri) async {
-    debugPrint('AuthCallbackHandler process uri: ${_describeUri(uri)}');
-    if (!config.isConfigured || config.client == null) {
-      return const AuthCallbackHandlerResult(
-        AuthCallbackOutcome.error,
-        message: 'Supabase nincs konfigurálva',
-      );
-    }
-
+    if (client == null) return AuthCallbackStatus.error;
     try {
-      await config.client!.auth.getSessionFromUrl(uri);
-      return const AuthCallbackHandlerResult(AuthCallbackOutcome.success);
+      // A registration on the website sends a `token_hash`, which works in any
+      // browser. One in the app sends a `code`, which signs in only there.
+      final tokenHash = uri.queryParameters['token_hash'];
+      if (tokenHash != null) {
+        await client.auth.verifyOTP(type: OtpType.signup, tokenHash: tokenHash);
+      } else {
+        await client.auth.getSessionFromUrl(uri);
+      }
+      return AuthCallbackStatus.success;
     } on AuthException catch (error) {
       debugPrint(
-        'AuthCallbackHandler AuthException code=${error.code} status=${error.statusCode}',
+        'Confirming the address failed: ${error.code} ${error.statusCode}',
       );
-      if (_isConfirmedWithoutSession(uri, error)) {
-        return const AuthCallbackHandlerResult(
-          AuthCallbackOutcome.signInNeeded,
-        );
-      }
-      if (_isExpiredDeepLink(error)) {
-        return AuthCallbackHandlerResult(
-          AuthCallbackOutcome.expired,
-          message: error.message,
-        );
-      }
-      return AuthCallbackHandlerResult(
-        AuthCallbackOutcome.error,
-        message: error.message,
-      );
+      return _statusOf(uri, error);
     } catch (error) {
-      debugPrint('AuthCallbackHandler exception: $error');
-      return AuthCallbackHandlerResult(
-        AuthCallbackOutcome.error,
-        message: error.toString(),
-      );
+      debugPrint('Confirming the address failed: ${error.runtimeType}');
+      return AuthCallbackStatus.error;
     }
   };
 });
 
-/// The server confirms the address before it opens the link, so these are not
-/// failures. The link of a registration signs in only where the user signed up,
-/// and the link of a repeated email (with a token in the fragment) nowhere.
-bool _isConfirmedWithoutSession(Uri uri, AuthException error) =>
-    uri.queryParameters.containsKey('code')
-    ? error.message.startsWith('Code verifier could not be found')
-    : error is AuthPKCEGrantCodeExchangeError &&
-          Uri.splitQueryString(uri.fragment).containsKey('access_token');
+AuthCallbackStatus _statusOf(Uri uri, AuthException error) {
+  if (error is AuthRetryableFetchException) {
+    return AuthCallbackStatus.connection;
+  }
+  if (error.code == 'over_request_rate_limit') {
+    return AuthCallbackStatus.tooManyRequests;
+  }
+  if (_isConfirmedWithoutSession(uri)) return AuthCallbackStatus.signInNeeded;
+  if (uri.queryParameters.containsKey('token_hash') || _isExpired(error)) {
+    return AuthCallbackStatus.expired;
+  }
+  return AuthCallbackStatus.error;
+}
 
-bool _isExpiredDeepLink(AuthException error) {
+/// The server confirms the address before it adds a code or a token to the
+/// link, so whatever goes wrong with those, the user can sign in.
+bool _isConfirmedWithoutSession(Uri uri) =>
+    uri.queryParameters.containsKey('code') ||
+    Uri.splitQueryString(uri.fragment).containsKey('access_token');
+
+bool _isExpired(AuthException error) {
   final message = error.message.toLowerCase();
   final code = error.code?.toLowerCase();
-  final statusCode = error.statusCode;
 
   return message.contains('expired') ||
       message.contains('invalid') ||
       message.contains('access_denied') ||
       code == 'access_denied' ||
-      statusCode == '403';
+      error.statusCode == '403';
 }
 
 class AuthCallbackNotifier extends StateNotifier<AuthCallbackState> {
@@ -119,66 +94,23 @@ class AuthCallbackNotifier extends StateNotifier<AuthCallbackState> {
   final Ref _ref;
   String? _lastProcessedUri;
 
-  Future<void> process(Uri uri) async {
-    final email = uri.queryParameters['email'];
+  /// Does nothing when the link has been processed, unless [isRetry].
+  Future<void> process(Uri uri, {bool isRetry = false}) async {
     final uriString = uri.toString();
-    if (_lastProcessedUri == uriString &&
+    if (!isRetry &&
+        _lastProcessedUri == uriString &&
         state.status != AuthCallbackStatus.processing) {
       return;
     }
 
     _lastProcessedUri = uriString;
-    state = AuthCallbackState(
-      status: AuthCallbackStatus.processing,
-      email: email,
-    );
-
-    final handler = _ref.read(authCallbackHandlerProvider);
-    final result = await handler(uri);
-    debugPrint(
-      'AuthCallbackHandler outcome: ${result.outcome}${result.message != null ? ', message=${result.message}' : ''}',
-    );
-    final nextStatus = _mapOutcomeToStatus(result.outcome);
-
-    state = state.copyWith(
-      status: nextStatus,
-      message: result.message,
-      email: email,
-    );
-  }
-
-  AuthCallbackStatus _mapOutcomeToStatus(AuthCallbackOutcome outcome) {
-    switch (outcome) {
-      case AuthCallbackOutcome.success:
-        return AuthCallbackStatus.success;
-      case AuthCallbackOutcome.signInNeeded:
-        return AuthCallbackStatus.signInNeeded;
-      case AuthCallbackOutcome.expired:
-        return AuthCallbackStatus.expired;
-      case AuthCallbackOutcome.error:
-        return AuthCallbackStatus.error;
-    }
+    final email = uri.queryParameters['email'];
+    state = AuthCallbackState(email: email);
+    final status = await _ref.read(authCallbackHandlerProvider)(uri);
+    if (mounted) state = AuthCallbackState(status: status, email: email);
   }
 }
 
-String _describeUri(Uri uri) {
-  final queryKeys = uri.queryParameters.keys.toList();
-  final fragmentKeys = _extractFragmentKeyNames(uri.fragment);
-  final queryPart =
-      queryKeys.isEmpty ? 'none' : queryKeys.join(', ');
-  final fragmentPart =
-      fragmentKeys.isEmpty ? 'none' : fragmentKeys.join(', ');
-  return 'path=${uri.path}, queryKeys=[$queryPart], fragmentKeys=[$fragmentPart]';
-}
-
-List<String> _extractFragmentKeyNames(String fragment) {
-  if (fragment.isEmpty) return [];
-  return fragment
-      .split('&')
-      .map((segment) => segment.split('=').first)
-      .where((key) => key.isNotEmpty)
-      .toList();
-}
 final authCallbackProvider =
     StateNotifierProvider<AuthCallbackNotifier, AuthCallbackState>(
       (ref) => AuthCallbackNotifier(ref),

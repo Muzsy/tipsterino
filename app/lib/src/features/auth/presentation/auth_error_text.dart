@@ -1,3 +1,5 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
 import 'package:tipsterino/l10n/app_localizations.dart';
 
 import '../data/password_reset_repository.dart';
@@ -11,6 +13,12 @@ extension AuthErrorText on AppLocalizations {
     SignInFailure.suspended => auth_error_suspended,
     SignInFailure.connection => auth_error_connection,
     SignInFailure.other => authGenericError,
+  };
+
+  String confirmationResendError(Object error) => switch (error) {
+    AuthRetryableFetchException() => auth_error_connection,
+    AuthException(code: 'over_request_rate_limit') => auth_error_try_later,
+    _ => unknown_error_try_again,
   };
 
   String passwordResetError(Object error) => switch (error) {

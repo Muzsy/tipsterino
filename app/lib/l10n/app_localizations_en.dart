@@ -325,7 +325,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_verify_pending_resend => 'Resend verification';
 
   @override
-  String get auth_verify_pending_resend_sent => 'Verification email resent';
+  String get auth_verify_pending_resend_sent => 'If this address is still waiting for confirmation, the email is on its way.';
 
   @override
   String auth_verify_pending_resend_cooldown(Object seconds) {
@@ -333,33 +333,34 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get auth_callback_title => 'Authentication callback';
+  String get auth_verify_request_title => 'New confirmation email';
 
   @override
-  String get auth_callback_processing => 'Processing authentication callback...';
+  String get auth_verify_request_body => 'Enter the email address you signed up with, and we will send you a new link.';
 
   @override
-  String get auth_callback_success => 'Authentication succeeded!';
+  String get auth_callback_title => 'Confirm your email';
 
   @override
-  String get auth_callback_sign_in_needed => 'Your email address is confirmed. You can sign in now.';
+  String get auth_callback_processing => 'Confirming your email address…';
+
+  @override
+  String get auth_callback_success => 'Your account is ready, and you are signed in on this device. If you signed up on another one, sign in there with your email address and password.';
+
+  @override
+  String get auth_callback_sign_in_needed => 'Your account is ready and your email address is confirmed. You can sign in now.';
 
   @override
   String get auth_callback_continue => 'Continue';
 
   @override
-  String get auth_callback_expired => 'The link is invalid or has expired.';
+  String get auth_callback_expired => 'This link no longer works: it has expired or was opened before. If you have already confirmed your address, just sign in. If not, request a new email.';
 
   @override
-  String get auth_callback_error_generic => 'Unable to complete authentication. Please try logging in again.';
+  String get auth_callback_error_generic => 'This link could not confirm your address. Try signing in, or request a new email.';
 
   @override
-  String get auth_callback_resend => 'Resend verification';
-
-  @override
-  String auth_callback_error(Object error) {
-    return 'Callback failed: $error';
-  }
+  String get auth_callback_resend => 'Send a new email';
 
   @override
   String get auth_callback_back_to_login => 'Back to login';

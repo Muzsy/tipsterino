@@ -6,42 +6,15 @@
 @Tags(['live-supabase'])
 library;
 
-import 'dart:convert';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:tipsterino/src/features/auth/data/password_reset_repository.dart';
 
+import '../support/live_mail.dart';
 import '../support/live_supabase.dart';
 import '../support/memory_auth_storage.dart';
-
-const _mailUrl = String.fromEnvironment(
-  'MAIL_URL',
-  defaultValue: 'http://127.0.0.1:54324',
-);
-
-/// Waits for the reset email and returns the link in it.
-Future<Uri> _linkInEmail(String address) async {
-  for (var attempt = 0; attempt < 20; attempt++) {
-    final list = await http.get(
-      Uri.parse(
-        '$_mailUrl/api/v1/search',
-      ).replace(queryParameters: {'query': 'to:$address'}),
-    );
-    final messages = (jsonDecode(list.body) as Map)['messages'] as List;
-    if (messages.isNotEmpty) {
-      final id = (messages.first as Map)['ID'];
-      final message = await http.get(Uri.parse('$_mailUrl/api/v1/message/$id'));
-      final html = (jsonDecode(message.body) as Map)['HTML'] as String;
-      final href = RegExp('href="([^"]+)"').firstMatch(html)!.group(1)!;
-      return Uri.parse(href.replaceAll('&amp;', '&'));
-    }
-    await Future<void>.delayed(const Duration(milliseconds: 500));
-  }
-  fail('No reset email in 10 s');
-}
 
 /// Follows the link like a browser does, up to the address that opens the app.
 Future<Uri> _appLink(Uri link) async {
@@ -67,7 +40,7 @@ void main() {
     await repository.requestLink('nobody_$runId@example.com');
     await repository.requestLink(email);
 
-    final link = await _linkInEmail(email);
+    final link = await linkInEmail(email);
     final appLink = await _appLink(link);
     expect(appLink.toString(), startsWith('$passwordResetRedirectUri?'));
 
@@ -128,7 +101,7 @@ void main() {
     addTearDown(browser.dispose);
     await browser.auth.resetPasswordForEmail(email, redirectTo: page);
 
-    final link = await _linkInEmail(email);
+    final link = await linkInEmail(email);
     expect(link.toString(), startsWith('$page?token_hash='));
 
     final other = createLiveSupabaseClient(storage: MemoryAuthStorage());

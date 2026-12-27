@@ -60,13 +60,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(resendCalls, 1);
-    expect(find.text('Exception: resend failed'), findsOneWidget);
+    expect(find.text(loc.unknown_error_try_again), findsOneWidget);
 
     await tester.tap(resendButton);
     await tester.pump();
 
     expect(resendCalls, 2);
-    expect(find.text('Exception: resend failed'), findsNothing);
+    expect(find.text(loc.unknown_error_try_again), findsNothing);
 
     successCompleter.complete();
     await tester.pump();
@@ -115,8 +115,7 @@ void main() {
       ProviderScope(
         overrides: [
           authCallbackHandlerProvider.overrideWithValue(
-            (_) async =>
-                const AuthCallbackHandlerResult(AuthCallbackOutcome.expired),
+            (_) async => AuthCallbackStatus.expired,
           ),
         ],
         child: MaterialApp.router(
@@ -134,7 +133,7 @@ void main() {
 
     expect(find.text(loc.auth_callback_expired), findsOneWidget);
     expect(
-      find.widgetWithText(ElevatedButton, loc.auth_callback_back_to_login),
+      find.widgetWithText(ElevatedButton, loc.logInButton),
       findsOneWidget,
     );
     expect(find.text(loc.auth_callback_resend), findsOneWidget);
