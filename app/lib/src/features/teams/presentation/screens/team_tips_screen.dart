@@ -123,6 +123,7 @@ class _TeamTipsScreenState extends ConsumerState<TeamTipsScreen> {
     final ChallengeMatch(:homeGoals, :awayGoals, :myOutcome) = match;
     final tips = fixture.tips;
     return MatchFrame(
+      linkedFixtureId: match.fixtureId,
       key: ValueKey(match.fixtureId),
       leagueName: match.leagueName,
       status: match.isVoid

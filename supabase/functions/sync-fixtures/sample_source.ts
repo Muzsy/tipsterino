@@ -11,6 +11,7 @@ import {
 } from "./api_football.ts";
 
 import type {
+  ApiAbsence,
   ApiFixtureDetails,
   ApiScorer,
   ApiStandings,
@@ -104,7 +105,29 @@ export class SampleSource implements FixtureSource, MatchDataSource {
           venue: { name: `${home.name} Stadion`, city: "Mintaváros" },
         },
         league: { ...item.league, round: "Regular Season - 1" },
-        events: [...goals(home, homeGoals), ...goals(away, awayGoals)],
+        goals: item.score.fulltime,
+        events: isOver
+          ? [
+            ...goals(home, homeGoals),
+            ...goals(away, awayGoals),
+            {
+              time: { elapsed: 45, extra: 2 },
+              team: home,
+              player: player(home, 4),
+              assist: { id: null, name: null },
+              type: "Card",
+              detail: "Yellow Card",
+            },
+            {
+              time: { elapsed: 70, extra: null },
+              team: away,
+              player: player(away, 11),
+              assist: player(away, 14),
+              type: "subst",
+              detail: "Substitution 1",
+            },
+          ].sort((a, b) => a.time.elapsed - b.time.elapsed)
+          : [],
         lineups: hasLineups
           ? [home, away].map((team) => ({
             team,
@@ -113,7 +136,9 @@ export class SampleSource implements FixtureSource, MatchDataSource {
             startXI: Array.from({ length: 11 }, (_, i) => ({
               player: { ...player(team, i + 1), number: i + 1 },
             })),
-            substitutes: [],
+            substitutes: [12, 14].map((number) => ({
+              player: { ...player(team, number), number },
+            })),
           }))
           : [],
         statistics: isOver
@@ -127,6 +152,27 @@ export class SampleSource implements FixtureSource, MatchDataSource {
           }))
           : [],
       };
+    });
+  }
+
+  async absences(ids: number[]): Promise<ApiAbsence[]> {
+    return (await this.fixturesById(ids)).flatMap(({ fixture, teams }) => {
+      const { home, away } = teams as { home: Club; away: Club };
+      const absence = (team: Club, number: number, type: string) => ({
+        player: {
+          id: team.id * 10 + number,
+          name: `${team.name} ${number}`,
+          type,
+          reason: number === 7 ? "Suspended" : "Injury",
+        },
+        team,
+        fixture,
+      });
+      return [
+        absence(home, 7, "Missing Fixture"),
+        absence(home, 8, "Questionable"),
+        absence(away, 6, "Missing Fixture"),
+      ];
     });
   }
 

@@ -2299,4 +2299,145 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$club · $_temp0';
   }
+
+  @override
+  String get match_title => 'Match';
+
+  @override
+  String get match_open => 'Match page';
+
+  @override
+  String get match_load_error => 'Could not load the match.';
+
+  @override
+  String get match_not_found => 'This match was not found.';
+
+  @override
+  String match_halftime(String score) {
+    return 'Half-time: $score';
+  }
+
+  @override
+  String get match_regular_time => 'The score is for regular time.';
+
+  @override
+  String get match_status_finished => 'Finished';
+
+  @override
+  String get match_status_postponed => 'Postponed';
+
+  @override
+  String get match_status_cancelled => 'Cancelled or abandoned';
+
+  @override
+  String get match_status_under_way => 'Waiting for the result';
+
+  @override
+  String get match_events => 'Events';
+
+  @override
+  String get match_event_goal => 'Goal';
+
+  @override
+  String get match_event_own_goal => 'Own goal';
+
+  @override
+  String get match_event_penalty => 'Penalty';
+
+  @override
+  String get match_event_missed_penalty => 'Missed penalty';
+
+  @override
+  String get match_event_yellow => 'Yellow card';
+
+  @override
+  String get match_event_red => 'Red card';
+
+  @override
+  String get match_event_substitution => 'Substitution';
+
+  @override
+  String match_event_assist(String player) {
+    return 'Assist: $player';
+  }
+
+  @override
+  String get match_statistics => 'Statistics';
+
+  @override
+  String get match_stat_possession => 'Possession';
+
+  @override
+  String get match_stat_expected_goals => 'Expected goals (xG)';
+
+  @override
+  String get match_stat_shots => 'Shots';
+
+  @override
+  String get match_stat_shots_on => 'Shots on target';
+
+  @override
+  String get match_stat_corners => 'Corners';
+
+  @override
+  String get match_stat_fouls => 'Fouls';
+
+  @override
+  String get match_stat_offsides => 'Offsides';
+
+  @override
+  String get match_stat_saves => 'Saves';
+
+  @override
+  String get match_places => 'League position';
+
+  @override
+  String match_place(int rank, int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points points',
+      one: '1 point',
+    );
+    return 'No. $rank · $_temp0';
+  }
+
+  @override
+  String get match_absences => 'Absences';
+
+  @override
+  String get match_absences_none => 'No known absences';
+
+  @override
+  String get match_absence_out => 'Out';
+
+  @override
+  String get match_absence_doubtful => 'Doubtful';
+
+  @override
+  String get match_absence_suspended => 'Suspended';
+
+  @override
+  String get match_lineups => 'Lineups';
+
+  @override
+  String get match_lineups_later => 'The lineups usually appear in the hour before kickoff.';
+
+  @override
+  String get match_substitutes => 'Substitutes';
+
+  @override
+  String match_coach(String name) {
+    return 'Coach: $name';
+  }
+
+  @override
+  String match_venue(String name) {
+    return 'Stadium: $name';
+  }
+
+  @override
+  String match_referee(String name) {
+    return 'Referee: $name';
+  }
 }

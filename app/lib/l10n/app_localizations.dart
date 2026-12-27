@@ -4000,6 +4000,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{club} · {assists, plural, =1{1 assist} other{{assists} assists}}'**
   String league_scorer_detail(String club, int assists);
+
+  /// No description provided for @match_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Match'**
+  String get match_title;
+
+  /// No description provided for @match_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Match page'**
+  String get match_open;
+
+  /// No description provided for @match_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the match.'**
+  String get match_load_error;
+
+  /// No description provided for @match_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'This match was not found.'**
+  String get match_not_found;
+
+  /// No description provided for @match_halftime.
+  ///
+  /// In en, this message translates to:
+  /// **'Half-time: {score}'**
+  String match_halftime(String score);
+
+  /// No description provided for @match_regular_time.
+  ///
+  /// In en, this message translates to:
+  /// **'The score is for regular time.'**
+  String get match_regular_time;
+
+  /// No description provided for @match_status_finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get match_status_finished;
+
+  /// No description provided for @match_status_postponed.
+  ///
+  /// In en, this message translates to:
+  /// **'Postponed'**
+  String get match_status_postponed;
+
+  /// No description provided for @match_status_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled or abandoned'**
+  String get match_status_cancelled;
+
+  /// No description provided for @match_status_under_way.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the result'**
+  String get match_status_under_way;
+
+  /// No description provided for @match_events.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get match_events;
+
+  /// No description provided for @match_event_goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get match_event_goal;
+
+  /// No description provided for @match_event_own_goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Own goal'**
+  String get match_event_own_goal;
+
+  /// No description provided for @match_event_penalty.
+  ///
+  /// In en, this message translates to:
+  /// **'Penalty'**
+  String get match_event_penalty;
+
+  /// No description provided for @match_event_missed_penalty.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed penalty'**
+  String get match_event_missed_penalty;
+
+  /// No description provided for @match_event_yellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow card'**
+  String get match_event_yellow;
+
+  /// No description provided for @match_event_red.
+  ///
+  /// In en, this message translates to:
+  /// **'Red card'**
+  String get match_event_red;
+
+  /// No description provided for @match_event_substitution.
+  ///
+  /// In en, this message translates to:
+  /// **'Substitution'**
+  String get match_event_substitution;
+
+  /// No description provided for @match_event_assist.
+  ///
+  /// In en, this message translates to:
+  /// **'Assist: {player}'**
+  String match_event_assist(String player);
+
+  /// No description provided for @match_statistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get match_statistics;
+
+  /// No description provided for @match_stat_possession.
+  ///
+  /// In en, this message translates to:
+  /// **'Possession'**
+  String get match_stat_possession;
+
+  /// No description provided for @match_stat_expected_goals.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected goals (xG)'**
+  String get match_stat_expected_goals;
+
+  /// No description provided for @match_stat_shots.
+  ///
+  /// In en, this message translates to:
+  /// **'Shots'**
+  String get match_stat_shots;
+
+  /// No description provided for @match_stat_shots_on.
+  ///
+  /// In en, this message translates to:
+  /// **'Shots on target'**
+  String get match_stat_shots_on;
+
+  /// No description provided for @match_stat_corners.
+  ///
+  /// In en, this message translates to:
+  /// **'Corners'**
+  String get match_stat_corners;
+
+  /// No description provided for @match_stat_fouls.
+  ///
+  /// In en, this message translates to:
+  /// **'Fouls'**
+  String get match_stat_fouls;
+
+  /// No description provided for @match_stat_offsides.
+  ///
+  /// In en, this message translates to:
+  /// **'Offsides'**
+  String get match_stat_offsides;
+
+  /// No description provided for @match_stat_saves.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves'**
+  String get match_stat_saves;
+
+  /// No description provided for @match_places.
+  ///
+  /// In en, this message translates to:
+  /// **'League position'**
+  String get match_places;
+
+  /// No description provided for @match_place.
+  ///
+  /// In en, this message translates to:
+  /// **'No. {rank} · {points, plural, =1{1 point} other{{points} points}}'**
+  String match_place(int rank, int points);
+
+  /// No description provided for @match_absences.
+  ///
+  /// In en, this message translates to:
+  /// **'Absences'**
+  String get match_absences;
+
+  /// No description provided for @match_absences_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No known absences'**
+  String get match_absences_none;
+
+  /// No description provided for @match_absence_out.
+  ///
+  /// In en, this message translates to:
+  /// **'Out'**
+  String get match_absence_out;
+
+  /// No description provided for @match_absence_doubtful.
+  ///
+  /// In en, this message translates to:
+  /// **'Doubtful'**
+  String get match_absence_doubtful;
+
+  /// No description provided for @match_absence_suspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get match_absence_suspended;
+
+  /// No description provided for @match_lineups.
+  ///
+  /// In en, this message translates to:
+  /// **'Lineups'**
+  String get match_lineups;
+
+  /// No description provided for @match_lineups_later.
+  ///
+  /// In en, this message translates to:
+  /// **'The lineups usually appear in the hour before kickoff.'**
+  String get match_lineups_later;
+
+  /// No description provided for @match_substitutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Substitutes'**
+  String get match_substitutes;
+
+  /// No description provided for @match_coach.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach: {name}'**
+  String match_coach(String name);
+
+  /// No description provided for @match_venue.
+  ///
+  /// In en, this message translates to:
+  /// **'Stadium: {name}'**
+  String match_venue(String name);
+
+  /// No description provided for @match_referee.
+  ///
+  /// In en, this message translates to:
+  /// **'Referee: {name}'**
+  String match_referee(String name);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

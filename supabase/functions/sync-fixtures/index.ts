@@ -1,6 +1,6 @@
 // Loads the coming week's matches and 1X2 odds. With {"task": …} it loads instead
-// the "results" that open tickets wait for, match "details", league "tables" or
-// club "crests". Started by cron jobs; see docs/setup/fixtures_sync.md.
+// the "results" that open tickets wait for, match "details", player "absences",
+// league "tables" or club "crests". Started by cron jobs; see docs/setup/fixtures_sync.md.
 
 // Named in full: a self-hosted server does not read this function's deno.json.
 // deno-lint-ignore no-import-prefix
@@ -11,6 +11,7 @@ import { FreePlanSource } from "./free_plan_source.ts";
 import type { MatchDataSource } from "./match_data.ts";
 import {
   type MatchDataStore,
+  syncAbsences,
   syncCrests,
   syncDetails,
   syncTables,
@@ -22,10 +23,17 @@ function env(name: string): string {
   return Deno.env.get(name)?.trim() ?? "";
 }
 
-const TASKS = ["fixtures", "results", "details", "tables", "crests"] as const;
+const TASKS = [
+  "fixtures",
+  "results",
+  "details",
+  "absences",
+  "tables",
+  "crests",
+] as const;
 type Task = typeof TASKS[number];
 /** The free plan refuses the current season's tables and "ids" requests. */
-const PAID_TASKS = ["details", "tables"];
+const PAID_TASKS = ["details", "absences", "tables"];
 
 function createSource(now: Date): FixtureSource {
   const apiKey = env("API_FOOTBALL_KEY");
@@ -95,6 +103,9 @@ function createStore(): FixtureStore & MatchDataStore {
     async detailsDue() {
       return check(await client.rpc("claim_details_due")) ?? [];
     },
+    async absencesDue() {
+      return check(await client.rpc("claim_absences_due")) ?? [];
+    },
     async tablesDue() {
       return check(await client.rpc("claim_tables_due")) ?? [];
     },
@@ -103,6 +114,9 @@ function createStore(): FixtureStore & MatchDataStore {
     },
     async saveDetails(rows) {
       check(await client.from("fixture_details").upsert(rows));
+    },
+    async saveAbsences(rows) {
+      check(await client.from("fixture_absences").upsert(rows));
     },
     async saveTable(row) {
       check(await client.from("league_tables").upsert(row));
@@ -140,6 +154,8 @@ function run(task: Task, source: FixtureSource, now: Date) {
       return syncResults(source, store, now);
     case "details":
       return syncDetails(createMatchDataSource(now), store, now);
+    case "absences":
+      return syncAbsences(createMatchDataSource(now), store, now);
     case "tables":
       return syncTables(createMatchDataSource(now), store, now);
     case "crests":

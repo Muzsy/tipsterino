@@ -184,6 +184,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
   ) {
     final ChallengeMatch(:homeGoals, :awayGoals) = match;
     return MatchFrame(
+      linkedFixtureId: match.fixtureId,
       key: ValueKey(match.fixtureId),
       leagueName: match.leagueName,
       status: match.isVoid
