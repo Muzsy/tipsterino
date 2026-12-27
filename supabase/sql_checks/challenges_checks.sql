@@ -24,7 +24,7 @@ INSERT INTO public.fixtures (id, league_id, season, kickoff_at, status, home_tea
 SELECT -i, -1, 2026, now() + interval '1 day', 'NS', 'Home ' || i, 'Away ' || i
   FROM generate_series(1, 6) AS i;
 INSERT INTO public.odds (fixture_id, bookmaker_id, home, draw, away, updated_at)
-SELECT -i, 7, 2, 3.5, 4, now() FROM generate_series(1, 6) AS i;
+SELECT -i, 7, 2, 3.5, 4, now() - interval '6 days' FROM generate_series(1, 6) AS i;
 
 -- "h1 d2 a3": home on match 1, draw on 2, away on 3.
 CREATE FUNCTION pg_temp.tips(p_text text) RETURNS jsonb LANGUAGE sql AS $$
@@ -129,7 +129,7 @@ DECLARE
   v_answer jsonb;
 BEGIN
   UPDATE public.fixtures SET kickoff_at = now() + interval '2 minutes' WHERE id = -5;
-  UPDATE public.odds SET updated_at = now() - interval '6 hours' WHERE fixture_id = -6;
+  UPDATE public.odds SET synced_at = now() - interval '6 hours' WHERE fixture_id = -6;
   FOR v_case IN SELECT * FROM (VALUES
     ('a', 'b', 'h1 h2', '{"reason": "wrong_match_count", "min": 3, "max": 5}'),
     ('a', 'b', 'h1 h2 h3 h4 h5 h6', '{"reason": "wrong_match_count"}'),
@@ -304,7 +304,7 @@ DECLARE
 BEGIN
   PERFORM pg_temp.reset();
   UPDATE public.app_settings SET value = 100 WHERE key = 'challenges_per_day';
-  UPDATE public.odds SET updated_at = now() WHERE fixture_id < 0;
+  UPDATE public.odds SET synced_at = now() WHERE fixture_id < 0;
 
   -- One hit each; b has another one, but that match had started before its tip.
   v_id := (pg_temp.challenge('a', 'b', 'h1 h2 h3') #>> '{challenge,id}')::uuid;

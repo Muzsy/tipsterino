@@ -97,8 +97,8 @@ UPDATE public.leagues SET is_enabled = false;
 INSERT INTO public.leagues (id, name) VALUES (-1, 'Machine test league');
 INSERT INTO public.fixtures (id, league_id, season, kickoff_at, status, home_team, away_team)
 SELECT -n, -1, 2030, '2031-01-18 15:00+01', 'NS', 'Home ' || n, 'Away ' || n FROM generate_series(1, 5) AS n;
-INSERT INTO public.odds (fixture_id, bookmaker_id, home, draw, away, updated_at)
-SELECT -n, 7, 2, 3.5, 4, '2031-01-18 00:00+01' FROM generate_series(1, 5) AS n;
+INSERT INTO public.odds (fixture_id, bookmaker_id, home, draw, away, updated_at, synced_at)
+SELECT -n, 7, 2, 3.5, 4, now(), '2031-01-14 05:00+01' FROM generate_series(1, 5) AS n;
 
 DO $$
 BEGIN
@@ -109,8 +109,11 @@ BEGIN
   IF public.open_machine_round('2031-01-14 09:59+01') IS NOT NULL THEN
     RAISE EXCEPTION 'opened before Tuesday 10:00';
   END IF;
+  IF public.open_machine_round('2031-01-14 11:00+01') IS NOT NULL THEN
+    RAISE EXCEPTION 'opened with odds the source has not confirmed for 6 hours';
+  END IF;
   IF public.open_machine_round('2031-01-14 10:00+01') IS NULL
-     OR public.open_machine_round('2031-01-15 10:00+01') IS NOT NULL THEN
+     OR public.open_machine_round('2031-01-14 10:30+01') IS NOT NULL THEN
     RAISE EXCEPTION 'not opened exactly once in the week';
   END IF;
   PERFORM pg_temp.expect('matches', (SELECT count(*)::text FROM public.machine_round_fixtures), '5');

@@ -282,7 +282,7 @@ Deno.test("a server error is repeated once, a rate limit is not", async () => {
   assertEquals(limited.urls.length, 1);
 });
 
-Deno.test("sample data is stable and covers every odds state", async () => {
+Deno.test("sample data is stable and has missing, recent and long unchanged odds", async () => {
   const store = new FakeStore([271, 2, 39, 140, 135, 78, 61]);
 
   const first = await syncFixtures(new SampleSource(NOW), store, NOW);
@@ -292,13 +292,13 @@ Deno.test("sample data is stable and covers every odds state", async () => {
   assertEquals(first, second);
   assertEquals(store.fixtures.size, first.fixtures);
 
-  const staleBefore = NOW.getTime() - 6 * 60 * 60 * 1000;
+  const oldBefore = NOW.getTime() - 24 * 60 * 60 * 1000;
   const states = new Set(
     [...store.fixtures.values()].map((row) => {
       const updated = store.odds.get(row.id)?.updated_at;
       if (!updated) return "none";
-      return Date.parse(updated) < staleBefore ? "stale" : "fresh";
+      return Date.parse(updated) < oldBefore ? "old" : "recent";
     }),
   );
-  assertEquals([...states].sort(), ["fresh", "none", "stale"]);
+  assertEquals([...states].sort(), ["none", "old", "recent"]);
 });

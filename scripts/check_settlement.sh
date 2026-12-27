@@ -36,7 +36,7 @@ sql "INSERT INTO auth.users (id, email_confirmed_at, raw_user_meta_data)
          league_id = 39, home_goals = NULL, away_goals = NULL;
      INSERT INTO public.odds (fixture_id, bookmaker_id, home, draw, away, updated_at)
        SELECT $FIRST_FIXTURE_ID + i, 7, 2, 2, 2, now() FROM generate_series(0, 13) AS i
-       ON CONFLICT (fixture_id) DO UPDATE SET home = 2, draw = 2, away = 2, updated_at = now();" >/dev/null
+       ON CONFLICT (fixture_id) DO UPDATE SET home = 2, draw = 2, away = 2, updated_at = now(), synced_at = now();" >/dev/null
 
 ANSWERS="$(sql "SET request.jwt.claim.sub = '$USER_ID'; SET ROLE authenticated;
   SELECT public.submit_ticket(gen_random_uuid(), 10, jsonb_build_array(jsonb_build_object(
