@@ -23,8 +23,10 @@ const _consentPrivacyLabel = 'I agree to the Data Processing Policy';
 const _signupSubmit = 'Create account';
 const _verifyPendingTitle = 'Verify your email';
 const _verifyPendingResend = 'Resend verification';
-const _verifyPendingResent = 'Verification email resent';
-const _callbackSuccess = 'Authentication succeeded!';
+const _verifyPendingResent =
+    'If this address is still waiting for confirmation, the email is on its way.';
+const _callbackSuccess =
+    'Your account is ready, and you are signed in on this device. If you signed up on another one, sign in there with your email address and password.';
 const _callbackContinue = 'Continue';
 const _homeTab = 'Home';
 
