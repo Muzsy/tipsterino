@@ -8,6 +8,7 @@ import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.d
 import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/match_questions/presentation/widgets/match_questions_section.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
@@ -136,6 +137,15 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                     const SizedBox(height: 8),
                     for (final match in challenge.matches)
                       _match(loc, challenge, match, now),
+                    MatchQuestionsSection(
+                      questions: challenge.questions,
+                      matches: challenge.matches,
+                      now: now,
+                      isOpen: challenge.canTipAt(now),
+                      onAnswered: () =>
+                          ref.invalidate(challengeProvider(widget.challengeId)),
+                      opponentName: challenge.opponent.nickname,
+                    ),
                     const ChallengeRules(),
                   ],
                 ),

@@ -1,6 +1,7 @@
 import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
+import 'package:tipsterino/src/features/match_questions/domain/match_question.dart';
 
 import 'team.dart';
 
@@ -38,6 +39,7 @@ class TeamMatch {
     required this.minTippers,
     required this.players,
     required this.fixtures,
+    required this.questions,
   });
 
   factory TeamMatch.fromMap(Map<String, dynamic> map) {
@@ -61,6 +63,7 @@ class TeamMatch {
         for (final match in map['matches'] as List<dynamic>)
           TeamFixture.fromMap(match as Map<String, dynamic>),
       ],
+      questions: MatchQuestion.listFrom(map['questions'] as List<dynamic>?),
     );
   }
 
@@ -88,6 +91,7 @@ class TeamMatch {
   /// The members and whoever tipped before leaving, the most points first.
   final List<TeamPlayer> players;
   final List<TeamFixture> fixtures;
+  final List<MatchQuestion> questions;
 
   bool isOpenAt(DateTime now) => result == null && now.isBefore(closesAt);
 

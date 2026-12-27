@@ -16,14 +16,17 @@ import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 import 'package:tipsterino/src/features/challenges/presentation/screens/challenge_screen.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
+import 'package:tipsterino/src/features/daily_question/domain/daily_question.dart';
 import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
 import 'package:tipsterino/src/features/events/domain/user_event.dart';
 import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
+import 'package:tipsterino/src/features/match_questions/presentation/state/match_questions_providers.dart';
 import 'package:tipsterino/src/features/matches/domain/match.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
 
 import '../support/fake_challenges_repository.dart';
+import '../support/fake_match_questions_repository.dart';
 import '../support/test_event.dart';
 
 final _now = DateTime.utc(2030, 1, 10, 12);
@@ -50,12 +53,14 @@ Match _match(int id, {Duration closesIn = const Duration(hours: 5)}) => Match(
 void main() {
   final loc = AppLocalizationsEn();
   late FakeChallengesRepository repository;
+  late FakeMatchQuestionsRepository answers;
   late List<Friendship> friends;
   late List<UserEvent> events;
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     repository = FakeChallengesRepository();
+    answers = FakeMatchQuestionsRepository();
     events = [];
     friends = [
       Friendship(
@@ -96,6 +101,7 @@ void main() {
           ),
           clockProvider.overrideWith((_) => Stream.value(_now)),
           challengesRepositoryProvider.overrideWithValue(repository),
+          matchQuestionsRepositoryProvider.overrideWithValue(answers),
           unreadEventsProvider.overrideWith((_) => Stream.value(events)),
           acceptedFriendsProvider.overrideWith((_) => Stream.value(friends)),
           publicProfileProvider.overrideWith((_, _) async => _friend),
@@ -322,6 +328,90 @@ void main() {
     expect(find.text(loc.challenges_status_running), findsOneWidget);
     expect(find.text(loc.challenges_hidden), findsOneWidget);
     expect(find.byType(OutcomeButtons), findsNothing);
+  });
+
+  testWidgets('questions are answered one by one, next to the tips', (
+    tester,
+  ) async {
+    Challenge withAnswer(String? mine) => testChallenge(
+      'c1',
+      questions: [
+        testMatchQuestion(1, mine: mine),
+        testMatchQuestion(
+          2,
+          kind: 'more_corners',
+          options: ['home', 'draw', 'away'],
+          fixtureId: 2,
+        ),
+        testMatchQuestion(3, kind: 'of_a_newer_version'),
+      ],
+    );
+    repository.open = [withAnswer(null)];
+    await open(tester, '/challenges/c1');
+    expect(find.text(loc.match_questions_title), findsOneWidget);
+    expect(find.text(loc.question_both_score), findsOneWidget);
+    expect(find.text(loc.question_more_corners), findsOneWidget);
+    expect(find.text(loc.match_questions_points('1.00')), findsNWidgets(2));
+
+    await tester.tap(find.text('2.10').first);
+    await tester.pumpAndSettle();
+    answers.onSaved = () => repository.open = [withAnswer('yes')];
+    await tap(tester, loc.question_yes);
+    expect(answers.sent.last, (1, QuestionAnswer.yes));
+    expect(isEnabled(tester, loc.question_yes), isFalse);
+    expect(isEnabled(tester, loc.question_no), isTrue);
+    expect(
+      find.text(loc.challenges_accept),
+      findsOneWidget,
+      reason: 'the tips are still to be sent',
+    );
+
+    answers.isSaved = false;
+    await tap(tester, loc.question_no);
+    expect(find.text(loc.question_closed), findsOneWidget);
+    expect(isEnabled(tester, loc.question_yes), isFalse, reason: 'it stays');
+
+    answers.fails = true;
+    await tap(tester, loc.question_no);
+    expect(find.text(loc.question_send_error), findsOneWidget);
+    expect(isEnabled(tester, loc.question_yes), isFalse, reason: 'it stays');
+  });
+
+  testWidgets('both answers and the points are shown after the match', (
+    tester,
+  ) async {
+    repository.closed = [
+      testChallenge(
+        'c1',
+        status: 'settled',
+        result: 'won',
+        matches: [
+          testChallengeMatch(1, kickoffAt: '2030-01-10T10:00:00+00:00'),
+          testChallengeMatch(2),
+        ],
+        questions: [
+          testMatchQuestion(
+            1,
+            status: 'settled',
+            correct: 'yes',
+            mine: 'yes',
+            theirs: 'no',
+          ),
+          testMatchQuestion(2, status: 'void', fixtureId: 2),
+        ],
+      ),
+    ];
+    await open(tester, '/challenges/c1');
+    expect(find.text(loc.match_questions_hint), findsNothing);
+    expect(find.text(loc.match_questions_right('1.00')), findsOneWidget);
+    expect(find.text(loc.question_void), findsOneWidget);
+    expect(
+      find.text(loc.question_no),
+      findsNWidgets(3),
+      reason: 'two buttons and the answer of the friend',
+    );
+    await tester.tap(find.text(loc.question_no).first, warnIfMissed: false);
+    expect(answers.sent, isEmpty);
   });
 
   testWidgets('a failed list can be loaded again, a lost challenge is told', (

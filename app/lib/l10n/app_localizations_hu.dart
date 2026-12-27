@@ -2663,4 +2663,20 @@ class AppLocalizationsHu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get match_questions_title => 'Meccskérdések';
+
+  @override
+  String get match_questions_hint => 'A válaszod rögtön elmentjük. Csak akkor számít, ha a meccsekre is tippelsz.';
+
+  @override
+  String match_questions_points(String points) {
+    return 'A helyes válasz $points pontot ér.';
+  }
+
+  @override
+  String match_questions_right(String points) {
+    return 'Eltaláltad! +$points pont';
+  }
 }

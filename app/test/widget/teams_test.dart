@@ -16,9 +16,11 @@ import 'package:tipsterino/src/core/settings/display_settings.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
+import 'package:tipsterino/src/features/daily_question/domain/daily_question.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/invites/domain/invite.dart';
 import 'package:tipsterino/src/features/invites/presentation/state/invites_providers.dart';
+import 'package:tipsterino/src/features/match_questions/presentation/state/match_questions_providers.dart';
 import 'package:tipsterino/src/features/teams/presentation/screens/team_screen.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/theme/app_look.dart';
@@ -26,6 +28,7 @@ import 'package:tipsterino/src/shared/widgets/hero_box.dart';
 
 import '../support/fake_challenges_repository.dart';
 import '../support/fake_invites_repository.dart';
+import '../support/fake_match_questions_repository.dart';
 import '../support/fake_team_chat_repository.dart';
 import '../support/fake_teams_repository.dart';
 
@@ -37,6 +40,7 @@ void main() {
   late FakeTeamsRepository repository;
   late FakeTeamChatRepository chat;
   late FakeInvitesRepository invites;
+  late FakeMatchQuestionsRepository answers;
   late List<String> shared;
 
   setUp(() {
@@ -44,6 +48,7 @@ void main() {
     repository = FakeTeamsRepository();
     chat = FakeTeamChatRepository();
     invites = FakeInvitesRepository();
+    answers = FakeMatchQuestionsRepository();
     shared = [];
   });
 
@@ -86,6 +91,7 @@ void main() {
           teamsRepositoryProvider.overrideWithValue(repository),
           teamChatRepositoryProvider.overrideWithValue(chat),
           invitesRepositoryProvider.overrideWithValue(invites),
+          matchQuestionsRepositoryProvider.overrideWithValue(answers),
           shareTextProvider.overrideWithValue((text) async => shared.add(text)),
         ],
         child: const TipsterinoApp(),
@@ -177,6 +183,15 @@ void main() {
     expect(repository.sent.last, {1: BetOutcome.home, 2: BetOutcome.away});
     expect(find.text(loc.challenges_saved), findsOneWidget);
     expect(find.text(loc.teams_tippers(1)), findsOneWidget);
+  });
+
+  testWidgets('the questions of the team match are answered', (tester) async {
+    repository
+      ..team = testTeam()
+      ..match = testTeamMatch(questions: [testMatchQuestion(7)]);
+    await open(tester, '/team/tips');
+    await tap(tester, loc.question_no);
+    expect(answers.sent, [(7, QuestionAnswer.no)]);
   });
 
   testWidgets('who changed team waits for the next week', (tester) async {

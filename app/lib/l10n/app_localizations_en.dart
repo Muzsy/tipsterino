@@ -2725,4 +2725,20 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get match_questions_title => 'Match questions';
+
+  @override
+  String get match_questions_hint => 'Your answer is saved at once. It only counts if you tip on the matches too.';
+
+  @override
+  String match_questions_points(String points) {
+    return 'A right answer is worth $points points.';
+  }
+
+  @override
+  String match_questions_right(String points) {
+    return 'You got it right! +$points points';
+  }
 }

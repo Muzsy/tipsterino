@@ -6,13 +6,13 @@ import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
 import 'package:tipsterino/src/features/tasks/presentation/widgets/task_card.dart';
-import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../../data/daily_question_repository.dart';
 import '../../domain/daily_question.dart';
 import '../state/daily_question_providers.dart';
+import 'answer_buttons.dart';
 
 /// Today's question for the home screen. Hidden while the feature is off and
 /// while there is nothing to show.
@@ -124,17 +124,6 @@ class _QuestionState extends ConsumerState<_Question> {
     final question = widget.question;
     final isOpen = question.isOpenAt(now);
     final selected = _sending ?? question.myAnswer;
-    final buttons = [
-      for (final option in question.options)
-        _AnswerButton(
-          loc.questionAnswer(question, option),
-          isSelected: option == selected,
-          isCorrect: option == question.correctAnswer,
-          onPressed: isOpen && _sending == null && option != selected
-              ? () => _send(option)
-              : null,
-        ),
-    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 8,
@@ -156,14 +145,14 @@ class _QuestionState extends ConsumerState<_Question> {
           ],
         ),
         Text(loc.questionText(question.kind), style: textTheme.titleLarge),
-        // Names of teams need the whole width.
-        if (question.options.length > 2)
-          ...buttons
-        else
-          Row(
-            spacing: 8,
-            children: [for (final button in buttons) Expanded(child: button)],
-          ),
+        AnswerButtons(
+          options: question.options,
+          homeTeam: question.homeTeam,
+          awayTeam: question.awayTeam,
+          selected: selected,
+          correct: question.correctAnswer,
+          onSelected: isOpen && _sending == null ? _send : null,
+        ),
         Text(
           question.status != QuestionStatus.open
               ? loc.questionResult(question, widget.xp)
@@ -203,74 +192,17 @@ class _QuestionState extends ConsumerState<_Question> {
   }
 }
 
-class _AnswerButton extends StatelessWidget {
-  const _AnswerButton(
-    this.label, {
-    required this.isSelected,
-    required this.isCorrect,
-    required this.onPressed,
-  });
-
-  final String label;
-  final bool isSelected;
-
-  /// Known only after the match.
-  final bool isCorrect;
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = AppSkin.of(context).palette;
-    final child = Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      spacing: 8,
-      children: [
-        if (isCorrect) Icon(Icons.check_circle, color: palette.success),
-        Flexible(child: Text(label, textAlign: TextAlign.center)),
-      ],
-    );
-    // The chosen answer keeps its colour when it cannot be changed any more.
-    return Semantics(
-      selected: isSelected,
-      child: isSelected
-          ? FilledButton(
-              onPressed: onPressed,
-              style: FilledButton.styleFrom(
-                disabledBackgroundColor: palette.primary,
-                disabledForegroundColor: palette.onPrimary,
-              ),
-              child: child,
-            )
-          : OutlinedButton(onPressed: onPressed, child: child),
-    );
-  }
-}
-
 extension DailyQuestionLabels on AppLocalizations {
-  String questionText(QuestionKind kind) => switch (kind) {
-    QuestionKind.firstHalfGoal => question_first_half_goal,
-    QuestionKind.bothScore => question_both_score,
-    QuestionKind.threeGoals => question_three_goals,
-    QuestionKind.moreShotsOn => question_more_shots_on,
-    QuestionKind.moreCorners => question_more_corners,
-    QuestionKind.tenCorners => question_ten_corners,
-  };
-
-  String questionAnswer(DailyQuestion question, QuestionAnswer answer) =>
-      switch (answer) {
-        QuestionAnswer.yes => question_yes,
-        QuestionAnswer.no => question_no,
-        QuestionAnswer.home => question.homeTeam,
-        QuestionAnswer.draw => question_equal,
-        QuestionAnswer.away => question.awayTeam,
-      };
-
   /// Of a question that is over.
   String questionResult(DailyQuestion question, int xp) {
     final correct = question.correctAnswer;
     if (correct == null) return question_void;
     if (correct == question.myAnswer) return question_right(xp);
-    final answer = questionAnswer(question, correct);
+    final answer = answerLabel(
+      correct,
+      homeTeam: question.homeTeam,
+      awayTeam: question.awayTeam,
+    );
     return question.myAnswer == null
         ? question_correct_answer(answer)
         : question_wrong(answer);
