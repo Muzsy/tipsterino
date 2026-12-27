@@ -11,8 +11,10 @@ import {
   isUsableCrest,
   type LeagueTableRow,
   type MatchDataSource,
+  type Prediction,
   toAbsenceRows,
   toDetailsRow,
+  toPrediction,
   toScorerRows,
   toStandingRows,
 } from "./match_data.ts";
@@ -21,11 +23,13 @@ export interface MatchDataStore {
   /** Each call marks what it returns as asked for. */
   detailsDue(): Promise<number[]>;
   absencesDue(): Promise<number[]>;
+  predictionsDue(): Promise<number[]>;
   tablesDue(): Promise<{ league_id: number; season: number }[]>;
   crestsDue(): Promise<number[]>;
   saveFixtures(rows: FixtureRow[]): Promise<void>;
   saveDetails(rows: FixtureDetailsRow[]): Promise<void>;
   saveAbsences(rows: FixtureAbsencesRow[]): Promise<void>;
+  savePrediction(fixtureId: number, prediction: Prediction): Promise<void>;
   saveTable(row: LeagueTableRow): Promise<void>;
   saveCrest(clubId: number, image: Uint8Array): Promise<void>;
 }
@@ -90,6 +94,18 @@ export async function syncAbsences(
       toAbsenceRows(batch, await source.absences(batch), now),
     );
     return batch.length;
+  });
+}
+
+export async function syncPredictions(
+  source: MatchDataSource,
+  store: MatchDataStore,
+): Promise<MatchDataResult> {
+  return forEach(await store.predictionsDue(), async (fixtureId) => {
+    const prediction = toPrediction(await source.predictions(fixtureId));
+    if (!prediction) return 0;
+    await store.savePrediction(fixtureId, prediction);
+    return 1;
   });
 }
 

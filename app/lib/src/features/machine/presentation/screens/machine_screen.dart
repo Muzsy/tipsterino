@@ -1,0 +1,224 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/core/time/clock_provider.dart';
+import 'package:tipsterino/src/features/bets/bets.dart';
+import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
+import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
+import 'package:tipsterino/src/features/challenges/presentation/widgets/challenge_actions.dart';
+import 'package:tipsterino/src/features/challenges/presentation/widgets/challenge_tip_row.dart';
+import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
+import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame.dart';
+import 'package:tipsterino/src/shared/l10n/date_labels.dart';
+import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/widgets/hero_box.dart';
+
+import '../../domain/machine_round.dart';
+import '../machine_labels.dart';
+import '../state/machine_providers.dart';
+
+/// The matches of the week against the machine: tipping, then both sides.
+class MachineScreen extends ConsumerStatefulWidget {
+  const MachineScreen({super.key});
+
+  @override
+  ConsumerState<MachineScreen> createState() => _MachineScreenState();
+}
+
+class _MachineScreenState extends ConsumerState<MachineScreen> {
+  /// Tips that are not sent yet.
+  final ChallengeTips _changes = {};
+  bool _isSending = false;
+
+  Future<void> _submit(MachineRound round, ChallengeTips tips) async {
+    final loc = AppLocalizations.of(context)!;
+    setState(() => _isSending = true);
+    String message;
+    try {
+      final isSaved = await ref
+          .read(machineRepositoryProvider)!
+          .submitTips(round.id, tips);
+      if (isSaved) _changes.clear();
+      message = isSaved ? loc.challenges_saved : loc.machine_error_closed;
+    } catch (error) {
+      debugPrint('Sending the tips against the machine failed: $error');
+      message = loc.unknown_error_try_again;
+    }
+    if (!mounted) return;
+    ref.invalidate(machineRoundProvider);
+    setState(() => _isSending = false);
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    final state = ref.watch(machineRoundProvider);
+    final round = state.valueOrNull;
+    final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+    return ReadsEvents(
+      isShown: (event) => event.isMachine,
+      child: Scaffold(
+        appBar: AppBar(title: Text(loc.machine_title)),
+        bottomNavigationBar: round != null && round.isOpenAt(now)
+            ? _actions(loc, round)
+            : null,
+        body: round != null
+            ? RefreshIndicator(
+                onRefresh: () async {
+                  try {
+                    ref.invalidate(machineRoundProvider);
+                    await ref.read(machineRoundProvider.future);
+                  } catch (_) {
+                    // The last known state stays on screen.
+                  }
+                },
+                child: ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.all(16),
+                  children: [
+                    _Header(round: round, now: now),
+                    const SizedBox(height: 8),
+                    for (final match in round.matches)
+                      _match(loc, round, match, now),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        loc.machine_rules,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            : state.isLoading
+            ? const Center(child: CircularProgressIndicator())
+            : state.hasError
+            ? MessageView(
+                text: loc.machine_load_error,
+                actionLabel: loc.common_retry,
+                onAction: () => ref.invalidate(machineRoundProvider),
+              )
+            : MessageView(text: loc.machine_none),
+      ),
+    );
+  }
+
+  Widget _actions(AppLocalizations loc, MachineRound round) {
+    final tips = {
+      for (final match in round.matches)
+        match.fixtureId: ?_changes[match.fixtureId] ?? match.myOutcome,
+    };
+    final missing = round.matches.length - tips.length;
+    return ChallengeActions(
+      text: missing == 0
+          ? loc.challenges_deadline(loc.dateTime(round.closesAt))
+          : loc.teams_tip_all(missing),
+      label: loc.challenges_save,
+      onPressed: !_isSending && missing == 0 && _changes.isNotEmpty
+          ? () => _submit(round, tips)
+          : null,
+    );
+  }
+
+  Widget _match(
+    AppLocalizations loc,
+    MachineRound round,
+    ChallengeMatch match,
+    DateTime now,
+  ) {
+    final ChallengeMatch(:homeGoals, :awayGoals) = match;
+    return MatchFrame(
+      linkedFixtureId: match.fixtureId,
+      key: ValueKey(match.fixtureId),
+      leagueName: match.leagueName,
+      status: match.isVoid
+          ? loc.tip_status_void
+          : loc.dateTime(match.kickoffAt),
+      homeTeam: match.homeTeam,
+      awayTeam: match.awayTeam,
+      center: homeGoals == null || awayGoals == null
+          ? null
+          : '$homeGoals–$awayGoals',
+      child: round.isOpenAt(now)
+          ? OutcomeButtons(
+              odds: (outcome) => match.odds[outcome]!,
+              selected: _changes[match.fixtureId] ?? match.myOutcome,
+              onSelected: _isSending
+                  ? null
+                  : (outcome) => setState(() {
+                      if (outcome == match.myOutcome) {
+                        _changes.remove(match.fixtureId);
+                      } else {
+                        _changes[match.fixtureId] = outcome;
+                      }
+                    }),
+            )
+          : Column(
+              children: [
+                ChallengeTipRow(
+                  name: loc.challenges_you,
+                  match: match,
+                  outcome: match.myOutcome,
+                  missingText: loc.challenges_no_tip,
+                ),
+                ChallengeTipRow(
+                  name: loc.machine_name,
+                  match: match,
+                  outcome: match.theirOutcome,
+                  missingText: loc.challenges_hidden,
+                ),
+              ],
+            ),
+    );
+  }
+}
+
+/// The points of the two sides, and how the round stands.
+class _Header extends StatelessWidget {
+  const _Header({required this.round, required this.now});
+
+  final MachineRound round;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    final (:won, :draw, :lost) = round.record;
+    return HeroBox(
+      child: Builder(
+        builder: (context) {
+          final textTheme = Theme.of(context).textTheme;
+          return Column(
+            spacing: 8,
+            children: [
+              const Icon(Icons.smart_toy_outlined, size: 40),
+              Text(loc.machine_versus, style: textTheme.titleMedium),
+              if (!round.isOpenAt(now))
+                Text(
+                  loc.machineScore(round),
+                  style: textTheme.headlineSmall?.copyWith(
+                    color: AppSkin.of(context).palette.heroFigure,
+                  ),
+                ),
+              Text(
+                loc.machineStatus(round, now),
+                textAlign: TextAlign.center,
+                style: textTheme.titleSmall,
+              ),
+              if (won + draw + lost > 0)
+                Text(
+                  loc.machine_record(won, draw, lost),
+                  textAlign: TextAlign.center,
+                  style: textTheme.bodySmall,
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}

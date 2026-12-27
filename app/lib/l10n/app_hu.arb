@@ -920,5 +920,20 @@
   "@badge_challenge_wins_description": {"placeholders": {"count": {"type": "int"}}},
   "event_badge_title": "Új jelvény",
   "event_badge_body": "{name} (+{xp} XP)",
-  "@event_badge_body": {"placeholders": {"name": {"type": "String"}, "xp": {"type": "int"}}}
+  "@event_badge_body": {"placeholders": {"name": {"type": "String"}, "xp": {"type": "int"}}},
+  "machine_title": "Győzd le a gépet",
+  "machine_name": "A gép",
+  "machine_versus": "Te és a gép",
+  "machine_none": "Még nincs heti forduló. Kedd után nézz vissza!",
+  "machine_load_error": "A fordulót nem sikerült betölteni.",
+  "machine_error_closed": "Ez a forduló már lezárult, nem lehet tippelni.",
+  "machine_rules": "Minden találat annyi pontot ér, amennyi a tipp oddsa. A gép előrejelzésből tippel, és te csak a kezdés után látod a tippjét. TippCoint nem kell feltenni.",
+  "machine_status_won_xp": "Legyőzted a gépet! +{xp} XP",
+  "@machine_status_won_xp": {"placeholders": {"xp": {"type": "int"}}},
+  "machine_status_lost": "Most a gép nyert.",
+  "machine_status_missed": "Ebben a fordulóban nem tippeltél.",
+  "machine_record": "A gép ellen: {won} győzelem, {draw} döntetlen, {lost} vereség",
+  "@machine_record": {"placeholders": {"won": {"type": "int"}, "draw": {"type": "int"}, "lost": {"type": "int"}}},
+  "event_machine_body": "{code, select, won{Legyőzted a gépet! +{xp} XP} lost{Most a gép nyert.} draw{Döntetlen lett.} other{Véget ért a forduló.}}",
+  "@event_machine_body": {"placeholders": {"code": {"type": "String"}, "xp": {"type": "String"}}}
 }

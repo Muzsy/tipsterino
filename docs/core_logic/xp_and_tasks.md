@@ -15,7 +15,7 @@ A szint a `get_profile()` válaszában is benne van (`level`), és ugyanaz látj
 
 ## XP: `xp_ledger`
 - Egy sor egy jóváírás, a forrásával (`source`, `reference_id`). Ugyanaz a forrás egy felhasználónak egyszer írható jóvá.
-- Forrás lehet feladat (`task`), megnyert kihívás (`challenge`), megnyert csapatmeccs (`team_match`), helyes napi válasz (`daily_question`) és jelvény (`badge`, lásd `docs/core_logic/badges.md`).
+- Forrás lehet feladat (`task`), megnyert kihívás (`challenge`), megnyert csapatmeccs (`team_match`), helyes napi válasz (`daily_question`), a gép ellen megnyert forduló (`machine`) és jelvény (`badge`, lásd `docs/core_logic/badges.md`).
 - A sorok nem módosíthatók; csak a fiók törlésével tűnnek el.
 - A szint határa `xp_level_step × szint × (szint − 1) / 2`, 100-as lépéssel 0, 100, 300, 600, 1000 XP. A lépés módosítása mindenki szintjét újraszámolja.
 

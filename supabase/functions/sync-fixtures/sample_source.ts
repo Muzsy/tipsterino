@@ -13,6 +13,7 @@ import {
 import type {
   ApiAbsence,
   ApiFixtureDetails,
+  ApiPrediction,
   ApiScorer,
   ApiStandings,
   MatchDataSource,
@@ -174,6 +175,15 @@ export class SampleSource implements FixtureSource, MatchDataSource {
         absence(away, 6, "Missing Fixture"),
       ];
     });
+  }
+
+  predictions(fixtureId: number): Promise<ApiPrediction[]> {
+    const percent = [
+      { home: "45%", draw: "45%", away: "10%" },
+      { home: "20%", draw: "30%", away: "50%" },
+      { home: "60%", draw: "25%", away: "15%" },
+    ][fixtureId % 3];
+    return Promise.resolve([{ predictions: { percent } }]);
   }
 
   standings(leagueId: number, _season: number): Promise<ApiStandings[]> {

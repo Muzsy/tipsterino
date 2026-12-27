@@ -2612,4 +2612,55 @@ class AppLocalizationsHu extends AppLocalizations {
   String event_badge_body(String name, int xp) {
     return '$name (+$xp XP)';
   }
+
+  @override
+  String get machine_title => 'Győzd le a gépet';
+
+  @override
+  String get machine_name => 'A gép';
+
+  @override
+  String get machine_versus => 'Te és a gép';
+
+  @override
+  String get machine_none => 'Még nincs heti forduló. Kedd után nézz vissza!';
+
+  @override
+  String get machine_load_error => 'A fordulót nem sikerült betölteni.';
+
+  @override
+  String get machine_error_closed => 'Ez a forduló már lezárult, nem lehet tippelni.';
+
+  @override
+  String get machine_rules => 'Minden találat annyi pontot ér, amennyi a tipp oddsa. A gép előrejelzésből tippel, és te csak a kezdés után látod a tippjét. TippCoint nem kell feltenni.';
+
+  @override
+  String machine_status_won_xp(int xp) {
+    return 'Legyőzted a gépet! +$xp XP';
+  }
+
+  @override
+  String get machine_status_lost => 'Most a gép nyert.';
+
+  @override
+  String get machine_status_missed => 'Ebben a fordulóban nem tippeltél.';
+
+  @override
+  String machine_record(int won, int draw, int lost) {
+    return 'A gép ellen: $won győzelem, $draw döntetlen, $lost vereség';
+  }
+
+  @override
+  String event_machine_body(String code, String xp) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'won': 'Legyőzted a gépet! +$xp XP',
+        'lost': 'Most a gép nyert.',
+        'draw': 'Döntetlen lett.',
+        'other': 'Véget ért a forduló.',
+      },
+    );
+    return '$_temp0';
+  }
 }

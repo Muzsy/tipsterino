@@ -1,0 +1,50 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/machine.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      Készítsd el a heti játékot az API-Football előrejelzése ellen, kapcsoló mögött.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/app/router/app_router.dart"
+      - "app/lib/src/features/challenges/presentation/screens/challenge_screen.dart"
+      - "app/lib/src/features/challenges/presentation/widgets/challenge_tip_row.dart"
+      - "app/lib/src/features/events/domain/user_event.dart"
+      - "app/lib/src/features/events/presentation/screens/events_inbox_screen.dart"
+      - "app/lib/src/features/home/presentation/screens/home_screen.dart"
+      - "app/lib/src/features/machine/data/machine_repository.dart"
+      - "app/lib/src/features/machine/domain/machine_round.dart"
+      - "app/lib/src/features/machine/presentation/machine_labels.dart"
+      - "app/lib/src/features/machine/presentation/screens/machine_screen.dart"
+      - "app/lib/src/features/machine/presentation/state/machine_providers.dart"
+      - "app/lib/src/features/machine/presentation/widgets/machine_block.dart"
+      - "app/test/widget/events_inbox_filter_test.dart"
+      - "app/test/widget/machine_test.dart"
+      - "docs/core_logic/machine.md"
+      - "docs/core_logic/xp_and_tasks.md"
+      - "docs/data_model/app_settings_table_doc.md"
+      - "docs/data_model/user_events_table_doc.md"
+      - "supabase/functions/sync-fixtures/api_football.ts"
+      - "supabase/functions/sync-fixtures/index.ts"
+      - "supabase/functions/sync-fixtures/match_data.ts"
+      - "supabase/functions/sync-fixtures/match_data_sync.ts"
+      - "supabase/functions/sync-fixtures/match_data_test.ts"
+      - "supabase/functions/sync-fixtures/sample_source.ts"
+      - "supabase/migrations/20261227170000_machine.sql"
+      - "supabase/sql_checks/machine_checks.sql"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/machine.md
+    outputs:
+      - "codex/codex_checklist/game/machine.md"
+      - "codex/reports/game/machine.md"
+      - "codex/reports/game/machine.verify.log"

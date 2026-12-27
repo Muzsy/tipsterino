@@ -921,5 +921,20 @@
   "@badge_challenge_wins_description": {"placeholders": {"count": {"type": "int"}}},
   "event_badge_title": "New badge",
   "event_badge_body": "{name} (+{xp} XP)",
-  "@event_badge_body": {"placeholders": {"name": {"type": "String"}, "xp": {"type": "int"}}}
+  "@event_badge_body": {"placeholders": {"name": {"type": "String"}, "xp": {"type": "int"}}},
+  "machine_title": "Beat the machine",
+  "machine_name": "The machine",
+  "machine_versus": "You and the machine",
+  "machine_none": "No round this week yet. Check back after Tuesday!",
+  "machine_load_error": "Could not load the round.",
+  "machine_error_closed": "This round has closed, tips are no longer accepted.",
+  "machine_rules": "Every hit is worth the odds of the tip. The machine tips from a forecast, and you see its tip only after kickoff. No TippCoins needed.",
+  "machine_status_won_xp": "You beat the machine! +{xp} XP",
+  "@machine_status_won_xp": {"placeholders": {"xp": {"type": "int"}}},
+  "machine_status_lost": "The machine won this time.",
+  "machine_status_missed": "You did not tip in this round.",
+  "machine_record": "Against the machine: {won} won, {draw} drawn, {lost} lost",
+  "@machine_record": {"placeholders": {"won": {"type": "int"}, "draw": {"type": "int"}, "lost": {"type": "int"}}},
+  "event_machine_body": "{code, select, won{You beat the machine! +{xp} XP} lost{The machine won this time.} draw{It was a draw.} other{The round is over.}}",
+  "@event_machine_body": {"placeholders": {"code": {"type": "String"}, "xp": {"type": "String"}}}
 }

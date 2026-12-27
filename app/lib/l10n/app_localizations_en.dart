@@ -2674,4 +2674,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String event_badge_body(String name, int xp) {
     return '$name (+$xp XP)';
   }
+
+  @override
+  String get machine_title => 'Beat the machine';
+
+  @override
+  String get machine_name => 'The machine';
+
+  @override
+  String get machine_versus => 'You and the machine';
+
+  @override
+  String get machine_none => 'No round this week yet. Check back after Tuesday!';
+
+  @override
+  String get machine_load_error => 'Could not load the round.';
+
+  @override
+  String get machine_error_closed => 'This round has closed, tips are no longer accepted.';
+
+  @override
+  String get machine_rules => 'Every hit is worth the odds of the tip. The machine tips from a forecast, and you see its tip only after kickoff. No TippCoins needed.';
+
+  @override
+  String machine_status_won_xp(int xp) {
+    return 'You beat the machine! +$xp XP';
+  }
+
+  @override
+  String get machine_status_lost => 'The machine won this time.';
+
+  @override
+  String get machine_status_missed => 'You did not tip in this round.';
+
+  @override
+  String machine_record(int won, int draw, int lost) {
+    return 'Against the machine: $won won, $draw drawn, $lost lost';
+  }
+
+  @override
+  String event_machine_body(String code, String xp) {
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'won': 'You beat the machine! +$xp XP',
+        'lost': 'The machine won this time.',
+        'draw': 'It was a draw.',
+        'other': 'The round is over.',
+      },
+    );
+    return '$_temp0';
+  }
 }

@@ -1,6 +1,6 @@
 // Loads the coming week's matches and 1X2 odds. With {"task": …} it loads instead
 // the "results" that open tickets wait for, match "details", player "absences",
-// league "tables" or club "crests". Started by cron jobs; see docs/setup/fixtures_sync.md.
+// match "predictions", league "tables" or club "crests". Started by cron jobs; see docs/setup/fixtures_sync.md.
 
 // Named in full: a self-hosted server does not read this function's deno.json.
 // deno-lint-ignore no-import-prefix
@@ -14,6 +14,7 @@ import {
   syncAbsences,
   syncCrests,
   syncDetails,
+  syncPredictions,
   syncTables,
 } from "./match_data_sync.ts";
 import { SampleSource } from "./sample_source.ts";
@@ -28,6 +29,7 @@ const TASKS = [
   "results",
   "details",
   "absences",
+  "predictions",
   "tables",
   "crests",
 ] as const;
@@ -106,6 +108,9 @@ function createStore(): FixtureStore & MatchDataStore {
     async absencesDue() {
       return check(await client.rpc("claim_absences_due")) ?? [];
     },
+    async predictionsDue() {
+      return check(await client.rpc("claim_predictions_due")) ?? [];
+    },
     async tablesDue() {
       return check(await client.rpc("claim_tables_due")) ?? [];
     },
@@ -117,6 +122,16 @@ function createStore(): FixtureStore & MatchDataStore {
     },
     async saveAbsences(rows) {
       check(await client.from("fixture_absences").upsert(rows));
+    },
+    async savePrediction(fixtureId, { home, draw, away }) {
+      check(
+        await client.rpc("save_prediction", {
+          p_fixture_id: fixtureId,
+          p_home: home,
+          p_draw: draw,
+          p_away: away,
+        }),
+      );
     },
     async saveTable(row) {
       check(await client.from("league_tables").upsert(row));
@@ -156,6 +171,8 @@ function run(task: Task, source: FixtureSource, now: Date) {
       return syncDetails(createMatchDataSource(now), store, now);
     case "absences":
       return syncAbsences(createMatchDataSource(now), store, now);
+    case "predictions":
+      return syncPredictions(createMatchDataSource(now), store);
     case "tables":
       return syncTables(createMatchDataSource(now), store, now);
     case "crests":
