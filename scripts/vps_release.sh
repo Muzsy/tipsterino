@@ -113,6 +113,8 @@ echo "== Edge Function"
 rsync -rt --delete --chmod=D755,F644 --exclude '*_test.ts' \
   supabase/functions/sync-fixtures/ "$HOST:$DIR/volumes/functions/sync-fixtures/"
 remote <<'SH'
+# Only "up" picks up a changed .env.functions, and only the restart new code.
+docker compose up -d --wait functions </dev/null
 docker compose restart functions
 # The database starts the function on a schedule and needs its address and secret.
 secret="$(sed -n 's/^FIXTURES_SYNC_SECRET=//p' .env.functions)"
