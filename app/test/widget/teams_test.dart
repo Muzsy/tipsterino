@@ -271,6 +271,141 @@ void main() {
     expect(find.byType(AlertDialog), findsOneWidget);
   });
 
+  testWidgets('friends are invited with one tap, others found by name', (
+    tester,
+  ) async {
+    repository
+      ..team = testTeam()
+      ..friends = [
+        testTeamInvitee('anna'),
+        testTeamInvitee('bela', 'invited'),
+        testTeamInvitee('cili', 'member'),
+        testTeamInvitee('dani', 'unavailable'),
+      ]
+      ..players = [testTeamInvitee('stranger')];
+    await open(tester, '/team/invite');
+    for (final text in [
+      loc.teams_invite_one,
+      loc.teams_invite_invited,
+      loc.teams_invite_member,
+      loc.teams_invite_unavailable,
+    ]) {
+      expect(find.text(text), findsOneWidget, reason: text);
+    }
+    // The link is the last way.
+    expect(
+      tester.getTopLeft(find.text(loc.teams_invite_link_title)).dy,
+      greaterThan(tester.getTopLeft(find.text('dani')).dy),
+    );
+
+    await tap(tester, loc.teams_invite_one);
+    expect(repository.calls, ['invite anna']);
+    expect(find.text(loc.teams_invite_invited), findsNWidgets(2));
+
+    Future<void> search(String text) async {
+      await tester.enterText(find.byType(TextField), text);
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+    }
+
+    await search('s');
+    expect(find.text('anna'), findsOneWidget);
+    await search('nobody');
+    expect(find.text(loc.friends_search_no_results), findsOneWidget);
+    await search(' stran ');
+    expect(find.text('anna'), findsNothing);
+    repository.refusal = 'rate_limited';
+    await tap(tester, loc.teams_invite_one);
+    expect(find.text(loc.teams_invite_rate_limited), findsOneWidget);
+    repository.refusal = null;
+    await tap(tester, loc.teams_invite_one);
+    expect(repository.calls.last, 'invite stranger');
+    expect(find.text(loc.teams_invite_invited), findsOneWidget);
+
+    await tester.tap(find.byTooltip(loc.friends_search_clear));
+    await tester.pumpAndSettle();
+    expect(find.text('anna'), findsOneWidget);
+  });
+
+  testWidgets('nobody can be invited into a full team', (tester) async {
+    repository
+      ..team = testTeam(maxMembers: 3)
+      ..friends = [testTeamInvitee('anna')];
+    await open(tester, '/team/invite');
+    await tap(tester, loc.teams_invite_one);
+    expect(repository.calls, isEmpty);
+  });
+
+  testWidgets('an invitation is answered on the page of the team', (
+    tester,
+  ) async {
+    repository.invitations = [
+      testTeamInvitation('Zsófi', 'Keddi Kispad'),
+      testTeamInvitation('Béla', 'Iroda'),
+      testTeamInvitation('Cili', 'Gone'),
+    ];
+    await open(
+      tester,
+      '/team',
+      settingsDelay: const Duration(milliseconds: 50),
+    );
+    // Not announced as new: it was there before the app started.
+    expect(find.bySemanticsLabel(loc.notice_close), findsNothing);
+    final iroda = find.ancestor(
+      of: find.text(loc.teams_invitation('Béla', 'Iroda')),
+      matching: find.byType(Card),
+    );
+    await tester.tap(
+      find.descendant(of: iroda, matching: find.text(loc.teams_not_now)),
+    );
+    await tester.pumpAndSettle();
+    expect(repository.calls, ['answer to Iroda false']);
+    expect(iroda, findsNothing);
+
+    repository.invitationAnswer = 'invalid';
+    await tap(tester, loc.teams_join);
+    expect(find.text(loc.teams_invitation_gone), findsOneWidget);
+    expect(find.text(loc.teams_invitation('Cili', 'Gone')), findsNothing);
+
+    repository.invitationAnswer = 'full';
+    await tap(tester, loc.teams_join);
+    expect(find.text(loc.teams_error_full), findsOneWidget);
+
+    repository.invitationAnswer = 'joined';
+    await tap(tester, loc.teams_join);
+    expect(repository.calls.last, 'answer to Keddi Kispad true');
+    expect(find.text(loc.teams_join), findsNothing);
+    expect(find.text(loc.teams_no_match), findsOneWidget);
+  });
+
+  group('after signing up', () {
+    Future<String> startPath({String? code = 'teamcode'}) {
+      final container = ProviderContainer(
+        overrides: [
+          signupInviteCodeProvider.overrideWithValue(code),
+          invitesRepositoryProvider.overrideWithValue(invites),
+          teamsRepositoryProvider.overrideWithValue(repository),
+        ],
+      );
+      addTearDown(container.dispose);
+      return container.read(startPathProvider)();
+    }
+
+    test('a team link leads into the team or tells why not', () async {
+      expect(await startPath(code: null), '/home');
+      expect(await startPath(), '/home', reason: 'invited as a friend');
+      invites.invite = const Invite(
+        inviter: FriendProfile(id: '', nickname: 'Zsófi'),
+        team: (name: 'Keddi Kispad', members: 10, maxMembers: 10),
+      );
+      expect(await startPath(), '/meghivo/teamcode');
+      repository.team = testTeam();
+      expect(await startPath(), '/team');
+      repository.fails = true;
+      expect(await startPath(), '/home');
+    });
+  });
+
   testWidgets('the team link is shared, the captain can cancel all', (
     tester,
   ) async {

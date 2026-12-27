@@ -15,6 +15,7 @@ class News {
     required this.challengeIds,
     required this.hasTeamNews,
     required this.teamMessages,
+    required this.teamInvitations,
     required this.events,
   });
 
@@ -36,6 +37,9 @@ class News {
   /// Unread messages in the team chat.
   final int teamMessages;
 
+  /// Teams that wait for the user's answer.
+  final int teamInvitations;
+
   /// Unread events of any kind, those of challenges too.
   final int events;
 
@@ -43,14 +47,18 @@ class News {
   int get friends => messages + friendRequests;
 
   /// What waits on the team screen.
-  int get team => teamMessages + (hasTeamNews ? 1 : 0);
+  int get team => teamMessages + teamInvitations + (hasTeamNews ? 1 : 0);
 
   /// Whether something waits on the screens of the profile tab.
   bool get isAny => friends > 0 || challengeIds.isNotEmpty || team > 0;
 
   /// The unread rows of the notifications: one for each conversation.
   int get notifications =>
-      conversations + friendRequests + events + (teamMessages > 0 ? 1 : 0);
+      conversations +
+      friendRequests +
+      teamInvitations +
+      events +
+      (teamMessages > 0 ? 1 : 0);
 }
 
 /// Kept up to date. What could not be loaded counts as nothing new.
@@ -59,7 +67,9 @@ final newsProvider = Provider.autoDispose<News>((ref) {
   final requests = ref.watch(incomingFriendRequestsProvider).valueOrNull;
   final events = ref.watch(unreadEventsProvider).valueOrNull;
   final teamMessages = ref.watch(unreadTeamMessagesProvider).valueOrNull;
+  final invitations = ref.watch(teamInvitationsProvider).valueOrNull;
   return News(
+    teamInvitations: invitations?.length ?? 0,
     teamMessages: teamMessages ?? 0,
     messages: (messages ?? const {}).values.fold(0, (sum, n) => sum + n),
     conversations: messages?.length ?? 0,

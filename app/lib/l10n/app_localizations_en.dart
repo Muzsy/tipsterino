@@ -1695,7 +1695,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teams_create => 'Create a team';
 
   @override
-  String get teams_join_hint => 'You can join with an invite from a friend. Open the link they sent you!';
+  String get teams_join_hint => 'When somebody invites you into their team, you can answer here and under the bell.';
 
   @override
   String get teams_name => 'Team name';
@@ -1905,15 +1905,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get teams_invite => 'Invite a friend to the team';
+  String get teams_invite => 'Invite a player';
 
   @override
   String teams_invite_intro(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count places are left. Send the link to those you would like in the team!',
-      one: '1 place is left. Send the link to somebody you would like in the team!',
+      other: '$count places are left in the team.',
+      one: '1 place is left in the team.',
       zero: 'The team is full, nobody else can join now.',
     );
     return '$_temp0';
@@ -1925,7 +1925,39 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get teams_reset_invites => 'Cancel all invites';
+  String get teams_invite_one => 'Invite';
+
+  @override
+  String get teams_invite_invited => 'Invited';
+
+  @override
+  String get teams_invite_member => 'Member';
+
+  @override
+  String get teams_invite_unavailable => 'Can\'t be invited';
+
+  @override
+  String get teams_invite_no_friends => 'You have no friends yet. Search for somebody by username!';
+
+  @override
+  String get teams_invite_rate_limited => 'You have no invitations left for today. You can invite players again tomorrow.';
+
+  @override
+  String get teams_invite_link_title => 'No account yet?';
+
+  @override
+  String get teams_invite_link_intro => 'Send them this link. They will be in your team after signing up.';
+
+  @override
+  String teams_invitation(String nickname, String team) {
+    return '$nickname invited you to their team: $team';
+  }
+
+  @override
+  String get teams_invitation_gone => 'This invitation is no longer valid.';
+
+  @override
+  String get teams_reset_invites => 'Cancel all links sent so far';
 
   @override
   String get teams_reset_invites_question => 'Every link sent for the team so far stops working, also those of the other members. Continue?';

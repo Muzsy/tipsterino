@@ -19,17 +19,22 @@ class InviteFriendsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(loc.invites_title)),
       body: code != null && !state.hasError
-          ? InviteLinkView(
-              link: inviteLink(code),
-              intro: loc.invites_intro,
-              message: loc.invites_message,
-              replaceLabel: loc.invites_replace,
-              replaceQuestion: loc.invites_replace_question,
-              replacedText: loc.invites_replaced,
-              onReplace: () async {
-                await ref.read(invitesRepositoryProvider)!.replaceCode();
-                ref.invalidate(inviteCodeProvider);
-              },
+          ? ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                InviteLinkView(
+                  link: inviteLink(code),
+                  intro: loc.invites_intro,
+                  message: loc.invites_message,
+                  replaceLabel: loc.invites_replace,
+                  replaceQuestion: loc.invites_replace_question,
+                  replacedText: loc.invites_replaced,
+                  onReplace: () async {
+                    await ref.read(invitesRepositoryProvider)!.replaceCode();
+                    ref.invalidate(inviteCodeProvider);
+                  },
+                ),
+              ],
             )
           : state.isLoading
           ? const Center(child: CircularProgressIndicator())

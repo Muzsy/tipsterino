@@ -1,12 +1,12 @@
 # Jelzések az appon belül
 
-Üzenet, barátkérés, kihívás és csapathír akkor is feltűnik, ha a felhasználó éppen más oldalon van. Bezárt app vagy böngésző mellett nincs értesítés.
+Üzenet, barátkérés, kihívás, csapatmeghívás és csapathír akkor is feltűnik, ha a felhasználó éppen más oldalon van. Bezárt app vagy böngésző mellett nincs értesítés.
 
 ## Mi látszik
 | Hol | Mi |
 | --- | --- |
 | Harang minden fő oldalon (`NotificationsBell`) | az Események olvasatlan sorainak száma |
-| Események | minden esemény, a válaszra váró barátkérések, és beszélgetésenként egy sor, ha a másik fél írt; a már olvasott beszélgetés is; a csapatchat olvasatlan üzenetei egy sorban |
+| Események | minden esemény, a válaszra váró barátkérések és csapatmeghívások (ezekre itt lehet válaszolni), és beszélgetésenként egy sor, ha a másik fél írt; a már olvasott beszélgetés is; a csapatchat olvasatlan üzenetei egy sorban |
 | Profil a menüben | csak pont, ha üzenet, barátkérés, kihívás vagy csapathír vár; a szám a harangon van |
 | Profil oldal, Barátok és Kihívások sora | olvasatlan üzenetek + barátkérések, illetve kihívások, amelyekben új történt |
 | Kihívások oldal, Nyitott és Lezárt fül | hány ottani kihívásban történt új; ha nincs nyitott, de egy lezártban van új, az oldal a Lezárt fülön nyílik |
@@ -22,7 +22,7 @@ Ami az app indításakor már ott volt, azt csak a számláló mutatja. A nyitva
 * Csapatchat: a chat megnyitásakor. Csapathír: a csapat oldalának megnyitásakor.
 * Kihívás és szelvény: a megnyitásakor, akárhonnan nyílt meg, a rá vonatkozó események olvasottak lesznek (`ReadsEvents`).
 * A „Mindet olvasottként jelöl” gomb a szűrőnek megfelelő összes eseményt és üzenetet olvasottá teszi, a be nem töltötteket is.
-* Barátkérés: csak amikor a felhasználó válaszol rá.
+* Barátkérés, csapatmeghívás: csak amikor a felhasználó válaszol rá.
 
 Olvasottá tétel után a számlálók azonnal újra lekérdeznek, nem várnak a Realtime-ra.
 

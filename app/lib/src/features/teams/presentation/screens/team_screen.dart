@@ -22,6 +22,7 @@ import '../../domain/team_match.dart';
 import '../state/teams_providers.dart';
 import '../team_labels.dart';
 import '../widgets/ask_dialogs.dart';
+import '../widgets/team_invitation_answer.dart';
 
 /// The user's team with its weekly match, or how to get into one.
 class TeamScreen extends ConsumerStatefulWidget {
@@ -116,6 +117,7 @@ class _WithoutTeam extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        const _Invitations(),
         HeroBox(
           child: Builder(
             builder: (context) => Column(
@@ -140,6 +142,57 @@ class _WithoutTeam extends StatelessWidget {
   }
 }
 
+/// The teams that wait for the user's answer.
+class _Invitations extends ConsumerWidget {
+  const _Invitations();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
+    final invitations =
+        ref.watch(teamInvitationsProvider).valueOrNull ?? const [];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final invitation in invitations)
+          Card(
+            key: ValueKey(invitation.id),
+            margin: const EdgeInsets.only(bottom: 16),
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ListTile(
+                  leading: ProfileAvatar(profile: invitation.inviter),
+                  title: Text(
+                    loc.teams_invitation(
+                      invitation.inviter.nickname,
+                      invitation.teamName,
+                    ),
+                  ),
+                  subtitle: Text(
+                    loc.teams_landing_size(
+                      invitation.memberCount,
+                      invitation.maxMembers,
+                    ),
+                  ),
+                  onTap: () => context.pushNamed(
+                    'userProfile',
+                    pathParameters: {'userId': invitation.inviter.id},
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  child: TeamInvitationAnswer(invitation),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 class _TeamView extends ConsumerWidget {
   const _TeamView({required this.team});
 
@@ -156,6 +209,7 @@ class _TeamView extends ConsumerWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(16),
       children: [
+        const _Invitations(),
         if (match != null) ...[
           _MatchHero(team: team, match: match, now: now),
           const SizedBox(height: 12),
