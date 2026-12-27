@@ -29,6 +29,8 @@ import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers
 import 'package:tipsterino/src/features/tasks/presentation/widgets/tasks_block.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
+import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/widgets/app_logo.dart';
 import 'package:tipsterino/src/shared/widgets/legal_links.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
 import 'package:tipsterino/src/shared/widgets/look_picture.dart';
@@ -42,6 +44,9 @@ class HomeScreen extends ConsumerWidget {
 
   /// From this width the user's own things are beside the matches.
   static const _twoColumnWidth = 900.0;
+
+  /// From this window width the logo is in the side menu.
+  static const _sideMenuWidth = 840.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -69,7 +74,14 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: isGuest
-          ? AppBar(title: Text(loc.homeTab))
+          ? AppBar(
+              title: MediaQuery.sizeOf(context).width < _sideMenuWidth
+                  ? AppLogo(
+                      height: 36,
+                      color: AppSkin.of(context).palette.onBar,
+                    )
+                  : Text(loc.homeTab),
+            )
           : AppBar(
               title: const _Header(),
               actions: const [NotificationsBell()],

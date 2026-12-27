@@ -127,6 +127,7 @@ flutter:
         - asset: fonts/Barlow-Bold.ttf
           weight: 700
   assets:
+    - assets/brand/
     - assets/reactions/
     - assets/looks/stickers/
     - assets/looks/stickers/avatars/

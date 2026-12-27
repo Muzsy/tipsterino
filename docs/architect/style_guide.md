@@ -68,6 +68,15 @@ Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre
 | `NoticeHost` | felugró jelzés a képernyő tetején, ha más felhasználótól érkezett valami. Alul a beszélgetés szövegmezőjét takarná. A saját művelet visszajelzése `SnackBar` marad |
 | `AuthPage` | belépés előtti oldalak kerete |
 
+## Logó
+
+A kacsintó labda sárga lapon, mellette a név. Minden kinézetben ugyanaz, csak a név színe igazodik a háttérhez. Az appban mindig az `AppLogo` rajzolja.
+
+* **Rajzok:** `app/assets/brand/`: `icon.svg`, `wordmark.svg` és sötét háttérre a `wordmark_on_dark.svg` (az „i” pontjai sárgák). Az `app/web/favicon.svg` ugyanaz a labda vastagabb vonalakkal, 40 képpontig ezt használjuk.
+* **Színek:** sárga `#FFD02E`, sötétkék `#14204A`, fehér. Ezek a kinézettől függetlenek.
+* **Név:** körvonallá alakított Baloo 2 ExtraBold. Az „i” pontja maradjon kerek: vonal vagy csillag külföldön ékezetnek (í, î) látszana.
+* **Ikonfájlok:** a rajzból készült PNG-k az `app/web/`, `app/android/`, `app/ios/`, `app/macos/` és `app/windows/` mappában. Ha a rajz változik, mindet újra kell készíteni. Az iOS-ikonban és az `apple-touch-icon.png` fájlban nincs átlátszóság és lekerekítés, mert azt a rendszer adja. Az androidos előtér (`ic_launcher_foreground.png`) labdája a középső 66/108 részben marad.
+
 Klubok címerét nem használjuk, csak a színeiket. Új klub egy sor a `team_colors.dart` fájlban; ami nincs benne, szürke rajzot kap.
 
 ## Minta a ranglistára, a feladatokra és a kihívásokra

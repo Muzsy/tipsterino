@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/widgets/app_logo.dart';
 import 'package:tipsterino/src/shared/widgets/content_width.dart';
 
 class AppShell extends ConsumerWidget {
@@ -56,16 +57,10 @@ class AppShell extends ConsumerWidget {
                 extended: isWide,
                 scrollable: true,
                 labelType: isWide ? null : NavigationRailLabelType.all,
-                leading: isWide
-                    ? Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Text(
-                          'Tipsterino',
-                          style: Theme.of(context).textTheme.headlineSmall
-                              ?.copyWith(color: palette.onBar),
-                        ),
-                      )
-                    : null,
+                leading: Padding(
+                  padding: EdgeInsets.all(isWide ? 16 : 8),
+                  child: AppLogo(color: palette.onBar, isIconOnly: !isWide),
+                ),
                 selectedIndex: currentIndex,
                 onDestinationSelected: open,
                 destinations: [
