@@ -1,0 +1,18 @@
+steps:
+  - name: "Ikon és indulókép"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "canvases/web/iphone_home_screen.md"
+      - "app/web/index.html"
+      - "app/web/startup-image.js"
+      - "docs/setup/web_release.md"
+      - "docs/architect/style_guide.md"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/web/iphone_home_screen.md
+    outputs:
+      - "codex/codex_checklist/web/iphone_home_screen.md"
+      - "codex/reports/web/iphone_home_screen.md"
+      - "codex/reports/web/iphone_home_screen.verify.log"
