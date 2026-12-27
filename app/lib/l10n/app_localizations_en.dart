@@ -2440,4 +2440,96 @@ class AppLocalizationsEn extends AppLocalizations {
   String match_referee(String name) {
     return 'Referee: $name';
   }
+
+  @override
+  String get question_title => 'Question of the day';
+
+  @override
+  String get question_none => 'No question yet today.';
+
+  @override
+  String get question_first_half_goal => 'Will there be a goal in the first half?';
+
+  @override
+  String get question_both_score => 'Will both teams score?';
+
+  @override
+  String get question_three_goals => 'Will there be at least three goals?';
+
+  @override
+  String get question_more_shots_on => 'Which team will have more shots on target?';
+
+  @override
+  String get question_more_corners => 'Which team will have more corners?';
+
+  @override
+  String get question_ten_corners => 'Will there be at least ten corners?';
+
+  @override
+  String get question_yes => 'Yes';
+
+  @override
+  String get question_no => 'No';
+
+  @override
+  String get question_equal => 'Equal';
+
+  @override
+  String question_reward(int xp) {
+    return 'A right answer is worth $xp XP.';
+  }
+
+  @override
+  String get question_can_change => 'You can change your answer until kickoff.';
+
+  @override
+  String get question_waiting => 'The answer comes after the match.';
+
+  @override
+  String question_right(int xp) {
+    return 'You got it right! +$xp XP';
+  }
+
+  @override
+  String question_wrong(String answer) {
+    return 'Not this time. The right answer: $answer';
+  }
+
+  @override
+  String question_correct_answer(String answer) {
+    return 'The right answer: $answer';
+  }
+
+  @override
+  String get question_void => 'This question does not count, because the match gave no result.';
+
+  @override
+  String question_previous(String question, String result) {
+    return 'Last time: $question $result';
+  }
+
+  @override
+  String question_streak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count right answers in a row',
+      one: '1 right answer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get question_friends => 'Streaks of your friends';
+
+  @override
+  String question_friend_streak(String name, int count) {
+    return '$name: $count';
+  }
+
+  @override
+  String get question_closed => 'This question has closed in the meantime.';
+
+  @override
+  String get question_send_error => 'Could not send your answer.';
 }

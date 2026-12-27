@@ -1,0 +1,35 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/daily_question.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      Készítsd el a napi kérdést és az új heti feladatokat, kapcsoló mögött.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/features/daily_question/data/daily_question_repository.dart"
+      - "app/lib/src/features/daily_question/domain/daily_question.dart"
+      - "app/lib/src/features/daily_question/presentation/state/daily_question_providers.dart"
+      - "app/lib/src/features/daily_question/presentation/widgets/daily_question_block.dart"
+      - "app/lib/src/features/home/presentation/screens/home_screen.dart"
+      - "app/test/widget/daily_question_test.dart"
+      - "docs/core_logic/daily_question.md"
+      - "docs/core_logic/xp_and_tasks.md"
+      - "docs/data_model/app_settings_table_doc.md"
+      - "supabase/migrations/20261227150000_daily_question.sql"
+      - "supabase/sql_checks/daily_question_checks.sql"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/daily_question.md
+    outputs:
+      - "codex/codex_checklist/game/daily_question.md"
+      - "codex/reports/game/daily_question.md"
+      - "codex/reports/game/daily_question.verify.log"

@@ -4246,6 +4246,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Referee: {name}'**
   String match_referee(String name);
+
+  /// No description provided for @question_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Question of the day'**
+  String get question_title;
+
+  /// No description provided for @question_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No question yet today.'**
+  String get question_none;
+
+  /// No description provided for @question_first_half_goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Will there be a goal in the first half?'**
+  String get question_first_half_goal;
+
+  /// No description provided for @question_both_score.
+  ///
+  /// In en, this message translates to:
+  /// **'Will both teams score?'**
+  String get question_both_score;
+
+  /// No description provided for @question_three_goals.
+  ///
+  /// In en, this message translates to:
+  /// **'Will there be at least three goals?'**
+  String get question_three_goals;
+
+  /// No description provided for @question_more_shots_on.
+  ///
+  /// In en, this message translates to:
+  /// **'Which team will have more shots on target?'**
+  String get question_more_shots_on;
+
+  /// No description provided for @question_more_corners.
+  ///
+  /// In en, this message translates to:
+  /// **'Which team will have more corners?'**
+  String get question_more_corners;
+
+  /// No description provided for @question_ten_corners.
+  ///
+  /// In en, this message translates to:
+  /// **'Will there be at least ten corners?'**
+  String get question_ten_corners;
+
+  /// No description provided for @question_yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get question_yes;
+
+  /// No description provided for @question_no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get question_no;
+
+  /// No description provided for @question_equal.
+  ///
+  /// In en, this message translates to:
+  /// **'Equal'**
+  String get question_equal;
+
+  /// No description provided for @question_reward.
+  ///
+  /// In en, this message translates to:
+  /// **'A right answer is worth {xp} XP.'**
+  String question_reward(int xp);
+
+  /// No description provided for @question_can_change.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change your answer until kickoff.'**
+  String get question_can_change;
+
+  /// No description provided for @question_waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer comes after the match.'**
+  String get question_waiting;
+
+  /// No description provided for @question_right.
+  ///
+  /// In en, this message translates to:
+  /// **'You got it right! +{xp} XP'**
+  String question_right(int xp);
+
+  /// No description provided for @question_wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this time. The right answer: {answer}'**
+  String question_wrong(String answer);
+
+  /// No description provided for @question_correct_answer.
+  ///
+  /// In en, this message translates to:
+  /// **'The right answer: {answer}'**
+  String question_correct_answer(String answer);
+
+  /// No description provided for @question_void.
+  ///
+  /// In en, this message translates to:
+  /// **'This question does not count, because the match gave no result.'**
+  String get question_void;
+
+  /// No description provided for @question_previous.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time: {question} {result}'**
+  String question_previous(String question, String result);
+
+  /// No description provided for @question_streak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 right answer} other{{count} right answers in a row}}'**
+  String question_streak(int count);
+
+  /// No description provided for @question_friends.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaks of your friends'**
+  String get question_friends;
+
+  /// No description provided for @question_friend_streak.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {count}'**
+  String question_friend_streak(String name, int count);
+
+  /// No description provided for @question_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'This question has closed in the meantime.'**
+  String get question_closed;
+
+  /// No description provided for @question_send_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send your answer.'**
+  String get question_send_error;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -2378,4 +2378,96 @@ class AppLocalizationsHu extends AppLocalizations {
   String match_referee(String name) {
     return 'Játékvezető: $name';
   }
+
+  @override
+  String get question_title => 'Napi kérdés';
+
+  @override
+  String get question_none => 'Ma még nincs kérdés.';
+
+  @override
+  String get question_first_half_goal => 'Lesz gól az első félidőben?';
+
+  @override
+  String get question_both_score => 'Mindkét csapat szerez gólt?';
+
+  @override
+  String get question_three_goals => 'Lesz legalább három gól?';
+
+  @override
+  String get question_more_shots_on => 'Melyik csapat találja el többször a kaput?';
+
+  @override
+  String get question_more_corners => 'Melyik csapat végez el több szögletet?';
+
+  @override
+  String get question_ten_corners => 'Lesz legalább tíz szöglet?';
+
+  @override
+  String get question_yes => 'Igen';
+
+  @override
+  String get question_no => 'Nem';
+
+  @override
+  String get question_equal => 'Egyforma lesz';
+
+  @override
+  String question_reward(int xp) {
+    return 'A helyes válasz $xp XP-t ér.';
+  }
+
+  @override
+  String get question_can_change => 'A kezdésig módosíthatod a válaszod.';
+
+  @override
+  String get question_waiting => 'A meccs után kiderül a helyes válasz.';
+
+  @override
+  String question_right(int xp) {
+    return 'Eltaláltad! +$xp XP';
+  }
+
+  @override
+  String question_wrong(String answer) {
+    return 'Nem talált. A helyes válasz: $answer';
+  }
+
+  @override
+  String question_correct_answer(String answer) {
+    return 'A helyes válasz: $answer';
+  }
+
+  @override
+  String get question_void => 'Ez a kérdés nem számít, mert a meccsről nincs eredmény.';
+
+  @override
+  String question_previous(String question, String result) {
+    return 'Legutóbb: $question $result';
+  }
+
+  @override
+  String question_streak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count helyes válasz egymás után',
+      one: '1 helyes válasz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get question_friends => 'Barátaid sorozata';
+
+  @override
+  String question_friend_streak(String name, int count) {
+    return '$name: $count';
+  }
+
+  @override
+  String get question_closed => 'Ez a kérdés közben lezárult.';
+
+  @override
+  String get question_send_error => 'Nem sikerült elküldeni a válaszod.';
 }

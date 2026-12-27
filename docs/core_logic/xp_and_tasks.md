@@ -15,7 +15,7 @@ A szint a `get_profile()` válaszában is benne van (`level`), és ugyanaz látj
 
 ## XP: `xp_ledger`
 - Egy sor egy jóváírás, a forrásával (`source`, `reference_id`). Ugyanaz a forrás egy felhasználónak egyszer írható jóvá.
-- Forrás lehet feladat (`task`), megnyert kihívás (`challenge`) és megnyert csapatmeccs (`team_match`).
+- Forrás lehet feladat (`task`), megnyert kihívás (`challenge`), megnyert csapatmeccs (`team_match`) és helyes napi válasz (`daily_question`).
 - A sorok nem módosíthatók; csak a fiók törlésével tűnnek el.
 - A szint határa `xp_level_step × szint × (szint − 1) / 2`, 100-as lépéssel 0, 100, 300, 600, 1000 XP. A lépés módosítása mindenki szintjét újraszámolja.
 
@@ -33,8 +33,11 @@ A szint a `get_profile()` válaszában is benne van (`level`), és ugyanaz látj
 | `active_days` | hány napon adott le szelvényt |
 | `hits` | eltalált meccsek |
 | `challenges` | indított vagy elfogadott kihívások |
+| `question_answers`, `question_hits` | megválaszolt, illetve eltalált napi kérdések |
 
-Az `outcome` és a `min_odds` szűkítés: csak az ilyen tipp számít.
+Az `outcome` és a `min_odds` szűkítés: csak az ilyen tipp számít. Találatnál a `min_goals` a meccs gólszámát szűkíti, az `is_comeback` pedig azokra a meccsekre, amelyeket nem a félidőben vezető csapat nyert meg.
+
+A `requires_setting` egy kapcsoló kulcsa: a feladat csak akkor kerül sorra, ha az be van kapcsolva. A már futó forduló a kikapcsolás után is végigmegy.
 
 ### Találatok
 - A meccs a leadáskor ismert kezdése szerinti napba és hétbe számít, akkor is, ha az eredmény éjfél után érkezik. A lejárt feladatot ezért a halasztási várakozás (`postponed_wait_hours`) után még egy napig figyeljük.
