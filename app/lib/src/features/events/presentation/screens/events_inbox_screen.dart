@@ -11,6 +11,8 @@ import 'package:tipsterino/src/features/chat/providers/chat_providers.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/teams/data/team_chat_repository.dart';
+import 'package:tipsterino/src/features/teams/domain/team_invitation.dart';
+import 'package:tipsterino/src/features/teams/presentation/widgets/team_invitation_answer.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
@@ -175,8 +177,8 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     container.invalidate(unreadEventsProvider);
   }
 
-  /// Everything that the filter shows, loaded or not. A friend request stays
-  /// until it is answered.
+  /// Everything that the filter shows, loaded or not. A friend request and an
+  /// invitation into a team stay until they are answered.
   Future<MarkAllReadResult> _markAllRead(UserEventsNotifier notifier) async {
     final container = ProviderScope.containerOf(context, listen: false);
     final showsPeople = ref.read(userEventsProvider).filter.showsPeople;
@@ -208,7 +210,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     return result;
   }
 
-  /// The friend requests that wait for an answer, one row for the unread
+  /// The friend requests and invitations that wait for an answer, one row for the unread
   /// messages of the team, and one for each conversation in which the user got
   /// a message.
   List<_InboxRow> _people(AppLocalizations loc) {
@@ -217,7 +219,29 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
         ref.watch(unreadMessageCountsProvider).valueOrNull ?? const {};
     final latest = ref.watch(latestReceivedProvider).valueOrNull ?? const {};
     final inTeam = ref.watch(unreadTeamMessagesProvider).valueOrNull ?? 0;
+    final invitations = ref.watch(teamInvitationsProvider).valueOrNull;
     final rows = [
+      for (final invitation in invitations ?? const <TeamInvitation>[])
+        _InboxRow(
+          time: invitation.createdAt,
+          isUnread: true,
+          title: loc.teams_invitation(
+            invitation.inviter.nickname,
+            invitation.teamName,
+          ),
+          body: loc.teams_landing_size(
+            invitation.memberCount,
+            invitation.maxMembers,
+          ),
+          onTap: () => context.pushNamed(
+            'userProfile',
+            pathParameters: {'userId': invitation.inviter.id},
+          ),
+          actions: TeamInvitationAnswer(
+            invitation,
+            key: ValueKey(invitation.id),
+          ),
+        ),
       if (inTeam > 0)
         _InboxRow(
           time: null,
@@ -456,6 +480,10 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
                           style: theme.textTheme.bodySmall,
                         ),
                       ],
+                      if (row.actions case final actions?) ...[
+                        const SizedBox(height: 8),
+                        actions,
+                      ],
                     ],
                   ),
                   onTap: row.onTap,
@@ -643,7 +671,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
   }
 }
 
-/// An event, a conversation or a friend request.
+/// An event, a conversation, a friend request or an invitation into a team.
 class _InboxRow {
   const _InboxRow({
     required this.time,
@@ -651,6 +679,7 @@ class _InboxRow {
     required this.title,
     required this.body,
     required this.onTap,
+    this.actions,
   });
 
   final DateTime? time;
@@ -658,4 +687,7 @@ class _InboxRow {
   final String title;
   final String body;
   final VoidCallback? onTap;
+
+  /// Buttons under the text.
+  final Widget? actions;
 }

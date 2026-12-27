@@ -18,6 +18,7 @@ class InviteLinkView extends ConsumerWidget {
     required this.replaceQuestion,
     required this.replacedText,
     required this.onReplace,
+    this.isMain = true,
   });
 
   final String link;
@@ -31,6 +32,9 @@ class InviteLinkView extends ConsumerWidget {
 
   /// Null for a user who may not replace the link.
   final Future<void> Function()? onReplace;
+
+  /// Whether this is what the page is for, not only one more way.
+  final bool isMain;
 
   void _show(BuildContext context, String message) =>
       ScaffoldMessenger.of(context)
@@ -91,22 +95,30 @@ class InviteLinkView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     final onReplace = this.onReplace;
-    return ListView(
-      padding: const EdgeInsets.all(16),
+    final text = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 12,
+      children: [Text(intro), SelectableText(link)],
+    );
+    void share() => _share(context, ref);
+    const shareIcon = Icon(Icons.share);
+    final shareLabel = Text(loc.invites_share);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        HeroBox(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 12,
-            children: [Text(intro), SelectableText(link)],
-          ),
-        ),
+        isMain ? HeroBox(child: text) : text,
         const SizedBox(height: 16),
-        FilledButton.icon(
-          onPressed: () => _share(context, ref),
-          icon: const Icon(Icons.share),
-          label: Text(loc.invites_share),
-        ),
+        isMain
+            ? FilledButton.icon(
+                onPressed: share,
+                icon: shareIcon,
+                label: shareLabel,
+              )
+            : OutlinedButton.icon(
+                onPressed: share,
+                icon: shareIcon,
+                label: shareLabel,
+              ),
         const SizedBox(height: 8),
         OutlinedButton.icon(
           onPressed: () => _copy(context),

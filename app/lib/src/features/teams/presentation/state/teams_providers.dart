@@ -7,6 +7,7 @@ import 'package:tipsterino/src/features/auth/auth.dart';
 import '../../data/team_chat_repository.dart';
 import '../../data/teams_repository.dart';
 import '../../domain/team.dart';
+import '../../domain/team_invitation.dart';
 import '../../domain/team_match.dart';
 import '../../domain/team_message.dart';
 
@@ -23,7 +24,7 @@ final teamsRepositoryProvider = Provider<TeamsRepository?>((ref) {
   final client = ref.watch(supabaseConfigProvider).client;
   final userId = ref.watch(currentUserIdProvider);
   if (client == null || userId == null) return null;
-  return SupabaseTeamsRepository(client);
+  return SupabaseTeamsRepository(client, userId);
 });
 
 /// Null while teams are switched off: the server refuses every call then.
@@ -92,6 +93,30 @@ final unreadTeamMessagesProvider = StreamProvider.autoDispose<int>((ref) {
       ? Stream.value(0)
       : const Stream.empty();
 });
+
+/// The teams the user is invited to, kept up to date. Empty while teams are
+/// switched off.
+final teamInvitationsProvider =
+    StreamProvider.autoDispose<List<TeamInvitation>>((ref) {
+      final repository = ref.watch(teamsRepositoryProvider);
+      if (repository == null) return Stream.value(const []);
+      // Not empty before the settings are known: the old invitations would look
+      // like new ones.
+      if (!ref.watch(appSettingsProvider.select((it) => it.hasValue))) {
+        return const Stream.empty();
+      }
+      if (!ref.watch(teamsEnabledProvider)) return Stream.value(const []);
+      return repository.watchInvitations();
+    });
+
+/// Whom the user can invite: the friends for an empty text, otherwise the
+/// players whose username contains it.
+final teamInviteesProvider = FutureProvider.autoDispose
+    .family<List<TeamInvitee>, String>((ref, search) async {
+      final repository = await _enabledRepository(ref);
+      if (repository == null) return const [];
+      return repository.fetchInvitees(search: search.isEmpty ? null : search);
+    });
 
 final teamInviteCodeProvider = FutureProvider.autoDispose<String>((ref) async {
   final repository = await _enabledRepository(ref);

@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 import 'package:tipsterino/src/features/teams/data/teams_repository.dart';
 import 'package:tipsterino/src/features/teams/domain/team.dart';
+import 'package:tipsterino/src/features/teams/domain/team_invitation.dart';
 import 'package:tipsterino/src/features/teams/domain/team_match.dart';
 
 import 'fake_challenges_repository.dart';
@@ -110,6 +113,21 @@ TeamMatch testTeamMatch({
       ],
 });
 
+/// A row of `list_team_invitations`.
+TeamInvitation testTeamInvitation(String inviter, String team) =>
+    TeamInvitation.fromMap({
+      ..._user(inviter),
+      'id': 'to $team',
+      'team_name': team,
+      'member_count': 4,
+      'max_members': 10,
+      'created_at': '2030-01-01T12:00:00+00:00',
+    });
+
+/// A row of `list_team_invitees`.
+TeamInvitee testTeamInvitee(String name, [String state = 'free']) =>
+    TeamInvitee.fromMap({..._user(name), 'state': state});
+
 class FakeTeamsRepository implements TeamsRepository {
   Team? team;
   TeamMatch? match;
@@ -118,6 +136,13 @@ class FakeTeamsRepository implements TeamsRepository {
   /// Given to [create] and [submitTips].
   String? refusal;
   String joinAnswer = 'joined';
+
+  String invitationAnswer = 'joined';
+  List<TeamInvitation> invitations = [];
+  List<TeamInvitee> friends = [];
+
+  /// Found by name.
+  List<TeamInvitee> players = [];
 
   /// What was done, in order.
   final calls = <String>[];
@@ -167,6 +192,43 @@ class FakeTeamsRepository implements TeamsRepository {
   Future<String?> submitTips(String roundId, ChallengeTips tips) async {
     sent.add(tips);
     return _do('tips $roundId', refusal);
+  }
+
+  @override
+  Stream<List<TeamInvitation>> watchInvitations() => Stream.value(invitations);
+
+  @override
+  Future<String> answerInvitation(String id, {required bool accept}) async {
+    final answer = accept ? invitationAnswer : 'declined';
+    _do('answer $id $accept', null);
+    if (answer == 'joined') {
+      team = testTeam(isCaptain: false);
+      invitations = [];
+    } else if (answer == 'declined' || answer == 'invalid') {
+      invitations = [...invitations]..removeWhere((it) => it.id == id);
+    }
+    return answer;
+  }
+
+  @override
+  Future<List<TeamInvitee>> fetchInvitees({String? search}) async => fails
+      ? throw Exception('offline')
+      : search == null
+      ? friends
+      : [
+          for (final player in players)
+            if (player.profile.nickname.contains(search)) player,
+        ];
+
+  @override
+  Future<String?> invite(String userId) async {
+    TeamInvitee mark(TeamInvitee it) =>
+        it.profile.id == userId ? testTeamInvitee(userId, 'invited') : it;
+    if (refusal == null) {
+      friends = [...friends.map(mark)];
+      players = [...players.map(mark)];
+    }
+    return _do('invite $userId', refusal);
   }
 
   @override
