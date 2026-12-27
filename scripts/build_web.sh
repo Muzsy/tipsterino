@@ -38,10 +38,15 @@ fi
 # new one would be missing from the website without any error.
 rm -rf "$ROOT/app/.dart_tool/flutter_build"
 
+# The last commit that changed the app. Open pages compare it with the one in
+# version.json, and offer to reload when they differ.
+RELEASE_ID="$(git -C "$ROOT" log -1 --format=%h -- app ':!app/test' scripts/build_web.sh)"
+
 # Without the CDN, so that no visitor's browser contacts Google.
 "$ROOT/scripts/flutter.sh" build web --release \
   --no-web-resources-cdn --no-wasm-dry-run \
   --dart-define=APP_ENV="$APP_ENV" \
+  --dart-define=RELEASE_ID="$RELEASE_ID" \
   --dart-define=SENTRY_DSN="${SENTRY_DSN:-}" \
   --dart-define=TERMS_URL="$SITE_URL/aszf/" \
   --dart-define=PRIVACY_URL="$SITE_URL/adatkezeles/" \
@@ -52,6 +57,14 @@ WWW="$ROOT/build/www"
 rm -rf "$WWW"
 mkdir -p "$WWW"
 cp -R "$ROOT/app/build/web/." "$ROOT/build/$SITE/." "$WWW/"
+python3 - "$WWW/version.json" "$RELEASE_ID" <<'PY'
+import json, sys
+path, release = sys.argv[1:]
+with open(path, encoding="utf-8") as file:
+    version = json.load(file)
+with open(path, "w", encoding="utf-8") as file:
+    json.dump({**version, "release": release}, file)
+PY
 # Only the WebAssembly build of Flutter uses these, and .symbols are for debugging.
 rm -f "$WWW"/canvaskit/{skwasm,wimp}* "$WWW"/.last_build_id
 find "$WWW" -name '*.symbols' -delete

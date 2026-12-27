@@ -2093,6 +2093,18 @@ abstract class AppLocalizations {
   /// **'Close'**
   String get notice_close;
 
+  /// No description provided for @update_available.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh pitch! Reload and play on.'**
+  String get update_available;
+
+  /// No description provided for @update_reload.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get update_reload;
+
   /// No description provided for @safety_menu.
   ///
   /// In en, this message translates to:

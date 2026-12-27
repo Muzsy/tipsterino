@@ -1105,6 +1105,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notice_close => 'Close';
 
   @override
+  String get update_available => 'Fresh pitch! Reload and play on.';
+
+  @override
+  String get update_reload => 'Reload';
+
+  @override
   String get safety_menu => 'More actions';
 
   @override
