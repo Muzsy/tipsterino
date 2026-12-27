@@ -8,10 +8,21 @@ class NewsBadge extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Badge.count(
-    count: count,
-    maxCount: 99,
-    isLabelVisible: count > 0,
-    child: child,
+  Widget build(BuildContext context) => Stack(
+    clipBehavior: Clip.none,
+    children: [
+      child,
+      // Held at its end, so that a longer number grows over the icon and not
+      // off the screen, as it would with the child inside the Badge.
+      PositionedDirectional(
+        top: -4,
+        end: -8,
+        child: Badge.count(
+          count: count,
+          maxCount: 99,
+          isLabelVisible: count > 0,
+        ),
+      ),
+    ],
   );
 }
