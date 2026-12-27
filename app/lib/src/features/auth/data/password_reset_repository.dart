@@ -6,7 +6,8 @@ import 'package:tipsterino/src/core/navigation/auth_redirect.dart';
 String get passwordResetRedirectUri => authRedirectUri('/auth/callback/reset');
 
 enum PasswordResetFailure {
-  /// The link expired, was used already or was requested on another device.
+  /// The link expired or was used already. A link requested in the Android app
+  /// ends here on other devices too.
   linkExpired,
   samePassword,
   weakPassword,
@@ -30,6 +31,9 @@ abstract class PasswordResetRepository {
   Future<void> requestLink(String email);
 
   /// Exchanges the link of the email for a session, which signs the user in.
+  ///
+  /// A link requested on the website has a `token_hash` and works in any browser.
+  /// One requested in the app has a `code`, which works only on that device.
   Future<void> openLink(Uri link);
 
   /// Needs the session created by [openLink].
@@ -57,7 +61,13 @@ class SupabasePasswordResetRepository implements PasswordResetRepository {
 
   @override
   Future<void> openLink(Uri link) => _guard(
-    () => _auth.getSessionFromUrl(link),
+    () => switch (link.queryParameters['token_hash']) {
+      final tokenHash? => _auth.verifyOTP(
+        type: OtpType.recovery,
+        tokenHash: tokenHash,
+      ),
+      null => _auth.getSessionFromUrl(link),
+    },
     // Missing code or verifier, expired or used token: a new link solves all.
     fallback: PasswordResetFailure.linkExpired,
   );

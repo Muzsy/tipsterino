@@ -17,13 +17,14 @@ A 3000-es port kell, mert a helyi Supabase csak erre a címre küld vissza a lev
 ```
 A parancs az adatbázist és a függvényt is frissíti, részletek: `docs/setup/vps_supabase.md`. A szerver címét és az `ANON_KEY` értékét a szerverről olvassa ki. Az `eles` kiadáshoz ki kell tölteni a `site/operator.json` fájlt (`docs/setup/website.md`); a próbaoldalon a hiányzó adatok kiemelve látszanak.
 
-A `www.tipsterino.hu` és a két `.com` cím a `tipsterino.hu`-ra irányít át. A böngészők a következő megnyitáskor az új változatot töltik be.
+A `www.tipsterino.hu` a `tipsterino.hu`-ra irányít át. Ugyanígy a `tipsterino.com` is, ha már meg van véve, de szándékosan csak ideiglenesen, mert később a külföldi oldal címe lesz (`docs/setup/launch.md`). A böngészők a következő megnyitáskor az új változatot töltik be.
 
 Csak a fájlok elkészítése, feltöltés nélkül: `app/.env.production` a minta alapján, majd `./scripts/build_web.sh`, az eredmény a `build/www`.
 
 ## Amire figyelni kell
 - **Levelek linkjei:** a szerver `ADDITIONAL_REDIRECT_URLS` értékében benne kell lennie a `https://tipsterino.hu/auth/callback` és a `https://tipsterino.hu/auth/callback/reset` címnek, különben a link a kezdőlapra visz.
-- **Jelszó-visszaállítás:** a link csak abban a böngészőben működik, amelyikben kérték. A regisztráció megerősítése máshol is sikerül, de ott külön be kell lépni.
+- **Jelszó-visszaállítás:** a weboldalon kért link bármelyik böngészőben működik, az androidos appban kért csak azon az eszközön. A levél sablonja a `SITE_URL` alapján dönt, ezért annak pontosan a weboldal címének kell lennie, záró `/` nélkül. A regisztráció megerősítése máshol is sikerül, de ott külön be kell lépni.
+- **Ikon és előnézet:** ideiglenesek, amíg nincs logó. Ugyanezen a néven cserélhetők az `app/web/icons/` mappában: `apple-touch-icon.png` (180 × 180, átlátszóság nélkül), `Icon-*.png`, valamint a `link-preview.png` (1200 × 630), amelyet a csevegőappok a megosztott link mellett mutatnak. Az előnézet a `https://tipsterino.hu` címről tölti a képet, ezért a jelszóval védett próbaoldalon nem látszik.
 - **Google:** a böngésző nem kapcsolódik a Google-hoz. A betűtípus a csomagban van, a ritka betűket és az emojikat a mi szerverünk kéri le a látogató adatai nélkül (`/fallback-fonts/`).
 - **Tiltott külső címek:** a Caddyfile `Content-Security-Policy` sora csak a saját szervereinket és a Sentry EU-s címét engedi. Új külső szolgáltatást ide is fel kell venni.
 

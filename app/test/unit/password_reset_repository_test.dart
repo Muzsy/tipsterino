@@ -60,6 +60,24 @@ void main() {
     expect(requested.queryParameters['redirect_to'], passwordResetRedirectUri);
   });
 
+  test('the link of the website needs nothing stored in the browser', () async {
+    late http.Request sent;
+    await expectLater(
+      repository((request) async {
+        sent = request;
+        return error(403, 'otp_expired');
+      }).openLink(
+        Uri.parse('https://tipsterino.hu/auth/callback/reset?token_hash=abc'),
+      ),
+      failsWith(PasswordResetFailure.linkExpired),
+    );
+    expect(sent.url.path, endsWith('/verify'));
+    expect(
+      jsonDecode(sent.body),
+      allOf(containsPair('type', 'recovery'), containsPair('token_hash', 'abc')),
+    );
+  });
+
   test('a link with an error or from another phone counts as expired', () async {
     final untouched = repository((_) async => fail('No request expected'));
     for (final query in [

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -107,7 +108,12 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                       : loc.auth_forgot_password_send,
                 ),
               ),
-              if (_isSent) Text(loc.auth_forgot_password_sent),
+              if (_isSent)
+                Text(
+                  kIsWeb
+                      ? loc.auth_forgot_password_sent
+                      : loc.auth_forgot_password_sent_app,
+                ),
               if (error != null)
                 Text(error, style: TextStyle(color: theme.colorScheme.error)),
               TextButton(
