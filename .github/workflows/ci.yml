@@ -82,6 +82,17 @@ jobs:
           flutter-version: 3.41.5
           cache: true
 
+      # Without it every build downloads all packages again, and Maven Central
+      # answers some of them with 429 Too Many Requests.
+      - name: Cache Gradle packages
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('app/android/**/*.gradle*', 'app/android/gradle/wrapper/gradle-wrapper.properties', 'app/pubspec.lock') }}
+          restore-keys: gradle-${{ runner.os }}-
+
       # Signed with the debug key and without a server address: it only proves
       # that the release build works.
       - name: Build
