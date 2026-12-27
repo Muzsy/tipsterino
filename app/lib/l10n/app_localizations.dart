@@ -3688,6 +3688,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{You got 1 reaction from your friends.} other{You got {count} reactions from your friends.}}'**
   String event_reactions_body(int count);
+
+  /// No description provided for @look_buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Button football'**
+  String get look_buttons;
+
+  /// No description provided for @look_comic.
+  ///
+  /// In en, this message translates to:
+  /// **'Comic book'**
+  String get look_comic;
+
+  /// No description provided for @look_arcade.
+  ///
+  /// In en, this message translates to:
+  /// **'Arcade'**
+  String get look_arcade;
+
+  /// No description provided for @look_calm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get look_calm;
+
+  /// No description provided for @avatar_buttons_fox.
+  ///
+  /// In en, this message translates to:
+  /// **'Star button'**
+  String get avatar_buttons_fox;
+
+  /// No description provided for @avatar_buttons_bear.
+  ///
+  /// In en, this message translates to:
+  /// **'Striped button'**
+  String get avatar_buttons_bear;
+
+  /// No description provided for @avatar_buttons_owl.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun button'**
+  String get avatar_buttons_owl;
+
+  /// No description provided for @avatar_buttons_frog.
+  ///
+  /// In en, this message translates to:
+  /// **'Clover button'**
+  String get avatar_buttons_frog;
+
+  /// No description provided for @avatar_buttons_bunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart button'**
+  String get avatar_buttons_bunny;
+
+  /// No description provided for @avatar_buttons_cat.
+  ///
+  /// In en, this message translates to:
+  /// **'Lightning button'**
+  String get avatar_buttons_cat;
+
+  /// No description provided for @avatar_comic_fox.
+  ///
+  /// In en, this message translates to:
+  /// **'Flame'**
+  String get avatar_comic_fox;
+
+  /// No description provided for @avatar_comic_bear.
+  ///
+  /// In en, this message translates to:
+  /// **'Armour'**
+  String get avatar_comic_bear;
+
+  /// No description provided for @avatar_comic_owl.
+  ///
+  /// In en, this message translates to:
+  /// **'Lightning'**
+  String get avatar_comic_owl;
+
+  /// No description provided for @avatar_comic_frog.
+  ///
+  /// In en, this message translates to:
+  /// **'Venom'**
+  String get avatar_comic_frog;
+
+  /// No description provided for @avatar_comic_bunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Star'**
+  String get avatar_comic_bunny;
+
+  /// No description provided for @avatar_comic_cat.
+  ///
+  /// In en, this message translates to:
+  /// **'Shadow'**
+  String get avatar_comic_cat;
+
+  /// No description provided for @avatar_arcade_fox.
+  ///
+  /// In en, this message translates to:
+  /// **'Robot'**
+  String get avatar_arcade_fox;
+
+  /// No description provided for @avatar_arcade_bear.
+  ///
+  /// In en, this message translates to:
+  /// **'Knight'**
+  String get avatar_arcade_bear;
+
+  /// No description provided for @avatar_arcade_owl.
+  ///
+  /// In en, this message translates to:
+  /// **'Ghost'**
+  String get avatar_arcade_owl;
+
+  /// No description provided for @avatar_arcade_frog.
+  ///
+  /// In en, this message translates to:
+  /// **'Alien'**
+  String get avatar_arcade_frog;
+
+  /// No description provided for @avatar_arcade_bunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Wizard'**
+  String get avatar_arcade_bunny;
+
+  /// No description provided for @avatar_arcade_cat.
+  ///
+  /// In en, this message translates to:
+  /// **'Dragon'**
+  String get avatar_arcade_cat;
+
+  /// No description provided for @avatar_calm_fox.
+  ///
+  /// In en, this message translates to:
+  /// **'Whistle'**
+  String get avatar_calm_fox;
+
+  /// No description provided for @avatar_calm_bear.
+  ///
+  /// In en, this message translates to:
+  /// **'Trophy'**
+  String get avatar_calm_bear;
+
+  /// No description provided for @avatar_calm_owl.
+  ///
+  /// In en, this message translates to:
+  /// **'Ball'**
+  String get avatar_calm_owl;
+
+  /// No description provided for @avatar_calm_frog.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitch'**
+  String get avatar_calm_frog;
+
+  /// No description provided for @avatar_calm_bunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Flag'**
+  String get avatar_calm_bunny;
+
+  /// No description provided for @avatar_calm_cat.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get avatar_calm_cat;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

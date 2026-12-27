@@ -2081,4 +2081,88 @@ class AppLocalizationsHu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get look_buttons => 'Gombfoci';
+
+  @override
+  String get look_comic => 'Képregény';
+
+  @override
+  String get look_arcade => 'Játékterem';
+
+  @override
+  String get look_calm => 'Letisztult';
+
+  @override
+  String get avatar_buttons_fox => 'Csillagos gomb';
+
+  @override
+  String get avatar_buttons_bear => 'Csíkos gomb';
+
+  @override
+  String get avatar_buttons_owl => 'Napos gomb';
+
+  @override
+  String get avatar_buttons_frog => 'Lóherés gomb';
+
+  @override
+  String get avatar_buttons_bunny => 'Szíves gomb';
+
+  @override
+  String get avatar_buttons_cat => 'Villámos gomb';
+
+  @override
+  String get avatar_comic_fox => 'Láng';
+
+  @override
+  String get avatar_comic_bear => 'Páncél';
+
+  @override
+  String get avatar_comic_owl => 'Villám';
+
+  @override
+  String get avatar_comic_frog => 'Méreg';
+
+  @override
+  String get avatar_comic_bunny => 'Csillag';
+
+  @override
+  String get avatar_comic_cat => 'Árnyék';
+
+  @override
+  String get avatar_arcade_fox => 'Robot';
+
+  @override
+  String get avatar_arcade_bear => 'Lovag';
+
+  @override
+  String get avatar_arcade_owl => 'Szellem';
+
+  @override
+  String get avatar_arcade_frog => 'Űrlény';
+
+  @override
+  String get avatar_arcade_bunny => 'Varázsló';
+
+  @override
+  String get avatar_arcade_cat => 'Sárkány';
+
+  @override
+  String get avatar_calm_fox => 'Síp';
+
+  @override
+  String get avatar_calm_bear => 'Kupa';
+
+  @override
+  String get avatar_calm_owl => 'Labda';
+
+  @override
+  String get avatar_calm_frog => 'Pálya';
+
+  @override
+  String get avatar_calm_bunny => 'Zászló';
+
+  @override
+  String get avatar_calm_cat => 'Lap';
 }

@@ -24,6 +24,12 @@ class HeroBox extends StatelessWidget {
           decoration: BoxDecoration(
             color: skin.palette.hero,
             borderRadius: skin.cardRadius,
+            border: skin.style.outlineWidth == 0
+                ? null
+                : Border.all(
+                    color: skin.palette.line,
+                    width: skin.style.outlineWidth,
+                  ),
           ),
           child: child,
         ),

@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'look_palette.dart';
+import 'looks/arcade_look.dart';
+import 'looks/buttons_look.dart';
+import 'looks/calm_look.dart';
+import 'looks/comic_look.dart';
 import 'looks/stands_look.dart';
 import 'looks/stickers_look.dart';
 import 'team_colors.dart';
@@ -10,7 +14,11 @@ import 'team_colors.dart';
 /// drawings. How to add one: docs/architect/style_guide.md.
 enum AppLook {
   stickers(stickersLook),
-  stands(standsLook);
+  stands(standsLook),
+  buttons(buttonsLook),
+  comic(comicLook),
+  arcade(arcadeLook),
+  calm(calmLook);
 
   const AppLook(this.style);
 
@@ -43,6 +51,8 @@ class LookStyle {
     required this.cardRadius,
     required this.controlRadius,
     required this.cardBorderWidth,
+    this.outlineWidth = 0,
+    this.displayScale = 1,
     required this.coin,
     required this.onCoin,
     required this.teamSvg,
@@ -59,11 +69,17 @@ class LookStyle {
   /// Everything else. Needs weights 400, 600 and 700.
   final String bodyFont;
 
+  /// Evens out fonts that run small or wide at the same size.
+  final double displayScale;
+
   /// Line height of titles.
   final double displayHeight;
   final double cardRadius;
   final double controlRadius;
   final double cardBorderWidth;
+
+  /// Drawn line around main buttons and the hero box.
+  final double outlineWidth;
 
   /// The TippCoin sign.
   final Color coin;
