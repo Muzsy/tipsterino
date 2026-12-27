@@ -142,8 +142,8 @@ BEGIN
          (v_monday + interval '4 days 20 hours' + make_interval(hours => i * 6)) AT TIME ZONE 'Europe/Budapest',
          'NS', 'Home ' || i, 'Away ' || i FROM generate_series(1, 6) AS i;
   -- The higher the number, the more open the match.
-  INSERT INTO public.odds (fixture_id, bookmaker_id, home, draw, away, updated_at)
-  SELECT -i, 7, 1.5 + i / 10.0, 3.5, 4, v_monday AT TIME ZONE 'Europe/Budapest' + interval '7 days'
+  INSERT INTO public.odds (fixture_id, bookmaker_id, home, draw, away, updated_at, synced_at)
+  SELECT -i, 7, 1.5 + i / 10.0, 3.5, 4, now(), v_monday AT TIME ZONE 'Europe/Budapest' + interval '7 days'
     FROM generate_series(1, 6) AS i;
 
   PERFORM pg_temp.expect('without a team', public.open_team_round(

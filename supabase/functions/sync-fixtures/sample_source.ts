@@ -287,10 +287,10 @@ export class SampleSource implements FixtureSource, MatchDataSource {
       teams: { home: club(home), away: club(away) },
     };
 
-    // Every 9th match has no odds, every 11th has odds the source stopped
-    // refreshing, so both cases show up in the app.
+    // Every 9th match has no odds, every 11th has odds that have not
+    // changed for days, which is usual and must not stop the betting.
     if (seed % 9 === 0) return { fixture, odds: null };
-    const age = seed % 11 === 0 ? 12 * HOUR_MS : HOUR_MS;
+    const age = seed % 11 === 0 ? 5 * DAY_MS : HOUR_MS;
     return {
       fixture,
       odds: {

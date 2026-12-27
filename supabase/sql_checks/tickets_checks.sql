@@ -79,9 +79,11 @@ INSERT INTO public.fixtures (id, league_id, season, kickoff_at, status, home_tea
 SELECT -100 - i, -1, 2026, now() + interval '4 days', 'NS', 'Many ' || i, 'B'
   FROM generate_series(1, 13) AS i;
 
-INSERT INTO public.odds (fixture_id, bookmaker_id, home, draw, away, updated_at)
+-- The source changed the odds long ago; match -7 is missing from the last downloads.
+INSERT INTO public.odds (fixture_id, bookmaker_id, home, draw, away, updated_at, synced_at)
 SELECT id, 7,
        CASE id WHEN -1 THEN 1.85 WHEN -2 THEN 2.10 ELSE 3.00 END, 3.40, 4.20,
+       now() - interval '6 days',
        now() - CASE id WHEN -7 THEN interval '7 hours' ELSE interval '1 hour' END
   FROM public.fixtures WHERE id < 0 AND id <> -8;
 

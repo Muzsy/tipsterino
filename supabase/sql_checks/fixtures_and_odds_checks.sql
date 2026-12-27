@@ -64,8 +64,9 @@ INSERT INTO public.fixtures (id, league_id, season, kickoff_at, status, home_tea
   (-5, -1, 2026, now() + interval '1 day', 'PST', 'Postponed', 'B'),
   (-6, -2, 2026, now() + interval '1 day', 'NS', 'Disabled league', 'B');
 
-INSERT INTO public.odds (fixture_id, bookmaker_id, home, draw, away, updated_at)
-VALUES (-1, 7, 1.85, 3.40, 4.20, now() - interval '1 hour');
+-- The source changed the odds long ago and confirmed them an hour ago.
+INSERT INTO public.odds (fixture_id, bookmaker_id, home, draw, away, updated_at, synced_at)
+VALUES (-1, 7, 1.85, 3.40, 4.20, now() - interval '6 days', now() - interval '1 hour');
 
 DO $$
 DECLARE
@@ -96,9 +97,12 @@ BEGIN
      <> make_interval(mins => public.app_setting('bet_close_minutes')) THEN
     RAISE EXCEPTION 'list: closing time ignores bet_close_minutes';
   END IF;
-  IF v_row.odds_expire_at - v_row.odds_updated_at
-     <> make_interval(hours => public.app_setting('odds_stale_hours')) THEN
-    RAISE EXCEPTION 'list: odds expiry ignores odds_stale_hours';
+  IF v_row.odds_expire_at
+     <> now() - interval '1 hour' + make_interval(hours => public.app_setting('odds_stale_hours')) THEN
+    RAISE EXCEPTION 'list: odds expiry is not odds_stale_hours after the last download';
+  END IF;
+  IF v_row.odds_updated_at <> now() - interval '6 days' THEN
+    RAISE EXCEPTION 'list: the time of the last change is wrong';
   END IF;
 
   -- A moved kickoff moves the closing time as well.

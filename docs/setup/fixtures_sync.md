@@ -47,7 +47,7 @@ Futásonként 8 meccskérés (naponta egy), bajnokságonként nagyjából 1–3 
 
 ### Hibakezelés
 - Egy sikertelen nap vagy bajnokság nem állítja meg a többit; a válasz ilyenkor 502, a részletek a függvény naplójában vannak.
-- Sikertelen letöltéskor a meglévő adatok maradnak, az oddsok pedig maguktól elavulnak.
+- Sikertelen letöltéskor a meglévő adatok maradnak, az oddsok pedig az utolsó sikeres letöltés után `odds_stale_hours` órával elavulnak. A meccs kártyáján látható „Odds frissítve” idő a forrásé, ettől függetlenül lehet többnapos.
 - A napjáról eltűnt meccset a függvény azonosító alapján újra lekéri, így a messzebbre halasztott meccs kezdése is frissül.
 
 ## 🧪 Tesztállapot

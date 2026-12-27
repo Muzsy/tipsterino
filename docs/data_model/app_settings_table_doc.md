@@ -41,6 +41,7 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 - Módosítani az admin tud a kezelőfelületen (`staff_change_setting()`, `docs/core_logic/admin.md`), vagy az adatbázis tulajdonosa a szerveren.
 - Az értéknek `min_value` és `max_value` közé kell esnie, továbbá `stake_min ≤ stake_max ≤ payout_max`. Ha két összefüggő érték együtt változik, egyetlen `UPDATE` utasításban kell.
 - Minden változás az `app_settings_log` táblába kerül, a `reward_definitions` módosításai is. A `changed_by` az admin azonosítója; a Supabase Studióból vagy SQL-ből végzett módosításnál `postgres`.
+- `odds_stale_hours`: ennyi órával az utolsó sikeres letöltés után nem lehet a meccsre fogadni (`docs/data_model/fixtures_and_odds_table_doc.md`). A letöltés 30 percenkénti, a 6 óra tehát 12 kimaradt letöltést enged.
 - Új beállítás migrációval kerül be, alsó és felső határral.
 
 ## 🧪 Tesztek
