@@ -43,6 +43,7 @@ import 'package:tipsterino/src/features/teams/presentation/screens/team_screen.d
 import 'package:tipsterino/src/features/teams/presentation/screens/team_tips_screen.dart';
 import 'package:tipsterino/src/features/teams/presentation/widgets/teams_gate.dart';
 import 'package:tipsterino/src/features/wallet/presentation/screens/coin_transactions_screen.dart';
+import 'package:tipsterino/src/shared/widgets/feature_gate.dart';
 
 GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
   // Not watched: every event of the session, even a refreshed token, would make
@@ -192,8 +193,12 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
                     int.tryParse(state.pathParameters['fixtureId']!) == null
                     ? '/matches'
                     : null,
-                builder: (_, state) => MatchScreen(
-                  fixtureId: int.parse(state.pathParameters['fixtureId']!),
+                builder: (_, state) => FeatureGate(
+                  setting: 'match_data_enabled',
+                  fallback: '/matches',
+                  child: MatchScreen(
+                    fixtureId: int.parse(state.pathParameters['fixtureId']!),
+                  ),
                 ),
               ),
               GoRoute(
@@ -203,8 +208,12 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
                     int.tryParse(state.pathParameters['leagueId']!) == null
                     ? '/matches'
                     : null,
-                builder: (_, state) => LeagueScreen(
-                  leagueId: int.parse(state.pathParameters['leagueId']!),
+                builder: (_, state) => FeatureGate(
+                  setting: 'match_data_enabled',
+                  fallback: '/matches',
+                  child: LeagueScreen(
+                    leagueId: int.parse(state.pathParameters['leagueId']!),
+                  ),
                 ),
               ),
             ],
@@ -233,13 +242,21 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
           GoRoute(
             path: '/machine',
             name: 'machine',
-            builder: (context, state) => const MachineScreen(),
+            builder: (context, state) => const FeatureGate(
+              setting: 'machine_enabled',
+              fallback: '/home',
+              child: MachineScreen(),
+            ),
           ),
           // Auth-gated: not in the guest allowlist.
           GoRoute(
             path: '/friends-tips',
             name: 'matchFeed',
-            builder: (context, state) => const MatchFeedScreen(),
+            builder: (context, state) => const FeatureGate(
+              setting: 'feed_enabled',
+              fallback: '/home',
+              child: MatchFeedScreen(),
+            ),
           ),
           GoRoute(
             path: '/leaderboard',

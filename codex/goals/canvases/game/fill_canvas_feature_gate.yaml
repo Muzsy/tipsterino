@@ -1,0 +1,26 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/feature_gate.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      Kikapcsolt funkció oldala közvetlen címről se nyíljon meg.
+    outputs:
+      - "app/lib/src/app/router/app_router.dart"
+      - "app/lib/src/features/match_feed/presentation/screens/match_feed_screen.dart"
+      - "app/lib/src/shared/widgets/feature_gate.dart"
+      - "app/test/widget/league_test.dart"
+      - "app/test/widget/machine_test.dart"
+      - "app/test/widget/match_page_test.dart"
+      - "docs/core_logic/match_data.md"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/feature_gate.md
+    outputs:
+      - "codex/codex_checklist/game/feature_gate.md"
+      - "codex/reports/game/feature_gate.md"
+      - "codex/reports/game/feature_gate.verify.log"

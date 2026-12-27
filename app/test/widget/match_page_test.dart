@@ -247,6 +247,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(MatchScreen), findsNothing);
     expect(find.byIcon(Icons.chevron_right), findsNothing);
+
+    // Its address, typed into a browser, leads to the matches.
+    await open(tester, '/matches/match/1', isEnabled: false);
+    expect(find.byType(MatchScreen), findsNothing);
+    expect(find.byType(MatchesScreen), findsOneWidget);
   });
 
   testWidgets('no such match, a failure and a wrong address', (tester) async {
