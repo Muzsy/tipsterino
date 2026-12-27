@@ -11,11 +11,13 @@ Map<String, dynamic> _user(String? name) => {
   'avatar_key': name == null ? null : 'owl',
 };
 
-/// The answer of `get_team`: me, Zsófi, and a member hidden by a block.
+/// The answer of `get_team`: me, Zsófi, a member hidden by a block,
+/// and [newcomer].
 Team testTeam({
   bool isCaptain = true,
   int maxMembers = 10,
   List<String> latest = const ['won', 'lost', 'won'],
+  String? newcomer,
 }) => Team.fromMap({
   'id': 'team',
   'name': 'Keddi Kispad',
@@ -43,6 +45,14 @@ Team testTeam({
       'is_captain': false,
       'is_resting': false,
     },
+    if (newcomer != null)
+      {
+        ..._user(newcomer),
+        'member_id': 'm4',
+        'is_me': false,
+        'is_captain': false,
+        'is_resting': false,
+      },
   ],
   'record': {
     'won': latest.where((result) => result == 'won').length,

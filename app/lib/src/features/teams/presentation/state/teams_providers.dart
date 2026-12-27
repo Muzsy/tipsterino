@@ -68,11 +68,24 @@ final teamChatProvider = StreamProvider.autoDispose<List<TeamChatEntry>>((ref) {
 });
 
 /// Number of unread messages in the team chat, kept up to date.
+///
+/// It is watched as long as the app is open, and the chat also gets an entry when
+/// somebody joins or leaves and when the match changes. So whatever arrives, the
+/// team and its match are loaded again too.
 final unreadTeamMessagesProvider = StreamProvider.autoDispose<int>((ref) {
   final teamId = ref.watch(_teamIdProvider);
   final repository = ref.watch(teamChatRepositoryProvider);
   if (teamId != null && repository != null) {
-    return repository.watchUnread(teamId);
+    var isFirst = true;
+    return repository.watchUnread(teamId).map((count) {
+      if (!isFirst) {
+        ref
+          ..invalidate(teamProvider)
+          ..invalidate(teamMatchProvider);
+      }
+      isFirst = false;
+      return count;
+    });
   }
   // Not 0 before the team is known: the old messages would look like new ones.
   return ref.watch(teamProvider.select((team) => team.hasValue))
