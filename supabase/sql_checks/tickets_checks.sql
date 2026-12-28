@@ -270,8 +270,8 @@ BEGIN
       (13, ARRAY[pg_temp.tip(-110, 'home', 1.08)], NULL, 14),
       (99, ARRAY[pg_temp.tip(-111, 'home', 1.01)], 100, NULL),
       (100, ARRAY[pg_temp.tip(-111, 'home', 1.01)], NULL, 101),
-      (10, ARRAY[pg_temp.tip(-110, 'home', 1.08), pg_temp.tip(-111, 'home', 1.01)], 11, NULL),
-      (11, ARRAY[pg_temp.tip(-110, 'home', 1.08), pg_temp.tip(-111, 'home', 1.01)], NULL, 12)
+      (11, ARRAY[pg_temp.tip(-110, 'home', 1.08), pg_temp.tip(-111, 'home', 1.01)], 12, NULL),
+      (12, ARRAY[pg_temp.tip(-110, 'home', 1.08), pg_temp.tip(-111, 'home', 1.01)], NULL, 13)
     ) AS c(stake, tips, min, payout)
   LOOP
     v_answer := pg_temp.submit(v_case.stake, VARIADIC v_case.tips);
