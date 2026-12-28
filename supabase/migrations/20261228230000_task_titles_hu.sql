@@ -5,7 +5,10 @@ update public.tasks t
   from (values
     ('daily_leagues', 'Tippelj két különböző bajnokság meccseire'),
     ('weekly_leagues', 'Tippelj négy különböző bajnokság meccseire a héten'),
-    ('weekly_comeback', 'Találj el egy meccset, amelyen a félidőben vezető csapat végül nem nyer')
+    ('weekly_comeback', 'Találj el egy meccset, amelyen a félidőben vezető csapat végül nem nyer'),
+    ('daily_long_odds_tip', 'Tippelj egy legalább 3,00-s oddsra'),
+    ('daily_long_odds_hit', 'Találj el ma egy meccset legalább 2,50-es oddsszal'),
+    ('weekly_long_odds_hit', 'Találj el egy meccset legalább 3,00-s oddsszal a héten')
   ) as n (code, title_hu)
  where t.code = n.code;
 
