@@ -19,19 +19,14 @@ export class FreePlanSource implements FixtureSource {
   private readonly api: ApiFootballSource;
   private readonly days = new Map<string, Promise<ApiFixture[]>>();
   private oddsRequests = 0;
-  private nextRequestAt = 0;
 
   constructor(
     apiKey: string,
     private readonly now: Date,
     fetchFn: typeof fetch = fetch,
-    private readonly intervalMs = REQUEST_INTERVAL_MS,
+    intervalMs = REQUEST_INTERVAL_MS,
   ) {
-    this.api = new ApiFootballSource(apiKey, async (input, init) => {
-      await this.waitForTurn();
-      // The timeout of the original signal has been running while waiting.
-      return fetchFn(input, { ...init, signal: AbortSignal.timeout(10_000) });
-    });
+    this.api = new ApiFootballSource(apiKey, fetchFn, { intervalMs });
   }
 
   /** Days outside the plan are empty instead of failing the whole run. */
@@ -83,12 +78,5 @@ export class FreePlanSource implements FixtureSource {
   private dateAt(offset: number): string {
     return new Date(this.now.getTime() + offset * DAY_MS)
       .toISOString().slice(0, 10);
-  }
-
-  private async waitForTurn(): Promise<void> {
-    const wait = this.nextRequestAt - Date.now();
-    this.nextRequestAt = Math.max(Date.now(), this.nextRequestAt) +
-      this.intervalMs;
-    if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
   }
 }

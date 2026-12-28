@@ -47,6 +47,12 @@ Futásonként 8 meccskérés (naponta egy), és 20 áthelyezett meccsenként egy
 
 Az esedékes bajnokságokat a `leagues_due_for_odds()` adja meg. Sikertelen letöltés után a bajnokság a következő futásban, 30 perc múlva újra sorra kerül. Az `odds_refresh_minutes` maradjon jóval az `odds_stale_hours` alatt, különben két letöltés között leáll a fogadás. Az eredménykérés csak nyitott tippre váró meccsnél fut: kezdési időpontonként jellemzően 1–3, elhalasztott meccsnél a 48 óra alatt kb. 35. A Pro csomag 7500-at enged, az ingyenes 100-hoz a fenti `free` beállítás kell.
 
+### Kérések üteme
+A Pro csomag [másodpercenként 5 kérést](https://www.api-football.com/news/post/how-ratelimit-works) enged (percenként 300), és a túl sűrű kérést „Too many requests” hibával utasítja el. A próbaoldal és az éles oldal ezen is osztozik, ezért:
+- Egy futás fél másodpercenként kérdez. Egy teljes meccs- és oddsletöltés így kb. fél perc.
+- Az elutasított kérést 3, majd 10 másodperc múlva megismétli, véletlen ráhagyással. Ha ez sem segít, a futás hátralévő részében már nem vár, mert a szolgáltató a makacs túllépésért letilthatja a kulcsot.
+- Az éles példány máskor tölt le, mint a próbaoldal. Az időpontokat a `scripts/live_schedule.sql` állítja be minden `eles` kiadáskor. Új letöltő feladatot ide is fel kell venni; ezt a `live_schedule_checks.sql` jelzi.
+
 ### Hibakezelés
 - Egy sikertelen nap vagy bajnokság nem állítja meg a többit; a válasz ilyenkor 502, a részletek a függvény naplójában vannak.
 - Sikertelen letöltéskor a meglévő adatok maradnak, az oddsok pedig az utolsó sikeres letöltés után `odds_stale_hours` órával elavulnak. A meccs kártyáján látható „Odds frissítve” idő a forrásé, ettől függetlenül lehet többnapos.

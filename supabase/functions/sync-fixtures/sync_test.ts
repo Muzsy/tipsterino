@@ -294,7 +294,7 @@ function sourceAnswering(...answers: Response[]) {
   const source = new ApiFootballSource("key", (input) => {
     urls.push(String(input));
     return Promise.resolve(answers.shift()!);
-  }, 0);
+  }, { intervalMs: 0, retryDelayMs: 0, rateLimitDelaysMs: [0, 0] });
   return { source, urls };
 }
 
@@ -309,15 +309,71 @@ Deno.test("API errors sent with HTTP 200 are errors", async () => {
   );
 });
 
-Deno.test("a server error is repeated once, a rate limit is not", async () => {
-  const ok = () => Response.json({ errors: [], response: [] });
-  const server = sourceAnswering(new Response("", { status: 500 }), ok());
-  assertEquals(await server.source.fixturesOn("2026-12-25"), []);
-  assertEquals(server.urls.length, 2);
+const emptyAnswer = () => Response.json({ errors: [], response: [] });
 
-  const limited = sourceAnswering(new Response("", { status: 429 }), ok());
-  await assertRejects(() => limited.source.fixturesOn("2026-12-25"));
-  assertEquals(limited.urls.length, 1);
+Deno.test("a server error is repeated once", async () => {
+  const { source, urls } = sourceAnswering(
+    new Response("", { status: 500 }),
+    emptyAnswer(),
+  );
+  assertEquals(await source.fixturesOn("2026-12-25"), []);
+  assertEquals(urls.length, 2);
+});
+
+Deno.test("a request refused for its pace is repeated, in both of its forms", async () => {
+  const { source, urls } = sourceAnswering(
+    new Response("", { status: 429 }),
+    Response.json({
+      errors: {
+        rateLimit:
+          "Too many requests. You have exceeded the limit of requests per minute of your subscription.",
+      },
+      response: [],
+    }),
+    emptyAnswer(),
+  );
+  assertEquals(await source.fixturesOn("2026-12-25"), []);
+  assertEquals(urls.length, 3);
+});
+
+Deno.test("when waiting does not help, the rest of the run does not wait", async () => {
+  const refusals = Array.from(
+    { length: 4 },
+    () => new Response("", { status: 429 }),
+  );
+  const { source, urls } = sourceAnswering(...refusals);
+  await assertRejects(
+    () => source.fixturesOn("2026-12-25"),
+    Error,
+    "too many requests",
+  );
+  assertEquals(urls.length, 3);
+  await assertRejects(() => source.fixturesOn("2026-12-26"));
+  assertEquals(urls.length, 4);
+});
+
+Deno.test("a used up daily quota is not asked again", async () => {
+  const { source, urls } = sourceAnswering(
+    Response.json({
+      errors: {
+        requests: "You have reached the request limit for the day",
+      },
+      response: [],
+    }),
+  );
+  await assertRejects(() => source.fixturesOn("2026-12-25"));
+  assertEquals(urls.length, 1);
+});
+
+Deno.test("requests keep their distance", async () => {
+  const times: number[] = [];
+  const source = new ApiFootballSource("key", () => {
+    times.push(Date.now());
+    return Promise.resolve(emptyAnswer());
+  }, { intervalMs: 50 });
+  for (let i = 0; i < 3; i++) await source.fixturesOn("2026-12-25");
+  // Timers may fire a little early.
+  assertEquals(times[2] - times[0] >= 95, true);
 });
 
 Deno.test("sample data is stable and has missing, recent and long unchanged odds", async () => {
