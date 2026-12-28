@@ -2609,6 +2609,12 @@ abstract class AppLocalizations {
   /// **'Challenge'**
   String get challenges_start;
 
+  /// No description provided for @challenges_rematch.
+  ///
+  /// In en, this message translates to:
+  /// **'Rematch'**
+  String get challenges_rematch;
+
   /// No description provided for @challenges_open.
   ///
   /// In en, this message translates to:

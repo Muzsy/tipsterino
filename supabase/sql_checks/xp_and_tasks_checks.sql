@@ -183,7 +183,7 @@ BEGIN
     FROM public.tasks t WHERE t.code = r.task_code AND t.period = 'day';
   PERFORM public.open_task_rounds();
   IF (SELECT count(DISTINCT r.task_code) FROM public.task_rounds r
-        JOIN public.tasks t ON t.code = r.task_code WHERE t.period = 'day') <> 5 THEN
+        JOIN public.tasks t ON t.code = r.task_code WHERE t.period = 'day') <> 6 THEN
     RAISE EXCEPTION 'some daily tasks did not get their turn';
   END IF;
 

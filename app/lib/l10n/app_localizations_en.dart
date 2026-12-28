@@ -1419,6 +1419,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get challenges_start => 'Challenge';
 
   @override
+  String get challenges_rematch => 'Rematch';
+
+  @override
   String get challenges_open => 'Open';
 
   @override

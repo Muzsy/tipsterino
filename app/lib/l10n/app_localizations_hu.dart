@@ -1383,6 +1383,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get challenges_start => 'Kihívom';
 
   @override
+  String get challenges_rematch => 'Visszavágó';
+
+  @override
   String get challenges_open => 'Nyitott';
 
   @override

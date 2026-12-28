@@ -21,7 +21,7 @@ A szint a `get_profile()` válaszában is benne van (`level`), és ugyanaz látj
 
 ## Feladatok: `tasks` és `task_rounds`
 - A `tasks` a készlet, a `task_rounds` az, amit egy adott napon vagy héten mindenki megkap. Új feladat felvétele egy új sor, appkiadás nélkül.
-- Naponta és hetente 3-3 feladat indul (`tasks_per_day`, `tasks_per_week`), magyar idő szerinti éjfélkor. Az kerül sorra, amelyik a legrégebben volt. Ha az időszakban nincs meccs, találatot kérő feladat nem indul.
+- Naponta és hetente 3-3 feladat indul (`tasks_per_day`, `tasks_per_week`), magyar idő szerinti éjfélkor. Az kerül sorra, amelyik a legrégebben volt. A napi készlet 15 feladat, ebből kettő a napi kérdéshez tartozik. Ha az időszakban nincs meccs, találatot kérő feladat nem indul.
 - Módosítás azonnal hat, a futó feladatra is, és bekerül az `app_settings_log` táblába. `is_enabled = false` a futó feladatot is elrejti.
 - **Tétért vagy a szelvények számáért nem járhat jutalom**, mert túlzott játékra ösztönözne.
 

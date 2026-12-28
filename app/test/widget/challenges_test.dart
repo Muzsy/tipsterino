@@ -15,6 +15,7 @@ import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 import 'package:tipsterino/src/features/challenges/presentation/screens/challenge_screen.dart';
+import 'package:tipsterino/src/features/challenges/presentation/screens/new_challenge_screen.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
 import 'package:tipsterino/src/features/daily_question/domain/daily_question.dart';
 import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
@@ -305,6 +306,19 @@ void main() {
     );
     expect(find.text('2–1'), findsOneWidget);
     expect(find.text(loc.tip_status_void), findsOneWidget);
+
+    await tap(tester, loc.challenges_rematch);
+    expect(find.byType(NewChallengeScreen), findsOneWidget);
+  });
+
+  testWidgets('no rematch with someone who is not a friend any more', (
+    tester,
+  ) async {
+    friends = [];
+    repository.closed = [testChallenge('c', status: 'finished', result: 'won')];
+    await open(tester, '/challenges/c');
+    expect(find.text(loc.challenges_status_won), findsOneWidget);
+    expect(find.text(loc.challenges_rematch), findsNothing);
   });
 
   testWidgets('the tip of the friend is hidden until the kickoff', (
