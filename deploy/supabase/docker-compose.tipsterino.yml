@@ -102,6 +102,7 @@ services:
     volumes:
       - ./tipsterino.Caddyfile:/etc/caddy/Caddyfile:ro
       - ./site-access.caddy:/etc/caddy/site-access.caddy:ro
+      - ./site-password.html:/etc/caddy/site-password.html:ro
       - ./www:/srv/www:ro
       - ./email-templates:/srv/email-templates:ro
     networks:
