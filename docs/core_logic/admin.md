@@ -38,7 +38,7 @@ Tesztelői állásban is igaz:
 ## Kimutatás
 Hányan jöttek vissza a regisztráció után másnap, a 7–13. és a 28–34. napon, és az elmúlt 7 napban hányan játszottak az egyes játékokkal (`staff_visit_stats()`).
 
-- Kapcsoló: `visit_stats_enabled`, alapból 0. **Bekapcsolni csak az adatkezelési tájékoztató új szövegével együtt szabad.** A játékok száma kikapcsolva is látszik, a visszatérés nem.
+- Kapcsoló: `visit_stats_enabled`, alapból 0. Bekapcsolni ott szabad, ahol az adatkezelési tájékoztató új szövege már kint van (Ákos 2026-12-28-án jóváhagyta). A játékok száma kikapcsolva is látszik, a visszatérés nem.
 - Csak annyit tárolunk, hogy a játékos melyik napon nyitotta meg az oldalt (`visit_days`), 100 napig. Az admin játékosonként nem látja.
 - Aki a gyűjtés kezdete előtt regisztrált, a visszatérésbe nem számít bele. A törölt fiókok kimaradnak, ezért a valódi arány kicsit rosszabb lehet.
 
