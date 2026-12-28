@@ -1,4 +1,4 @@
-**PASS_WITH_NOTES**
+**PASS**
 
 ## 1) Meta
 * **Task slug:** `winning_ticket_profit`
@@ -13,12 +13,12 @@
 * A nyertes szelvény mindig hozzon legalább 1 TippCoin nyereséget, kihasználható felfelé kerekítés nélkül.
 
 ### 2.2 Nem-cél (explicit)
-* A már leadott szelvények és az ÁSZF szövege.
+* A már leadott szelvények.
 
 ## 3) Változások összefoglalója
 * **DB:** `tickets.min_profit`; `submit_ticket()`, `settle_tickets()` és `ticket_to_json()` új szabálya.
 * **App:** a legkisebb tét az oddshoz igazodik, magyarázó üzenettel.
-* **Docs:** szelvény- és elszámolási leírás.
+* **Docs, ÁSZF:** az új szabály, Ákos által jóváhagyott szöveggel.
 
 ## 4) Verifikáció
 * `verify.sh`: lásd az automatikus blokkot.
@@ -31,9 +31,6 @@
 | #2 | PASS | `settle_tickets()` | `ticket_settlement_checks.sql`: részben érvénytelen, régi és teljesen érvénytelen szelvény (CI) |
 | #3 | PASS | `bet_slip.dart`, `bet_slip_form.dart` | `bet_slip_test.dart`, `bet_slip_screen_test.dart` |
 | #4 | PASS | `stake_out_of_range`, magasabb `min` | a régi app ezt a választ a „{min} és {max} között” üzenettel írja ki |
-
-## 8) Advisory notes
-* Az ÁSZF 6. pontja még a régi szabályt írja le; a módosítása jóváhagyásra vár.
 
 <!-- AUTO_VERIFY_START -->
 ### Automatikus repo gate (verify.sh)
