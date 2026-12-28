@@ -5,6 +5,9 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
+import 'package:tipsterino/src/features/profile/domain/level_reward.dart';
+import 'package:tipsterino/src/features/profile/presentation/level_reward_labels.dart';
+import 'package:tipsterino/src/features/profile/presentation/state/level_rewards_provider.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/hero_box.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
@@ -83,18 +86,21 @@ class _Board extends ConsumerWidget {
   }
 }
 
-class _Level extends StatelessWidget {
+class _Level extends ConsumerWidget {
   const _Level(this.board);
 
   final TaskBoard board;
 
   @override
-  Widget build(BuildContext context) => HeroBox(
+  Widget build(BuildContext context, WidgetRef ref) => HeroBox(
     child: Builder(
       builder: (context) {
         final loc = AppLocalizations.of(context)!;
         final textTheme = Theme.of(context).textTheme;
         final palette = AppSkin.of(context).palette;
+        final reward = ref.watch(levelRewardsEnabledProvider)
+            ? LevelReward.after(board.level)
+            : null;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 8,
@@ -126,6 +132,13 @@ class _Level extends StatelessWidget {
             Text(
               loc.tasks_next_level(loc.number(board.nextLevelXp - board.xp)),
             ),
+            if (reward != null)
+              Text(
+                loc.level_rewards_next(
+                  reward.level,
+                  levelRewardTitle(loc, reward),
+                ),
+              ),
           ],
         );
       },

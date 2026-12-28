@@ -18,6 +18,7 @@ import '../../domain/user_profile.dart';
 import '../state/profile_providers.dart';
 import '../widgets/avatar_picker.dart';
 import '../widgets/level_chip.dart';
+import '../widgets/level_frame.dart';
 import '../widgets/stats_card.dart';
 
 /// The signed-in user's own profile.
@@ -160,7 +161,10 @@ class _Header extends ConsumerWidget {
     );
     return Column(
       children: [
-        ProfileAvatar(profile: profile.profile, radius: 40),
+        LevelFrame(
+          level: profile.level,
+          child: ProfileAvatar(profile: profile.profile, radius: 40),
+        ),
         TextButton(
           onPressed: () => _changeAvatar(context, ref),
           child: Text(loc.auth_avatar_change),

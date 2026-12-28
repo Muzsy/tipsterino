@@ -19,6 +19,12 @@ A szint a `get_profile()` válaszában is benne van (`level`), és ugyanaz látj
 - A sorok nem módosíthatók; csak a fiók törlésével tűnnek el.
 - A szint határa `xp_level_step × szint × (szint − 1) / 2`, 100-as lépéssel 0, 100, 300, 600, 1000 XP. A lépés módosítása mindenki szintjét újraszámolja.
 
+## Szintjutalmak
+- Hét szinten (3, 5, 10, 15, 20, 30, 50) jár cím és egyre díszesebb profilkeret, lásd `level_reward.dart`. A szintből következnek, a szerver nem tárol róluk semmit.
+- A profilon látszanak, és aki a szintet nem láthatja, az ezeket sem.
+- Kapcsoló: `level_rewards_enabled`, alapból 0, 2 = csak a tesztelőknek.
+- Az oldal kinézete nem szintjutalom, az a Plusz csomagé. XP-t venni nem lehet.
+
 ## Feladatok: `tasks` és `task_rounds`
 - A `tasks` a készlet, a `task_rounds` az, amit egy adott napon vagy héten mindenki megkap. Új feladat felvétele egy új sor, appkiadás nélkül.
 - Naponta és hetente 3-3 feladat indul (`tasks_per_day`, `tasks_per_week`), magyar idő szerinti éjfélkor. Az kerül sorra, amelyik a legrégebben volt. A napi készlet 15 feladat, ebből kettő a napi kérdéshez tartozik. Ha az időszakban nincs meccs, találatot kérő feladat nem indul.
