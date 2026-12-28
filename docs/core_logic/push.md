@@ -15,6 +15,11 @@ Beállítások, „Értesítés bezárt oldalnál is”. A böngésző csak erre
 
 Kijelentkezéskor, fióktörléskor és más belépésekor az adott böngésző feliratkozása megszűnik.
 
+### Árva feliratkozás
+Ha valaki az iPhone-on törli az ikont, a feliratkozás csak a telefonon szűnik meg. Az újra kitett oldal új címet kap, a régiről pedig az app már nem tud. Az Apple a régi címre is elfogadja a küldést, és szándékosan nem árulja el, mikortól jelzi megszűntnek ([Apple](https://developer.apple.com/forums/thread/780156)). Két értesítés ettől nem jelenik meg.
+
+Ezért a böngésző minden megnyitáskor jelzi, hogy él (`confirm_push_subscription()`, `seen_on`). Amelyik 30 napja néma, miközben a játékos egy másik böngészőben megnyitotta az oldalt, törlődik. Ha mégis használatban van, a következő megnyitáskor magától visszakerül. Az egyetlen böngészőt a némaság nem törli.
+
 ## Hogyan működik
 1. Egy új sor (`messages`, `friends`, `user_events`, `team_invitations`, `team_messages`) triggere sort tesz a `push_queue` táblába, ha a címzettnek van feliratkozott böngészője.
 2. Az új sor elindítja a `send-push` függvényt. Az 5 másodpercet vár, majd a `claim_pushes()` csak azt adja oda, amit a felhasználó közben nem olvasott el.

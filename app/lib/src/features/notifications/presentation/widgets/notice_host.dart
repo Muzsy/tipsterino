@@ -61,7 +61,8 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
         ..invalidate(unreadTeamMessagesProvider)
         ..invalidate(teamInvitationsProvider)
         ..invalidate(visitProvider)
-        ..invalidate(lookLoaderProvider),
+        ..invalidate(lookLoaderProvider)
+        ..invalidate(pushProvider),
     );
     // Taps on the notifications of the browser.
     _openedPaths = ref.read(pushBrowserProvider).openedPaths.listen((path) {

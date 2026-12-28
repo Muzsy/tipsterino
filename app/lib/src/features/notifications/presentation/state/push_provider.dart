@@ -68,8 +68,9 @@ class PushNotifier extends AsyncNotifier<PushStatus> {
 
     final subscription = await _browser.currentSubscription();
     if (subscription == null) return _offOrBlocked();
-    if (await _repository.check(subscription.endpoint, locale: locale) &&
-        subscription.publicKey == await _repository.fetchPublicKey()) {
+    // The key first: a browser with an old one must not be saved again.
+    if (subscription.publicKey == await _repository.fetchPublicKey() &&
+        await _repository.confirm(subscription, locale: locale)) {
       return PushStatus.on;
     }
     // Of another user, or made for an earlier key of the server.
