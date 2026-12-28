@@ -309,7 +309,7 @@ void main() {
 
       expect(find.text('Two'), findsOneWidget);
       expect(find.text(loc.matches_other_leagues), findsNothing);
-      expect(await const OwnLeaguesStore().load(), {39, 40});
+      expect((await const OwnLeaguesStore().load()).ids, {39, 40});
     });
 
     testWidgets('one league can be shown alone, on any day', (tester) async {
