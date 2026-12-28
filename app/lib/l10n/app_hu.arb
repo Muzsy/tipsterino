@@ -186,7 +186,7 @@
   "bet_slip_clear": "Törlés",
   "bet_slip_open": "Szelvény",
   "bet_slip_title": "Szelvény",
-  "bet_slip_empty": "A szelvény üres. Válassz oddsot a meccsek között.",
+  "bet_slip_empty": "Még üres a szelvényed. Válassz egy meccset, és tippelj!",
   "bet_slip_to_matches": "Meccsek megnyitása",
   "bet_slip_remove": "Tipp törlése",
   "bet_slip_full": "Egy szelvényen legfeljebb {limit} tipp lehet.",

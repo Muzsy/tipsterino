@@ -995,7 +995,7 @@ abstract class AppLocalizations {
   /// No description provided for @bet_slip_empty.
   ///
   /// In en, this message translates to:
-  /// **'Your bet slip is empty. Pick odds from the matches.'**
+  /// **'Your bet slip is still empty. Pick a match and make your tip!'**
   String get bet_slip_empty;
 
   /// No description provided for @bet_slip_to_matches.

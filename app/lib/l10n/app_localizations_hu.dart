@@ -535,7 +535,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get bet_slip_empty =>
-      'A szelvény üres. Válassz oddsot a meccsek között.';
+      'Még üres a szelvényed. Válassz egy meccset, és tippelj!';
 
   @override
   String get bet_slip_to_matches => 'Meccsek megnyitása';

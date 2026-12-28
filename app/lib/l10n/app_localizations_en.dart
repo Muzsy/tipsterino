@@ -543,7 +543,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bet_slip_empty =>
-      'Your bet slip is empty. Pick odds from the matches.';
+      'Your bet slip is still empty. Pick a match and make your tip!';
 
   @override
   String get bet_slip_to_matches => 'Open matches';
