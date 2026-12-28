@@ -490,6 +490,8 @@
   "leaderboard_load_error": "A ranglistát nem sikerült betölteni.",
   "home_leaderboard": "Heti ranglista",
   "home_leaderboard_all": "Teljes lista",
+  "first_steps_title": "Első lépések",
+  "first_steps_hide": "Elrejtés",
   "tasks_title": "Feladatok",
   "tasks_all": "Összes",
   "tasks_day": "Mai feladatok",

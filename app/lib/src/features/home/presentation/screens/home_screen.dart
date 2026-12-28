@@ -26,6 +26,7 @@ import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/features/rewards/rewards.dart';
 import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
+import 'package:tipsterino/src/features/tasks/presentation/widgets/first_steps_block.dart';
 import 'package:tipsterino/src/features/tasks/presentation/widgets/tasks_block.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
@@ -61,6 +62,7 @@ class HomeScreen extends ConsumerWidget {
             dailyBonusClaimProvider.select((state) => state.isClaimedNow),
           ))
         const DailyBonusTile(),
+      const FirstStepsBlock(),
       const TeamBlock(),
       const MatchFeedBlock(),
       const DailyQuestionBlock(),

@@ -1303,6 +1303,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get home_leaderboard_all => 'Teljes lista';
 
   @override
+  String get first_steps_title => 'Első lépések';
+
+  @override
+  String get first_steps_hide => 'Elrejtés';
+
+  @override
   String get tasks_title => 'Feladatok';
 
   @override

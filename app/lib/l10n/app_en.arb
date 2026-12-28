@@ -491,6 +491,8 @@
   "leaderboard_load_error": "The leaderboard could not be loaded.",
   "home_leaderboard": "This week",
   "home_leaderboard_all": "Full list",
+  "first_steps_title": "First steps",
+  "first_steps_hide": "Hide",
   "tasks_title": "Tasks",
   "tasks_all": "All",
   "tasks_day": "Today",

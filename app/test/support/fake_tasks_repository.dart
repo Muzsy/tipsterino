@@ -12,4 +12,16 @@ class FakeTasksRepository implements TasksRepository {
     if (fails) throw Exception('offline');
     return board;
   }
+
+  @override
+  Future<void> hideFirstSteps() async {
+    if (fails) throw Exception('offline');
+    board = TaskBoard(
+      xp: board.xp,
+      level: board.level,
+      levelXp: board.levelXp,
+      nextLevelXp: board.nextLevelXp,
+      tasks: board.tasks,
+    );
+  }
 }

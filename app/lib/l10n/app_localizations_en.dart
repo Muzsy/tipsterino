@@ -1321,6 +1321,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get home_leaderboard_all => 'Full list';
 
   @override
+  String get first_steps_title => 'First steps';
+
+  @override
+  String get first_steps_hide => 'Hide';
+
+  @override
   String get tasks_title => 'Tasks';
 
   @override

@@ -2477,6 +2477,18 @@ abstract class AppLocalizations {
   /// **'Full list'**
   String get home_leaderboard_all;
 
+  /// No description provided for @first_steps_title.
+  ///
+  /// In en, this message translates to:
+  /// **'First steps'**
+  String get first_steps_title;
+
+  /// No description provided for @first_steps_hide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get first_steps_hide;
+
   /// No description provided for @tasks_title.
   ///
   /// In en, this message translates to:
