@@ -4,7 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../shared/theme/app_look.dart';
 
-/// Language, look and theme chosen on this device.
+/// Language, look and theme shown on this device. The language and the look also
+/// belong to the account: `account_display_provider.dart` keeps them the same.
 class DisplaySettings {
   const DisplaySettings({
     this.locale,
@@ -69,6 +70,11 @@ class DisplaySettingsNotifier extends Notifier<DisplaySettings> {
       look: look,
       themeMode: state.themeMode,
     ),
+  );
+
+  /// From the account of the user.
+  Future<void> setLookAndLocale(AppLook look, Locale? locale) => _set(
+    DisplaySettings(locale: locale, look: look, themeMode: state.themeMode),
   );
 
   Future<void> setThemeMode(ThemeMode themeMode) => _set(

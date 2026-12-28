@@ -87,7 +87,14 @@ Következmény:
 **Logika:**
 - a trigger tölti ki, és a `raw_user_meta_data->'consents'` mindhárom eleme (`adult`, `terms`, `privacy`) nélkül nem jön létre fiók.
 - a mező bevezetése előtti fiókoknál `NULL`.
-- **nem módosítható**; a kliens a táblában csak az `avatar_key` mezőt írhatja.
+- **nem módosítható**.
+
+#### 6) `display_look`, `display_locale` (text)
+**Szerep:** a felhasználó által választott kinézet és nyelv, hogy minden készülékén ugyanaz legyen. `NULL`, amíg nem választott; a `display_locale` `system` értéke azt jelenti, hogy minden készülék a saját nyelvét követi.
+
+**Logika:**
+- a kliens írja, csak a saját sorában. Az adatbázis csak a formát ellenőrzi, így új kinézethez vagy nyelvhez nem kell migráció.
+- nem publikus. A működés: `docs/core_logic/display_settings.md`.
 
 ## 🛡️ RLS / Policy logika (kód nélkül)
 
@@ -137,6 +144,7 @@ A közösségi használatra és keresésre a kliens nem közvetlenül a `profile
 - csak a saját rekord módosítható (`id = auth.uid()`).
 - módosítható mezők:
 -  - `avatar_key`
+-  - `display_look`, `display_locale`
 - nem módosítható mezők:
   - `id`
   - `nickname`
