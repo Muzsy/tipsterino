@@ -13,16 +13,24 @@ class GameTask {
     required this.endsAt,
   });
 
-  factory GameTask.fromMap(Map<String, dynamic> map) => GameTask(
-    id: map['id'].toString(),
-    period: TaskPeriod.values.byName(map['period'] as String),
-    titles: {'hu': map['title_hu'] as String, 'en': map['title_en'] as String},
-    progress: map['progress'] as int,
-    target: map['target'] as int,
-    xp: map['xp'] as int,
-    isCompleted: map['completed'] as bool,
-    endsAt: DateTime.parse(map['ends_at'] as String),
-  );
+  /// Null for a period that only a newer version of the app knows.
+  static GameTask? tryParse(Map<String, dynamic> map) {
+    final period = TaskPeriod.values.asNameMap()[map['period']];
+    if (period == null) return null;
+    return GameTask(
+      id: map['id'].toString(),
+      period: period,
+      titles: {
+        'hu': map['title_hu'] as String,
+        'en': map['title_en'] as String,
+      },
+      progress: map['progress'] as int,
+      target: map['target'] as int,
+      xp: map['xp'] as int,
+      isCompleted: map['completed'] as bool,
+      endsAt: DateTime.parse(map['ends_at'] as String),
+    );
+  }
 
   final String id;
   final TaskPeriod period;
@@ -56,7 +64,7 @@ class TaskBoard {
     nextLevelXp: map['next_level_xp'] as int,
     tasks: [
       for (final task in map['tasks'] as List<dynamic>)
-        GameTask.fromMap(task as Map<String, dynamic>),
+        ?GameTask.tryParse(task as Map<String, dynamic>),
     ],
   );
 

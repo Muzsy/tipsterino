@@ -62,7 +62,12 @@ StaffDecision _decision({String? email = 'player@example.com'}) =>
       'notified_at': null,
     });
 
-StaffUser _user({bool isSuspended = false, bool canAct = true}) => StaffUser(
+StaffUser _user({
+  bool isSuspended = false,
+  bool canAct = true,
+  bool isTester = false,
+}) => StaffUser(
+  isTester: isTester,
   profile: _player,
   createdAt: DateTime.utc(2026, 12, 1),
   email: 'player@example.com',
@@ -331,6 +336,22 @@ void main() {
     });
   });
 
+  testWidgets('an admin makes a tester', (tester) async {
+    repository.user = _user();
+    await open(tester, '/admin/users/u1');
+    await tap(tester, loc.admin_make_tester);
+    await tap(tester, loc.admin_setting_save);
+    expect(repository.calls, ['tester u1 true']);
+  });
+
+  testWidgets('an admin removes a tester', (tester) async {
+    repository.user = _user(isTester: true);
+    await open(tester, '/admin/users/u1');
+    await tap(tester, loc.admin_remove_tester);
+    await tap(tester, loc.admin_setting_save);
+    expect(repository.calls, ['tester u1 false']);
+  });
+
   group('settings', () {
     setUp(() {
       repository.settings = const [
@@ -360,6 +381,27 @@ void main() {
       expect(repository.calls, isEmpty);
       await tap(tester, loc.admin_setting_turn_on);
       expect(repository.calls, ['set feed_enabled 1']);
+    });
+
+    testWidgets('a new feature can be on for the testers only', (tester) async {
+      repository.settings = [
+        ServerSetting.fromMap(const {
+          'key': 'badges_enabled',
+          'value': 0,
+          'min': 0,
+          'max': 2,
+          'description': 'Badges',
+          'tester_mode': true,
+        }),
+      ];
+      await open(tester, '/admin');
+      await tap(tester, loc.admin_tab_settings);
+      expect(find.text(loc.admin_setting_off), findsOneWidget);
+      await tap(tester, 'Badges');
+      await tap(tester, loc.admin_setting_testers);
+      expect(find.text(loc.admin_tester_info), findsOneWidget);
+      await tap(tester, loc.admin_setting_save);
+      expect(repository.calls, ['set badges_enabled 2']);
     });
 
     testWidgets('a number stays in its range', (tester) async {

@@ -49,10 +49,20 @@ class ServerSettingsTab extends ConsumerWidget {
                     subtitle: Text(setting.key),
                     value: setting.value == 1,
                     onChanged: (_) => _change(context, ref, setting),
+                  )
+                else if (setting.hasTesterMode)
+                  ListTile(
+                    title: Text(setting.description),
+                    subtitle: Text(setting.key),
+                    trailing: Text(
+                      _stateLabel(loc, setting.value),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    onTap: () => _change(context, ref, setting),
                   ),
               const Divider(),
               for (final setting in settings)
-                if (!setting.isSwitch)
+                if (!setting.isSwitch && !setting.hasTesterMode)
                   ListTile(
                     title: Text(setting.description),
                     subtitle: Text(setting.key),
@@ -79,6 +89,12 @@ class ServerSettingsTab extends ConsumerWidget {
   }
 }
 
+String _stateLabel(AppLocalizations loc, int value) => switch (value) {
+  0 => loc.admin_setting_off,
+  ServerSetting.testersOnly => loc.admin_setting_testers,
+  _ => loc.admin_setting_on,
+};
+
 class _SettingDialog extends ConsumerStatefulWidget {
   const _SettingDialog(this.setting);
 
@@ -97,10 +113,15 @@ class _SettingDialogState extends ConsumerState<_SettingDialog> {
     super.dispose();
   }
 
+  /// The chosen state of a switch with a tester mode.
+  late int _state = widget.setting.value;
+
   /// A switch is turned over, a number is typed in.
-  int? get _newValue => widget.setting.isSwitch
-      ? 1 - widget.setting.value
-      : int.tryParse(_value.text.trim());
+  int? get _newValue => switch (widget.setting) {
+    ServerSetting(isSwitch: true, :final value) => 1 - value,
+    ServerSetting(hasTesterMode: true) => _state,
+    _ => int.tryParse(_value.text.trim()),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -121,9 +142,28 @@ class _SettingDialogState extends ConsumerState<_SettingDialog> {
           .read(adminRepositoryProvider)!
           .changeSetting(setting.key, _newValue!),
       children: [
-        Text(loc.admin_setting_info),
+        Text(
+          setting.hasTesterMode && _state == ServerSetting.testersOnly
+              ? loc.admin_tester_info
+              : loc.admin_setting_info,
+        ),
         if (setting.key == 'feed_enabled') Text(loc.admin_setting_feed_info),
-        if (!setting.isSwitch)
+        if (setting.hasTesterMode)
+          RadioGroup<int>(
+            groupValue: _state,
+            onChanged: (value) => setState(() => _state = value!),
+            child: Column(
+              children: [
+                for (final value in const [0, ServerSetting.testersOnly, 1])
+                  RadioListTile(
+                    value: value,
+                    title: Text(_stateLabel(loc, value)),
+                    contentPadding: EdgeInsets.zero,
+                  ),
+              ],
+            ),
+          )
+        else if (!setting.isSwitch)
           TextField(
             controller: _value,
             autofocus: true,

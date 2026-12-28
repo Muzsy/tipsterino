@@ -3237,4 +3237,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get admin_setting_changes_none => 'There are no changes yet.';
+
+  @override
+  String get admin_role_tester => 'Tester';
+
+  @override
+  String get admin_make_tester => 'Make a tester';
+
+  @override
+  String get admin_remove_tester => 'No longer a tester';
+
+  @override
+  String get admin_tester_info => 'A tester also sees the features set to “Testers only”. The staff always sees them.';
+
+  @override
+  String get admin_setting_off => 'Off';
+
+  @override
+  String get admin_setting_testers => 'Testers only';
+
+  @override
+  String get admin_setting_on => 'On';
 }

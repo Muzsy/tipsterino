@@ -15,11 +15,20 @@ DECLARE
   v_has_email_confirmed boolean;
   v_has_confirmed boolean;
   v_confirmed_generated boolean := false;
-  v_expected_grant_day date := (now() AT TIME ZONE 'UTC')::date;
-  v_expected_next_eligible timestamptz := (date_trunc('day', now() AT TIME ZONE 'UTC') + interval '1 day') AT TIME ZONE 'UTC';
+  v_expected_grant_day date := (now() AT TIME ZONE 'Europe/Budapest')::date;
+  v_expected_next_eligible timestamptz := (date_trunc('day', now() AT TIME ZONE 'Europe/Budapest') + interval '1 day') AT TIME ZONE 'Europe/Budapest';
   v_observed_grant_day date;
 BEGIN
   PERFORM set_config('search_path', 'pg_catalog, public, auth', true);
+
+  -- Midnight in Hungary, in winter, in summer, and when the clocks change.
+  IF (SELECT array_agg(public.game_day(t) ORDER BY t) FROM unnest(ARRAY[
+        '2027-01-10 22:59Z', '2027-01-10 23:00Z', '2027-03-27 23:00Z', '2027-03-28 21:59Z',
+        '2027-03-28 22:00Z', '2027-07-10 21:59Z', '2027-07-10 22:00Z']::timestamptz[]) AS t)
+     IS DISTINCT FROM ARRAY['2027-01-10', '2027-01-11', '2027-03-28', '2027-03-28',
+                            '2027-03-29', '2027-07-10', '2027-07-11']::date[] THEN
+    RAISE EXCEPTION 'game_day() does not follow the Hungarian calendar';
+  END IF;
 
   v_result := public.grant_daily_bonus_if_eligible();
   IF COALESCE(v_result->>'granted', 'false')::boolean THEN

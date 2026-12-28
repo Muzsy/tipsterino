@@ -75,7 +75,7 @@ UserEvent _exampleEvent(String id) {
   final now = DateTime.now();
   return UserEvent(
     id: id,
-    type: 'message',
+    type: 'machine',
     code: '',
     amount: null,
     payload: null,

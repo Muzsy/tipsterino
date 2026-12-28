@@ -3,7 +3,7 @@
 Tartós jelek arról, mit ért el a játékos. Mindegyik egyszer szerezhető meg, egyszeri XP jár érte, és nem vész el. TippCoin nem jár érte.
 
 ## Be- és kikapcsolás
-`app_settings.badges_enabled`: 0 = ki (alapérték), 1 = be. A korábbi eredmények is számítanak, ezért bekapcsolás után a régi játékosok egyszerre több jelvényt is kaphatnak.
+`app_settings.badges_enabled`: 0 = ki (alapérték), 1 = be, 2 = csak a tesztelőknek. A korábbi eredmények is számítanak, ezért bekapcsolás után a régi játékosok egyszerre több jelvényt is kaphatnak.
 
 Bekapcsolás előtt az adatkezelési tájékoztatóba be kell kerülnie, hogy a megszerzett jelvényeket mások is látják a profilon.
 

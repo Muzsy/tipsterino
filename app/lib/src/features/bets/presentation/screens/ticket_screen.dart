@@ -132,7 +132,10 @@ class _TipTile extends ConsumerWidget {
       subtitle: Text(
         [
           '${tip.leagueName} · ${loc.dateTime(tip.kickoffAt)}',
-          loc.bet_pick_choice(loc.outcome(tip.outcome)),
+          loc.bet_pick_choice(switch (tip.outcome) {
+            final outcome? => loc.outcome(outcome),
+            null => loc.ticket_status_unknown,
+          }),
           if (homeGoals != null && awayGoals != null)
             loc.ticket_tip_result(homeGoals, awayGoals),
         ].join('\n'),

@@ -42,6 +42,16 @@ COMMIT="$(git rev-parse HEAD)"
 git fetch --quiet origin main
 git merge-base --is-ancestor "$COMMIT" origin/main || fail "$COMMIT is not on main"
 
+if [[ "$COPY" == eles ]]; then
+  # The live copy gets only what already runs on the test site.
+  tested="$(remote <<< "readlink '$BASE/teszt/www/current' || true")"
+  [[ "$tested" == *-"${COMMIT:0:7}" ]] ||
+    fail "the test site runs ${tested##*/}, not ${COMMIT:0:7}. Release it there first: $0 teszt"
+  # The rehearsal needs these; better to know before the build.
+  [[ -r "${TIPSTERINO_BACKUP_IDENTITY:-}" ]] || fail "set TIPSTERINO_BACKUP_IDENTITY to the age key file"
+  docker info >/dev/null 2>&1 || fail "Docker is not running on this machine"
+fi
+
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -59,37 +69,18 @@ umask 022
 if [[ "$COPY" == eles ]]; then
   echo "== Backup"
   remote <<< './backup.sh'
+  # A copy without any migration has nothing to lose yet.
+  has_migrations="$(remote <<< "docker compose exec -T db psql -U postgres -d postgres -qAt \
+    -c \"select to_regclass('supabase_migrations.schema_migrations') is not null\" </dev/null")"
+  if [[ "$has_migrations" == t ]]; then
+    echo "== Rehearsal on a copy of the backup"
+    ./scripts/vps_offsite.sh --rehearse
+  fi
 fi
 
 echo "== Database"
 rsync -rt --delete --chmod=D700,F600 supabase/migrations/ "$HOST:$DIR/migrations/"
-# The same table that "supabase db push" keeps. Every file is one transaction:
-# a faulty one leaves nothing behind and stops the release.
-remote <<'SH'
-sql() { docker compose exec -T db psql -U postgres -d postgres -v ON_ERROR_STOP=1 -qAt "$@"; }
-sql <<'SQL'
-set client_min_messages = warning;
-create schema if not exists supabase_migrations;
-create table if not exists supabase_migrations.schema_migrations
-  (version text primary key, statements text[], name text);
-SQL
-applied="$(sql -c 'select version from supabase_migrations.schema_migrations' </dev/null)"
-count=0
-for file in migrations/*.sql; do
-  name="$(basename "$file" .sql)"
-  version="${name%%_*}"
-  [[ "$version" =~ ^[0-9]+$ ]] || { echo "ERROR: bad file name $file" >&2; exit 1; }
-  grep -qx "$version" <<< "$applied" && continue
-  echo "$name"
-  {
-    cat "$file"
-    printf "\ninsert into supabase_migrations.schema_migrations (version, name) values ('%s', '%s');\n" \
-      "$version" "${name#*_}"
-  } | sql --single-transaction >/dev/null
-  count=$((count + 1))
-done
-echo "New migrations: $count"
-SH
+remote docker compose exec -T db psql -U postgres -d postgres < scripts/apply_migrations.sh
 
 echo "== Services"
 changed="$(

@@ -2,9 +2,17 @@
 # Copies the encrypted backups of the live copy to this machine and restores the
 # newest one into a throwaway database. Runs daily on the operator's machine,
 # which has the private key; the server cannot read its own backups.
+# With --rehearse it also applies the migrations of this checkout there, to see
+# them succeed on the real data before a release.
 # Setup: docs/setup/vps_supabase.md
 set -euo pipefail
 umask 077
+cd "$(dirname "$0")/.."
+
+case "${1:-}" in
+  "" | --rehearse) ;;
+  *) echo "Usage: $0 [--rehearse]" >&2; exit 2 ;;
+esac
 
 HOST="${TIPSTERINO_HOST:?Set TIPSTERINO_HOST to the SSH name of the server}"
 IDENTITY="${TIPSTERINO_BACKUP_IDENTITY:?Set TIPSTERINO_BACKUP_IDENTITY to the age key file}"
@@ -54,4 +62,7 @@ docker exec "$NAME" pg_restore -h 127.0.0.1 -U supabase_admin -d template1 --cre
 sql -d postgres -c "select format('Restored: %s users, %s migrations, %s tables',
   (select count(*) from auth.users), (select count(*) from supabase_migrations.schema_migrations),
   (select count(*) from pg_tables where schemaname = 'public'))" </dev/null
+if [[ "${1:-}" == --rehearse ]]; then
+  (cd supabase && ../scripts/apply_migrations.sh docker exec -i "$NAME" psql -h 127.0.0.1 -U postgres -d postgres)
+fi
 echo "[DONE] $(basename "$newest")"

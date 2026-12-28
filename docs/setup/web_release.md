@@ -15,7 +15,7 @@ A 3000-es port kell, mert a helyi Supabase csak erre a címre küld vissza a lev
 ./scripts/vps_release.sh teszt   # https://teszt.tipsterino.hu
 ./scripts/vps_release.sh eles    # https://tipsterino.hu
 ```
-A parancs az adatbázist és a függvényt is frissíti, részletek: `docs/setup/vps_supabase.md`. A szerver címét és az `ANON_KEY` értékét a szerverről olvassa ki. Az `eles` kiadáshoz ki kell tölteni a `site/operator.json` fájlt (`docs/setup/website.md`); a próbaoldalon a hiányzó adatok kiemelve látszanak.
+Az `eles` csak azt a változatot fogadja el, amely a próbaoldalon már fut. A parancs az adatbázist és a függvényt is frissíti, részletek: `docs/setup/vps_supabase.md`. A szerver címét és az `ANON_KEY` értékét a szerverről olvassa ki. Az `eles` kiadáshoz ki kell tölteni a `site/operator.json` fájlt (`docs/setup/website.md`); a próbaoldalon a hiányzó adatok kiemelve látszanak.
 
 A `www.tipsterino.hu` a `tipsterino.hu`-ra irányít át. Ugyanígy a `tipsterino.com` is, ha már meg van véve, de szándékosan csak ideiglenesen, mert később a külföldi oldal címe lesz (`docs/setup/launch.md`). A böngészők a következő megnyitáskor az új változatot töltik be. Akinél nyitva maradt a lap, az egy kis sávot kap a képernyő alján, és onnan egy koppintással újratöltheti.
 

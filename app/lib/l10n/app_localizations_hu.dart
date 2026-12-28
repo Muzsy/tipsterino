@@ -3172,4 +3172,25 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get admin_setting_changes_none => 'Még nem volt módosítás.';
+
+  @override
+  String get admin_role_tester => 'Tesztelő';
+
+  @override
+  String get admin_make_tester => 'Tesztelővé teszem';
+
+  @override
+  String get admin_remove_tester => 'Nem tesztelő többé';
+
+  @override
+  String get admin_tester_info => 'A tesztelő már a „Csak tesztelőknek” állású funkciókat is látja. A kezelők mindig látják ezeket.';
+
+  @override
+  String get admin_setting_off => 'Ki';
+
+  @override
+  String get admin_setting_testers => 'Csak tesztelőknek';
+
+  @override
+  String get admin_setting_on => 'Be';
 }

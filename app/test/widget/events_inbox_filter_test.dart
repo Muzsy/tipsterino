@@ -47,11 +47,11 @@ Widget _buildTestScreen(FakeUserEventsRepository repository) {
   );
 }
 
-UserEvent _messageEvent() {
+UserEvent _machineEvent() {
   final now = DateTime.now();
   return UserEvent(
-    id: 'message-1',
-    type: 'message',
+    id: 'machine-1',
+    type: 'machine',
     code: '',
     amount: null,
     payload: null,
@@ -79,7 +79,7 @@ void main() {
   testWidgets('filter bar toggles events', (tester) async {
     final repo = FakeUserEventsRepository([
       _signupBonusEvent(),
-      _messageEvent(),
+      _machineEvent(),
     ]);
 
     await tester.pumpWidget(_buildTestScreen(repo));
@@ -88,14 +88,14 @@ void main() {
     final loc = await AppLocalizations.delegate.load(const Locale('en'));
 
     expect(find.text(loc.eventSignupBonusTitle), findsOneWidget);
-    expect(find.text('message'), findsWidgets);
+    expect(find.text(loc.machine_title), findsWidgets);
 
     final creditsFilter = find.text(loc.eventsFilterCredits);
     await tester.tap(creditsFilter);
     await tester.pumpAndSettle();
 
     expect(find.text(loc.eventSignupBonusTitle), findsOneWidget);
-    expect(find.text('message'), findsNothing);
+    expect(find.text(loc.machine_title), findsNothing);
   });
 
   testWidgets('balance corrections show amount and reason under credits', (

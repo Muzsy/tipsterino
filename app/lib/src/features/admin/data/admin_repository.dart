@@ -40,6 +40,9 @@ abstract class AdminRepository {
 
   Future<void> setModerator(String userId, {required bool isModerator});
 
+  /// Testers see the features that are switched on only for them.
+  Future<void> setTester(String userId, {required bool isTester});
+
   /// Needs the [nickname] of the user again, because it cannot be undone.
   Future<StaffRefusal?> deleteUser(String userId, {required String nickname});
 
@@ -142,6 +145,13 @@ class SupabaseAdminRepository implements AdminRepository {
       _client.rpc<void>(
         'staff_set_moderator',
         params: {'p_user_id': userId, 'p_is_moderator': isModerator},
+      );
+
+  @override
+  Future<void> setTester(String userId, {required bool isTester}) =>
+      _client.rpc<void>(
+        'staff_set_tester',
+        params: {'p_user_id': userId, 'p_is_tester': isTester},
       );
 
   @override

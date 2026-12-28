@@ -58,6 +58,23 @@ class UserEvent {
   BadgeCode? get badge =>
       type == 'badge_earned' ? BadgeCode.tryParse(code) : null;
 
+  /// Whether this version of the app has a text for it. The server may already
+  /// send events of a newer version to a page that was left open; those are not
+  /// shown or counted, and wait unread for the reload.
+  bool get isKnown => switch (type) {
+    'tippcoin_credit' => const {
+      'signup_bonus',
+      'daily_bonus',
+      'adjustment',
+    }.contains(code),
+    'tippcoin_debit' => code == 'adjustment',
+    'ticket_settled' => const {'won', 'lost', 'refunded'}.contains(code),
+    'badge_earned' => badge != null,
+    'task_completed' => taskTitle('en') != null,
+    'challenge' || 'team' || 'machine' || 'tip_reactions' => true,
+    _ => false,
+  };
+
   factory UserEvent.fromMap(Map<String, dynamic> map) {
     final id = map['id'];
     if (id == null) {

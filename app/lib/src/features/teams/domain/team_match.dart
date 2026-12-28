@@ -138,11 +138,12 @@ class TeamFixture {
     tips: map['tips'] == null
         ? null
         : [
-            for (final tip in map['tips'] as List<dynamic>)
-              (
-                nickname: (tip as Map<String, dynamic>)['nickname'] as String?,
-                outcome: BetOutcome.values.byName(tip['outcome'] as String),
-              ),
+            for (final tip
+                in (map['tips'] as List<dynamic>).cast<Map<String, dynamic>>())
+              // One that only a newer version of the app knows is left out.
+              if (BetOutcome.values.asNameMap()[tip['outcome']]
+                  case final outcome?)
+                (nickname: tip['nickname'] as String?, outcome: outcome),
           ],
   );
 

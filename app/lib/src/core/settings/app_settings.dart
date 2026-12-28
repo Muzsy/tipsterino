@@ -25,7 +25,17 @@ class AppSettings {
   int? get dailyBonusAmount => _values['daily_bonus_amount'];
 }
 
-/// Null when Supabase is not configured.
+/// Changes only when another user signs in or out, not with every new token.
+final _signedInUserIdProvider = StreamProvider.autoDispose<String?>((ref) {
+  final auth = ref.watch(supabaseConfigProvider).client?.auth;
+  if (auth == null) return Stream.value(null);
+  return auth.onAuthStateChange
+      .map((change) => change.session?.user.id)
+      .distinct();
+});
+
+/// Null when Supabase is not configured. Depends on the user too, because a
+/// switch can be on for the testers only.
 final appSettingsProvider = FutureProvider.autoDispose<AppSettings?>((
   ref,
 ) async {
@@ -33,6 +43,11 @@ final appSettingsProvider = FutureProvider.autoDispose<AppSettings?>((
   if (client == null) {
     return null;
   }
+  ref.watch(
+    _signedInUserIdProvider.select(
+      (user) => user.hasValue ? user.value : client.auth.currentUser?.id,
+    ),
+  );
   final response = await client.rpc<Map<String, dynamic>>('get_app_settings');
   return AppSettings.fromJson(response);
 });

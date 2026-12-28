@@ -110,7 +110,7 @@ void main() {
     expect(repo.fetchOffsets, contains(0));
   });
 
-  testWidgets('Null code event renders fallback text without crash', (
+  testWidgets('an event of a newer version of the app is not shown', (
     tester,
   ) async {
     final repo = FakeUserEventsRepository({
@@ -124,13 +124,15 @@ void main() {
           createdAt: DateTime.now(),
           readAt: null,
         ),
+        ..._buildEvents(count: 1),
       ],
     });
     await tester.pumpWidget(_buildTestApp(repo));
     await _openEvents(tester);
 
-    expect(find.text('custom_event'), findsWidgets);
-    expect(repo.fetchOffsets, contains(0));
+    expect(find.textContaining('custom_event'), findsNothing);
+    final loc = await AppLocalizations.delegate.load(const Locale('en'));
+    expect(find.text(loc.eventSignupBonusTitle), findsOneWidget);
   });
 
   testWidgets(
