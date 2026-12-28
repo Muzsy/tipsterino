@@ -32,6 +32,10 @@ $$;
 CREATE FUNCTION pg_temp.write(p_from text, p_to text, p_content text) RETURNS void LANGUAGE sql AS $$
   INSERT INTO public.messages (sender_id, receiver_id, content) VALUES (pg_temp.uid(p_from), pg_temp.uid(p_to), p_content);
 $$;
+CREATE FUNCTION pg_temp.confirm(p_key text, p_endpoint text, p_locale text DEFAULT 'hu') RETURNS text LANGUAGE sql AS $$
+  SELECT pg_temp.run(p_key, format('public.confirm_push_subscription(%L, %L, %L, %L)',
+    p_endpoint, repeat('k', 87), repeat('a', 22), p_locale));
+$$;
 -- What would be sent now: "message a", with the number of browsers.
 CREATE FUNCTION pg_temp.claim() RETURNS text LANGUAGE plpgsql AS $$
 DECLARE v_answer text;
@@ -72,7 +76,8 @@ BEGIN
         WHERE pronamespace = 'public'::regnamespace AND proname LIKE '%push%' LOOP
       IF has_function_privilege(v_role, v_function, 'EXECUTE') <> (
            (v_role = 'authenticated' AND v_name IN (
-             'push_public_key', 'save_push_subscription', 'check_push_subscription', 'delete_push_subscription',
+             'push_public_key', 'save_push_subscription', 'confirm_push_subscription', 'check_push_subscription',
+             'delete_push_subscription',
              'get_push_preferences', 'set_push_preferences'))
            OR (v_role = 'service_role' AND v_name IN ('claim_pushes', 'delete_dead_push_subscriptions'))) THEN
         RAISE EXCEPTION 'wrong privilege of % on %', v_role, v_function;
@@ -134,6 +139,27 @@ BEGIN
   PERFORM pg_temp.expect('at most 10 browsers',
     (SELECT count(*)::text FROM public.push_subscriptions WHERE user_id = pg_temp.uid('d')), '10');
   PERFORM pg_temp.expect('the newest stays', pg_temp.run('d', format('public.check_push_subscription(%L, ''hu'')', v_apple || 12)), 'true');
+
+  DELETE FROM public.push_subscriptions WHERE user_id = pg_temp.uid('d');
+
+  -- A browser that is silent for long is forgotten once another one shows up.
+  PERFORM pg_temp.subscribe('d', v_apple || 'old');
+  PERFORM pg_temp.subscribe('d', v_apple || 'tablet');
+  PERFORM pg_temp.subscribe('d', v_apple || 'phone');
+  UPDATE public.push_subscriptions SET seen_on = current_date - 31 WHERE endpoint IN (v_apple || 'old', v_apple);
+  UPDATE public.push_subscriptions SET seen_on = current_date - 30 WHERE endpoint = v_apple || 'tablet';
+  PERFORM pg_temp.expect('still there', pg_temp.confirm('d', v_apple || 'phone'), 'true');
+  PERFORM pg_temp.expect('only the old one is forgotten', (SELECT string_agg(substr(endpoint, length(v_apple) + 1), ' ' ORDER BY endpoint)
+    FROM public.push_subscriptions WHERE user_id = pg_temp.uid('d')), 'phone tablet');
+  PERFORM pg_temp.expect('not those of others', (SELECT count(*)::text FROM public.push_subscriptions WHERE endpoint = v_apple), '1');
+  PERFORM pg_temp.expect('it comes back when it is opened', pg_temp.confirm('d', v_apple || 'old'), 'true');
+  PERFORM pg_temp.expect('all three', (SELECT count(*)::text FROM public.push_subscriptions WHERE user_id = pg_temp.uid('d')), '3');
+  -- The only browser stays, however long it is silent.
+  PERFORM pg_temp.expect('the only one', pg_temp.confirm('b', v_apple, 'en'), 'true');
+  PERFORM pg_temp.expect('its day and language', (SELECT locale || (seen_on = current_date)
+    FROM public.push_subscriptions WHERE endpoint = v_apple), 'entrue');
+  PERFORM pg_temp.expect('nobody takes it over so', pg_temp.confirm('c', v_apple), 'false');
+  PERFORM pg_temp.expect('nor with a bad address', pg_temp.confirm('d', 'https://example.com/x'), 'invalid_subscription');
 
   PERFORM public.delete_dead_push_subscriptions(ARRAY(
     SELECT endpoint FROM public.push_subscriptions WHERE user_id = pg_temp.uid('d') OR endpoint <> v_apple));

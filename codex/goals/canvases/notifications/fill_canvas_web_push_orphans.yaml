@@ -1,0 +1,22 @@
+steps:
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "canvases/notifications/web_push_orphans.md"
+      - "supabase/migrations/20261228234500_push_orphans.sql"
+      - "supabase/sql_checks/push_checks.sql"
+      - "app/lib/src/features/notifications/data/push_repository.dart"
+      - "app/lib/src/features/notifications/presentation/state/push_provider.dart"
+      - "app/lib/src/features/notifications/presentation/widgets/notice_host.dart"
+      - "app/test/widget/push_test.dart"
+      - "site/pages/adatkezeles.html"
+      - "docs/core_logic/push.md"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/notifications/web_push_orphans.md
+    outputs:
+      - "codex/codex_checklist/notifications/web_push_orphans.md"
+      - "codex/reports/notifications/web_push_orphans.md"
+      - "codex/reports/notifications/web_push_orphans.verify.log"

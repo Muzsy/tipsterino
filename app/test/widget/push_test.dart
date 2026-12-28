@@ -56,6 +56,7 @@ class _FakePushes implements PushRepository {
   /// Language by address.
   final saved = <String, String>{};
   var isFailing = false;
+  var isOfAnotherUser = false;
 
   @override
   Future<String?> fetchPublicKey() async => 'key';
@@ -70,8 +71,14 @@ class _FakePushes implements PushRepository {
   }
 
   @override
-  Future<bool> check(String endpoint, {required String locale}) async =>
-      saved.containsKey(endpoint);
+  Future<bool> confirm(
+    BrowserSubscription subscription, {
+    required String locale,
+  }) async {
+    if (isOfAnotherUser) return false;
+    saved[subscription.endpoint] = locale;
+    return true;
+  }
 
   @override
   Future<void> delete(String endpoint) async => saved.remove(endpoint);
@@ -226,16 +233,41 @@ void main() {
     tester,
   ) async {
     browser.subscription = testSubscription('key');
+    pushes.isOfAnotherUser = true;
     await openSettings(tester);
     expect(isOn(tester), isFalse);
     expect(browser.subscription, isNull);
 
+    pushes.isOfAnotherUser = false;
     browser.subscription = testSubscription('old key');
-    pushes.saved['address'] = 'en';
     container.invalidate(pushProvider);
     await tester.pumpAndSettle();
     expect(isOn(tester), isFalse);
     expect(browser.subscription, isNull);
+    expect(pushes.saved, isEmpty);
+  });
+
+  testWidgets('tells the server that it is there, whenever it is opened', (
+    tester,
+  ) async {
+    // The server has forgotten this browser.
+    browser.subscription = testSubscription('key');
+    await openSettings(tester);
+    expect(isOn(tester), isTrue);
+    expect(pushes.saved, {'address': 'en'});
+    expect(browser.questions, 0);
+
+    pushes.saved.clear();
+    for (final state in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    await tester.pumpAndSettle();
+    expect(pushes.saved, {'address': 'en'});
   });
 
   testWidgets('is hidden while switched off on the server', (tester) async {

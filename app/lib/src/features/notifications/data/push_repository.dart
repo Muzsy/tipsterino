@@ -12,9 +12,12 @@ abstract class PushRepository {
 
   Future<void> save(BrowserSubscription subscription, {required String locale});
 
-  /// Whether the server sends to this browser for the signed-in user. Also tells
-  /// the language of the texts.
-  Future<bool> check(String endpoint, {required String locale});
+  /// Tells the server that this browser is still in use, and the language of the
+  /// texts. False if the server sends to it for another user.
+  Future<bool> confirm(
+    BrowserSubscription subscription, {
+    required String locale,
+  });
 
   Future<void> delete(String endpoint);
 
@@ -39,20 +42,27 @@ class SupabasePushRepository implements PushRepository {
     required String locale,
   }) => _client.rpc<void>(
     'save_push_subscription',
-    params: {
-      'p_endpoint': subscription.endpoint,
-      'p_p256dh': subscription.p256dh,
-      'p_auth': subscription.auth,
-      'p_locale': locale,
-    },
+    params: _params(subscription, locale),
   );
 
+  static Map<String, String> _params(
+    BrowserSubscription subscription,
+    String locale,
+  ) => {
+    'p_endpoint': subscription.endpoint,
+    'p_p256dh': subscription.p256dh,
+    'p_auth': subscription.auth,
+    'p_locale': locale,
+  };
+
   @override
-  Future<bool> check(String endpoint, {required String locale}) =>
-      _client.rpc<bool>(
-        'check_push_subscription',
-        params: {'p_endpoint': endpoint, 'p_locale': locale},
-      );
+  Future<bool> confirm(
+    BrowserSubscription subscription, {
+    required String locale,
+  }) => _client.rpc<bool>(
+    'confirm_push_subscription',
+    params: _params(subscription, locale),
+  );
 
   @override
   Future<void> delete(String endpoint) => _client.rpc<void>(
