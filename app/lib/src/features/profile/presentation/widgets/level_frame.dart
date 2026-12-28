@@ -1,110 +1,218 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../domain/level_reward.dart';
-import '../state/level_rewards_provider.dart';
+import 'package:tipsterino/src/features/badges/presentation/widgets/badge_picture.dart';
+import 'package:tipsterino/src/shared/theme/frame_colors.dart';
 
-/// The frame that belongs to the level, around a round avatar. The avatar alone
-/// while the level is unknown or has none.
-class LevelFrame extends ConsumerWidget {
-  const LevelFrame({super.key, required this.level, required this.child});
+import '../../domain/level_look.dart';
 
-  final int? level;
-  final Widget child;
+/// A round picture of [radius] in the frame that the user wears, with the first
+/// pinned badge in the corner. The picture gets smaller, so the whole takes up as
+/// much room as without a frame.
+class FramedPicture extends StatelessWidget {
+  const FramedPicture({
+    super.key,
+    required this.radius,
+    required this.look,
+    required this.picture,
+  });
+
+  final double radius;
+  final LevelLook? look;
+
+  /// Builds the picture with the radius that is left for it.
+  final Widget Function(double radius) picture;
+
+  /// Below this only the ring can be made out.
+  static const _smallestWithDetails = 16.0;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final level = this.level;
-    final reward = level == null || !ref.watch(levelRewardsEnabledProvider)
+  Widget build(BuildContext context) {
+    final look = this.look;
+    final frame = look?.frame;
+    final badge = radius < _smallestWithDetails
         ? null
-        : LevelReward.at(level);
-    return reward == null ? child : RewardFrame(reward: reward, child: child);
+        : look?.badges.firstOrNull;
+    if (frame == null && badge == null) return picture(radius);
+    return SizedBox.square(
+      dimension: radius * 2,
+      child: Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.center,
+        children: [
+          if (frame == null)
+            picture(radius)
+          else ...[
+            picture(radius * 0.8),
+            Positioned.fill(
+              child: LevelRing(
+                frame: frame,
+                color: look?.color,
+                plate: look?.plate,
+              ),
+            ),
+          ],
+          if (badge != null)
+            Positioned(
+              left: -2,
+              bottom: -2,
+              child: Container(
+                padding: const EdgeInsets.all(1.5),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Theme.of(context).colorScheme.surface,
+                ),
+                child: BadgePicture(badge, radius: radius * 0.34),
+              ),
+            ),
+        ],
+      ),
+    );
   }
 }
 
-/// The frame of one reward: a thin ring, then a thick one, then a star more on
-/// it for each further reward.
-class RewardFrame extends StatelessWidget {
-  const RewardFrame({super.key, required this.reward, required this.child});
+/// The ring of a frame: a thin one, then a thick one, then a star more on it for
+/// each further frame. Past the last one the level is on it.
+class LevelRing extends StatelessWidget {
+  const LevelRing({super.key, required this.frame, this.color, this.plate});
 
-  final LevelReward reward;
-  final Widget child;
+  final LevelFrameKind frame;
+
+  /// Null for the colour of the page.
+  final FrameColor? color;
+  final int? plate;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return CustomPaint(
-      foregroundPainter: _FramePainter(
-        width: reward == LevelReward.substitute ? 2 : 4,
-        stars: math.max(0, reward.index - 1),
-        color: colors.primary,
-        background: colors.surface,
+    return ExcludeSemantics(
+      child: CustomPaint(
+        painter: _RingPainter(
+          isThin: frame == LevelFrameKind.substitute,
+          stars: math.max(0, frame.index - 1),
+          plate: plate,
+          colors: color?.colors ?? [colors.primary],
+          background: colors.surface,
+          plateStyle: TextStyle(
+            fontFamily: Theme.of(context).textTheme.labelSmall?.fontFamily,
+            fontWeight: FontWeight.bold,
+            color: colors.surface,
+          ),
+        ),
       ),
-      child: Padding(padding: const EdgeInsets.all(8), child: child),
     );
   }
 }
 
-class _FramePainter extends CustomPainter {
-  const _FramePainter({
-    required this.width,
+class _RingPainter extends CustomPainter {
+  const _RingPainter({
+    required this.isThin,
     required this.stars,
-    required this.color,
+    required this.plate,
+    required this.colors,
     required this.background,
+    required this.plateStyle,
   });
 
-  final double width;
+  final bool isThin;
   final int stars;
-  final Color color;
+  final int? plate;
+  final List<Color> colors;
   final Color background;
-
-  static const _starRadius = 7.0;
+  final TextStyle plateStyle;
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
-    final radius = size.shortestSide / 2 - 5;
-    canvas.drawCircle(
-      center,
-      radius,
-      Paint()
-        ..color = color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = width,
-    );
+    final outer = size.shortestSide / 2;
+    final width = outer * (isThin ? 0.05 : 0.1);
+    final radius = outer - width / 2;
+    final ring = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = width;
+    if (colors case [final color]) {
+      ring.color = color;
+    } else {
+      ring.shader = SweepGradient(
+        colors: colors,
+        // From the top, where the first and the last colour meet.
+        transform: const GradientRotation(-math.pi / 2),
+      ).createShader(Rect.fromCircle(center: center, radius: outer));
+    }
+    canvas.drawCircle(center, radius, ring);
+    if (outer < FramedPicture._smallestWithDetails) return;
+
+    final mark = Paint()..color = colors.first;
+    if (plate case final plate?) {
+      _paintPlate(canvas, center.translate(0, -radius), outer, plate, mark);
+      return;
+    }
+    final starRadius = outer * 0.17;
     // Side by side, centered at the top.
-    final step = 2.2 * _starRadius / radius;
+    final step = 2.2 * starRadius / radius;
     for (var i = 0; i < stars; i++) {
       final angle = -math.pi / 2 + (i - (stars - 1) / 2) * step;
-      final star = _star(center + Offset.fromDirection(angle, radius));
+      final star = _star(
+        center + Offset.fromDirection(angle, radius),
+        starRadius,
+      );
       canvas
-        ..drawPath(
-          star,
-          Paint()
-            ..color = background
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 3,
-        )
-        ..drawPath(star, Paint()..color = color);
+        ..drawPath(star, _outline(starRadius * 0.4))
+        ..drawPath(star, mark);
     }
   }
 
-  Path _star(Offset center) => Path()
+  Paint _outline(double width) => Paint()
+    ..color = background
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = width;
+
+  void _paintPlate(
+    Canvas canvas,
+    Offset center,
+    double outer,
+    int plate,
+    Paint mark,
+  ) {
+    final text = TextPainter(
+      text: TextSpan(
+        text: '$plate',
+        style: plateStyle.copyWith(fontSize: outer * 0.36, height: 1),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    final box = RRect.fromRectAndRadius(
+      Rect.fromCenter(
+        center: center,
+        width: text.width + outer * 0.26,
+        height: text.height + outer * 0.1,
+      ),
+      Radius.circular(outer * 0.2),
+    );
+    canvas
+      ..drawRRect(box, _outline(outer * 0.1))
+      ..drawRRect(box, mark);
+    text.paint(canvas, center - text.size.center(Offset.zero));
+    text.dispose();
+  }
+
+  Path _star(Offset center, double radius) => Path()
     ..addPolygon([
       for (var i = 0; i < 10; i++)
         center +
             Offset.fromDirection(
               -math.pi / 2 + i * math.pi / 5,
-              i.isEven ? _starRadius : _starRadius * 0.45,
+              i.isEven ? radius : radius * 0.45,
             ),
     ], true);
 
   @override
-  bool shouldRepaint(_FramePainter old) =>
-      old.width != width ||
+  bool shouldRepaint(_RingPainter old) =>
+      old.isThin != isThin ||
       old.stars != stars ||
-      old.color != color ||
-      old.background != background;
+      old.plate != plate ||
+      old.colors != colors ||
+      old.background != background ||
+      old.plateStyle != plateStyle;
 }

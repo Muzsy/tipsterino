@@ -7,6 +7,8 @@ Tartós jelek arról, mit ért el a játékos. Mindegyik egyszer szerezhető meg
 
 Bekapcsolás előtt az adatkezelési tájékoztatóba be kell kerülnie, hogy a megszerzett jelvényeket mások is látják a profilon.
 
+A megszerzett jelvényekből a szinttől függően egy-három kitűzhető az avatarra, lásd `xp_and_tasks.md`.
+
 ## A készlet: `badges`
 Az app a `code` alapján adja a nevet, a leírást és a képet, ezért új jelvényhez appkiadás kell; a régebbi app az ismeretlent nem mutatja. A `threshold`, az `xp` és az `is_enabled` kiadás nélkül módosítható, és a változás az `app_settings_log` táblába kerül. A leírás szövegében a 3-as odds és a négy gól rögzített: a `min_odds` és a `min_goals` módosításakor a szöveget is át kell írni.
 

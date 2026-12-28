@@ -25,7 +25,7 @@ Meccsenként egy kártya: a barátok tippjei a kezdéskor fordulnak fel, előtte
 | Függvény | Feladat |
 | --- | --- |
 | `get_match_feed(limit)` | a kártyák tömbje; kikapcsolt állapotban üres |
-| `react_to_tip(meccs, felhasználó, reakció)` | `clap`, `sweat`, `fire`, `shock`, vagy `null` a visszavonáshoz; `false`, ha nincs ilyen látható tipp |
+| `react_to_tip(meccs, felhasználó, reakció)` | `clap`, `sweat`, `fire`, `shock`, a szintekért kapott reakciók (`level_rewards`), vagy `null` a visszavonáshoz; `false`, ha nincs ilyen látható tipp |
 | `get_tips_shared()`, `set_tips_shared(be)` | a saját kapcsoló |
 
 A reakcióknál csak a darabszám látszik, a név nem. A tippelő naponta egy `tip_reactions` eseményt kap, amelynek az `amount` mezője az aznapi reakciók száma.

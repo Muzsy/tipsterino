@@ -5,16 +5,29 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/l10n/app_localizations_en.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
-import 'package:tipsterino/src/features/profile/domain/level_reward.dart';
+import 'package:tipsterino/src/features/badges/domain/badge.dart';
+import 'package:tipsterino/src/features/badges/presentation/widgets/badge_picture.dart';
+import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/profile/domain/level_look.dart';
+import 'package:tipsterino/src/features/profile/presentation/level_reward_labels.dart';
+import 'package:tipsterino/src/features/profile/presentation/state/level_looks_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/widgets/level_chip.dart';
 import 'package:tipsterino/src/features/profile/presentation/widgets/level_frame.dart';
+import 'package:tipsterino/src/features/profile/presentation/widgets/look_editor.dart';
+import 'package:tipsterino/src/shared/theme/frame_colors.dart';
+
+import '../support/fake_level_looks_repository.dart';
 
 void main() {
   final loc = AppLocalizationsEn();
+  late FakeLevelLooksRepository repository;
+
+  setUp(() => repository = FakeLevelLooksRepository());
 
   Future<void> pump(
-    WidgetTester tester, {
-    required int level,
+    WidgetTester tester,
+    Widget child, {
     int enabled = 1,
   }) async {
     await tester.pumpWidget(
@@ -23,56 +36,166 @@ void main() {
           appSettingsProvider.overrideWith(
             (_) async => AppSettings({'level_rewards_enabled': enabled}),
           ),
+          levelLooksRepositoryProvider.overrideWithValue(repository),
         ],
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(
-            body: Column(
-              children: [
-                LevelFrame(level: level, child: const Text('avatar')),
-                LevelChip(level),
-              ],
-            ),
-          ),
+          home: Scaffold(body: child),
         ),
       ),
     );
     await tester.pumpAndSettle();
   }
 
-  test('the reward of a level', () {
-    expect(LevelReward.at(2), isNull);
-    expect(LevelReward.at(3), LevelReward.substitute);
-    expect(LevelReward.at(14), LevelReward.captain);
-    expect(LevelReward.at(200), LevelReward.hallOfFame);
-    expect(LevelReward.after(1), LevelReward.substitute);
-    expect(LevelReward.after(10), LevelReward.playmaker);
-    expect(LevelReward.after(50), isNull);
+  Widget avatar(String id, {double radius = 20}) => ProfileAvatar(
+    profile: FriendProfile(id: id, nickname: id),
+    radius: radius,
+  );
+
+  group('LevelRewards', () {
+    const highest = FrameChoice.highest();
+    const LookChoice untouched = (
+      frame: highest,
+      title: highest,
+      color: null,
+      badges: [],
+    );
+
+    test('leaves out what this version does not know', () {
+      expect(testRewards().rewards, hasLength(7));
+    });
+
+    test('the next level can give more than one thing', () {
+      final next = testRewards().next;
+      expect(next.map(loc.levelReward), [
+        loc.level_reward_reaction(loc.feed_reaction_target),
+        loc.level_reward_reaction(loc.feed_reaction_goal),
+      ]);
+      expect(testRewards(level: 50).next, isEmpty);
+    });
+
+    test('the highest by itself, until something else is chosen', () {
+      final rewards = testRewards();
+      expect(rewards.wear(untouched).frame, LevelFrameKind.starter);
+      final look = rewards.wear((
+        frame: FrameChoice.of(LevelFrameKind.substitute),
+        title: const FrameChoice.none(),
+        color: FrameColor.blue,
+        badges: [BadgeCode.comeback, BadgeCode.firstHit],
+      ));
+      expect(look.frame, LevelFrameKind.substitute);
+      expect(look.title, isNull);
+      expect(look.badges, [BadgeCode.comeback]);
+    });
+
+    test('goes on past the last frame', () {
+      expect(testRewards(level: 50).wear(untouched).plate, isNull);
+      final look = testRewards(level: 73).wear(untouched);
+      expect(look.plate, 73);
+      expect(loc.lookTitle(look), '${loc.level_title_hall_of_fame} 3');
+    });
   });
 
-  testWidgets('title and frame, and a tap shows the other titles', (
+  testWidgets('one call for the avatars of a screen, with their frames', (
     tester,
   ) async {
-    await pump(tester, level: 12);
-    expect(find.byType(RewardFrame), findsOneWidget);
-    await tester.tap(
-      find.text('${loc.tasks_level(12)} · ${loc.level_title_captain}'),
+    repository.looks = {
+      'a': const LevelLook(
+        frame: LevelFrameKind.captain,
+        color: FrameColor.rainbow,
+        badges: [BadgeCode.firstHit],
+      ),
+      'c': const LevelLook(frame: LevelFrameKind.hallOfFame, plate: 123),
+    };
+    await pump(
+      tester,
+      Column(
+        children: [
+          avatar('a'),
+          avatar('b'),
+          avatar('c', radius: 40),
+          avatar('a', radius: 12),
+        ],
+      ),
     );
-    await tester.pumpAndSettle();
-    expect(find.text(loc.level_title_club_legend), findsOneWidget);
-    expect(find.byIcon(Icons.check_circle_outline), findsNWidgets(3));
-  });
-
-  testWidgets('nothing on the first levels', (tester) async {
-    await pump(tester, level: 2);
-    expect(find.byType(RewardFrame), findsNothing);
-    expect(find.text(loc.tasks_level(2)), findsOneWidget);
+    expect(repository.requests, [
+      ['a', 'b', 'c'],
+    ]);
+    expect(find.byType(LevelRing), findsNWidgets(3));
+    // Not on the smallest one.
+    expect(find.byType(BadgePicture), findsOneWidget);
+    // Takes up as much room as without a frame.
+    expect(tester.getSize(find.byType(ProfileAvatar).first).width, 40);
   });
 
   testWidgets('nothing while switched off', (tester) async {
-    await pump(tester, level: 12, enabled: 0);
-    expect(find.byType(RewardFrame), findsNothing);
-    expect(find.text(loc.tasks_level(12)), findsOneWidget);
+    await pump(
+      tester,
+      Column(
+        children: [
+          avatar('a'),
+          const LevelChip(6, userId: 'a'),
+        ],
+      ),
+      enabled: 0,
+    );
+    expect(repository.requests, isEmpty);
+    expect(find.byType(ActionChip), findsNothing);
+    expect(find.text(loc.tasks_level(6)), findsOneWidget);
+  });
+
+  testWidgets('the title is with the level, a tap shows what levels give', (
+    tester,
+  ) async {
+    repository.looks = {
+      'a': const LevelLook(
+        title: LevelFrameKind.starter,
+        badges: [BadgeCode.comeback],
+      ),
+    };
+    await pump(tester, const LevelChip(6, userId: 'a'));
+    expect(find.byTooltip(loc.badge_comeback), findsOneWidget);
+    await tester.tap(
+      find.text('${loc.tasks_level(6)} · ${loc.level_title_starter}'),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(loc.level_reward_color('blue')), findsOneWidget);
+    expect(find.byIcon(Icons.check_circle_outline), findsNWidgets(4));
+  });
+
+  testWidgets('choosing what to wear', (tester) async {
+    tester.view.physicalSize = const Size(1200, 3600);
+    addTearDown(tester.view.reset);
+    await pump(
+      tester,
+      Builder(
+        builder: (context) => TextButton(
+          onPressed: () => showLookEditor(
+            context,
+            profile: const FriendProfile(id: 'a', nickname: 'a'),
+            rewards: repository.rewards!,
+          ),
+          child: const Text('open'),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'blue'));
+    // The title, below the same names of the frames.
+    await tester.tap(find.widgetWithText(ChoiceChip, loc.look_none).last);
+    await tester.tap(find.widgetWithText(FilterChip, loc.badge_first_hit));
+    // There is only one place.
+    await tester.tap(find.widgetWithText(FilterChip, loc.badge_comeback));
+    await tester.tap(find.text(loc.look_save));
+    await tester.pumpAndSettle();
+
+    final choice = repository.saved.single;
+    expect(choice.frame, const FrameChoice.highest());
+    expect(choice.title, const FrameChoice.none());
+    expect(choice.color, FrameColor.blue);
+    expect(choice.badges, [BadgeCode.comeback]);
+    expect(find.text(loc.look_save), findsNothing);
   });
 }

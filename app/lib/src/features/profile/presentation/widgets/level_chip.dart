@@ -2,34 +2,53 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/badges/presentation/widgets/badge_picture.dart';
+import 'package:tipsterino/src/features/badges/presentation/widgets/badges_card.dart';
 
-import '../../domain/level_reward.dart';
 import '../level_reward_labels.dart';
-import '../state/level_rewards_provider.dart';
+import '../state/level_looks_providers.dart';
 import 'level_rewards_sheet.dart';
 
-/// The level of a user, below the name, with the title that belongs to it. A tap
-/// shows the other titles.
+/// The level of a user with the title that they wear, and their pinned badges. A
+/// tap shows what the levels give.
 class LevelChip extends ConsumerWidget {
-  const LevelChip(this.level, {super.key});
+  const LevelChip(this.level, {super.key, required this.userId});
 
   final int level;
+  final String userId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     const icon = Icon(Icons.star, size: 18);
     final label = loc.tasks_level(level);
-    if (!ref.watch(levelRewardsEnabledProvider)) {
-      return Chip(avatar: icon, label: Text(label));
-    }
-    final reward = LevelReward.at(level);
-    return ActionChip(
-      avatar: icon,
-      label: Text(
-        reward == null ? label : '$label · ${levelRewardTitle(loc, reward)}',
-      ),
-      onPressed: () => showLevelRewards(context, level: level),
+    final rewards = ref.watch(levelRewardsProvider).valueOrNull;
+    if (rewards == null) return Chip(avatar: icon, label: Text(label));
+    final look = ref.watch(lookProvider(userId)).valueOrNull;
+    final title = loc.lookTitle(look);
+    final badges = look?.badges ?? const [];
+    return Column(
+      spacing: 8,
+      children: [
+        ActionChip(
+          avatar: icon,
+          label: Text(title == null ? label : '$label · $title'),
+          onPressed: () =>
+              showLevelRewards(context, rewards: rewards, level: level),
+        ),
+        if (badges.isNotEmpty)
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 8,
+            children: [
+              for (final badge in badges)
+                Tooltip(
+                  message: loc.badgeName(badge),
+                  child: BadgePicture(badge, radius: 16),
+                ),
+            ],
+          ),
+      ],
     );
   }
 }

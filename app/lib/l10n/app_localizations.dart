@@ -2588,6 +2588,180 @@ abstract class AppLocalizations {
   /// **'Hall of Famer'**
   String get level_title_hall_of_fame;
 
+  /// No description provided for @level_title_stage.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} {stage}'**
+  String level_title_stage(String title, int stage);
+
+  /// No description provided for @level_reward_frame.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame and title: {title}'**
+  String level_reward_frame(String title);
+
+  /// No description provided for @level_reward_color.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame color: {color}'**
+  String level_reward_color(String color);
+
+  /// No description provided for @level_reward_reaction.
+  ///
+  /// In en, this message translates to:
+  /// **'New reaction: {name}'**
+  String level_reward_reaction(String name);
+
+  /// No description provided for @level_reward_pin.
+  ///
+  /// In en, this message translates to:
+  /// **'One more badge to pin'**
+  String get level_reward_pin;
+
+  /// No description provided for @level_color.
+  ///
+  /// In en, this message translates to:
+  /// **'{color, select, blue{blue} orange{orange} purple{purple} red{red} teal{teal} pink{pink} silver{silver} lime{lime} gold{gold} rainbow{rainbow} other{other}}'**
+  String level_color(String color);
+
+  /// No description provided for @level_rewards_endless.
+  ///
+  /// In en, this message translates to:
+  /// **'The levels never end. Your level goes on the last frame, and your title gets a new number every ten levels.'**
+  String get level_rewards_endless;
+
+  /// No description provided for @look_change.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame, title and badge'**
+  String get look_change;
+
+  /// No description provided for @look_frame.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame'**
+  String get look_frame;
+
+  /// No description provided for @look_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get look_title;
+
+  /// No description provided for @look_color.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame color'**
+  String get look_color;
+
+  /// No description provided for @look_highest.
+  ///
+  /// In en, this message translates to:
+  /// **'Always the highest'**
+  String get look_highest;
+
+  /// No description provided for @look_none.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get look_none;
+
+  /// No description provided for @look_color_page.
+  ///
+  /// In en, this message translates to:
+  /// **'color of the page'**
+  String get look_color_page;
+
+  /// No description provided for @look_badges.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Pinned badge} other{Pinned badges (up to {count})}}'**
+  String look_badges(int count);
+
+  /// No description provided for @look_badges_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no badge yet. Once you earn one, you can pin it here.'**
+  String get look_badges_empty;
+
+  /// No description provided for @look_save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get look_save;
+
+  /// No description provided for @event_level_up_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up'**
+  String get event_level_up_title;
+
+  /// No description provided for @event_level_up_body.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached level {level}. Your reward is on your profile.'**
+  String event_level_up_body(int level);
+
+  /// No description provided for @feed_reaction_target.
+  ///
+  /// In en, this message translates to:
+  /// **'Bullseye'**
+  String get feed_reaction_target;
+
+  /// No description provided for @feed_reaction_goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get feed_reaction_goal;
+
+  /// No description provided for @feed_reaction_gloves.
+  ///
+  /// In en, this message translates to:
+  /// **'Great save'**
+  String get feed_reaction_gloves;
+
+  /// No description provided for @feed_reaction_party.
+  ///
+  /// In en, this message translates to:
+  /// **'Celebration'**
+  String get feed_reaction_party;
+
+  /// No description provided for @feed_reaction_crown.
+  ///
+  /// In en, this message translates to:
+  /// **'King'**
+  String get feed_reaction_crown;
+
+  /// No description provided for @feed_reaction_rocket.
+  ///
+  /// In en, this message translates to:
+  /// **'Flying high'**
+  String get feed_reaction_rocket;
+
+  /// No description provided for @feed_reaction_hundred.
+  ///
+  /// In en, this message translates to:
+  /// **'Hundred'**
+  String get feed_reaction_hundred;
+
+  /// No description provided for @feed_reaction_goat.
+  ///
+  /// In en, this message translates to:
+  /// **'Greatest of all time'**
+  String get feed_reaction_goat;
+
+  /// No description provided for @feed_reaction_trophy.
+  ///
+  /// In en, this message translates to:
+  /// **'Deserves a trophy'**
+  String get feed_reaction_trophy;
+
+  /// No description provided for @feed_reaction_unicorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Rare as a unicorn'**
+  String get feed_reaction_unicorn;
+
   /// No description provided for @level_rewards_title.
   ///
   /// In en, this message translates to:
@@ -2597,7 +2771,7 @@ abstract class AppLocalizations {
   /// No description provided for @level_rewards_info.
   ///
   /// In en, this message translates to:
-  /// **'These levels bring a new title and profile frame. Your profile always shows the highest one.'**
+  /// **'You can wear on your profile what you have reached. Others see it too, for example on the leaderboard.'**
   String get level_rewards_info;
 
   /// No description provided for @level_rewards_reached.
@@ -2609,7 +2783,7 @@ abstract class AppLocalizations {
   /// No description provided for @level_rewards_next.
   ///
   /// In en, this message translates to:
-  /// **'Next title at level {level}: {title}'**
+  /// **'Next reward (level {level}): {title}'**
   String level_rewards_next(int level, String title);
 
   /// No description provided for @tasks_xp.

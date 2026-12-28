@@ -1,14 +1,38 @@
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/match_feed/presentation/widgets/reaction_icon.dart';
+import 'package:tipsterino/src/shared/theme/frame_colors.dart';
 
-import '../domain/level_reward.dart';
+import '../domain/level_look.dart';
 
-String levelRewardTitle(AppLocalizations loc, LevelReward reward) =>
-    switch (reward) {
-      LevelReward.substitute => loc.level_title_substitute,
-      LevelReward.starter => loc.level_title_starter,
-      LevelReward.captain => loc.level_title_captain,
-      LevelReward.playmaker => loc.level_title_playmaker,
-      LevelReward.international => loc.level_title_international,
-      LevelReward.clubLegend => loc.level_title_club_legend,
-      LevelReward.hallOfFame => loc.level_title_hall_of_fame,
-    };
+extension LevelRewardLabels on AppLocalizations {
+  String frameTitle(LevelFrameKind frame) => switch (frame) {
+    LevelFrameKind.substitute => level_title_substitute,
+    LevelFrameKind.starter => level_title_starter,
+    LevelFrameKind.captain => level_title_captain,
+    LevelFrameKind.playmaker => level_title_playmaker,
+    LevelFrameKind.international => level_title_international,
+    LevelFrameKind.clubLegend => level_title_club_legend,
+    LevelFrameKind.hallOfFame => level_title_hall_of_fame,
+  };
+
+  /// The title that a user wears, numbered from the second stage.
+  String? lookTitle(LevelLook? look) => switch (look) {
+    LevelLook(:final title?, :final stage?) when stage > 1 => level_title_stage(
+      frameTitle(title),
+      stage,
+    ),
+    LevelLook(:final title?) => frameTitle(title),
+    _ => null,
+  };
+
+  String frameColor(FrameColor color) => level_color(color.name);
+
+  String levelReward(LevelReward reward) => switch (reward) {
+    FrameReward(:final frame) => level_reward_frame(frameTitle(frame)),
+    ColorReward(:final color) => level_reward_color(frameColor(color)),
+    ReactionReward(:final reaction) => level_reward_reaction(
+      ReactionIcon.label(this, reaction),
+    ),
+    PinReward() => level_reward_pin,
+  };
+}

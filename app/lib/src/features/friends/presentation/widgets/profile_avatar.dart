@@ -5,14 +5,28 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/period_results_providers.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/place_mark.dart';
+import 'package:tipsterino/src/features/profile/domain/level_look.dart';
+import 'package:tipsterino/src/features/profile/presentation/state/level_looks_providers.dart';
+import 'package:tipsterino/src/features/profile/presentation/widgets/level_frame.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 
 import '../../domain/friend_profile.dart';
 
 /// Round avatar of a user, drawn by the current look. Without a drawing it shows
-/// the initials of the nickname. The first three of the last month have a mark.
+/// the initials of the nickname. Around it is the frame that the user wears, and the
+/// first three of the last month have a mark.
 class ProfileAvatar extends ConsumerWidget {
-  const ProfileAvatar({super.key, required this.profile, this.radius = 20});
+  const ProfileAvatar({super.key, required this.profile, this.radius = 20})
+    : look = null,
+      _isPreview = false;
+
+  /// With this look, and without anything else of the user. For choosing.
+  const ProfileAvatar.wearing({
+    super.key,
+    required this.profile,
+    required this.look,
+    this.radius = 20,
+  }) : _isPreview = true;
 
   /// Values of `avatar_key` that every look has a drawing for.
   static const drawnKeys = ['fox', 'bear', 'owl', 'frog', 'bunny', 'cat'];
@@ -37,15 +51,21 @@ class ProfileAvatar extends ConsumerWidget {
 
   final FriendProfile profile;
   final double radius;
+  final LevelLook? look;
+  final bool _isPreview;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (_isPreview) return _framed(context, look);
     final place = ref.watch(
       monthWinnersProvider.select(
         (winners) => winners.valueOrNull?[profile.id],
       ),
     );
-    final picture = _picture(context);
+    final picture = _framed(
+      context,
+      ref.watch(lookProvider(profile.id)).valueOrNull,
+    );
     if (place == null) return picture;
     return Stack(
       clipBehavior: Clip.none,
@@ -64,7 +84,13 @@ class ProfileAvatar extends ConsumerWidget {
     );
   }
 
-  Widget _picture(BuildContext context) {
+  Widget _framed(BuildContext context, LevelLook? look) => FramedPicture(
+    radius: radius,
+    look: look,
+    picture: (radius) => _picture(context, radius),
+  );
+
+  Widget _picture(BuildContext context, double radius) {
     final skin = AppSkin.of(context);
     final key = shownKey(profile.avatarKey);
     return CircleAvatar(
