@@ -2325,6 +2325,69 @@ class AppLocalizationsEn extends AppLocalizations {
       'You have blocked the notifications of this page in your browser. Allow them there, then reload the page.';
 
   @override
+  String get settings_push_tickets => 'When a ticket of mine is settled';
+
+  @override
+  String get settings_push_tickets_info => 'Without any amount in it.';
+
+  @override
+  String get settings_push_reminders => 'Reminder to tip';
+
+  @override
+  String get settings_push_reminders_info =>
+      'When a weekly round or the question of the day closes soon and you have not tipped. At most one a day.';
+
+  @override
+  String get admin_tab_visits => 'Statistics';
+
+  @override
+  String get admin_visits_off =>
+      'Visits are not collected now, so returning players cannot be shown.';
+
+  @override
+  String admin_visits_active(int count) {
+    return 'Players here in the last 7 days: $count';
+  }
+
+  @override
+  String get admin_visits_games => 'Players of the last 7 days by game';
+
+  @override
+  String admin_visits_game(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'ticket': 'Ticket',
+      'challenge': 'Challenge',
+      'daily_question': 'Question of the day',
+      'machine': 'Beat the machine',
+      'team_match': 'Team match',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get admin_visits_returns => 'Returning players';
+
+  @override
+  String get admin_visits_returns_info =>
+      'By the week of registration: on the next day, on days 7–13 and on days 28–34. A dash means that those days are not over yet.';
+
+  @override
+  String get admin_visits_week => 'Week';
+
+  @override
+  String get admin_visits_registered => 'Registered';
+
+  @override
+  String get admin_visits_next_day => 'Next day';
+
+  @override
+  String get admin_visits_week_after => 'A week later';
+
+  @override
+  String get admin_visits_month => 'A month later';
+
+  @override
   String get settings_tips_shared => 'Friends see my tips';
 
   @override

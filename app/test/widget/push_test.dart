@@ -75,6 +75,18 @@ class _FakePushes implements PushRepository {
 
   @override
   Future<void> delete(String endpoint) async => saved.remove(endpoint);
+
+  PushPreferences preferences = (tickets: false, reminders: false);
+
+  @override
+  Future<PushPreferences?> fetchPreferences() async => preferences;
+
+  @override
+  Future<void> setPreferences({bool? tickets, bool? reminders}) async =>
+      preferences = (
+        tickets: tickets ?? preferences.tickets,
+        reminders: reminders ?? preferences.reminders,
+      );
 }
 
 BrowserSubscription testSubscription(String publicKey) => BrowserSubscription(
@@ -100,6 +112,7 @@ void main() {
   Future<void> openSettings(
     WidgetTester tester, {
     int isEnabled = 1,
+    int isGameEnabled = 1,
     bool inMobileBrowser = false,
   }) async {
     container = ProviderContainer(
@@ -121,7 +134,10 @@ void main() {
           const SupabaseConfiguration(isConfigured: true),
         ),
         appSettingsProvider.overrideWith(
-          (_) async => AppSettings({'push_enabled': isEnabled}),
+          (_) async => AppSettings({
+            'push_enabled': isEnabled,
+            'game_push_enabled': isGameEnabled,
+          }),
         ),
         profileRepositoryProvider.overrideWithValue(
           FakeProfileRepository(testProfile()),
@@ -248,5 +264,30 @@ void main() {
       container.read(goRouterProvider).state.uri.path,
       '/settings/blocked-users',
     );
+  });
+
+  testWidgets('asks for each kind about the own game, once it is on', (
+    tester,
+  ) async {
+    final reminders = find.widgetWithText(
+      SwitchListTile,
+      loc.settings_push_reminders,
+    );
+    await openSettings(tester);
+    expect(reminders, findsNothing);
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(reminders).value, isFalse);
+    await tester.tap(reminders);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(reminders).value, isTrue);
+    expect(pushes.preferences, (tickets: false, reminders: true));
+  });
+
+  testWidgets('nothing about the own game while that is off', (tester) async {
+    await openSettings(tester, isGameEnabled: 0);
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(find.text(loc.settings_push_tickets), findsNothing);
   });
 }

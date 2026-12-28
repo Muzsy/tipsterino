@@ -121,3 +121,15 @@ class PushNotifier extends AsyncNotifier<PushStatus> {
     }
   }
 }
+
+/// Null while the feature is off, or this browser gets no notifications.
+final pushPreferencesProvider = FutureProvider.autoDispose<PushPreferences?>((
+  ref,
+) async {
+  final isOn = ref.watch(
+    pushProvider.select((status) => status.valueOrNull == PushStatus.on),
+  );
+  final settings = await ref.watch(appSettingsProvider.future);
+  if (!isOn || settings?['game_push_enabled'] != 1) return null;
+  return ref.watch(pushRepositoryProvider)?.fetchPreferences();
+});

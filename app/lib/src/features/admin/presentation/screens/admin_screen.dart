@@ -8,6 +8,7 @@ import '../widgets/reports_tab.dart';
 import '../widgets/server_settings_tab.dart';
 import '../widgets/staff_gate.dart';
 import '../widgets/users_tab.dart';
+import '../widgets/visit_stats_tab.dart';
 
 /// Reports, users, decisions, and for admins the settings of the server.
 class AdminScreen extends StatelessWidget {
@@ -33,7 +34,7 @@ class _AdminTabs extends StatelessWidget {
     final loc = AppLocalizations.of(context)!;
     final isAdmin = status.isAdmin;
     return DefaultTabController(
-      length: isAdmin ? 4 : 3,
+      length: isAdmin ? 5 : 3,
       child: Scaffold(
         appBar: AppBar(
           title: Text(loc.admin_title),
@@ -44,7 +45,10 @@ class _AdminTabs extends StatelessWidget {
               _CountTab(loc.admin_tab_reports, status.openReports),
               Tab(text: loc.admin_tab_users),
               _CountTab(loc.admin_tab_decisions, status.unsentEmails),
-              if (isAdmin) Tab(text: loc.admin_tab_settings),
+              if (isAdmin) ...[
+                Tab(text: loc.admin_tab_settings),
+                Tab(text: loc.admin_tab_visits),
+              ],
             ],
           ),
         ),
@@ -53,7 +57,7 @@ class _AdminTabs extends StatelessWidget {
             ReportsTab(isAdmin: isAdmin),
             UsersTab(isAdmin: isAdmin),
             const DecisionsTab(),
-            if (isAdmin) const ServerSettingsTab(),
+            if (isAdmin) ...const [ServerSettingsTab(), VisitStatsTab()],
           ],
         ),
       ),

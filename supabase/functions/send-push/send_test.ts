@@ -46,6 +46,11 @@ Deno.test("tells what happened in the language of the browser", () => {
   );
   const team = push({ kind: "team_message", team_name: "Sasok" });
   assertEquals(notificationOf(team, "hu").body, "Zsófi írt a csapatnak: Sasok");
+  const ticket = push({ kind: "ticket", nickname: null });
+  assertEquals(notificationOf(ticket, "hu").path, "/bets");
+  const reminder = push({ kind: "reminder", code: "machine", nickname: null });
+  assertEquals(notificationOf(reminder, "en").title, "You can still tip");
+  assertEquals(notificationOf(reminder, "en").path, "/machine");
 });
 
 Deno.test("sends to every browser and forgets the dead ones", async () => {

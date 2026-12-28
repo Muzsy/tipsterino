@@ -435,4 +435,16 @@ void main() {
     await open(tester, '/admin/users/u1', size: const Size(320, 568));
     expect(find.text('player'), findsWidgets);
   });
+
+  testWidgets('an admin sees how many players come back', (tester) async {
+    await open(tester, '/admin');
+    await tester.tap(find.text(loc.admin_tab_visits));
+    await tester.pumpAndSettle();
+    expect(find.text(loc.admin_visits_active(9)), findsOneWidget);
+    expect(find.text(loc.admin_visits_game('ticket')), findsOneWidget);
+    expect(find.text(loc.admin_visits_game('x')), findsOneWidget);
+    expect(find.text('25%'), findsOneWidget);
+    // Too early to tell.
+    expect(find.text('–'), findsNWidgets(2));
+  });
 }

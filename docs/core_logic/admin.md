@@ -1,6 +1,6 @@
 # Kezelőfelület
 
-Az `/admin` oldalon, a Beállításokból nyílik, és csak a kezelőknek látszik. Négy fül: Jelentések, Felhasználók, Intézkedések, Beállítások.
+Az `/admin` oldalon, a Beállításokból nyílik, és csak a kezelőknek látszik. Öt fül: Jelentések, Felhasználók, Intézkedések, és csak az adminnak Beállítások és Kimutatás.
 
 ## Szerepek
 | | Moderátor | Admin |
@@ -34,6 +34,13 @@ Ezt az állást a `daily_question_enabled`, `badges_enabled`, `machine_enabled`,
 Tesztelői állásban is igaz:
 - A tesztelő jelvénye és XP-je megmarad, és mások is látják, például a ranglistán.
 - A mindenkinek közös feladatok között nincs olyan, amelyhez a funkció kell.
+
+## Kimutatás
+Hányan jöttek vissza a regisztráció után másnap, a 7–13. és a 28–34. napon, és az elmúlt 7 napban hányan játszottak az egyes játékokkal (`staff_visit_stats()`).
+
+- Kapcsoló: `visit_stats_enabled`, alapból 0. **Bekapcsolni csak az adatkezelési tájékoztató új szövegével együtt szabad.** A játékok száma kikapcsolva is látszik, a visszatérés nem.
+- Csak annyit tárolunk, hogy a játékos melyik napon nyitotta meg az oldalt (`visit_days`), 100 napig. Az admin játékosonként nem látja.
+- Aki a gyűjtés kezdete előtt regisztrált, a visszatérésbe nem számít bele. A törölt fiókok kimaradnak, ezért a valódi arány kicsit rosszabb lehet.
 
 ## Szabályok
 - A jogosultságot minden `staff_…` függvény elején a `require_staff()` ellenőrzi. A `staff` és a `staff_decisions` táblát a kliens nem éri el. Új kezelői függvénynél is ez legyen az első sor.

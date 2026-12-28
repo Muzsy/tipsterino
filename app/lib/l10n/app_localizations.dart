@@ -3908,6 +3908,102 @@ abstract class AppLocalizations {
   /// **'You have blocked the notifications of this page in your browser. Allow them there, then reload the page.'**
   String get settings_push_blocked;
 
+  /// No description provided for @settings_push_tickets.
+  ///
+  /// In en, this message translates to:
+  /// **'When a ticket of mine is settled'**
+  String get settings_push_tickets;
+
+  /// No description provided for @settings_push_tickets_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Without any amount in it.'**
+  String get settings_push_tickets_info;
+
+  /// No description provided for @settings_push_reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder to tip'**
+  String get settings_push_reminders;
+
+  /// No description provided for @settings_push_reminders_info.
+  ///
+  /// In en, this message translates to:
+  /// **'When a weekly round or the question of the day closes soon and you have not tipped. At most one a day.'**
+  String get settings_push_reminders_info;
+
+  /// No description provided for @admin_tab_visits.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get admin_tab_visits;
+
+  /// No description provided for @admin_visits_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits are not collected now, so returning players cannot be shown.'**
+  String get admin_visits_off;
+
+  /// No description provided for @admin_visits_active.
+  ///
+  /// In en, this message translates to:
+  /// **'Players here in the last 7 days: {count}'**
+  String admin_visits_active(int count);
+
+  /// No description provided for @admin_visits_games.
+  ///
+  /// In en, this message translates to:
+  /// **'Players of the last 7 days by game'**
+  String get admin_visits_games;
+
+  /// No description provided for @admin_visits_game.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, ticket{Ticket} challenge{Challenge} daily_question{Question of the day} machine{Beat the machine} team_match{Team match} other{Other}}'**
+  String admin_visits_game(String code);
+
+  /// No description provided for @admin_visits_returns.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning players'**
+  String get admin_visits_returns;
+
+  /// No description provided for @admin_visits_returns_info.
+  ///
+  /// In en, this message translates to:
+  /// **'By the week of registration: on the next day, on days 7–13 and on days 28–34. A dash means that those days are not over yet.'**
+  String get admin_visits_returns_info;
+
+  /// No description provided for @admin_visits_week.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get admin_visits_week;
+
+  /// No description provided for @admin_visits_registered.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered'**
+  String get admin_visits_registered;
+
+  /// No description provided for @admin_visits_next_day.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get admin_visits_next_day;
+
+  /// No description provided for @admin_visits_week_after.
+  ///
+  /// In en, this message translates to:
+  /// **'A week later'**
+  String get admin_visits_week_after;
+
+  /// No description provided for @admin_visits_month.
+  ///
+  /// In en, this message translates to:
+  /// **'A month later'**
+  String get admin_visits_month;
+
   /// No description provided for @settings_tips_shared.
   ///
   /// In en, this message translates to:

@@ -2285,6 +2285,69 @@ class AppLocalizationsHu extends AppLocalizations {
       'A böngésződben letiltottad az oldal értesítéseit. Engedélyezd őket ott, majd töltsd újra az oldalt.';
 
   @override
+  String get settings_push_tickets => 'Ha lezárul egy szelvényem';
+
+  @override
+  String get settings_push_tickets_info => 'Összeget nem írunk bele.';
+
+  @override
+  String get settings_push_reminders => 'Emlékeztető a tippelésre';
+
+  @override
+  String get settings_push_reminders_info =>
+      'Ha hamarosan lezárul egy heti forduló vagy a napi kérdés, és még nem tippeltél. Naponta legfeljebb egy.';
+
+  @override
+  String get admin_tab_visits => 'Kimutatás';
+
+  @override
+  String get admin_visits_off =>
+      'A látogatások gyűjtése ki van kapcsolva, ezért a visszatérés nem látszik.';
+
+  @override
+  String admin_visits_active(int count) {
+    return 'Az elmúlt 7 napban itt járt játékosok: $count';
+  }
+
+  @override
+  String get admin_visits_games => 'Hányan játszottak az elmúlt 7 napban';
+
+  @override
+  String admin_visits_game(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'ticket': 'Szelvény',
+      'challenge': 'Kihívás',
+      'daily_question': 'Napi kérdés',
+      'machine': 'Győzd le a gépet',
+      'team_match': 'Csapatmeccs',
+      'other': 'Más',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get admin_visits_returns => 'Hányan jöttek vissza';
+
+  @override
+  String get admin_visits_returns_info =>
+      'A regisztráció hete szerint: másnap, a 7–13. napon és a 28–34. napon. Amíg ezek a napok nem teltek el, vonal áll itt.';
+
+  @override
+  String get admin_visits_week => 'Hét';
+
+  @override
+  String get admin_visits_registered => 'Regisztrált';
+
+  @override
+  String get admin_visits_next_day => 'Másnap';
+
+  @override
+  String get admin_visits_week_after => 'Egy hét múlva';
+
+  @override
+  String get admin_visits_month => 'Egy hónap múlva';
+
+  @override
   String get settings_tips_shared => 'A barátaim látják a tippjeimet';
 
   @override

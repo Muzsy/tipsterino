@@ -72,7 +72,8 @@ BEGIN
         WHERE pronamespace = 'public'::regnamespace AND proname LIKE '%push%' LOOP
       IF has_function_privilege(v_role, v_function, 'EXECUTE') <> (
            (v_role = 'authenticated' AND v_name IN (
-             'push_public_key', 'save_push_subscription', 'check_push_subscription', 'delete_push_subscription'))
+             'push_public_key', 'save_push_subscription', 'check_push_subscription', 'delete_push_subscription',
+             'get_push_preferences', 'set_push_preferences'))
            OR (v_role = 'service_role' AND v_name IN ('claim_pushes', 'delete_dead_push_subscriptions'))) THEN
         RAISE EXCEPTION 'wrong privilege of % on %', v_role, v_function;
       END IF;
@@ -210,6 +211,56 @@ BEGIN
   UPDATE public.push_queue SET created_at = now() - interval '2 hours';
   PERFORM public.retry_push();
   PERFORM pg_temp.expect('too old', (SELECT count(*)::text FROM public.push_queue), '0');
+END $$;
+
+-- ---------------------------------------------------------------------------
+-- About the own game
+-- ---------------------------------------------------------------------------
+DO $$
+DECLARE
+  v_noon timestamptz := (SELECT starts_at + interval '12 hours' FROM public.period_bounds('day', now()));
+BEGIN
+  UPDATE public.app_settings SET value = 0 WHERE key = 'game_push_enabled';
+  PERFORM pg_temp.expect('choices while off', pg_temp.run('b', 'public.get_push_preferences()'), NULL);
+  UPDATE public.app_settings SET value = 1 WHERE key IN ('game_push_enabled', 'daily_question_enabled');
+  UPDATE public.app_settings SET value = 0 WHERE key IN ('machine_enabled', 'teams_enabled');
+  PERFORM pg_temp.expect('nothing is on at first',
+    pg_temp.run('b', 'public.get_push_preferences()'), '{"tickets": false, "reminders": false}');
+
+  INSERT INTO public.user_events (user_id, type, code, amount) VALUES (pg_temp.uid('b'), 'ticket_settled', 'won', 10);
+  PERFORM pg_temp.expect('not asked for', pg_temp.claim(), NULL);
+  UPDATE public.user_events SET read_at = now() WHERE user_id = pg_temp.uid('b');
+  PERFORM pg_temp.run('b', 'public.set_push_preferences(p_tickets => true)');
+  PERFORM pg_temp.run('b', 'public.set_push_preferences(p_reminders => true)');
+  PERFORM pg_temp.expect('both', pg_temp.run('b', 'public.get_push_preferences()'), '{"tickets": true, "reminders": true}');
+  INSERT INTO public.user_events (user_id, type, code, amount) VALUES
+    (pg_temp.uid('b'), 'ticket_settled', 'won', 10), (pg_temp.uid('b'), 'ticket_settled', 'lost', 0),
+    (pg_temp.uid('c'), 'ticket_settled', 'won', 10);
+  PERFORM pg_temp.expect('one for tickets settled together', pg_temp.claim(), 'ticket 1');
+
+  -- The question of the day.
+  DELETE FROM public.daily_questions WHERE status = 'open' OR day = public.game_day(now());
+  INSERT INTO public.leagues (id, name, sort_order) VALUES (-99, 'Push league', 99);
+  INSERT INTO public.fixtures (id, league_id, season, kickoff_at, status, home_team, away_team)
+  VALUES (-99, -99, 2026, now() + interval '2 hours', 'NS', 'A', 'B');
+  INSERT INTO public.daily_questions (day, fixture_id, kind, closes_at)
+  VALUES (public.game_day(now()), -99, 'both_score', now() + interval '2 hours');
+  PERFORM pg_temp.expect('due', public.due_reminder(pg_temp.uid('b')), 'daily_question');
+  PERFORM pg_temp.expect('not long before', public.due_reminder(pg_temp.uid('b'), now() - interval '2 hours'), NULL);
+  UPDATE public.daily_questions SET closes_at = v_noon + interval '1 hour' WHERE status = 'open';
+  PERFORM public.queue_reminders(v_noon - interval '4 hours');
+  PERFORM public.queue_reminders(v_noon + interval '10 hours');
+  PERFORM pg_temp.expect('not at night', (SELECT count(*)::text FROM public.push_queue), '0');
+  PERFORM public.queue_reminders(v_noon);
+  PERFORM public.queue_reminders(v_noon + interval '10 minutes');
+  PERFORM pg_temp.expect('one a day, only for who asked', (SELECT string_agg(kind || user_id, ',') FROM public.push_queue),
+    'reminder' || pg_temp.uid('b'));
+  UPDATE public.daily_questions SET closes_at = now() + interval '1 hour' WHERE status = 'open';
+  PERFORM pg_temp.expect('reminder', pg_temp.claim(), 'reminder daily_question 1');
+  INSERT INTO public.push_queue (user_id, kind, ref_id) VALUES (pg_temp.uid('b'), 'reminder', pg_temp.uid('b'));
+  INSERT INTO public.daily_question_answers (question_id, user_id, answer)
+  SELECT id, pg_temp.uid('b'), 'yes' FROM public.daily_questions WHERE status = 'open';
+  PERFORM pg_temp.expect('answered meanwhile', pg_temp.claim(), NULL);
 END $$;
 
 ROLLBACK;
