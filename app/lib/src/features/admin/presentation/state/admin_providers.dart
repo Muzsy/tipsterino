@@ -9,6 +9,7 @@ import '../../domain/server_setting.dart';
 import '../../domain/staff_decision.dart';
 import '../../domain/staff_status.dart';
 import '../../domain/staff_user.dart';
+import '../../domain/visit_stats.dart';
 
 /// Null when Supabase is not configured or nobody is signed in.
 final adminRepositoryProvider = Provider<AdminRepository?>((ref) {
@@ -65,6 +66,10 @@ final serverSettingsProvider = FutureProvider.autoDispose<List<ServerSetting>>(
 
 final settingChangesProvider = FutureProvider.autoDispose<List<SettingChange>>(
   (ref) => ref.watch(adminRepositoryProvider)!.fetchSettingChanges(),
+);
+
+final visitStatsProvider = FutureProvider.autoDispose<VisitStats>(
+  (ref) => ref.watch(adminRepositoryProvider)!.fetchVisitStats(),
 );
 
 /// After a decision: it shows on every list.

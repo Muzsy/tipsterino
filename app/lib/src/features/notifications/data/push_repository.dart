@@ -2,6 +2,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:tipsterino/src/core/browser/push_browser.dart';
 
+/// Which notifications about the own game the user asked for.
+typedef PushPreferences = ({bool tickets, bool reminders});
+
 /// The browsers of the signed-in user that get notifications.
 abstract class PushRepository {
   /// Null while the feature is off on the server.
@@ -14,6 +17,12 @@ abstract class PushRepository {
   Future<bool> check(String endpoint, {required String locale});
 
   Future<void> delete(String endpoint);
+
+  /// Null while the feature is off on the server.
+  Future<PushPreferences?> fetchPreferences();
+
+  /// Null leaves a choice as it is.
+  Future<void> setPreferences({bool? tickets, bool? reminders});
 }
 
 class SupabasePushRepository implements PushRepository {
@@ -50,4 +59,23 @@ class SupabasePushRepository implements PushRepository {
     'delete_push_subscription',
     params: {'p_endpoint': endpoint},
   );
+
+  @override
+  Future<PushPreferences?> fetchPreferences() async {
+    final map = await _client.rpc<Map<String, dynamic>?>(
+      'get_push_preferences',
+    );
+    if (map == null) return null;
+    return (
+      tickets: map['tickets'] as bool,
+      reminders: map['reminders'] as bool,
+    );
+  }
+
+  @override
+  Future<void> setPreferences({bool? tickets, bool? reminders}) =>
+      _client.rpc<void>(
+        'set_push_preferences',
+        params: {'p_tickets': tickets, 'p_reminders': reminders},
+      );
 }

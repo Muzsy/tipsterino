@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/core/settings/visit_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
 import 'package:tipsterino/src/features/chat/providers/chat_providers.dart';
@@ -57,7 +58,8 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
         ..invalidate(incomingFriendRequestsProvider)
         ..invalidate(unreadEventsProvider)
         ..invalidate(unreadTeamMessagesProvider)
-        ..invalidate(teamInvitationsProvider),
+        ..invalidate(teamInvitationsProvider)
+        ..invalidate(visitProvider),
     );
     // Taps on the notifications of the browser.
     _openedPaths = ref.read(pushBrowserProvider).openedPaths.listen((path) {
@@ -220,6 +222,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
     _listen(unreadTeamMessagesProvider, _onTeamMessages);
     _listen(teamInvitationsProvider, _onTeamInvitations);
     ref.listen(pushProvider, (_, _) {});
+    ref.listen(visitProvider, (_, _) {});
 
     final notice = _notice;
     return Stack(

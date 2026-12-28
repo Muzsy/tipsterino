@@ -5,6 +5,7 @@ import '../domain/server_setting.dart';
 import '../domain/staff_decision.dart';
 import '../domain/staff_status.dart';
 import '../domain/staff_user.dart';
+import '../domain/visit_stats.dart';
 
 /// The admin page. The server checks the role of the caller in every call.
 /// Changes answer null when done, or why they were refused.
@@ -51,6 +52,8 @@ abstract class AdminRepository {
   Future<StaffRefusal?> changeSetting(String key, int value);
 
   Future<List<SettingChange>> fetchSettingChanges();
+
+  Future<VisitStats> fetchVisitStats();
 }
 
 class SupabaseAdminRepository implements AdminRepository {
@@ -172,4 +175,9 @@ class SupabaseAdminRepository implements AdminRepository {
   @override
   Future<List<SettingChange>> fetchSettingChanges() =>
       _list('staff_list_setting_changes', SettingChange.fromMap);
+
+  @override
+  Future<VisitStats> fetchVisitStats() async => VisitStats.fromMap(
+    await _client.rpc<Map<String, dynamic>>('staff_visit_stats'),
+  );
 }

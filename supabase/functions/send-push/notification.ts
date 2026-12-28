@@ -9,7 +9,9 @@ export type Kind =
   | "friend_request"
   | "challenge"
   | "team_invitation"
-  | "team_message";
+  | "team_message"
+  | "ticket"
+  | "reminder";
 
 /** One row of public.claim_pushes(). */
 export interface Push {
@@ -40,6 +42,8 @@ interface Texts {
   team_invitation: (push: Push) => string;
   team_message: (push: Push) => string;
   challenge: Record<string, (push: Push) => string>;
+  ticket: (push: Push) => string;
+  reminder: (push: Push) => string;
 }
 
 const hu: Texts = {
@@ -49,6 +53,8 @@ const hu: Texts = {
     challenge: "Kihívás",
     team_invitation: "Csapatmeghívás",
     team_message: "Csapatchat",
+    ticket: "Szelvény",
+    reminder: "Még tippelhetsz",
   },
   message: ({ nickname }) => `${nickname} üzenetet küldött.`,
   friend_request: ({ nickname }) => `${nickname} barátnak jelölt.`,
@@ -56,6 +62,13 @@ const hu: Texts = {
     `${nickname} meghívott a csapatába: ${team_name}`,
   team_message: ({ nickname, team_name }) =>
     `${nickname} írt a csapatnak: ${team_name}`,
+  ticket: () => "Lezárult egy szelvényed. Nézd meg az eredményt!",
+  reminder: ({ code }) =>
+    code === "team_match"
+      ? "Hamarosan lezárul a csapatmeccs, és még nem tippeltél."
+      : code === "machine"
+      ? "Hamarosan lezárul a gép elleni forduló, és még nem tippeltél."
+      : "Ma még nem válaszoltál a napi kérdésre.",
   challenge: {
     invited: () => "Egy barátod kihívott.",
     accepted: () => "Elfogadták a kihívásodat.",
@@ -75,6 +88,8 @@ const en: Texts = {
     challenge: "Challenge",
     team_invitation: "Team invitation",
     team_message: "Team chat",
+    ticket: "Ticket",
+    reminder: "You can still tip",
   },
   message: ({ nickname }) => `${nickname} sent you a message.`,
   friend_request: ({ nickname }) => `${nickname} sent you a friend request.`,
@@ -82,6 +97,13 @@ const en: Texts = {
     `${nickname} invited you to their team: ${team_name}`,
   team_message: ({ nickname, team_name }) =>
     `${nickname} wrote to the team: ${team_name}`,
+  ticket: () => "One of your tickets is settled. See the result!",
+  reminder: ({ code }) =>
+    code === "team_match"
+      ? "The team match closes soon and you have not tipped yet."
+      : code === "machine"
+      ? "The round against the machine closes soon and you have not tipped yet."
+      : "You have not answered the question of the day yet.",
   challenge: {
     invited: () => "A friend challenged you.",
     accepted: () => "Your challenge was accepted.",
@@ -109,6 +131,14 @@ function pathOf(push: Push): string {
       return "/team";
     case "team_message":
       return "/team/chat";
+    case "ticket":
+      return "/bets";
+    case "reminder":
+      return push.code === "team_match"
+        ? "/team"
+        : push.code === "machine"
+        ? "/machine"
+        : "/home";
   }
 }
 

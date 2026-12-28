@@ -83,8 +83,12 @@ void main() {
               children: const [
                 PeriodResultsBlock(),
                 MedalsCard(),
-                ProfileAvatar(profile: FriendProfile(id: 'f', nickname: 'f')),
-                ProfileAvatar(profile: FriendProfile(id: 'g', nickname: 'g')),
+                ProfileAvatar(
+                  profile: FriendProfile(id: 'f', nickname: 'f'),
+                ),
+                ProfileAvatar(
+                  profile: FriendProfile(id: 'g', nickname: 'g'),
+                ),
               ],
             ),
           ),

@@ -17,6 +17,7 @@ import 'package:tipsterino/src/features/safety/presentation/safety_actions.dart'
 import '../../domain/user_profile.dart';
 import '../state/profile_providers.dart';
 import '../widgets/level_chip.dart';
+import '../widgets/level_frame.dart';
 import '../widgets/stats_card.dart';
 
 /// The profile of another user.
@@ -151,7 +152,13 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                 Column(
                   spacing: 8,
                   children: [
-                    ProfileAvatar(profile: profile.profile, radius: 40),
+                    LevelFrame(
+                      level: profile.level,
+                      child: ProfileAvatar(
+                        profile: profile.profile,
+                        radius: 40,
+                      ),
+                    ),
                     Text(
                       profile.profile.nickname,
                       style: Theme.of(context).textTheme.headlineSmall,

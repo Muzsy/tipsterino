@@ -88,6 +88,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
           if (ref.watch(isInMobileBrowserProvider)) const InstallTile(),
           if (canUseAccount) const _PushSwitch(),
+          if (canUseAccount) const _GamePushSwitches(),
           const Divider(),
           if (isSignedIn)
             if (ref.watch(staffStatusProvider).valueOrNull case StaffStatus(
@@ -275,6 +276,44 @@ class _PushSwitch extends ConsumerWidget {
       info: isBlocked ? loc.settings_push_blocked : loc.settings_push_info,
       value: isBlocked ? null : status == PushStatus.on,
       save: (isOn) => isOn ? notifier.turnOn() : notifier.turnOff(),
+    );
+  }
+}
+
+/// Which notifications about the own game to get, once they are on here.
+class _GamePushSwitches extends ConsumerWidget {
+  const _GamePushSwitches();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
+    final preferences = ref.watch(pushPreferencesProvider).valueOrNull;
+    if (preferences == null) return const SizedBox.shrink();
+    Future<void> save({bool? tickets, bool? reminders}) async {
+      await ref
+          .read(pushRepositoryProvider)!
+          .setPreferences(tickets: tickets, reminders: reminders);
+      if (!context.mounted) return;
+      final _ = await ref.refresh(pushPreferencesProvider.future);
+    }
+
+    return Column(
+      children: [
+        _SavedSwitch(
+          icon: Icons.receipt_long_outlined,
+          title: loc.settings_push_tickets,
+          info: loc.settings_push_tickets_info,
+          value: preferences.tickets,
+          save: (isOn) => save(tickets: isOn),
+        ),
+        _SavedSwitch(
+          icon: Icons.alarm,
+          title: loc.settings_push_reminders,
+          info: loc.settings_push_reminders_info,
+          value: preferences.reminders,
+          save: (isOn) => save(reminders: isOn),
+        ),
+      ],
     );
   }
 }

@@ -4,6 +4,7 @@ import 'package:tipsterino/src/features/admin/domain/server_setting.dart';
 import 'package:tipsterino/src/features/admin/domain/staff_decision.dart';
 import 'package:tipsterino/src/features/admin/domain/staff_status.dart';
 import 'package:tipsterino/src/features/admin/domain/staff_user.dart';
+import 'package:tipsterino/src/features/admin/domain/visit_stats.dart';
 
 class FakeAdminRepository implements AdminRepository {
   StaffStatus status = const StaffStatus(isStaff: true, isAdmin: true);
@@ -96,4 +97,20 @@ class FakeAdminRepository implements AdminRepository {
 
   @override
   Future<List<SettingChange>> fetchSettingChanges() async => changes;
+
+  @override
+  Future<VisitStats> fetchVisitStats() async => VisitStats.fromMap({
+    'active': 9,
+    'weeks': [
+      {
+        'week': '2026-12-21',
+        'registered': 5,
+        'day': {'players': 4, 'returned': 1},
+      },
+    ],
+    'games': [
+      {'code': 'ticket', 'players': 8},
+      {'code': 'from_a_newer_server', 'players': 3},
+    ],
+  });
 }

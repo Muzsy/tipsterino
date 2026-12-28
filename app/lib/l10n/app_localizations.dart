@@ -62,7 +62,8 @@ import 'app_localizations_hu.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,17 +84,18 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('hu')
+    Locale('hu'),
   ];
 
   /// No description provided for @appTitle.
@@ -2543,6 +2546,72 @@ abstract class AppLocalizations {
   /// **'Level {level}'**
   String tasks_level(int level);
 
+  /// No description provided for @level_title_substitute.
+  ///
+  /// In en, this message translates to:
+  /// **'Substitute'**
+  String get level_title_substitute;
+
+  /// No description provided for @level_title_starter.
+  ///
+  /// In en, this message translates to:
+  /// **'Starter'**
+  String get level_title_starter;
+
+  /// No description provided for @level_title_captain.
+  ///
+  /// In en, this message translates to:
+  /// **'Captain'**
+  String get level_title_captain;
+
+  /// No description provided for @level_title_playmaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Playmaker'**
+  String get level_title_playmaker;
+
+  /// No description provided for @level_title_international.
+  ///
+  /// In en, this message translates to:
+  /// **'International'**
+  String get level_title_international;
+
+  /// No description provided for @level_title_club_legend.
+  ///
+  /// In en, this message translates to:
+  /// **'Club legend'**
+  String get level_title_club_legend;
+
+  /// No description provided for @level_title_hall_of_fame.
+  ///
+  /// In en, this message translates to:
+  /// **'Hall of Famer'**
+  String get level_title_hall_of_fame;
+
+  /// No description provided for @level_rewards_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Level rewards'**
+  String get level_rewards_title;
+
+  /// No description provided for @level_rewards_info.
+  ///
+  /// In en, this message translates to:
+  /// **'These levels bring a new title and profile frame. Your profile always shows the highest one.'**
+  String get level_rewards_info;
+
+  /// No description provided for @level_rewards_reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached'**
+  String get level_rewards_reached;
+
+  /// No description provided for @level_rewards_next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next title at level {level}: {title}'**
+  String level_rewards_next(int level, String title);
+
   /// No description provided for @tasks_xp.
   ///
   /// In en, this message translates to:
@@ -3838,6 +3907,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have blocked the notifications of this page in your browser. Allow them there, then reload the page.'**
   String get settings_push_blocked;
+
+  /// No description provided for @settings_push_tickets.
+  ///
+  /// In en, this message translates to:
+  /// **'When a ticket of mine is settled'**
+  String get settings_push_tickets;
+
+  /// No description provided for @settings_push_tickets_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Without any amount in it.'**
+  String get settings_push_tickets_info;
+
+  /// No description provided for @settings_push_reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder to tip'**
+  String get settings_push_reminders;
+
+  /// No description provided for @settings_push_reminders_info.
+  ///
+  /// In en, this message translates to:
+  /// **'When a weekly round or the question of the day closes soon and you have not tipped. At most one a day.'**
+  String get settings_push_reminders_info;
+
+  /// No description provided for @admin_tab_visits.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get admin_tab_visits;
+
+  /// No description provided for @admin_visits_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits are not collected now, so returning players cannot be shown.'**
+  String get admin_visits_off;
+
+  /// No description provided for @admin_visits_active.
+  ///
+  /// In en, this message translates to:
+  /// **'Players here in the last 7 days: {count}'**
+  String admin_visits_active(int count);
+
+  /// No description provided for @admin_visits_games.
+  ///
+  /// In en, this message translates to:
+  /// **'Players of the last 7 days by game'**
+  String get admin_visits_games;
+
+  /// No description provided for @admin_visits_game.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, ticket{Ticket} challenge{Challenge} daily_question{Question of the day} machine{Beat the machine} team_match{Team match} other{Other}}'**
+  String admin_visits_game(String code);
+
+  /// No description provided for @admin_visits_returns.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning players'**
+  String get admin_visits_returns;
+
+  /// No description provided for @admin_visits_returns_info.
+  ///
+  /// In en, this message translates to:
+  /// **'By the week of registration: on the next day, on days 7–13 and on days 28–34. A dash means that those days are not over yet.'**
+  String get admin_visits_returns_info;
+
+  /// No description provided for @admin_visits_week.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get admin_visits_week;
+
+  /// No description provided for @admin_visits_registered.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered'**
+  String get admin_visits_registered;
+
+  /// No description provided for @admin_visits_next_day.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get admin_visits_next_day;
+
+  /// No description provided for @admin_visits_week_after.
+  ///
+  /// In en, this message translates to:
+  /// **'A week later'**
+  String get admin_visits_week_after;
+
+  /// No description provided for @admin_visits_month.
+  ///
+  /// In en, this message translates to:
+  /// **'A month later'**
+  String get admin_visits_month;
 
   /// No description provided for @settings_tips_shared.
   ///
@@ -5652,7 +5817,8 @@ abstract class AppLocalizations {
   String get event_medal_title;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -5661,25 +5827,26 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AppLocalizationsEn();
-    case 'hu': return AppLocalizationsHu();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'hu':
+      return AppLocalizationsHu();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }
