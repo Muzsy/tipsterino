@@ -8,6 +8,7 @@ import 'router/app_router.dart';
 import '../core/settings/display_settings.dart';
 import '../features/bets/bets.dart';
 import '../features/notifications/notifications.dart';
+import '../features/settings/presentation/state/account_display_provider.dart';
 import '../shared/theme/app_theme.dart';
 
 final appLocaleProvider = Provider<Locale?>(
@@ -23,6 +24,7 @@ class TipsterinoApp extends ConsumerWidget {
     // Kept alive from the start, so that signing out deletes the saved slip even
     // if no screen has used it.
     ref.listen(betSlipProvider, (_, _) {});
+    ref.listen(accountDisplayProvider, (_, _) {});
     final display = ref.watch(displaySettingsProvider);
     return MaterialApp.router(
       title: 'Tipsterino',

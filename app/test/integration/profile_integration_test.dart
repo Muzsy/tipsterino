@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tipsterino/src/features/events/data/user_events_repository.dart';
 import 'package:tipsterino/src/features/profile/data/profile_repository.dart';
 import 'package:tipsterino/src/features/profile/domain/user_profile.dart';
+import 'package:tipsterino/src/features/settings/data/account_display_repository.dart';
 
 import '../support/live_supabase.dart';
 
@@ -59,5 +60,17 @@ void main() {
       id: (await events.fetchPage(offset: 0, limit: 1)).single.id,
     );
     expect(await counts.moveNext() ? counts.current : null, 0);
+  });
+
+  test('the look and the language are kept on the account', () async {
+    final runId = DateTime.now().millisecondsSinceEpoch.toRadixString(36);
+    final me = await LiveUser.register('disp_$runId');
+    addTearDown(me.client.dispose);
+    final repository = SupabaseAccountDisplayRepository(me.client, me.id);
+
+    expect(await repository.fetch(), (look: null, locale: null));
+    await repository.save(look: 'stands');
+    await repository.save(locale: 'system');
+    expect(await repository.fetch(), (look: 'stands', locale: 'system'));
   });
 }

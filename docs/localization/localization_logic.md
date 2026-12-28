@@ -211,7 +211,7 @@ Ajánlott formátum (táblázat):
 
 ### Nyelvváltás
 
-* Ha a projekt támogat nyelvválasztót: a kiválasztott locale legyen tartós (pl. local storage), és az app újraindítás után is maradjon.
+* Ha a projekt támogat nyelvválasztót: a kiválasztott locale legyen tartós, és az app újraindítás után is maradjon. Az appban a nyelv a fiókhoz tartozik, lásd `docs/core_logic/display_settings.md`.
 * Ha még nincs nyelvváltás: a bevezetést külön canvas+yaml feladatban kell elvégezni.
 
 ---
