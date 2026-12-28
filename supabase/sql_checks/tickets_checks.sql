@@ -277,7 +277,7 @@ BEGIN
     v_answer := pg_temp.submit(v_case.stake, VARIADIC v_case.tips);
     IF (v_answer ->> 'min')::integer IS DISTINCT FROM v_case.min
        OR (v_answer #>> '{ticket,potential_payout}')::integer IS DISTINCT FROM v_case.payout
-       OR v_answer ->> 'status' <> CASE WHEN v_case.min IS NULL THEN 'accepted' ELSE 'rejected' END THEN
+       OR v_answer ->> 'status' <> (CASE WHEN v_case.min IS NULL THEN 'accepted' ELSE 'rejected' END) THEN
       RAISE EXCEPTION 'low odds, stake %: %', v_case.stake, v_answer;
     END IF;
   END LOOP;
