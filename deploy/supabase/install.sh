@@ -125,12 +125,12 @@ else
   : > site-access.caddy
 fi
 
-cp "$HERE/docker-compose.tipsterino.yml" "$HERE/tipsterino.Caddyfile" "$HERE/backup.sh" "$HERE/site-access.sh" .
+cp "$HERE/docker-compose.tipsterino.yml" "$HERE/tipsterino.Caddyfile" "$HERE/backup.sh" "$HERE/site-access.sh" "$HERE/site-password.html" .
 mkdir -p www/releases/empty email-templates
 ln -s releases/empty www/current
 echo 'Hamarosan.' > www/releases/empty/index.html
 chmod 755 www www/releases www/releases/empty email-templates
-chmod 644 docker-compose.tipsterino.yml tipsterino.Caddyfile site-access.caddy www/releases/empty/index.html
+chmod 644 docker-compose.tipsterino.yml tipsterino.Caddyfile site-access.caddy site-password.html www/releases/empty/index.html
 chmod 600 .env .env.functions
 docker compose config --quiet
 

@@ -83,10 +83,22 @@ http://{$SITE_DOMAIN} {
 
 	# These answers would be empty, which is a white page without a way out in an
 	# app opened from the home screen.
-	handle_errors 401 5xx {
+	handle_errors 5xx {
 		root * /srv/www/current
 		header Cache-Control no-store
 		rewrite * /error.html
+		file_server
+	}
+
+	# Only the test site has a password. Without the first line the browser would
+	# open its own password window over the page.
+	handle_errors 401 {
+		header -Www-Authenticate
+		header Cache-Control no-store
+		header X-Robots-Tag noindex
+		header Content-Security-Policy "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		root * /etc/caddy
+		rewrite * /site-password.html
 		file_server
 	}
 }
