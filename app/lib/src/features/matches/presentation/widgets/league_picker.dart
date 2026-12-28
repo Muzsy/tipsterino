@@ -9,6 +9,7 @@ import '../../domain/match.dart';
 import '../../domain/matches_filter.dart';
 import '../league_labels.dart';
 import '../state/leagues_providers.dart';
+import '../state/own_leagues_provider.dart';
 import '../state/matches_providers.dart';
 
 /// Lets the user mark the own leagues, or narrow the match list to one league.
@@ -67,7 +68,7 @@ class _LeaguePickerState extends ConsumerState<_LeaguePicker> {
         if (split.isOwn(league.id)) league.id,
     };
     if (!own.remove(league.id)) own.add(league.id);
-    ref.read(ownLeaguesProvider.notifier).set(own);
+    ref.read(ownLeaguesProvider.notifier).choose(own);
   }
 
   void _showOnly(League league) {

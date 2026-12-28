@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:tipsterino/src/features/events/data/user_events_repository.dart';
+import 'package:tipsterino/src/features/matches/data/own_leagues_repository.dart';
 import 'package:tipsterino/src/features/profile/data/profile_repository.dart';
 import 'package:tipsterino/src/features/profile/domain/user_profile.dart';
 import 'package:tipsterino/src/features/settings/data/account_display_repository.dart';
@@ -72,5 +73,18 @@ void main() {
     await repository.save(look: 'stands');
     await repository.save(locale: 'system');
     expect(await repository.fetch(), (look: 'stands', locale: 'system'));
+  });
+
+  test('the own leagues are kept on the account', () async {
+    final runId = DateTime.now().millisecondsSinceEpoch.toRadixString(36);
+    final me = await LiveUser.register('lig_$runId');
+    addTearDown(me.client.dispose);
+    final repository = SupabaseOwnLeaguesRepository(me.client, me.id);
+
+    expect(await repository.fetch(), isNull);
+    await repository.save({39, 140});
+    expect(await repository.fetch(), {39, 140});
+    await repository.save({});
+    expect(await repository.fetch(), isEmpty);
   });
 }
