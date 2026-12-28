@@ -79,6 +79,16 @@ function createStore(): FixtureStore & MatchDataStore {
       );
       return (rows ?? []).map((row) => row.id);
     },
+    async oddsDueLeagueIds() {
+      return check(await client.rpc("leagues_due_for_odds")) ?? [];
+    },
+    async markOddsSynced(leagueIds, now) {
+      check(
+        await client.from("leagues")
+          .update({ odds_synced_at: now.toISOString() })
+          .in("id", leagueIds),
+      );
+    },
     async openFixtureIds(from, to) {
       const rows = check(
         await client.from("fixtures")

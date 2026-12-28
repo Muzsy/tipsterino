@@ -102,6 +102,9 @@ void main() {
     expect(await repository.changeSetting('stake_max', stake.value), isNull);
     await repository.fetchSettingChanges();
 
+    final league = (await repository.fetchLeagues()).first;
+    await repository.setLeague(league.id, isEnabled: league.isEnabled);
+
     expect(
       await repository.deleteUser(player.id, nickname: 'adm_n_$runId'),
       isNull,

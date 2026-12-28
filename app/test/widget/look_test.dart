@@ -216,6 +216,18 @@ void main() {
       expect(TeamColors.of(short), same(TeamColors.of(full)));
     }
     expect(TeamColors.of('Sporting CP'), isNot(same(TeamColors.unknown)));
+    for (final (club, other) in [
+      ('Sporting Kansas City', 'Sporting CP'),
+      ('Inter Miami', 'Inter'),
+      ('Internacional', 'Inter'),
+      ('Atletico-MG', 'Atletico Madrid'),
+      ('Queens Park Rangers', 'Rangers'),
+      ('Newcastle Jets', 'Newcastle'),
+      ('Dundee Utd', 'Dundee'),
+    ]) {
+      expect(TeamColors.of(club), isNot(same(TeamColors.unknown)));
+      expect(TeamColors.of(club), isNot(same(TeamColors.of(other))));
+    }
     expect(TeamColors.of('Winterthur'), same(TeamColors.unknown));
     expect(TeamColors.of(''), same(TeamColors.unknown));
   });

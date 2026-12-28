@@ -13,6 +13,7 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 | `ticket_max_tips` | 12 | 4 |
 | `bet_close_minutes` | 2 | 3–4 |
 | `odds_stale_hours` | 6 | 3–4 |
+| `odds_refresh_minutes` | 120 | 7 |
 | `postponed_wait_hours` | 48 | 5 |
 | `leaderboard_min_tickets` | 3 | 7 |
 | `feed_enabled` | 0 | 7 |
@@ -41,7 +42,7 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 - Módosítani az admin tud a kezelőfelületen (`staff_change_setting()`, `docs/core_logic/admin.md`), vagy az adatbázis tulajdonosa a szerveren.
 - Az értéknek `min_value` és `max_value` közé kell esnie, továbbá `stake_min ≤ stake_max ≤ payout_max`. Ha két összefüggő érték együtt változik, egyetlen `UPDATE` utasításban kell.
 - Minden változás az `app_settings_log` táblába kerül, a `reward_definitions` módosításai is. A `changed_by` az admin azonosítója; a Supabase Studióból vagy SQL-ből végzett módosításnál `postgres`.
-- `odds_stale_hours`: ennyi órával az utolsó sikeres letöltés után nem lehet a meccsre fogadni (`docs/data_model/fixtures_and_odds_table_doc.md`). A letöltés 30 percenkénti, a 6 óra tehát 12 kimaradt letöltést enged.
+- `odds_stale_hours`: ennyi órával az utolsó sikeres letöltés után nem lehet a meccsre fogadni (`docs/data_model/fixtures_and_odds_table_doc.md`). Az odds kétóránként frissül (`odds_refresh_minutes`), a 6 óra tehát két sikertelen frissítést enged.
 - Új beállítás migrációval kerül be, alsó és felső határral.
 - **Új funkció kapcsolója:** `tester_mode = true`, 0–2 közötti érték, kezdetben 0. A 2 jelentése: csak a tesztelőknek (`docs/core_logic/admin.md`). Az `app_setting()` és a `get_app_settings()` ezt a hívó szerint 1-re vagy 0-ra fordítja, ezért a kódban továbbra is `= 1` a feltétel. Ütemezett feladatban és Edge Functionben az értéke 1; ami ott játékosnak ad valamit, az a `setting_on_for(kulcs, játékos)`, ami mindenkinek közös, az a `setting_on_for_all(kulcs)` függvényt kérdezze. Ha a funkció más játékosoknál is látszik, ne kapjon ilyen állást.
 

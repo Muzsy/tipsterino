@@ -4,6 +4,7 @@ library;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:tipsterino/src/features/matches/data/leagues_repository.dart';
 import 'package:tipsterino/src/features/matches/data/matches_repository.dart';
 
 import '../support/live_supabase.dart';
@@ -19,6 +20,17 @@ void main() {
     for (final match in matches) {
       expect(match.bettingClosesAt.isBefore(match.kickoffAt), isTrue);
     }
+  });
+
+  test('a guest reads the leagues of the matches', () async {
+    final client = createLiveSupabaseClient();
+    final leagues = await SupabaseLeaguesRepository(client).fetchAll();
+    final matches = await SupabaseMatchesRepository(client).fetchUpcoming();
+
+    expect({
+      for (final league in leagues) league.id,
+    }, containsAll({for (final match in matches) match.leagueId}));
+    expect(leagues.where((league) => league.isFeatured), isNotEmpty);
   });
 
   test('a guest cannot touch the tables behind the list', () async {

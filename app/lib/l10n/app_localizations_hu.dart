@@ -419,7 +419,78 @@ class AppLocalizationsHu extends AppLocalizations {
   String get matches_filter_all_days => 'Minden nap';
 
   @override
-  String get matches_filter_all_leagues => 'Minden bajnokság';
+  String get matches_own_leagues => 'Bajnokságaim';
+
+  @override
+  String get matches_other_leagues => 'További bajnokságok';
+
+  @override
+  String matches_count(int count) {
+    return '$count meccs';
+  }
+
+  @override
+  String get leagues_title => 'Bajnokságok';
+
+  @override
+  String get leagues_search => 'Bajnokság vagy ország';
+
+  @override
+  String get leagues_search_empty => 'Nincs ilyen bajnokság.';
+
+  @override
+  String get leagues_no_matches => '7 napon belül nincs meccs';
+
+  @override
+  String leagues_add(String league) {
+    return 'Felvétel a bajnokságaim közé: $league';
+  }
+
+  @override
+  String leagues_remove(String league) {
+    return 'Törlés a bajnokságaim közül: $league';
+  }
+
+  @override
+  String league_country(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'HU': 'Magyarország',
+      'EU': 'Európa',
+      'GB_ENG': 'Anglia',
+      'GB_SCT': 'Skócia',
+      'ES': 'Spanyolország',
+      'IT': 'Olaszország',
+      'DE': 'Németország',
+      'FR': 'Franciaország',
+      'NL': 'Hollandia',
+      'PT': 'Portugália',
+      'TR': 'Törökország',
+      'BE': 'Belgium',
+      'AU': 'Ausztrália',
+      'NO': 'Norvégia',
+      'SE': 'Svédország',
+      'BR': 'Brazília',
+      'US': 'USA',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get admin_tab_leagues => 'Bajnokságok';
+
+  @override
+  String get admin_league_on_info =>
+      'A meccsei fél órán belül megjelennek. Ha a forrásban nincs hozzájuk odds, nem lehet rájuk fogadni, ezért később nézd meg itt.';
+
+  @override
+  String get admin_league_off_info =>
+      'A meccsei eltűnnek a listából. A már leadott szelvények eredményét ezután is lekérjük.';
+
+  @override
+  String admin_league_odds(int matches, int withOdds) {
+    return '$matches meccs 7 napon belül, $withOdds oddsszal';
+  }
 
   @override
   String get matches_filter_clear => 'Szűrők törlése';

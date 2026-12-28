@@ -1,6 +1,6 @@
 # Kezelőfelület
 
-Az `/admin` oldalon, a Beállításokból nyílik, és csak a kezelőknek látszik. Öt fül: Jelentések, Felhasználók, Intézkedések, és csak az adminnak Beállítások és Kimutatás.
+Az `/admin` oldalon, a Beállításokból nyílik, és csak a kezelőknek látszik. Hat fül: Jelentések, Felhasználók, Intézkedések, és csak az adminnak Beállítások, Bajnokságok és Kimutatás.
 
 ## Szerepek
 | | Moderátor | Admin |
@@ -34,6 +34,9 @@ Ezt az állást a `daily_question_enabled`, `badges_enabled`, `machine_enabled`,
 Tesztelői állásban is igaz:
 - A tesztelő jelvénye és XP-je megmarad, és mások is látják, például a ranglistán.
 - A mindenkinek közös feladatok között nincs olyan, amelyhez a funkció kell.
+
+## Bajnokságok
+Bajnokságonként egy kapcsoló (`staff_list_leagues()`, `staff_set_league()`). Bekapcsolás után legfeljebb fél óra múlva jelennek meg a meccsek. Ha a listában az oddsos meccsek száma tartósan 0, a forrás még nem ad oddsot: ilyenkor érdemes visszakapcsolni. A változás a Beállítások fül naplójában látszik.
 
 ## Kimutatás
 Hányan jöttek vissza a regisztráció után másnap, a 7–13. és a 28–34. napon, és az elmúlt 7 napban hányan játszottak az egyes játékokkal (`staff_visit_stats()`).

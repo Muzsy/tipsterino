@@ -421,7 +421,84 @@ class AppLocalizationsEn extends AppLocalizations {
   String get matches_filter_all_days => 'All days';
 
   @override
-  String get matches_filter_all_leagues => 'All leagues';
+  String get matches_own_leagues => 'My leagues';
+
+  @override
+  String get matches_other_leagues => 'More leagues';
+
+  @override
+  String matches_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count matches',
+      one: '1 match',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leagues_title => 'Leagues';
+
+  @override
+  String get leagues_search => 'League or country';
+
+  @override
+  String get leagues_search_empty => 'No such league.';
+
+  @override
+  String get leagues_no_matches => 'no match within 7 days';
+
+  @override
+  String leagues_add(String league) {
+    return 'Add to my leagues: $league';
+  }
+
+  @override
+  String leagues_remove(String league) {
+    return 'Remove from my leagues: $league';
+  }
+
+  @override
+  String league_country(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'HU': 'Hungary',
+      'EU': 'Europe',
+      'GB_ENG': 'England',
+      'GB_SCT': 'Scotland',
+      'ES': 'Spain',
+      'IT': 'Italy',
+      'DE': 'Germany',
+      'FR': 'France',
+      'NL': 'Netherlands',
+      'PT': 'Portugal',
+      'TR': 'Turkey',
+      'BE': 'Belgium',
+      'AU': 'Australia',
+      'NO': 'Norway',
+      'SE': 'Sweden',
+      'BR': 'Brazil',
+      'US': 'USA',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get admin_tab_leagues => 'Leagues';
+
+  @override
+  String get admin_league_on_info =>
+      'Its matches appear within half an hour. Without odds from the source nobody can bet on them, so check here later.';
+
+  @override
+  String get admin_league_off_info =>
+      'Its matches disappear from the list. The results of submitted tickets are still downloaded.';
+
+  @override
+  String admin_league_odds(int matches, int withOdds) {
+    return '$matches matches in 7 days, $withOdds with odds';
+  }
 
   @override
   String get matches_filter_clear => 'Clear filters';

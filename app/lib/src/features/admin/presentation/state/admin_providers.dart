@@ -7,6 +7,7 @@ import '../../data/admin_repository.dart';
 import '../../domain/content_report.dart';
 import '../../domain/server_setting.dart';
 import '../../domain/staff_decision.dart';
+import '../../domain/staff_league.dart';
 import '../../domain/staff_status.dart';
 import '../../domain/staff_user.dart';
 import '../../domain/visit_stats.dart';
@@ -66,6 +67,10 @@ final serverSettingsProvider = FutureProvider.autoDispose<List<ServerSetting>>(
 
 final settingChangesProvider = FutureProvider.autoDispose<List<SettingChange>>(
   (ref) => ref.watch(adminRepositoryProvider)!.fetchSettingChanges(),
+);
+
+final staffLeaguesProvider = FutureProvider.autoDispose<List<StaffLeague>>(
+  (ref) => ref.watch(adminRepositoryProvider)!.fetchLeagues(),
 );
 
 final visitStatsProvider = FutureProvider.autoDispose<VisitStats>(
