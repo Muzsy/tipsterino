@@ -97,7 +97,7 @@
   "auth_avatar_sheet_title": "Avatar választása",
   "auth_consent_title": "Hozzájárulás",
   "auth_consent_terms_label": "Elfogadom az ÁSZF-et",
-  "auth_consent_privacy_label": "Elfogadom az Adatkezelési szabályzatot",
+  "auth_consent_privacy_label": "Elfogadom az Adatkezelési tájékoztatót",
   "auth_consent_adult_label": "Elmúltam 18 éves",
   "auth_consent_open": "Megnyitás",
   "auth_signup_submit": "Fiók létrehozása",
