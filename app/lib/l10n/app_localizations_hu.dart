@@ -425,6 +425,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get matches_other_leagues => 'További bajnokságok';
 
   @override
+  String get matches_extra => 'Pluszmeccsek';
+
+  @override
   String matches_count(int count) {
     return '$count meccs';
   }
@@ -471,6 +474,15 @@ class AppLocalizationsHu extends AppLocalizations {
       'SE': 'Svédország',
       'BR': 'Brazília',
       'US': 'USA',
+      'AT': 'Ausztria',
+      'CH': 'Svájc',
+      'DK': 'Dánia',
+      'GR': 'Görögország',
+      'RO': 'Románia',
+      'HR': 'Horvátország',
+      'SA': 'Szaúd-Arábia',
+      'MX': 'Mexikó',
+      'AR': 'Argentína',
       'other': '',
     });
     return '$_temp0';
@@ -486,6 +498,19 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get admin_league_off_info =>
       'A meccsei eltűnnek a listából. A már leadott szelvények eredményét ezután is lekérjük.';
+
+  @override
+  String get admin_league_reserve_info =>
+      'Csak akkor kerülnek ki a meccsei, ha a következő 3 nap valamelyikén kevés a meccs. A küszöböt a Beállítások fülön a fill_days_below adja meg. Ami egyszer kikerült, a kezdésig marad.';
+
+  @override
+  String get admin_league_on => 'Bekapcsolva';
+
+  @override
+  String get admin_league_reserve => 'Tartalék';
+
+  @override
+  String get admin_league_off => 'Kikapcsolva';
 
   @override
   String admin_league_odds(int matches, int withOdds) {

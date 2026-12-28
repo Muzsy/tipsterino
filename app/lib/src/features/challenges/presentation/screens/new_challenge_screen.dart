@@ -105,10 +105,10 @@ class _NewChallengeScreenState extends ConsumerState<NewChallengeScreen> {
         match.id: ?_tips[match.id],
     };
 
-    // The own leagues first, both parts by kickoff.
-    final (:own, :others) =
+    // The own leagues first, every part by kickoff.
+    final (:own, :others, :extra) =
         split?.split(matches ?? const []) ??
-        (own: const <Match>[], others: const <Match>[]);
+        (own: const <Match>[], others: const <Match>[], extra: const <Match>[]);
 
     Widget card(Match match) => MatchFrame(
       key: ValueKey(match.id),
@@ -170,6 +170,8 @@ class _NewChallengeScreenState extends ConsumerState<NewChallengeScreen> {
                 for (final match in own) card(match),
                 if (others.isNotEmpty) SectionTitle(loc.matches_other_leagues),
                 for (final match in others) card(match),
+                if (extra.isNotEmpty) SectionTitle(loc.matches_extra),
+                for (final match in extra) card(match),
               ],
             ),
     );

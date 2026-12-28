@@ -427,6 +427,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get matches_other_leagues => 'More leagues';
 
   @override
+  String get matches_extra => 'Extra matches';
+
+  @override
   String matches_count(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -479,6 +482,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'SE': 'Sweden',
       'BR': 'Brazil',
       'US': 'USA',
+      'AT': 'Austria',
+      'CH': 'Switzerland',
+      'DK': 'Denmark',
+      'GR': 'Greece',
+      'RO': 'Romania',
+      'HR': 'Croatia',
+      'SA': 'Saudi Arabia',
+      'MX': 'Mexico',
+      'AR': 'Argentina',
       'other': '',
     });
     return '$_temp0';
@@ -494,6 +506,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get admin_league_off_info =>
       'Its matches disappear from the list. The results of submitted tickets are still downloaded.';
+
+  @override
+  String get admin_league_reserve_info =>
+      'Its matches appear only when one of the next 3 days has few. The limit is fill_days_below on the Settings tab. A match that appeared stays until its kickoff.';
+
+  @override
+  String get admin_league_on => 'On';
+
+  @override
+  String get admin_league_reserve => 'Reserve';
+
+  @override
+  String get admin_league_off => 'Off';
 
   @override
   String admin_league_odds(int matches, int withOdds) {

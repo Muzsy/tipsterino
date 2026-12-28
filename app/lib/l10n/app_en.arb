@@ -133,6 +133,7 @@
   "matches_filter_all_days": "All days",
   "matches_own_leagues": "My leagues",
   "matches_other_leagues": "More leagues",
+  "matches_extra": "Extra matches",
   "matches_count": "{count, plural, one{1 match} other{{count} matches}}",
   "@matches_count": {
     "placeholders": {
@@ -155,7 +156,7 @@
       "league": { "type": "String" }
     }
   },
-  "league_country": "{code, select, HU{Hungary} EU{Europe} GB_ENG{England} GB_SCT{Scotland} ES{Spain} IT{Italy} DE{Germany} FR{France} NL{Netherlands} PT{Portugal} TR{Turkey} BE{Belgium} AU{Australia} NO{Norway} SE{Sweden} BR{Brazil} US{USA} other{}}",
+  "league_country": "{code, select, HU{Hungary} EU{Europe} GB_ENG{England} GB_SCT{Scotland} ES{Spain} IT{Italy} DE{Germany} FR{France} NL{Netherlands} PT{Portugal} TR{Turkey} BE{Belgium} AU{Australia} NO{Norway} SE{Sweden} BR{Brazil} US{USA} AT{Austria} CH{Switzerland} DK{Denmark} GR{Greece} RO{Romania} HR{Croatia} SA{Saudi Arabia} MX{Mexico} AR{Argentina} other{}}",
   "@league_country": {
     "placeholders": {
       "code": { "type": "String" }
@@ -164,6 +165,10 @@
   "admin_tab_leagues": "Leagues",
   "admin_league_on_info": "Its matches appear within half an hour. Without odds from the source nobody can bet on them, so check here later.",
   "admin_league_off_info": "Its matches disappear from the list. The results of submitted tickets are still downloaded.",
+  "admin_league_reserve_info": "Its matches appear only when one of the next 3 days has few. The limit is fill_days_below on the Settings tab. A match that appeared stays until its kickoff.",
+  "admin_league_on": "On",
+  "admin_league_reserve": "Reserve",
+  "admin_league_off": "Off",
   "admin_league_odds": "{matches} matches in 7 days, {withOdds} with odds",
   "@admin_league_odds": {
     "placeholders": {

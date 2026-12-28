@@ -104,8 +104,8 @@ class FakeAdminRepository implements AdminRepository {
   Future<List<StaffLeague>> fetchLeagues() async => leagues;
 
   @override
-  Future<void> setLeague(int leagueId, {required bool isEnabled}) async =>
-      calls.add('league $leagueId $isEnabled');
+  Future<void> setLeague(int leagueId, LeagueState state) async =>
+      calls.add('league $leagueId ${state.name}');
 
   @override
   Future<VisitStats> fetchVisitStats() async => VisitStats.fromMap({

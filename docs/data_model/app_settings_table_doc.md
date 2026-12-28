@@ -14,6 +14,7 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 | `bet_close_minutes` | 2 | 3–4 |
 | `odds_stale_hours` | 6 | 3–4 |
 | `odds_refresh_minutes` | 120 | 7 |
+| `fill_days_below` | 0 | 7 |
 | `postponed_wait_hours` | 48 | 5 |
 | `leaderboard_min_tickets` | 3 | 7 |
 | `feed_enabled` | 0 | 7 |

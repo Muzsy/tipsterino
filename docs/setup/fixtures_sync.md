@@ -47,6 +47,14 @@ Futásonként 8 meccskérés (naponta egy), és 20 áthelyezett meccsenként egy
 
 Az esedékes bajnokságokat a `leagues_due_for_odds()` adja meg. Sikertelen letöltés után a bajnokság a következő futásban, 30 perc múlva újra sorra kerül. Az `odds_refresh_minutes` maradjon jóval az `odds_stale_hours` alatt, különben két letöltés között leáll a fogadás. Az eredménykérés csak nyitott tippre váró meccsnél fut: kezdési időpontonként jellemzően 1–3, elhalasztott meccsnél a 48 óra alatt kb. 35. A Pro csomag 7500-at enged, az ingyenes 100-hoz a fenti `free` beállítás kell.
 
+### Kevés meccses napok
+Kapcsoló: `fill_days_below`, alapból 0 (kikapcsolva), javasolt érték 8. Ha a következő 3 nap (magyar idő szerint) valamelyikén ennél kevesebb oddsos meccs van, a függvény a tartalék bajnokságokból (`leagues.is_reserve`) tölti fel, `sort_order` szerint:
+- Egy tartalék bajnokság aznapi összes olyan meccse bekerül, amelynek van oddsa és legalább egy óra múlva kezdődik, ezért a nap a küszöb fölé is mehet. Az oddsos meccsek számolása és a feltöltés a rendes bajnokságok letöltése után jön.
+- Ami egyszer kikerült, a kezdésig kint marad és frissül, akkor is, ha a nap később betelik vagy a kapcsoló 0 lesz.
+- Ha a futásban bármilyen hiba volt, nem tölt fel: ilyenkor nem tudni, tényleg kevés-e a meccs.
+- A meccslista minden bajnokságot hoz, ezért csak a tartalékok oddsa új hívás, bajnokságonként 1–4 oldal. Becslés: naponta legfeljebb pár száz.
+- A migráció és a függvény együtt menjen ki. A régi függvény a tartalék bajnokságok minden meccsét eltárolná, ezért ne egész vagy fél órakor adjuk ki.
+
 ### Kérések üteme
 A Pro csomag [másodpercenként 5 kérést](https://www.api-football.com/news/post/how-ratelimit-works) enged (percenként 300), és a túl sűrű kérést „Too many requests” hibával utasítja el. A próbaoldal és az éles oldal ezen is osztozik, ezért:
 - Egy futás fél másodpercenként kérdez. Egy teljes meccs- és oddsletöltés így kb. fél perc.

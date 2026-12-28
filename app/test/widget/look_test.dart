@@ -228,7 +228,8 @@ void main() {
       expect(TeamColors.of(club), isNot(same(TeamColors.unknown)));
       expect(TeamColors.of(club), isNot(same(TeamColors.of(other))));
     }
-    expect(TeamColors.of('Winterthur'), same(TeamColors.unknown));
+    expect(TeamColors.of('Winterthur'), isNot(same(TeamColors.of('Inter'))));
+    expect(TeamColors.of('Winterberg'), same(TeamColors.unknown));
     expect(TeamColors.of(''), same(TeamColors.unknown));
   });
 }

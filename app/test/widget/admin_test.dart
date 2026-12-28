@@ -418,13 +418,13 @@ void main() {
     });
   });
 
-  testWidgets('an admin switches a league on', (tester) async {
+  testWidgets('an admin makes a league a reserve one', (tester) async {
     repository.leagues = const [
       StaffLeague(
         id: 39,
         name: 'Premier League',
         countryCode: 'GB-ENG',
-        isEnabled: true,
+        state: LeagueState.on,
         matches: 10,
         withOdds: 8,
       ),
@@ -432,7 +432,7 @@ void main() {
         id: 113,
         name: 'Allsvenskan',
         countryCode: 'SE',
-        isEnabled: false,
+        state: LeagueState.off,
         matches: 0,
         withOdds: 0,
       ),
@@ -445,9 +445,11 @@ void main() {
     await tester.tap(find.text('Allsvenskan'));
     await tester.pumpAndSettle();
     expect(repository.calls, isEmpty);
-    await tester.tap(find.text(loc.admin_setting_turn_on));
+    await tester.tap(find.text(loc.admin_league_reserve));
     await tester.pumpAndSettle();
-    expect(repository.calls, ['league 113 true']);
+    await tester.tap(find.text(loc.admin_setting_save));
+    await tester.pumpAndSettle();
+    expect(repository.calls, ['league 113 reserve']);
   });
 
   testWidgets('everything fits a small phone', (tester) async {

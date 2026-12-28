@@ -5,6 +5,7 @@ class League {
     this.countryCode,
     required this.sortOrder,
     this.isFeatured = false,
+    this.isReserve = false,
   });
 
   /// Parses a row of the `list_leagues` database function.
@@ -14,6 +15,7 @@ class League {
     countryCode: map['country_code'] as String?,
     sortOrder: map['sort_order'] as int,
     isFeatured: map['is_featured'] as bool,
+    isReserve: map['is_reserve'] as bool? ?? false,
   );
 
   final int id;
@@ -25,4 +27,8 @@ class League {
 
   /// Own league of those who have not chosen any.
   final bool isFeatured;
+
+  /// Only fills days with few matches, so it comes and goes and cannot be an own
+  /// league.
+  final bool isReserve;
 }

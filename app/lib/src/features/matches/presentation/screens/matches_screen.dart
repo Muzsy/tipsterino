@@ -21,7 +21,8 @@ import '../widgets/match_rows.dart';
 import '../widgets/matches_filter_bar.dart';
 
 /// Matches of the next 7 days, grouped by day and league. The user's own leagues
-/// are open, the others are one line each until tapped.
+/// are open, the others are one line each until tapped. The extra matches of a
+/// short day are open below them.
 class MatchesScreen extends ConsumerWidget {
   const MatchesScreen({super.key});
 
@@ -165,6 +166,7 @@ class _MatchListState extends ConsumerState<_MatchList> {
 
   /// Everything below the filter, one widget for each line.
   List<Widget> _lines(
+    AppLocalizations loc,
     List<Match> visible, {
     required int columns,
     required DateTime now,
@@ -177,10 +179,10 @@ class _MatchListState extends ConsumerState<_MatchList> {
       byDay.putIfAbsent(match.localDay, () => []).add(match);
     }
 
-    List<Widget> league(List<Match> matches, {required bool isOwn}) {
+    List<Widget> league(List<Match> matches, {required bool startsOpen}) {
       final first = matches.first;
       final key = (first.localDay, first.leagueId);
-      final isOpen = _isOpen[key] ?? isOwn;
+      final isOpen = _isOpen[key] ?? startsOpen;
       return [
         _LeagueHeader(
           key: ValueKey(key),
@@ -201,15 +203,20 @@ class _MatchListState extends ConsumerState<_MatchList> {
       for (final MapEntry(key: day, value: matches) in byDay.entries) ...[
         _DayTitle(day),
         if (isOneLeague)
-          for (final group in _groups(matches)) ...league(group, isOwn: true)
-        else ...[
-          for (final group in _groups(split.split(matches).own))
-            ...league(group, isOwn: true),
-          if (split.split(matches).others case final others
-              when others.isNotEmpty) ...[
-            const _OthersTitle(),
-            for (final group in _groups(others)) ...league(group, isOwn: false),
-          ],
+          for (final group in _groups(matches))
+            ...league(group, startsOpen: true)
+        else if (split.split(matches) case (
+          :final own,
+          :final others,
+          :final extra,
+        )) ...[
+          for (final group in _groups(own)) ...league(group, startsOpen: true),
+          if (others.isNotEmpty) _PartTitle(loc.matches_other_leagues),
+          for (final group in _groups(others))
+            ...league(group, startsOpen: false),
+          if (extra.isNotEmpty) _PartTitle(loc.matches_extra),
+          for (final group in _groups(extra))
+            ...league(group, startsOpen: true),
         ],
       ],
       const _MarketNote(),
@@ -249,6 +256,7 @@ class _MatchListState extends ConsumerState<_MatchList> {
                   child: LayoutBuilder(
                     builder: (context, constraints) {
                       final lines = _lines(
+                        loc,
                         visible,
                         columns: MatchRow.columnsFor(constraints.maxWidth),
                         now: now,
@@ -298,18 +306,17 @@ class _DayTitle extends StatelessWidget {
   }
 }
 
-class _OthersTitle extends StatelessWidget {
-  const _OthersTitle();
+class _PartTitle extends StatelessWidget {
+  const _PartTitle(this.text);
+
+  final String text;
 
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
     child: Semantics(
       header: true,
-      child: Text(
-        AppLocalizations.of(context)!.matches_other_leagues,
-        style: Theme.of(context).textTheme.titleMedium,
-      ),
+      child: Text(text, style: Theme.of(context).textTheme.titleMedium),
     ),
   );
 }

@@ -75,9 +75,38 @@ function createStore(): FixtureStore & MatchDataStore {
   return {
     async enabledLeagueIds() {
       const rows = check(
-        await client.from("leagues").select("id").eq("is_enabled", true),
+        await client.from("leagues").select("id")
+          .eq("is_enabled", true).eq("is_reserve", false),
       );
       return (rows ?? []).map((row) => row.id);
+    },
+    async reserveLeagueIds() {
+      const rows = check(
+        await client.from("leagues").select("id")
+          .eq("is_enabled", true).eq("is_reserve", true)
+          .order("sort_order").order("id"),
+      );
+      return (rows ?? []).map((row) => row.id);
+    },
+    async offeredReserveIds(from) {
+      const rows = check(
+        await client.from("fixtures")
+          .select("id, leagues!inner(is_enabled, is_reserve)")
+          .eq("leagues.is_enabled", true)
+          .eq("leagues.is_reserve", true)
+          .gte("kickoff_at", from.toISOString()),
+      );
+      return (rows ?? []).map((row) => row.id);
+    },
+    async shortDays() {
+      const rows = check(await client.rpc("days_to_fill")) ?? [];
+      return rows.map((
+        row: { starts_at: string; ends_at: string; missing: number },
+      ) => ({
+        from: new Date(row.starts_at),
+        to: new Date(row.ends_at),
+        missing: row.missing,
+      }));
     },
     async oddsDueLeagueIds() {
       return check(await client.rpc("leagues_due_for_odds")) ?? [];
