@@ -46,6 +46,32 @@ class GameTask {
   String title(String languageCode) => titles[languageCode] ?? titles['en']!;
 }
 
+/// A one-time task of a new player.
+class FirstStep {
+  const FirstStep({
+    required this.code,
+    required this.titles,
+    required this.xp,
+    required this.isCompleted,
+  });
+
+  factory FirstStep.fromMap(Map<String, dynamic> map) => FirstStep(
+    code: map['code'] as String,
+    titles: {'hu': map['title_hu'] as String, 'en': map['title_en'] as String},
+    xp: map['xp'] as int,
+    isCompleted: map['completed'] as bool,
+  );
+
+  final String code;
+
+  /// By language code.
+  final Map<String, String> titles;
+  final int xp;
+  final bool isCompleted;
+
+  String title(String languageCode) => titles[languageCode] ?? titles['en']!;
+}
+
 /// Answer of the `get_tasks` database function. See
 /// docs/core_logic/xp_and_tasks.md.
 class TaskBoard {
@@ -55,6 +81,7 @@ class TaskBoard {
     required this.levelXp,
     required this.nextLevelXp,
     required this.tasks,
+    this.firstSteps = const [],
   });
 
   factory TaskBoard.fromMap(Map<String, dynamic> map) => TaskBoard(
@@ -65,6 +92,10 @@ class TaskBoard {
     tasks: [
       for (final task in map['tasks'] as List<dynamic>)
         ?GameTask.tryParse(task as Map<String, dynamic>),
+    ],
+    firstSteps: [
+      for (final step in map['first_steps'] as List<dynamic>? ?? const [])
+        FirstStep.fromMap(step as Map<String, dynamic>),
     ],
   );
 
@@ -77,6 +108,9 @@ class TaskBoard {
 
   /// Of today and of this week.
   final List<GameTask> tasks;
+
+  /// Empty when all are done, hidden, or the player is not new.
+  final List<FirstStep> firstSteps;
 
   /// Way to the next level, from 0 to 1.
   double get levelProgress => (xp - levelXp) / (nextLevelXp - levelXp);

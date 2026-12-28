@@ -15,6 +15,7 @@ Két barát ugyanarra a 3–5 meccsre tippel. Minden találat a tipp oddsát ér
 - **A másik tippje** meccsenként, a kezdés után látszik. Egyetlen helyen kerül ki a szerverről: `challenge_to_json()`.
 - **Eredmény:** ugyanaz a szabály dönti el, mint a szelvénynél (`docs/core_logic/ticket_settlement.md`). Érvénytelen meccs mindkét félnél 0 pont. Ha bármelyik fél a tényleges kezdés után tippelt egy előrehozott meccsre, az a meccs mindkettőjüknél érvénytelen.
 - **Tiltás:** a nyitott kihívást törli, a lezártat a két fél elől elrejti. **Fióktörlés** a felhasználó minden kihívását törli, az értesítéseikkel együtt.
+- **Visszavágó:** a befejezett kihívás oldalán egy gomb új kihívást nyit ugyanannak a barátnak. Ugyanazok a korlátok érvényesek rá.
 - A barátság megszüntetése a már elküldött kihívást nem érinti.
 
 ## Függvények

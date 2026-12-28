@@ -1303,6 +1303,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get home_leaderboard_all => 'Teljes lista';
 
   @override
+  String get first_steps_title => 'Első lépések';
+
+  @override
+  String get first_steps_hide => 'Elrejtés';
+
+  @override
   String get tasks_title => 'Feladatok';
 
   @override
@@ -1381,6 +1387,9 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get challenges_start => 'Kihívom';
+
+  @override
+  String get challenges_rematch => 'Visszavágó';
 
   @override
   String get challenges_open => 'Nyitott';
@@ -3193,4 +3202,60 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get admin_setting_on => 'Be';
+
+  @override
+  String get result_week => 'Lezárult a hét';
+
+  @override
+  String get result_month => 'Lezárult a hónap';
+
+  @override
+  String get result_close => 'Bezárás';
+
+  @override
+  String get result_no_place => 'Most nem kaptál helyezést';
+
+  @override
+  String result_place(String place, int players) {
+    return '$place. lettél $players játékos közül';
+  }
+
+  @override
+  String result_summary(String net, int won, int tickets) {
+    return '$net, $tickets szelvényből $won nyert';
+  }
+
+  @override
+  String result_best_tip(String match, String outcome, String odds) {
+    return 'Legjobb találatod: $match, $outcome, $odds';
+  }
+
+  @override
+  String result_friends(String name) {
+    return 'A barátaid közül $name végzett az élen.';
+  }
+
+  @override
+  String get result_friends_me => 'A barátaid között te végeztél az élen!';
+
+  @override
+  String get medals_title => 'Érmek';
+
+  @override
+  String medals_week(int place) {
+    return '$place. hely a heti ranglistán';
+  }
+
+  @override
+  String medals_month(int place) {
+    return '$place. hely a havi ranglistán';
+  }
+
+  @override
+  String medals_count(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get event_medal_title => 'Érmet szereztél';
 }

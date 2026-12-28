@@ -588,6 +588,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     if (event.type == 'tip_reactions') {
       return loc.event_reactions_title;
     }
+    if (event.type == 'medal') return loc.event_medal_title;
     if (event.badge != null) return loc.event_badge_title;
     if (event.taskTitle(loc.localeName) != null) {
       return loc.event_task_completed_title;
@@ -630,6 +631,12 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     }
     if (event.type == 'tip_reactions') {
       return loc.event_reactions_body(event.amount ?? 0);
+    }
+    if (event.type == 'medal') {
+      final place = event.amount ?? 0;
+      return event.code == 'month'
+          ? loc.medals_month(place)
+          : loc.medals_week(place);
     }
     if (event.badge case final badge?) {
       return loc.event_badge_body(loc.badgeName(badge), event.amount ?? 0);
