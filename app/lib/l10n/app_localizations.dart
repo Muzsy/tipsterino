@@ -2693,8 +2693,8 @@ abstract class AppLocalizations {
   /// No description provided for @level_reward_pin.
   ///
   /// In en, this message translates to:
-  /// **'One more badge to pin'**
-  String get level_reward_pin;
+  /// **'{count, plural, =1{You can pin a badge} other{You can pin {count} badges}}'**
+  String level_reward_pin(int count);
 
   /// No description provided for @level_color.
   ///

@@ -33,6 +33,6 @@ extension LevelRewardLabels on AppLocalizations {
     ReactionReward(:final reaction) => level_reward_reaction(
       ReactionIcon.label(this, reaction),
     ),
-    PinReward() => level_reward_pin,
+    PinReward(:final count) => level_reward_pin(count),
   };
 }

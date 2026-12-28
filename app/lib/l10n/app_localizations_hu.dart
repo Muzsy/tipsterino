@@ -1513,7 +1513,15 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get level_reward_pin => 'Még egy jelvény kitűzhető';
+  String level_reward_pin(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Már $count jelvényt tűzhetsz ki',
+      one: 'Kitűzhetsz egy jelvényt',
+    );
+    return '$_temp0';
+  }
 
   @override
   String level_color(String color) {

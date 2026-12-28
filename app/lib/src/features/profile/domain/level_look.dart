@@ -45,7 +45,10 @@ sealed class LevelReward {
         final reaction? => ReactionReward(level, reaction),
         null => null,
       },
-      'pin' => PinReward(level),
+      'pin' => switch (int.tryParse('$code'.replaceFirst('pin_', ''))) {
+        final count? => PinReward(level, count),
+        null => null,
+      },
       _ => null,
     };
   }
@@ -68,7 +71,10 @@ class ReactionReward extends LevelReward {
 
 /// A place for one more pinned badge.
 class PinReward extends LevelReward {
-  const PinReward(super.level);
+  const PinReward(super.level, this.count);
+
+  /// The places together with this one.
+  final int count;
 }
 
 /// What a user wears.

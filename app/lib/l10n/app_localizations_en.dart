@@ -1535,7 +1535,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get level_reward_pin => 'One more badge to pin';
+  String level_reward_pin(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You can pin $count badges',
+      one: 'You can pin a badge',
+    );
+    return '$_temp0';
+  }
 
   @override
   String level_color(String color) {
