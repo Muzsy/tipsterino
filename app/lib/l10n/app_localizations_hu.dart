@@ -315,7 +315,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get auth_consent_privacy_label =>
-      'Elfogadom az Adatkezelési szabályzatot';
+      'Elfogadom az Adatkezelési tájékoztatót';
 
   @override
   String get auth_consent_adult_label => 'Elmúltam 18 éves';
