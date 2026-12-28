@@ -11,6 +11,7 @@ import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../../domain/task_board.dart';
 import '../state/tasks_providers.dart';
+import '../widgets/first_steps_block.dart';
 import '../widgets/task_card.dart';
 
 /// The level of the user, and the tasks of today and of this week.
@@ -61,6 +62,8 @@ class _Board extends ConsumerWidget {
       padding: const EdgeInsets.all(16),
       children: [
         _Level(board),
+        const SizedBox(height: 8),
+        const FirstStepsBlock(),
         if (board.tasks.isEmpty) MessageView(text: loc.tasks_none),
         for (final (period, title) in [
           (TaskPeriod.day, loc.tasks_day),

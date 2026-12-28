@@ -1321,6 +1321,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get home_leaderboard_all => 'Full list';
 
   @override
+  String get first_steps_title => 'First steps';
+
+  @override
+  String get first_steps_hide => 'Hide';
+
+  @override
   String get tasks_title => 'Tasks';
 
   @override
@@ -1417,6 +1423,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get challenges_start => 'Challenge';
+
+  @override
+  String get challenges_rematch => 'Rematch';
 
   @override
   String get challenges_open => 'Open';
@@ -3258,4 +3267,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get admin_setting_on => 'On';
+
+  @override
+  String get result_week => 'The week is over';
+
+  @override
+  String get result_month => 'The month is over';
+
+  @override
+  String get result_close => 'Close';
+
+  @override
+  String get result_no_place => 'No place for you this time';
+
+  @override
+  String result_place(String place, int players) {
+    return 'You finished no. $place of $players players';
+  }
+
+  @override
+  String result_summary(String net, int won, int tickets) {
+    return '$net, $won of $tickets tickets won';
+  }
+
+  @override
+  String result_best_tip(String match, String outcome, String odds) {
+    return 'Your best hit: $match, $outcome, $odds';
+  }
+
+  @override
+  String result_friends(String name) {
+    return '$name finished first among your friends.';
+  }
+
+  @override
+  String get result_friends_me => 'You finished first among your friends!';
+
+  @override
+  String get medals_title => 'Medals';
+
+  @override
+  String medals_week(int place) {
+    return 'No. $place on the weekly leaderboard';
+  }
+
+  @override
+  String medals_month(int place) {
+    return 'No. $place on the monthly leaderboard';
+  }
+
+  @override
+  String medals_count(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get event_medal_title => 'You won a medal';
 }

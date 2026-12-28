@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
@@ -8,6 +9,7 @@ import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.d
 import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/match_questions/presentation/widgets/match_questions_section.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
@@ -134,6 +136,8 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                   padding: const EdgeInsets.all(16),
                   children: [
                     _Header(challenge: challenge, now: now),
+                    if (challenge.status == ChallengeStatus.finished)
+                      _RematchButton(challenge.opponent.id),
                     const SizedBox(height: 8),
                     for (final match in challenge.matches)
                       _match(loc, challenge, match, now),
@@ -235,6 +239,32 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                   ),
               ],
             ),
+    );
+  }
+}
+
+/// A new challenge for the same friend, while they are still friends.
+class _RematchButton extends ConsumerWidget {
+  const _RematchButton(this.friendId);
+
+  final String friendId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final friends = ref.watch(acceptedFriendsProvider).valueOrNull ?? const [];
+    if (!friends.any((friend) => friend.profile.id == friendId)) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: FilledButton.icon(
+        onPressed: () => context.pushNamed(
+          'newChallengeFor',
+          pathParameters: {'friendId': friendId},
+        ),
+        icon: const Icon(Icons.replay),
+        label: Text(AppLocalizations.of(context)!.challenges_rematch),
+      ),
     );
   }
 }

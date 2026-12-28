@@ -38,7 +38,11 @@ Map<String, dynamic> _task(
       : '2026-12-29T23:00:00+00:00',
 };
 
-TaskBoard _board(List<Map<String, dynamic>> tasks) => TaskBoard.fromMap({
+TaskBoard _board(
+  List<Map<String, dynamic>> tasks, {
+  List<Map<String, dynamic>> firstSteps = const [],
+}) => TaskBoard.fromMap({
+  'first_steps': firstSteps,
   'xp': 400,
   'level': 3,
   'level_xp': 300,
@@ -142,5 +146,41 @@ void main() {
   testWidgets('a guest is asked to sign in', (tester) async {
     await open(tester, '/tasks', status: AuthStatus.unauthenticated);
     expect(find.byType(LoginScreen), findsOneWidget);
+  });
+
+  testWidgets('the first steps lead a new player, and can be hidden', (
+    tester,
+  ) async {
+    Map<String, dynamic> step(String code, {bool completed = false}) => {
+      'code': code,
+      'title_hu': 'Lépés $code',
+      'title_en': 'Step $code',
+      'xp': 20,
+      'completed': completed,
+    };
+    repository.board = _board(
+      const [],
+      firstSteps: [
+        step('ticket', completed: true),
+        step('friend'),
+        step('new'),
+      ],
+    );
+    await open(tester, '/tasks');
+    expect(find.text(loc.tasks_progress(1, 3)), findsOneWidget);
+    // One that only a newer version of the app knows leads nowhere.
+    await tester.tap(find.text('Step new'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Step friend'));
+    await tester.pumpAndSettle();
+    expect(
+      GoRouter.of(tester.element(find.byType(Scaffold).first)).state.uri.path,
+      '/friends',
+    );
+
+    await open(tester, '/tasks');
+    await tester.tap(find.byTooltip(loc.first_steps_hide));
+    await tester.pumpAndSettle();
+    expect(find.text(loc.first_steps_title), findsNothing);
   });
 }

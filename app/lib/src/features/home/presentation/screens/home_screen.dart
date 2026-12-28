@@ -15,6 +15,8 @@ import 'package:tipsterino/src/features/daily_question/presentation/widgets/dail
 import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
+import 'package:tipsterino/src/features/leaderboard/presentation/state/period_results_providers.dart';
+import 'package:tipsterino/src/features/leaderboard/presentation/widgets/period_results_block.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/weekly_leaderboard_block.dart';
 import 'package:tipsterino/src/features/machine/presentation/state/machine_providers.dart';
 import 'package:tipsterino/src/features/machine/presentation/widgets/machine_block.dart';
@@ -26,6 +28,7 @@ import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/features/rewards/rewards.dart';
 import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
+import 'package:tipsterino/src/features/tasks/presentation/widgets/first_steps_block.dart';
 import 'package:tipsterino/src/features/tasks/presentation/widgets/tasks_block.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
@@ -61,6 +64,8 @@ class HomeScreen extends ConsumerWidget {
             dailyBonusClaimProvider.select((state) => state.isClaimedNow),
           ))
         const DailyBonusTile(),
+      const PeriodResultsBlock(),
+      const FirstStepsBlock(),
       const TeamBlock(),
       const MatchFeedBlock(),
       const DailyQuestionBlock(),
@@ -101,7 +106,8 @@ class HomeScreen extends ConsumerWidget {
             ..invalidate(machineRoundProvider)
             ..invalidate(challengesProvider)
             ..invalidate(taskBoardProvider)
-            ..invalidate(leaderboardProvider);
+            ..invalidate(leaderboardProvider)
+            ..invalidate(periodResultsProvider);
           // A failed block shows its own error.
           await ref
               .refresh(upcomingMatchesProvider.future)

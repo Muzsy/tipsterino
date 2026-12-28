@@ -2477,6 +2477,18 @@ abstract class AppLocalizations {
   /// **'Full list'**
   String get home_leaderboard_all;
 
+  /// No description provided for @first_steps_title.
+  ///
+  /// In en, this message translates to:
+  /// **'First steps'**
+  String get first_steps_title;
+
+  /// No description provided for @first_steps_hide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get first_steps_hide;
+
   /// No description provided for @tasks_title.
   ///
   /// In en, this message translates to:
@@ -2608,6 +2620,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Challenge'**
   String get challenges_start;
+
+  /// No description provided for @challenges_rematch.
+  ///
+  /// In en, this message translates to:
+  /// **'Rematch'**
+  String get challenges_rematch;
 
   /// No description provided for @challenges_open.
   ///
@@ -5548,6 +5566,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On'**
   String get admin_setting_on;
+
+  /// No description provided for @result_week.
+  ///
+  /// In en, this message translates to:
+  /// **'The week is over'**
+  String get result_week;
+
+  /// No description provided for @result_month.
+  ///
+  /// In en, this message translates to:
+  /// **'The month is over'**
+  String get result_month;
+
+  /// No description provided for @result_close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get result_close;
+
+  /// No description provided for @result_no_place.
+  ///
+  /// In en, this message translates to:
+  /// **'No place for you this time'**
+  String get result_no_place;
+
+  /// No description provided for @result_place.
+  ///
+  /// In en, this message translates to:
+  /// **'You finished no. {place} of {players} players'**
+  String result_place(String place, int players);
+
+  /// No description provided for @result_summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{net}, {won} of {tickets} tickets won'**
+  String result_summary(String net, int won, int tickets);
+
+  /// No description provided for @result_best_tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Your best hit: {match}, {outcome}, {odds}'**
+  String result_best_tip(String match, String outcome, String odds);
+
+  /// No description provided for @result_friends.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} finished first among your friends.'**
+  String result_friends(String name);
+
+  /// No description provided for @result_friends_me.
+  ///
+  /// In en, this message translates to:
+  /// **'You finished first among your friends!'**
+  String get result_friends_me;
+
+  /// No description provided for @medals_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Medals'**
+  String get medals_title;
+
+  /// No description provided for @medals_week.
+  ///
+  /// In en, this message translates to:
+  /// **'No. {place} on the weekly leaderboard'**
+  String medals_week(int place);
+
+  /// No description provided for @medals_month.
+  ///
+  /// In en, this message translates to:
+  /// **'No. {place} on the monthly leaderboard'**
+  String medals_month(int place);
+
+  /// No description provided for @medals_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}×'**
+  String medals_count(int count);
+
+  /// No description provided for @event_medal_title.
+  ///
+  /// In en, this message translates to:
+  /// **'You won a medal'**
+  String get event_medal_title;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

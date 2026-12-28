@@ -183,7 +183,7 @@ BEGIN
     FROM public.tasks t WHERE t.code = r.task_code AND t.period = 'day';
   PERFORM public.open_task_rounds();
   IF (SELECT count(DISTINCT r.task_code) FROM public.task_rounds r
-        JOIN public.tasks t ON t.code = r.task_code WHERE t.period = 'day') <> 5 THEN
+        JOIN public.tasks t ON t.code = r.task_code WHERE t.period = 'day') <> 6 THEN
     RAISE EXCEPTION 'some daily tasks did not get their turn';
   END IF;
 
@@ -221,7 +221,7 @@ BEGIN
 
   PERFORM pg_temp.ticket('a', '{"-11": "home", "-12": "home"}');
   v_answer := pg_temp.tasks_as('a');
-  IF v_answer - 'tasks' <> '{"xp": 0, "level": 1, "level_xp": 0, "next_level_xp": 100}'
+  IF v_answer - 'tasks' - 'first_steps' <> '{"xp": 0, "level": 1, "level_xp": 0, "next_level_xp": 100}'
      OR jsonb_array_length(v_answer -> 'tasks') <> 2
      OR v_answer #> '{tasks,0}' @> '{"period": "day", "progress": 2, "target": 3, "xp": 15, "completed": false}' IS NOT TRUE
      OR v_answer #> '{tasks,1}' @> '{"period": "week", "progress": 2, "target": 4, "completed": false}' IS NOT TRUE THEN
