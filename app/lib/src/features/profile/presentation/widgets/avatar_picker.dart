@@ -81,7 +81,8 @@ class AvatarChoices extends StatelessWidget {
                         : Colors.transparent,
                   ),
                 ),
-                child: ProfileAvatar(
+                child: ProfileAvatar.wearing(
+                  look: null,
                   radius: 32,
                   profile: FriendProfile(
                     id: '',

@@ -15,10 +15,11 @@ import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
 
 import '../../domain/user_profile.dart';
+import '../state/level_looks_providers.dart';
 import '../state/profile_providers.dart';
 import '../widgets/avatar_picker.dart';
 import '../widgets/level_chip.dart';
-import '../widgets/level_frame.dart';
+import '../widgets/look_editor.dart';
 import '../widgets/stats_card.dart';
 
 /// The signed-in user's own profile.
@@ -159,19 +160,27 @@ class _Header extends ConsumerWidget {
     final email = ref.watch(
       authNotifierProvider.select((state) => state.session?.user.email),
     );
+    final rewards = ref.watch(levelRewardsProvider).valueOrNull;
     return Column(
       children: [
-        LevelFrame(
-          level: profile.level,
-          child: ProfileAvatar(profile: profile.profile, radius: 40),
-        ),
+        ProfileAvatar(profile: profile.profile, radius: 48),
         TextButton(
           onPressed: () => _changeAvatar(context, ref),
           child: Text(loc.auth_avatar_change),
         ),
+        if (rewards != null && rewards.level > 1)
+          TextButton(
+            onPressed: () => showLookEditor(
+              context,
+              profile: profile.profile,
+              rewards: rewards,
+            ),
+            child: Text(loc.look_change),
+          ),
         Text(profile.profile.nickname, style: textTheme.headlineSmall),
         if (email != null) Text(email, style: textTheme.bodySmall),
-        if (profile.level case final level?) LevelChip(level),
+        if (profile.level case final level?)
+          LevelChip(level, userId: profile.profile.id),
         if (profile.isPrivate)
           Chip(
             avatar: const Icon(Icons.lock_outline, size: 18),

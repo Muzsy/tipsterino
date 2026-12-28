@@ -3,11 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
-import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
 
 import '../../domain/badge.dart';
 import '../state/badges_providers.dart';
+import 'badge_picture.dart';
 
 /// The badges on a profile. Hidden while there is nothing to show.
 class BadgesCard extends ConsumerWidget {
@@ -85,7 +85,7 @@ class _BadgeTile extends StatelessWidget {
           child: Column(
             spacing: 4,
             children: [
-              _BadgePicture(badge, radius: 28),
+              BadgePicture(badge.code, radius: 28, isEarned: badge.isEarned),
               Text(
                 loc.badgeName(badge.code),
                 textAlign: TextAlign.center,
@@ -104,47 +104,6 @@ class _BadgeTile extends StatelessWidget {
   }
 }
 
-class _BadgePicture extends StatelessWidget {
-  const _BadgePicture(this.badge, {required this.radius});
-
-  final UserBadge badge;
-  final double radius;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = AppSkin.of(context).palette;
-    final colors = Theme.of(context).colorScheme;
-    return CircleAvatar(
-      radius: radius,
-      backgroundColor: badge.isEarned
-          ? palette.primary
-          : colors.surfaceContainerHighest,
-      foregroundColor: badge.isEarned
-          ? palette.onPrimary
-          : colors.onSurfaceVariant,
-      child: Icon(
-        badge.isEarned ? _icon(badge.code) : Icons.lock_outline,
-        size: radius,
-      ),
-    );
-  }
-
-  static IconData _icon(BadgeCode code) => switch (code) {
-    BadgeCode.firstHit => Icons.flag,
-    BadgeCode.hits25 => Icons.visibility,
-    BadgeCode.hits100 => Icons.gps_fixed,
-    BadgeCode.longOdds => Icons.bolt,
-    BadgeCode.goalFeast => Icons.sports_soccer,
-    BadgeCode.comeback => Icons.replay,
-    BadgeCode.tasks10 => Icons.task_alt,
-    BadgeCode.tasks50 => Icons.workspace_premium,
-    BadgeCode.streak3 => Icons.local_fire_department_outlined,
-    BadgeCode.streak7 => Icons.local_fire_department,
-    BadgeCode.streak15 => Icons.whatshot,
-    BadgeCode.challengeWins5 => Icons.emoji_events,
-  };
-}
-
 class _BadgeDialog extends StatelessWidget {
   const _BadgeDialog(this.badge);
 
@@ -154,7 +113,7 @@ class _BadgeDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     return AlertDialog(
-      icon: _BadgePicture(badge, radius: 36),
+      icon: BadgePicture(badge.code, radius: 36, isEarned: badge.isEarned),
       title: Text(loc.badgeName(badge.code)),
       content: Column(
         mainAxisSize: MainAxisSize.min,

@@ -19,6 +19,16 @@ class ReactionIcon extends StatelessWidget {
         TipReaction.sweat => loc.feed_reaction_sweat,
         TipReaction.fire => loc.feed_reaction_fire,
         TipReaction.shock => loc.feed_reaction_shock,
+        TipReaction.target => loc.feed_reaction_target,
+        TipReaction.goal => loc.feed_reaction_goal,
+        TipReaction.gloves => loc.feed_reaction_gloves,
+        TipReaction.party => loc.feed_reaction_party,
+        TipReaction.crown => loc.feed_reaction_crown,
+        TipReaction.rocket => loc.feed_reaction_rocket,
+        TipReaction.hundred => loc.feed_reaction_hundred,
+        TipReaction.goat => loc.feed_reaction_goat,
+        TipReaction.trophy => loc.feed_reaction_trophy,
+        TipReaction.unicorn => loc.feed_reaction_unicorn,
       };
 
   @override

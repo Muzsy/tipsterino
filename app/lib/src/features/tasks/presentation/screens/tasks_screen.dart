@@ -5,9 +5,8 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
-import 'package:tipsterino/src/features/profile/domain/level_reward.dart';
 import 'package:tipsterino/src/features/profile/presentation/level_reward_labels.dart';
-import 'package:tipsterino/src/features/profile/presentation/state/level_rewards_provider.dart';
+import 'package:tipsterino/src/features/profile/presentation/state/level_looks_providers.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/hero_box.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
@@ -98,9 +97,8 @@ class _Level extends ConsumerWidget {
         final loc = AppLocalizations.of(context)!;
         final textTheme = Theme.of(context).textTheme;
         final palette = AppSkin.of(context).palette;
-        final reward = ref.watch(levelRewardsEnabledProvider)
-            ? LevelReward.after(board.level)
-            : null;
+        final next =
+            ref.watch(levelRewardsProvider).valueOrNull?.next ?? const [];
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 8,
@@ -132,11 +130,11 @@ class _Level extends ConsumerWidget {
             Text(
               loc.tasks_next_level(loc.number(board.nextLevelXp - board.xp)),
             ),
-            if (reward != null)
+            if (next.isNotEmpty)
               Text(
                 loc.level_rewards_next(
-                  reward.level,
-                  levelRewardTitle(loc, reward),
+                  next.first.level,
+                  next.map(loc.levelReward).join(', '),
                 ),
               ),
           ],

@@ -1493,18 +1493,140 @@ class AppLocalizationsHu extends AppLocalizations {
   String get level_title_hall_of_fame => 'Örökös tag';
 
   @override
+  String level_title_stage(String title, int stage) {
+    return '$title $stage.';
+  }
+
+  @override
+  String level_reward_frame(String title) {
+    return 'Keret és cím: $title';
+  }
+
+  @override
+  String level_reward_color(String color) {
+    return 'Keretszín: $color';
+  }
+
+  @override
+  String level_reward_reaction(String name) {
+    return 'Új reakció: $name';
+  }
+
+  @override
+  String get level_reward_pin => 'Még egy jelvény kitűzhető';
+
+  @override
+  String level_color(String color) {
+    String _temp0 = intl.Intl.selectLogic(color, {
+      'blue': 'kék',
+      'orange': 'narancs',
+      'purple': 'lila',
+      'red': 'piros',
+      'teal': 'türkiz',
+      'pink': 'rózsaszín',
+      'silver': 'ezüst',
+      'lime': 'lime',
+      'gold': 'arany',
+      'rainbow': 'szivárvány',
+      'other': 'más',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get level_rewards_endless =>
+      'A szinteknek nincs vége. Az utolsó keretre rákerül a szinted, a címed pedig tízszintenként új sorszámot kap.';
+
+  @override
+  String get look_change => 'Keret, cím és jelvény';
+
+  @override
+  String get look_frame => 'Keret';
+
+  @override
+  String get look_title => 'Cím';
+
+  @override
+  String get look_color => 'Keretszín';
+
+  @override
+  String get look_highest => 'Mindig a legmagasabb';
+
+  @override
+  String get look_none => 'Nincs';
+
+  @override
+  String get look_color_page => 'az oldal színe';
+
+  @override
+  String look_badges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kitűzött jelvények (legfeljebb $count)',
+      one: 'Kitűzött jelvény',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get look_badges_empty =>
+      'Még nincs jelvényed. Ha szerzel egyet, itt kitűzheted.';
+
+  @override
+  String get look_save => 'Mentés';
+
+  @override
+  String get event_level_up_title => 'Szintet léptél';
+
+  @override
+  String event_level_up_body(int level) {
+    return 'Elérted a $level. szintet. A jutalmadat a profilodon találod.';
+  }
+
+  @override
+  String get feed_reaction_target => 'Telitalálat';
+
+  @override
+  String get feed_reaction_goal => 'Gól';
+
+  @override
+  String get feed_reaction_gloves => 'Szép védés';
+
+  @override
+  String get feed_reaction_party => 'Ünneplés';
+
+  @override
+  String get feed_reaction_crown => 'Király';
+
+  @override
+  String get feed_reaction_rocket => 'Szárnyalsz';
+
+  @override
+  String get feed_reaction_hundred => 'Százas';
+
+  @override
+  String get feed_reaction_goat => 'Minden idők legjobbja';
+
+  @override
+  String get feed_reaction_trophy => 'Kupát érdemel';
+
+  @override
+  String get feed_reaction_unicorn => 'Ritka, mint az egyszarvú';
+
+  @override
   String get level_rewards_title => 'Szintjutalmak';
 
   @override
   String get level_rewards_info =>
-      'Ezeken a szinteken új címet és profilkeretet kapsz. A profilodon mindig a legmagasabb látszik.';
+      'Amit elértél, azt a profilodon viselheted. Mások is látják, például a ranglistán.';
 
   @override
   String get level_rewards_reached => 'Megvan';
 
   @override
   String level_rewards_next(int level, String title) {
-    return 'Következő cím a(z) $level. szinten: $title';
+    return 'Következő jutalom ($level. szint): $title';
   }
 
   @override

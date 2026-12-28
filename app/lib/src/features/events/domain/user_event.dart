@@ -71,6 +71,7 @@ class UserEvent {
     'ticket_settled' => const {'won', 'lost', 'refunded'}.contains(code),
     'badge_earned' => badge != null,
     'medal' => const {'week', 'month'}.contains(code),
+    'level_up' => amount != null,
     'task_completed' => taskTitle('en') != null,
     'challenge' || 'team' || 'machine' || 'tip_reactions' => true,
     _ => false,

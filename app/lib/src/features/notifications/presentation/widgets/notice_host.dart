@@ -13,6 +13,7 @@ import 'package:tipsterino/src/features/events/application/user_events_provider.
 import 'package:tipsterino/src/features/events/domain/user_event.dart';
 import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
+import 'package:tipsterino/src/features/profile/presentation/state/level_looks_providers.dart';
 import 'package:tipsterino/src/features/teams/domain/team_invitation.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
@@ -59,7 +60,8 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
         ..invalidate(unreadEventsProvider)
         ..invalidate(unreadTeamMessagesProvider)
         ..invalidate(teamInvitationsProvider)
-        ..invalidate(visitProvider),
+        ..invalidate(visitProvider)
+        ..invalidate(lookLoaderProvider),
     );
     // Taps on the notifications of the browser.
     _openedPaths = ref.read(pushBrowserProvider).openedPaths.listen((path) {

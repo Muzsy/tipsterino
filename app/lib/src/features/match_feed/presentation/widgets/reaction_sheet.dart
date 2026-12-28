@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/profile/domain/level_look.dart';
+import 'package:tipsterino/src/features/profile/presentation/state/level_looks_providers.dart';
 
 import '../../domain/match_card.dart';
 import '../state/match_feed_providers.dart';
@@ -66,6 +68,14 @@ class _ReactionSheetState extends ConsumerState<_ReactionSheet> {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final friend = widget.friend;
+    final rewards = ref.watch(levelRewardsProvider).valueOrNull;
+    final reactions = {
+      ...TipReaction.basic,
+      if (rewards != null)
+        for (final reward in rewards.reached<ReactionReward>()) reward.reaction,
+      // So that it can be taken back.
+      ?friend.myReaction,
+    };
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -78,10 +88,12 @@ class _ReactionSheetState extends ConsumerState<_ReactionSheet> {
               title: Text(friend.profile.nickname),
               subtitle: Text(friend.outcomes.map(loc.outcome).join(', ')),
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 12,
+              runSpacing: 8,
               children: [
-                for (final reaction in TipReaction.values)
+                for (final reaction in reactions)
                   IconButton(
                     isSelected: reaction == friend.myReaction,
                     style: reaction == friend.myReaction

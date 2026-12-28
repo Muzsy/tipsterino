@@ -20,8 +20,13 @@ A szint a `get_profile()` válaszában is benne van (`level`), és ugyanaz látj
 - A szint határa `xp_level_step × szint × (szint − 1) / 2`, 100-as lépéssel 0, 100, 300, 600, 1000 XP. A lépés módosítása mindenki szintjét újraszámolja.
 
 ## Szintjutalmak
-- Hét szinten (3, 5, 10, 15, 20, 30, 50) jár cím és egyre díszesebb profilkeret, lásd `level_reward.dart`. A szintből következnek, a szerver nem tárol róluk semmit.
-- A profilon látszanak, és aki a szintet nem láthatja, az ezeket sem.
+- A `level_rewards` tábla mondja meg, melyik szint mit ad: keret és cím (`frame`), keretszín (`color`), reakció (`reaction`) vagy még egy kitűzhető jelvény (`pin`). A 20. szintig minden szint ad valamit, utána minden ötödik.
+- **A szinteknek nincs vége.** Az utolsó keret fölött a keretre rákerül a szint, a cím pedig tízszintenként új sorszámot kap.
+- Bővítés 100-ig és tovább: új sorok a `level_rewards` táblába, migrációval. Új `code` előtt az appnak is ismernie kell (`LevelFrameKind`, `FrameColor`, `TipReaction`), mert a régi app az ismeretlen jutalmat kihagyja.
+- A játékos választ (`set_look`), a szerver a `profile_looks` táblában tárolja. Választás nélkül a legmagasabb keret és cím látszik.
+- Másokét a `get_looks` adja, egy hívással a képernyő összes avatarjához. Aki a szintet nem láthatja, az ezt sem.
+- Szintlépéskor `level_up` esemény készül.
+- TippCoin nem lehet jutalom.
 - Kapcsoló: `level_rewards_enabled`, alapból 0, 2 = csak a tesztelőknek.
 - Az oldal kinézete nem szintjutalom, az a Plusz csomagé. XP-t venni nem lehet.
 

@@ -9,6 +9,7 @@ class RankingRow extends StatelessWidget {
     required this.place,
     required this.avatar,
     required this.name,
+    this.title,
     this.detail,
     required this.score,
     this.isMe = false,
@@ -20,7 +21,10 @@ class RankingRow extends StatelessWidget {
   final Widget avatar;
   final String name;
 
-  /// Small text below the name.
+  /// What the user goes by, below the name.
+  final String? title;
+
+  /// Small text below that.
   final String? detail;
   final String score;
   final bool isMe;
@@ -28,6 +32,7 @@ class RankingRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final title = this.title;
     final detail = this.detail;
     final skin = AppSkin.of(context);
     final textTheme = Theme.of(context).textTheme;
@@ -60,6 +65,8 @@ class RankingRow extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: isMe ? textTheme.titleSmall : textTheme.bodyMedium,
                     ),
+                    if (title != null)
+                      Text(title, style: textTheme.labelMedium),
                     if (detail != null)
                       Text(detail, style: textTheme.bodySmall),
                   ],

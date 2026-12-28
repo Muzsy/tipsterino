@@ -1515,18 +1515,140 @@ class AppLocalizationsEn extends AppLocalizations {
   String get level_title_hall_of_fame => 'Hall of Famer';
 
   @override
+  String level_title_stage(String title, int stage) {
+    return '$title $stage';
+  }
+
+  @override
+  String level_reward_frame(String title) {
+    return 'Frame and title: $title';
+  }
+
+  @override
+  String level_reward_color(String color) {
+    return 'Frame color: $color';
+  }
+
+  @override
+  String level_reward_reaction(String name) {
+    return 'New reaction: $name';
+  }
+
+  @override
+  String get level_reward_pin => 'One more badge to pin';
+
+  @override
+  String level_color(String color) {
+    String _temp0 = intl.Intl.selectLogic(color, {
+      'blue': 'blue',
+      'orange': 'orange',
+      'purple': 'purple',
+      'red': 'red',
+      'teal': 'teal',
+      'pink': 'pink',
+      'silver': 'silver',
+      'lime': 'lime',
+      'gold': 'gold',
+      'rainbow': 'rainbow',
+      'other': 'other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get level_rewards_endless =>
+      'The levels never end. Your level goes on the last frame, and your title gets a new number every ten levels.';
+
+  @override
+  String get look_change => 'Frame, title and badge';
+
+  @override
+  String get look_frame => 'Frame';
+
+  @override
+  String get look_title => 'Title';
+
+  @override
+  String get look_color => 'Frame color';
+
+  @override
+  String get look_highest => 'Always the highest';
+
+  @override
+  String get look_none => 'None';
+
+  @override
+  String get look_color_page => 'color of the page';
+
+  @override
+  String look_badges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pinned badges (up to $count)',
+      one: 'Pinned badge',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get look_badges_empty =>
+      'You have no badge yet. Once you earn one, you can pin it here.';
+
+  @override
+  String get look_save => 'Save';
+
+  @override
+  String get event_level_up_title => 'Level up';
+
+  @override
+  String event_level_up_body(int level) {
+    return 'You reached level $level. Your reward is on your profile.';
+  }
+
+  @override
+  String get feed_reaction_target => 'Bullseye';
+
+  @override
+  String get feed_reaction_goal => 'Goal';
+
+  @override
+  String get feed_reaction_gloves => 'Great save';
+
+  @override
+  String get feed_reaction_party => 'Celebration';
+
+  @override
+  String get feed_reaction_crown => 'King';
+
+  @override
+  String get feed_reaction_rocket => 'Flying high';
+
+  @override
+  String get feed_reaction_hundred => 'Hundred';
+
+  @override
+  String get feed_reaction_goat => 'Greatest of all time';
+
+  @override
+  String get feed_reaction_trophy => 'Deserves a trophy';
+
+  @override
+  String get feed_reaction_unicorn => 'Rare as a unicorn';
+
+  @override
   String get level_rewards_title => 'Level rewards';
 
   @override
   String get level_rewards_info =>
-      'These levels bring a new title and profile frame. Your profile always shows the highest one.';
+      'You can wear on your profile what you have reached. Others see it too, for example on the leaderboard.';
 
   @override
   String get level_rewards_reached => 'Reached';
 
   @override
   String level_rewards_next(int level, String title) {
-    return 'Next title at level $level: $title';
+    return 'Next reward (level $level): $title';
   }
 
   @override

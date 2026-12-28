@@ -2,7 +2,27 @@ import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 
 /// The names are what the server sends.
-enum TipReaction { clap, sweat, fire, shock }
+enum TipReaction {
+  clap,
+  sweat,
+  fire,
+  shock,
+
+  // Given by levels.
+  target,
+  goal,
+  gloves,
+  party,
+  crown,
+  rocket,
+  hundred,
+  goat,
+  trophy,
+  unicorn;
+
+  /// Those that everybody has.
+  static const basic = [clap, sweat, fire, shock];
+}
 
 /// One match with the tips of the user's friends. See
 /// docs/core_logic/match_feed.md.
