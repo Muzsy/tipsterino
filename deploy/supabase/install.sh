@@ -125,7 +125,7 @@ else
   : > site-access.caddy
 fi
 
-cp "$HERE/docker-compose.tipsterino.yml" "$HERE/tipsterino.Caddyfile" "$HERE/backup.sh" "$HERE/site-access.sh" "$HERE/site-password.html" .
+cp "$HERE/docker-compose.tipsterino.yml" "$HERE/tipsterino.Caddyfile" "$HERE/backup.sh" "$HERE/old-logs.sh" "$HERE/site-access.sh" "$HERE/site-password.html" .
 mkdir -p www/releases/empty email-templates
 ln -s releases/empty www/current
 echo 'Hamarosan.' > www/releases/empty/index.html
