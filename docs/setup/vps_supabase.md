@@ -101,10 +101,13 @@ A mentés a szerveren titkosítva készül. A visszafejtő kulcs csak a fejleszt
 age-keygen -o ~/.config/tipsterino-backup.txt
 age-keygen -y ~/.config/tipsterino-backup.txt | ssh $TIPSTERINO_HOST 'cat > /srv/tipsterino/backup-recipient.txt'
 ```
-A szerver cronjában:
+A szerveren az `/etc/cron.d/tipsterino-mentes` fájl:
 ```
-0 2 * * * cd /srv/tipsterino/eles && ./backup.sh
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+0 2 * * * root cd /srv/tipsterino/eles && ./backup.sh 2>&1 | logger -t tipsterino-mentes
 ```
+Az eredménye: `journalctl -t tipsterino-mentes`.
+
 A fejlesztői gépen naponta, systemd-időzítővel, mert az a kikapcsolt gépen kimaradt futást bekapcsolás után pótolja:
 ```bash
 mkdir -p ~/.config/systemd/user
@@ -153,7 +156,13 @@ sh run.sh start
 Utána egy `./scripts/vps_release.sh eles` kell: ez teszi fel újra a függvényt, a weboldalt és a Vault két értékét. A felhasználók a régi jelszavukkal tudnak belépni.
 
 ## Karbantartás
-- **Naplók:** a szerver `/etc/docker/daemon.json` fájljában legyen méretkorlát. Ha nincs, a módosítása Docker-újraindítással jár, ami a másik projektet is érinti.
+- **Naplók mérete:** a szerver `/etc/docker/daemon.json` fájljában legyen méretkorlát. Ha nincs, a módosítása Docker-újraindítással jár, ami a másik projektet is érinti.
+- **Naplók törlése:** a tájékoztató legfeljebb 1 évet ígér, a Docker viszont csak a méretet korlátozza. Az `old-logs.sh` a 330 napnál régebbi konténereket újra létrehozza, és ezzel a naplójuk törlődik. Csak a saját mappája példányát érinti, évente nagyjából egyszer, rövid kieséssel. Az éles indulás előtt fel kell venni az `/etc/cron.d/tipsterino-naplok` fájlt:
+  ```
+  PATH=/usr/sbin:/usr/bin:/sbin:/bin
+  30 3 1 * * root /srv/tipsterino/eles/old-logs.sh 2>&1 | logger -t tipsterino-naplok
+  ```
+- **Ütemezett feladatok naplója:** az adatbázis hetente törli a 7 napnál régebbi sorokat (`cron.job_run_details`).
 - **Frissítés:** havonta, és biztonsági javításkor, előbb a `teszt` példányon. Mentés után `sh update.sh --dry-run`, majd `sh update.sh`. Előtte olvasd el a [változáslistát](https://github.com/supabase/supabase/blob/master/docker/CHANGELOG.md). Az `install.sh` elején lévő kiadást is át kell írni, a `vps_offsite.sh` fájlban pedig a Postgres verzióját.
 
 ## Kapcsolódások
