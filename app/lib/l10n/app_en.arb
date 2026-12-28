@@ -187,7 +187,7 @@
   "bet_slip_clear": "Clear",
   "bet_slip_open": "Bet slip",
   "bet_slip_title": "Bet slip",
-  "bet_slip_empty": "Your bet slip is empty. Pick odds from the matches.",
+  "bet_slip_empty": "Your bet slip is still empty. Pick a match and make your tip!",
   "bet_slip_to_matches": "Open matches",
   "bet_slip_remove": "Remove tip",
   "bet_slip_full": "A ticket can hold at most {limit} tips.",

@@ -5,8 +5,8 @@
 ## Mi látszik
 | Hol | Mi |
 | --- | --- |
-| Harang minden fő oldalon (`NotificationsBell`) | az Események olvasatlan sorainak száma |
-| Események | minden esemény, a válaszra váró barátkérések és csapatmeghívások (ezekre itt lehet válaszolni), és beszélgetésenként egy sor, ha a másik fél írt; a már olvasott beszélgetés is; a csapatchat olvasatlan üzenetei egy sorban |
+| Harang minden fő oldalon (`NotificationsBell`) | az Értesítések oldal olvasatlan sorainak száma |
+| Értesítések | minden esemény, a válaszra váró barátkérések és csapatmeghívások (ezekre itt lehet válaszolni), és beszélgetésenként egy sor, ha a másik fél írt; a már olvasott beszélgetés is; a csapatchat olvasatlan üzenetei egy sorban |
 | Profil a menüben | csak pont, ha üzenet, barátkérés, kihívás vagy csapathír vár; a szám a harangon van |
 | Profil oldal, Barátok és Kihívások sora | olvasatlan üzenetek + barátkérések, illetve kihívások, amelyekben új történt |
 | Kihívások oldal, Nyitott és Lezárt fül | hány ottani kihívásban történt új; ha nincs nyitott, de egy lezártban van új, az oldal a Lezárt fülön nyílik |

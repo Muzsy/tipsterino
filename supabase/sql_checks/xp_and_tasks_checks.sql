@@ -252,7 +252,7 @@ BEGIN
           WHERE user_id = pg_temp.uid('a') AND type = 'task_completed') <> 3
      OR NOT EXISTS (SELECT 1 FROM public.user_events
           WHERE user_id = pg_temp.uid('a') AND code = 'weekly_leagues' AND amount = 50
-            AND payload ->> 'title_hu' = 'Tippelj négy különböző bajnokságra a héten') THEN
+            AND payload ->> 'title_hu' = 'Tippelj négy különböző bajnokság meccseire a héten') THEN
     RAISE EXCEPTION 'a repeat changed the XP or the notifications';
   END IF;
   IF (pg_temp.tasks_as('b') ->> 'xp')::integer <> 0 THEN
