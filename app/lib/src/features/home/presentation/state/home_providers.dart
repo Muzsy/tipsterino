@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tipsterino/src/features/bets/domain/ticket.dart';
 import 'package:tipsterino/src/features/bets/presentation/state/tickets_providers.dart';
 import 'package:tipsterino/src/features/matches/domain/match.dart';
+import 'package:tipsterino/src/features/matches/presentation/state/leagues_providers.dart';
 
 /// Up to 3 open tickets, the one with the nearest kickoff first.
 final homeOpenTicketsProvider = FutureProvider.autoDispose<List<Ticket>>(
@@ -30,12 +31,19 @@ bool isRecentResult(Ticket ticket, DateTime now) {
       now.difference(settledAt) <= const Duration(days: 3);
 }
 
-/// The first 3 of today's matches that have not started yet.
-List<Match> nextMatchesToday(List<Match> matches, DateTime now) {
+/// The first 3 of today's matches that have not started yet. Matches of other
+/// leagues only fill the places that the own leagues leave empty.
+List<Match> nextMatchesToday(
+  List<Match> matches,
+  DateTime now,
+  LeagueSplit split,
+) {
   final today = DateUtils.dateOnly(now.toLocal());
   final left = [
     for (final match in matches)
       if (match.localDay == today && match.kickoffAt.isAfter(now)) match,
   ]..sort((a, b) => a.kickoffAt.compareTo(b.kickoffAt));
-  return left.take(3).toList();
+  final (:own, :others) = split.split(left);
+  return [...own, ...others].take(3).toList()
+    ..sort((a, b) => a.kickoffAt.compareTo(b.kickoffAt));
 }

@@ -7,16 +7,21 @@ import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
+import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
+import '../../domain/league.dart';
 import '../../domain/match.dart';
 import '../../domain/matches_filter.dart';
+import '../league_labels.dart';
 import '../state/league_table_providers.dart';
+import '../state/leagues_providers.dart';
 import '../state/matches_providers.dart';
 import '../widgets/match_rows.dart';
 import '../widgets/matches_filter_bar.dart';
 
-/// Matches of the next 7 days, grouped by day and league.
+/// Matches of the next 7 days, grouped by day and league. The user's own leagues
+/// are open, the others are one line each until tapped.
 class MatchesScreen extends ConsumerWidget {
   const MatchesScreen({super.key});
 
@@ -28,6 +33,7 @@ class MatchesScreen extends ConsumerWidget {
     final loc = AppLocalizations.of(context)!;
     final matches = ref.watch(upcomingMatchesProvider);
     final filter = ref.watch(matchesFilterProvider).valueOrNull;
+    final split = ref.watch(leagueSplitProvider);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -45,12 +51,14 @@ class MatchesScreen extends ConsumerWidget {
               IconButton(
                 icon: const Icon(Icons.refresh),
                 tooltip: loc.matches_refresh,
-                onPressed: () => ref.invalidate(upcomingMatchesProvider),
+                onPressed: () => ref
+                  ..invalidate(leaguesProvider)
+                  ..invalidate(upcomingMatchesProvider),
               ),
               const NotificationsBell(),
             ],
           ),
-          body: filter == null
+          body: filter == null || split == null
               ? const _Loading()
               : matches.when(
                   // A repeat after a failure shows the spinner, a refresh keeps the
@@ -63,7 +71,11 @@ class MatchesScreen extends ConsumerWidget {
                     onAction: () => ref.invalidate(upcomingMatchesProvider),
                   ),
                   data: (matches) {
-                    final list = _MatchList(matches: matches, filter: filter);
+                    final list = _MatchList(
+                      matches: matches,
+                      filter: filter,
+                      split: split,
+                    );
                     if (!hasSlipBeside) return list;
                     return Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -132,17 +144,84 @@ Future<void> _refresh(WidgetRef ref) async {
   }
 }
 
-class _MatchList extends ConsumerWidget {
-  const _MatchList({required this.matches, required this.filter});
+class _MatchList extends ConsumerStatefulWidget {
+  const _MatchList({
+    required this.matches,
+    required this.filter,
+    required this.split,
+  });
 
   final List<Match> matches;
   final MatchesFilter filter;
+  final LeagueSplit split;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_MatchList> createState() => _MatchListState();
+}
+
+class _MatchListState extends ConsumerState<_MatchList> {
+  /// Leagues of a day that the user opened or closed.
+  final _isOpen = <(DateTime, int), bool>{};
+
+  /// Everything below the filter, one widget for each line.
+  List<Widget> _lines(
+    List<Match> visible, {
+    required int columns,
+    required DateTime now,
+  }) {
+    final split = widget.split;
+    // One chosen league is always open, wherever it belongs.
+    final isOneLeague = widget.filter.leagueId != null;
+    final byDay = <DateTime, List<Match>>{};
+    for (final match in visible) {
+      byDay.putIfAbsent(match.localDay, () => []).add(match);
+    }
+
+    List<Widget> league(List<Match> matches, {required bool isOwn}) {
+      final first = matches.first;
+      final key = (first.localDay, first.leagueId);
+      final isOpen = _isOpen[key] ?? isOwn;
+      return [
+        _LeagueHeader(
+          key: ValueKey(key),
+          league: split.leagues[first.leagueId],
+          name: first.leagueName,
+          leagueId: first.leagueId,
+          matchCount: matches.length,
+          isOpen: isOpen,
+          onTap: () => setState(() => _isOpen[key] = !isOpen),
+        ),
+        if (isOpen)
+          for (final row in MatchRow.split(matches, columns))
+            MatchRow(matches: row, columns: columns, now: now),
+      ];
+    }
+
+    return [
+      for (final MapEntry(key: day, value: matches) in byDay.entries) ...[
+        _DayTitle(day),
+        if (isOneLeague)
+          for (final group in _groups(matches)) ...league(group, isOwn: true)
+        else ...[
+          for (final group in _groups(split.split(matches).own))
+            ...league(group, isOwn: true),
+          if (split.split(matches).others case final others
+              when others.isNotEmpty) ...[
+            const _OthersTitle(),
+            for (final group in _groups(others)) ...league(group, isOwn: false),
+          ],
+        ],
+      ],
+      const _MarketNote(),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
-    final visible = matches.where(filter.matches).toList()
+    final filter = widget.filter;
+    final visible = widget.matches.where(filter.matches).toList()
       ..sort((a, b) {
         final byDay = a.localDay.compareTo(b.localDay);
         if (byDay != 0) return byDay;
@@ -155,7 +234,7 @@ class _MatchList extends ConsumerWidget {
 
     return Column(
       children: [
-        MatchesFilterBar(matches: matches, filter: filter),
+        MatchesFilterBar(matches: widget.matches, filter: filter),
         Expanded(
           child: visible.isEmpty
               ? filter.isActive
@@ -169,41 +248,16 @@ class _MatchList extends ConsumerWidget {
                   onRefresh: () => _refresh(ref),
                   child: LayoutBuilder(
                     builder: (context, constraints) {
-                      final columns = MatchRow.columnsFor(constraints.maxWidth);
-                      final rows = [
-                        for (final group in _groups(visible))
-                          for (final (index, matches) in MatchRow.split(
-                            group,
-                            columns,
-                          ).indexed)
-                            (isFirst: index == 0, matches: matches),
-                      ];
+                      final lines = _lines(
+                        visible,
+                        columns: MatchRow.columnsFor(constraints.maxWidth),
+                        now: now,
+                      );
                       return ListView.builder(
                         physics: const AlwaysScrollableScrollPhysics(),
                         padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
-                        itemCount: rows.length + 1,
-                        itemBuilder: (context, index) {
-                          if (index == rows.length) return const _MarketNote();
-                          final row = rows[index];
-                          final match = row.matches.first;
-                          final isNewDay =
-                              index == 0 ||
-                              rows[index - 1].matches.first.localDay !=
-                                  match.localDay;
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              if (isNewDay) _DayTitle(match.localDay),
-                              if (row.isFirst)
-                                _LeagueTitle(match.leagueId, match.leagueName),
-                              MatchRow(
-                                matches: row.matches,
-                                columns: columns,
-                                now: now,
-                              ),
-                            ],
-                          );
-                        },
+                        itemCount: lines.length,
+                        itemBuilder: (_, index) => lines[index],
                       );
                     },
                   ),
@@ -214,12 +268,11 @@ class _MatchList extends ConsumerWidget {
   }
 }
 
-/// Matches of the same day and league, in the order of [sorted].
+/// Matches of the same league, in the order of [sorted].
 List<List<Match>> _groups(List<Match> sorted) {
   final groups = <List<Match>>[];
   for (final match in sorted) {
-    final last = groups.lastOrNull?.first;
-    if (last?.localDay == match.localDay && last?.leagueId == match.leagueId) {
+    if (groups.lastOrNull?.first.leagueId == match.leagueId) {
       groups.last.add(match);
     } else {
       groups.add([match]);
@@ -245,37 +298,112 @@ class _DayTitle extends StatelessWidget {
   }
 }
 
-class _LeagueTitle extends ConsumerWidget {
-  const _LeagueTitle(this.id, this.name);
+class _OthersTitle extends StatelessWidget {
+  const _OthersTitle();
 
-  final int id;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
+    child: Semantics(
+      header: true,
+      child: Text(
+        AppLocalizations.of(context)!.matches_other_leagues,
+        style: Theme.of(context).textTheme.titleMedium,
+      ),
+    ),
+  );
+}
+
+/// Line of a league. A tap shows or hides its matches of the day.
+class _LeagueHeader extends ConsumerWidget {
+  const _LeagueHeader({
+    super.key,
+    required this.league,
+    required this.name,
+    required this.leagueId,
+    required this.matchCount,
+    required this.isOpen,
+    required this.onTap,
+  });
+
+  /// Null when the leagues could not be loaded.
+  final League? league;
   final String name;
+  final int leagueId;
+  final int matchCount;
+  final bool isOpen;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
+    final skin = AppSkin.of(context);
     final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: skin.palette.muted,
+    );
+    final country = loc.country(league?.countryCode);
+    // In the place of the number: open, the matches can be seen.
+    final hasTable = isOpen && ref.watch(matchDataEnabledProvider);
+    final radius = skin.controlRadius;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
-      child: Row(
-        spacing: 8,
-        children: [
-          Expanded(
-            child: Text(
-              name,
-              style: theme.textTheme.titleSmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Material(
+        color: isOpen ? Colors.transparent : skin.palette.raised,
+        borderRadius: radius,
+        child: Row(
+          children: [
+            Expanded(
+              child: Semantics(
+                expanded: isOpen,
+                button: true,
+                child: InkWell(
+                  borderRadius: radius,
+                  onTap: onTap,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 48),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: Row(
+                        spacing: 8,
+                        children: [
+                          Expanded(
+                            child: Text.rich(
+                              TextSpan(
+                                text: name,
+                                style: theme.textTheme.titleSmall,
+                                children: [
+                                  if (country != null)
+                                    TextSpan(text: '  $country', style: muted),
+                                ],
+                              ),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          if (!hasTable)
+                            Text(loc.matches_count(matchCount), style: muted),
+                          Icon(
+                            isOpen ? Icons.expand_less : Icons.expand_more,
+                            color: skin.palette.muted,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
-          ),
-          if (ref.watch(matchDataEnabledProvider))
-            TextButton(
-              onPressed: () => context.goNamed(
-                'league',
-                pathParameters: {'leagueId': '$id'},
+            if (hasTable)
+              TextButton(
+                onPressed: () => context.goNamed(
+                  'league',
+                  pathParameters: {'leagueId': '$leagueId'},
+                ),
+                child: Text(loc.league_table),
               ),
-              child: Text(AppLocalizations.of(context)!.league_table),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -131,7 +131,46 @@
   "matches_empty": "There are no matches in the next 7 days.",
   "matches_empty_filtered": "No match fits the filters.",
   "matches_filter_all_days": "All days",
-  "matches_filter_all_leagues": "All leagues",
+  "matches_own_leagues": "My leagues",
+  "matches_other_leagues": "More leagues",
+  "matches_count": "{count, plural, one{1 match} other{{count} matches}}",
+  "@matches_count": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "leagues_title": "Leagues",
+  "leagues_search": "League or country",
+  "leagues_search_empty": "No such league.",
+  "leagues_no_matches": "no match within 7 days",
+  "leagues_add": "Add to my leagues: {league}",
+  "@leagues_add": {
+    "placeholders": {
+      "league": { "type": "String" }
+    }
+  },
+  "leagues_remove": "Remove from my leagues: {league}",
+  "@leagues_remove": {
+    "placeholders": {
+      "league": { "type": "String" }
+    }
+  },
+  "league_country": "{code, select, HU{Hungary} EU{Europe} GB_ENG{England} GB_SCT{Scotland} ES{Spain} IT{Italy} DE{Germany} FR{France} NL{Netherlands} PT{Portugal} TR{Turkey} BE{Belgium} AU{Australia} NO{Norway} SE{Sweden} BR{Brazil} US{USA} other{}}",
+  "@league_country": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "admin_tab_leagues": "Leagues",
+  "admin_league_on_info": "Its matches appear within half an hour. Without odds from the source nobody can bet on them, so check here later.",
+  "admin_league_off_info": "Its matches disappear from the list. The results of submitted tickets are still downloaded.",
+  "admin_league_odds": "{matches} matches in 7 days, {withOdds} with odds",
+  "@admin_league_odds": {
+    "placeholders": {
+      "matches": { "type": "int" },
+      "withOdds": { "type": "int" }
+    }
+  },
   "matches_filter_clear": "Clear filters",
   "matches_no_odds": "No odds",
   "matches_odds_stale": "Waiting for update",

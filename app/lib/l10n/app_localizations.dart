@@ -848,11 +848,89 @@ abstract class AppLocalizations {
   /// **'All days'**
   String get matches_filter_all_days;
 
-  /// No description provided for @matches_filter_all_leagues.
+  /// No description provided for @matches_own_leagues.
   ///
   /// In en, this message translates to:
-  /// **'All leagues'**
-  String get matches_filter_all_leagues;
+  /// **'My leagues'**
+  String get matches_own_leagues;
+
+  /// No description provided for @matches_other_leagues.
+  ///
+  /// In en, this message translates to:
+  /// **'More leagues'**
+  String get matches_other_leagues;
+
+  /// No description provided for @matches_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 match} other{{count} matches}}'**
+  String matches_count(int count);
+
+  /// No description provided for @leagues_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Leagues'**
+  String get leagues_title;
+
+  /// No description provided for @leagues_search.
+  ///
+  /// In en, this message translates to:
+  /// **'League or country'**
+  String get leagues_search;
+
+  /// No description provided for @leagues_search_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No such league.'**
+  String get leagues_search_empty;
+
+  /// No description provided for @leagues_no_matches.
+  ///
+  /// In en, this message translates to:
+  /// **'no match within 7 days'**
+  String get leagues_no_matches;
+
+  /// No description provided for @leagues_add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my leagues: {league}'**
+  String leagues_add(String league);
+
+  /// No description provided for @leagues_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from my leagues: {league}'**
+  String leagues_remove(String league);
+
+  /// No description provided for @league_country.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, HU{Hungary} EU{Europe} GB_ENG{England} GB_SCT{Scotland} ES{Spain} IT{Italy} DE{Germany} FR{France} NL{Netherlands} PT{Portugal} TR{Turkey} BE{Belgium} AU{Australia} NO{Norway} SE{Sweden} BR{Brazil} US{USA} other{}}'**
+  String league_country(String code);
+
+  /// No description provided for @admin_tab_leagues.
+  ///
+  /// In en, this message translates to:
+  /// **'Leagues'**
+  String get admin_tab_leagues;
+
+  /// No description provided for @admin_league_on_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Its matches appear within half an hour. Without odds from the source nobody can bet on them, so check here later.'**
+  String get admin_league_on_info;
+
+  /// No description provided for @admin_league_off_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Its matches disappear from the list. The results of submitted tickets are still downloaded.'**
+  String get admin_league_off_info;
+
+  /// No description provided for @admin_league_odds.
+  ///
+  /// In en, this message translates to:
+  /// **'{matches} matches in 7 days, {withOdds} with odds'**
+  String admin_league_odds(int matches, int withOdds);
 
   /// No description provided for @matches_filter_clear.
   ///

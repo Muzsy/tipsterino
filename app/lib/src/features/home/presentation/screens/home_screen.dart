@@ -22,6 +22,8 @@ import 'package:tipsterino/src/features/machine/presentation/state/machine_provi
 import 'package:tipsterino/src/features/machine/presentation/widgets/machine_block.dart';
 import 'package:tipsterino/src/features/match_feed/presentation/state/match_feed_providers.dart';
 import 'package:tipsterino/src/features/match_feed/presentation/widgets/match_feed_block.dart';
+import 'package:tipsterino/src/features/matches/domain/match.dart';
+import 'package:tipsterino/src/features/matches/presentation/state/leagues_providers.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_rows.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
@@ -286,7 +288,10 @@ class _TodayMatches extends ConsumerWidget {
     final loc = AppLocalizations.of(context)!;
     final matches = ref.watch(upcomingMatchesProvider);
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
-    final today = nextMatchesToday(matches.valueOrNull ?? const [], now);
+    final split = ref.watch(leagueSplitProvider);
+    final today = split == null
+        ? const <Match>[]
+        : nextMatchesToday(matches.valueOrNull ?? const [], now, split);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -297,7 +302,7 @@ class _TodayMatches extends ConsumerWidget {
         ),
         if (matches.hasError && !matches.isLoading)
           LoadErrorCard(onRetry: () => ref.invalidate(upcomingMatchesProvider))
-        else if (!matches.hasValue)
+        else if (!matches.hasValue || split == null)
           const Padding(
             padding: EdgeInsets.all(24),
             child: Center(child: CircularProgressIndicator()),

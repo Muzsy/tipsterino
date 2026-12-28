@@ -1,7 +1,7 @@
 # Meccsek és oddsok betöltése
 
 ## 🎯 Funkció
-A `sync-fixtures` cron feladat 30 percenként elindítja az azonos nevű Edge Functiont, amely letölti a következő hét meccseit és 1X2 oddsait. A `sync-results` 5 percenként ugyanezt a függvényt hívja `{"task": "results"}` törzzsel, és azoknak az esedékes meccseknek az eredményét kéri le, amelyekre nyitott tipp vár.
+A `sync-fixtures` cron feladat 30 percenként elindítja az azonos nevű Edge Functiont, amely letölti a következő hét meccseit, és `odds_refresh_minutes` percenként (120) az 1X2 oddsaikat. A `sync-results` 5 percenként ugyanezt a függvényt hívja `{"task": "results"}` törzzsel, és azoknak az esedékes meccseknek az eredményét kéri le, amelyekre nyitott tipp vár.
 
 A `sync-match-data` a meccsrészleteket, a tabellákat és a csapatcímereket tölti le, ha be vannak kapcsolva: `docs/core_logic/match_data.md`.
 
@@ -43,7 +43,9 @@ Pro csomagra váltáskor az `API_FOOTBALL_PLAN` sort törölni kell. A 6 óránk
 A szerveren a függvény titkai az `.env.functions` fájlban vannak, a két Vault-értéket a `./scripts/vps_release.sh` írja be (`docs/setup/vps_supabase.md`). Amíg a két Vault-érték hiányzik, az ütemezett feladat nem csinál semmit.
 
 ### Kérések száma
-Futásonként 8 meccskérés (naponta egy), bajnokságonként nagyjából 1–3 oldal odds, és 20 áthelyezett meccsenként egy kérés. Hét bajnoksággal ez legfeljebb kb. 30, naponta kb. 1400. Az eredménykérés csak nyitott tippre váró meccsnél fut: kezdési időpontonként jellemzően 1–3, elhalasztott meccsnél a 48 óra alatt kb. 35. A Pro csomag 7500-at enged, az ingyenes 100-hoz a fenti `free` beállítás kell.
+Futásonként 8 meccskérés (naponta egy), és 20 áthelyezett meccsenként egy kérés. Ez a bajnokságok számától független, naponta kb. 400. Az odds bajnokságonként 1–4 oldal, kétóránként: 21 bajnoksággal naponta kb. 600 (becslés). Az adatok (`match_data.md`) ehhez jönnek hozzá. A próbaoldal és az éles oldal ugyanazt a napi keretet használja.
+
+Az esedékes bajnokságokat a `leagues_due_for_odds()` adja meg. Sikertelen letöltés után a bajnokság a következő futásban, 30 perc múlva újra sorra kerül. Az `odds_refresh_minutes` maradjon jóval az `odds_stale_hours` alatt, különben két letöltés között leáll a fogadás. Az eredménykérés csak nyitott tippre váró meccsnél fut: kezdési időpontonként jellemzően 1–3, elhalasztott meccsnél a 48 óra alatt kb. 35. A Pro csomag 7500-at enged, az ingyenes 100-hoz a fenti `free` beállítás kell.
 
 ### Hibakezelés
 - Egy sikertelen nap vagy bajnokság nem állítja meg a többit; a válasz ilyenkor 502, a részletek a függvény naplójában vannak.
