@@ -259,19 +259,19 @@ BEGIN
   -- Low odds need the stake that wins at least 1 TippCoin after rounding down.
   RESET ROLE;
   UPDATE public.app_settings SET value = 10 WHERE key = 'stake_min';
-  UPDATE public.odds SET home = 1.08 WHERE fixture_id = -2;
-  UPDATE public.odds SET home = 1.01 WHERE fixture_id = -3;
+  UPDATE public.odds SET home = 1.08 WHERE fixture_id = -110;
+  UPDATE public.odds SET home = 1.01 WHERE fixture_id = -111;
   PERFORM public.post_coin_transaction(v_a, 'adjustment', 500, 'tickets_checks_low', 'tickets_checks');
   SET LOCAL ROLE authenticated;
   FOR v_case IN
     SELECT * FROM (VALUES
-      (10, ARRAY[pg_temp.tip(-2, 'home', 1.08)], 13, NULL::integer),
-      (12, ARRAY[pg_temp.tip(-2, 'home', 1.08)], 13, NULL),
-      (13, ARRAY[pg_temp.tip(-2, 'home', 1.08)], NULL, 14),
-      (99, ARRAY[pg_temp.tip(-3, 'home', 1.01)], 100, NULL),
-      (100, ARRAY[pg_temp.tip(-3, 'home', 1.01)], NULL, 101),
-      (10, ARRAY[pg_temp.tip(-2, 'home', 1.08), pg_temp.tip(-3, 'home', 1.01)], 11, NULL),
-      (11, ARRAY[pg_temp.tip(-2, 'home', 1.08), pg_temp.tip(-3, 'home', 1.01)], NULL, 12)
+      (10, ARRAY[pg_temp.tip(-110, 'home', 1.08)], 13, NULL::integer),
+      (12, ARRAY[pg_temp.tip(-110, 'home', 1.08)], 13, NULL),
+      (13, ARRAY[pg_temp.tip(-110, 'home', 1.08)], NULL, 14),
+      (99, ARRAY[pg_temp.tip(-111, 'home', 1.01)], 100, NULL),
+      (100, ARRAY[pg_temp.tip(-111, 'home', 1.01)], NULL, 101),
+      (10, ARRAY[pg_temp.tip(-110, 'home', 1.08), pg_temp.tip(-111, 'home', 1.01)], 11, NULL),
+      (11, ARRAY[pg_temp.tip(-110, 'home', 1.08), pg_temp.tip(-111, 'home', 1.01)], NULL, 12)
     ) AS c(stake, tips, min, payout)
   LOOP
     v_answer := pg_temp.submit(v_case.stake, VARIADIC v_case.tips);
