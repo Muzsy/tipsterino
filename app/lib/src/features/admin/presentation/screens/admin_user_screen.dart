@@ -98,6 +98,27 @@ class _UserView extends ConsumerWidget {
     doneMessage: AppLocalizations.of(context)!.admin_setting_saved,
   );
 
+  Future<void> _setTester(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
+    return _open(
+      context,
+      ref,
+      StaffFormDialog(
+        title: user.isTester ? loc.admin_remove_tester : loc.admin_make_tester,
+        submitLabel: loc.admin_setting_save,
+        validate: () => null,
+        submit: () async {
+          await ref
+              .read(adminRepositoryProvider)!
+              .setTester(user.profile.id, isTester: !user.isTester);
+          return null;
+        },
+        children: [if (!user.isTester) Text(loc.admin_tester_info)],
+      ),
+      doneMessage: loc.admin_setting_saved,
+    );
+  }
+
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
     final router = GoRouter.of(context);
     final isDone = await openStaffForm(
@@ -141,6 +162,8 @@ class _UserView extends ConsumerWidget {
                 const SizedBox(height: 8),
                 if (user.isModerator)
                   LabelValueRow(loc.admin_user_role, loc.admin_role_moderator),
+                if (user.isTester)
+                  LabelValueRow(loc.admin_user_role, loc.admin_role_tester),
                 if (user.isSuspended)
                   LabelValueRow(
                     loc.admin_suspended,
@@ -222,6 +245,14 @@ class _UserView extends ConsumerWidget {
                     user.isModerator
                         ? loc.admin_remove_moderator
                         : loc.admin_make_moderator,
+                  ),
+                ),
+                OutlinedButton(
+                  onPressed: () => _setTester(context, ref),
+                  child: Text(
+                    user.isTester
+                        ? loc.admin_remove_tester
+                        : loc.admin_make_tester,
                   ),
                 ),
                 TextButton(

@@ -74,11 +74,11 @@ UserEvent _tippcoinEvent() {
   );
 }
 
-UserEvent _messageEvent() {
+UserEvent _machineEvent() {
   final now = DateTime.now();
   return UserEvent(
-    id: 'message-1',
-    type: 'message',
+    id: 'machine-1',
+    type: 'machine',
     code: '',
     amount: null,
     payload: null,
@@ -91,7 +91,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('mark all read honors current filter and shows snackbar', (tester) async {
-    final repo = FakeMarkAllReadRepository([_tippcoinEvent(), _messageEvent()]);
+    final repo = FakeMarkAllReadRepository([_tippcoinEvent(), _machineEvent()]);
     await tester.pumpWidget(_buildTestApp(repo));
     await _openEvents(tester);
 
@@ -99,7 +99,7 @@ void main() {
 
     // default filter shows both events
     expect(find.text(loc.eventSignupBonusTitle), findsOneWidget);
-    expect(find.text('message'), findsWidgets);
+    expect(find.text(loc.machine_title), findsWidgets);
 
     await tester.tap(find.text(loc.eventsFilterCredits));
     await tester.pumpAndSettle();
@@ -119,7 +119,7 @@ void main() {
     await tester.tap(markAllButton);
     await tester.pumpAndSettle();
 
-    expect(repo.markReadIds, contains('message-1'));
+    expect(repo.markReadIds, contains('machine-1'));
     expect(find.text(loc.eventsMarkAllReadSuccess), findsWidgets);
   });
 }

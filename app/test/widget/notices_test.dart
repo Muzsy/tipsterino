@@ -205,7 +205,7 @@ void main() {
       unreadEvents: [
         _challengeEvent('c1', 'accepted', 2),
         _challengeEvent('c1', 'invited', 1),
-        testEvent('x', type: 'task_completed'),
+        testEvent('x', type: 'machine'),
       ],
     );
     // 2 conversations, 1 received request, 3 events.

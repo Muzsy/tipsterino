@@ -63,7 +63,11 @@ Az éles példánynál: `tipsterino.hu`, `www.tipsterino.hu`, `api.tipsterino.hu
 ./scripts/vps_release.sh teszt                  # adatbázis, szolgáltatások, függvény, weboldal
 ./scripts/vps_release.sh teszt --previous-web   # vissza az előző weboldalra
 ```
-- Csak a `main` ágon lévő, commitolt változat adható ki. Az `eles` kiadás mindig friss mentéssel indul.
+- Csak a `main` ágon lévő, commitolt változat adható ki. Az `eles` kiadás ezen felül:
+  - csak olyan változatot fogad el, amely a próbaoldalon éppen fut, ezért előbb mindig a `teszt` kiadás jön;
+  - friss mentéssel indul;
+  - a mentést a fejlesztői gépen, eldobható adatbázisba visszaállítja, és ott lefuttatja az új migrációkat. Ha bármelyik hibás, az éles példányhoz nem nyúl. A migrációk ideje is látszik: ami itt sokáig tart, az élesben is feltarthatja a játékosokat. A legelső kiadásnál ez kimarad, mert még nincs adat.
+- Az `eles` kiadáshoz a fejlesztői gépen futnia kell a Dockernek, és kell az `export TIPSTERINO_BACKUP_IDENTITY=~/.config/tipsterino-backup.txt`. A próba külön is futtatható: `./scripts/vps_offsite.sh --rehearse`.
 - Az első kiadás létrehozza a böngészős értesítések kulcsait az `.env.functions` fájlban (`docs/core_logic/push.md`), kézi beállítás nem kell. Utána mentsd el újra a fájlt a jelszókezelőbe: új kulccsal mindenkinek újra be kellene kapcsolnia az értesítést.
 - Minden migráció egy tranzakció: a hibás nem hagy nyomot, és megállítja a kiadást. Kiadott migrációt visszavonni csak új migrációval vagy mentésből lehet.
 - Ha a `docker-compose.tipsterino.yml`, a `tipsterino.Caddyfile` vagy egy levél szövege változott, a kiadás a saját Caddyt és a belépést újraindítja, ez néhány másodperc kiesés. A közös Caddyhez nem nyúl.

@@ -19,8 +19,8 @@ Ezek az esetek a standard grant pipeline pre-ellenőrzésében szerepelnek; a pi
 
 ## Napi limit
 
-- Az **UTC nap** (00:00–23:59 UTC) határozza meg az idempotens napi kiosztást, a DB-ben tartjuk nyilván.
-- A `reward_grants.grant_day DATE` mező tartalmazza a kiosztás napját: `(now() AT TIME ZONE 'UTC')::date`.
+- A **magyar idő szerinti nap** (`Europe/Budapest`, mint a feladatoknál és a napi kérdésnél) határozza meg az idempotens napi kiosztást, a DB-ben tartjuk nyilván.
+- A `reward_grants.grant_day DATE` mező tartalmazza a kiosztás napját: `public.game_day(now())`. Az időzóna egyetlen helyen, a `period_bounds()` függvényben van.
 - A `daily_bonus` esetén a `grant_day` mező nem lehet NULL (a migráció egy CHECK constrainttel biztosítja).
 - A `reward_grants_user_daily_bonus_day_unique` partial unique index (user_id, code, grant_day WHERE code = 'daily_bonus') garantálja, hogy minden user naponta egyszer kaphat `daily_bonus`-t.
 
@@ -41,13 +41,13 @@ Ezek az esetek a standard grant pipeline pre-ellenőrzésében szerepelnek; a pi
   - `amount` (integer) – a kiosztott `tippcoins` mennyisége (ha nincs grant, akkor 0).
   - `reason` (text) – például `not_authenticated`, `not_verified`, `already_granted`, `granted`.
 - Opcióként javasolt mező:
-  - `next_eligible_at` (timestamptz) – az a következő UTC időpont, amikor a user újra igényelheti a bónuszt; UI szinten fontos mutató.
+  - `next_eligible_at` (timestamptz) – az az időpont (magyar idő szerint a következő éjfél), amikor a user újra igényelheti a bónuszt; UI szinten fontos mutató.
 
 ## Mellékhatások
 
 Ha a grant megtörténik:
 
-1. `reward_grants` – új rekord (`code = 'daily_bonus'`, `grant_day = (now() AT TIME ZONE 'UTC')::date`, `amount` a definícióból).
+1. `reward_grants` – új rekord (`code = 'daily_bonus'`, `grant_day = public.game_day(now())`, `amount` a definícióból).
 2. `coins_ledger` és `user_stats.tippcoins` – a `post_coin_transaction()` könyveli a mozgást és növeli az egyenleget.
 3. `user_events` – új esemény készül:
    - `type = 'tippcoin_credit'`
@@ -59,7 +59,7 @@ Ha a grant megtörténik:
 
 - A `next_eligible_at` mező és az aktuális idő (`now()`) határozza meg a tile állapotát.
 - `available`: a user most jogosult (`next_eligible_at` hiányzik vagy `<= now()`), a claim gomb aktív.
-- `claimed`: a napi bónuszt már igényelték, ezért a `next_eligible_at` jövőbeli (tipikusan a következő napi 00:00 UTC); a tile letilthatja a claim gombot.
+- `claimed`: a napi bónuszt már igényelték, ezért a `next_eligible_at` jövőbeli (magyar idő szerint a következő éjfél); a tile letilthatja a claim gombot.
 - `offline`: nincs hálózati kapcsolat; az utolsó cache-elt `next_eligible_at` alapján becsülhető, melyik állapot valószínű (ha `<= now()` → `available`, egyébként `claimed`).
 - A claimed állapotot **ne** az inbox `read_at` mezője alapján számítsuk, mert az csak az esemény olvasottságát jelzi, nem a grant tényét.
 

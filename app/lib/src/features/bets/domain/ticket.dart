@@ -99,7 +99,7 @@ class TicketTip {
     homeTeam: map['home_team'] as String,
     awayTeam: map['away_team'] as String,
     kickoffAt: DateTime.parse(map['kickoff_at'] as String),
-    outcome: BetOutcome.values.byName(map['outcome'] as String),
+    outcome: BetOutcome.values.asNameMap()[map['outcome']],
     odds: (map['odds'] as num).toDouble(),
     status: TipStatus.values.firstWhere(
       (status) => status.code == map['status'],
@@ -114,7 +114,9 @@ class TicketTip {
   final String homeTeam;
   final String awayTeam;
   final DateTime kickoffAt;
-  final BetOutcome outcome;
+
+  /// Null for a kind of tip that only a newer version of the app knows.
+  final BetOutcome? outcome;
   final double odds;
   final TipStatus status;
 

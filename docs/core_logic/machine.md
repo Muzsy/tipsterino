@@ -5,7 +5,7 @@ Heti játék barát nélkül is: a játékos ugyanarra az 5 meccsre tippel, mint
 ## Be- és kikapcsolás
 | `app_settings` kulcs | Alapérték | Mit állít |
 | --- | --- | --- |
-| `machine_enabled` | 0 | 0 = ki, 1 = be. Kikapcsolva nem indul új forduló, és nem lehet tippelni; a már futót a szerver végigviszi |
+| `machine_enabled` | 0 | 0 = ki, 1 = be, 2 = csak a tesztelőknek. Kikapcsolva nem indul új forduló, és nem lehet tippelni; a már futót a szerver végigviszi |
 | `machine_round_matches` | 5 | meccsek száma egy héten |
 | `machine_round_min_matches` | 3 | péntektől ennyi meccs is elég |
 | `machine_win_xp` | 30 | a győzelem XP-je |

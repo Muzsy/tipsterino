@@ -76,7 +76,7 @@ final newsProvider = Provider.autoDispose<News>((ref) {
     friendRequests: receivedRequests(requests ?? const []).length,
     challengeIds: {for (final event in events ?? const []) ?event.challengeId},
     hasTeamNews: (events ?? const []).any((event) => event.isTeam),
-    events: events?.length ?? 0,
+    events: (events ?? const []).where((event) => event.isKnown).length,
   );
 });
 

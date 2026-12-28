@@ -72,12 +72,12 @@ A `user_events` nem publikus. Anon felhasználó nem férhet hozzá.
 
 **Logika:**
 - TippCoin eseményeknél a `code` tipikusan a jutalom/bónusz kódja.
-- A schema `NULL` értéket is enged (`user_events_code_format` check), ezért a kliens
-  fallback szöveggel kezeli a hiányzó kódot.
+- A schema `NULL` értéket is enged (`user_events_code_format` check), ezért a hiányzó
+  kód nem okozhat hibát a kliensben.
 - Kliens oldali szerződés:
   - parse: null `code` nem dob exceptiont.
-  - render: fallback `${type}` vagy `${type}:${code}` forma, ahol a `:code` csak
-    nem üres kód esetén jelenik meg.
+  - render: amihez nincs szöveg (`UserEvent.isKnown` hamis), azt a kliens nem
+    mutatja és nem számolja. Olvasatlan marad, és az új verzió már megmutatja.
 
 #### 5) `amount` (integer, nullable)
 **Szerep:**
@@ -182,8 +182,8 @@ A tábla nem tárol lokalizált szöveget.
 
 Megjelenítés:
 - a kliens a `type` + `code` alapján választ UI komponenst és lokalizált szöveget.
-- ha a `code` `NULL` vagy üres, a kliens type-alapú fallback szöveget használ
-  és nem törik el a feed render.
+- az ismeretlen `type` vagy `code` kimarad a listából. Új eseményfajtánál a
+  `UserEvent.isKnown` is bővítendő.
 - a `payload` mező adja a dinamikus értékeket (pl. küldő nickname, összeg, stb.).
 
 ## 📎 Kapcsolódások

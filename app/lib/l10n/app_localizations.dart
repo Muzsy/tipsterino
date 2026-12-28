@@ -5506,6 +5506,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'There are no changes yet.'**
   String get admin_setting_changes_none;
+
+  /// No description provided for @admin_role_tester.
+  ///
+  /// In en, this message translates to:
+  /// **'Tester'**
+  String get admin_role_tester;
+
+  /// No description provided for @admin_make_tester.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a tester'**
+  String get admin_make_tester;
+
+  /// No description provided for @admin_remove_tester.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer a tester'**
+  String get admin_remove_tester;
+
+  /// No description provided for @admin_tester_info.
+  ///
+  /// In en, this message translates to:
+  /// **'A tester also sees the features set to “Testers only”. The staff always sees them.'**
+  String get admin_tester_info;
+
+  /// No description provided for @admin_setting_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get admin_setting_off;
+
+  /// No description provided for @admin_setting_testers.
+  ///
+  /// In en, this message translates to:
+  /// **'Testers only'**
+  String get admin_setting_testers;
+
+  /// No description provided for @admin_setting_on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get admin_setting_on;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -73,6 +73,10 @@ class FakeAdminRepository implements AdminRepository {
       calls.add('moderator $userId $isModerator');
 
   @override
+  Future<void> setTester(String userId, {required bool isTester}) async =>
+      calls.add('tester $userId $isTester');
+
+  @override
   Future<StaffRefusal?> deleteUser(
     String userId, {
     required String nickname,

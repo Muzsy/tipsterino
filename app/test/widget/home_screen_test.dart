@@ -84,7 +84,7 @@ void main() {
           unreadEventsProvider.overrideWith(
             (_) => Stream.value([
               for (var i = 0; i < 4; i++)
-                testEvent('$i', type: 'task_completed'),
+                testEvent('$i', type: 'machine'),
             ]),
           ),
           matchesRepositoryProvider.overrideWithValue(

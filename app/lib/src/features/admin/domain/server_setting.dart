@@ -6,6 +6,7 @@ class ServerSetting {
     required this.min,
     required this.max,
     required this.description,
+    this.hasTesterMode = false,
   });
 
   factory ServerSetting.fromMap(Map<String, dynamic> map) => ServerSetting(
@@ -14,6 +15,7 @@ class ServerSetting {
     min: map['min'] as int,
     max: map['max'] as int,
     description: map['description'] as String,
+    hasTesterMode: map['tester_mode'] == true,
   );
 
   final String key;
@@ -23,6 +25,11 @@ class ServerSetting {
 
   /// In Hungarian, from the database, so that a new setting needs no new app.
   final String description;
+
+  /// A switch with a third value, [testersOnly].
+  final bool hasTesterMode;
+
+  static const testersOnly = 2;
 
   bool get isSwitch => min == 0 && max == 1;
 }

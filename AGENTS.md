@@ -174,6 +174,17 @@ A külföldi indulás nyitott kérdései: `docs/setup/launch.md`.
 
 ---
 
+## Új funkció az éles oldalon
+
+Kiadáskor előbb a szerver frissül, utána a weboldal, és a játékosnál még órákig nyitva lehet a régi oldal. Ezért:
+
+* **A szerver csak bővülhet.** Az előző appváltozatnak az új adatbázissal is működnie kell. Függvényt, mezőt, oszlopot törölni, átnevezni vagy más jelentéssel tovább használni csak egy későbbi kiadásban lehet, amikor már az előző változat sem használja.
+* **Az ismeretlen értéket az app kihagyja.** Új eseményfajta, feladat, jelvény, tippfajta a régi app képernyőjét nem törheti el. A szerver értékét ne `values.byName()` olvassa, ha a lista bővülhet (`app/test/unit/newer_server_test.dart`).
+* **Minden új funkció kapcsoló mögé kerül**, kikapcsolva, tesztelői állással (`docs/data_model/app_settings_table_doc.md`).
+* **A migráció a meglévő adatokkal is fusson le.** Új kötelező oszlopnak legyen alapértéke, új megszorítás előtt a régi sorokat rendbe kell tenni. Az éles kiadás ezt a mentés másolatán előre lefuttatja (`docs/setup/vps_supabase.md`).
+
+---
+
 ## Codex/AI agent „tiltások” (gyakori hibák)
 
 * Ne módosíts `.env` fájlt és ne írd ki/logold a tartalmát.

@@ -32,6 +32,7 @@ class StaffUser {
     required this.profile,
     required this.createdAt,
     this.isModerator = false,
+    this.isTester = false,
     this.canAct = true,
     this.isSuspended = false,
     this.suspendedUntil,
@@ -49,6 +50,7 @@ class StaffUser {
     profile: FriendProfile.fromMap(map),
     createdAt: DateTime.parse(map['created_at'] as String),
     isModerator: map['role'] == 'moderator',
+    isTester: map['is_tester'] == true,
     canAct: map['can_act'] as bool,
     isSuspended: map['is_suspended'] as bool,
     suspendedUntil: _time(map['suspended_until']),
@@ -80,6 +82,9 @@ class StaffUser {
   final int reports;
 
   // The rest is only for admins.
+
+  /// Sees the features that are switched on for the testers only.
+  final bool isTester;
   final String? email;
   final bool isEmailConfirmed;
   final DateTime? lastSignInAt;

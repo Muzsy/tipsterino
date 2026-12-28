@@ -23,6 +23,18 @@ on conflict (user_id) do update set role = 'admin';
 
 Moderátort az admin jelöl ki a felhasználó oldalán.
 
+## Új funkció csak a tesztelőknek
+Az éles oldalon is kipróbálható egy új funkció úgy, hogy a játékosok nem látják:
+1. A Felhasználók fülön a játékos oldalán: „Tesztelővé teszem”. A kezelők külön kijelölés nélkül is tesztelők.
+2. A Beállítások fülön a kapcsoló állása: „Csak tesztelőknek”.
+3. Ha rendben van, a kapcsoló „Be” állásba kerül. A tesztelő újratöltés után látja a változást.
+
+Ezt az állást a `daily_question_enabled`, `badges_enabled`, `machine_enabled`, `match_data_enabled` és `club_crests_enabled` ismeri. Szándékosan nincs a `teams_enabled`, a `feed_enabled` és a `push_enabled` kapcsolónál, mert azok más játékosokat is érintenek (meghívó, a barátok tippjei, értesítés). Ezeket a próbaoldalon kell kipróbálni.
+
+Tesztelői állásban is igaz:
+- A tesztelő jelvénye és XP-je megmarad, és mások is látják, például a ranglistán.
+- A mindenkinek közös feladatok között nincs olyan, amelyhez a funkció kell.
+
 ## Szabályok
 - A jogosultságot minden `staff_…` függvény elején a `require_staff()` ellenőrzi. A `staff` és a `staff_decisions` táblát a kliens nem éri el. Új kezelői függvénynél is ez legyen az első sor.
 - Ugyanarról az üzenetről, profilról vagy csapatnévről szóló jelentések egy kártyán vannak, és együtt zárulnak le.
@@ -34,4 +46,4 @@ Moderátort az admin jelöl ki a felhasználó oldalán.
 - A beállítások leírása az adatbázisból jön, ezért csak magyarul van meg, viszont új beállításhoz nem kell új app.
 
 ## Ellenőrzés
-`supabase/sql_checks/staff_checks.sql`, `app/test/widget/admin_test.dart`, `app/test/integration/admin_integration_test.dart`
+`supabase/sql_checks/staff_checks.sql`, `supabase/sql_checks/tester_mode_checks.sql`, `app/test/widget/admin_test.dart`, `app/test/integration/admin_integration_test.dart`

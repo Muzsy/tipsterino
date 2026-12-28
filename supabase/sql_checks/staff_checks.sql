@@ -71,7 +71,7 @@ DECLARE
 BEGIN
   -- Tables and helpers are closed, and guests cannot call anything.
   FOREACH v_role IN ARRAY ARRAY['anon', 'authenticated', 'service_role'] LOOP
-    FOREACH v_table IN ARRAY ARRAY['public.staff', 'public.staff_decisions'] LOOP
+    FOREACH v_table IN ARRAY ARRAY['public.staff', 'public.staff_decisions', 'public.testers'] LOOP
       PERFORM pg_temp.expect(v_role || ' has no access to ' || v_table,
         NOT has_table_privilege(v_role, v_table, 'SELECT, INSERT, UPDATE, DELETE, TRUNCATE'));
     END LOOP;
@@ -92,6 +92,7 @@ BEGIN
   v_admin_calls := ARRAY[
     format('select public.staff_mark_notified(%L)', v_c),
     format('select public.staff_set_moderator(%L, true)', v_d),
+    format('select public.staff_set_tester(%L, true)', v_d),
     format('select public.staff_delete_user(%L, %L)', v_c, 'staff_player_c'),
     'select public.staff_list_settings()',
     'select public.staff_change_setting(''stake_max'', 400)',

@@ -5,7 +5,7 @@ Naponta egy kérdés egy aznapi meccsről, mindenkinek ugyanaz. Nincs tétje; a 
 ## Be- és kikapcsolás
 | `app_settings` kulcs | Mit állít |
 | --- | --- |
-| `daily_question_enabled` | 0 = ki (alapérték), 1 = be. Kikapcsolva új kérdés nem készül, és az appban nem látszik |
+| `daily_question_enabled` | 0 = ki (alapérték), 1 = be, 2 = csak a tesztelőknek. Kikapcsolva új kérdés nem készül, és az appban nem látszik |
 | `daily_question_xp` | a helyes válasz XP-je, alapból 10 |
 
 Bekapcsolás előtt az adatkezelési tájékoztatóba be kell kerülnie, hogy a válaszokat tároljuk, és a sorozatot a barátok látják.

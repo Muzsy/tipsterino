@@ -1109,5 +1109,12 @@
   "admin_setting_turn_off": "Turn off",
   "admin_setting_saved": "Saved",
   "admin_setting_changes": "Latest changes",
-  "admin_setting_changes_none": "There are no changes yet."
+  "admin_setting_changes_none": "There are no changes yet.",
+  "admin_role_tester": "Tester",
+  "admin_make_tester": "Make a tester",
+  "admin_remove_tester": "No longer a tester",
+  "admin_tester_info": "A tester also sees the features set to “Testers only”. The staff always sees them.",
+  "admin_setting_off": "Off",
+  "admin_setting_testers": "Testers only",
+  "admin_setting_on": "On"
 }

@@ -78,11 +78,11 @@ UserEvent _tippcoinEvent() {
   );
 }
 
-UserEvent _messageEvent() {
+UserEvent _machineEvent() {
   final now = DateTime.now();
   return UserEvent(
-    id: 'message-1',
-    type: 'message',
+    id: 'machine-1',
+    type: 'machine',
     code: '',
     amount: null,
     payload: null,
@@ -96,8 +96,8 @@ void main() {
 
   testWidgets('mark all read partial failure keeps failed items unread', (tester) async {
     final repo = FakeMarkAllReadPartialFailureRepository(
-      [_tippcoinEvent(), _messageEvent()],
-      failureIds: {'message-1'},
+      [_tippcoinEvent(), _machineEvent()],
+      failureIds: {'machine-1'},
     );
     await tester.pumpWidget(_buildTestApp(repo));
     await _openEvents(tester);
@@ -110,10 +110,10 @@ void main() {
     await tester.tap(markAllButton);
     await tester.pumpAndSettle();
 
-    expect(repo.markReadIds, containsAll(<String>['credits-1', 'message-1']));
+    expect(repo.markReadIds, containsAll(<String>['credits-1', 'machine-1']));
     expect(find.text(loc.eventsMarkAllReadPartial(1, 1)), findsOneWidget);
 
-    final failedTile = tester.widget<ListTile>(find.widgetWithText(ListTile, 'message').first);
+    final failedTile = tester.widget<ListTile>(find.widgetWithText(ListTile, loc.machine_title).first);
     expect(failedTile.onTap, isNotNull);
   });
 }

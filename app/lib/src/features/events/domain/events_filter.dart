@@ -8,6 +8,7 @@ extension EventsFilterMatch on EventsFilter {
       this == EventsFilter.all || this == EventsFilter.social;
 
   bool matches(UserEvent event) {
+    if (!event.isKnown) return false;
     switch (this) {
       case EventsFilter.all:
         return true;
