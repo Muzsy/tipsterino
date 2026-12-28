@@ -81,6 +81,11 @@ fi
 echo "== Database"
 rsync -rt --delete --chmod=D700,F600 supabase/migrations/ "$HOST:$DIR/migrations/"
 remote docker compose exec -T db psql -U postgres -d postgres < scripts/apply_migrations.sh
+if [[ "$COPY" == eles ]]; then
+  remote <<< "docker compose exec -T db psql -U postgres -d postgres -v ON_ERROR_STOP=1 -qAt >/dev/null <<'SQL'
+$(< scripts/live_schedule.sql)
+SQL"
+fi
 
 echo "== Services"
 changed="$(

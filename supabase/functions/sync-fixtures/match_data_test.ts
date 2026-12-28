@@ -141,7 +141,7 @@ function apiSource(respond: (url: URL) => Response) {
     requests.push(url.host + url.pathname + decodeURIComponent(url.search));
     headers.push(new Headers(init?.headers));
     return Promise.resolve(respond(url));
-  }, 0);
+  }, { intervalMs: 0 });
   return { source, requests, headers };
 }
 

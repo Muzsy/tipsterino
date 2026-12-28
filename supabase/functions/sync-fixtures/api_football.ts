@@ -53,6 +53,19 @@ const BASE_URL = "https://v3.football.api-sports.io";
 const CREST_URL = "https://media.api-sports.io/football/teams";
 const TIMEOUT_MS = 10_000;
 const RETRY_DELAY_MS = 500;
+/**
+ * The Pro plan allows 300 requests a minute, which the provider enforces as 5 a
+ * second. The test site and the live one share a key, so each run takes 2.
+ */
+const REQUEST_INTERVAL_MS = 500;
+/** Waits before a request refused for its pace is repeated. */
+const RATE_LIMIT_DELAYS_MS = [3_000, 10_000];
+
+export interface RequestTiming {
+  intervalMs?: number;
+  retryDelayMs?: number;
+  rateLimitDelaysMs?: number[];
+}
 
 interface ApiBody {
   errors?: unknown;
@@ -60,12 +73,26 @@ interface ApiBody {
   response?: unknown;
 }
 
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 export class ApiFootballSource implements FixtureSource, MatchDataSource {
+  private readonly intervalMs: number;
+  private readonly retryDelayMs: number;
+  /** Emptied once waiting did not help, so that a run cannot drag on. */
+  private rateLimitDelaysMs: number[];
+  private nextRequestAt = 0;
+
   constructor(
     private readonly apiKey: string,
     private readonly fetchFn: typeof fetch = fetch,
-    private readonly retryDelayMs = RETRY_DELAY_MS,
-  ) {}
+    timing: RequestTiming = {},
+  ) {
+    this.intervalMs = timing.intervalMs ?? REQUEST_INTERVAL_MS;
+    this.retryDelayMs = timing.retryDelayMs ?? RETRY_DELAY_MS;
+    this.rateLimitDelaysMs = timing.rateLimitDelaysMs ?? RATE_LIMIT_DELAYS_MS;
+  }
 
   async fixturesOn(date: string): Promise<ApiFixture[]> {
     const body = await this.get("/fixtures", { date, timezone: "UTC" });
@@ -164,13 +191,30 @@ export class ApiFootballSource implements FixtureSource, MatchDataSource {
     params: Record<string, string>,
   ): Promise<ApiBody> {
     const url = `${BASE_URL}${path}?${new URLSearchParams(params)}`;
+    for (const delayMs of this.rateLimitDelaysMs) {
+      const body = await this.getOnce(path, url);
+      if (body !== null) return body;
+      // Up to a half more, so that two servers do not come back together.
+      await sleep(delayMs * (1 + Math.random() / 2));
+    }
+    const body = await this.getOnce(path, url);
+    if (body !== null) return body;
+    this.rateLimitDelaysMs = [];
+    throw new Error(`API-Football ${path}: too many requests`);
+  }
+
+  /** Null when the provider refused the request for its pace. */
+  private async getOnce(path: string, url: string): Promise<ApiBody | null> {
     let response = await this.request(url).catch(() => null);
-    // The provider allows one repeat after a timeout or a server error. A 429
-    // is not repeated: that could get the key blocked.
+    // The provider allows one repeat after a timeout or a server error.
     if (response === null || response.status >= 499) {
       await response?.body?.cancel();
-      await new Promise((resolve) => setTimeout(resolve, this.retryDelayMs));
+      await sleep(this.retryDelayMs);
       response = await this.request(url);
+    }
+    if (response.status === 429) {
+      await response.body?.cancel();
+      return null;
     }
     if (!response.ok) {
       await response.body?.cancel();
@@ -178,11 +222,13 @@ export class ApiFootballSource implements FixtureSource, MatchDataSource {
     }
 
     const body = await response.json() as ApiBody;
-    // Key, plan and quota problems arrive with HTTP 200 in "errors", which is
-    // an empty list when all is well and an object otherwise.
+    // Key, plan, pace and quota problems arrive with HTTP 200 in "errors", which
+    // is an empty list when all is well and an object otherwise.
     const errors = Object.entries(body.errors ?? {});
     if (errors.length > 0) {
       const text = errors.map(([key, value]) => `${key}: ${value}`).join("; ");
+      // A used up daily quota has another text, and waiting does not help there.
+      if (/too many requests/i.test(text)) return null;
       throw new Error(`API-Football ${path}: ${text}`);
     }
     if (!Array.isArray(body.response)) {
@@ -191,8 +237,11 @@ export class ApiFootballSource implements FixtureSource, MatchDataSource {
     return body;
   }
 
-  private request(url: string): Promise<Response> {
-    return this.fetchFn(url, {
+  private async request(url: string): Promise<Response> {
+    const startAt = Math.max(Date.now(), this.nextRequestAt);
+    this.nextRequestAt = startAt + this.intervalMs;
+    if (startAt > Date.now()) await sleep(startAt - Date.now());
+    return await this.fetchFn(url, {
       headers: { "x-apisports-key": this.apiKey },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
