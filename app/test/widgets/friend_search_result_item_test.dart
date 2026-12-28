@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
@@ -16,22 +17,24 @@ void main() {
   }) async {
     final calls = <String>[];
     await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('en'),
-        home: Scaffold(
-          body: FriendSearchResultItem(
-            result: FriendSearchResult(
-              profile: const FriendProfile(id: 'other', nickname: 'other'),
-              status: status,
-              isRequester: isRequester,
+      ProviderScope(
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('en'),
+          home: Scaffold(
+            body: FriendSearchResultItem(
+              result: FriendSearchResult(
+                profile: const FriendProfile(id: 'other', nickname: 'other'),
+                status: status,
+                isRequester: isRequester,
+              ),
+              onSendRequest: () => calls.add('send'),
+              onOpenProfile: () => calls.add('profile'),
+              onAccept: () => calls.add('accept'),
+              onWithdraw: () => calls.add('withdraw'),
+              onOpenChat: () => calls.add('chat'),
             ),
-            onSendRequest: () => calls.add('send'),
-            onOpenProfile: () => calls.add('profile'),
-            onAccept: () => calls.add('accept'),
-            onWithdraw: () => calls.add('withdraw'),
-            onOpenChat: () => calls.add('chat'),
           ),
         ),
       ),

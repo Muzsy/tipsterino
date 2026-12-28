@@ -70,6 +70,7 @@ class UserEvent {
     'tippcoin_debit' => code == 'adjustment',
     'ticket_settled' => const {'won', 'lost', 'refunded'}.contains(code),
     'badge_earned' => badge != null,
+    'medal' => const {'week', 'month'}.contains(code),
     'task_completed' => taskTitle('en') != null,
     'challenge' || 'team' || 'machine' || 'tip_reactions' => true,
     _ => false,
