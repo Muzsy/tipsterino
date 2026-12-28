@@ -40,6 +40,7 @@ class _LeaguePickerState extends ConsumerState<_LeaguePicker> {
   /// from under the finger.
   List<League>? _own;
   List<League> _others = const [];
+  List<League> _extra = const [];
 
   void _group(LeagueSplit split) {
     if (_own != null) return;
@@ -58,7 +59,11 @@ class _LeaguePickerState extends ConsumerState<_LeaguePicker> {
     ];
     _others = [
       for (final league in leagues)
-        if (!split.isOwn(league.id)) league,
+        if (!split.isOwn(league.id) && !split.isReserve(league.id)) league,
+    ];
+    _extra = [
+      for (final league in leagues)
+        if (split.isReserve(league.id)) league,
     ];
   }
 
@@ -105,12 +110,15 @@ class _LeaguePickerState extends ConsumerState<_LeaguePicker> {
             league: league,
             matchCount: counts[league.id] ?? 0,
             isOwn: split.isOwn(league.id),
-            onToggle: () => _toggle(split, league),
+            onToggle: split.isReserve(league.id)
+                ? null
+                : () => _toggle(split, league),
             onTap: () => _showOnly(league),
           ),
     ];
     final own = rows(_own!);
     final others = rows(_others);
+    final extra = rows(_extra);
 
     return FractionallySizedBox(
       heightFactor: 0.92,
@@ -159,7 +167,9 @@ class _LeaguePickerState extends ConsumerState<_LeaguePicker> {
                   ...own,
                   if (others.isNotEmpty) _GroupTitle(loc.matches_other_leagues),
                   ...others,
-                  if (own.isEmpty && others.isEmpty)
+                  if (extra.isNotEmpty) _GroupTitle(loc.matches_extra),
+                  ...extra,
+                  if (own.isEmpty && others.isEmpty && extra.isEmpty)
                     Padding(
                       padding: const EdgeInsets.all(16),
                       child: Text(loc.leagues_search_empty),
@@ -201,7 +211,9 @@ class _LeagueRow extends StatelessWidget {
   final League league;
   final int matchCount;
   final bool isOwn;
-  final VoidCallback onToggle;
+
+  /// Null for a league that cannot be an own one.
+  final VoidCallback? onToggle;
   final VoidCallback onTap;
 
   @override
@@ -215,16 +227,18 @@ class _LeagueRow extends StatelessWidget {
     return ListTile(
       contentPadding: const EdgeInsets.only(left: 8, right: 16),
       horizontalTitleGap: 4,
-      leading: IconButton(
-        isSelected: isOwn,
-        icon: const Icon(Icons.star_border),
-        selectedIcon: const Icon(Icons.star),
-        color: Theme.of(context).colorScheme.onSurfaceVariant,
-        tooltip: isOwn
-            ? loc.leagues_remove(league.name)
-            : loc.leagues_add(league.name),
-        onPressed: onToggle,
-      ),
+      leading: onToggle == null
+          ? const SizedBox(width: 40)
+          : IconButton(
+              isSelected: isOwn,
+              icon: const Icon(Icons.star_border),
+              selectedIcon: const Icon(Icons.star),
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+              tooltip: isOwn
+                  ? loc.leagues_remove(league.name)
+                  : loc.leagues_add(league.name),
+              onPressed: onToggle,
+            ),
       title: Text(league.name),
       subtitle: note.isEmpty ? null : Text(note),
       trailing: hasMatches

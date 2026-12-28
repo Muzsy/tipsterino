@@ -333,6 +333,36 @@ void main() {
       expect(filterStore.filter.isActive, isFalse);
     });
 
+    testWidgets('extra matches of a short day are open, without a star', (
+      tester,
+    ) async {
+      leagues.leagues = [
+        ...leagues.leagues,
+        const League(
+          id: 103,
+          name: 'Eliteserien',
+          countryCode: 'NO',
+          sortOrder: 210,
+          isReserve: true,
+        ),
+      ];
+      repository.matches = [
+        ...repository.matches,
+        _match(3, 'Three', leagueId: 103),
+      ];
+      await pumpScreen(tester);
+      expect(find.text(loc.matches_extra), findsOneWidget);
+      expect(find.text('Three'), findsOneWidget);
+
+      await openPicker(tester);
+      expect(find.byTooltip(loc.leagues_add('Championship')), findsOneWidget);
+      expect(find.byTooltip(loc.leagues_add('Eliteserien')), findsNothing);
+      await tester.tap(find.text('Eliteserien'));
+      await tester.pumpAndSettle();
+      expect(find.text('One'), findsNothing);
+      expect(find.text('Three'), findsOneWidget);
+    });
+
     testWidgets('the search knows countries and needs no accents', (
       tester,
     ) async {

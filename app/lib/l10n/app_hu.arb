@@ -132,6 +132,7 @@
   "matches_filter_all_days": "Minden nap",
   "matches_own_leagues": "Bajnokságaim",
   "matches_other_leagues": "További bajnokságok",
+  "matches_extra": "Pluszmeccsek",
   "matches_count": "{count} meccs",
   "@matches_count": {
     "placeholders": {
@@ -154,7 +155,7 @@
       "league": { "type": "String" }
     }
   },
-  "league_country": "{code, select, HU{Magyarország} EU{Európa} GB_ENG{Anglia} GB_SCT{Skócia} ES{Spanyolország} IT{Olaszország} DE{Németország} FR{Franciaország} NL{Hollandia} PT{Portugália} TR{Törökország} BE{Belgium} AU{Ausztrália} NO{Norvégia} SE{Svédország} BR{Brazília} US{USA} other{}}",
+  "league_country": "{code, select, HU{Magyarország} EU{Európa} GB_ENG{Anglia} GB_SCT{Skócia} ES{Spanyolország} IT{Olaszország} DE{Németország} FR{Franciaország} NL{Hollandia} PT{Portugália} TR{Törökország} BE{Belgium} AU{Ausztrália} NO{Norvégia} SE{Svédország} BR{Brazília} US{USA} AT{Ausztria} CH{Svájc} DK{Dánia} GR{Görögország} RO{Románia} HR{Horvátország} SA{Szaúd-Arábia} MX{Mexikó} AR{Argentína} other{}}",
   "@league_country": {
     "placeholders": {
       "code": { "type": "String" }
@@ -163,6 +164,10 @@
   "admin_tab_leagues": "Bajnokságok",
   "admin_league_on_info": "A meccsei fél órán belül megjelennek. Ha a forrásban nincs hozzájuk odds, nem lehet rájuk fogadni, ezért később nézd meg itt.",
   "admin_league_off_info": "A meccsei eltűnnek a listából. A már leadott szelvények eredményét ezután is lekérjük.",
+  "admin_league_reserve_info": "Csak akkor kerülnek ki a meccsei, ha a következő 3 nap valamelyikén kevés a meccs. A küszöböt a Beállítások fülön a fill_days_below adja meg. Ami egyszer kikerült, a kezdésig marad.",
+  "admin_league_on": "Bekapcsolva",
+  "admin_league_reserve": "Tartalék",
+  "admin_league_off": "Kikapcsolva",
   "admin_league_odds": "{matches} meccs 7 napon belül, {withOdds} oddsszal",
   "@admin_league_odds": {
     "placeholders": {

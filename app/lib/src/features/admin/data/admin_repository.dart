@@ -56,7 +56,7 @@ abstract class AdminRepository {
 
   Future<List<StaffLeague>> fetchLeagues();
 
-  Future<void> setLeague(int leagueId, {required bool isEnabled});
+  Future<void> setLeague(int leagueId, LeagueState state);
 
   Future<VisitStats> fetchVisitStats();
 }
@@ -186,11 +186,10 @@ class SupabaseAdminRepository implements AdminRepository {
       _list('staff_list_leagues', StaffLeague.fromMap);
 
   @override
-  Future<void> setLeague(int leagueId, {required bool isEnabled}) =>
-      _client.rpc<void>(
-        'staff_set_league',
-        params: {'p_league_id': leagueId, 'p_is_enabled': isEnabled},
-      );
+  Future<void> setLeague(int leagueId, LeagueState state) => _client.rpc<void>(
+    'staff_set_league_state',
+    params: {'p_league_id': leagueId, 'p_state': state.name},
+  );
 
   @override
   Future<VisitStats> fetchVisitStats() async => VisitStats.fromMap(

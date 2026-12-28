@@ -24,7 +24,8 @@ final leaguesProvider = FutureProvider.autoDispose<List<League>>((ref) async {
   }
 });
 
-/// Splits leagues into the user's own ones and the others.
+/// Splits leagues into the user's own ones, the others, and the reserve ones that
+/// fill the days with few matches.
 class LeagueSplit {
   const LeagueSplit(this.leagues, this._own);
 
@@ -34,17 +35,26 @@ class LeagueSplit {
   /// Null when nothing is known about them: then every league is an own one.
   final Set<int>? _own;
 
-  bool isOwn(int leagueId) => _own?.contains(leagueId) ?? true;
+  bool isReserve(int leagueId) => leagues[leagueId]?.isReserve ?? false;
 
-  /// The matches of the own leagues first, both parts in their old order.
-  ({List<Match> own, List<Match> others}) split(Iterable<Match> matches) => (
+  bool isOwn(int leagueId) =>
+      !isReserve(leagueId) && (_own?.contains(leagueId) ?? true);
+
+  /// Every part keeps the order of [matches].
+  ({List<Match> own, List<Match> others, List<Match> extra}) split(
+    Iterable<Match> matches,
+  ) => (
     own: [
       for (final match in matches)
         if (isOwn(match.leagueId)) match,
     ],
     others: [
       for (final match in matches)
-        if (!isOwn(match.leagueId)) match,
+        if (!isOwn(match.leagueId) && !isReserve(match.leagueId)) match,
+    ],
+    extra: [
+      for (final match in matches)
+        if (isReserve(match.leagueId)) match,
     ],
   );
 }

@@ -43,7 +43,7 @@ List<Match> nextMatchesToday(
     for (final match in matches)
       if (match.localDay == today && match.kickoffAt.isAfter(now)) match,
   ]..sort((a, b) => a.kickoffAt.compareTo(b.kickoffAt));
-  final (:own, :others) = split.split(left);
-  return [...own, ...others].take(3).toList()
+  final (:own, :others, :extra) = split.split(left);
+  return [...own, ...others, ...extra].take(3).toList()
     ..sort((a, b) => a.kickoffAt.compareTo(b.kickoffAt));
 }

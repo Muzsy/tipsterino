@@ -67,6 +67,8 @@ class FakeSource implements FixtureSource {
   failId?: number;
   failOddsLeague?: number;
   oddsLeagues: number[] = [];
+  /** Instead of the pages, for the leagues listed here. */
+  oddsByLeague: Record<number, ApiOdds[]> = {};
   requestedIds: number[][] = [];
 
   fixturesOn(date: string) {
@@ -87,6 +89,8 @@ class FakeSource implements FixtureSource {
     if (leagueId === this.failOddsLeague) {
       return Promise.reject(new Error("odds failed"));
     }
+    const items = this.oddsByLeague[leagueId];
+    if (items) return Promise.resolve({ items, totalPages: 1 });
     return Promise.resolve({
       items: this.oddsPages[page - 1],
       totalPages: this.oddsPages.length,
@@ -101,8 +105,37 @@ class FakeStore implements FixtureStore {
   awaiting: number[] = [];
   oddsDue: number[];
 
-  constructor(private readonly leagueIds = [39]) {
-    this.oddsDue = leagueIds;
+  threshold = 0;
+
+  constructor(
+    private readonly leagueIds = [39],
+    private readonly reserveIds: number[] = [],
+  ) {
+    this.oddsDue = [...leagueIds, ...reserveIds];
+  }
+
+  reserveLeagueIds() {
+    return Promise.resolve(this.reserveIds);
+  }
+  offeredReserveIds(from: Date) {
+    return Promise.resolve(
+      [...this.fixtures.values()].filter((row) =>
+        this.reserveIds.includes(row.league_id) &&
+        new Date(row.kickoff_at) >= from
+      ).map((row) => row.id),
+    );
+  }
+  /** Only today, 25 December, which is enough here. */
+  shortDays() {
+    const from = new Date("2026-12-25T00:00:00Z");
+    const to = new Date("2026-12-26T00:00:00Z");
+    const count =
+      [...this.fixtures.values()].filter((row) =>
+        this.odds.has(row.id) && new Date(row.kickoff_at) >= from &&
+        new Date(row.kickoff_at) < to
+      ).length;
+    const missing = this.threshold - count;
+    return Promise.resolve(missing > 0 ? [{ from, to, missing }] : []);
   }
 
   oddsDueLeagueIds() {
@@ -192,6 +225,78 @@ Deno.test("asks for odds only when due, and again after a failure", async () => 
   await syncFixtures(source, store, NOW);
   assertEquals(source.oddsLeagues, [39, 40, 40]);
   assertEquals(store.fixtures.size, 2);
+});
+
+/** One known match today, and three reserve leagues with matches. */
+function shortDay() {
+  const source = new FakeSource();
+  source.days["2026-12-25"] = [
+    fixture(1, "2026-12-25T18:00:00+00:00"),
+    fixture(21, "2026-12-25T10:30:00+00:00", 103),
+    fixture(22, "2026-12-25T17:00:00+00:00", 103),
+    fixture(31, "2026-12-25T17:00:00+00:00", 113),
+    fixture(32, "2026-12-25T19:00:00+00:00", 113),
+    fixture(41, "2026-12-25T17:00:00+00:00", 79),
+  ];
+  source.days["2026-12-26"] = [
+    fixture(33, "2026-12-26T17:00:00+00:00", 113),
+  ];
+  source.oddsByLeague = {
+    39: [odds(1)],
+    103: [odds(21)],
+    113: [odds(31), odds(32), odds(33)],
+    79: [odds(41)],
+  };
+  const store = new FakeStore([39], [103, 113, 79]);
+  store.threshold = 2;
+  return { source, store };
+}
+
+Deno.test("a short day is filled from the reserve leagues in their order", async () => {
+  const { source, store } = shortDay();
+  const result = await syncFixtures(source, store, NOW);
+
+  // 21 begins too soon and 22 has no odds, so the second league helps out, with
+  // all its matches of the day.
+  assertEquals([...store.fixtures.keys()], [1, 31, 32]);
+  assertEquals([...store.odds.keys()], [1, 31, 32]);
+  assertEquals(source.oddsLeagues, [39, 103, 113]);
+  assertEquals(result, { fixtures: 3, odds: 3, errors: [] });
+  assertEquals(store.oddsDue, [79]);
+});
+
+Deno.test("a day with enough matches asks nothing of the reserve leagues", async () => {
+  const { source, store } = shortDay();
+  store.threshold = 1;
+  await syncFixtures(source, store, NOW);
+  assertEquals([...store.fixtures.keys()], [1]);
+  assertEquals(source.oddsLeagues, [39]);
+});
+
+Deno.test("an offered reserve match stays and is refreshed", async () => {
+  const { source, store } = shortDay();
+  await syncFixtures(source, store, NOW);
+
+  store.threshold = 0;
+  store.oddsDue = [39, 103, 113, 79];
+  source.oddsLeagues = [];
+  source.oddsByLeague[113] = [odds(31, "2.50")];
+  source.days["2026-12-25"][3].fixture.status.short = "1H";
+  source.days["2026-12-25"][4].fixture.date = "2026-12-25T20:00:00+00:00";
+  await syncFixtures(source, store, NOW);
+
+  assertEquals([...store.fixtures.keys()], [1, 31, 32]);
+  assertEquals(store.fixtures.get(31)?.status, "1H");
+  assertEquals(store.fixtures.get(32)?.kickoff_at, "2026-12-25T20:00:00.000Z");
+  assertEquals(store.odds.get(31)?.home, 2.5);
+  assertEquals(source.oddsLeagues, [39, 113]);
+});
+
+Deno.test("nothing is filled after a failure", async () => {
+  const { source, store } = shortDay();
+  source.failOddsLeague = 39;
+  await syncFixtures(source, store, NOW);
+  assertEquals([...store.fixtures.keys()], [1]);
 });
 
 Deno.test("follows a match moved beyond the listed week", async () => {

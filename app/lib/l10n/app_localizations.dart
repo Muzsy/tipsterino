@@ -860,6 +860,12 @@ abstract class AppLocalizations {
   /// **'More leagues'**
   String get matches_other_leagues;
 
+  /// No description provided for @matches_extra.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra matches'**
+  String get matches_extra;
+
   /// No description provided for @matches_count.
   ///
   /// In en, this message translates to:
@@ -905,7 +911,7 @@ abstract class AppLocalizations {
   /// No description provided for @league_country.
   ///
   /// In en, this message translates to:
-  /// **'{code, select, HU{Hungary} EU{Europe} GB_ENG{England} GB_SCT{Scotland} ES{Spain} IT{Italy} DE{Germany} FR{France} NL{Netherlands} PT{Portugal} TR{Turkey} BE{Belgium} AU{Australia} NO{Norway} SE{Sweden} BR{Brazil} US{USA} other{}}'**
+  /// **'{code, select, HU{Hungary} EU{Europe} GB_ENG{England} GB_SCT{Scotland} ES{Spain} IT{Italy} DE{Germany} FR{France} NL{Netherlands} PT{Portugal} TR{Turkey} BE{Belgium} AU{Australia} NO{Norway} SE{Sweden} BR{Brazil} US{USA} AT{Austria} CH{Switzerland} DK{Denmark} GR{Greece} RO{Romania} HR{Croatia} SA{Saudi Arabia} MX{Mexico} AR{Argentina} other{}}'**
   String league_country(String code);
 
   /// No description provided for @admin_tab_leagues.
@@ -925,6 +931,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Its matches disappear from the list. The results of submitted tickets are still downloaded.'**
   String get admin_league_off_info;
+
+  /// No description provided for @admin_league_reserve_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Its matches appear only when one of the next 3 days has few. The limit is fill_days_below on the Settings tab. A match that appeared stays until its kickoff.'**
+  String get admin_league_reserve_info;
+
+  /// No description provided for @admin_league_on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get admin_league_on;
+
+  /// No description provided for @admin_league_reserve.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve'**
+  String get admin_league_reserve;
+
+  /// No description provided for @admin_league_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get admin_league_off;
 
   /// No description provided for @admin_league_odds.
   ///
