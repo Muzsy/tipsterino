@@ -256,6 +256,32 @@ BEGIN
     RAISE EXCEPTION 'submit: 12 tips: %', v_answer;
   END IF;
 
+  -- Low odds need the stake that wins at least 1 TippCoin after rounding down.
+  RESET ROLE;
+  UPDATE public.app_settings SET value = 10 WHERE key = 'stake_min';
+  UPDATE public.odds SET home = 1.08 WHERE fixture_id = -2;
+  UPDATE public.odds SET home = 1.01 WHERE fixture_id = -3;
+  PERFORM public.post_coin_transaction(v_a, 'adjustment', 500, 'tickets_checks_low', 'tickets_checks');
+  SET LOCAL ROLE authenticated;
+  FOR v_case IN
+    SELECT * FROM (VALUES
+      (10, ARRAY[pg_temp.tip(-2, 'home', 1.08)], 13, NULL::integer),
+      (12, ARRAY[pg_temp.tip(-2, 'home', 1.08)], 13, NULL),
+      (13, ARRAY[pg_temp.tip(-2, 'home', 1.08)], NULL, 14),
+      (99, ARRAY[pg_temp.tip(-3, 'home', 1.01)], 100, NULL),
+      (100, ARRAY[pg_temp.tip(-3, 'home', 1.01)], NULL, 101),
+      (10, ARRAY[pg_temp.tip(-2, 'home', 1.08), pg_temp.tip(-3, 'home', 1.01)], 11, NULL),
+      (11, ARRAY[pg_temp.tip(-2, 'home', 1.08), pg_temp.tip(-3, 'home', 1.01)], NULL, 12)
+    ) AS c(stake, tips, min, payout)
+  LOOP
+    v_answer := pg_temp.submit(v_case.stake, VARIADIC v_case.tips);
+    IF (v_answer ->> 'min')::integer IS DISTINCT FROM v_case.min
+       OR (v_answer #>> '{ticket,potential_payout}')::integer IS DISTINCT FROM v_case.payout
+       OR v_answer ->> 'status' <> CASE WHEN v_case.min IS NULL THEN 'accepted' ELSE 'rejected' END THEN
+      RAISE EXCEPTION 'low odds, stake %: %', v_case.stake, v_answer;
+    END IF;
+  END LOOP;
+
   -- Another user reaches neither the ticket nor the request.
   PERFORM set_config('request.jwt.claim.sub', v_b::text, true);
   IF public.get_ticket(v_ticket.id) IS NOT NULL

@@ -30,6 +30,7 @@ A napi API-keret miatt nem minden futás kérdez. Az első kérés a kezdés ut�
 ### `settle_tickets()`
 - Az első rossz tippnél a szelvény vesztett; a többi tippje később is megkapja az eredményét.
 - Nyeremény: tét × a bejött tippek oddsa, lefelé kerekítve, legfeljebb a szelvényen tárolt `payout_max`.
+- A nyertes szelvény legalább a tétet és a szelvényen tárolt `min_profit` értéket (1) kapja. Ez csak akkor számít, ha érvénytelen tipp csökkentette az oddsot; leadáskor a legkisebb tét gondoskodik a nyereségről (`docs/data_model/tickets_table_doc.md`). A szabály előtt leadott szelvényen a `min_profit` 0.
 - Ha minden tipp érvénytelen, a teljes tét visszajár.
 - Egy szelvény tippjei, állapota, könyvelése és értesítése együtt sikerül vagy marad el. A hibás szelvény kimarad (`failed`), a többi lezárul, a következő futás újra próbálja.
 - Ismételt vagy párhuzamos futás nem fizet kétszer. Lezárt szelvényt későbbi eredményjavítás nem nyit újra; ilyenkor az `admin_adjust_tippcoins()` használható.

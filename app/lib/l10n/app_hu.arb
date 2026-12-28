@@ -212,6 +212,11 @@
   "@bet_slip_stake_range": {
     "placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}
   },
+  "bet_slip_stake_no_profit": "Ennél az oddsnál legalább {stake} TippCoint tegyél fel, hogy nyerj is rajta.",
+  "@bet_slip_stake_no_profit": {
+    "placeholders": {"stake": {"type": "String"}}
+  },
+  "bet_slip_odds_too_low": "Ezen az oddson a legnagyobb téttel sem nyernél. Válassz mellé még egy meccset!",
   "bet_slip_stake_max": "Max",
   "bet_slip_low_balance": "Nincs elég TippCoinod. Az egyenleged: {balance}.",
   "@bet_slip_low_balance": {

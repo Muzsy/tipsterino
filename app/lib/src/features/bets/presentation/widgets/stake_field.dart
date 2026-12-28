@@ -90,7 +90,7 @@ class _StakeFieldState extends State<StakeField> {
           decoration: InputDecoration(
             labelText: loc.bet_slip_stake,
             suffixText: 'TippCoin',
-            helperText: min == null || max == null
+            helperText: min == null || max == null || min > max
                 ? null
                 : loc.bet_slip_stake_range(loc.number(min), loc.number(max)),
             errorText: widget.errorText,

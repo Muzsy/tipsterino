@@ -38,14 +38,29 @@ class BetSlip {
   int? payout({int? payoutMax}) {
     final stake = this.stake;
     if (stake == null || picks.isEmpty) return null;
-    var hundredths = BigInt.from(stake);
-    for (final pick in picks.values) {
-      hundredths *= BigInt.from((pick.odds * 100).round());
-    }
-    final payout = hundredths ~/ BigInt.from(100).pow(picks.length);
+    final (:odds, :unit) = _wholeOdds;
+    final payout = BigInt.from(stake) * odds ~/ unit;
     if (payoutMax != null && payout > BigInt.from(payoutMax)) return payoutMax;
     return payout.toInt();
   }
+
+  /// The lowest stake that wins at least 1 TippCoin after rounding down. The
+  /// server refuses a lower one. Null without picks.
+  int? get minWinningStake {
+    final (:odds, :unit) = _wholeOdds;
+    final profit = odds - unit;
+    if (profit <= BigInt.zero) return null;
+    return ((unit + profit - BigInt.one) ~/ profit).toInt();
+  }
+
+  /// The total odds as the fraction `odds / unit`.
+  ({BigInt odds, BigInt unit}) get _wholeOdds => (
+    odds: picks.values.fold(
+      BigInt.one,
+      (total, pick) => total * BigInt.from((pick.odds * 100).round()),
+    ),
+    unit: BigInt.from(100).pow(picks.length),
+  );
 
   BetSlip withPicks(Map<int, BetPick> picks) =>
       BetSlip(picks: picks, stake: stake, pendingRequestId: pendingRequestId);
