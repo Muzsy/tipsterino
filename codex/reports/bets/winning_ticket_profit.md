@@ -36,4 +36,20 @@
 * Az ÁSZF 6. pontja még a régi szabályt írja le; a módosítása jóváhagyásra vár.
 
 <!-- AUTO_VERIFY_START -->
+### Automatikus repo gate (verify.sh)
+
+- eredmény: **PASS**
+- check.sh exit kód: `0`
+- futás: 2026-12-28T23:41:03+00:00 → 2026-12-28T23:43:43+00:00 (160s)
+- parancs: `./scripts/check.sh`
+- log: `/home/claude/tipsterino/codex/reports/bets/winning_ticket_profit.verify.log`
+- git: `claude/project-thread-bezbh1@3ff59b2`
+- módosított fájlok (git status): 1
+
+**git status --porcelain (preview)**
+
+```text
+?? codex/reports/bets/winning_ticket_profit.verify.log
+```
+
 <!-- AUTO_VERIFY_END -->
