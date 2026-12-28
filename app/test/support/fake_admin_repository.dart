@@ -2,6 +2,7 @@ import 'package:tipsterino/src/features/admin/data/admin_repository.dart';
 import 'package:tipsterino/src/features/admin/domain/content_report.dart';
 import 'package:tipsterino/src/features/admin/domain/server_setting.dart';
 import 'package:tipsterino/src/features/admin/domain/staff_decision.dart';
+import 'package:tipsterino/src/features/admin/domain/staff_league.dart';
 import 'package:tipsterino/src/features/admin/domain/staff_status.dart';
 import 'package:tipsterino/src/features/admin/domain/staff_user.dart';
 import 'package:tipsterino/src/features/admin/domain/visit_stats.dart';
@@ -15,6 +16,7 @@ class FakeAdminRepository implements AdminRepository {
   StaffUser? user;
   List<ServerSetting> settings = [];
   List<SettingChange> changes = [];
+  List<StaffLeague> leagues = [];
 
   /// Answer of every change.
   StaffRefusal? refusal;
@@ -97,6 +99,13 @@ class FakeAdminRepository implements AdminRepository {
 
   @override
   Future<List<SettingChange>> fetchSettingChanges() async => changes;
+
+  @override
+  Future<List<StaffLeague>> fetchLeagues() async => leagues;
+
+  @override
+  Future<void> setLeague(int leagueId, {required bool isEnabled}) async =>
+      calls.add('league $leagueId $isEnabled');
 
   @override
   Future<VisitStats> fetchVisitStats() async => VisitStats.fromMap({

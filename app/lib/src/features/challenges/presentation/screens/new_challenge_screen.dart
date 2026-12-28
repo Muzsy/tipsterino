@@ -9,9 +9,11 @@ import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/matches/domain/match.dart';
+import 'package:tipsterino/src/features/matches/presentation/state/leagues_providers.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
+import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../../domain/challenge.dart';
 import '../challenge_labels.dart';
@@ -88,6 +90,7 @@ class _NewChallengeScreenState extends ConsumerState<NewChallengeScreen> {
             .valueOrNull
             ?.nickname ??
         loc.challenges_friend;
+    final split = ref.watch(leagueSplitProvider);
     final state = ref.watch(upcomingMatchesProvider);
     final matches =
         state.valueOrNull
@@ -102,6 +105,37 @@ class _NewChallengeScreenState extends ConsumerState<NewChallengeScreen> {
         match.id: ?_tips[match.id],
     };
 
+    // The own leagues first, both parts by kickoff.
+    final (:own, :others) =
+        split?.split(matches ?? const []) ??
+        (own: const <Match>[], others: const <Match>[]);
+
+    Widget card(Match match) => MatchFrame(
+      key: ValueKey(match.id),
+      caption: match.leagueName,
+      center: loc.time(match.kickoffAt),
+      centerNote: loc.day(match.kickoffAt.toLocal()),
+      homeTeam: match.homeTeam,
+      awayTeam: match.awayTeam,
+      child: OutcomeButtons(
+        odds: match.odds!.of,
+        selected: tips[match.id],
+        onSelected: _isSending
+            ? null
+            : (outcome) {
+                if (tips[match.id] == outcome) {
+                  setState(() => _tips.remove(match.id));
+                } else if (max != null &&
+                    !tips.containsKey(match.id) &&
+                    tips.length >= max) {
+                  _show(loc.challenges_max(max));
+                } else {
+                  setState(() => _tips[match.id] = outcome);
+                }
+              },
+      ),
+    );
+
     return Scaffold(
       appBar: AppBar(title: Text(loc.challenges_new)),
       bottomNavigationBar: matches == null || matches.isEmpty
@@ -113,8 +147,8 @@ class _NewChallengeScreenState extends ConsumerState<NewChallengeScreen> {
                   ? null
                   : () => _send(tips),
             ),
-      body: matches == null
-          ? state.isLoading
+      body: matches == null || split == null
+          ? state.isLoading || split == null
                 ? const Center(child: CircularProgressIndicator())
                 : MessageView(
                     text: loc.matches_load_error,
@@ -133,32 +167,9 @@ class _NewChallengeScreenState extends ConsumerState<NewChallengeScreen> {
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const ChallengeRules(),
-                for (final match in matches)
-                  MatchFrame(
-                    key: ValueKey(match.id),
-                    caption: match.leagueName,
-                    center: loc.time(match.kickoffAt),
-                    centerNote: loc.day(match.kickoffAt.toLocal()),
-                    homeTeam: match.homeTeam,
-                    awayTeam: match.awayTeam,
-                    child: OutcomeButtons(
-                      odds: match.odds!.of,
-                      selected: tips[match.id],
-                      onSelected: _isSending
-                          ? null
-                          : (outcome) {
-                              if (tips[match.id] == outcome) {
-                                setState(() => _tips.remove(match.id));
-                              } else if (max != null &&
-                                  !tips.containsKey(match.id) &&
-                                  tips.length >= max) {
-                                _show(loc.challenges_max(max));
-                              } else {
-                                setState(() => _tips[match.id] = outcome);
-                              }
-                            },
-                    ),
-                  ),
+                for (final match in own) card(match),
+                if (others.isNotEmpty) SectionTitle(loc.matches_other_leagues),
+                for (final match in others) card(match),
               ],
             ),
     );

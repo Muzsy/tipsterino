@@ -4,6 +4,7 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 
 import '../../domain/staff_status.dart';
 import '../widgets/decisions_tab.dart';
+import '../widgets/leagues_tab.dart';
 import '../widgets/reports_tab.dart';
 import '../widgets/server_settings_tab.dart';
 import '../widgets/staff_gate.dart';
@@ -34,7 +35,7 @@ class _AdminTabs extends StatelessWidget {
     final loc = AppLocalizations.of(context)!;
     final isAdmin = status.isAdmin;
     return DefaultTabController(
-      length: isAdmin ? 5 : 3,
+      length: isAdmin ? 6 : 3,
       child: Scaffold(
         appBar: AppBar(
           title: Text(loc.admin_title),
@@ -47,6 +48,7 @@ class _AdminTabs extends StatelessWidget {
               _CountTab(loc.admin_tab_decisions, status.unsentEmails),
               if (isAdmin) ...[
                 Tab(text: loc.admin_tab_settings),
+                Tab(text: loc.admin_tab_leagues),
                 Tab(text: loc.admin_tab_visits),
               ],
             ],
@@ -57,7 +59,11 @@ class _AdminTabs extends StatelessWidget {
             ReportsTab(isAdmin: isAdmin),
             UsersTab(isAdmin: isAdmin),
             const DecisionsTab(),
-            if (isAdmin) ...const [ServerSettingsTab(), VisitStatsTab()],
+            if (isAdmin) ...const [
+              ServerSettingsTab(),
+              LeaguesTab(),
+              VisitStatsTab(),
+            ],
           ],
         ),
       ),

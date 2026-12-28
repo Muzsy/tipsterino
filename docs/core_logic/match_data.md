@@ -40,7 +40,7 @@ A `sync-match-data` cron feladat ötpercenként megnézi, mi esedékes, és csak
 | `crests` | amíg egy csapatnak nincs címere; sikertelen letöltés után 7 nap szünet |
 
 - Egy `details` vagy `absences` hívás 20 meccset ad vissza, a `details` az eredményükkel együtt. Egy tabella két hívás.
-- Hét bajnoksággal ez naponta nagyságrendileg 60–180 hívás a Pro csomag 7500-ából.
+- Hét bajnoksággal ez naponta nagyságrendileg 60–180, 21-gyel legfeljebb kb. 550 hívás (becslés) a Pro csomag 7500-ából.
 - Élő állás még nincs; a táblák és a letöltés erre bővíthető.
 
 ## Olvasás

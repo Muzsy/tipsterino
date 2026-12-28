@@ -9,10 +9,15 @@ import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/matches/data/matches_filter_store.dart';
 import 'package:tipsterino/src/features/matches/data/matches_repository.dart';
+import 'package:tipsterino/src/features/matches/data/own_leagues_store.dart';
+import 'package:tipsterino/src/features/matches/domain/league.dart';
 import 'package:tipsterino/src/features/matches/domain/match.dart';
 import 'package:tipsterino/src/features/matches/domain/matches_filter.dart';
 import 'package:tipsterino/src/features/matches/presentation/screens/matches_screen.dart';
+import 'package:tipsterino/src/features/matches/presentation/state/leagues_providers.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
+
+import '../support/fake_leagues_repository.dart';
 
 final _now = DateTime(2030, 1, 10, 12);
 
@@ -71,6 +76,7 @@ class _MemoryFilterStore implements MatchesFilterStore {
 void main() {
   late AppLocalizations loc;
   late _FakeRepository repository;
+  late FakeLeaguesRepository leagues;
   late _MemoryFilterStore filterStore;
   late StateProvider<DateTime> clock;
 
@@ -78,6 +84,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     loc = await AppLocalizations.delegate.load(const Locale('hu'));
     repository = _FakeRepository([]);
+    leagues = FakeLeaguesRepository();
     filterStore = _MemoryFilterStore();
     clock = StateProvider((_) => _now);
   });
@@ -92,6 +99,7 @@ void main() {
       ProviderScope(
         overrides: [
           matchesRepositoryProvider.overrideWithValue(repository),
+          leaguesRepositoryProvider.overrideWithValue(leagues),
           matchesFilterStoreProvider.overrideWithValue(filterStore),
           appSettingsProvider.overrideWith(
             (_) async => const AppSettings({'ticket_max_tips': 2}),
@@ -245,15 +253,110 @@ void main() {
     expect(filterStore.filter.isActive, isFalse);
   });
 
-  testWidgets('the league chip filters and is remembered', (tester) async {
-    repository.matches = [_match(1, 'One'), _match(2, 'Two', leagueId: 40)];
-    await pumpScreen(tester);
+  group('own leagues', () {
+    setUp(() {
+      leagues.leagues = const [
+        League(
+          id: 39,
+          name: 'Premier League',
+          countryCode: 'GB-ENG',
+          sortOrder: 30,
+          isFeatured: true,
+        ),
+        League(
+          id: 40,
+          name: 'Championship',
+          countryCode: 'GB-ENG',
+          sortOrder: 1,
+        ),
+        League(id: 71, name: 'Série A', countryCode: 'BR', sortOrder: 90),
+      ];
+      repository.matches = [
+        _match(1, 'One'),
+        _match(2, 'Two', leagueId: 40, kickoffIn: const Duration(days: 1)),
+      ];
+    });
 
-    await tester.tap(find.widgetWithText(ChoiceChip, 'League 40'));
-    await tester.pumpAndSettle();
-    expect(find.text('One'), findsNothing);
-    expect(find.text('Two'), findsOneWidget);
-    expect(filterStore.filter, const MatchesFilter(leagueId: 40));
+    Future<void> openPicker(WidgetTester tester) async {
+      await tester.tap(
+        find.widgetWithText(FilledButton, loc.matches_own_leagues),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('are open, the others open with a tap', (tester) async {
+      await pumpScreen(tester);
+      expect(find.text('One'), findsOneWidget);
+      expect(find.text('Two'), findsNothing);
+      expect(find.text(loc.matches_other_leagues), findsOneWidget);
+
+      await tester.tap(find.textContaining('League 40'));
+      await tester.pumpAndSettle();
+      expect(find.text('Two'), findsOneWidget);
+
+      await tester.tap(find.textContaining('League 39'));
+      await tester.pumpAndSettle();
+      expect(find.text('One'), findsNothing);
+    });
+
+    testWidgets('a star is remembered on the device', (tester) async {
+      await pumpScreen(tester);
+      await openPicker(tester);
+      await tester.tap(find.byTooltip(loc.leagues_add('Championship')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(loc.common_done));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Two'), findsOneWidget);
+      expect(find.text(loc.matches_other_leagues), findsNothing);
+      expect(await const OwnLeaguesStore().load(), {39, 40});
+    });
+
+    testWidgets('one league can be shown alone, on any day', (tester) async {
+      filterStore.filter = MatchesFilter(day: DateUtils.dateOnly(_now));
+      await pumpScreen(tester);
+      await openPicker(tester);
+      await tester.tap(find.text('Championship'));
+      await tester.pumpAndSettle();
+      expect(find.text('One'), findsNothing);
+      expect(find.text('Two'), findsOneWidget);
+      expect(filterStore.filter, const MatchesFilter(leagueId: 40));
+
+      await tester.tap(
+        find.descendant(
+          of: find.widgetWithText(InputChip, 'Championship'),
+          matching: find.byTooltip(loc.matches_filter_clear),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('One'), findsOneWidget);
+      expect(filterStore.filter.isActive, isFalse);
+    });
+
+    testWidgets('the search knows countries and needs no accents', (
+      tester,
+    ) async {
+      await pumpScreen(tester);
+      await openPicker(tester);
+      expect(find.textContaining(loc.leagues_no_matches), findsOneWidget);
+
+      for (final query in ['brazilia', 'serie']) {
+        await tester.enterText(find.byType(TextField), query);
+        await tester.pumpAndSettle();
+        expect(find.text('Série A'), findsOneWidget);
+        expect(find.text('Championship'), findsNothing);
+      }
+      await tester.enterText(find.byType(TextField), 'xyz');
+      await tester.pumpAndSettle();
+      expect(find.text(loc.leagues_search_empty), findsOneWidget);
+    });
+
+    testWidgets('without the leagues every match is open', (tester) async {
+      leagues.fails = true;
+      await pumpScreen(tester);
+      expect(find.text('One'), findsOneWidget);
+      expect(find.text('Two'), findsOneWidget);
+    });
   });
 
   testWidgets('a failed load can be repeated', (tester) async {

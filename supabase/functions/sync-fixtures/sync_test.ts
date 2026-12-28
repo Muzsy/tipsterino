@@ -65,6 +65,8 @@ class FakeSource implements FixtureSource {
   oddsPages: ApiOdds[][] = [[]];
   failDate?: string;
   failId?: number;
+  failOddsLeague?: number;
+  oddsLeagues: number[] = [];
   requestedIds: number[][] = [];
 
   fixturesOn(date: string) {
@@ -80,7 +82,11 @@ class FakeSource implements FixtureSource {
       this.byId.filter((item) => ids.includes(item.fixture.id)),
     );
   }
-  odds(_leagueId: number, _season: number, page: number) {
+  odds(leagueId: number, _season: number, page: number) {
+    this.oddsLeagues.push(leagueId);
+    if (leagueId === this.failOddsLeague) {
+      return Promise.reject(new Error("odds failed"));
+    }
     return Promise.resolve({
       items: this.oddsPages[page - 1],
       totalPages: this.oddsPages.length,
@@ -93,8 +99,19 @@ class FakeStore implements FixtureStore {
   odds = new Map<number, OddsRow>();
   clubs = new Map<number, string>();
   awaiting: number[] = [];
+  oddsDue: number[];
 
-  constructor(private readonly leagueIds = [39]) {}
+  constructor(private readonly leagueIds = [39]) {
+    this.oddsDue = leagueIds;
+  }
+
+  oddsDueLeagueIds() {
+    return Promise.resolve(this.oddsDue);
+  }
+  markOddsSynced(leagueIds: number[]) {
+    this.oddsDue = this.oddsDue.filter((id) => !leagueIds.includes(id));
+    return Promise.resolve();
+  }
 
   enabledLeagueIds() {
     return Promise.resolve(this.leagueIds);
@@ -154,6 +171,27 @@ Deno.test("stores enabled leagues and every odds page", async () => {
   assertEquals(result, { fixtures: 2, odds: 2, errors: [] });
   assertEquals([...store.fixtures.keys()], [1, 2]);
   assertEquals([...store.odds.keys()], [1, 2]);
+});
+
+Deno.test("asks for odds only when due, and again after a failure", async () => {
+  const source = new FakeSource();
+  source.days["2026-12-26"] = [
+    fixture(1, "2026-12-26T15:00:00+00:00", 39),
+    fixture(2, "2026-12-26T15:00:00+00:00", 40),
+  ];
+  source.failOddsLeague = 40;
+  const store = new FakeStore([39, 40, 41]);
+
+  const result = await syncFixtures(source, store, NOW);
+  assertEquals(result.errors, ["odds failed"]);
+  assertEquals(source.oddsLeagues, [39, 40]);
+  // Without a match nothing was asked, so 41 stays due.
+  assertEquals(store.oddsDue, [40, 41]);
+
+  source.failOddsLeague = undefined;
+  await syncFixtures(source, store, NOW);
+  assertEquals(source.oddsLeagues, [39, 40, 40]);
+  assertEquals(store.fixtures.size, 2);
 });
 
 Deno.test("follows a match moved beyond the listed week", async () => {
@@ -286,6 +324,7 @@ Deno.test("sample data is stable and has missing, recent and long unchanged odds
   const store = new FakeStore([271, 2, 39, 140, 135, 78, 61]);
 
   const first = await syncFixtures(new SampleSource(NOW), store, NOW);
+  store.oddsDue = [271, 2, 39, 140, 135, 78, 61];
   const second = await syncFixtures(new SampleSource(NOW), store, NOW);
 
   assertEquals(first.errors, []);

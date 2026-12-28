@@ -21,6 +21,10 @@ export interface ClubRow {
 
 export interface FixtureStore {
   enabledLeagueIds(): Promise<number[]>;
+  /** Enabled leagues whose odds were downloaded long enough ago. */
+  oddsDueLeagueIds(): Promise<number[]>;
+  /** The odds of the league were downloaded without an error. */
+  markOddsSynced(leagueIds: number[], now: Date): Promise<void>;
   /** Not started matches stored with a kickoff in [from, to). */
   openFixtureIds(from: Date, to: Date): Promise<number[]>;
   /** Matches whose result an open tip is waiting for. */
@@ -58,7 +62,8 @@ export interface SyncResult {
 
 /**
  * Copies the coming week's matches and odds into the store. A failed request
- * is reported and skipped, so it never blocks the other days and leagues.
+ * is reported and skipped, so it never blocks the other days and leagues. The
+ * odds cost a request or more for each league, so they are asked for less often.
  */
 export async function syncFixtures(
   source: FixtureSource,
@@ -113,19 +118,24 @@ export async function syncFixtures(
     await store.saveClubs(clubsOf(rows));
   }
 
+  const oddsDue = new Set(await store.oddsDueLeagueIds());
   const seasons = new Map<string, [number, number]>();
   for (const { status, league_id, season } of fixtures.values()) {
-    if (status === "NS") {
+    if (status === "NS" && oddsDue.has(league_id)) {
       seasons.set(`${league_id}/${season}`, [league_id, season]);
     }
   }
 
   const odds = new Map<number, OddsRow>();
+  const failed = new Set<number>();
   for (const [leagueId, season] of seasons.values()) {
     let totalPages = 1;
     for (let page = 1; page <= Math.min(totalPages, MAX_ODDS_PAGES); page++) {
       const result = await attempt(() => source.odds(leagueId, season, page));
-      if (result === null) break;
+      if (result === null) {
+        failed.add(leagueId);
+        break;
+      }
       totalPages = result.totalPages;
       for (const item of result.items) {
         // Odds reach further ahead than the match list.
@@ -136,6 +146,12 @@ export async function syncFixtures(
     }
   }
   if (odds.size > 0) await store.saveOdds([...odds.values()]);
+  // A failed league is asked again in the next run.
+  const synced = new Set(
+    [...seasons.values()].map(([leagueId]) => leagueId)
+      .filter((leagueId) => !failed.has(leagueId)),
+  );
+  if (synced.size > 0) await store.markOddsSynced([...synced], now);
 
   return { fixtures: fixtures.size, odds: odds.size, errors };
 }

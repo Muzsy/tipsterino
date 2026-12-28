@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../domain/content_report.dart';
 import '../domain/server_setting.dart';
 import '../domain/staff_decision.dart';
+import '../domain/staff_league.dart';
 import '../domain/staff_status.dart';
 import '../domain/staff_user.dart';
 import '../domain/visit_stats.dart';
@@ -52,6 +53,10 @@ abstract class AdminRepository {
   Future<StaffRefusal?> changeSetting(String key, int value);
 
   Future<List<SettingChange>> fetchSettingChanges();
+
+  Future<List<StaffLeague>> fetchLeagues();
+
+  Future<void> setLeague(int leagueId, {required bool isEnabled});
 
   Future<VisitStats> fetchVisitStats();
 }
@@ -175,6 +180,17 @@ class SupabaseAdminRepository implements AdminRepository {
   @override
   Future<List<SettingChange>> fetchSettingChanges() =>
       _list('staff_list_setting_changes', SettingChange.fromMap);
+
+  @override
+  Future<List<StaffLeague>> fetchLeagues() =>
+      _list('staff_list_leagues', StaffLeague.fromMap);
+
+  @override
+  Future<void> setLeague(int leagueId, {required bool isEnabled}) =>
+      _client.rpc<void>(
+        'staff_set_league',
+        params: {'p_league_id': leagueId, 'p_is_enabled': isEnabled},
+      );
 
   @override
   Future<VisitStats> fetchVisitStats() async => VisitStats.fromMap(

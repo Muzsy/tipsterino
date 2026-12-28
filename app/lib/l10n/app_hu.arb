@@ -130,7 +130,46 @@
   "matches_empty": "A következő 7 napban nincs meccs.",
   "matches_empty_filtered": "Nincs a szűrőknek megfelelő meccs.",
   "matches_filter_all_days": "Minden nap",
-  "matches_filter_all_leagues": "Minden bajnokság",
+  "matches_own_leagues": "Bajnokságaim",
+  "matches_other_leagues": "További bajnokságok",
+  "matches_count": "{count} meccs",
+  "@matches_count": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "leagues_title": "Bajnokságok",
+  "leagues_search": "Bajnokság vagy ország",
+  "leagues_search_empty": "Nincs ilyen bajnokság.",
+  "leagues_no_matches": "7 napon belül nincs meccs",
+  "leagues_add": "Felvétel a bajnokságaim közé: {league}",
+  "@leagues_add": {
+    "placeholders": {
+      "league": { "type": "String" }
+    }
+  },
+  "leagues_remove": "Törlés a bajnokságaim közül: {league}",
+  "@leagues_remove": {
+    "placeholders": {
+      "league": { "type": "String" }
+    }
+  },
+  "league_country": "{code, select, HU{Magyarország} EU{Európa} GB_ENG{Anglia} GB_SCT{Skócia} ES{Spanyolország} IT{Olaszország} DE{Németország} FR{Franciaország} NL{Hollandia} PT{Portugália} TR{Törökország} BE{Belgium} AU{Ausztrália} NO{Norvégia} SE{Svédország} BR{Brazília} US{USA} other{}}",
+  "@league_country": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "admin_tab_leagues": "Bajnokságok",
+  "admin_league_on_info": "A meccsei fél órán belül megjelennek. Ha a forrásban nincs hozzájuk odds, nem lehet rájuk fogadni, ezért később nézd meg itt.",
+  "admin_league_off_info": "A meccsei eltűnnek a listából. A már leadott szelvények eredményét ezután is lekérjük.",
+  "admin_league_odds": "{matches} meccs 7 napon belül, {withOdds} oddsszal",
+  "@admin_league_odds": {
+    "placeholders": {
+      "matches": { "type": "int" },
+      "withOdds": { "type": "int" }
+    }
+  },
   "matches_filter_clear": "Szűrők törlése",
   "matches_no_odds": "Nincs odds",
   "matches_odds_stale": "Frissítésre vár",

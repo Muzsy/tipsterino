@@ -10,6 +10,7 @@ import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/features/admin/domain/content_report.dart';
 import 'package:tipsterino/src/features/admin/domain/server_setting.dart';
 import 'package:tipsterino/src/features/admin/domain/staff_decision.dart';
+import 'package:tipsterino/src/features/admin/domain/staff_league.dart';
 import 'package:tipsterino/src/features/admin/domain/staff_status.dart';
 import 'package:tipsterino/src/features/admin/domain/staff_user.dart';
 import 'package:tipsterino/src/features/admin/presentation/admin_labels.dart';
@@ -417,6 +418,38 @@ void main() {
     });
   });
 
+  testWidgets('an admin switches a league on', (tester) async {
+    repository.leagues = const [
+      StaffLeague(
+        id: 39,
+        name: 'Premier League',
+        countryCode: 'GB-ENG',
+        isEnabled: true,
+        matches: 10,
+        withOdds: 8,
+      ),
+      StaffLeague(
+        id: 113,
+        name: 'Allsvenskan',
+        countryCode: 'SE',
+        isEnabled: false,
+        matches: 0,
+        withOdds: 0,
+      ),
+    ];
+    await open(tester, '/admin');
+    await tester.tap(find.text(loc.admin_tab_leagues));
+    await tester.pumpAndSettle();
+    expect(find.text('England · ${loc.admin_league_odds(10, 8)}'), findsOne);
+
+    await tester.tap(find.text('Allsvenskan'));
+    await tester.pumpAndSettle();
+    expect(repository.calls, isEmpty);
+    await tester.tap(find.text(loc.admin_setting_turn_on));
+    await tester.pumpAndSettle();
+    expect(repository.calls, ['league 113 true']);
+  });
+
   testWidgets('everything fits a small phone', (tester) async {
     repository
       ..status = const StaffStatus(
@@ -438,6 +471,7 @@ void main() {
 
   testWidgets('an admin sees how many players come back', (tester) async {
     await open(tester, '/admin');
+    await tester.ensureVisible(find.text(loc.admin_tab_visits));
     await tester.tap(find.text(loc.admin_tab_visits));
     await tester.pumpAndSettle();
     expect(find.text(loc.admin_visits_active(9)), findsOneWidget);

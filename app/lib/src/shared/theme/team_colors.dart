@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:tipsterino/src/shared/text/plain_letters.dart';
+
 enum TeamPattern { plain, stripes, hoops, sleeves }
 
 /// Colours of a club, only to recognise it at a glance. No crests, those belong
@@ -22,7 +24,7 @@ class TeamColors {
   /// Finds the club by the name the match source gives, such as
   /// "Ferencvarosi TC". The longest listed name that a word of it starts wins.
   static TeamColors of(String team) => _cache.putIfAbsent(team, () {
-    final name = ' ${_plainLetters(team)}';
+    final name = ' ${plainLetters(team)}';
     String? best;
     for (final key in _clubs.keys) {
       if (name.contains(' $key') && key.length > (best?.length ?? 0)) {
@@ -54,21 +56,6 @@ class TeamColors {
 String svgColor(Color color) =>
     '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
 
-String _plainLetters(String text) {
-  const from = 'áàâãäåçéèêëíìîïñóòôõöőøúùûüűý';
-  const to = 'aaaaaaceeeeiiiinooooooouuuuuy';
-  return text
-      .toLowerCase()
-      .split('')
-      .map((letter) {
-        final index = from.indexOf(letter);
-        return index < 0 ? letter : to[index];
-      })
-      .join()
-      .replaceAll(RegExp('[^a-z0-9]+'), ' ')
-      .trim();
-}
-
 const _white = Color(0xFFFFFFFF);
 const _black = Color(0xFF1B1B1B);
 const _red = Color(0xFFD0202E);
@@ -80,6 +67,7 @@ const _green = Color(0xFF16803F);
 const _yellow = Color(0xFFFFD21F);
 const _orange = Color(0xFFF27A1A);
 const _purple = Color(0xFF5B2C86);
+const _pink = Color(0xFFF4A6C4);
 
 const _plain = TeamPattern.plain;
 const _stripes = TeamPattern.stripes;
@@ -234,6 +222,247 @@ const _clubs = {
   'strasbourg': TeamColors(_blue, _white),
   'toulouse': TeamColors(_purple, _white),
   'troyes': TeamColors(_blue, _white),
+  // Championship
+  'birmingham': TeamColors(_blue, _white),
+  'blackburn': TeamColors(_blue, _white, _sleeves),
+  'bristol': TeamColors(_red, _white),
+  'cardiff': TeamColors(_blue, _white),
+  'charlton': TeamColors(_red, _white),
+  'derby': TeamColors(_white, _black),
+  'lincoln': TeamColors(_red, _white, _stripes),
+  'millwall': TeamColors(_navy, _white),
+  'norwich': TeamColors(_yellow, _green),
+  'oxford': TeamColors(_yellow, _navy),
+  'portsmouth': TeamColors(_blue, _white),
+  'preston': TeamColors(_white, _navy),
+  'qpr': TeamColors(_blue, _white, _hoops),
+  'queens park rangers': TeamColors(_blue, _white, _hoops),
+  'sheffield': TeamColors(_red, _white, _stripes),
+  'sheffield wednesday': TeamColors(_blue, _white, _stripes),
+  'stoke': TeamColors(_red, _white, _stripes),
+  'swansea': TeamColors(_white, _black),
+  'watford': TeamColors(_yellow, _black),
+  'west brom': TeamColors(_navy, _white, _stripes),
+  'wrexham': TeamColors(_red, _white),
+  'bolton': TeamColors(_white, _navy),
+  'huddersfield': TeamColors(_blue, _white, _stripes),
+  'luton': TeamColors(_orange, _navy),
+  'plymouth': TeamColors(_green, _white),
+  'reading': TeamColors(_blue, _white, _hoops),
+  'wigan': TeamColors(_blue, _white, _stripes),
+  // Eredivisie
+  'ado den haag': TeamColors(_green, _yellow),
+  'az alkmaar': TeamColors(_red, _white),
+  'cambuur': TeamColors(_yellow, _blue),
+  'excelsior': TeamColors(_red, _black, _stripes),
+  'fortuna sittard': TeamColors(_yellow, _green),
+  'go ahead eagles': TeamColors(_red, _yellow),
+  'groningen': TeamColors(_green, _white),
+  'heerenveen': TeamColors(_blue, _white, _stripes),
+  'heracles': TeamColors(_white, _black, _stripes),
+  'nac breda': TeamColors(_yellow, _black),
+  'nec nijmegen': TeamColors(_green, _red),
+  'pec zwolle': TeamColors(_blue, _white),
+  'sparta rotterdam': TeamColors(_red, _white, _stripes),
+  'telstar': TeamColors(_white, _blue),
+  'twente': TeamColors(_red, _white),
+  'utrecht': TeamColors(_red, _white, _sleeves),
+  'volendam': TeamColors(_orange, _black),
+  'willem ii': TeamColors(_red, _blue, _stripes),
+  'waalwijk': TeamColors(_yellow, _blue),
+  // Primeira Liga
+  'alverca': TeamColors(_red, _blue),
+  'arouca': TeamColors(_yellow, _blue),
+  'avs': TeamColors(_red, _white),
+  'boavista': TeamColors(_black, _white),
+  'braga': TeamColors(_red, _white, _sleeves),
+  'casa pia': TeamColors(_black, _white),
+  'estoril': TeamColors(_yellow, _blue),
+  'estrela': TeamColors(_red, _green, _stripes),
+  'famalicao': TeamColors(_white, _blue),
+  'farense': TeamColors(_white, _black),
+  'gil vicente': TeamColors(_red, _blue),
+  'guimaraes': TeamColors(_white, _black),
+  'moreirense': TeamColors(_green, _white),
+  'nacional': TeamColors(_black, _white, _stripes),
+  'rio ave': TeamColors(_green, _white, _stripes),
+  'santa clara': TeamColors(_red, _white),
+  'tondela': TeamColors(_yellow, _green),
+  'maritimo': TeamColors(_green, _red, _stripes),
+  'chaves': TeamColors(_blue, _red, _stripes),
+  // Süper Lig
+  'alanyaspor': TeamColors(_orange, _green),
+  'amed': TeamColors(_green, _red),
+  'antalyaspor': TeamColors(_red, _white),
+  'basaksehir': TeamColors(_orange, _navy),
+  'eyupspor': TeamColors(_purple, _yellow),
+  'erzurum': TeamColors(_blue, _white),
+  'fatih karagumruk': TeamColors(_red, _black, _stripes),
+  'gaziantep': TeamColors(_red, _black),
+  'genclerbirligi': TeamColors(_red, _black, _stripes),
+  'goztepe': TeamColors(_yellow, _red),
+  'kasimpasa': TeamColors(_navy, _white),
+  'kayserispor': TeamColors(_yellow, _red),
+  'kocaelispor': TeamColors(_green, _black, _stripes),
+  'konyaspor': TeamColors(_green, _white),
+  'rizespor': TeamColors(_green, _blue),
+  'samsunspor': TeamColors(_red, _white),
+  'trabzonspor': TeamColors(_darkRed, _sky, _stripes),
+  'corum': TeamColors(_red, _black),
+  // Belgian Pro League
+  'anderlecht': TeamColors(_purple, _white),
+  'antwerp': TeamColors(_red, _white),
+  'beveren': TeamColors(_yellow, _blue),
+  'cercle brugge': TeamColors(_green, _black, _stripes),
+  'charleroi': TeamColors(_black, _white, _stripes),
+  'dender': TeamColors(_blue, _white),
+  'genk': TeamColors(_blue, _white),
+  'gent': TeamColors(_blue, _white),
+  'kortrijk': TeamColors(_red, _white),
+  'la louviere': TeamColors(_green, _white),
+  'lommel': TeamColors(_green, _white),
+  'leuven': TeamColors(_white, _green),
+  'mechelen': TeamColors(_red, _yellow, _stripes),
+  'st truiden': TeamColors(_yellow, _blue),
+  'standard': TeamColors(_red, _white),
+  'union st gilloise': TeamColors(_yellow, _blue),
+  'westerlo': TeamColors(_yellow, _blue),
+  'zulte waregem': TeamColors(_darkRed, _green),
+  // Scottish Premiership
+  'aberdeen': TeamColors(_red, _white),
+  'dundee': TeamColors(_navy, _white),
+  'dundee utd': TeamColors(_orange, _black),
+  'dundee united': TeamColors(_orange, _black),
+  'falkirk': TeamColors(_navy, _white),
+  'heart of midlothian': TeamColors(_darkRed, _white),
+  'hibernian': TeamColors(_green, _white, _sleeves),
+  'kilmarnock': TeamColors(_blue, _white, _stripes),
+  'livingston': TeamColors(_yellow, _black),
+  'motherwell': TeamColors(_orange, _darkRed),
+  'ross county': TeamColors(_navy, _white),
+  'st johnstone': TeamColors(_blue, _white),
+  'st mirren': TeamColors(_black, _white, _stripes),
+  'partick': TeamColors(_yellow, _red),
+  // A-League
+  'adelaide': TeamColors(_red, _white),
+  'auckland': TeamColors(_blue, _black, _stripes),
+  'brisbane roar': TeamColors(_orange, _black),
+  'central coast': TeamColors(_yellow, _navy),
+  'macarthur': TeamColors(_black, _white),
+  'melbourne city': TeamColors(_sky, _white),
+  'melbourne victory': TeamColors(_navy, _white),
+  'newcastle jets': TeamColors(_blue, _yellow),
+  'perth glory': TeamColors(_purple, _orange),
+  'sydney': TeamColors(_sky, _navy),
+  'wellington phoenix': TeamColors(_yellow, _black, _stripes),
+  'western sydney': TeamColors(_red, _black, _hoops),
+  'western united': TeamColors(_green, _black, _stripes),
+  // Eliteserien
+  'aalesund': TeamColors(_orange, _blue),
+  'brann': TeamColors(_red, _white),
+  'fredrikstad': TeamColors(_white, _red),
+  'ham kam': TeamColors(_green, _white),
+  'hamarkameratene': TeamColors(_green, _white),
+  'kfum': TeamColors(_red, _white),
+  'kristiansund': TeamColors(_blue, _white),
+  'lillestrom': TeamColors(_yellow, _black),
+  'molde': TeamColors(_blue, _white),
+  'rosenborg': TeamColors(_white, _black),
+  'sandefjord': TeamColors(_red, _white),
+  'sarpsborg': TeamColors(_blue, _white),
+  'start': TeamColors(_yellow, _black),
+  'stromsgodset': TeamColors(_blue, _white),
+  'tromso': TeamColors(_red, _white),
+  'valerenga': TeamColors(_blue, _red),
+  'viking': TeamColors(_navy, _white),
+  'bryne': TeamColors(_red, _white),
+  'haugesund': TeamColors(_white, _blue),
+  'odd': TeamColors(_white, _black),
+  // Allsvenskan
+  'aik': TeamColors(_black, _yellow),
+  'brommapojkarna': TeamColors(_red, _black, _stripes),
+  'degerfors': TeamColors(_red, _white),
+  'djurgarden': TeamColors(_navy, _sky, _stripes),
+  'elfsborg': TeamColors(_yellow, _black),
+  'gais': TeamColors(_green, _black, _stripes),
+  'hacken': TeamColors(_yellow, _black),
+  'halmstad': TeamColors(_blue, _white),
+  'hammarby': TeamColors(_green, _white),
+  'goteborg': TeamColors(_blue, _white, _stripes),
+  'kalmar': TeamColors(_red, _white),
+  'malmo': TeamColors(_sky, _white),
+  'mjallby': TeamColors(_yellow, _black),
+  'norrkoping': TeamColors(_white, _blue),
+  'orebro': TeamColors(_black, _white),
+  'orgryte': TeamColors(_red, _blue),
+  'osters': TeamColors(_red, _blue),
+  'sirius': TeamColors(_blue, _black, _stripes),
+  'varnamo': TeamColors(_blue, _white),
+  'vasteras': TeamColors(_green, _white),
+  // Brasileirão
+  'athletico': TeamColors(_red, _black, _stripes),
+  'atletico paranaense': TeamColors(_red, _black, _stripes),
+  'atletico mg': TeamColors(_black, _white, _stripes),
+  'atletico mineiro': TeamColors(_black, _white, _stripes),
+  'bahia': TeamColors(_blue, _red),
+  'botafogo': TeamColors(_black, _white, _stripes),
+  'bragantino': TeamColors(_white, _red),
+  'rb bragantino': TeamColors(_white, _red),
+  'ceara': TeamColors(_black, _white, _stripes),
+  'chapecoense': TeamColors(_green, _white),
+  'corinthians': TeamColors(_white, _black),
+  'coritiba': TeamColors(_white, _green, _hoops),
+  'cruzeiro': TeamColors(_blue, _white),
+  'cuiaba': TeamColors(_yellow, _green),
+  'flamengo': TeamColors(_red, _black, _hoops),
+  'fluminense': TeamColors(_darkRed, _green, _stripes),
+  'fortaleza': TeamColors(_blue, _red, _stripes),
+  'goias': TeamColors(_green, _white),
+  'gremio': TeamColors(_sky, _black, _stripes),
+  'internacional': TeamColors(_red, _white),
+  'juventude': TeamColors(_green, _white, _stripes),
+  'mirassol': TeamColors(_yellow, _green),
+  'palmeiras': TeamColors(_green, _white),
+  'remo': TeamColors(_navy, _white),
+  'santos': TeamColors(_white, _black),
+  'sao paulo': TeamColors(_white, _red, _hoops),
+  'sport recife': TeamColors(_red, _black, _hoops),
+  'vasco': TeamColors(_black, _white),
+  'vitoria': TeamColors(_red, _black, _hoops),
+  // MLS
+  'atlanta': TeamColors(_red, _black, _stripes),
+  'austin': TeamColors(_green, _black, _stripes),
+  'charlotte': TeamColors(_sky, _black),
+  'chicago': TeamColors(_red, _navy),
+  'cincinnati': TeamColors(_blue, _orange),
+  'colorado': TeamColors(_darkRed, _sky),
+  'columbus': TeamColors(_yellow, _black),
+  'dc united': TeamColors(_black, _red),
+  'd c united': TeamColors(_black, _red),
+  'dallas': TeamColors(_red, _navy, _hoops),
+  'houston': TeamColors(_orange, _black),
+  'inter miami': TeamColors(_pink, _black),
+  'los angeles fc': TeamColors(_black, _yellow),
+  'los angeles galaxy': TeamColors(_white, _navy),
+  'la galaxy': TeamColors(_white, _navy),
+  'minnesota': TeamColors(_sky, _black),
+  'montreal': TeamColors(_blue, _black, _stripes),
+  'cf montreal': TeamColors(_blue, _black, _stripes),
+  'nashville': TeamColors(_yellow, _navy),
+  'new england': TeamColors(_navy, _red),
+  'new york city': TeamColors(_sky, _navy),
+  'new york red bulls': TeamColors(_white, _red),
+  'orlando': TeamColors(_purple, _white),
+  'philadelphia': TeamColors(_navy, _yellow),
+  'portland': TeamColors(_green, _yellow),
+  'real salt lake': TeamColors(_red, _blue),
+  'san diego': TeamColors(_sky, _navy),
+  'san jose': TeamColors(_blue, _black),
+  'seattle': TeamColors(_green, _blue),
+  'sporting kansas': TeamColors(_sky, _navy),
+  'st louis': TeamColors(_red, _navy),
+  'toronto': TeamColors(_red, _white),
+  'vancouver': TeamColors(_white, _blue),
   // Regulars of the Champions League from other countries
   'ajax': TeamColors(_white, _red, _plain),
   'aek athens': TeamColors(_yellow, _black),
