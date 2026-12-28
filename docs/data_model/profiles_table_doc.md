@@ -96,6 +96,13 @@ Következmény:
 - a kliens írja, csak a saját sorában. Az adatbázis csak a formát ellenőrzi, így új kinézethez vagy nyelvhez nem kell migráció.
 - nem publikus. A működés: `docs/core_logic/display_settings.md`.
 
+#### 7) `own_leagues` (integer[])
+**Szerep:** a csillaggal megjelölt bajnokságok azonosítói, hogy a felhasználó minden készülékén ugyanazok legyenek elöl. `NULL`, amíg nem választott; az üres tömb azt jelenti, hogy minden csillagot levett.
+
+**Logika:**
+- a kliens írja, csak a saját sorában. Legfeljebb 200 elem, `NULL` elem nélkül; nem hivatkozik a `leagues` táblára.
+- nem publikus. A működés: `docs/core_logic/match_list.md`.
+
 ## 🛡️ RLS / Policy logika (kód nélkül)
 
 ### RLS állapot
@@ -145,6 +152,7 @@ A közösségi használatra és keresésre a kliens nem közvetlenül a `profile
 - módosítható mezők:
 -  - `avatar_key`
 -  - `display_look`, `display_locale`
+-  - `own_leagues`
 - nem módosítható mezők:
   - `id`
   - `nickname`
