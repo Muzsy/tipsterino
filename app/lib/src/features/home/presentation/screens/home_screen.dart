@@ -34,6 +34,7 @@ import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/app_logo.dart';
+import 'package:tipsterino/src/shared/widgets/gap_below.dart';
 import 'package:tipsterino/src/shared/widgets/legal_links.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
 import 'package:tipsterino/src/shared/widgets/look_picture.dart';
@@ -161,8 +162,7 @@ class _Column extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: 8,
-    children: children,
+    children: [for (final child in children) GapBelow(child: child)],
   );
 }
 
