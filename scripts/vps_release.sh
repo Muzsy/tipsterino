@@ -96,7 +96,8 @@ changed="$(
   set -e # Not inherited here: a failed upload has to stop the release.
   rsync -rcti --chmod=F644 deploy/supabase/docker-compose.tipsterino.yml \
     deploy/supabase/tipsterino.Caddyfile deploy/supabase/site-password.html "$HOST:$DIR/"
-  rsync -rcti --chmod=F755 deploy/supabase/backup.sh deploy/supabase/site-access.sh "$HOST:$DIR/"
+  rsync -rcti --chmod=F755 deploy/supabase/backup.sh deploy/supabase/old-logs.sh \
+    deploy/supabase/site-access.sh "$HOST:$DIR/"
   rsync -rcti --delete --chmod=D755,F644 supabase/templates/ "$HOST:$DIR/email-templates/"
 )"
 access="$(remote <<< './site-access.sh')"
