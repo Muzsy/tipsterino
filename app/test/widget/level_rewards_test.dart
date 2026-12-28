@@ -75,6 +75,14 @@ void main() {
       expect(testRewards(level: 50).next, isEmpty);
     });
 
+    test('says how many badges can be pinned', () {
+      String label(String code) => loc.levelReward(
+        LevelReward.tryParse({'level': 2, 'kind': 'pin', 'code': code})!,
+      );
+      expect(label('pin_1'), 'You can pin a badge');
+      expect(label('pin_2'), 'You can pin 2 badges');
+    });
+
     test('the highest by itself, until something else is chosen', () {
       final rewards = testRewards();
       expect(rewards.wear(untouched).frame, LevelFrameKind.starter);
@@ -182,7 +190,14 @@ void main() {
     );
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ChoiceChip, 'blue'));
+    final blue = find.widgetWithText(ChoiceChip, 'blue');
+    expect(
+      tester.getSize(
+        find.descendant(of: blue, matching: find.byType(DecoratedBox)),
+      ),
+      const Size.square(20),
+    );
+    await tester.tap(blue);
     // The title, below the same names of the frames.
     await tester.tap(find.widgetWithText(ChoiceChip, loc.look_none).last);
     await tester.tap(find.widgetWithText(FilterChip, loc.badge_first_hit));

@@ -12,7 +12,6 @@ import 'package:tipsterino/src/shared/theme/frame_colors.dart';
 import '../../domain/level_look.dart';
 import '../level_reward_labels.dart';
 import '../state/level_looks_providers.dart';
-import 'level_frame.dart';
 
 /// Lets the user choose what to wear of what the levels gave.
 Future<void> showLookEditor(
@@ -141,10 +140,7 @@ class _LookEditorState extends ConsumerState<_LookEditor> {
                 section(loc.look_color, [
                   for (final color in [null, ...colors])
                     ChoiceChip(
-                      avatar: LevelRing(
-                        frame: LevelFrameKind.starter,
-                        color: color,
-                      ),
+                      avatar: _ColorDot(color),
                       showCheckmark: false,
                       label: Text(
                         color == null
@@ -184,6 +180,30 @@ class _LookEditorState extends ConsumerState<_LookEditor> {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _ColorDot extends StatelessWidget {
+  const _ColorDot(this.color);
+
+  /// Null for the colour of the page.
+  final FrameColor? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final colors = color?.colors ?? [scheme.primary];
+    return SizedBox.square(
+      dimension: 20,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          // So that it stands out on the chosen one too.
+          border: Border.all(color: scheme.surface, width: 2),
+          gradient: SweepGradient(colors: [...colors, colors.first]),
+        ),
+      ),
     );
   }
 }
