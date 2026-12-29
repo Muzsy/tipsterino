@@ -1,8 +1,9 @@
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
+import 'package:tipsterino/src/features/cups/domain/cup.dart';
 import 'package:tipsterino/src/features/machine/domain/machine_round.dart';
 import 'package:tipsterino/src/features/teams/domain/team_match.dart';
 
-enum GameKind { challenge, machine, team }
+enum GameKind { challenge, machine, team, cup }
 
 /// A game of any kind as the Play tab and the home screen need it.
 sealed class PlayGame {
@@ -115,4 +116,36 @@ class TeamGame extends PlayGame {
 
   @override
   bool get hasResult => match.result != null;
+}
+
+/// A cup that the user plays in.
+class CupGame extends PlayGame {
+  const CupGame(this.cup);
+
+  final Cup cup;
+
+  @override
+  GameKind get kind => GameKind.cup;
+
+  /// Of the round to tip in, otherwise of the last one.
+  @override
+  DateTime get closesAt =>
+      cup.rounds
+          .where((round) => !round.hasTipped && !round.isFinished)
+          .firstOrNull
+          ?.closesAt ??
+      cup.rounds.lastOrNull?.closesAt ??
+      cup.createdAt;
+
+  @override
+  DateTime? get closedAt => cup.closedAt;
+
+  @override
+  bool isWaitingAt(DateTime now) => cup.waitingRoundAt(now) != null;
+
+  @override
+  bool isRunningAt(DateTime now) => !cup.isFinished && !isWaitingAt(now);
+
+  @override
+  bool get hasResult => cup.isFinished;
 }

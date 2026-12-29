@@ -6,6 +6,9 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/auth/presentation/widgets/auth_page.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
+import 'package:tipsterino/src/features/cups/cups.dart';
+import 'package:tipsterino/src/features/cups/presentation/cup_labels.dart';
+import 'package:tipsterino/src/features/cups/presentation/widgets/trophy_picture.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/teams/presentation/team_labels.dart';
@@ -32,8 +35,9 @@ class _InviteLandingScreenState extends ConsumerState<InviteLandingScreen> {
   bool _isSending = false;
   RedeemResult? _result;
 
-  /// Why the user could not join the team, as the server says it.
+  /// Why the user could not join the team or the cup, as the server says it.
   String? _teamAnswer;
+  String? _cupAnswer;
 
   Future<void> _redeem() async {
     final loc = AppLocalizations.of(context)!;
@@ -76,6 +80,28 @@ class _InviteLandingScreenState extends ConsumerState<InviteLandingScreen> {
     if (answer == null) _showError(loc);
   }
 
+  Future<void> _joinCup() async {
+    final loc = AppLocalizations.of(context)!;
+    setState(() => _isSending = true);
+    ({String status, String? cupId})? answer;
+    try {
+      answer = await ref.read(cupsRepositoryProvider)!.join(widget.code);
+    } catch (error) {
+      debugPrint('Joining the cup failed: $error');
+    }
+    if (!mounted) return;
+    if (answer case (status: 'joined' || 'member', cupId: final cupId?)) {
+      ref.invalidate(cupsProvider);
+      context.goNamed('cup', pathParameters: {'cupId': cupId});
+      return;
+    }
+    setState(() {
+      _isSending = false;
+      _cupAnswer = answer?.status;
+    });
+    if (answer == null) _showError(loc);
+  }
+
   void _showError(AppLocalizations loc) => ScaffoldMessenger.of(context)
     ..clearSnackBars()
     ..showSnackBar(SnackBar(content: Text(loc.unknown_error_try_again)));
@@ -106,9 +132,16 @@ class _InviteLandingScreenState extends ConsumerState<InviteLandingScreen> {
             onAction: () => context.go('/home'),
           )
         else ...[
-          Center(child: ProfileAvatar(profile: invite.inviter, radius: 40)),
+          if (invite.cup case final cup?)
+            TrophyPicture(cup.trophy, engraving: cup.name)
+          else
+            Center(child: ProfileAvatar(profile: invite.inviter, radius: 40)),
           Text(
             switch (invite.team) {
+              null when invite.cup != null => loc.cups_landing_heading(
+                invite.inviter.nickname,
+                invite.cup!.name,
+              ),
               null => loc.invites_landing_heading(invite.inviter.nickname),
               final team => loc.teams_landing_heading(
                 invite.inviter.nickname,
@@ -124,10 +157,18 @@ class _InviteLandingScreenState extends ConsumerState<InviteLandingScreen> {
               '${loc.teams_intro}',
               textAlign: TextAlign.center,
             ),
+          if (invite.cup case final cup?)
+            Text(
+              '${loc.cups_places(cup.players, cup.maxPlayers)} '
+              '${loc.cups_intro}',
+              textAlign: TextAlign.center,
+            ),
           if (!isSignedIn)
             ..._guest(loc, invite)
           else if (invite.team != null)
             ..._teamMember(loc)
+          else if (invite.cup != null)
+            ..._cupPlayer(loc)
           else
             ..._member(loc, invite.inviter),
         ],
@@ -138,7 +179,9 @@ class _InviteLandingScreenState extends ConsumerState<InviteLandingScreen> {
   List<Widget> _guest(AppLocalizations loc, Invite invite) => [
     Text(loc.invites_landing_text, textAlign: TextAlign.center),
     Text(
-      invite.team == null
+      invite.cup != null
+          ? loc.cups_landing_guest
+          : invite.team == null
           ? loc.invites_landing_request(invite.inviter.nickname)
           : loc.teams_landing_guest,
       textAlign: TextAlign.center,
@@ -185,6 +228,19 @@ class _InviteLandingScreenState extends ConsumerState<InviteLandingScreen> {
       ),
     ];
   }
+
+  List<Widget> _cupPlayer(AppLocalizations loc) => [
+    if (_cupAnswer != null)
+      Text(loc.cupRefusal(_cupAnswer), textAlign: TextAlign.center),
+    FilledButton(
+      onPressed: _isSending ? null : _joinCup,
+      child: Text(loc.cups_join),
+    ),
+    OutlinedButton(
+      onPressed: () => context.go('/home'),
+      child: Text(loc.teams_not_now),
+    ),
+  ];
 
   List<Widget> _member(AppLocalizations loc, FriendProfile inviter) {
     final text = switch (_result) {

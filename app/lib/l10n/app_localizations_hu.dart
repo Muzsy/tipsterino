@@ -4316,6 +4316,356 @@ class AppLocalizationsHu extends AppLocalizations {
   String get wallet_type_rescue => 'VAR, visszakapott TippCoin';
 
   @override
+  String get cups_title => 'Baráti kupák';
+
+  @override
+  String get cups_one => 'Kupa';
+
+  @override
+  String get cups_new => 'Új kupa';
+
+  @override
+  String get cups_new_hint => 'Hetente vagy naponta közös meccsek, tét nélkül';
+
+  @override
+  String get cups_load_error => 'A kupát nem sikerült betölteni.';
+
+  @override
+  String get cups_not_found => 'Ez a kupa már nem érhető el.';
+
+  @override
+  String get cups_intro_title => 'Saját kupa a barátaidnak';
+
+  @override
+  String get cups_intro =>
+      'Hetente vagy naponta tippeltek közös meccsekre, tét nélkül. A győztes neve felkerül a kupára.';
+
+  @override
+  String get cups_name => 'Mi legyen a kupa neve?';
+
+  @override
+  String get cups_pick_trophy => 'Válassz kupát!';
+
+  @override
+  String cups_trophy(String shape) {
+    String _temp0 = intl.Intl.selectLogic(shape, {
+      'classic': 'Klasszikus aranykupa',
+      'ball': 'Focilabdás kupa',
+      'stars': 'Csillagos kupa',
+      'mug': 'Bögre',
+      'other': 'Kupa',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get cups_pick_rhythm => 'Hogyan tippeltek?';
+
+  @override
+  String get cups_rhythm_week => 'Hetente';
+
+  @override
+  String get cups_rhythm_day => 'Naponta';
+
+  @override
+  String cups_rhythm_week_hint(int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: 'Hetente $matches közös meccs a hétvégén.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cups_rhythm_day_hint(int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other:
+          'Naponta $matches közös meccs. Az a nap, amikor nincs elég meccs, kimarad, és a kupa tovább tart.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cups_pick_length => 'Meddig tartson?';
+
+  @override
+  String cups_length_weeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hét',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cups_length_days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nap',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cups_pick_friends => 'Kiket hívsz?';
+
+  @override
+  String get cups_invite_later =>
+      'Később is hívhatsz játékosokat, linkkel azt is, akinek még nincs fiókja.';
+
+  @override
+  String get cups_create => 'Kupa indítása';
+
+  @override
+  String cups_round_week(int number) {
+    return '$number. hét';
+  }
+
+  @override
+  String cups_round_day(int number) {
+    return '$number. nap';
+  }
+
+  @override
+  String cups_plan_week(int length, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other:
+          '$length hétig hetente ugyanarra a $matches meccsre tippeltek. Tét nincs, a legtöbb pont nyer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cups_plan_day(int length, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other:
+          '$length játéknapon át naponta ugyanarra a $matches meccsre tippeltek. Tét nincs, a legtöbb pont nyer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cups_status_missing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Még $count játékos kell az induláshoz.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cups_status_ready_week =>
+      'Megvan a csapat! Az első forduló kedden vagy később nyílik, amint megvannak a hétvégi meccsek.';
+
+  @override
+  String get cups_status_ready_day =>
+      'Megvan a csapat! Holnap kezdhettek, ha lesz elég meccs.';
+
+  @override
+  String cups_status_open(String round, String time) {
+    return '$round: még nem tippeltél. Határidő: $time';
+  }
+
+  @override
+  String cups_status_running(String round) {
+    return '$round: mennek a meccsek';
+  }
+
+  @override
+  String get cups_status_next => 'Hamarosan nyílik a következő forduló.';
+
+  @override
+  String get cups_status_won => 'Te nyertél!';
+
+  @override
+  String cups_status_winner(String names) {
+    return 'A győztes: $names';
+  }
+
+  @override
+  String get cups_status_no_winner => 'Ezt a kupát senki nem nyerte meg.';
+
+  @override
+  String cups_points(String points) {
+    return '$points pont';
+  }
+
+  @override
+  String cups_invitation(String name) {
+    return '$name meghívott a kupájába';
+  }
+
+  @override
+  String get cups_join => 'Beszállok';
+
+  @override
+  String get cups_joined => 'Beszálltál a kupába!';
+
+  @override
+  String get cups_free => 'Neked ingyenes, és TippCoin sem kell hozzá.';
+
+  @override
+  String cups_edition(String name, int edition) {
+    return '$name, $edition. kiadás';
+  }
+
+  @override
+  String cups_edition_number(int edition) {
+    return '$edition. kiadás';
+  }
+
+  @override
+  String get cups_table => 'Állás';
+
+  @override
+  String cups_players(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count játékos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cups_my_rounds => 'A te fordulóid';
+
+  @override
+  String get cups_dropped => 'A leggyengébb, ezért nem számít bele';
+
+  @override
+  String get cups_missed => 'Nem tippeltél';
+
+  @override
+  String get cups_history => 'A kupára vésett nevek';
+
+  @override
+  String get cups_rules =>
+      'Minden találat annyi pontot ér, amennyi a tipp oddsa. Egyenlő pontnál több találat dönt, és ha az is egyenlő, közösen nyertek. A kupáért XP és TippCoin nem jár.';
+
+  @override
+  String get cups_rules_week =>
+      'A leggyengébb heted a második héttől nem számít bele.';
+
+  @override
+  String get cups_rules_day =>
+      'Minden hét játéknapból a leggyengébb napod nem számít bele, a második naptól.';
+
+  @override
+  String cups_tippers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Eddig $count játékos tippelt.',
+      zero: 'Még senki nem tippelt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cups_invite => 'Játékos meghívása';
+
+  @override
+  String get cups_invite_player => 'Játékos';
+
+  @override
+  String cups_places(int count, int max) {
+    return '$max helyből $count foglalt.';
+  }
+
+  @override
+  String get cups_no_friends => 'Még nincs barátod. Küldd el a linket!';
+
+  @override
+  String get cups_link_intro =>
+      'Küldd el neki ezt a linket. Regisztráció után a kupádba kerül.';
+
+  @override
+  String cups_invite_message(String cup, String link) {
+    return 'Gyere a kupámba a Tipsterinóban: $cup! Ingyenes, nem valódi pénzre játszunk. $link';
+  }
+
+  @override
+  String get cups_share_button => 'Megosztom';
+
+  @override
+  String cups_share(String cup, String names, String points) {
+    return 'Vége a kupának! $cup, győztes: $names, $points pont. #Tipsterino';
+  }
+
+  @override
+  String get cups_repeat => 'Jöhet a következő kupa';
+
+  @override
+  String get cups_call_off => 'Kupa törlése';
+
+  @override
+  String get cups_call_off_question =>
+      'Törlöd a kupát? A többi játékos értesítést kap róla.';
+
+  @override
+  String get cups_leave => 'Kilépés a kupából';
+
+  @override
+  String get cups_leave_question =>
+      'Kilépsz a kupából? A pontjaid elvesznek, és visszatérni nem lehet.';
+
+  @override
+  String cups_wins(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count megnyert kupa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cups_error_too_many =>
+      'Egyszerre ennél több kupát nem szervezhetsz. Előbb fejezzetek be egyet!';
+
+  @override
+  String get cups_error_full => 'Ez a kupa megtelt.';
+
+  @override
+  String get cups_error_closed =>
+      'Ez a kupa már elindult, nem lehet beszállni.';
+
+  @override
+  String get cups_error_unavailable => 'Ez a játékos most nem hívható meg.';
+
+  @override
+  String cups_landing_heading(String name, String cup) {
+    return '$name a kupájába hív: $cup';
+  }
+
+  @override
+  String get cups_landing_guest => 'Regisztráció után rögtön a kupában leszel.';
+
+  @override
+  String event_cup_body(String code, String place) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'invited': 'Meghívtak ebbe a kupába. Beszállsz?',
+      'started': 'Elindult a kupa. Tippelj!',
+      'won': 'Megnyerted a kupát! A neved felkerült rá.',
+      'over': 'Véget ért a kupa. A helyezésed: $place.',
+      'called_off': 'Ez a kupa elmaradt.',
+      'other': 'Hír a kupáról',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get guide_title => 'Útmutató';
 
   @override

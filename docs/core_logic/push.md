@@ -36,7 +36,7 @@ Ezért a böngésző minden megnyitáskor jelzi, hogy él (`confirm_push_subscri
 Külön kapcsoló: `game_push_enabled` (0 = ki, 1 = be, 2 = csak a tesztelőknek), alapból 0. Bekapcsolni ott szabad, ahol az adatkezelési tájékoztató új szövege már kint van (Ákos 2026-12-28-án jóváhagyta). Ha be van kapcsolva, a Beállításokban a fő kapcsoló alatt két újabb jelenik meg, mindkettő kikapcsolva indul, és a felhasználó minden eszközére érvényes (`push_preferences`):
 
 - **Lezárult szelvény:** az együtt lezárult szelvényekről egy értesítés megy, összeg nélkül.
-- **Emlékeztető:** naponta legfeljebb egy, magyar idő szerint 9 és 21 óra között, és csak ha még lehet és nem tippelt. Sorrend: csapatmeccs és gép elleni forduló a zárás előtti 24 órában, napi kérdés az utolsó 3 órában (`due_reminder()`). Küldés előtt a szerver újra megnézi, hogy időszerű-e.
+- **Emlékeztető:** naponta legfeljebb egy, magyar idő szerint 9 és 21 óra között, és csak ha még lehet és nem tippelt. Sorrend: csapatmeccs, gép elleni forduló és baráti kupa a zárás előtti 24 órában, napi kérdés az utolsó 3 órában (`due_reminder()`). Küldés előtt a szerver újra megnézi, hogy időszerű-e.
 
 Új fajta csak a már kint lévő `send-push` függvénnyel együtt jelenhet meg.
 

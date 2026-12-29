@@ -53,6 +53,13 @@ class UserEvent {
     return isMachine && id is String ? id : null;
   }
 
+  /// The cup this event is about. Null for one that was called off, which cannot
+  /// be opened any more.
+  String? get cupId {
+    final id = payload?['cup_id'];
+    return type == 'cup' && code != 'called_off' && id is String ? id : null;
+  }
+
   /// The title of the completed task, stored with the event in both languages.
   String? taskTitle(String languageCode) {
     if (type != 'task_completed') return null;
@@ -79,6 +86,13 @@ class UserEvent {
     'medal' => const {'week', 'month'}.contains(code),
     'level_up' => amount != null,
     'task_completed' => taskTitle('en') != null,
+    'cup' => const {
+      'invited',
+      'started',
+      'won',
+      'over',
+      'called_off',
+    }.contains(code),
     'challenge' || 'team' || 'machine' || 'tip_reactions' => true,
     _ => false,
   };

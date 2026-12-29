@@ -51,6 +51,8 @@ Deno.test("tells what happened in the language of the browser", () => {
   const reminder = push({ kind: "reminder", code: "machine", nickname: null });
   assertEquals(notificationOf(reminder, "en").title, "You can still tip");
   assertEquals(notificationOf(reminder, "en").path, "/machine");
+  const cup = push({ kind: "reminder", code: "cup", nickname: null });
+  assertEquals(notificationOf(cup, "hu").path, "/cups");
 });
 
 Deno.test("sends to every browser and forgets the dead ones", async () => {

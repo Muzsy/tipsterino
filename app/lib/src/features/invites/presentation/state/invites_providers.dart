@@ -5,6 +5,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/config/app_links.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
+import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 
 import '../../data/invites_repository.dart';
@@ -59,6 +60,11 @@ final startPathProvider = Provider<Future<String> Function()>(
     if (code == null || invites == null) return '/home';
     try {
       final invite = await invites.fetchInvite(code);
+      if (invite?.cup != null) {
+        final cups = await ref.read(cupsRepositoryProvider)?.fetchCups();
+        final cup = cups?.where((cup) => cup.hasJoined).firstOrNull;
+        return cup == null ? '/meghivo/$code' : '/cups/${cup.id}';
+      }
       if (invite?.team == null) return '/home';
       final team = await ref.read(teamsRepositoryProvider)?.fetchTeam();
       return team == null ? '/meghivo/$code' : '/team';

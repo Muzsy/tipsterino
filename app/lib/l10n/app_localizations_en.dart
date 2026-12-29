@@ -4414,6 +4414,372 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wallet_type_rescue => 'VAR, TippCoin returned';
 
   @override
+  String get cups_title => 'Friends\' cups';
+
+  @override
+  String get cups_one => 'Cup';
+
+  @override
+  String get cups_new => 'New cup';
+
+  @override
+  String get cups_new_hint =>
+      'The same games every week or every day, no stakes';
+
+  @override
+  String get cups_load_error => 'The cup could not be loaded.';
+
+  @override
+  String get cups_not_found => 'This cup is not available any more.';
+
+  @override
+  String get cups_intro_title => 'Your own cup for your friends';
+
+  @override
+  String get cups_intro =>
+      'You all tip on the same games every week or every day, without stakes. The winner\'s name goes on the trophy.';
+
+  @override
+  String get cups_name => 'What should the cup be called?';
+
+  @override
+  String get cups_pick_trophy => 'Pick a trophy!';
+
+  @override
+  String cups_trophy(String shape) {
+    String _temp0 = intl.Intl.selectLogic(shape, {
+      'classic': 'Classic gold cup',
+      'ball': 'Cup with a football',
+      'stars': 'Cup with stars',
+      'mug': 'Mug',
+      'other': 'Cup',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get cups_pick_rhythm => 'How often do you tip?';
+
+  @override
+  String get cups_rhythm_week => 'Weekly';
+
+  @override
+  String get cups_rhythm_day => 'Daily';
+
+  @override
+  String cups_rhythm_week_hint(int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other: '$matches shared games each weekend.',
+      one: 'One shared game each weekend.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cups_rhythm_day_hint(int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other:
+          '$matches shared games a day. A day without enough games is skipped, and the cup lasts longer.',
+      one:
+          'One shared game a day. A day without enough games is skipped, and the cup lasts longer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cups_pick_length => 'How long should it last?';
+
+  @override
+  String cups_length_weeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks',
+      one: '1 week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cups_length_days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cups_pick_friends => 'Who do you invite?';
+
+  @override
+  String get cups_invite_later =>
+      'You can invite players later too, and those without an account by a link.';
+
+  @override
+  String get cups_create => 'Start the cup';
+
+  @override
+  String cups_round_week(int number) {
+    return 'Week $number';
+  }
+
+  @override
+  String cups_round_day(int number) {
+    return 'Day $number';
+  }
+
+  @override
+  String cups_plan_week(int length, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other:
+          'For $length weeks you all tip on the same $matches games every week. No stakes, the most points win.',
+      one:
+          'For $length weeks you all tip on the same game every week. No stakes, the most points win.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cups_plan_day(int length, int matches) {
+    String _temp0 = intl.Intl.pluralLogic(
+      matches,
+      locale: localeName,
+      other:
+          'For $length days you all tip on the same $matches games every day. No stakes, the most points win.',
+      one:
+          'For $length days you all tip on the same game every day. No stakes, the most points win.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cups_status_missing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more players are needed to start.',
+      one: '1 more player is needed to start.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cups_status_ready_week =>
+      'You are enough! The first round opens on Tuesday or later, once the weekend\'s games are known.';
+
+  @override
+  String get cups_status_ready_day =>
+      'You are enough! You can start tomorrow if there are enough games.';
+
+  @override
+  String cups_status_open(String round, String time) {
+    return '$round: you have not tipped yet. Deadline: $time';
+  }
+
+  @override
+  String cups_status_running(String round) {
+    return '$round: the games are on';
+  }
+
+  @override
+  String get cups_status_next => 'The next round opens soon.';
+
+  @override
+  String get cups_status_won => 'You won!';
+
+  @override
+  String cups_status_winner(String names) {
+    return 'Winner: $names';
+  }
+
+  @override
+  String get cups_status_no_winner => 'Nobody won this cup.';
+
+  @override
+  String cups_points(String points) {
+    return '$points points';
+  }
+
+  @override
+  String cups_invitation(String name) {
+    return '$name invited you to their cup';
+  }
+
+  @override
+  String get cups_join => 'I\'m in';
+
+  @override
+  String get cups_joined => 'You are in the cup!';
+
+  @override
+  String get cups_free => 'It is free for you, and needs no TippCoins.';
+
+  @override
+  String cups_edition(String name, int edition) {
+    return '$name, edition $edition';
+  }
+
+  @override
+  String cups_edition_number(int edition) {
+    return 'Edition $edition';
+  }
+
+  @override
+  String get cups_table => 'Standings';
+
+  @override
+  String cups_players(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count players',
+      one: '1 player',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cups_my_rounds => 'Your rounds';
+
+  @override
+  String get cups_dropped => 'Your weakest, so it does not count';
+
+  @override
+  String get cups_missed => 'You did not tip';
+
+  @override
+  String get cups_history => 'Names on the trophy';
+
+  @override
+  String get cups_rules =>
+      'Every hit is worth the odds of the tip. With equal points more hits decide, and if those are equal too, you win together. The cup gives no XP and no TippCoins.';
+
+  @override
+  String get cups_rules_week =>
+      'From the second week on your weakest week does not count.';
+
+  @override
+  String get cups_rules_day =>
+      'Of every seven days your weakest one does not count, from the second day on.';
+
+  @override
+  String cups_tippers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count players have tipped so far.',
+      one: '1 player has tipped so far.',
+      zero: 'Nobody has tipped yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cups_invite => 'Invite a player';
+
+  @override
+  String get cups_invite_player => 'Player';
+
+  @override
+  String cups_places(int count, int max) {
+    return '$count of $max places are taken.';
+  }
+
+  @override
+  String get cups_no_friends =>
+      'You have no friends here yet. Send them the link!';
+
+  @override
+  String get cups_link_intro =>
+      'Send them this link. After signing up they will be in your cup.';
+
+  @override
+  String cups_invite_message(String cup, String link) {
+    return 'Join my cup in Tipsterino: $cup! It is free, and we do not play for real money. $link';
+  }
+
+  @override
+  String get cups_share_button => 'Share';
+
+  @override
+  String cups_share(String cup, String names, String points) {
+    return 'The cup is over! $cup, winner: $names, $points points. #Tipsterino';
+  }
+
+  @override
+  String get cups_repeat => 'Start the next edition';
+
+  @override
+  String get cups_call_off => 'Call off the cup';
+
+  @override
+  String get cups_call_off_question =>
+      'Call off the cup? The other players will be told.';
+
+  @override
+  String get cups_leave => 'Leave the cup';
+
+  @override
+  String get cups_leave_question =>
+      'Leave the cup? Your points will be lost, and you cannot come back.';
+
+  @override
+  String cups_wins(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cups won',
+      one: '1 cup won',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cups_error_too_many =>
+      'You cannot organise more cups at the same time. Finish one first!';
+
+  @override
+  String get cups_error_full => 'This cup is full.';
+
+  @override
+  String get cups_error_closed =>
+      'This cup has already started, nobody can join any more.';
+
+  @override
+  String get cups_error_unavailable => 'This player cannot be invited now.';
+
+  @override
+  String cups_landing_heading(String name, String cup) {
+    return '$name invites you to a cup: $cup';
+  }
+
+  @override
+  String get cups_landing_guest =>
+      'You will be in the cup right after signing up.';
+
+  @override
+  String event_cup_body(String code, String place) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'invited': 'You are invited to this cup. Are you in?',
+      'started': 'The cup has started. Send your tips!',
+      'won': 'You won the cup! Your name is on it.',
+      'over': 'The cup is over. Your place: $place.',
+      'called_off': 'This cup was called off.',
+      'other': 'Cup news',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get guide_title => 'Guide';
 
   @override

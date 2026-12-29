@@ -16,6 +16,11 @@ import 'package:tipsterino/src/features/challenges/presentation/screens/challeng
 import 'package:tipsterino/src/features/challenges/presentation/screens/challenge_screen.dart';
 import 'package:tipsterino/src/features/challenges/presentation/screens/challenges_screen.dart';
 import 'package:tipsterino/src/features/challenges/presentation/screens/new_challenge_screen.dart';
+import 'package:tipsterino/src/features/cups/presentation/screens/cup_invite_screen.dart';
+import 'package:tipsterino/src/features/cups/presentation/screens/cup_round_screen.dart';
+import 'package:tipsterino/src/features/cups/presentation/screens/cup_screen.dart';
+import 'package:tipsterino/src/features/cups/presentation/screens/cups_screen.dart';
+import 'package:tipsterino/src/features/cups/presentation/screens/new_cup_screen.dart';
 import 'package:tipsterino/src/features/events/presentation/screens/events_inbox_screen.dart';
 import 'package:tipsterino/src/features/chat/presentation/screens/chat_screen.dart';
 import 'package:tipsterino/src/features/friends/presentation/screens/friends_screen.dart';
@@ -271,6 +276,61 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
                   fallback: '/machine',
                   child: MachineScreen(gameId: state.pathParameters['gameId']),
                 ),
+              ),
+            ],
+          ),
+          // Auth-gated: not in the guest allowlist.
+          GoRoute(
+            path: '/cups',
+            name: 'cups',
+            builder: (context, state) => const FeatureGate(
+              setting: 'cups_enabled',
+              fallback: '/home',
+              child: CupsScreen(),
+            ),
+            routes: [
+              GoRoute(
+                path: 'new',
+                name: 'newCup',
+                builder: (context, state) => const FeatureGate(
+                  setting: 'cups_enabled',
+                  fallback: '/home',
+                  child: NewCupScreen(),
+                ),
+              ),
+              GoRoute(
+                path: ':cupId',
+                name: 'cup',
+                builder: (context, state) => FeatureGate(
+                  setting: 'cups_enabled',
+                  fallback: '/home',
+                  child: CupScreen(cupId: state.pathParameters['cupId']!),
+                ),
+                routes: [
+                  GoRoute(
+                    path: 'invite',
+                    name: 'cupInvite',
+                    builder: (context, state) => FeatureGate(
+                      setting: 'cups_enabled',
+                      fallback: '/home',
+                      child: CupInviteScreen(
+                        cupId: state.pathParameters['cupId']!,
+                      ),
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'rounds/:roundId',
+                    name: 'cupRound',
+                    builder: (context, state) => FeatureGate(
+                      setting: 'cups_enabled',
+                      fallback: '/home',
+                      child: CupRoundScreen(
+                        cupId: state.pathParameters['cupId']!,
+                        roundId: state.pathParameters['roundId']!,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

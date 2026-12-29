@@ -11,6 +11,7 @@ import 'package:tipsterino/src/features/challenges/presentation/state/challenges
 import 'package:tipsterino/src/features/chat/providers/chat_providers.dart';
 import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
 import 'package:tipsterino/src/features/events/domain/user_event.dart';
+import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/level_looks_providers.dart';
@@ -184,7 +185,10 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
     _latestEvent = latest;
     final event = events
         .where((event) => event.createdAt.isAfter(known))
-        .where((event) => event.challengeId != null || event.isTeam)
+        .where(
+          (event) =>
+              event.challengeId != null || event.isTeam || event.cupId != null,
+        )
         .firstOrNull;
     if (event == null) return;
     final loc = AppLocalizations.of(context)!;
@@ -195,6 +199,15 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
       _show(
         '/team',
         loc.event_team_body(event.code ?? '', '${event.amount ?? 0}'),
+      );
+      return;
+    }
+    if (event.cupId case final cupId?) {
+      ref.invalidate(cupsProvider);
+      final name = event.payload?['cup_name'] ?? loc.cups_one;
+      _show(
+        '/cups/$cupId',
+        '$name: ${loc.event_cup_body(event.code ?? '', '${event.amount ?? 0}')}',
       );
       return;
     }

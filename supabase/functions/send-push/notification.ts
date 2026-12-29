@@ -66,6 +66,8 @@ const hu: Texts = {
   reminder: ({ code }) =>
     code === "team_match"
       ? "Hamarosan lezárul a csapatmeccs, és még nem tippeltél."
+      : code === "cup"
+      ? "Hamarosan lezárul a kupa fordulója, és még nem tippeltél."
       : code === "machine"
       ? "Hamarosan lezárul a gép elleni forduló, és még nem tippeltél."
       : "Ma még nem válaszoltál a napi kérdésre.",
@@ -101,6 +103,8 @@ const en: Texts = {
   reminder: ({ code }) =>
     code === "team_match"
       ? "The team match closes soon and you have not tipped yet."
+      : code === "cup"
+      ? "The round of your cup closes soon and you have not tipped yet."
       : code === "machine"
       ? "The round against the machine closes soon and you have not tipped yet."
       : "You have not answered the question of the day yet.",
@@ -136,6 +140,8 @@ function pathOf(push: Push): string {
     case "reminder":
       return push.code === "team_match"
         ? "/team"
+        : push.code === "cup"
+        ? "/cups"
         : push.code === "machine"
         ? "/machine"
         : "/home";
