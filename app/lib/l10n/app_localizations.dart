@@ -8014,6 +8014,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show my badge on my profile'**
   String get gifts_club_show;
+
+  /// No description provided for @tip_helper_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip helper'**
+  String get tip_helper_title;
+
+  /// No description provided for @tip_helper_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Short facts under the matches while you tip'**
+  String get tip_helper_info;
+
+  /// No description provided for @tip_helper_place.
+  ///
+  /// In en, this message translates to:
+  /// **'No. {rank} in the table, the opponent is No. {other}.'**
+  String tip_helper_place(int rank, int other);
+
+  /// No description provided for @tip_helper_run.
+  ///
+  /// In en, this message translates to:
+  /// **'{run, select, allWon{won all of the last 5 matches.} fourWon{won 4 of the last 5 matches.} unbeaten{unbeaten in the last 5 matches.} allLost{lost all of the last 5 matches.} fourLost{lost 4 of the last 5 matches.} winless{no win in the last 5 matches.} other{}}'**
+  String tip_helper_run(String run);
+
+  /// No description provided for @tip_helper_absent.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{one player is surely out.} other{{count} players are surely out.}}'**
+  String tip_helper_absent(int count);
+
+  /// No description provided for @tip_helper_own_team.
+  ///
+  /// In en, this message translates to:
+  /// **'{hits, plural, =0{none of your {tips} tips on their win was right.} =1{one of your {tips} tips on their win was right.} other{{hits} of your {tips} tips on their win were right.}}'**
+  String tip_helper_own_team(int hits, int tips);
+
+  /// No description provided for @tip_helper_own_league.
+  ///
+  /// In en, this message translates to:
+  /// **'{hits, plural, =0{None of your {tips} tips in this league was right.} =1{One of your {tips} tips in this league was right.} other{{hits} of your {tips} tips in this league were right.}}'**
+  String tip_helper_own_league(int hits, int tips);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

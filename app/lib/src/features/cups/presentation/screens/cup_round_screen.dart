@@ -144,6 +144,7 @@ class _CupRoundScreenState extends ConsumerState<CupRoundScreen> {
     final ChallengeMatch(:homeGoals, :awayGoals, :myOutcome) = match;
     return MatchFrame(
       linkedFixtureId: match.fixtureId,
+      helpedFixtureId: isOpen ? match.fixtureId : null,
       key: ValueKey(match.fixtureId),
       caption: match.leagueName,
       status: match.isVoid ? loc.tip_status_void : null,

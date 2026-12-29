@@ -16,6 +16,7 @@ import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/features/match_feed/presentation/state/match_feed_providers.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
+import 'package:tipsterino/src/features/tip_helper/tip_helper.dart';
 import 'package:tipsterino/src/shared/theme/app_look.dart';
 import 'package:tipsterino/src/shared/theme/look_labels.dart';
 import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
@@ -87,6 +88,16 @@ class SettingsScreen extends ConsumerWidget {
             },
             onChanged: displayNotifier.setThemeMode,
           ),
+          if (ref.watch(tipHelperEnabledProvider))
+            SwitchListTile(
+              secondary: const Icon(Icons.assignment_outlined),
+              title: Text(loc.tip_helper_title),
+              subtitle: Text(loc.tip_helper_info),
+              value: ref.watch(tipHelperWantedProvider).valueOrNull ?? true,
+              onChanged: (isWanted) => ref
+                  .read(tipHelperWantedProvider.notifier)
+                  .set(isWanted: isWanted),
+            ),
           if (ref.watch(isInMobileBrowserProvider)) const InstallTile(),
           if (isSignedIn && ref.watch(guideEnabledProvider))
             ListTile(

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/tip_helper/tip_helper.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/theme/team_colors.dart';
 import 'package:tipsterino/src/shared/widgets/look_picture.dart';
@@ -22,6 +23,7 @@ class MatchFrame extends ConsumerWidget {
     this.caption,
     this.status,
     this.linkedFixtureId,
+    this.helpedFixtureId,
     this.isLarge = false,
   });
 
@@ -44,6 +46,10 @@ class MatchFrame extends ConsumerWidget {
   /// A tap opens the page of this match, once the server has match pages.
   final int? linkedFixtureId;
 
+  /// The tip helper shows its facts about this match. For matches that are open
+  /// for tipping.
+  final int? helpedFixtureId;
+
   /// For the top of a page.
   final bool isLarge;
 
@@ -57,6 +63,7 @@ class MatchFrame extends ConsumerWidget {
     final caption = this.caption;
     final status = this.status;
     final linkedFixtureId = this.linkedFixtureId;
+    final helpedFixtureId = this.helpedFixtureId;
     final hasLink =
         linkedFixtureId != null && ref.watch(matchDataEnabledProvider);
     final content = Column(
@@ -110,6 +117,12 @@ class MatchFrame extends ConsumerWidget {
                   ],
                 ),
               child,
+              if (helpedFixtureId != null)
+                TipHelperBox(
+                  fixtureId: helpedFixtureId,
+                  homeTeam: homeTeam,
+                  awayTeam: awayTeam,
+                ),
             ],
           ),
         ),

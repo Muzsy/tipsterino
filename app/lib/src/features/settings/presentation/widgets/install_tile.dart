@@ -141,7 +141,9 @@ class _InstallDialog extends StatelessWidget {
     final messenger = ScaffoldMessenger.of(context);
     final copied = AppLocalizations.of(context)!.invites_copied;
     Navigator.of(context).pop();
-    await Clipboard.setData(ClipboardData(text: Uri.base.resolve('/').toString()));
+    await Clipboard.setData(
+      ClipboardData(text: Uri.base.resolve('/').toString()),
+    );
     messenger.showSnackBar(SnackBar(content: Text(copied)));
   }
 }

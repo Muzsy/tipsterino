@@ -213,6 +213,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
     final ChallengeMatch(:homeGoals, :awayGoals) = match;
     return MatchFrame(
       linkedFixtureId: match.fixtureId,
+      helpedFixtureId: challenge.canTipAt(now) ? match.fixtureId : null,
       key: ValueKey(match.fixtureId),
       caption: match.leagueName,
       status: match.isVoid ? loc.tip_status_void : null,
