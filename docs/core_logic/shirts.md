@@ -7,7 +7,7 @@ A játékos mezt tervez magának: egy minta a tízből, három szín a tizenkett
 | --- | --- | --- |
 | `own_shirt_enabled` | 0 | 0 = ki, 1 = be, 2 = csak a tesztelőknek |
 
-**Bekapcsolás előtt** az adatkezelési tájékoztatóba be kell írni a mezt: mit tárolunk, és ki látja.
+A mez szövege a tájékoztatóban és a fióktörlési oldalon benne van. Bekapcsolás előtt ezeket az oldalakat is ki kell adni.
 
 ## Ki tervezhet
 Most mindenki. A terv szerint a fizetős csomag része lesz, de még eldőlhet úgy is, hogy a boltba kerül. Ezt egyetlen helyen kell átírni, a `can_design_shirt()` függvényben; az app a `get_my_shirt()` válaszából tudja meg, a `save_shirt()` pedig ugyanezt ellenőrzi.
