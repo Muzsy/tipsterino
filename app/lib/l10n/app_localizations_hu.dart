@@ -281,9 +281,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_avatar_label => 'Avatar';
 
   @override
-  String get auth_avatar_change => 'Változtatás';
-
-  @override
   String get auth_avatar_sheet_title => 'Avatar választása';
 
   @override
@@ -1797,6 +1794,12 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get level_rewards_endless => 'A szinteknek nincs vége. Az utolsó keretre rákerül a szinted, a címed pedig tízszintenként új sorszámot kap.';
+
+  @override
+  String get look_avatar => 'Avatar';
+
+  @override
+  String get look_edit => 'Kinézetem átalakítása';
 
   @override
   String get look_change => 'Keret, cím és jelvény';

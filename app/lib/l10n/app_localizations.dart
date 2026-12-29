@@ -635,12 +635,6 @@ abstract class AppLocalizations {
   /// **'Avatar'**
   String get auth_avatar_label;
 
-  /// No description provided for @auth_avatar_change.
-  ///
-  /// In en, this message translates to:
-  /// **'Change avatar'**
-  String get auth_avatar_change;
-
   /// No description provided for @auth_avatar_sheet_title.
   ///
   /// In en, this message translates to:
@@ -3166,6 +3160,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The levels never end. Your level goes on the last frame, and your title gets a new number every ten levels.'**
   String get level_rewards_endless;
+
+  /// No description provided for @look_avatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar'**
+  String get look_avatar;
+
+  /// No description provided for @look_edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change my look'**
+  String get look_edit;
 
   /// No description provided for @look_change.
   ///

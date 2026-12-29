@@ -105,6 +105,8 @@ void main() {
   testWidgets('a shirt is designed, then worn on the profile', (tester) async {
     await open(tester, '/profile');
     expect(find.byType(ShirtPicture), findsNothing);
+    await tester.tap(find.text(loc.look_edit));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(loc.shirt_design));
     await tester.pumpAndSettle();
 
@@ -131,7 +133,10 @@ void main() {
     expect(shirts.shirts, {'me': designed});
     expect(find.text(loc.shirt_saved), findsOneWidget);
     expect(shown(tester), [designed]);
+    await tester.tap(find.text(loc.look_edit));
+    await tester.pumpAndSettle();
     expect(find.text(loc.shirt_change), findsOneWidget);
+    expect(find.text(loc.look_avatar), findsOneWidget);
   });
 
   testWidgets('a plain shirt has no second colour to choose', (tester) async {

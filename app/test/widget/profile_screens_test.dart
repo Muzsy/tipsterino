@@ -100,7 +100,7 @@ void main() {
     expect(find.text('67%'), findsOneWidget);
     expect(find.text('-1,500 TippCoins'), findsOneWidget);
 
-    await tester.tap(find.text(loc.auth_avatar_change));
+    await tester.tap(find.text(loc.look_edit));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('avatar_owl')));
     await tester.pumpAndSettle();
@@ -117,7 +117,7 @@ void main() {
 
       await open(tester, '/profile');
       final gate = repository.avatarGate = Completer<void>();
-      await tester.tap(find.text(loc.auth_avatar_change));
+      await tester.tap(find.text(loc.look_edit));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('avatar_owl')));
       await tester.pumpAndSettle();
@@ -159,7 +159,7 @@ void main() {
     addTearDown(tester.view.reset);
     await open(tester, '/profile');
     for (final outside in const [Offset(100, 700), Offset(1390, 100)]) {
-      await tester.tap(find.text(loc.auth_avatar_change));
+      await tester.tap(find.text(loc.look_edit));
       await tester.pumpAndSettle();
       expect(find.text(loc.auth_avatar_sheet_title), findsOneWidget);
       await tester.tapAt(outside);
