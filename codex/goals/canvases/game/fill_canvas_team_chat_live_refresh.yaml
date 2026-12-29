@@ -1,0 +1,23 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/team_chat_live_refresh.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      Tedd hibatűrővé a watchUserRows() feliratkozását, és frissítsd rendszeresen a nyitott csapatchatet.
+    outputs:
+      - "app/lib/src/core/clients/live_query.dart"
+      - "app/lib/src/features/teams/data/team_chat_repository.dart"
+      - "app/test/unit/live_query_test.dart"
+      - "docs/core_logic/notifications.md"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/team_chat_live_refresh.md
+    outputs:
+      - "codex/codex_checklist/game/team_chat_live_refresh.md"
+      - "codex/reports/game/team_chat_live_refresh.md"
+      - "codex/reports/game/team_chat_live_refresh.verify.log"

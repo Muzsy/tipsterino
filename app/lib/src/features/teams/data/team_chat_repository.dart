@@ -36,17 +36,24 @@ class SupabaseTeamChatRepository implements TeamChatRepository {
 
   static const _timeout = Duration(seconds: 15);
 
+  /// While the chat is open, in case the signal of a message gets lost.
+  static const _refreshEvery = Duration(seconds: 5);
+
   final SupabaseClient _client;
 
   /// The table itself only tells that something changed.
-  Stream<T> _watch<T>(String teamId, Future<T> Function() fetch) =>
-      watchUserRows(
-        _client,
-        table: 'team_messages',
-        userColumn: 'team_id',
-        userId: teamId,
-        fetch: fetch,
-      );
+  Stream<T> _watch<T>(
+    String teamId,
+    Future<T> Function() fetch, {
+    Duration? refreshEvery,
+  }) => watchUserRows(
+    _client,
+    table: 'team_messages',
+    userColumn: 'team_id',
+    userId: teamId,
+    fetch: fetch,
+    refreshEvery: refreshEvery,
+  );
 
   Future<List<TeamChatEntry>> _fetch({int? before}) async {
     final rows = await _client
@@ -63,7 +70,7 @@ class SupabaseTeamChatRepository implements TeamChatRepository {
 
   @override
   Stream<List<TeamChatEntry>> watchLatest(String teamId) =>
-      _watch(teamId, _fetch);
+      _watch(teamId, _fetch, refreshEvery: _refreshEvery);
 
   @override
   Future<List<TeamChatEntry>> fetchBefore(int seq) => _fetch(before: seq);
