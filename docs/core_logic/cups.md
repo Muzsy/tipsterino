@@ -13,7 +13,7 @@ A kupa indítása később a fizetős csomag része lesz, beszállni mindig ingy
 | `cups_per_organiser` | 2 | ennyi be nem fejezett kupát szervezhet egy játékos |
 | `cup_waiting_days` | 14 | ennyi nap után marad el az a kupa, amelyhez nem jött össze a létszám |
 
-Bekapcsolás előtt az adatkezelési tájékoztatóba be kell kerülnie, hogy a kupa tippjeit is tároljuk, és a kupa játékosai a kezdés után látják egymásét.
+A kupa szövege az ÁSZF-ben, a tájékoztatóban és a fióktörlési oldalon benne van. Bekapcsolás előtt ezeket az oldalakat is ki kell adni.
 
 ## Menete
 - A szervező nevet, egy rajzot a négyből, ritmust és hosszt választ: 2, 4 vagy 6 hét, illetve 5, 7 vagy 14 játéknap.
