@@ -7,12 +7,14 @@ extension ShopLabels on AppLocalizations {
     ShopItemKind.phrases => shop_phrases,
     ShopItemKind.celebration => shop_celebrations,
     ShopItemKind.challengeCard => shop_cards,
+    ShopItemKind.teamCrest => shop_crests,
   };
 
   String shopKindHint(ShopItemKind kind) => switch (kind) {
     ShopItemKind.phrases => shop_phrases_hint,
     ShopItemKind.celebration => shop_celebrations_hint,
     ShopItemKind.challengeCard => shop_cards_hint,
+    ShopItemKind.teamCrest => shop_crests_hint,
   };
 
   String shopProduct(ShopProduct product) => switch (product) {
@@ -25,6 +27,11 @@ extension ShopLabels on AppLocalizations {
     ShopProduct.cardNight => shop_card_night,
     ShopProduct.cardDerby => shop_card_derby,
     ShopProduct.cardFinal => shop_card_final,
+    ShopProduct.crestFire => shop_crest_fire,
+    ShopProduct.crestBolt => shop_crest_bolt,
+    ShopProduct.crestPaw => shop_crest_paw,
+    ShopProduct.crestRocket => shop_crest_rocket,
+    ShopProduct.crestAnchor => shop_crest_anchor,
   };
 
   String challengePhrase(ChallengePhrase phrase) => switch (phrase) {

@@ -18,6 +18,7 @@ Map<String, dynamic> _user(String? name) => {
 /// and [newcomer].
 Team testTeam({
   String name = 'Keddi Kispad',
+  String? crest,
   bool isCaptain = true,
   int maxMembers = 10,
   List<String> latest = const ['won', 'lost', 'won'],
@@ -25,6 +26,7 @@ Team testTeam({
 }) => Team.fromMap({
   'id': 'team',
   'name': name,
+  'crest': crest,
   'is_captain': isCaptain,
   'max_members': maxMembers,
   'members': [
@@ -73,6 +75,7 @@ TeamMatch testTeamMatch({
   String? result,
   String opponentKind = 'team',
   String? opponentName = 'Iroda FC',
+  String? opponentCrest,
   List<Map<String, dynamic>>? matches,
   List<Map<String, dynamic>>? questions,
 }) => TeamMatch.fromMap({
@@ -83,6 +86,7 @@ TeamMatch testTeamMatch({
   'their_points': 1.38,
   'opponent_kind': opponentKind,
   'opponent_name': opponentName,
+  'opponent_crest': opponentCrest,
   'result': result,
   'closes_at': '2030-01-10T16:58:00+00:00',
   'can_tip': canTip,

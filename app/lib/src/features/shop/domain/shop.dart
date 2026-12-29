@@ -2,7 +2,10 @@
 enum ShopItemKind {
   phrases('phrases'),
   challengeCard('challenge_card'),
-  celebration('celebration');
+  celebration('celebration'),
+
+  /// For the whole team of the buyer.
+  teamCrest('team_crest');
 
   const ShopItemKind(this.code);
 
@@ -20,7 +23,12 @@ enum ShopProduct {
   celebrationScarves('celebration_scarves', ShopItemKind.celebration),
   cardNight('card_night', ShopItemKind.challengeCard),
   cardDerby('card_derby', ShopItemKind.challengeCard),
-  cardFinal('card_final', ShopItemKind.challengeCard);
+  cardFinal('card_final', ShopItemKind.challengeCard),
+  crestFire('crest_fire', ShopItemKind.teamCrest),
+  crestBolt('crest_bolt', ShopItemKind.teamCrest),
+  crestPaw('crest_paw', ShopItemKind.teamCrest),
+  crestRocket('crest_rocket', ShopItemKind.teamCrest),
+  crestAnchor('crest_anchor', ShopItemKind.teamCrest);
 
   const ShopProduct(this.code, this.kind);
 
@@ -90,6 +98,7 @@ class ShopItem {
     required this.price,
     required this.isOwned,
     required this.isUsed,
+    required this.canUse,
   });
 
   final ShopProduct product;
@@ -98,6 +107,10 @@ class ShopItem {
 
   /// Whether others see it. Always false for phrases, which are chosen one by one.
   final bool isUsed;
+
+  /// Whether the user can put it on and take it off. The crest of a team is up
+  /// to its captain.
+  final bool canUse;
 }
 
 /// The points of the user and what they can buy. See docs/core_logic/shop.md.
@@ -120,6 +133,7 @@ class Shop {
               price: item['price'] as int,
               isOwned: item['is_owned'] as bool,
               isUsed: item['is_used'] as bool,
+              canUse: item['can_use'] as bool? ?? true,
             ),
       ];
 

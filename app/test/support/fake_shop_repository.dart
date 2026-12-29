@@ -1,5 +1,6 @@
 import 'package:tipsterino/src/features/shop/data/shop_repository.dart';
 import 'package:tipsterino/src/features/shop/domain/shop.dart';
+import 'package:tipsterino/src/features/shop/domain/ticket_rescue.dart';
 
 /// Behaves like the shop of the server, with one product of each kind and one
 /// that this version of the app does not know.
@@ -16,6 +17,12 @@ class FakeShopRepository implements ShopRepository {
   final rewards = <String, int>{};
   final phrases = <({String challengeId, ChallengePhrase phrase})>[];
   bool fails = false;
+
+  /// Whether the user is the captain of the team.
+  bool isCaptain = true;
+
+  /// The answer of `get_ticket_rescue`.
+  Map<String, dynamic>? ticketRescue;
 
   @override
   Future<Shop?> fetch() async {
@@ -39,6 +46,7 @@ class FakeShopRepository implements ShopRepository {
             'price': price,
             'is_owned': owned.contains(code),
             'is_used': used.contains(code),
+            'can_use': isCaptain || !code.startsWith('crest_'),
           },
       ],
     });
@@ -70,5 +78,17 @@ class FakeShopRepository implements ShopRepository {
   Future<bool> sendPhrase(String challengeId, ChallengePhrase phrase) async {
     phrases.add((challengeId: challengeId, phrase: phrase));
     return !fails;
+  }
+
+  @override
+  Future<TicketRescue?> fetchRescue(String ticketId) async =>
+      ticketRescue == null ? null : TicketRescue.tryParse(ticketRescue!);
+
+  @override
+  Future<bool> rescue(String ticketId, {required int price}) async {
+    if (fails) return false;
+    balance -= price;
+    ticketRescue = {'status': 'used', 'payout': ticketRescue!['payout']};
+    return true;
   }
 }

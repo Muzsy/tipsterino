@@ -5,6 +5,7 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/league_table_providers.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame.dart';
+import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
@@ -47,7 +48,9 @@ class TicketScreen extends ConsumerWidget {
               : RefreshIndicator(
                   onRefresh: () async {
                     try {
-                      ref.invalidate(ticketProvider(ticketId));
+                      ref
+                        ..invalidate(ticketProvider(ticketId))
+                        ..invalidate(ticketRescueProvider(ticketId));
                       await ref.read(ticketProvider(ticketId).future);
                     } catch (_) {
                       // The screen shows the failure from the provider's state.
@@ -92,6 +95,7 @@ class _TicketDetails extends ConsumerWidget {
         LabelValueRow(loc.bet_slip_stake, loc.coins(ticket.stake)),
         LabelValueRow(loc.bet_slip_total_odds, loc.odds(ticket.totalOdds)),
         TicketPayoutRow(ticket),
+        if (ticket.status == TicketStatus.lost) TicketRescueCard(ticket.id),
         const Divider(),
         for (final tip in ticket.tips) _TipTile(tip, now: now),
         const Divider(),

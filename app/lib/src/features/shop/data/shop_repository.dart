@@ -1,6 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/shop.dart';
+import '../domain/ticket_rescue.dart';
 
 abstract class ShopRepository {
   /// Null while the shop is switched off.
@@ -18,6 +19,13 @@ abstract class ShopRepository {
 
   /// Whether it was sent. One can be sent to each challenge.
   Future<bool> sendPhrase(String challengeId, ChallengePhrase phrase);
+
+  /// Null for a ticket that cannot be rescued.
+  Future<TicketRescue?> fetchRescue(String ticketId);
+
+  /// Whether the TippCoin came. Repeating the call is safe. [price] is what the
+  /// user saw.
+  Future<bool> rescue(String ticketId, {required int price});
 }
 
 class SupabaseShopRepository implements ShopRepository {
@@ -78,5 +86,27 @@ class SupabaseShopRepository implements ShopRepository {
         )
         .timeout(_timeout);
     return answer['status'] == 'sent';
+  }
+
+  @override
+  Future<TicketRescue?> fetchRescue(String ticketId) async {
+    final row = await _client
+        .rpc<Map<String, dynamic>?>(
+          'get_ticket_rescue',
+          params: {'p_ticket_id': ticketId},
+        )
+        .timeout(_timeout);
+    return row == null ? null : TicketRescue.tryParse(row);
+  }
+
+  @override
+  Future<bool> rescue(String ticketId, {required int price}) async {
+    final answer = await _client
+        .rpc<Map<String, dynamic>>(
+          'rescue_ticket',
+          params: {'p_ticket_id': ticketId, 'p_price': price},
+        )
+        .timeout(_timeout);
+    return answer['status'] == 'rescued';
   }
 }

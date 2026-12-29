@@ -6,6 +6,7 @@ import 'package:tipsterino/src/features/auth/auth.dart';
 
 import '../../data/shop_repository.dart';
 import '../../domain/shop.dart';
+import '../../domain/ticket_rescue.dart';
 
 /// Null when Supabase is not configured or nobody is signed in.
 final shopRepositoryProvider = Provider<ShopRepository?>((ref) {
@@ -36,4 +37,24 @@ final shopRewardProvider = FutureProvider.autoDispose
       final repository = ref.watch(shopRepositoryProvider);
       if (repository == null || !ref.watch(shopEnabledProvider)) return 0;
       return repository.fetchReward(key.game, key.id);
+    });
+
+final ticketRescueEnabledProvider = Provider.autoDispose<bool>(
+  (ref) =>
+      ref.watch(shopEnabledProvider) &&
+      ref.watch(
+        appSettingsProvider.select(
+          (settings) => settings.valueOrNull?['ticket_rescue_enabled'] == 1,
+        ),
+      ),
+);
+
+/// Null for a ticket that cannot be rescued, and while switched off.
+final ticketRescueProvider = FutureProvider.autoDispose
+    .family<TicketRescue?, String>((ref, ticketId) async {
+      final repository = ref.watch(shopRepositoryProvider);
+      if (repository == null || !ref.watch(ticketRescueEnabledProvider)) {
+        return null;
+      }
+      return repository.fetchRescue(ticketId);
     });

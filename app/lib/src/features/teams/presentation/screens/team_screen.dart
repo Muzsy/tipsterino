@@ -279,7 +279,7 @@ class _TeamView extends ConsumerWidget {
   }
 }
 
-class _MatchHero extends StatelessWidget {
+class _MatchHero extends ConsumerWidget {
   const _MatchHero({
     required this.team,
     required this.match,
@@ -291,7 +291,7 @@ class _MatchHero extends StatelessWidget {
   final DateTime now;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     return HeroBox(
       child: Builder(
@@ -301,6 +301,18 @@ class _MatchHero extends StatelessWidget {
             spacing: 8,
             children: [
               Text(loc.teams_match),
+              if (ref.watch(shopEnabledProvider))
+                Row(
+                  spacing: 32,
+                  children: [
+                    Expanded(child: TeamCrest(team.crest)),
+                    Expanded(
+                      child: match.opponentKind == TeamOpponentKind.team
+                          ? TeamCrest(match.opponentCrest)
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ),
               _Names(team.name, loc.teamOpponent(match)),
               if (!match.isOpenAt(now))
                 Text(

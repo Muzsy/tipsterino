@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/core/settings/app_settings.dart';
+import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/app_sheet.dart';
@@ -42,6 +44,7 @@ class ShopScreen extends ConsumerWidget {
                   _Header(shop),
                   for (final kind in ShopItemKind.values)
                     ..._section(context, loc, shop, kind),
+                  if (ref.watch(ticketRescueEnabledProvider)) const _Rescue(),
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     child: Text(
@@ -86,17 +89,7 @@ class ShopScreen extends ConsumerWidget {
                 : null,
             trailing: item.isOwned
                 ? const Icon(Icons.check)
-                : Row(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: 4,
-                    children: [
-                      Text(
-                        '${item.price}',
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const HighFiveIcon(size: 20),
-                    ],
-                  ),
+                : _Price(item.price),
             onTap: () => showAppSheet<void>(
               context,
               title: loc.shopProduct(item.product),
@@ -106,6 +99,58 @@ class ShopScreen extends ConsumerWidget {
         ),
     ];
   }
+}
+
+/// What "VAR" is and costs. It is asked for on the page of a ticket.
+class _Rescue extends ConsumerWidget {
+  const _Rescue();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
+    final settings = ref.watch(appSettingsProvider).valueOrNull;
+    final price = settings?['ticket_rescue_price'];
+    final minTips = settings?['ticket_rescue_min_tips'];
+    final maxPayout = settings?['ticket_rescue_max_payout'];
+    final perMonth = settings?['ticket_rescues_per_month'];
+    if (price == null ||
+        minTips == null ||
+        maxPayout == null ||
+        perMonth == null) {
+      return const SizedBox.shrink();
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 8),
+        SectionTitle(loc.rescue_title),
+        Text(loc.rescue_hint(minTips, loc.coins(maxPayout), perMonth)),
+        const SizedBox(height: 8),
+        Card(
+          child: ListTile(
+            title: Text(loc.rescue_item),
+            trailing: _Price(price),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Price extends StatelessWidget {
+  const _Price(this.price);
+
+  final int price;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    spacing: 4,
+    children: [
+      Text('$price', style: Theme.of(context).textTheme.titleMedium),
+      const HighFiveIcon(size: 20),
+    ],
+  );
 }
 
 class _Header extends StatelessWidget {

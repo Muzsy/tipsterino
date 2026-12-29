@@ -43,6 +43,9 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 | `shop_enabled` | 0 (kikapcsolva) | 7 |
 | `shop_game_points`, `shop_win_points` | 1, 1 | 7 |
 | `shop_challenges_per_week`, `shop_same_friend_per_week`, `shop_machine_per_week` | 3, 2, 3 | 7 |
+| `ticket_rescue_enabled` | 0 (kikapcsolva) | 7 |
+| `ticket_rescue_price`, `ticket_rescue_max_payout`, `ticket_rescues_per_month` | 30, 300, 1 | 7 |
+| `ticket_rescue_min_tips`, `ticket_rescue_days` | 3, 7 | 7 |
 | `forum_topics_per_day`, `forum_posts_per_minute` | 5, 5 | 7 |
 | `forum_edit_minutes` | 15 | 7 |
 | `forum_hide_reports` | 3 | 7 |

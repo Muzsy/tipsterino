@@ -7,6 +7,9 @@ enum CoinTransactionType {
   stake('stake'),
   payout('payout'),
   refund('refund'),
+
+  /// "VAR" on a lost ticket.
+  rescue('rescue'),
   adjustment('adjustment'),
 
   /// A type added on the server after this app version was released.
@@ -63,11 +66,12 @@ class CoinTransaction {
   /// What the movement belongs to; its meaning depends on the type.
   final String? referenceId;
 
-  /// The ticket behind a stake, a payout or a refund.
+  /// The ticket behind a stake, a payout, a refund or a rescue.
   String? get ticketId => switch (type) {
     CoinTransactionType.stake ||
     CoinTransactionType.payout ||
-    CoinTransactionType.refund => referenceId,
+    CoinTransactionType.refund ||
+    CoinTransactionType.rescue => referenceId,
     _ => null,
   };
 }
