@@ -44,15 +44,24 @@ A szint a `get_profile()` válaszában is benne van (`level`), és ugyanaz látj
 | `active_days` | hány napon adott le szelvényt |
 | `hits` | eltalált meccsek |
 | `challenges` | indított vagy elfogadott kihívások |
+| `games` | kihívások, gép elleni fordulók és csapatmeccsek, amelyekben játszott |
+| `game_hits` | eltalált meccsek ezekben a játékokban |
 | `question_answers`, `question_hits` | megválaszolt, illetve eltalált napi kérdések |
 
 Az `outcome` és a `min_odds` szűkítés: csak az ilyen tipp számít. Találatnál a `min_goals` a meccs gólszámát szűkíti, az `is_comeback` pedig azokra a meccsekre, amelyeket nem a félidőben vezető csapat nyert meg.
 
 A `requires_setting` egy kapcsoló kulcsa: a feladat csak akkor kerül sorra, ha az be van kapcsolva. A már futó forduló a kikapcsolás után is végigmegy.
 
+### Tét nélküli tippek és a heti közös feladat
+Kapcsoló: `free_tips_in_tasks`, alapból 0, 2 = csak a tesztelőknek.
+- Bekapcsolva a `matches`, `leagues`, `active_days` és `hits` a kihívásban, a csapatmeccsen és a gép ellen adott tippet is számolja. A `ticket_leagues` továbbra is csak szelvényből teljesíthető. A `hits` mércéjű jelvényekre ugyanez igaz.
+- Minden játék tippjei egy nézetben vannak: `all_tips`. Új játékot ide kell felvenni.
+- 1-es állásnál, ha a gép elleni játék is be van kapcsolva, a heti feladatok egyike mindig közös (`tasks.is_shared`). Ezek barát nélkül, a gép ellen is teljesíthetők, ezért a csak baráttal teljesíthető `weekly_challenge` ilyenkor nem kerül sorra. A 2-es állás a közös feladatot nem indítja el, mert a heti készlet mindenkinek ugyanaz.
+- A kihívásban adott tipp csak akkor lehet találat, ha a másik fél is játszott.
+
 ### Találatok
 - A meccs a leadáskor ismert kezdése szerinti napba és hétbe számít, akkor is, ha az eredmény éjfél után érkezik. A lejárt feladatot ezért a halasztási várakozás (`postponed_wait_hours`) után még egy napig figyeljük.
-- Ha valaki ugyanarra a meccsre többféle kimenetelt tippelt, az nem találat: különben minden kimenetel megjátszása biztos XP lenne.
+- Ha valaki ugyanarra a meccsre többféle kimenetelt tippelt, az nem találat: különben minden kimenetel megjátszása biztos XP lenne. Bekapcsolt `free_tips_in_tasks` mellett ez a különböző játékokban adott tippekre is igaz.
 
 ## Első lépések: `first_steps`
 Egyszeri feladatok az új játékosnak a főoldalon és a Feladatok oldalon: első szelvény, napi kérdés, barát, kihívás, értesítés. Mindegyik egyszer ad XP-t.
@@ -64,7 +73,7 @@ Egyszeri feladatok az új játékosnak a főoldalon és a Feladatok oldalon: els
 - Új lépéshez migráció kell: a `first_step_done()` tudja, mi számít késznek.
 
 ## Jóváírás: `award_tasks()`
-- Ötpercenként fut, egy perccel az elszámolás után, és minden `get_tasks()` híváskor. Mindig a szelvényekből számol újra, ezért ismételhető, és egy kimaradt futást a következő pótol.
+- Ötpercenként fut, egy perccel az elszámolás után, és minden `get_tasks()` híváskor. Mindig a leadott tippekből számol újra, ezért ismételhető, és egy kimaradt futást a következő pótol.
 - Nem része a szelvényleadásnak és az elszámolásnak: hibája TippCoint nem érinthet.
 - Teljesítéskor egy `task_completed` esemény készül (`docs/data_model/user_events_table_doc.md`).
 
@@ -72,4 +81,4 @@ Egyszeri feladatok az új játékosnak a főoldalon és a Feladatok oldalon: els
 A `tasks.scope` ma csak `personal`. A közös célú feladat új `team` értékkel jön, a csapat XP-je pedig az `xp_ledger` soraiból összegezhető a tagság időszakára.
 
 ## Ellenőrzés
-`supabase/sql_checks/xp_and_tasks_checks.sql`, `supabase/sql_checks/first_steps_checks.sql`
+`supabase/sql_checks/xp_and_tasks_checks.sql`, `supabase/sql_checks/free_tips_in_tasks_checks.sql`, `supabase/sql_checks/first_steps_checks.sql`

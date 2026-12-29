@@ -23,9 +23,16 @@ import '../widgets/challenge_rules.dart';
 
 /// Second step of a new challenge: the matches with the user's own tips.
 class NewChallengeScreen extends ConsumerStatefulWidget {
-  const NewChallengeScreen({super.key, required this.friendId});
+  const NewChallengeScreen({
+    super.key,
+    required this.friendId,
+    this.fromSlip = false,
+  });
 
   final String friendId;
+
+  /// Whether it starts with the tips of the bet slip. The slip itself stays.
+  final bool fromSlip;
 
   @override
   ConsumerState<NewChallengeScreen> createState() => _NewChallengeScreenState();
@@ -36,6 +43,22 @@ class _NewChallengeScreenState extends ConsumerState<NewChallengeScreen> {
   final _requestId = newRequestId();
   final ChallengeTips _tips = {};
   bool _isSending = false;
+  late bool _waitsForSlip = widget.fromSlip;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.fromSlip) return;
+    // After reloading the page the saved slip arrives later.
+    ref.listenManual(betSlipProvider, (_, slip) {
+      if (!_waitsForSlip || slip.picks.isEmpty) return;
+      _waitsForSlip = false;
+      for (final pick in slip.picks.values) {
+        _tips[pick.fixtureId] = pick.outcome;
+      }
+      if (mounted) setState(() {});
+    }, fireImmediately: true);
+  }
 
   void _show(String message) => ScaffoldMessenger.of(context)
     ..clearSnackBars()

@@ -28,6 +28,7 @@ import 'package:tipsterino/src/features/matches/presentation/state/matches_provi
 
 import '../support/fake_challenges_repository.dart';
 import '../support/fake_match_questions_repository.dart';
+import '../support/fake_tickets_repository.dart';
 import '../support/test_event.dart';
 
 final _now = DateTime.utc(2030, 1, 10, 12);
@@ -90,6 +91,7 @@ void main() {
               autoListen: false,
             ),
           ),
+          currentUserIdProvider.overrideWithValue('me'),
           supabaseConfigProvider.overrideWithValue(
             const SupabaseConfiguration(isConfigured: false),
           ),
@@ -98,6 +100,7 @@ void main() {
               'challenge_min_matches': 2,
               'challenge_max_matches': 3,
               'challenge_win_xp': 30,
+              'slip_challenge_enabled': 1,
             }),
           ),
           clockProvider.overrideWith((_) => Stream.value(_now)),
@@ -134,6 +137,28 @@ void main() {
         ),
       )
       .enabled;
+
+  testWidgets('the tips of the slip go into a new challenge', (tester) async {
+    await open(tester, '/matches/slip');
+    final slip = ProviderScope.containerOf(
+      tester.element(find.byType(TipsterinoApp)),
+    ).read(betSlipProvider.notifier);
+    await slip.toggle(testPick(1));
+    await tester.pumpAndSettle();
+    expect(find.text(loc.bet_slip_challenge), findsNothing);
+
+    await slip.toggle(testPick(2, outcome: BetOutcome.away));
+    await tester.pumpAndSettle();
+    await tap(tester, loc.bet_slip_challenge);
+    await tap(tester, _friend.nickname);
+    expect(find.text(loc.challenges_chosen(2)), findsOneWidget);
+    repository.answer = const ChallengeRefused('too_many_challenges', limit: 5);
+    await tap(tester, loc.challenges_send);
+    expect(repository.sent.single.tips, {
+      1: BetOutcome.home,
+      2: BetOutcome.away,
+    });
+  });
 
   testWidgets('a friend is challenged on the chosen matches', (tester) async {
     await open(tester, '/challenges');

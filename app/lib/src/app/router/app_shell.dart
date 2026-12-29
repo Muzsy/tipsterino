@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
+import 'package:tipsterino/src/features/play/play.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/app_logo.dart';
 import 'package:tipsterino/src/shared/widgets/content_width.dart';
@@ -24,7 +25,11 @@ class AppShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = GoRouter.of(context);
     final loc = AppLocalizations.of(context)!;
-    final tabs = _tabs(loc, hasNews: ref.watch(newsProvider).isAny);
+    final tabs = _tabs(
+      loc,
+      news: ref.watch(newsProvider),
+      hasPlayTab: ref.watch(playTabEnabledProvider),
+    );
     final location = router.state.uri.path;
 
     final selectedIndex = tabs.indexWhere(
@@ -110,46 +115,59 @@ class AppShell extends ConsumerWidget {
     );
   }
 
+  static const _gamePaths = ['/challenges', '/team'];
+
   // Guests see the same menu; the router asks them to sign in for the profile.
   // The forum joins it once it is built.
-  static List<_ShellTab> _tabs(AppLocalizations loc, {required bool hasNews}) =>
-      [
-        _ShellTab(
-          path: '/home',
-          subPaths: ['/tasks'],
-          icon: Icons.home,
-          label: loc.homeTab,
-        ),
-        _ShellTab(
-          path: '/matches',
-          icon: Icons.sports_soccer,
-          label: loc.matchesTab,
-        ),
-        _ShellTab(path: '/bets', icon: Icons.receipt_long, label: loc.betsTab),
-        _ShellTab(
-          path: '/leaderboard',
-          icon: Icons.emoji_events,
-          label: loc.leaderboardTab,
-        ),
-        _ShellTab(
-          path: '/profile',
-          subPaths: [
-            '/settings',
-            '/admin',
-            '/events',
-            '/transactions',
-            '/friends',
-            '/invite-friends',
-            '/users',
-            '/chat',
-            '/challenges',
-            '/team',
-          ],
-          icon: Icons.person,
-          label: loc.profileTab,
-          hasNews: hasNews,
-        ),
-      ];
+  static List<_ShellTab> _tabs(
+    AppLocalizations loc, {
+    required News news,
+    required bool hasPlayTab,
+  }) => [
+    _ShellTab(
+      path: '/home',
+      subPaths: ['/tasks'],
+      icon: Icons.home,
+      label: loc.homeTab,
+    ),
+    _ShellTab(
+      path: '/matches',
+      icon: Icons.sports_soccer,
+      label: loc.matchesTab,
+    ),
+    _ShellTab(path: '/bets', icon: Icons.receipt_long, label: loc.betsTab),
+    if (hasPlayTab)
+      _ShellTab(
+        path: '/play',
+        subPaths: [..._gamePaths, '/machine', '/leaderboard'],
+        icon: Icons.sports_esports,
+        label: loc.playTab,
+        hasNews: news.hasGames,
+      )
+    else
+      _ShellTab(
+        path: '/leaderboard',
+        icon: Icons.emoji_events,
+        label: loc.leaderboardTab,
+      ),
+    _ShellTab(
+      path: '/profile',
+      subPaths: [
+        '/settings',
+        '/admin',
+        '/events',
+        '/transactions',
+        '/friends',
+        '/invite-friends',
+        '/users',
+        '/chat',
+        if (!hasPlayTab) ..._gamePaths,
+      ],
+      icon: Icons.person,
+      label: loc.profileTab,
+      hasNews: news.friends > 0 || (!hasPlayTab && news.hasGames),
+    ),
+  ];
 }
 
 class _ShellTab {

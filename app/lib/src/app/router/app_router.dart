@@ -33,6 +33,7 @@ import 'package:tipsterino/src/features/match_feed/presentation/screens/match_fe
 import 'package:tipsterino/src/features/matches/presentation/screens/league_screen.dart';
 import 'package:tipsterino/src/features/matches/presentation/screens/match_screen.dart';
 import 'package:tipsterino/src/features/matches/presentation/screens/matches_screen.dart';
+import 'package:tipsterino/src/features/play/play.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/profile_screen.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/user_profile_screen.dart';
 import 'package:tipsterino/src/features/safety/presentation/blocked_users_screen.dart';
@@ -61,6 +62,7 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
     '/guest-info',
     '/tickets',
     '/leaderboard',
+    '/play',
   ];
 
   bool isGuestRoute(String path) =>
@@ -261,6 +263,11 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
             ),
           ),
           GoRoute(
+            path: '/play',
+            name: 'play',
+            builder: (context, state) => const PlayScreen(),
+          ),
+          GoRoute(
             path: '/leaderboard',
             name: 'leaderboard',
             builder: (context, state) => const LeaderboardScreen(),
@@ -393,13 +400,16 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
               GoRoute(
                 path: 'new',
                 name: 'newChallenge',
-                builder: (context, state) => const ChallengeFriendScreen(),
+                builder: (context, state) => ChallengeFriendScreen(
+                  fromSlip: state.uri.queryParameters['from'] == 'slip',
+                ),
               ),
               GoRoute(
                 path: 'new/:friendId',
                 name: 'newChallengeFor',
                 builder: (context, state) => NewChallengeScreen(
                   friendId: state.pathParameters['friendId']!,
+                  fromSlip: state.uri.queryParameters['from'] == 'slip',
                 ),
               ),
               GoRoute(

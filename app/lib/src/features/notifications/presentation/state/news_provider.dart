@@ -49,8 +49,8 @@ class News {
   /// What waits on the team screen.
   int get team => teamMessages + teamInvitations + (hasTeamNews ? 1 : 0);
 
-  /// Whether something waits on the screens of the profile tab.
-  bool get isAny => friends > 0 || challengeIds.isNotEmpty || team > 0;
+  /// Whether something waits in a challenge or in the team.
+  bool get hasGames => challengeIds.isNotEmpty || team > 0;
 
   /// The unread rows of the notifications: one for each conversation.
   int get notifications =>

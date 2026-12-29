@@ -1127,6 +1127,12 @@ abstract class AppLocalizations {
   /// **'Submit ticket'**
   String get bet_slip_submit;
 
+  /// No description provided for @bet_slip_challenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge a friend with it'**
+  String get bet_slip_challenge;
+
   /// No description provided for @bet_slip_login_notice.
   ///
   /// In en, this message translates to:
@@ -2746,6 +2752,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Leaderboard'**
   String get leaderboardTab;
+
+  /// No description provided for @playTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get playTab;
+
+  /// No description provided for @play_guest_notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to play with your friends or against the machine!'**
+  String get play_guest_notice;
+
+  /// No description provided for @play_challenges_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge a friend!'**
+  String get play_challenges_hint;
+
+  /// No description provided for @play_machine_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'A new round every week, without TippCoins.'**
+  String get play_machine_hint;
+
+  /// No description provided for @play_team_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip together against other teams!'**
+  String get play_team_hint;
+
+  /// No description provided for @play_leaderboard_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly, monthly and all-time places'**
+  String get play_leaderboard_hint;
+
+  /// No description provided for @play_challenges_open.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} open challenge} other{{count} open challenges}}'**
+  String play_challenges_open(int count);
 
   /// No description provided for @leaderboard_week.
   ///

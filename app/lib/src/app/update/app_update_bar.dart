@@ -20,6 +20,7 @@ class AppUpdateBar extends ConsumerWidget {
     '/matches',
     '/bets',
     '/leaderboard',
+    '/play',
     '/profile',
   };
 
