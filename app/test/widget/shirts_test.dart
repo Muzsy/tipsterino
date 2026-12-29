@@ -209,6 +209,14 @@ void main() {
     };
     expect(Shirt.tryParse(map('stripes')), _red);
     expect(Shirt.tryParse(map('dots')), isNull);
+    expect(Shirt.tryParse({'product': 'shirt_new', 'number': 7}), isNull);
+    // From the shop, with the own number if there is one.
+    final tiger = ReadyShirt.tiger.shirt;
+    expect(Shirt.tryParse({'product': 'shirt_tiger', 'number': null}), tiger);
+    expect(
+      Shirt.tryParse({'product': 'shirt_tiger', 'number': 7}),
+      tiger.copyWith(number: 7),
+    );
   });
 
   test('the number can be read on every pair of colours', () {

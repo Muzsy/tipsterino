@@ -17,6 +17,7 @@ import 'package:tipsterino/src/features/bets/presentation/state/tickets_provider
 import 'package:tipsterino/src/features/challenges/presentation/screens/challenge_screen.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/profile_screen.dart';
+import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/shop/presentation/screens/shop_screen.dart';
 import 'package:tipsterino/src/features/shop/presentation/shop_colors.dart';
 import 'package:tipsterino/src/features/shop/presentation/widgets/shop_preview.dart';
@@ -293,6 +294,27 @@ void main() {
     );
     expect(crests.map(crestColors).toSet(), hasLength(crests.length));
     expect(crests.map(crestColors), isNot(contains(null)));
+  });
+
+  testWidgets('a shirt is bought and worn', (tester) async {
+    shop
+      ..balance = 20
+      ..prices['shirt_tiger'] = 20;
+    await open(tester, '/shop');
+    await tap(tester, 'Tiger stripes');
+    await tap(tester, loc.shop_buy(loc.shop_points(20)));
+    expect(shop.used, {'shirt_tiger'});
+    expect(find.text(loc.shop_take_off), findsOneWidget);
+  });
+
+  test('every shirt of the shop can be drawn', () {
+    final products = ShopProduct.values.where(
+      (product) => product.kind == ShopItemKind.shirt,
+    );
+    expect(
+      products.map((product) => product.code).toSet(),
+      ReadyShirt.values.map((ready) => ready.code).toSet(),
+    );
   });
 
   test('every emoji and animal has its picture', () {

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
+import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 
 import '../../domain/shop.dart';
@@ -36,6 +39,10 @@ class ShopPreview extends StatelessWidget {
         return StyledHeroBox(
           child: Center(child: TeamCrest(product, size: isLarge ? 120 : 64)),
         );
+      case ShopItemKind.shirt:
+        return StyledHeroBox(
+          child: Center(child: _Shirt(product, isLarge: isLarge)),
+        );
       case ShopItemKind.challengeCard:
         return StyledHeroBox(
           card: product,
@@ -63,6 +70,34 @@ class ShopPreview extends StatelessWidget {
               : SizedBox(height: height),
         );
     }
+  }
+}
+
+/// The big one has the name of the user.
+class _Shirt extends ConsumerWidget {
+  const _Shirt(this.product, {required this.isLarge});
+
+  final ShopProduct product;
+  final bool isLarge;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final shirt = ReadyShirt.values
+        .firstWhere((ready) => ready.code == product.code)
+        .shirt;
+    return isLarge
+        ? ShirtPicture(
+            shirt,
+            name:
+                ref
+                    .watch(profileProvider(null))
+                    .valueOrNull
+                    ?.profile
+                    .nickname ??
+                '',
+            width: 180,
+          )
+        : ShirtPicture(shirt, width: 116);
   }
 }
 

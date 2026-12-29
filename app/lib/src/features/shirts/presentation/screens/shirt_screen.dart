@@ -147,7 +147,7 @@ class _ShirtScreenState extends ConsumerState<ShirtScreen> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (final pattern in ShirtPattern.values)
+            for (final pattern in ShirtPattern.designable)
               SizedBox(
                 // Not wider on a computer than what is needed.
                 width: width.clamp(0, 88),

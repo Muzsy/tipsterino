@@ -4,6 +4,7 @@ import '../domain/shop.dart';
 
 extension ShopLabels on AppLocalizations {
   String shopKind(ShopItemKind kind) => switch (kind) {
+    ShopItemKind.shirt => shop_shirts,
     ShopItemKind.emoji => shop_emoji,
     ShopItemKind.celebration => shop_celebrations,
     ShopItemKind.challengeCard => shop_cards,
@@ -11,6 +12,7 @@ extension ShopLabels on AppLocalizations {
   };
 
   String shopKindHint(ShopItemKind kind) => switch (kind) {
+    ShopItemKind.shirt => shop_shirts_hint,
     ShopItemKind.emoji => shop_emoji_hint,
     ShopItemKind.celebration => shop_celebrations_hint,
     ShopItemKind.challengeCard => shop_cards_hint,
@@ -40,6 +42,12 @@ extension ShopLabels on AppLocalizations {
     ShopProduct.crestBoar => shop_crest_boar,
     ShopProduct.crestDragon => shop_crest_dragon,
     ShopProduct.crestOctopus => shop_crest_octopus,
+    ShopProduct.shirtTiger => shop_shirt_tiger,
+    ShopProduct.shirtGalaxy => shop_shirt_galaxy,
+    ShopProduct.shirtFlames => shop_shirt_flames,
+    ShopProduct.shirtRetro => shop_shirt_retro,
+    ShopProduct.shirtIce => shop_shirt_ice,
+    ShopProduct.shirtNineties => shop_shirt_nineties,
     ShopProduct.emojiJoy => shop_emoji_joy,
     ShopProduct.emojiMad => shop_emoji_mad,
     ShopProduct.emojiMatch => shop_emoji_match,
