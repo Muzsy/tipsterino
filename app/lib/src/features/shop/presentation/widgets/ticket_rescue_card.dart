@@ -29,7 +29,10 @@ class _TicketRescueCardState extends ConsumerState<TicketRescueCard> {
       context: context,
       builder: (context) => AlertDialog(
         content: Text(
-          loc.rescue_question(rescue.price, loc.coins(rescue.payout)),
+          loc.rescue_question(
+            loc.shop_points(rescue.price),
+            loc.coins(rescue.payout),
+          ),
         ),
         actions: [
           TextButton(
@@ -102,11 +105,11 @@ class _TicketRescueCardState extends ConsumerState<TicketRescueCard> {
                     ? null
                     : () => _rescue(rescue),
                 icon: const HighFiveIcon(),
-                label: Text(loc.rescue_button(rescue.price)),
+                label: Text(loc.rescue_button(loc.shop_points(rescue.price))),
               ),
               Text(
                 [
-                  if (missing > 0) loc.shop_missing(missing),
+                  if (missing > 0) loc.shop_missing(loc.shop_points(missing)),
                   if (endsAt != null) loc.rescue_until(loc.dateTime(endsAt)),
                 ].join(' '),
                 textAlign: TextAlign.center,

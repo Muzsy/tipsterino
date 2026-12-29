@@ -89,7 +89,7 @@ void main() {
     expect(find.byType(ListTile), findsNWidgets(3));
 
     await tap(tester, 'Night match');
-    await tap(tester, loc.shop_buy(10));
+    await tap(tester, loc.shop_buy(loc.shop_points(10)));
     expect(shop.used, {'card_night'});
     expect(find.text('2 high fives'), findsOneWidget);
     await tap(tester, loc.shop_take_off);
@@ -102,8 +102,8 @@ void main() {
 
     // Too expensive now.
     await tap(tester, 'Confetti');
-    expect(find.text(loc.shop_missing(8)), findsOneWidget);
-    await tap(tester, loc.shop_buy(10));
+    expect(find.text(loc.shop_missing(loc.shop_points(8))), findsOneWidget);
+    await tap(tester, loc.shop_buy(loc.shop_points(10)));
     expect(shop.owned, {'card_night'});
   });
 
@@ -112,10 +112,10 @@ void main() {
     await tap(tester, 'Banter');
     expect(find.text(loc.phrase_banter_2), findsOneWidget);
     shop.prices['phrases_banter'] = 7;
-    await tap(tester, loc.shop_buy(5));
+    await tap(tester, loc.shop_buy(loc.shop_points(5)));
     expect(find.text(loc.shop_price_changed), findsOneWidget);
     expect(shop.balance, 12);
-    await tap(tester, loc.shop_buy(7));
+    await tap(tester, loc.shop_buy(loc.shop_points(7)));
     expect(find.text(loc.shop_phrases_owned), findsOneWidget);
   });
 
@@ -148,7 +148,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ChallengeScreen), findsOneWidget);
     expect(find.byType(ChallengePhrases), findsNothing);
-    expect(find.text(loc.shop_reward(2)), findsNothing);
+    expect(find.text('+${loc.shop_points(2)}'), findsNothing);
   });
 
   testWidgets('a finished challenge shows the points and what was bought', (
@@ -188,7 +188,7 @@ void main() {
       phrase: ChallengePhrase.banter1,
     ));
 
-    await tap(tester, loc.shop_reward(2));
+    await tap(tester, '+${loc.shop_points(2)}');
     expect(find.byType(ShopScreen), findsOneWidget);
   });
 
@@ -205,14 +205,14 @@ void main() {
         'next_at': null,
       };
     await open(tester, '/bets/t1');
-    await tap(tester, loc.rescue_button(30));
+    await tap(tester, loc.rescue_button(loc.shop_points(30)));
     await tap(tester, 'Cancel');
     expect(shop.balance, 31);
-    await tap(tester, loc.rescue_button(30));
+    await tap(tester, loc.rescue_button(loc.shop_points(30)));
     await tap(tester, loc.rescue_confirm);
     expect(shop.balance, 1);
     expect(find.text(loc.rescue_used('200 TippCoins')), findsOneWidget);
-    expect(find.text(loc.rescue_button(30)), findsNothing);
+    expect(find.text(loc.rescue_button(loc.shop_points(30))), findsNothing);
   });
 
   testWidgets('a ticket cannot be rescued without enough points', (
@@ -226,8 +226,11 @@ void main() {
       'balance': 12,
     };
     await open(tester, '/bets/t1');
-    expect(find.textContaining(loc.shop_missing(18)), findsOneWidget);
-    await tap(tester, loc.rescue_button(30));
+    expect(
+      find.textContaining(loc.shop_missing(loc.shop_points(18))),
+      findsOneWidget,
+    );
+    await tap(tester, loc.rescue_button(loc.shop_points(30)));
     expect(find.text(loc.rescue_confirm), findsNothing);
   });
 
@@ -243,7 +246,7 @@ void main() {
       ..prices['crest_paw'] = 10;
     await open(tester, '/shop');
     await tap(tester, 'Paw');
-    await tap(tester, loc.shop_buy(10));
+    await tap(tester, loc.shop_buy(loc.shop_points(10)));
     expect(find.text(loc.shop_crest_captain), findsOneWidget);
     expect(find.text(loc.shop_take_off), findsNothing);
   });

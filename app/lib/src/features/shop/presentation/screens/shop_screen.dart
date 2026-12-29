@@ -187,7 +187,10 @@ class _Header extends StatelessWidget {
                 ),
               ),
               Text(
-                loc.shop_how(shop.gamePoints, shop.gamePoints + shop.winPoints),
+                loc.shop_how(
+                  loc.shop_points(shop.gamePoints),
+                  loc.shop_points(shop.gamePoints + shop.winPoints),
+                ),
                 textAlign: TextAlign.center,
               ),
               Text(

@@ -4050,13 +4050,8 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String shop_reward(int count) {
-    return '+$count pacsi';
-  }
-
-  @override
-  String shop_how(int game, int win) {
-    return 'Pacsit játékért kapsz: kihívásért, csapatmeccsért és a gép ellen. Egy végigjátszott játék $game, egy megnyert $win pacsit ér.';
+  String shop_how(String game, String win) {
+    return 'Játékért kapod: kihívásért, csapatmeccsért és a gép ellen. Egy végigjátszott játék: $game. Egy megnyert játék: $win.';
   }
 
   @override
@@ -4066,12 +4061,12 @@ class AppLocalizationsHu extends AppLocalizations {
     int machine,
     int maxMachine,
   ) {
-    return 'Ezen a héten pacsit hozott: kihívás $challenges/$maxChallenges, gép elleni játék $machine/$maxMachine';
+    return 'Ezen a héten már számított: kihívás $challenges/$maxChallenges, gép elleni játék $machine/$maxMachine';
   }
 
   @override
   String get shop_no_money =>
-      'Pénzért semmi sem kapható. A pacsi nem jár le, nem küldhető el és nem váltható be.';
+      'Pénzért semmi sem kapható. Amit összegyűjtöttél, nem jár le, nem küldhető el és nem váltható be.';
 
   @override
   String get shop_load_error => 'A boltot nem sikerült betölteni.';
@@ -4083,13 +4078,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get shop_used => 'Ezt használod';
 
   @override
-  String shop_buy(int price) {
-    return 'Megveszem $price pacsiért';
+  String shop_buy(String points) {
+    return 'Megveszem ($points)';
   }
 
   @override
-  String shop_missing(int count) {
-    return 'Még $count pacsi hiányzik hozzá.';
+  String shop_missing(String points) {
+    return 'Ennyi hiányzik még hozzá: $points.';
   }
 
   @override
@@ -4103,7 +4098,7 @@ class AppLocalizationsHu extends AppLocalizations {
       'Közben megváltozott az ára. Nézd meg az újat!';
 
   @override
-  String get shop_not_enough => 'Nincs hozzá elég pacsid.';
+  String get shop_not_enough => 'Még nem gyűlt össze rá elég.';
 
   @override
   String get shop_not_available => 'Ez most nem kapható.';
@@ -4252,13 +4247,13 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String rescue_button(int price) {
-    return 'VAR-t kérek $price pacsiért';
+  String rescue_button(String points) {
+    return 'VAR-t kérek ($points)';
   }
 
   @override
-  String rescue_question(int price, String coins) {
-    return 'VAR-t kérsz $price pacsiért? $coins visszajár.';
+  String rescue_question(String points, String coins) {
+    return 'VAR-t kérsz? Az ára $points, és $coins jár vissza.';
   }
 
   @override
