@@ -7,6 +7,8 @@ import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.d
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 
+import '../state/challenges_providers.dart';
+
 /// First step of a new challenge: which friend.
 class ChallengeFriendScreen extends ConsumerWidget {
   const ChallengeFriendScreen({super.key, this.fromSlip = false});
@@ -17,43 +19,58 @@ class ChallengeFriendScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
+    final left = ref.watch(challengesLeftProvider).valueOrNull;
     return Scaffold(
       appBar: AppBar(title: Text(loc.challenges_pick_friend)),
-      body: ref
-          .watch(acceptedFriendsProvider)
-          .when(
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, _) => MessageView(
-              text: loc.challenges_error_generic,
-              actionLabel: loc.common_retry,
-              onAction: () => ref.invalidate(acceptedFriendsProvider),
-            ),
-            data: (friends) => friends.isEmpty
-                ? MessageView(
-                    text: loc.challenges_no_friends,
-                    actionLabel: loc.challenges_find_friends,
-                    onAction: () => context.pushNamed('friends'),
-                  )
-                : ListView(
-                    padding: const EdgeInsets.all(16),
-                    children: [
-                      for (final friend in friends)
-                        Card(
-                          clipBehavior: Clip.antiAlias,
-                          child: ListTile(
-                            leading: ProfileAvatar(profile: friend.profile),
-                            title: Text(friend.profile.nickname),
-                            trailing: const Icon(Icons.chevron_right),
-                            onTap: () => context.pushNamed(
-                              'newChallengeFor',
-                              pathParameters: {'friendId': friend.otherUserId},
-                              queryParameters: {if (fromSlip) 'from': 'slip'},
-                            ),
-                          ),
-                        ),
-                    ],
+      body: left == 0
+          ? MessageView(text: loc.challenges_used)
+          : ref
+                .watch(acceptedFriendsProvider)
+                .when(
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
+                  error: (_, _) => MessageView(
+                    text: loc.challenges_error_generic,
+                    actionLabel: loc.common_retry,
+                    onAction: () => ref.invalidate(acceptedFriendsProvider),
                   ),
-          ),
+                  data: (friends) => friends.isEmpty
+                      ? MessageView(
+                          text: loc.challenges_no_friends,
+                          actionLabel: loc.challenges_find_friends,
+                          onAction: () => context.pushNamed('friends'),
+                        )
+                      : ListView(
+                          padding: const EdgeInsets.all(16),
+                          children: [
+                            if (left != null)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 8),
+                                child: Text(loc.challenges_left(left)),
+                              ),
+                            for (final friend in friends)
+                              Card(
+                                clipBehavior: Clip.antiAlias,
+                                child: ListTile(
+                                  leading: ProfileAvatar(
+                                    profile: friend.profile,
+                                  ),
+                                  title: Text(friend.profile.nickname),
+                                  trailing: const Icon(Icons.chevron_right),
+                                  onTap: () => context.pushNamed(
+                                    'newChallengeFor',
+                                    pathParameters: {
+                                      'friendId': friend.otherUserId,
+                                    },
+                                    queryParameters: {
+                                      if (fromSlip) 'from': 'slip',
+                                    },
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                ),
     );
   }
 }

@@ -17,6 +17,9 @@ abstract class ChallengesRepository {
     required ChallengeTips tips,
   });
 
+  /// How many challenges the user can still start today.
+  Future<int> fetchLeft();
+
   /// The first tips of the invited user accept the challenge.
   Future<ChallengeAnswer> submitTips(String id, ChallengeTips tips);
 
@@ -63,6 +66,10 @@ class SupabaseChallengesRepository implements ChallengesRepository {
     'p_friend_id': friendId,
     'p_tips': _toJson(tips),
   });
+
+  @override
+  Future<int> fetchLeft() =>
+      _client.rpc<int>('get_challenges_left').timeout(_timeout);
 
   @override
   Future<ChallengeAnswer> submitTips(String id, ChallengeTips tips) => _send(

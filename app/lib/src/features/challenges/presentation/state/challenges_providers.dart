@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
@@ -51,3 +52,14 @@ final startsOnClosedProvider = Provider.autoDispose<bool?>((ref) {
 final challengeProvider = FutureProvider.autoDispose.family<Challenge?, String>(
   (ref, id) async => ref.watch(challengesRepositoryProvider)?.fetch(id),
 );
+
+/// How many challenges the user can still start today. Null while unknown: the
+/// server checks it again.
+final challengesLeftProvider = FutureProvider.autoDispose<int?>((ref) async {
+  try {
+    return await ref.watch(challengesRepositoryProvider)?.fetchLeft();
+  } catch (error) {
+    debugPrint('Loading the challenges left failed: $error');
+    return null;
+  }
+});

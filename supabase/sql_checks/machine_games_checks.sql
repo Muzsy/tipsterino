@@ -113,7 +113,7 @@ BEGIN
   PERFORM pg_temp.expect('the missing one', (SELECT string_agg(d::text, ' ') FROM public.predictions_due() d), '-4');
   PERFORM pg_temp.expect('limit', pg_temp.start('a', 'h1 h2 h3') ->> 'reason', 'too_many_games');
 
-  -- The guests win everything: a wins twice, the second win is worth less.
+  -- The guests win everything: a wins twice, but only the first win is worth XP.
   UPDATE public.fixtures SET kickoff_at = now() - interval '3 hours', status = 'FT', home_goals = 0, away_goals = 1;
   UPDATE public.machine_round_fixtures SET original_kickoff_at = now() - interval '3 hours';
   UPDATE public.machine_tips SET submitted_at = now() - interval '4 hours';
@@ -122,21 +122,21 @@ BEGIN
   v_id := (v_game ->> 'round_id')::uuid;
   PERFORM pg_temp.expect('results of a', (SELECT string_agg(result, ' ' ORDER BY result) FROM public.machine_entries
                                            WHERE user_id = pg_temp.uid('a')), 'draw won won');
-  PERFORM pg_temp.expect('xp', concat_ws(' ', public.total_xp(pg_temp.uid('a')), public.total_xp(pg_temp.uid('b'))), '15 0');
+  PERFORM pg_temp.expect('xp', concat_ws(' ', public.total_xp(pg_temp.uid('a')), public.total_xp(pg_temp.uid('b'))), '10 0');
   PERFORM pg_temp.expect('events', (SELECT string_agg(code || coalesce(amount::text, ''), ' ' ORDER BY code, amount)
-                                      FROM public.user_events WHERE type = 'machine' AND user_id = pg_temp.uid('a')), 'draw won5 won10');
+                                      FROM public.user_events WHERE type = 'machine' AND user_id = pg_temp.uid('a')), 'draw won10 won');
   PERFORM pg_temp.expect('event leads to the game', (SELECT count(*)::text FROM public.user_events
                                                       WHERE payload ->> 'game_id' = v_id::text), '1');
   PERFORM pg_temp.expect('shown xp', (SELECT string_agg(g ->> 'win_xp', ' ' ORDER BY (g ->> 'win_xp')::integer)
                                         FROM jsonb_array_elements(pg_temp.act('a', 'public.get_machine_games()')) g
-                                       WHERE g ->> 'result' = 'won'), '5 10');
+                                       WHERE g ->> 'result' = 'won'), '0 10');
 
   -- With the games of today used up the machine is not offered, though none is running.
   IF pg_temp.act('a', 'public.get_home_highlights()') @> '[{"kind": "do_machine"}]' THEN
     RAISE EXCEPTION 'told to play without a game left';
   END IF;
 
-  -- Two more on the same day: the third win is worth XP, the fourth not. The next one
+  -- Two more on the same day: no more XP for a win. The next one
   -- starts on another day, so it is a first win again.
   UPDATE public.app_settings SET value = 10 WHERE key = 'machine_games_per_day';
   UPDATE public.fixtures SET kickoff_at = now() + interval '1 day', status = 'NS', home_goals = NULL, away_goals = NULL;
@@ -150,9 +150,9 @@ BEGIN
   UPDATE public.machine_tips SET submitted_at = now() - interval '4 hours';
   PERFORM pg_temp.expect('three more', public.settle_machine_rounds()::text, '{"failed": 0, "finished": 3}');
   PERFORM pg_temp.expect('all wins', (SELECT string_agg(win_xp::text, ' ' ORDER BY win_xp) FROM public.machine_rounds r
-    JOIN public.machine_entries e ON e.round_id = r.id AND e.result = 'won'), '0 5 5 10 10');
+    JOIN public.machine_entries e ON e.round_id = r.id AND e.result = 'won'), '0 0 0 10 10');
   PERFORM pg_temp.expect('a win of another day', (SELECT win_xp::text FROM public.machine_rounds WHERE id = v_id), '10');
-  PERFORM pg_temp.expect('xp of all', public.total_xp(pg_temp.uid('a'))::text, '30');
+  PERFORM pg_temp.expect('xp of all', public.total_xp(pg_temp.uid('a'))::text, '20');
 
   -- Gone with the player.
   DELETE FROM auth.users WHERE id = pg_temp.uid('a');

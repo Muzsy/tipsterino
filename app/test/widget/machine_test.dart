@@ -175,8 +175,6 @@ void main() {
               'machine_games_enabled': hasGames ? 1 : 0,
               'machine_games_per_day': 1,
               'machine_game_win_xp': 10,
-              'machine_game_second_win_xp': 5,
-              'machine_game_third_win_xp': 5,
               'challenge_min_matches': 3,
               'challenge_max_matches': 5,
             }),

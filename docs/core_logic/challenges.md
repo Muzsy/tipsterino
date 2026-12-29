@@ -24,6 +24,7 @@ Két barát ugyanarra a 3–5 meccsre tippel. Minden találat a tipp oddsát ér
 | --- | --- |
 | `create_challenge(kérésazonosító, barát, tippek)` | kihívás a saját tippekkel; ugyanaz a kérés ugyanazt a kihívást adja |
 | `submit_challenge_tips(id, tippek)` | a kihívott első tippjei elfogadást jelentenek, a későbbiek módosítást |
+| `get_challenges_left()` | hány kihívást indíthat még ma a hívó; elfogadni korlátlanul lehet |
 | `decline_challenge(id)` | elutasítás, csak a kihívottnak |
 | `get_challenge(id)`, `list_challenges(lezárt, …)` | olvasás a hívó szemszögéből, lapozás a `list_tickets` mintájára |
 
@@ -35,7 +36,8 @@ Elutasítás: `{"status": "rejected", "reason": …}`
 | --- | --- |
 | `wrong_match_count` | `min`, `max` |
 | `matches_unavailable` | `fixture_ids`: zárt vagy friss odds nélküli meccsek |
-| `too_many_challenges` | `limit` (24 óránként) |
+| `too_many_challenges` | `limit`: magyar naponta ennyi indítható (`challenges_per_day`, 2); a visszavágó és a lejárt is számít, az elutasított nem |
+| `declined_today` | `limit`: ennyi elutasítás után (`challenge_declines_per_friend`, 2) aznap nem hívható ki újra ugyanaz a barát |
 | `duplicate_fixture`, `not_friends`, `not_found`, `not_open`, `closed` | – |
 
 A válaszban `result` a hívó szemszögéből `won`, `lost` vagy `draw`, `record` pedig a két fél eddigi mérlege.

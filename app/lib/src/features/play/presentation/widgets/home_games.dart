@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
+import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
 import 'package:tipsterino/src/features/machine/presentation/state/machine_providers.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
@@ -67,6 +68,9 @@ class HomeGameOffer extends ConsumerWidget {
     }
     final loc = AppLocalizations.of(context)!;
     final hasMachine = ref.watch(canStartMachineGameProvider);
+    if (!hasMachine && ref.watch(challengesLeftProvider).valueOrNull == 0) {
+      return const SizedBox.shrink();
+    }
     return Card(
       clipBehavior: Clip.antiAlias,
       child: ListTile(

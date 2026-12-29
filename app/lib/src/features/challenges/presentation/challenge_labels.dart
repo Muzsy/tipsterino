@@ -36,6 +36,8 @@ extension ChallengeLabels on AppLocalizations {
       challenges_error_count(min, max),
     ChallengeRefused(reason: 'too_many_challenges', :final limit?) =>
       challenges_error_limit(limit),
+    ChallengeRefused(reason: 'declined_today') =>
+      challenges_error_declined_today,
     ChallengeRefused(reason: 'not_friends') => challenges_error_not_friends,
     ChallengeRefused(reason: 'matches_unavailable') =>
       challenges_error_unavailable,

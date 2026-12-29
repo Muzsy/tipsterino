@@ -3650,6 +3650,24 @@ abstract class AppLocalizations {
   /// **'You can only challenge your friends.'**
   String get challenges_error_not_friends;
 
+  /// No description provided for @challenges_used.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no challenges left to start today. Challenge your friends again tomorrow! You can still accept the ones you get.'**
+  String get challenges_used;
+
+  /// No description provided for @challenges_left.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You can start 1 more challenge today.} other{You can start {count} more challenges today.}}'**
+  String challenges_left(int count);
+
+  /// No description provided for @challenges_error_declined_today.
+  ///
+  /// In en, this message translates to:
+  /// **'They have declined your challenge more than once today. Challenge them again tomorrow!'**
+  String get challenges_error_declined_today;
+
   /// No description provided for @challenges_error_limit.
   ///
   /// In en, this message translates to:
@@ -5693,14 +5711,8 @@ abstract class AppLocalizations {
   /// No description provided for @machine_game_rules_win.
   ///
   /// In en, this message translates to:
-  /// **'A win is worth {xp} XP.'**
+  /// **'The first win of the day is worth {xp} XP.'**
   String machine_game_rules_win(int xp);
-
-  /// No description provided for @machine_game_rules_wins.
-  ///
-  /// In en, this message translates to:
-  /// **'Of the games started on one day, up to three wins are worth XP: {first}, {second} and {third}.'**
-  String machine_game_rules_wins(int first, int second, int third);
 
   /// No description provided for @machine_game_not_found.
   ///
