@@ -3350,6 +3350,39 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get play_machine_any_time => 'Any time, on matches you pick, without TippCoins.';
+
+  @override
+  String get machine_games_title => 'Your own matches against the machine';
+
+  @override
+  String get machine_games_hint => 'Pick the matches yourself and play the machine whenever you like!';
+
+  @override
+  String machine_choose(int min, int max) {
+    return 'Pick $min–$max matches and tip on them. The machine tips on the same ones.';
+  }
+
+  @override
+  String get machine_choose_any => 'Pick matches and tip on them. The machine tips on the same ones.';
+
+  @override
+  String get machine_start => 'Start the game';
+
+  @override
+  String machine_game_rules_xp(int xp) {
+    return 'One win a day is worth $xp XP.';
+  }
+
+  @override
+  String get machine_game_not_found => 'This game is no longer available.';
+
+  @override
+  String machine_error_limit(int limit) {
+    return 'You can start at most $limit games a day against the machine.';
+  }
+
+  @override
   String event_machine_body(String code, String xp) {
     String _temp0 = intl.Intl.selectLogic(
       code,

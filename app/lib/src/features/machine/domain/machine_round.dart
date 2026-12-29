@@ -1,6 +1,7 @@
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 
-/// The weekly matches against the machine, scored like a challenge. See
+/// Matches against the machine, those of the week or chosen by the user, scored
+/// like a challenge. See
 /// docs/core_logic/machine.md.
 class MachineRound {
   const MachineRound({
@@ -62,5 +63,41 @@ class MachineRound {
 
   bool isOpenAt(DateTime now) => !isFinished && now.isBefore(closesAt);
 
+  /// Whether the user has something to see or to do here.
+  bool isActiveAt(DateTime now) => hasTipped || isOpenAt(now);
+
   int get undecided => matches.where((match) => !match.isDecided).length;
+}
+
+/// What the server answered to starting a game on chosen matches.
+sealed class MachineGameAnswer {
+  const MachineGameAnswer();
+
+  factory MachineGameAnswer.fromMap(Map<String, dynamic> map) =>
+      map['status'] == 'rejected'
+      ? MachineGameRefused(
+          map['reason'] as String,
+          min: map['min'] as int?,
+          max: map['max'] as int?,
+          limit: map['limit'] as int?,
+        )
+      : MachineGameStarted(
+          MachineRound.fromMap(map['game'] as Map<String, dynamic>),
+        );
+}
+
+class MachineGameStarted extends MachineGameAnswer {
+  const MachineGameStarted(this.game);
+
+  final MachineRound game;
+}
+
+class MachineGameRefused extends MachineGameAnswer {
+  const MachineGameRefused(this.reason, {this.min, this.max, this.limit});
+
+  /// Code of the server, see docs/core_logic/machine.md.
+  final String reason;
+  final int? min;
+  final int? max;
+  final int? limit;
 }

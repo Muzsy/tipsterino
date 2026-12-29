@@ -544,6 +544,10 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
         {'challengeId': challengeId},
       ),
       UserEvent(isTeam: true) => ('team', const <String, String>{}),
+      UserEvent(machineGameId: final gameId?) => (
+        'machineGame',
+        {'gameId': gameId},
+      ),
       UserEvent(isMachine: true) => ('machine', const <String, String>{}),
       UserEvent(type: 'tip_reactions') => (
         'matchFeed',
@@ -625,6 +629,10 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
       return loc.event_challenge_body(event.code ?? '', '${event.amount ?? 0}');
     }
     if (event.isMachine) {
+      // The second win of a day against the machine is not worth XP.
+      if (event.code == 'won' && event.amount == null) {
+        return loc.challenges_status_won;
+      }
       return loc.event_machine_body(event.code ?? '', '${event.amount ?? 0}');
     }
     if (event.isTeam) {

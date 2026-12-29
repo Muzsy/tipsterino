@@ -29,6 +29,7 @@ import 'package:tipsterino/src/features/invites/presentation/screens/invite_frie
 import 'package:tipsterino/src/features/invites/presentation/screens/invite_landing_screen.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/screens/leaderboard_screen.dart';
 import 'package:tipsterino/src/features/machine/presentation/screens/machine_screen.dart';
+import 'package:tipsterino/src/features/machine/presentation/screens/new_machine_game_screen.dart';
 import 'package:tipsterino/src/features/match_feed/presentation/screens/match_feed_screen.dart';
 import 'package:tipsterino/src/features/matches/presentation/screens/league_screen.dart';
 import 'package:tipsterino/src/features/matches/presentation/screens/match_screen.dart';
@@ -251,6 +252,26 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
               fallback: '/home',
               child: MachineScreen(),
             ),
+            routes: [
+              GoRoute(
+                path: 'new',
+                name: 'newMachineGame',
+                builder: (context, state) => const FeatureGate(
+                  setting: 'machine_games_enabled',
+                  fallback: '/machine',
+                  child: NewMachineGameScreen(),
+                ),
+              ),
+              GoRoute(
+                path: 'games/:gameId',
+                name: 'machineGame',
+                builder: (context, state) => FeatureGate(
+                  setting: 'machine_games_enabled',
+                  fallback: '/machine',
+                  child: MachineScreen(gameId: state.pathParameters['gameId']),
+                ),
+              ),
+            ],
           ),
           // Auth-gated: not in the guest allowlist.
           GoRoute(

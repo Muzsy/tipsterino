@@ -15,7 +15,7 @@ final machineRepositoryProvider = Provider<MachineRepository?>((ref) {
   return SupabaseMachineRepository(client);
 });
 
-/// The latest round. Null before the first one and while switched off.
+/// The latest round of the week. Null before the first one and while switched off.
 final machineRoundProvider = FutureProvider.autoDispose<MachineRound?>((
   ref,
 ) async {
@@ -23,4 +23,24 @@ final machineRoundProvider = FutureProvider.autoDispose<MachineRound?>((
   if (repository == null) return null;
   final settings = await ref.watch(appSettingsProvider.future);
   return settings?['machine_enabled'] == 1 ? repository.fetch() : null;
+});
+
+/// Whether the user can start games on matches of their own choice.
+final machineGamesEnabledProvider = Provider.autoDispose<bool>((ref) {
+  final settings = ref.watch(appSettingsProvider).valueOrNull;
+  return settings?['machine_enabled'] == 1 &&
+      settings?['machine_games_enabled'] == 1;
+});
+
+/// The games on chosen matches, the running ones first. Empty while switched off.
+final machineGamesProvider = FutureProvider.autoDispose<List<MachineRound>>((
+  ref,
+) async {
+  final repository = ref.watch(machineRepositoryProvider);
+  if (repository == null) return const [];
+  final settings = await ref.watch(appSettingsProvider.future);
+  return settings?['machine_enabled'] == 1 &&
+          settings?['machine_games_enabled'] == 1
+      ? repository.fetchGames()
+      : const [];
 });

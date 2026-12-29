@@ -11,8 +11,8 @@ import 'package:tipsterino/src/shared/widgets/section_title.dart';
 import '../machine_labels.dart';
 import '../state/machine_providers.dart';
 
-/// The weekly round for the home screen. Hidden without one, and for somebody
-/// who missed it.
+/// The weekly round for the home screen. Without one, and for somebody who missed
+/// it, the way to a game on chosen matches, or nothing while that is off.
 class MachineBlock extends ConsumerWidget {
   const MachineBlock({super.key});
 
@@ -22,16 +22,28 @@ class MachineBlock extends ConsumerWidget {
     final round = state.valueOrNull;
     final hasError = state.hasError && !state.isLoading;
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
-    final isShown = round != null && (round.hasTipped || round.isOpenAt(now));
-    if (!isShown && !hasError) return const SizedBox.shrink();
+    final isShown = round != null && round.isActiveAt(now);
+    final hasGames = ref.watch(machineGamesEnabledProvider);
+    if (!isShown && !hasError && !hasGames) return const SizedBox.shrink();
     final loc = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionTitle(loc.machine_title),
-        if (hasError || round == null)
+        if (hasError)
           LoadErrorCard(onRetry: () => ref.invalidate(machineRoundProvider))
+        else if (!isShown)
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              leading: const Icon(Icons.smart_toy_outlined),
+              title: Text(loc.highlight_do_machine),
+              subtitle: Text(loc.play_machine_any_time),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.pushNamed('machine'),
+            ),
+          )
         else
           Card(
             clipBehavior: Clip.antiAlias,
