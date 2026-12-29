@@ -159,14 +159,11 @@ class _DarkPainter extends CustomPainter {
       for (final spot in spots)
         RRect.fromRectAndRadius(spot.inflate(4), radius),
     ];
-    var area = Path()..addRect(Offset.zero & size);
-    for (final hole in holes) {
-      area = Path.combine(
-        PathOperation.difference,
-        area,
-        Path()..addRRect(hole),
-      );
-    }
+    // One path, because the web build fills the holes of Path.combine too.
+    final area = Path()
+      ..fillType = PathFillType.evenOdd
+      ..addRect(Offset.zero & size);
+    holes.forEach(area.addRRect);
     canvas.drawPath(area, Paint()..color = dark);
     final border = Paint()
       ..color = line
