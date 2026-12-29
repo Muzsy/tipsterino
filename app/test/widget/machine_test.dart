@@ -17,6 +17,8 @@ import 'package:tipsterino/src/features/machine/data/machine_repository.dart';
 import 'package:tipsterino/src/features/machine/domain/machine_round.dart';
 import 'package:tipsterino/src/features/machine/presentation/screens/machine_screen.dart';
 import 'package:tipsterino/src/features/machine/presentation/state/machine_providers.dart';
+import 'package:tipsterino/src/features/matches/domain/match.dart';
+import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
 
 final _now = DateTime.utc(2026, 12, 27, 12);
 
@@ -61,12 +63,59 @@ Map<String, dynamic> _round({
   'matches': matches,
 };
 
+Match _openMatch(int id, {Duration closesIn = const Duration(hours: 5)}) =>
+    Match(
+      id: id,
+      leagueId: 1,
+      leagueName: 'NB I',
+      leagueSortOrder: 1,
+      kickoffAt: _now.add(closesIn),
+      bettingClosesAt: _now.add(closesIn),
+      homeTeam: 'Home $id',
+      awayTeam: 'Away $id',
+      odds: MatchOdds(
+        home: id + 0.1,
+        draw: id + 0.2,
+        away: id + 0.3,
+        updatedAt: _now,
+        expiresAt: _now.add(const Duration(days: 1)),
+      ),
+    );
+
 class _FakeMachine implements MachineRepository {
   Map<String, dynamic>? round;
   bool accepts = true;
   bool fails = false;
   int fetches = 0;
   final sent = <ChallengeTips>[];
+  final games = <Map<String, dynamic>>[];
+  final started = <(String, ChallengeTips)>[];
+  Map<String, dynamic>? refusal;
+
+  @override
+  Future<List<MachineRound>> fetchGames() async =>
+      games.map(MachineRound.fromMap).toList();
+
+  @override
+  Future<MachineGameAnswer> startGame({
+    required String requestId,
+    required ChallengeTips tips,
+  }) async {
+    started.add((requestId, tips));
+    if (refusal case final refusal?) return MachineGameAnswer.fromMap(refusal);
+    final game = {
+      ..._round(
+        hasTipped: true,
+        matches: [
+          for (final MapEntry(:key, :value) in tips.entries)
+            _match(key, mine: value.name),
+        ],
+      ),
+      'round_id': 'g1',
+    };
+    games.add(game);
+    return MachineGameAnswer.fromMap({'status': 'created', 'game': game});
+  }
 
   @override
   Future<MachineRound?> fetch() async {
@@ -97,7 +146,11 @@ void main() {
     machine = _FakeMachine();
   });
 
-  Future<void> pump(WidgetTester tester, {bool isEnabled = true}) async {
+  Future<void> pump(
+    WidgetTester tester, {
+    bool isEnabled = true,
+    bool hasGames = false,
+  }) async {
     tester.view.physicalSize = const Size(1320, 6000);
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
@@ -116,10 +169,19 @@ void main() {
             const SupabaseConfiguration(isConfigured: false),
           ),
           appSettingsProvider.overrideWith(
-            (_) async => AppSettings({'machine_enabled': isEnabled ? 1 : 0}),
+            (_) async => AppSettings({
+              'machine_enabled': isEnabled ? 1 : 0,
+              'machine_games_enabled': hasGames ? 1 : 0,
+              'machine_game_win_xp': 10,
+              'challenge_min_matches': 3,
+              'challenge_max_matches': 5,
+            }),
           ),
           clockProvider.overrideWith((_) => Stream.value(_now)),
           machineRepositoryProvider.overrideWithValue(machine),
+          upcomingMatchesProvider.overrideWith(
+            (_) async => [for (var id = 1; id <= 3; id++) _openMatch(id)],
+          ),
         ],
         child: const TipsterinoApp(),
       ),
@@ -244,5 +306,60 @@ void main() {
     await pump(tester);
     expect(find.text(loc.machine_title), findsOneWidget);
     expect(find.text(loc.machine_versus), findsNothing);
+  });
+
+  testWidgets('without a round of the week a game can be started on chosen '
+      'matches', (tester) async {
+    await pump(tester, hasGames: true);
+    await tester.tap(find.text(loc.play_machine_any_time));
+    await tester.pumpAndSettle();
+    expect(find.text(loc.machine_none), findsOneWidget);
+    await tester.tap(find.text(loc.highlight_do_machine));
+    await tester.pumpAndSettle();
+    expect(find.text(loc.machine_choose(3, 5)), findsOneWidget);
+    expect(find.textContaining(loc.machine_game_rules_xp(10)), findsOneWidget);
+
+    final start = find.widgetWithText(FilledButton, loc.machine_start);
+    Finder homeOdds(int id) => find.text('$id.10');
+    await tester.tap(homeOdds(1));
+    await tester.tap(homeOdds(2));
+    await tester.pumpAndSettle();
+    expect(tester.widget<FilledButton>(start).onPressed, isNull);
+    await tester.tap(homeOdds(3));
+    await tester.pumpAndSettle();
+
+    // A refusal keeps the choice, and the next try is the same request.
+    machine.refusal = {
+      'status': 'rejected',
+      'reason': 'too_many_games',
+      'limit': 5,
+    };
+    await tester.tap(start);
+    await tester.pumpAndSettle();
+    expect(find.text(loc.machine_error_limit(5)), findsOneWidget);
+    machine.refusal = null;
+    await tester.tap(start);
+    await tester.pumpAndSettle();
+    expect(machine.started, hasLength(2));
+    expect(machine.started.first.$1, machine.started.last.$1);
+    expect(machine.started.last.$2.keys, [1, 2, 3]);
+
+    // The game opens, and back leads to the list with it.
+    expect(find.text(loc.challenges_save), findsOneWidget);
+    expect(find.text(loc.highlight_do_machine), findsNothing);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text(loc.highlight_do_machine), findsOneWidget);
+    expect(find.byIcon(Icons.chevron_right), findsWidgets);
+  });
+
+  testWidgets('chosen games stay hidden while switched off', (tester) async {
+    machine.round = _round(matches: [_match(1)]);
+    await pump(tester);
+    await open(tester);
+    expect(find.text(loc.machine_games_title), findsNothing);
+    GoRouter.of(tester.element(find.byType(MachineScreen))).go('/machine/new');
+    await tester.pumpAndSettle();
+    expect(find.text(loc.machine_start), findsNothing);
   });
 }

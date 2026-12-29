@@ -44,8 +44,14 @@ class UserEvent {
   /// About the user's team, now or then.
   bool get isTeam => type == 'team';
 
-  /// About a round against the machine.
+  /// About a round or a game against the machine.
   bool get isMachine => type == 'machine';
+
+  /// The game on chosen matches this event is about. Null for the weekly round.
+  String? get machineGameId {
+    final id = payload?['game_id'];
+    return isMachine && id is String ? id : null;
+  }
 
   /// The title of the completed task, stored with the event in both languages.
   String? taskTitle(String languageCode) {

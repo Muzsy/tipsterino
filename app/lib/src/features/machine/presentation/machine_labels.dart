@@ -9,6 +9,17 @@ extension MachineLabels on AppLocalizations {
   String machineScore(MachineRound round) =>
       challenges_score(odds(round.myPoints), odds(round.machinePoints));
 
+  /// Why the game was not started, in the words of the challenges.
+  String machineRefusal(MachineGameRefused refusal) => switch (refusal) {
+    MachineGameRefused(reason: 'wrong_match_count', :final min?, :final max?) =>
+      challenges_error_count(min, max),
+    MachineGameRefused(reason: 'too_many_games', :final limit?) =>
+      machine_error_limit(limit),
+    MachineGameRefused(reason: 'matches_unavailable') =>
+      challenges_error_unavailable,
+    _ => challenges_error_generic,
+  };
+
   /// How the round stands for the user.
   String machineStatus(MachineRound round, DateTime now) =>
       switch (round.result) {

@@ -17,10 +17,15 @@ import 'package:tipsterino/src/shared/widgets/hero_box.dart';
 import '../../domain/machine_round.dart';
 import '../machine_labels.dart';
 import '../state/machine_providers.dart';
+import '../widgets/machine_games.dart';
 
-/// The matches of the week against the machine: tipping, then both sides.
+/// Matches against the machine: tipping, then both sides. Those of the week with
+/// the user's other games below, or one game on chosen matches.
 class MachineScreen extends ConsumerStatefulWidget {
-  const MachineScreen({super.key});
+  const MachineScreen({super.key, this.gameId});
+
+  /// Null for the round of the week.
+  final String? gameId;
 
   @override
   ConsumerState<MachineScreen> createState() => _MachineScreenState();
@@ -30,6 +35,22 @@ class _MachineScreenState extends ConsumerState<MachineScreen> {
   /// Tips that are not sent yet.
   final ChallengeTips _changes = {};
   bool _isSending = false;
+
+  ProviderOrFamily get _provider =>
+      widget.gameId == null ? machineRoundProvider : machineGamesProvider;
+
+  Future<void> _refresh() async {
+    try {
+      ref
+        ..invalidate(machineRoundProvider)
+        ..invalidate(machineGamesProvider);
+      await (widget.gameId == null
+          ? ref.read(machineRoundProvider.future)
+          : ref.read(machineGamesProvider.future));
+    } catch (_) {
+      // The last known state stays on screen.
+    }
+  }
 
   Future<void> _submit(MachineRound round, ChallengeTips tips) async {
     final loc = AppLocalizations.of(context)!;
@@ -46,7 +67,7 @@ class _MachineScreenState extends ConsumerState<MachineScreen> {
       message = loc.unknown_error_try_again;
     }
     if (!mounted) return;
-    ref.invalidate(machineRoundProvider);
+    ref.invalidate(_provider);
     setState(() => _isSending = false);
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
@@ -56,34 +77,38 @@ class _MachineScreenState extends ConsumerState<MachineScreen> {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final state = ref.watch(machineRoundProvider);
+    final gameId = widget.gameId;
+    final AsyncValue<MachineRound?> state = gameId == null
+        ? ref.watch(machineRoundProvider)
+        : ref
+              .watch(machineGamesProvider)
+              .whenData(
+                (games) => games.where((game) => game.id == gameId).firstOrNull,
+              );
     final round = state.valueOrNull;
+    final hasGames = gameId == null && ref.watch(machineGamesEnabledProvider);
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
     return ReadsEvents(
-      isShown: (event) => event.isMachine,
+      isShown: (event) => event.isMachine && event.machineGameId == gameId,
       child: Scaffold(
         appBar: AppBar(title: Text(loc.machine_title)),
         bottomNavigationBar: round != null && round.isOpenAt(now)
             ? _actions(loc, round)
             : null,
-        body: round != null
+        body: round != null || hasGames && state.hasValue
             ? RefreshIndicator(
-                onRefresh: () async {
-                  try {
-                    ref.invalidate(machineRoundProvider);
-                    await ref.read(machineRoundProvider.future);
-                  } catch (_) {
-                    // The last known state stays on screen.
-                  }
-                },
+                onRefresh: _refresh,
                 child: ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
                   padding: const EdgeInsets.all(16),
                   children: [
-                    _Header(round: round, now: now),
-                    const SizedBox(height: 8),
-                    for (final match in round.matches)
-                      _match(loc, round, match, now),
+                    if (round != null) ...[
+                      _Header(round: round, now: now),
+                      const SizedBox(height: 8),
+                      for (final match in round.matches)
+                        _match(loc, round, match, now),
+                    ] else
+                      Text(loc.machine_none),
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       child: Text(
@@ -91,6 +116,7 @@ class _MachineScreenState extends ConsumerState<MachineScreen> {
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ),
+                    if (hasGames) const MachineGames(),
                   ],
                 ),
               )
@@ -100,9 +126,13 @@ class _MachineScreenState extends ConsumerState<MachineScreen> {
             ? MessageView(
                 text: loc.machine_load_error,
                 actionLabel: loc.common_retry,
-                onAction: () => ref.invalidate(machineRoundProvider),
+                onAction: () => ref.invalidate(_provider),
               )
-            : MessageView(text: loc.machine_none),
+            : MessageView(
+                text: gameId == null
+                    ? loc.machine_none
+                    : loc.machine_game_not_found,
+              ),
       ),
     );
   }

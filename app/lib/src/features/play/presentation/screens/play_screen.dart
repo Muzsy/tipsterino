@@ -57,6 +57,7 @@ class _Games extends ConsumerWidget {
       ),
     );
     final round = ref.watch(machineRoundProvider).valueOrNull;
+    final hasMachineGames = ref.watch(machineGamesEnabledProvider);
     final hasTeams = ref.watch(teamsEnabledProvider);
     final match = ref.watch(teamMatchProvider).valueOrNull;
     return RefreshIndicator(
@@ -86,7 +87,11 @@ class _Games extends ConsumerWidget {
               icon: Icons.smart_toy_outlined,
               title: loc.machine_title,
               subtitle:
-                  round != null && (round.hasTipped || round.isOpenAt(now))
+                  round != null && round.isActiveAt(now) && !round.isFinished
+                  ? loc.machineStatus(round, now)
+                  : hasMachineGames
+                  ? loc.play_machine_any_time
+                  : round != null && round.isActiveAt(now)
                   ? loc.machineStatus(round, now)
                   : loc.play_machine_hint,
               route: 'machine',

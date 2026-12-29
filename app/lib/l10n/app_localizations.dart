@@ -5513,6 +5513,60 @@ abstract class AppLocalizations {
   /// **'Against the machine: {won} won, {draw} drawn, {lost} lost'**
   String machine_record(int won, int draw, int lost);
 
+  /// No description provided for @play_machine_any_time.
+  ///
+  /// In en, this message translates to:
+  /// **'Any time, on matches you pick, without TippCoins.'**
+  String get play_machine_any_time;
+
+  /// No description provided for @machine_games_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own matches against the machine'**
+  String get machine_games_title;
+
+  /// No description provided for @machine_games_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the matches yourself and play the machine whenever you like!'**
+  String get machine_games_hint;
+
+  /// No description provided for @machine_choose.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick {min}–{max} matches and tip on them. The machine tips on the same ones.'**
+  String machine_choose(int min, int max);
+
+  /// No description provided for @machine_choose_any.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick matches and tip on them. The machine tips on the same ones.'**
+  String get machine_choose_any;
+
+  /// No description provided for @machine_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the game'**
+  String get machine_start;
+
+  /// No description provided for @machine_game_rules_xp.
+  ///
+  /// In en, this message translates to:
+  /// **'One win a day is worth {xp} XP.'**
+  String machine_game_rules_xp(int xp);
+
+  /// No description provided for @machine_game_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'This game is no longer available.'**
+  String get machine_game_not_found;
+
+  /// No description provided for @machine_error_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can start at most {limit} games a day against the machine.'**
+  String machine_error_limit(int limit);
+
   /// No description provided for @event_machine_body.
   ///
   /// In en, this message translates to:

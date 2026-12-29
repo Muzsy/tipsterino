@@ -3274,6 +3274,39 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get play_machine_any_time => 'Bármikor, az általad választott meccsekre, TippCoin nélkül.';
+
+  @override
+  String get machine_games_title => 'Saját meccseid a gép ellen';
+
+  @override
+  String get machine_games_hint => 'Válaszd ki te a meccseket, és játssz a gép ellen, amikor kedved van!';
+
+  @override
+  String machine_choose(int min, int max) {
+    return 'Válassz $min–$max meccset, és tippelj! A gép is ezekre tippel.';
+  }
+
+  @override
+  String get machine_choose_any => 'Válassz meccseket, és tippelj! A gép is ezekre tippel.';
+
+  @override
+  String get machine_start => 'Játék indítása';
+
+  @override
+  String machine_game_rules_xp(int xp) {
+    return 'Naponta egy győzelemért $xp XP jár.';
+  }
+
+  @override
+  String get machine_game_not_found => 'Ez a játék már nem érhető el.';
+
+  @override
+  String machine_error_limit(int limit) {
+    return 'Egy nap legfeljebb $limit játékot indíthatsz a gép ellen.';
+  }
+
+  @override
   String event_machine_body(String code, String xp) {
     String _temp0 = intl.Intl.selectLogic(
       code,
