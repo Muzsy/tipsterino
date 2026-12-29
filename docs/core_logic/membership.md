@@ -52,7 +52,7 @@ Webhook: `https://<API-cím>/functions/v1/billing`, eseményei: `checkout.sessio
 - az elállás visszaigazolása e-mailben
 - ha valaki a magyar utat választja, de külföldi számlázási címet ad meg, azt most semmi nem szűri ki
 - ÁSZF és adatkezelési tájékoztató
-- próba a Stripe tesztkörnyezetében: a kód még nem beszélt a Stripe-pal
+- próba külföldi vevőként (Managed Payments); a magyar utat 2026-12-29-én végigpróbáltuk a tesztkörnyezetben
 
 ## Ellenőrzés
 `supabase/sql_checks/membership_checks.sql`, `supabase/functions/billing/*_test.ts`, `app/test/widget/membership_test.dart`

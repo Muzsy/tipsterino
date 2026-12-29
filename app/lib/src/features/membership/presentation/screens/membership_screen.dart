@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
@@ -55,6 +56,12 @@ class _MembershipScreenState extends ConsumerState<MembershipScreen> {
     ..invalidate(myGiftsProvider)
     ..invalidate(clubMonthsProvider(ref.read(currentUserIdProvider) ?? ''));
 
+  /// The payment is over, so its address must not call it "being processed".
+  void _onEnded() {
+    _reload();
+    if (widget.hasPaid) context.go('/membership');
+  }
+
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
@@ -74,7 +81,7 @@ class _MembershipScreenState extends ConsumerState<MembershipScreen> {
               MembershipState(:final membership?) => MemberView(
                 membership,
                 isNew: widget.hasPaid,
-                onChanged: _reload,
+                onChanged: _onEnded,
               ),
               _ when widget.hasPaid => MessageView(
                 text: loc.membership_processing,
