@@ -7020,6 +7020,444 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'VAR, TippCoin returned'**
   String get wallet_type_rescue;
+
+  /// No description provided for @cups_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends\' cups'**
+  String get cups_title;
+
+  /// No description provided for @cups_one.
+  ///
+  /// In en, this message translates to:
+  /// **'Cup'**
+  String get cups_one;
+
+  /// No description provided for @cups_new.
+  ///
+  /// In en, this message translates to:
+  /// **'New cup'**
+  String get cups_new;
+
+  /// No description provided for @cups_new_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'The same games every week or every day, no stakes'**
+  String get cups_new_hint;
+
+  /// No description provided for @cups_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The cup could not be loaded.'**
+  String get cups_load_error;
+
+  /// No description provided for @cups_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'This cup is not available any more.'**
+  String get cups_not_found;
+
+  /// No description provided for @cups_intro_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own cup for your friends'**
+  String get cups_intro_title;
+
+  /// No description provided for @cups_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'You all tip on the same games every week or every day, without stakes. The winner\'s name goes on the trophy.'**
+  String get cups_intro;
+
+  /// No description provided for @cups_name.
+  ///
+  /// In en, this message translates to:
+  /// **'What should the cup be called?'**
+  String get cups_name;
+
+  /// No description provided for @cups_pick_trophy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a trophy!'**
+  String get cups_pick_trophy;
+
+  /// No description provided for @cups_trophy.
+  ///
+  /// In en, this message translates to:
+  /// **'{shape, select, classic{Classic gold cup} ball{Cup with a football} stars{Cup with stars} mug{Mug} other{Cup}}'**
+  String cups_trophy(String shape);
+
+  /// No description provided for @cups_pick_rhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'How often do you tip?'**
+  String get cups_pick_rhythm;
+
+  /// No description provided for @cups_rhythm_week.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get cups_rhythm_week;
+
+  /// No description provided for @cups_rhythm_day.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get cups_rhythm_day;
+
+  /// No description provided for @cups_rhythm_week_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'{matches, plural, =1{One shared game each weekend.} other{{matches} shared games each weekend.}}'**
+  String cups_rhythm_week_hint(int matches);
+
+  /// No description provided for @cups_rhythm_day_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'{matches, plural, =1{One shared game a day. A day without enough games is skipped, and the cup lasts longer.} other{{matches} shared games a day. A day without enough games is skipped, and the cup lasts longer.}}'**
+  String cups_rhythm_day_hint(int matches);
+
+  /// No description provided for @cups_pick_length.
+  ///
+  /// In en, this message translates to:
+  /// **'How long should it last?'**
+  String get cups_pick_length;
+
+  /// No description provided for @cups_length_weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 week} other{{count} weeks}}'**
+  String cups_length_weeks(int count);
+
+  /// No description provided for @cups_length_days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String cups_length_days(int count);
+
+  /// No description provided for @cups_pick_friends.
+  ///
+  /// In en, this message translates to:
+  /// **'Who do you invite?'**
+  String get cups_pick_friends;
+
+  /// No description provided for @cups_invite_later.
+  ///
+  /// In en, this message translates to:
+  /// **'You can invite players later too, and those without an account by a link.'**
+  String get cups_invite_later;
+
+  /// No description provided for @cups_create.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the cup'**
+  String get cups_create;
+
+  /// No description provided for @cups_round_week.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {number}'**
+  String cups_round_week(int number);
+
+  /// No description provided for @cups_round_day.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {number}'**
+  String cups_round_day(int number);
+
+  /// No description provided for @cups_plan_week.
+  ///
+  /// In en, this message translates to:
+  /// **'{matches, plural, =1{For {length} weeks you all tip on the same game every week. No stakes, the most points win.} other{For {length} weeks you all tip on the same {matches} games every week. No stakes, the most points win.}}'**
+  String cups_plan_week(int length, int matches);
+
+  /// No description provided for @cups_plan_day.
+  ///
+  /// In en, this message translates to:
+  /// **'{matches, plural, =1{For {length} days you all tip on the same game every day. No stakes, the most points win.} other{For {length} days you all tip on the same {matches} games every day. No stakes, the most points win.}}'**
+  String cups_plan_day(int length, int matches);
+
+  /// No description provided for @cups_status_missing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more player is needed to start.} other{{count} more players are needed to start.}}'**
+  String cups_status_missing(int count);
+
+  /// No description provided for @cups_status_ready_week.
+  ///
+  /// In en, this message translates to:
+  /// **'You are enough! The first round opens on Tuesday or later, once the weekend\'s games are known.'**
+  String get cups_status_ready_week;
+
+  /// No description provided for @cups_status_ready_day.
+  ///
+  /// In en, this message translates to:
+  /// **'You are enough! You can start tomorrow if there are enough games.'**
+  String get cups_status_ready_day;
+
+  /// No description provided for @cups_status_open.
+  ///
+  /// In en, this message translates to:
+  /// **'{round}: you have not tipped yet. Deadline: {time}'**
+  String cups_status_open(String round, String time);
+
+  /// No description provided for @cups_status_running.
+  ///
+  /// In en, this message translates to:
+  /// **'{round}: the games are on'**
+  String cups_status_running(String round);
+
+  /// No description provided for @cups_status_next.
+  ///
+  /// In en, this message translates to:
+  /// **'The next round opens soon.'**
+  String get cups_status_next;
+
+  /// No description provided for @cups_status_won.
+  ///
+  /// In en, this message translates to:
+  /// **'You won!'**
+  String get cups_status_won;
+
+  /// No description provided for @cups_status_winner.
+  ///
+  /// In en, this message translates to:
+  /// **'Winner: {names}'**
+  String cups_status_winner(String names);
+
+  /// No description provided for @cups_status_no_winner.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody won this cup.'**
+  String get cups_status_no_winner;
+
+  /// No description provided for @cups_points.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} points'**
+  String cups_points(String points);
+
+  /// No description provided for @cups_invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invited you to their cup'**
+  String cups_invitation(String name);
+
+  /// No description provided for @cups_join.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m in'**
+  String get cups_join;
+
+  /// No description provided for @cups_joined.
+  ///
+  /// In en, this message translates to:
+  /// **'You are in the cup!'**
+  String get cups_joined;
+
+  /// No description provided for @cups_free.
+  ///
+  /// In en, this message translates to:
+  /// **'It is free for you, and needs no TippCoins.'**
+  String get cups_free;
+
+  /// No description provided for @cups_edition.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, edition {edition}'**
+  String cups_edition(String name, int edition);
+
+  /// No description provided for @cups_edition_number.
+  ///
+  /// In en, this message translates to:
+  /// **'Edition {edition}'**
+  String cups_edition_number(int edition);
+
+  /// No description provided for @cups_table.
+  ///
+  /// In en, this message translates to:
+  /// **'Standings'**
+  String get cups_table;
+
+  /// No description provided for @cups_players.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 player} other{{count} players}}'**
+  String cups_players(int count);
+
+  /// No description provided for @cups_my_rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rounds'**
+  String get cups_my_rounds;
+
+  /// No description provided for @cups_dropped.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weakest, so it does not count'**
+  String get cups_dropped;
+
+  /// No description provided for @cups_missed.
+  ///
+  /// In en, this message translates to:
+  /// **'You did not tip'**
+  String get cups_missed;
+
+  /// No description provided for @cups_history.
+  ///
+  /// In en, this message translates to:
+  /// **'Names on the trophy'**
+  String get cups_history;
+
+  /// No description provided for @cups_rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Every hit is worth the odds of the tip. With equal points more hits decide, and if those are equal too, you win together. The cup gives no XP and no TippCoins.'**
+  String get cups_rules;
+
+  /// No description provided for @cups_rules_week.
+  ///
+  /// In en, this message translates to:
+  /// **'From the second week on your weakest week does not count.'**
+  String get cups_rules_week;
+
+  /// No description provided for @cups_rules_day.
+  ///
+  /// In en, this message translates to:
+  /// **'Of every seven days your weakest one does not count, from the second day on.'**
+  String get cups_rules_day;
+
+  /// No description provided for @cups_tippers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nobody has tipped yet.} =1{1 player has tipped so far.} other{{count} players have tipped so far.}}'**
+  String cups_tippers(int count);
+
+  /// No description provided for @cups_invite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a player'**
+  String get cups_invite;
+
+  /// No description provided for @cups_invite_player.
+  ///
+  /// In en, this message translates to:
+  /// **'Player'**
+  String get cups_invite_player;
+
+  /// No description provided for @cups_places.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} places are taken.'**
+  String cups_places(int count, int max);
+
+  /// No description provided for @cups_no_friends.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no friends here yet. Send them the link!'**
+  String get cups_no_friends;
+
+  /// No description provided for @cups_link_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Send them this link. After signing up they will be in your cup.'**
+  String get cups_link_intro;
+
+  /// No description provided for @cups_invite_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Join my cup in Tipsterino: {cup}! It is free, and we do not play for real money. {link}'**
+  String cups_invite_message(String cup, String link);
+
+  /// No description provided for @cups_share_button.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get cups_share_button;
+
+  /// No description provided for @cups_share.
+  ///
+  /// In en, this message translates to:
+  /// **'The cup is over! {cup}, winner: {names}, {points} points. #Tipsterino'**
+  String cups_share(String cup, String names, String points);
+
+  /// No description provided for @cups_repeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the next edition'**
+  String get cups_repeat;
+
+  /// No description provided for @cups_call_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Call off the cup'**
+  String get cups_call_off;
+
+  /// No description provided for @cups_call_off_question.
+  ///
+  /// In en, this message translates to:
+  /// **'Call off the cup? The other players will be told.'**
+  String get cups_call_off_question;
+
+  /// No description provided for @cups_leave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the cup'**
+  String get cups_leave;
+
+  /// No description provided for @cups_leave_question.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the cup? Your points will be lost, and you cannot come back.'**
+  String get cups_leave_question;
+
+  /// No description provided for @cups_wins.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 cup won} other{{count} cups won}}'**
+  String cups_wins(int count);
+
+  /// No description provided for @cups_error_too_many.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot organise more cups at the same time. Finish one first!'**
+  String get cups_error_too_many;
+
+  /// No description provided for @cups_error_full.
+  ///
+  /// In en, this message translates to:
+  /// **'This cup is full.'**
+  String get cups_error_full;
+
+  /// No description provided for @cups_error_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'This cup has already started, nobody can join any more.'**
+  String get cups_error_closed;
+
+  /// No description provided for @cups_error_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This player cannot be invited now.'**
+  String get cups_error_unavailable;
+
+  /// No description provided for @cups_landing_heading.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invites you to a cup: {cup}'**
+  String cups_landing_heading(String name, String cup);
+
+  /// No description provided for @cups_landing_guest.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be in the cup right after signing up.'**
+  String get cups_landing_guest;
+
+  /// No description provided for @event_cup_body.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, invited{You are invited to this cup. Are you in?} started{The cup has started. Send your tips!} won{You won the cup! Your name is on it.} over{The cup is over. Your place: {place}.} called_off{This cup was called off.} other{Cup news}}'**
+  String event_cup_body(String code, String place);
 }
 
 class _AppLocalizationsDelegate

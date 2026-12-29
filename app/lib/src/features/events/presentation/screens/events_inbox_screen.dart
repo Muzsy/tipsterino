@@ -543,6 +543,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
         'challenge',
         {'challengeId': challengeId},
       ),
+      UserEvent(:final cupId?) => ('cup', {'cupId': cupId}),
       UserEvent(isTeam: true) => ('team', const <String, String>{}),
       UserEvent(machineGameId: final gameId?) => (
         'machineGame',
@@ -586,6 +587,9 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
       return loc.event_challenge_title;
     }
     if (event.isMachine) return loc.machine_title;
+    if (event.type == 'cup') {
+      return event.payload?['cup_name']?.toString() ?? loc.cups_one;
+    }
     if (event.isTeam) {
       return event.payload?['team_name']?.toString() ?? loc.teams_title;
     }
@@ -634,6 +638,9 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
         return loc.challenges_status_won;
       }
       return loc.event_machine_body(event.code ?? '', '${event.amount ?? 0}');
+    }
+    if (event.type == 'cup') {
+      return loc.event_cup_body(event.code ?? '', '${event.amount ?? 0}');
     }
     if (event.isTeam) {
       return loc.event_team_body(event.code ?? '', '${event.amount ?? 0}');

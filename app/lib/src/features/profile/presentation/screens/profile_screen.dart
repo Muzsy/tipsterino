@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/friends_button.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/medals_card.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
@@ -83,6 +84,7 @@ class ProfileScreen extends ConsumerWidget {
             if (ref.watch(shopEnabledProvider)) const _ShopTile(),
             if (profile != null) StatsCard(profile: profile),
             const MedalsCard(),
+            const CupWinsCard(),
             const BadgesCard(),
             if (!hasHub)
               Card(

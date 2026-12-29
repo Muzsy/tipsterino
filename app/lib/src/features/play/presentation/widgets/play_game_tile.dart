@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 import 'package:tipsterino/src/features/challenges/presentation/challenge_labels.dart';
+import 'package:tipsterino/src/features/cups/presentation/cup_labels.dart';
+import 'package:tipsterino/src/features/cups/presentation/widgets/trophy_picture.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/machine/presentation/machine_labels.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
@@ -54,6 +56,13 @@ class PlayGameTile extends ConsumerWidget {
         match.isOpenAt(now) ? null : loc.teamScore(match),
         false,
       ),
+      CupGame(:final cup) => (
+        TrophyPicture(cup.trophy, height: 40),
+        cup.name,
+        loc.cupStatus(cup, now),
+        null,
+        false,
+      ),
     };
     final deadline = loc.challenges_deadline(loc.dateTime(game.closesAt));
     void open() => _open(context, isWaiting: isWaiting);
@@ -97,6 +106,12 @@ class PlayGameTile extends ConsumerWidget {
         context.pushNamed('machineGame', pathParameters: {'gameId': round.id});
       case TeamGame():
         context.pushNamed(isWaiting ? 'teamTips' : 'team');
+      case CupGame(:final cup):
+        final round = cup.waitingRoundAt(now);
+        context.pushNamed(
+          round == null ? 'cup' : 'cupRound',
+          pathParameters: {'cupId': cup.id, 'roundId': ?round?.id},
+        );
     }
   }
 }

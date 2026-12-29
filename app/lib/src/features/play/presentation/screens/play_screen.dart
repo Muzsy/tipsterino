@@ -9,6 +9,7 @@ import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
+import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/machine/presentation/machine_labels.dart';
 import 'package:tipsterino/src/features/machine/presentation/state/machine_providers.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
@@ -114,6 +115,13 @@ class _Games extends ConsumerWidget {
                   ? loc.play_team_hint
                   : loc.teamStatus(match, now),
               route: 'team',
+            ),
+          if (ref.watch(cupsEnabledProvider))
+            _Game(
+              icon: Icons.emoji_events_outlined,
+              title: loc.cups_title,
+              subtitle: loc.cups_new_hint,
+              route: 'cups',
             ),
           _Game(
             icon: Icons.emoji_events,

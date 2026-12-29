@@ -129,6 +129,7 @@ flutter:
   assets:
     - assets/brand/
     - assets/reactions/
+    - assets/trophies/
     - assets/looks/stickers/
     - assets/looks/stickers/avatars/
     - assets/looks/stands/

@@ -6,6 +6,8 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
+import 'package:tipsterino/src/features/cups/cups.dart';
+import 'package:tipsterino/src/features/cups/presentation/screens/cups_screen.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/weekly_leaderboard_block.dart';
@@ -57,6 +59,7 @@ class _Games extends ConsumerWidget {
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
     final invitations =
         ref.watch(teamInvitationsProvider).valueOrNull ?? const [];
+    final cupInvitations = ref.watch(cupInvitationsProvider);
     final waiting = games.waitingAt(now);
     final running = games.runningAt(now);
     final fresh = games.freshAt(now);
@@ -74,8 +77,11 @@ class _Games extends ConsumerWidget {
               }
             },
           ),
-        if (waiting.isNotEmpty || invitations.isNotEmpty) ...[
+        if (waiting.isNotEmpty ||
+            invitations.isNotEmpty ||
+            cupInvitations.isNotEmpty) ...[
           SectionTitle(loc.play_waiting),
+          for (final cup in cupInvitations) CupTile(cup: cup, now: now),
           for (final invitation in invitations)
             Card(
               clipBehavior: Clip.antiAlias,
@@ -151,6 +157,13 @@ class _NewGame extends ConsumerWidget {
             ],
           ),
         ),
+        if (ref.watch(cupsEnabledProvider))
+          _NewGameCard(
+            icon: Icons.emoji_events_outlined,
+            title: loc.cups_new,
+            hint: loc.cups_new_hint,
+            route: 'newCup',
+          ),
       ],
     );
   }
@@ -269,6 +282,13 @@ class _TeamAndResults extends ConsumerWidget {
                     ),
                     label: Text(loc.play_chat),
                   ),
+          ),
+        if (ref.watch(cupsEnabledProvider))
+          _Row(
+            icon: Icons.emoji_events_outlined,
+            title: loc.cups_title,
+            subtitle: loc.cups_new_hint,
+            route: 'cups',
           ),
         _Row(
           icon: Icons.emoji_events,
