@@ -133,6 +133,10 @@ class AuthNotifier extends StateNotifier<AuthViewState> {
   }
 
   void _handleAuthenticated(Session session) {
+    // Before anything subscribes for this user. The Supabase client itself
+    // forgets it after a password reset link, and then no change arrives.
+    final realtime = _ref.read(supabaseConfigProvider).client?.realtime;
+    if (realtime != null) unawaited(realtime.setAuth(session.accessToken));
     _updateState(
       AuthViewState(status: AuthStatus.authenticated, session: session),
     );
