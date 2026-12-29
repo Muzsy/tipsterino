@@ -62,8 +62,7 @@ import 'app_localizations_hu.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,18 +82,17 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('hu'),
+    Locale('hu')
   ];
 
   /// No description provided for @appTitle.
@@ -6648,12 +6645,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Counted this week: challenges {challenges}/{maxChallenges}, games against the machine {machine}/{maxMachine}'**
-  String shop_week(
-    int challenges,
-    int maxChallenges,
-    int machine,
-    int maxMachine,
-  );
+  String shop_week(int challenges, int maxChallenges, int machine, int maxMachine);
 
   /// No description provided for @shop_no_money.
   ///
@@ -7032,10 +7024,165 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'VAR, TippCoin returned'**
   String get wallet_type_rescue;
+
+  /// No description provided for @guide_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide'**
+  String get guide_title;
+
+  /// No description provided for @guide_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows you around the app in a few short steps'**
+  String get guide_hint;
+
+  /// No description provided for @guide_welcome_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, {name}!'**
+  String guide_welcome_name(String name);
+
+  /// No description provided for @guide_welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi!'**
+  String get guide_welcome;
+
+  /// No description provided for @guide_welcome_text.
+  ///
+  /// In en, this message translates to:
+  /// **'In Tipsterino you tip on matches against your friends and the machine, without real money. Shall we look around? It takes half a minute.'**
+  String get guide_welcome_text;
+
+  /// No description provided for @guide_begin.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s start!'**
+  String get guide_begin;
+
+  /// No description provided for @guide_skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get guide_skip;
+
+  /// No description provided for @guide_next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get guide_next;
+
+  /// No description provided for @guide_play.
+  ///
+  /// In en, this message translates to:
+  /// **'Here you play with others'**
+  String get guide_play;
+
+  /// No description provided for @guide_play_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge a friend, or play against the machine! Neither needs any TippCoin.'**
+  String get guide_play_text;
+
+  /// No description provided for @guide_friends.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your friends too!'**
+  String get guide_friends;
+
+  /// No description provided for @guide_friends_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Here you can search for them by name, or send them an invite link.'**
+  String get guide_friends_text;
+
+  /// No description provided for @guide_team.
+  ///
+  /// In en, this message translates to:
+  /// **'Easier in a team'**
+  String get guide_team;
+
+  /// No description provided for @guide_team_together.
+  ///
+  /// In en, this message translates to:
+  /// **'If you have a bad week, the others can still turn the weekly team match around.'**
+  String get guide_team_together;
+
+  /// No description provided for @guide_team_week_off.
+  ///
+  /// In en, this message translates to:
+  /// **'If you miss a week, the others still play for the team.'**
+  String get guide_team_week_off;
+
+  /// No description provided for @guide_team_chat.
+  ///
+  /// In en, this message translates to:
+  /// **'You can talk about the tips in the team chat.'**
+  String get guide_team_chat;
+
+  /// No description provided for @guide_team_xp.
+  ///
+  /// In en, this message translates to:
+  /// **'If you win, everybody who tipped gets XP.'**
+  String get guide_team_xp;
+
+  /// No description provided for @guide_ticket.
+  ///
+  /// In en, this message translates to:
+  /// **'You can build tickets too'**
+  String get guide_ticket;
+
+  /// No description provided for @guide_ticket_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an odds, and it is on your slip. Tickets need TippCoin, and you can pick up a little more every day.'**
+  String get guide_ticket_text;
+
+  /// No description provided for @guide_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the game begin!'**
+  String get guide_start;
+
+  /// No description provided for @guide_start_machine.
+  ///
+  /// In en, this message translates to:
+  /// **'You can play against the machine right now.'**
+  String get guide_start_machine;
+
+  /// No description provided for @guide_start_steps.
+  ///
+  /// In en, this message translates to:
+  /// **'“First steps” shows what else is worth trying.'**
+  String get guide_start_steps;
+
+  /// No description provided for @guide_start_again.
+  ///
+  /// In en, this message translates to:
+  /// **'You can restart this guide from the settings at any time.'**
+  String get guide_start_again;
+
+  /// No description provided for @guide_play_machine.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the machine'**
+  String get guide_play_machine;
+
+  /// No description provided for @guide_look_around.
+  ///
+  /// In en, this message translates to:
+  /// **'Look around'**
+  String get guide_look_around;
+
+  /// No description provided for @guide_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {count}'**
+  String guide_progress(int step, int count);
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -7044,26 +7191,25 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
-    case 'hu':
-      return AppLocalizationsHu();
+    case 'en': return AppLocalizationsEn();
+    case 'hu': return AppLocalizationsHu();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }

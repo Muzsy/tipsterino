@@ -15,6 +15,8 @@ import '../shop_labels.dart';
 import '../state/shop_providers.dart';
 import '../widgets/high_five_icon.dart';
 import '../widgets/shop_item_sheet.dart';
+import '../widgets/shop_preview.dart';
+import '../widgets/ticket_rescue_picture.dart';
 
 /// The points of the user, how to get more, and what they can buy.
 class ShopScreen extends ConsumerWidget {
@@ -79,25 +81,153 @@ class ShopScreen extends ConsumerWidget {
       SectionTitle(loc.shopKind(kind)),
       Text(loc.shopKindHint(kind)),
       const SizedBox(height: 8),
-      for (final item in items)
-        Card(
-          clipBehavior: Clip.antiAlias,
-          child: ListTile(
-            title: Text(loc.shopProduct(item.product)),
-            subtitle: item.isOwned
-                ? Text(item.isUsed ? loc.shop_used : loc.shop_owned)
-                : null,
-            trailing: item.isOwned
-                ? const Icon(Icons.check)
-                : _Price(item.price),
-            onTap: () => showAppSheet<void>(
-              context,
-              title: loc.shopProduct(item.product),
-              builder: (_) => ShopItemSheet(item.product),
+      _Tiles(
+        columns: switch (kind) {
+          ShopItemKind.phrases => 1,
+          ShopItemKind.teamCrest => 3,
+          _ => 2,
+        },
+        children: [for (final item in items) _ItemTile(item)],
+      ),
+    ];
+  }
+}
+
+/// Rows of equally wide tiles. A last row with fewer of them is filled as well.
+/// With large text there is one in a row.
+class _Tiles extends StatelessWidget {
+  const _Tiles({required this.columns, required this.children});
+
+  final int columns;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final columns = MediaQuery.textScalerOf(context).scale(10) > 14
+        ? 1
+        : this.columns;
+    return Column(
+      spacing: 8,
+      children: [
+        for (var i = 0; i < children.length; i += columns)
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 8,
+              children: [
+                for (final child in children.skip(i).take(columns))
+                  Expanded(child: child),
+              ],
             ),
           ),
+      ],
+    );
+  }
+}
+
+/// An item with its picture. The picture says nothing to a screen reader that
+/// the name does not, except for the sentences.
+class _ItemTile extends StatelessWidget {
+  const _ItemTile(this.item);
+
+  final ShopItem item;
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => showAppSheet<void>(
+          context,
+          title: loc.shopProduct(item.product),
+          builder: (_) => ShopItemSheet(item.product),
         ),
-    ];
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            spacing: 8,
+            children: [
+              ExcludeSemantics(
+                excluding: item.product.kind != ShopItemKind.phrases,
+                child: ShopPreview(item.product),
+              ),
+              _TileFooter(
+                isNarrow: item.product.kind == ShopItemKind.teamCrest,
+                name: loc.shopProduct(item.product),
+                state: item.isOwned
+                    ? _Owned(isUsed: item.isUsed)
+                    : _Price(item.price),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The name and the price beside each other, or below each other in a narrow tile.
+class _TileFooter extends StatelessWidget {
+  const _TileFooter({
+    required this.name,
+    required this.state,
+    this.isNarrow = false,
+  });
+
+  final bool isNarrow;
+
+  final String name;
+  final Widget state;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Text(name, style: Theme.of(context).textTheme.titleSmall);
+    return isNarrow
+        ? Column(spacing: 4, children: [text, state])
+        : Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 4,
+            children: [text, state],
+          );
+  }
+}
+
+class _Owned extends StatelessWidget {
+  const _Owned({required this.isUsed});
+
+  final bool isUsed;
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    final color = AppSkin.of(context).palette.success;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 4,
+      children: [
+        ExcludeSemantics(
+          child: Icon(
+            isUsed ? Icons.check_circle : Icons.check,
+            size: 18,
+            color: color,
+          ),
+        ),
+        Flexible(
+          child: Text(
+            isUsed ? loc.shop_used : loc.shop_owned,
+            style: Theme.of(
+              context,
+            ).textTheme.labelMedium?.copyWith(color: color),
+          ),
+        ),
+      ],
+    );
   }
 }
 
@@ -127,9 +257,17 @@ class _Rescue extends ConsumerWidget {
         Text(loc.rescue_hint(minTips, loc.coins(maxPayout), perMonth)),
         const SizedBox(height: 8),
         Card(
-          child: ListTile(
-            title: Text(loc.rescue_item),
-            trailing: _Price(price),
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 8,
+              children: [
+                const TicketRescuePicture(),
+                _TileFooter(name: loc.rescue_item, state: _Price(price)),
+              ],
+            ),
           ),
         ),
       ],
@@ -143,14 +281,36 @@ class _Price extends StatelessWidget {
   final int price;
 
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
-    spacing: 4,
-    children: [
-      Text('$price', style: Theme.of(context).textTheme.titleMedium),
-      const HighFiveIcon(size: 20),
-    ],
-  );
+  Widget build(BuildContext context) {
+    final skin = AppSkin.of(context);
+    final color = skin.palette.onAccent;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: skin.palette.accent,
+        borderRadius: skin.controlRadius,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 4,
+          children: [
+            Text(
+              '$price',
+              semanticsLabel: AppLocalizations.of(context)!.shop_points(price),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(color: color),
+            ),
+            IconTheme.merge(
+              data: IconThemeData(color: color),
+              child: const HighFiveIcon(size: 18),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _Header extends StatelessWidget {

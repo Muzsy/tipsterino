@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
+import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/play/play.dart';
 
@@ -18,13 +19,16 @@ class FriendsButton extends ConsumerWidget {
         !ref.watch(playHubEnabledProvider)) {
       return const SizedBox.shrink();
     }
-    return IconButton(
-      icon: NewsBadge(
-        count: ref.watch(newsProvider).friends,
-        child: const Icon(Icons.group_outlined),
+    return GuideTarget(
+      spot: GuideSpot.friends,
+      child: IconButton(
+        icon: NewsBadge(
+          count: ref.watch(newsProvider).friends,
+          child: const Icon(Icons.group_outlined),
+        ),
+        tooltip: AppLocalizations.of(context)!.friends_title,
+        onPressed: () => context.pushNamed('friends'),
       ),
-      tooltip: AppLocalizations.of(context)!.friends_title,
-      onPressed: () => context.pushNamed('friends'),
     );
   }
 }
