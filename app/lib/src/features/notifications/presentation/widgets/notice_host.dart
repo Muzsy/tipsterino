@@ -23,7 +23,8 @@ import '../state/push_provider.dart';
 
 /// Shows a short notice above any screen when a message, a friend request,
 /// an invitation into a team or news of a challenge or of the team arrives. What
-/// was already there at the start is only counted in the menu.
+/// was already there at the start is only counted in the menu. A conversation is
+/// announced once, until its messages are read.
 class NoticeHost extends ConsumerStatefulWidget {
   const NoticeHost({super.key, required this.router, required this.child});
 
@@ -107,7 +108,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
     _messages = counts;
     if (known == null) return;
     final sender = counts.keys
-        .where((id) => counts[id]! > (known[id] ?? 0))
+        .where((id) => counts[id]! > 0 && (known[id] ?? 0) == 0)
         .firstOrNull;
     if (sender == null) return;
 
@@ -148,7 +149,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
   void _onTeamMessages(int count) {
     final known = _teamMessages;
     _teamMessages = count;
-    if (known == null || count <= known) return;
+    if (known != 0 || count == 0) return;
     _show('/team/chat', AppLocalizations.of(context)!.notice_team_message);
   }
 

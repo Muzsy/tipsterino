@@ -27,7 +27,7 @@ Ezért a böngésző minden megnyitáskor jelzi, hogy él (`confirm_push_subscri
 4. Az `app/web/push-worker.js` megjeleníti, koppintásra pedig megnyitja a beszélgetést, a kihívást vagy a csapatot.
 
 - Az üzenet szövege soha nincs benne, mert a zárolt képernyőt más is láthatja.
-- Egy beszélgetésről vagy a csapatchatről egy értesítés megy, a következő csak olvasás után vagy egy óra múlva.
+- Egy beszélgetésről vagy a csapatchatről egy értesítés megy, a következő csak olvasás után vagy egy nap múlva. Az új a régi helyére kerül; mivel a `tag` ezt nem minden iPhone-on oldja meg ([WebKit](https://bugs.webkit.org/show_bug.cgi?id=258922)), a `push-worker.js` a régit előbb be is zárja.
 - Ami egy órán belül nem ment el, törlődik. A `retry-push` feladat percenként pótolja a kimaradtakat. A sikertelen küldést nem ismételjük.
 - Új nyelv: a `notification.ts` `TEXTS` táblájába is fel kell venni, addig angolul megy.
 - A mentett cím csak a négy gyártó kiszolgálója lehet, mert a szerver oda küld kérést.

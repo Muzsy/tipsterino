@@ -1,0 +1,21 @@
+steps:
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "canvases/notifications/one_notice_per_chat.md"
+      - "supabase/migrations/20261229100000_one_push_per_chat.sql"
+      - "supabase/sql_checks/push_checks.sql"
+      - "app/lib/src/features/notifications/presentation/widgets/notice_host.dart"
+      - "app/web/push-worker.js"
+      - "app/test/widget/notices_test.dart"
+      - "docs/core_logic/push.md"
+      - "docs/core_logic/notifications.md"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/notifications/one_notice_per_chat.md
+    outputs:
+      - "codex/codex_checklist/notifications/one_notice_per_chat.md"
+      - "codex/reports/notifications/one_notice_per_chat.md"
+      - "codex/reports/notifications/one_notice_per_chat.verify.log"
