@@ -57,12 +57,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get offlineNotice => 'A Supabase nincs konfigurálva';
 
   @override
-  String get offlineDescription =>
-      'Állítsd be a SUPABASE_URL és SUPABASE_ANON_KEY define-okat `--dart-define` segítségével az autentikációhoz.';
+  String get offlineDescription => 'Állítsd be a SUPABASE_URL és SUPABASE_ANON_KEY define-okat `--dart-define` segítségével az autentikációhoz.';
 
   @override
-  String get service_unavailable =>
-      'A szolgáltatás most nem érhető el. Próbáld újra később.';
+  String get service_unavailable => 'A szolgáltatás most nem érhető el. Próbáld újra később.';
 
   @override
   String get authGenericError => 'Nem sikerült belépni. Próbáld újra!';
@@ -71,16 +69,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_error_invalid_credentials => 'Hibás e-mail-cím vagy jelszó.';
 
   @override
-  String get auth_error_email_not_confirmed =>
-      'Előbb erősítsd meg az e-mail-címed a kapott levélben.';
+  String get auth_error_email_not_confirmed => 'Előbb erősítsd meg az e-mail-címed a kapott levélben.';
 
   @override
-  String get auth_error_try_later =>
-      'Túl sok próbálkozás. Próbáld újra később.';
+  String get auth_error_try_later => 'Túl sok próbálkozás. Próbáld újra később.';
 
   @override
-  String get auth_error_connection =>
-      'Nem sikerült kapcsolódni. Ellenőrizd az internetet, és próbáld újra.';
+  String get auth_error_connection => 'Nem sikerült kapcsolódni. Ellenőrizd az internetet, és próbáld újra.';
 
   @override
   String get auth_password_show => 'Jelszó megjelenítése';
@@ -95,8 +90,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_forgot_password_title => 'Új jelszó kérése';
 
   @override
-  String get auth_forgot_password_body =>
-      'Add meg az e-mail-címed, és küldünk egy linket az új jelszó beállításához.';
+  String get auth_forgot_password_body => 'Add meg az e-mail-címed, és küldünk egy linket az új jelszó beállításához.';
 
   @override
   String get auth_forgot_password_send => 'Link küldése';
@@ -107,12 +101,10 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get auth_forgot_password_sent =>
-      'Ha van fiók ezzel a címmel, elküldtük a linket.';
+  String get auth_forgot_password_sent => 'Ha van fiók ezzel a címmel, elküldtük a linket.';
 
   @override
-  String get auth_forgot_password_sent_app =>
-      'Ha van fiók ezzel a címmel, elküldtük a linket. Ugyanitt nyisd meg, ezen az eszközön, mert máshol nem működik.';
+  String get auth_forgot_password_sent_app => 'Ha van fiók ezzel a címmel, elküldtük a linket. Ugyanitt nyisd meg, ezen az eszközön, mert máshol nem működik.';
 
   @override
   String get auth_reset_password_title => 'Új jelszó';
@@ -127,20 +119,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_reset_password_save => 'Jelszó mentése';
 
   @override
-  String get auth_reset_password_saved =>
-      'Az új jelszavad él, be vagy jelentkezve.';
+  String get auth_reset_password_saved => 'Az új jelszavad él, be vagy jelentkezve.';
 
   @override
-  String get auth_reset_password_same =>
-      'Az új jelszó nem lehet azonos a régivel.';
+  String get auth_reset_password_same => 'Az új jelszó nem lehet azonos a régivel.';
 
   @override
-  String get auth_reset_password_weak =>
-      'Ez a jelszó túl gyenge. Válassz másikat.';
+  String get auth_reset_password_weak => 'Ez a jelszó túl gyenge. Válassz másikat.';
 
   @override
-  String get auth_reset_password_link_expired =>
-      'A link lejárt, vagy már felhasználták. Ha az appban kérted, azon az eszközön nyisd meg, amelyiken kérted.';
+  String get auth_reset_password_link_expired => 'A link lejárt, vagy már felhasználták. Ha az appban kérted, azon az eszközön nyisd meg, amelyiken kérted.';
 
   @override
   String get auth_reset_password_request_new => 'Új link kérése';
@@ -182,8 +170,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settings_private_profile => 'Privát profil';
 
   @override
-  String get settings_private_profile_info =>
-      'A statisztikádat csak a barátaid látják.';
+  String get settings_private_profile_info => 'A statisztikádat csak a barátaid látják.';
 
   @override
   String get settings_save_error => 'A mentés nem sikerült. Próbáld újra.';
@@ -204,20 +191,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get delete_account_title => 'Fiók törlése';
 
   @override
-  String get delete_account_intro =>
-      'A törlés végleges, nem vonható vissza. Ez történik:';
+  String get delete_account_intro => 'A törlés végleges, nem vonható vissza. Ez történik:';
 
   @override
-  String get delete_account_effect_data =>
-      'Törlődik a profilod, az egyenleged, a barátaid és az üzeneteid.';
+  String get delete_account_effect_data => 'Törlődik a profilod, az egyenleged, a barátaid és az üzeneteid.';
 
   @override
-  String get delete_account_effect_tickets =>
-      'A nyitott szelvényeid megszűnnek, a tét nem jár vissza.';
+  String get delete_account_effect_tickets => 'A nyitott szelvényeid megszűnnek, a tét nem jár vissza.';
 
   @override
-  String get delete_account_effect_nickname =>
-      'A felhasználóneved felszabadul, más is regisztrálhat vele.';
+  String get delete_account_effect_nickname => 'A felhasználóneved felszabadul, más is regisztrálhat vele.';
 
   @override
   String get delete_account_password => 'A törléshez add meg a jelszavad';
@@ -232,12 +215,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get delete_account_confirm => 'Végleges törlés';
 
   @override
-  String get delete_account_wrong_password =>
-      'Hibás jelszó, a fiók nem törlődött.';
+  String get delete_account_wrong_password => 'Hibás jelszó, a fiók nem törlődött.';
 
   @override
-  String get delete_account_failed =>
-      'A törlés nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.';
+  String get delete_account_failed => 'A törlés nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.';
 
   @override
   String get delete_account_done => 'A fiókod törlődött.';
@@ -279,8 +260,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_nickname_label => 'Felhasználónév';
 
   @override
-  String get auth_nickname_help =>
-      '3-20 karakter, kisbetű, szám, pont vagy aláhúzás.';
+  String get auth_nickname_help => '3-20 karakter, kisbetű, szám, pont vagy aláhúzás.';
 
   @override
   String get auth_nickname_too_short => 'Adj meg legalább 3 karaktert.';
@@ -295,8 +275,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_nickname_unavailable => 'A felhasználónév foglalt';
 
   @override
-  String get auth_nickname_error =>
-      'Nem sikerült ellenőrizni a felhasználónevet';
+  String get auth_nickname_error => 'Nem sikerült ellenőrizni a felhasználónevet';
 
   @override
   String get auth_avatar_label => 'Avatar';
@@ -314,8 +293,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_consent_terms_label => 'Elfogadom az ÁSZF-et';
 
   @override
-  String get auth_consent_privacy_label =>
-      'Elfogadom az Adatkezelési tájékoztatót';
+  String get auth_consent_privacy_label => 'Elfogadom az Adatkezelési tájékoztatót';
 
   @override
   String get auth_consent_adult_label => 'Elmúltam 18 éves';
@@ -347,8 +325,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_verify_pending_resend => 'Újraküldés';
 
   @override
-  String get auth_verify_pending_resend_sent =>
-      'Ha ez a cím még megerősítésre vár, elküldtük a levelet.';
+  String get auth_verify_pending_resend_sent => 'Ha ez a cím még megerősítésre vár, elküldtük a levelet.';
 
   @override
   String auth_verify_pending_resend_cooldown(Object seconds) {
@@ -359,8 +336,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_verify_request_title => 'Új megerősítő levél';
 
   @override
-  String get auth_verify_request_body =>
-      'Add meg az e-mail-címet, amellyel regisztráltál, és küldünk egy új linket.';
+  String get auth_verify_request_body => 'Add meg az e-mail-címet, amellyel regisztráltál, és küldünk egy új linket.';
 
   @override
   String get auth_callback_title => 'E-mail-cím megerősítése';
@@ -369,23 +345,19 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auth_callback_processing => 'Megerősítjük az e-mail-címedet…';
 
   @override
-  String get auth_callback_success =>
-      'Kész a fiókod, és ezen az eszközön már be is jelentkeztél. Ha máshol regisztráltál, ott az e-mail-címeddel és a jelszavaddal léphetsz be.';
+  String get auth_callback_success => 'Kész a fiókod, és ezen az eszközön már be is jelentkeztél. Ha máshol regisztráltál, ott az e-mail-címeddel és a jelszavaddal léphetsz be.';
 
   @override
-  String get auth_callback_sign_in_needed =>
-      'Kész a fiókod, az e-mail-címedet megerősítettük. Már be tudsz lépni.';
+  String get auth_callback_sign_in_needed => 'Kész a fiókod, az e-mail-címedet megerősítettük. Már be tudsz lépni.';
 
   @override
   String get auth_callback_continue => 'Folytatás';
 
   @override
-  String get auth_callback_expired =>
-      'Ez a link már nem használható: lejárt, vagy egyszer már megnyitották. Ha korábban megerősítetted a címedet, egyszerűen lépj be. Ha még nem, kérj új levelet.';
+  String get auth_callback_expired => 'Ez a link már nem használható: lejárt, vagy egyszer már megnyitották. Ha korábban megerősítetted a címedet, egyszerűen lépj be. Ha még nem, kérj új levelet.';
 
   @override
-  String get auth_callback_error_generic =>
-      'Ezzel a linkkel nem sikerült megerősíteni a címedet. Próbálj meg belépni, vagy kérj új levelet.';
+  String get auth_callback_error_generic => 'Ezzel a linkkel nem sikerült megerősíteni a címedet. Próbálj meg belépni, vagy kérj új levelet.';
 
   @override
   String get auth_callback_resend => 'Új levelet kérek';
@@ -406,8 +378,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get matches_retry => 'Újra';
 
   @override
-  String get matches_load_error =>
-      'Nem sikerült betölteni a meccseket. Ellenőrizd a kapcsolatot, és próbáld újra.';
+  String get matches_load_error => 'Nem sikerült betölteni a meccseket. Ellenőrizd a kapcsolatot, és próbáld újra.';
 
   @override
   String get matches_empty => 'A következő 7 napban nincs meccs.';
@@ -456,35 +427,38 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String league_country(String code) {
-    String _temp0 = intl.Intl.selectLogic(code, {
-      'HU': 'Magyarország',
-      'EU': 'Európa',
-      'GB_ENG': 'Anglia',
-      'GB_SCT': 'Skócia',
-      'ES': 'Spanyolország',
-      'IT': 'Olaszország',
-      'DE': 'Németország',
-      'FR': 'Franciaország',
-      'NL': 'Hollandia',
-      'PT': 'Portugália',
-      'TR': 'Törökország',
-      'BE': 'Belgium',
-      'AU': 'Ausztrália',
-      'NO': 'Norvégia',
-      'SE': 'Svédország',
-      'BR': 'Brazília',
-      'US': 'USA',
-      'AT': 'Ausztria',
-      'CH': 'Svájc',
-      'DK': 'Dánia',
-      'GR': 'Görögország',
-      'RO': 'Románia',
-      'HR': 'Horvátország',
-      'SA': 'Szaúd-Arábia',
-      'MX': 'Mexikó',
-      'AR': 'Argentína',
-      'other': '',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'HU': 'Magyarország',
+        'EU': 'Európa',
+        'GB_ENG': 'Anglia',
+        'GB_SCT': 'Skócia',
+        'ES': 'Spanyolország',
+        'IT': 'Olaszország',
+        'DE': 'Németország',
+        'FR': 'Franciaország',
+        'NL': 'Hollandia',
+        'PT': 'Portugália',
+        'TR': 'Törökország',
+        'BE': 'Belgium',
+        'AU': 'Ausztrália',
+        'NO': 'Norvégia',
+        'SE': 'Svédország',
+        'BR': 'Brazília',
+        'US': 'USA',
+        'AT': 'Ausztria',
+        'CH': 'Svájc',
+        'DK': 'Dánia',
+        'GR': 'Görögország',
+        'RO': 'Románia',
+        'HR': 'Horvátország',
+        'SA': 'Szaúd-Arábia',
+        'MX': 'Mexikó',
+        'AR': 'Argentína',
+        'other': '',
+      },
+    );
     return '$_temp0';
   }
 
@@ -492,16 +466,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get admin_tab_leagues => 'Bajnokságok';
 
   @override
-  String get admin_league_on_info =>
-      'A meccsei fél órán belül megjelennek. Ha a forrásban nincs hozzájuk odds, nem lehet rájuk fogadni, ezért később nézd meg itt.';
+  String get admin_league_on_info => 'A meccsei fél órán belül megjelennek. Ha a forrásban nincs hozzájuk odds, nem lehet rájuk fogadni, ezért később nézd meg itt.';
 
   @override
-  String get admin_league_off_info =>
-      'A meccsei eltűnnek a listából. A már leadott szelvények eredményét ezután is lekérjük.';
+  String get admin_league_off_info => 'A meccsei eltűnnek a listából. A már leadott szelvények eredményét ezután is lekérjük.';
 
   @override
-  String get admin_league_reserve_info =>
-      'Csak akkor kerülnek ki a meccsei, ha a következő 3 nap valamelyikén kevés a meccs. A küszöböt a Beállítások fülön a fill_days_below adja meg. Ami egyszer kikerült, a kezdésig marad.';
+  String get admin_league_reserve_info => 'Csak akkor kerülnek ki a meccsei, ha a következő 3 nap valamelyikén kevés a meccs. A küszöböt a Beállítások fülön a fill_days_below adja meg. Ami egyszer kikerült, a kezdésig marad.';
 
   @override
   String get admin_league_on => 'Bekapcsolva';
@@ -535,8 +506,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get matches_betting_closed => 'Fogadás lezárva';
 
   @override
-  String get matches_market_note =>
-      'Az eredmény a rendes játékidőre szól, hosszabbítás és tizenegyesek nélkül.';
+  String get matches_market_note => 'Az eredmény a rendes játékidőre szól, hosszabbítás és tizenegyesek nélkül.';
 
   @override
   String bet_slip_summary(int count, String odds) {
@@ -559,8 +529,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get bet_slip_title => 'Szelvény';
 
   @override
-  String get bet_slip_empty =>
-      'Még üres a szelvényed. Válassz egy meccset, és tippelj!';
+  String get bet_slip_empty => 'Még üres a szelvényed. Válassz egy meccset, és tippelj!';
 
   @override
   String get bet_slip_to_matches => 'Meccsek megnyitása';
@@ -574,8 +543,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get bet_slip_locked =>
-      'Még nem tudjuk, sikerült-e leadni az előző szelvényedet. Nyisd meg, és ellenőrizd!';
+  String get bet_slip_locked => 'Még nem tudjuk, sikerült-e leadni az előző szelvényedet. Nyisd meg, és ellenőrizd!';
 
   @override
   String get bet_slip_tip_closed => 'A fogadás lezárult erre a meccsre.';
@@ -589,12 +557,10 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get bet_slip_closed_notice =>
-      'A leadáshoz előbb töröld a lezárt meccset!';
+  String get bet_slip_closed_notice => 'A leadáshoz előbb töröld a lezárt meccset!';
 
   @override
-  String get bet_slip_stale_notice =>
-      'Az egyik odds frissítésre vár. Próbáld újra később.';
+  String get bet_slip_stale_notice => 'Az egyik odds frissítésre vár. Próbáld újra később.';
 
   @override
   String get bet_slip_stake => 'Tét';
@@ -610,8 +576,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get bet_slip_odds_too_low =>
-      'Ezen az oddson a legnagyobb téttel sem nyernél. Válassz mellé még egy meccset!';
+  String get bet_slip_odds_too_low => 'Ezen az oddson a legnagyobb téttel sem nyernél. Válassz mellé még egy meccset!';
 
   @override
   String get bet_slip_stake_max => 'Max';
@@ -631,22 +596,19 @@ class AppLocalizationsHu extends AppLocalizations {
   String get bet_slip_challenge => 'Kihívok vele egy barátot';
 
   @override
-  String get bet_slip_login_notice =>
-      'A leadáshoz jelentkezz be. A tippjeid megmaradnak.';
+  String get bet_slip_login_notice => 'A leadáshoz jelentkezz be. A tippjeid megmaradnak.';
 
   @override
   String get bet_slip_checking => 'Ellenőrizzük a szelvényt…';
 
   @override
-  String get bet_slip_unconfirmed =>
-      'Megszakadt a kapcsolat, és nem tudjuk, sikerült-e leadni a szelvényt. Ellenőrizd nyugodtan, nem adjuk le kétszer.';
+  String get bet_slip_unconfirmed => 'Megszakadt a kapcsolat, és nem tudjuk, sikerült-e leadni a szelvényt. Ellenőrizd nyugodtan, nem adjuk le kétszer.';
 
   @override
   String get bet_slip_check_again => 'Ellenőrzöm újra';
 
   @override
-  String get bet_slip_failed =>
-      'A szelvény leadása nem sikerült. Próbáld újra.';
+  String get bet_slip_failed => 'A szelvény leadása nem sikerült. Próbáld újra.';
 
   @override
   String get odds_change_title => 'Megváltozott az odds';
@@ -684,19 +646,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get tickets_empty_settled => 'Még nincs lezárt szelvényed.';
 
   @override
-  String get tickets_load_error =>
-      'A szelvények betöltése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.';
+  String get tickets_load_error => 'A szelvények betöltése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.';
 
   @override
-  String get tickets_guest_notice =>
-      'Jelentkezz be, hogy lásd a szelvényeidet.';
+  String get tickets_guest_notice => 'Jelentkezz be, hogy lásd a szelvényeidet.';
 
   @override
   String get ticket_title => 'Szelvény részletei';
 
   @override
-  String get ticket_load_error =>
-      'A szelvény betöltése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.';
+  String get ticket_load_error => 'A szelvény betöltése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.';
 
   @override
   String get ticket_not_found => 'A szelvény nem található.';
@@ -785,15 +744,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get profile_stats => 'Statisztika';
 
   @override
-  String get profile_stats_empty =>
-      'Az első lezárt szelvényed után jelenik meg.';
+  String get profile_stats_empty => 'Az első lezárt szelvényed után jelenik meg.';
 
   @override
   String get profile_stats_empty_other => 'Még nincs lezárt szelvénye.';
 
   @override
-  String get profile_stats_private =>
-      'Ez a profil privát, a statisztikát csak a barátai látják.';
+  String get profile_stats_private => 'Ez a profil privát, a statisztikát csak a barátai látják.';
 
   @override
   String get profile_stat_settled => 'Lezárt szelvények';
@@ -829,8 +786,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get guestInfoTitle => 'Vendégként vagy itt';
 
   @override
-  String get guestInfoBody =>
-      'Kóstolj bele a Tipsterinóba, mielőtt bejelentkezel vagy regisztrálsz.';
+  String get guestInfoBody => 'Kóstolj bele a Tipsterinóba, mielőtt bejelentkezel vagy regisztrálsz.';
 
   @override
   String get guestInfoLoginCta => 'Bejelentkezés';
@@ -845,8 +801,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get homeGuestRegisterCta => 'Regisztráció';
 
   @override
-  String get home_guest_intro =>
-      'Tippelj valódi meccsekre TippCoinnal, valódi pénz nélkül. Regisztrálj, és bónuszt adunk a kezdéshez!';
+  String get home_guest_intro => 'Tippelj valódi meccsekre TippCoinnal, valódi pénz nélkül. Regisztrálj, és bónuszt adunk a kezdéshez!';
 
   @override
   String get home_imprint => 'Impresszum';
@@ -1016,62 +971,49 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settings_install_title => 'Így teheted ki';
 
   @override
-  String get settings_install_done =>
-      'Kész! Pár másodperc, és ott az ikon a kezdőképernyődön.';
+  String get settings_install_done => 'Kész! Pár másodperc, és ott az ikon a kezdőképernyődön.';
 
   @override
-  String get settings_install_in_app =>
-      'Ez az oldal most egy másik appon belül nyílt meg, innen nem tehető ki. Nyisd meg a böngésződben!';
+  String get settings_install_in_app => 'Ez az oldal most egy másik appon belül nyílt meg, innen nem tehető ki. Nyisd meg a böngésződben!';
 
   @override
-  String get settings_install_in_app_menu =>
-      'Koppints a menüre a képernyő szélén.';
+  String get settings_install_in_app_menu => 'Koppints a menüre a képernyő szélén.';
 
   @override
-  String get settings_install_in_app_open =>
-      'Válaszd a böngészőben való megnyitást. Ha nincs ilyen, másold ki a linket, és illeszd be a böngésződbe.';
+  String get settings_install_in_app_open => 'Válaszd a böngészőben való megnyitást. Ha nincs ilyen, másold ki a linket, és illeszd be a böngésződbe.';
 
   @override
   String get settings_install_android_menu => 'Nyisd meg a böngésző menüjét.';
 
   @override
-  String get settings_install_android_add =>
-      'Válaszd a „Hozzáadás a kezdőképernyőhöz” vagy a „Telepítés” pontot.';
+  String get settings_install_android_add => 'Válaszd a „Hozzáadás a kezdőképernyőhöz” vagy a „Telepítés” pontot.';
 
   @override
-  String get settings_install_page_menu =>
-      'Koppints erre a címsor bal szélén. Ha nem látod, előbb koppints a címre.';
+  String get settings_install_page_menu => 'Koppints erre a címsor bal szélén. Ha nem látod, előbb koppints a címre.';
 
   @override
-  String get settings_install_dots =>
-      'Koppints erre a címsor mellett. Ha a Megosztás gombot látod, kezdd azzal.';
+  String get settings_install_dots => 'Koppints erre a címsor mellett. Ha a Megosztás gombot látod, kezdd azzal.';
 
   @override
   String get settings_install_share => 'Válaszd a „Megosztás” pontot.';
 
   @override
-  String get settings_install_share_bottom =>
-      'Koppints a Megosztás gombra a képernyő alján.';
+  String get settings_install_share_bottom => 'Koppints a Megosztás gombra a képernyő alján.';
 
   @override
-  String get settings_install_share_top =>
-      'Koppints a Megosztás gombra a címsornál.';
+  String get settings_install_share_top => 'Koppints a Megosztás gombra a címsornál.';
 
   @override
-  String get settings_install_share_other =>
-      'Keresd meg a böngésző menüjében a Megosztást.';
+  String get settings_install_share_other => 'Keresd meg a böngésző menüjében a Megosztást.';
 
   @override
-  String get settings_install_ios_add =>
-      'Válaszd a „Hozzáadás a Főképernyőhöz” pontot. Lejjebb vagy a lefelé mutató nyíl alatt találod.';
+  String get settings_install_ios_add => 'Válaszd a „Hozzáadás a Főképernyőhöz” pontot. Lejjebb vagy a lefelé mutató nyíl alatt találod.';
 
   @override
-  String get settings_install_ios_confirm =>
-      'Koppints a „Hozzáadás” gombra, és kész!';
+  String get settings_install_ios_confirm => 'Koppints a „Hozzáadás” gombra, és kész!';
 
   @override
-  String get settings_install_ios_sign_in =>
-      'Az ikonról megnyitva egyszer újra be kell jelentkezned.';
+  String get settings_install_ios_sign_in => 'Az ikonról megnyitva egyszer újra be kell jelentkezned.';
 
   @override
   String home_unread_events(int count) {
@@ -1085,8 +1027,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get eventsEmptyTitle => 'Még nincs értesítés';
 
   @override
-  String get eventsEmptyBody =>
-      'Az értesítések itt jelennek meg, amint történik valami.';
+  String get eventsEmptyBody => 'Az értesítések itt jelennek meg, amint történik valami.';
 
   @override
   String get eventsFilterAll => 'Mind';
@@ -1145,12 +1086,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get daily_bonus_body_disabled => 'A napi bónusz jelenleg nem aktív.';
 
   @override
-  String get daily_bonus_body_not_verified =>
-      'A napi bónuszhoz előbb erősítsd meg az e-mail-címedet!';
+  String get daily_bonus_body_not_verified => 'A napi bónuszhoz előbb erősítsd meg az e-mail-címedet!';
 
   @override
-  String get daily_bonus_body_profile_incomplete =>
-      'A napi bónuszhoz előbb töltsd ki a profilodat!';
+  String get daily_bonus_body_profile_incomplete => 'A napi bónuszhoz előbb töltsd ki a profilodat!';
 
   @override
   String get daily_bonus_cta_claim => 'Felveszem';
@@ -1164,16 +1103,13 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get daily_bonus_body_not_configured =>
-      'A napi bónusz most nem érhető el.';
+  String get daily_bonus_body_not_configured => 'A napi bónusz most nem érhető el.';
 
   @override
-  String get daily_bonus_body_rate_limited =>
-      'Túl sokszor próbáltad. Várj egy kicsit, és próbáld újra!';
+  String get daily_bonus_body_rate_limited => 'Túl sokszor próbáltad. Várj egy kicsit, és próbáld újra!';
 
   @override
-  String get daily_bonus_body_offline =>
-      'Úgy tűnik, nincs internetkapcsolat. Próbáld újra.';
+  String get daily_bonus_body_offline => 'Úgy tűnik, nincs internetkapcsolat. Próbáld újra.';
 
   @override
   String get daily_bonus_cta_retry => 'Újra';
@@ -1202,17 +1138,20 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String event_challenge_body(String code, String xp) {
-    String _temp0 = intl.Intl.selectLogic(code, {
-      'invited': 'Egy barátod kihívott.',
-      'accepted': 'Elfogadták a kihívásodat.',
-      'declined': 'Elutasították a kihívásodat.',
-      'expired': 'A kihívásodra nem jött időben válasz.',
-      'won': 'Nyertél! +$xp XP',
-      'lost': 'Az ellenfeled nyert.',
-      'draw': 'Döntetlen lett.',
-      'phrase': 'Az ellenfeled emojit küldött neked.',
-      'other': 'Kihívás',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'invited': 'Egy barátod kihívott.',
+        'accepted': 'Elfogadták a kihívásodat.',
+        'declined': 'Elutasították a kihívásodat.',
+        'expired': 'A kihívásodra nem jött időben válasz.',
+        'won': 'Nyertél! +$xp XP',
+        'lost': 'Az ellenfeled nyert.',
+        'draw': 'Döntetlen lett.',
+        'phrase': 'Az ellenfeled emojit küldött neked.',
+        'other': 'Kihívás',
+      },
+    );
     return '$_temp0';
   }
 
@@ -1311,8 +1250,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get chat_error_not_friends => 'Már nem vagytok barátok.';
 
   @override
-  String get chat_error_generic =>
-      'Az üzenetet nem sikerült elküldeni. Próbáld újra!';
+  String get chat_error_generic => 'Az üzenetet nem sikerült elküldeni. Próbáld újra!';
 
   @override
   String get friends_title => 'Barátok';
@@ -1330,8 +1268,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get friends_search_title => 'Már játszik?';
 
   @override
-  String get friends_search_intro =>
-      'Keress rá a felhasználónevére, és jelöld barátnak!';
+  String get friends_search_intro => 'Keress rá a felhasználónevére, és jelöld barátnak!';
 
   @override
   String get friends_add => 'Jelölöm';
@@ -1340,8 +1277,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get friends_section_friends => 'Barátok';
 
   @override
-  String get friends_empty_state =>
-      'Még nincs barátod. Keress rá valakire fent a felhasználóneve alapján, vagy küldj neki meghívólinket!';
+  String get friends_empty_state => 'Még nincs barátod. Keress rá valakire fent a felhasználóneve alapján, vagy küldj neki meghívólinket!';
 
   @override
   String get friends_requests_title => 'Bejövő kérések';
@@ -1418,26 +1354,22 @@ class AppLocalizationsHu extends AppLocalizations {
   String get friends_error_already_friends => 'Már barátok vagytok.';
 
   @override
-  String get friends_error_request_exists =>
-      'Már küldtél kérést ennek a játékosnak.';
+  String get friends_error_request_exists => 'Már küldtél kérést ennek a játékosnak.';
 
   @override
-  String get friends_error_incoming_exists =>
-      'Ez a játékos már küldött neked kérést.';
+  String get friends_error_incoming_exists => 'Ez a játékos már küldött neked kérést.';
 
   @override
   String get friends_error_request_missing => 'Ez a barátkérés már nem él.';
 
   @override
-  String get friends_error_not_pending =>
-      'Erre a barátkérésre már érkezett válasz.';
+  String get friends_error_not_pending => 'Erre a barátkérésre már érkezett válasz.';
 
   @override
   String get friends_error_not_found => 'Már nem vagytok barátok.';
 
   @override
-  String get friends_error_search_limited =>
-      'Most túl sokat kerestél. Próbáld újra egy óra múlva!';
+  String get friends_error_search_limited => 'Most túl sokat kerestél. Próbáld újra egy óra múlva!';
 
   @override
   String get friends_error_generic => 'Valami hiba történt. Próbáld újra.';
@@ -1467,8 +1399,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get notice_close => 'Bezárás';
 
   @override
-  String get update_available =>
-      'Frissült a pálya! Töltsd újra, és játssz tovább.';
+  String get update_available => 'Frissült a pálya! Töltsd újra, és játssz tovább.';
 
   @override
   String get update_reload => 'Újratöltöm';
@@ -1485,8 +1416,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get safety_block_body =>
-      'A barátságotok megszűnik, nem írhattok egymásnak, és nem látjátok egymás profilját. A letiltásról nem kap értesítést.';
+  String get safety_block_body => 'A barátságotok megszűnik, nem írhattok egymásnak, és nem látjátok egymás profilját. A letiltásról nem kap értesítést.';
 
   @override
   String get safety_block_done => 'Játékos letiltva';
@@ -1513,8 +1443,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get safety_report_message => 'Üzenet jelentése';
 
   @override
-  String get safety_report_message_info =>
-      'A moderátor csak ezt az üzenetet látja, a beszélgetést nem.';
+  String get safety_report_message_info => 'A moderátor csak ezt az üzenetet látja, a beszélgetést nem.';
 
   @override
   String get safety_report_reason_spam => 'Spam';
@@ -1544,8 +1473,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get safety_report_duplicate => 'Ezt már jelentetted.';
 
   @override
-  String get safety_report_rate_limited =>
-      'Túl sok jelentést küldtél. Próbáld újra egy óra múlva.';
+  String get safety_report_rate_limited => 'Túl sok jelentést küldtél. Próbáld újra egy óra múlva.';
 
   @override
   String get unknown_error_try_again => 'Hiba történt. Próbáld újra.';
@@ -1608,8 +1536,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get playTab => 'Játék';
 
   @override
-  String get play_guest_notice =>
-      'Jelentkezz be, és játssz a barátaiddal vagy a gép ellen!';
+  String get play_guest_notice => 'Jelentkezz be, és játssz a barátaiddal vagy a gép ellen!';
 
   @override
   String get play_challenges_hint => 'Hívd ki egy barátodat!';
@@ -1661,8 +1588,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get play_new_friend_hint => 'Válassz néhány meccset!';
 
   @override
-  String get play_new_friend_used =>
-      'Mára elfogytak a kihívásaid. Holnap újra indíthatsz!';
+  String get play_new_friend_used => 'Mára elfogytak a kihívásaid. Holnap újra indíthatsz!';
 
   @override
   String get play_new_machine => 'Gép ellen';
@@ -1745,12 +1671,10 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get leaderboard_empty =>
-      'Ebben az időszakban még senkinek nincs helyezése. Lehetsz te az első!';
+  String get leaderboard_empty => 'Ebben az időszakban még senkinek nincs helyezése. Lehetsz te az első!';
 
   @override
-  String get leaderboard_no_friends =>
-      'Jelöld be a barátaidat, és itt látod majd, ki tippel jobban.';
+  String get leaderboard_no_friends => 'Jelöld be a barátaidat, és itt látod majd, ki tippel jobban.';
 
   @override
   String get leaderboard_load_error => 'A ranglistát nem sikerült betölteni.';
@@ -1852,25 +1776,27 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String level_color(String color) {
-    String _temp0 = intl.Intl.selectLogic(color, {
-      'blue': 'kék',
-      'orange': 'narancs',
-      'purple': 'lila',
-      'red': 'piros',
-      'teal': 'türkiz',
-      'pink': 'rózsaszín',
-      'silver': 'ezüst',
-      'lime': 'lime',
-      'gold': 'arany',
-      'rainbow': 'szivárvány',
-      'other': 'más',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'blue': 'kék',
+        'orange': 'narancs',
+        'purple': 'lila',
+        'red': 'piros',
+        'teal': 'türkiz',
+        'pink': 'rózsaszín',
+        'silver': 'ezüst',
+        'lime': 'lime',
+        'gold': 'arany',
+        'rainbow': 'szivárvány',
+        'other': 'más',
+      },
+    );
     return '$_temp0';
   }
 
   @override
-  String get level_rewards_endless =>
-      'A szinteknek nincs vége. Az utolsó keretre rákerül a szinted, a címed pedig tízszintenként új sorszámot kap.';
+  String get level_rewards_endless => 'A szinteknek nincs vége. Az utolsó keretre rákerül a szinted, a címed pedig tízszintenként új sorszámot kap.';
 
   @override
   String get look_change => 'Keret, cím és jelvény';
@@ -1905,8 +1831,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get look_badges_empty =>
-      'Még nincs jelvényed. Ha szerzel egyet, itt kitűzheted.';
+  String get look_badges_empty => 'Még nincs jelvényed. Ha szerzel egyet, itt kitűzheted.';
 
   @override
   String get look_save => 'Mentés';
@@ -1953,8 +1878,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get level_rewards_title => 'Szintjutalmak';
 
   @override
-  String get level_rewards_info =>
-      'Amit elértél, azt a profilodon viselheted. Mások is látják, például a ranglistán.';
+  String get level_rewards_info => 'Amit elértél, azt a profilodon viselheted. Mások is látják, például a ranglistán.';
 
   @override
   String get level_rewards_reached => 'Megvan';
@@ -1975,8 +1899,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get tasks_xp_note =>
-      'Az XP a feladatokért jár. Nem költhető el, és a ranglistába sem számít bele.';
+  String get tasks_xp_note => 'Az XP a feladatokért jár. Nem költhető el, és a ranglistába sem számít bele.';
 
   @override
   String get tasks_none => 'Most nincs feladat. Holnap újak indulnak.';
@@ -2024,8 +1947,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get challenges_closed => 'Lezárt';
 
   @override
-  String get challenges_empty_open =>
-      'Nincs nyitott kihívásod. Hívd ki egy barátodat!';
+  String get challenges_empty_open => 'Nincs nyitott kihívásod. Hívd ki egy barátodat!';
 
   @override
   String get challenges_empty_closed => 'Még nincs lezárt kihívásod.';
@@ -2086,8 +2008,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get challenges_accept => 'Elfogadom';
 
   @override
-  String get challenges_accept_hint =>
-      'Az elfogadáshoz tippelj mindegyik meccsre!';
+  String get challenges_accept_hint => 'Az elfogadáshoz tippelj mindegyik meccsre!';
 
   @override
   String get challenges_decline => 'Elutasítom';
@@ -2163,8 +2084,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get challenges_rules =>
-      'Minden találat annyi pontot ér, amennyi a tipp oddsa. Akinek több pontja van, az nyer. TippCoint nem kell feltenni.';
+  String get challenges_rules => 'Minden találat annyi pontot ér, amennyi a tipp oddsa. Akinek több pontja van, az nyer. TippCoint nem kell feltenni.';
 
   @override
   String challenges_rules_xp(int xp) {
@@ -2180,8 +2100,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get challenges_error_not_friends => 'Csak a barátaidat hívhatod ki.';
 
   @override
-  String get challenges_used =>
-      'Mára elfogytak az indítható kihívásaid. Holnap újra kihívhatod a barátaidat! A kapott kihívásokat ma is elfogadhatod.';
+  String get challenges_used => 'Mára elfogytak az indítható kihívásaid. Holnap újra kihívhatod a barátaidat! A kapott kihívásokat ma is elfogadhatod.';
 
   @override
   String challenges_left(int count) {
@@ -2189,12 +2108,10 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get challenges_friend_declined =>
-      'Ma már nem hívható ki, holnap újra.';
+  String get challenges_friend_declined => 'Ma már nem hívható ki, holnap újra.';
 
   @override
-  String get challenges_error_declined_today =>
-      'Ma már többször elutasította a kihívásodat. Holnap újra kihívhatod!';
+  String get challenges_error_declined_today => 'Ma már többször elutasította a kihívásodat. Holnap újra kihívhatod!';
 
   @override
   String challenges_error_limit(int limit) {
@@ -2202,12 +2119,10 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get challenges_error_unavailable =>
-      'Az egyik meccsre már nem lehet tippelni. Válassz másikat!';
+  String get challenges_error_unavailable => 'Az egyik meccsre már nem lehet tippelni. Válassz másikat!';
 
   @override
-  String get challenges_error_over =>
-      'Ez a kihívás már lezárult, nem lehet tippelni.';
+  String get challenges_error_over => 'Ez a kihívás már lezárult, nem lehet tippelni.';
 
   @override
   String get challenges_error_generic => 'Nem sikerült. Próbáld újra!';
@@ -2216,8 +2131,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get challenges_friend => 'A barátod';
 
   @override
-  String get leaderboard_guest_notice =>
-      'Jelentkezz be, hogy lásd a ranglistát.';
+  String get leaderboard_guest_notice => 'Jelentkezz be, hogy lásd a ranglistát.';
 
   @override
   String get invites_title => 'Barátok hozzáadása';
@@ -2226,8 +2140,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get invites_send_link => 'Meghívólink küldése';
 
   @override
-  String get invites_intro =>
-      'Küldd el a linkedet a barátaidnak! Aki ezzel regisztrál, barátkérést kap tőled.';
+  String get invites_intro => 'Küldd el a linkedet a barátaidnak! Aki ezzel regisztrál, barátkérést kap tőled.';
 
   @override
   String get invites_share => 'Megosztás';
@@ -2247,8 +2160,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get invites_replace => 'Új link kérése';
 
   @override
-  String get invites_replace_question =>
-      'Az eddig elküldött linkjeid nem működnek többé. Kérsz újat?';
+  String get invites_replace_question => 'Az eddig elküldött linkjeid nem működnek többé. Kérsz újat?';
 
   @override
   String get invites_replaced => 'Kész az új linked.';
@@ -2265,8 +2177,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get invites_landing_text =>
-      'Tippelj valódi meccsekre virtuális TippCoinnal, hívd ki a barátaidat, és juss fel a ranglistára! Ingyenes, nem valódi pénzre játszunk.';
+  String get invites_landing_text => 'Tippelj valódi meccsekre virtuális TippCoinnal, hívd ki a barátaidat, és juss fel a ranglistára! Ingyenes, nem valódi pénzre játszunk.';
 
   @override
   String invites_landing_request(String name) {
@@ -2274,8 +2185,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get invites_landing_member =>
-      'Legyetek barátok, és hívjátok ki egymást!';
+  String get invites_landing_member => 'Legyetek barátok, és hívjátok ki egymást!';
 
   @override
   String get invites_redeem => 'Legyünk barátok';
@@ -2286,20 +2196,16 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get invites_redeem_exists =>
-      'Már barátok vagytok, vagy folyamatban van a barátkérés. Nézd meg a barátaidnál!';
+  String get invites_redeem_exists => 'Már barátok vagytok, vagy folyamatban van a barátkérés. Nézd meg a barátaidnál!';
 
   @override
-  String get invites_redeem_self =>
-      'Ez a saját meghívód. Küldd el egy barátodnak!';
+  String get invites_redeem_self => 'Ez a saját meghívód. Küldd el egy barátodnak!';
 
   @override
-  String get invites_redeem_rate_limited =>
-      'Túl sok próbálkozás. Próbáld újra egy óra múlva!';
+  String get invites_redeem_rate_limited => 'Túl sok próbálkozás. Próbáld újra egy óra múlva!';
 
   @override
-  String get invites_invalid =>
-      'Ez a meghívó nem érvényes. Kérj újat attól, aki küldte!';
+  String get invites_invalid => 'Ez a meghívó nem érvényes. Kérj újat attól, aki küldte!';
 
   @override
   String get invites_to_friends => 'Barátaim';
@@ -2309,15 +2215,18 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String event_team_body(String code, String xp) {
-    String _temp0 = intl.Intl.selectLogic(code, {
-      'round': 'Elindult a heti csapatmeccs. Tippelj!',
-      'won': 'Nyertetek a héten! +$xp XP',
-      'lost': 'A héten az ellenfél nyert.',
-      'draw': 'A heti csapatmeccs döntetlen lett.',
-      'captain': 'Te lettél a csapat kapitánya.',
-      'removed': 'Már nem vagy a csapat tagja.',
-      'other': 'Csapathír',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'round': 'Elindult a heti csapatmeccs. Tippelj!',
+        'won': 'Nyertetek a héten! +$xp XP',
+        'lost': 'A héten az ellenfél nyert.',
+        'draw': 'A heti csapatmeccs döntetlen lett.',
+        'captain': 'Te lettél a csapat kapitánya.',
+        'removed': 'Már nem vagy a csapat tagja.',
+        'other': 'Csapathír',
+      },
+    );
     return '$_temp0';
   }
 
@@ -2334,15 +2243,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get teams_intro_title => 'Játssz a barátaiddal egy csapatban!';
 
   @override
-  String get teams_intro =>
-      'Hetente egy közös meccs egy másik csapat ellen: mindenki ugyanazokra a meccsekre tippel, és a tippelők átlaga számít. Tét és valódi pénz nincs.';
+  String get teams_intro => 'Hetente egy közös meccs egy másik csapat ellen: mindenki ugyanazokra a meccsekre tippel, és a tippelők átlaga számít. Tét és valódi pénz nincs.';
 
   @override
   String get teams_create => 'Csapat alapítása';
 
   @override
-  String get teams_join_hint =>
-      'Ha valaki meghív a csapatába, itt és a harang alatt tudsz válaszolni neki.';
+  String get teams_join_hint => 'Ha valaki meghív a csapatába, itt és a harang alatt tudsz válaszolni neki.';
 
   @override
   String get teams_name => 'A csapat neve';
@@ -2356,8 +2263,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get teams_no_match =>
-      'A következő csapatmeccs kedden indul, amint megvannak a hétvégi meccsek.';
+  String get teams_no_match => 'A következő csapatmeccs kedden indul, amint megvannak a hétvégi meccsek.';
 
   @override
   String get teams_average => 'A tippelők pontjainak átlaga';
@@ -2382,8 +2288,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get teams_status_next_round =>
-      'Ezen a héten már más csapatban voltál, a következő héttől tippelhetsz.';
+  String get teams_status_next_round => 'Ezen a héten már más csapatban voltál, a következő héttől tippelhetsz.';
 
   @override
   String teams_status_running(int count) {
@@ -2481,8 +2386,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get teams_tips_title => 'Heti tippek';
 
   @override
-  String get teams_rules =>
-      'Minden találat annyi pontot ér, amennyi a tipp oddsa. Tét nincs. A többiek tippjét a kezdés után látod.';
+  String get teams_rules => 'Minden találat annyi pontot ér, amennyi a tipp oddsa. Tét nincs. A többiek tippjét a kezdés után látod.';
 
   @override
   String teams_tippers(int count) {
@@ -2529,12 +2433,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get teams_leave => 'Kilépés a csapatból';
 
   @override
-  String get teams_leave_question =>
-      'Kilépsz a csapatból? Visszatérni csak új meghívóval lehet.';
+  String get teams_leave_question => 'Kilépsz a csapatból? Visszatérni csak új meghívóval lehet.';
 
   @override
-  String get teams_leave_last_question =>
-      'Te vagy az utolsó tag. Ha kilépsz, a csapat megszűnik.';
+  String get teams_leave_last_question => 'Te vagy az utolsó tag. Ha kilépsz, a csapat megszűnik.';
 
   @override
   String get teams_hand_over => 'Legyen ő a kapitány';
@@ -2584,19 +2486,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get teams_invite_unavailable => 'Nem hívható meg';
 
   @override
-  String get teams_invite_no_friends =>
-      'Még nincs barátod. Keress rá valakire a felhasználóneve alapján!';
+  String get teams_invite_no_friends => 'Még nincs barátod. Keress rá valakire a felhasználóneve alapján!';
 
   @override
-  String get teams_invite_rate_limited =>
-      'Mára elfogytak a meghívásaid. Holnap újra hívhatsz játékosokat.';
+  String get teams_invite_rate_limited => 'Mára elfogytak a meghívásaid. Holnap újra hívhatsz játékosokat.';
 
   @override
   String get teams_invite_link_title => 'Még nincs fiókja?';
 
   @override
-  String get teams_invite_link_intro =>
-      'Küldd el neki ezt a linket. Regisztráció után a csapatodba kerül.';
+  String get teams_invite_link_intro => 'Küldd el neki ezt a linket. Regisztráció után a csapatodba kerül.';
 
   @override
   String teams_invitation(String nickname, String team) {
@@ -2610,12 +2509,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get teams_reset_invites => 'Minden eddigi link érvénytelenítése';
 
   @override
-  String get teams_reset_invites_question =>
-      'A csapat összes eddig elküldött linkje megszűnik, a többi tagé is. Folytatod?';
+  String get teams_reset_invites_question => 'A csapat összes eddig elküldött linkje megszűnik, a többi tagé is. Folytatod?';
 
   @override
-  String get teams_reset_invites_done =>
-      'A régi linkek nem működnek többé, itt az új.';
+  String get teams_reset_invites_done => 'A régi linkek nem működnek többé, itt az új.';
 
   @override
   String teams_landing_heading(String name, String team) {
@@ -2628,8 +2525,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get teams_landing_guest =>
-      'Regisztráció után rögtön a csapatban leszel.';
+  String get teams_landing_guest => 'Regisztráció után rögtön a csapatban leszel.';
 
   @override
   String get teams_join => 'Csatlakozom';
@@ -2641,8 +2537,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get teams_error_name => 'A név 3–30 karakter hosszú legyen!';
 
   @override
-  String get teams_error_in_team =>
-      'Már egy csapat tagja vagy. Előbb ki kell lépned belőle.';
+  String get teams_error_in_team => 'Már egy csapat tagja vagy. Előbb ki kell lépned belőle.';
 
   @override
   String get teams_error_full => 'Ez a csapat megtelt.';
@@ -2651,8 +2546,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get teams_error_closed => 'Lejárt a tippelés ideje.';
 
   @override
-  String get teams_error_rate_limited =>
-      'Túl sok próbálkozás. Próbáld újra később!';
+  String get teams_error_rate_limited => 'Túl sok próbálkozás. Próbáld újra később!';
 
   @override
   String get notice_team_message => 'Új üzenet a csapatchatben.';
@@ -2664,8 +2558,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get teams_chat_load_error => 'A chatet nem sikerült betölteni.';
 
   @override
-  String get teams_chat_empty =>
-      'Itt beszélhetitek meg a tippeket, és ide érkeznek a csapatmeccs hírei is. Írd meg az első üzenetet!';
+  String get teams_chat_empty => 'Itt beszélhetitek meg a tippeket, és ide érkeznek a csapatmeccs hírei is. Írd meg az első üzenetet!';
 
   @override
   String get teams_chat_deleted => 'Ezt az üzenetet törölték.';
@@ -2674,8 +2567,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get teams_chat_delete => 'Üzenet törlése';
 
   @override
-  String get teams_chat_delete_question =>
-      'Törlöd ezt az üzenetet? Senki sem látja többé.';
+  String get teams_chat_delete_question => 'Törlöd ezt az üzenetet? Senki sem látja többé.';
 
   @override
   String teams_chat_joined(String name) {
@@ -2779,22 +2671,19 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get feed_empty =>
-      'Itt azokat a meccseket látod, amelyekre te vagy a barátaid tippeltetek.';
+  String get feed_empty => 'Itt azokat a meccseket látod, amelyekre te vagy a barátaid tippeltetek.';
 
   @override
   String get feed_load_error => 'A tippeket nem sikerült betölteni.';
 
   @override
-  String get feed_shared_info =>
-      'A kezdés után a barátaid is látják a tippjeidet. A beállításokban kikapcsolhatod.';
+  String get feed_shared_info => 'A kezdés után a barátaid is látják a tippjeidet. A beállításokban kikapcsolhatod.';
 
   @override
   String get feed_invite_title => 'Kíváncsi vagy, ki mire tippelt?';
 
   @override
-  String get feed_invite_text =>
-      'Keresd meg vagy hívd meg az első barátodat, és itt látod majd a tippjeit.';
+  String get feed_invite_text => 'Keresd meg vagy hívd meg az első barátodat, és itt látod majd a tippjeit.';
 
   @override
   String get feed_reaction_clap => 'Taps';
@@ -2818,16 +2707,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settings_push => 'Értesítés bezárt oldalnál is';
 
   @override
-  String get settings_push_info =>
-      'Üzenetről, barátkérésről, kihívásról és a csapatodról. Csak ezen az eszközön, bármikor kikapcsolhatod.';
+  String get settings_push_info => 'Üzenetről, barátkérésről, kihívásról és a csapatodról. Csak ezen az eszközön, bármikor kikapcsolhatod.';
 
   @override
-  String get settings_push_install =>
-      'iPhone-on előbb tedd ki az oldalt a kezdőképernyőre, onnan megnyitva tudod bekapcsolni.';
+  String get settings_push_install => 'iPhone-on előbb tedd ki az oldalt a kezdőképernyőre, onnan megnyitva tudod bekapcsolni.';
 
   @override
-  String get settings_push_blocked =>
-      'A böngésződben letiltottad az oldal értesítéseit. Ott engedélyezd, majd töltsd újra az oldalt.';
+  String get settings_push_blocked => 'A böngésződben letiltottad az oldal értesítéseit. Ott engedélyezd, majd töltsd újra az oldalt.';
 
   @override
   String get settings_push_tickets => 'Ha lezárul egy szelvényem';
@@ -2839,15 +2725,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settings_push_reminders => 'Emlékeztető a tippelésre';
 
   @override
-  String get settings_push_reminders_info =>
-      'Ha hamarosan lezárul egy heti forduló vagy a napi kérdés, és még nem tippeltél. Naponta legfeljebb egy.';
+  String get settings_push_reminders_info => 'Ha hamarosan lezárul egy heti forduló vagy a napi kérdés, és még nem tippeltél. Naponta legfeljebb egy.';
 
   @override
   String get admin_tab_visits => 'Kimutatás';
 
   @override
-  String get admin_visits_off =>
-      'A látogatások gyűjtése ki van kapcsolva, ezért a visszatérés nem látszik.';
+  String get admin_visits_off => 'A látogatások gyűjtése ki van kapcsolva, ezért a visszatérés nem látszik.';
 
   @override
   String admin_visits_active(int count) {
@@ -2859,14 +2743,17 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String admin_visits_game(String code) {
-    String _temp0 = intl.Intl.selectLogic(code, {
-      'ticket': 'Szelvény',
-      'challenge': 'Kihívás',
-      'daily_question': 'Napi kérdés',
-      'machine': 'Győzd le a gépet',
-      'team_match': 'Csapatmeccs',
-      'other': 'Más',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'ticket': 'Szelvény',
+        'challenge': 'Kihívás',
+        'daily_question': 'Napi kérdés',
+        'machine': 'Győzd le a gépet',
+        'team_match': 'Csapatmeccs',
+        'other': 'Más',
+      },
+    );
     return '$_temp0';
   }
 
@@ -2874,8 +2761,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get admin_visits_returns => 'Hányan jöttek vissza';
 
   @override
-  String get admin_visits_returns_info =>
-      'A regisztráció hete szerint: másnap, a 7–13. napon és a 28–34. napon. Amíg ezek a napok nem teltek el, vonal áll itt.';
+  String get admin_visits_returns_info => 'A regisztráció hete szerint: másnap, a 7–13. napon és a 28–34. napon. Amíg ezek a napok nem teltek el, vonal áll itt.';
 
   @override
   String get admin_visits_week => 'Hét';
@@ -2896,8 +2782,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settings_tips_shared => 'A barátaim látják a tippjeimet';
 
   @override
-  String get settings_tips_shared_info =>
-      'Csak a meccs kezdése után. A tétedet és a nyereményedet nem látják.';
+  String get settings_tips_shared_info => 'Csak a meccs kezdése után. A tétedet és a nyereményedet nem látják.';
 
   @override
   String get event_reactions_title => 'Reakciók a tippjeidre';
@@ -3039,8 +2924,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get league_legend => 'M: meccs, GK: gólkülönbség, P: pont';
 
   @override
-  String get league_legend_wide =>
-      'M: meccs, Gy: győzelem, D: döntetlen, V: vereség, GK: gólkülönbség, P: pont';
+  String get league_legend_wide => 'M: meccs, Gy: győzelem, D: döntetlen, V: vereség, GK: gólkülönbség, P: pont';
 
   @override
   String get league_zone_promotion => 'Feljutás vagy nemzetközi kupa';
@@ -3178,8 +3062,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get match_lineups => 'Felállás';
 
   @override
-  String get match_lineups_later =>
-      'A felállás általában a kezdés előtti órában jelenik meg.';
+  String get match_lineups_later => 'A felállás általában a kezdés előtti órában jelenik meg.';
 
   @override
   String get match_substitutes => 'Cserék';
@@ -3203,8 +3086,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get question_title => 'Napi kérdés';
 
   @override
-  String get question_moved =>
-      'Megvan a válaszod. Lejjebb a kezdésig még módosíthatod.';
+  String get question_moved => 'Megvan a válaszod. Lejjebb a kezdésig még módosíthatod.';
 
   @override
   String get question_none => 'Ma még nincs kérdés.';
@@ -3219,8 +3101,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get question_three_goals => 'Lesz legalább három gól?';
 
   @override
-  String get question_more_shots_on =>
-      'Melyik csapat találja el többször a kaput?';
+  String get question_more_shots_on => 'Melyik csapat találja el többször a kaput?';
 
   @override
   String get question_more_corners => 'Melyik csapat végez el több szögletet?';
@@ -3264,8 +3145,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get question_void =>
-      'Ez a kérdés nem számít, mert a meccsről nincs eredmény.';
+  String get question_void => 'Ez a kérdés nem számít, mert a meccsről nincs eredmény.';
 
   @override
   String question_previous(String question, String result) {
@@ -3392,10 +3272,8 @@ class AppLocalizationsHu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Találj el $count meccset, amelyen a félidőben vezető csapat végül nem nyer.',
-      one:
-          'Találj el egy meccset, amelyen a félidőben vezető csapat végül nem nyer.',
+      other: 'Találj el $count meccset, amelyen a félidőben vezető csapat végül nem nyer.',
+      one: 'Találj el egy meccset, amelyen a félidőben vezető csapat végül nem nyer.',
     );
     return '$_temp0';
   }
@@ -3457,12 +3335,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get machine_load_error => 'A fordulót nem sikerült betölteni.';
 
   @override
-  String get machine_error_closed =>
-      'Ez a forduló már lezárult, nem lehet tippelni.';
+  String get machine_error_closed => 'Ez a forduló már lezárult, nem lehet tippelni.';
 
   @override
-  String get machine_rules =>
-      'Minden találat annyi pontot ér, amennyi a tipp oddsa. A gép előrejelzésből tippel, és te csak a kezdés után látod a tippjét. TippCoint nem kell feltenni.';
+  String get machine_rules => 'Minden találat annyi pontot ér, amennyi a tipp oddsa. A gép előrejelzésből tippel, és te csak a kezdés után látod a tippjét. TippCoint nem kell feltenni.';
 
   @override
   String machine_status_won_xp(int xp) {
@@ -3481,15 +3357,13 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get play_machine_any_time =>
-      'Az általad választott meccsekre, TippCoin nélkül.';
+  String get play_machine_any_time => 'Az általad választott meccsekre, TippCoin nélkül.';
 
   @override
   String get machine_games_title => 'Saját meccseid a gép ellen';
 
   @override
-  String get machine_games_hint =>
-      'Válaszd ki te a meccseket, és játssz a gép ellen!';
+  String get machine_games_hint => 'Válaszd ki te a meccseket, és játssz a gép ellen!';
 
   @override
   String machine_choose(int min, int max) {
@@ -3497,15 +3371,13 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get machine_choose_any =>
-      'Válassz meccseket, és tippelj! A gép is ezekre tippel.';
+  String get machine_choose_any => 'Válassz meccseket, és tippelj! A gép is ezekre tippel.';
 
   @override
   String get machine_start => 'Játék indítása';
 
   @override
-  String get machine_games_used =>
-      'Mára megvolt a játékod a gép ellen. Holnap újra kihívhatod!';
+  String get machine_games_used => 'Mára megvolt a játékod a gép ellen. Holnap újra kihívhatod!';
 
   @override
   String machine_games_limit(int limit) {
@@ -3527,12 +3399,15 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String event_machine_body(String code, String xp) {
-    String _temp0 = intl.Intl.selectLogic(code, {
-      'won': 'Legyőzted a gépet! +$xp XP',
-      'lost': 'Most a gép nyert.',
-      'draw': 'Döntetlen lett.',
-      'other': 'Véget ért a forduló.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'won': 'Legyőzted a gépet! +$xp XP',
+        'lost': 'Most a gép nyert.',
+        'draw': 'Döntetlen lett.',
+        'other': 'Véget ért a forduló.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -3540,8 +3415,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get match_questions_title => 'Meccskérdések';
 
   @override
-  String get match_questions_hint =>
-      'A válaszod rögtön elmentjük. Csak akkor számít, ha a meccsekre is tippelsz.';
+  String get match_questions_hint => 'A válaszod rögtön elmentjük. Csak akkor számít, ha a meccsekre is tippelsz.';
 
   @override
   String match_questions_points(String points) {
@@ -3554,8 +3428,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get auth_error_suspended =>
-      'A fiókodat felfüggesztettük. Az okát e-mailben megírtuk, arra a levélre válaszolhatsz.';
+  String get auth_error_suspended => 'A fiókodat felfüggesztettük. Az okát e-mailben megírtuk, arra a levélre válaszolhatsz.';
 
   @override
   String get admin_title => 'Kezelőfelület';
@@ -3638,8 +3511,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get admin_decision_submit => 'Végrehajtás';
 
   @override
-  String get admin_decision_done =>
-      'Kész. Az értesítő levél az Intézkedések fülön vár.';
+  String get admin_decision_done => 'Kész. Az értesítő levél az Intézkedések fülön vár.';
 
   @override
   String get admin_decision_none => 'Válassz legalább egy intézkedést.';
@@ -3660,8 +3532,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get admin_new_name => 'Új név';
 
   @override
-  String get admin_new_name_rules =>
-      '3–20 karakter: kisbetű ékezet nélkül, szám, pont és aláhúzás.';
+  String get admin_new_name_rules => '3–20 karakter: kisbetű ékezet nélkül, szám, pont és aláhúzás.';
 
   @override
   String get admin_sanction_none => 'Nincs figyelmeztetés vagy felfüggesztés';
@@ -3689,19 +3560,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get admin_reason => 'Indoklás';
 
   @override
-  String get admin_reason_info =>
-      'A felhasználó ezt kapja meg az értesítő levélben.';
+  String get admin_reason_info => 'A felhasználó ezt kapja meg az értesítő levélben.';
 
   @override
   String get admin_reason_missing => 'Írd le az indoklást.';
 
   @override
-  String get admin_refusal_protected =>
-      'Ezzel a felhasználóval szemben te nem intézkedhetsz.';
+  String get admin_refusal_protected => 'Ezzel a felhasználóval szemben te nem intézkedhetsz.';
 
   @override
-  String get admin_refusal_already_resolved =>
-      'Ezt a jelentést közben már lezárták.';
+  String get admin_refusal_already_resolved => 'Ezt a jelentést közben már lezárták.';
 
   @override
   String get admin_refusal_content_gone => 'Az üzenet már nincs meg.';
@@ -3713,23 +3581,19 @@ class AppLocalizationsHu extends AppLocalizations {
   String get admin_refusal_name_taken => 'Ez a felhasználónév foglalt.';
 
   @override
-  String get admin_refusal_no_team =>
-      'A felhasználó már nem kapitánya egyetlen csapatnak sem.';
+  String get admin_refusal_no_team => 'A felhasználó már nem kapitánya egyetlen csapatnak sem.';
 
   @override
-  String get admin_refusal_insufficient_balance =>
-      'Ennyi TippCoin nincs az egyenlegén.';
+  String get admin_refusal_insufficient_balance => 'Ennyi TippCoin nincs az egyenlegén.';
 
   @override
   String get admin_refusal_wrong_name => 'Nem ez a felhasználóneve.';
 
   @override
-  String get admin_refusal_out_of_range =>
-      'Az érték a megengedett határokon kívül van.';
+  String get admin_refusal_out_of_range => 'Az érték a megengedett határokon kívül van.';
 
   @override
-  String get admin_refusal_conflict =>
-      'Ez ütközik egy másik beállítással. A legkisebb tét nem lehet nagyobb a legnagyobbnál, az pedig a legnagyobb nyereménynél.';
+  String get admin_refusal_conflict => 'Ez ütközik egy másik beállítással. A legkisebb tét nem lehet nagyobb a legnagyobbnál, az pedig a legnagyobb nyereménynél.';
 
   @override
   String get admin_done_warn => 'Figyelmeztetés';
@@ -3795,8 +3659,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get admin_email_copied => 'A levél szövege a vágólapon van.';
 
   @override
-  String get admin_email_no_app =>
-      'Nem nyílt meg levelezőprogram. Másold ki a szöveget, és úgy küldd el.';
+  String get admin_email_no_app => 'Nem nyílt meg levelezőprogram. Másold ki a szöveget, és úgy küldd el.';
 
   @override
   String get admin_email_waiting => 'Az értesítő levél még nem ment el.';
@@ -3815,8 +3678,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get admin_email_decision =>
-      'A fiókoddal kapcsolatban ezt a döntést hoztuk:';
+  String get admin_email_decision => 'A fiókoddal kapcsolatban ezt a döntést hoztuk:';
 
   @override
   String admin_email_reason(String reason) {
@@ -3829,8 +3691,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get admin_email_appeal =>
-      'A szabályok az Általános Szerződési Feltételek 8. és 9. pontjában vannak. Ha nem értesz egyet a döntéssel, válaszolj erre a levélre, és újra megvizsgáljuk. Ettől függetlenül bírósághoz is fordulhatsz.';
+  String get admin_email_appeal => 'A szabályok az Általános Szerződési Feltételek 8. és 9. pontjában vannak. Ha nem értesz egyet a döntéssel, válaszolj erre a levélre, és újra megvizsgáljuk. Ettől függetlenül bírósághoz is fordulhatsz.';
 
   @override
   String get admin_users_search => 'Felhasználónév vagy e-mail-cím';
@@ -3931,16 +3792,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get admin_adjust_balance_amount => 'TippCoin';
 
   @override
-  String get admin_adjust_balance_info =>
-      'Ennyivel változik az egyenleg. Levonásnál mínusz jellel írd.';
+  String get admin_adjust_balance_info => 'Ennyivel változik az egyenleg. Levonásnál mínusz jellel írd.';
 
   @override
-  String get admin_adjust_balance_reason_info =>
-      'A felhasználó a TippCoin-mozgásai között is látja.';
+  String get admin_adjust_balance_reason_info => 'A felhasználó a TippCoin-mozgásai között is látja.';
 
   @override
-  String get admin_adjust_balance_invalid =>
-      'Adj meg egy nullától különböző egész számot, legfeljebb egymilliót.';
+  String get admin_adjust_balance_invalid => 'Adj meg egy nullától különböző egész számot, legfeljebb egymilliót.';
 
   @override
   String get admin_make_moderator => 'Moderátorrá teszem';
@@ -3949,8 +3807,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get admin_remove_moderator => 'Nem moderátor többé';
 
   @override
-  String get admin_moderator_info =>
-      'A moderátor elbírálja a jelentéseket, és legfeljebb 30 napra felfüggeszthet. E-mail-címet, egyenleget és beállítást nem lát.';
+  String get admin_moderator_info => 'A moderátor elbírálja a jelentéseket, és legfeljebb 30 napra felfüggeszthet. E-mail-címet, egyenleget és beállítást nem lát.';
 
   @override
   String get admin_delete_user => 'Fiók törlése';
@@ -3967,12 +3824,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get admin_delete_user_done => 'Fiók törölve';
 
   @override
-  String get admin_setting_info =>
-      'A változás azonnal, minden játékosnál érvényes.';
+  String get admin_setting_info => 'A változás azonnal, minden játékosnál érvényes.';
 
   @override
-  String get admin_setting_feed_info =>
-      'A barátok csak a mostani átkapcsolás utáni tippeket látják majd, a korábbiak nem jelennek meg.';
+  String get admin_setting_feed_info => 'A barátok csak a mostani átkapcsolás utáni tippeket látják majd, a korábbiak nem jelennek meg.';
 
   @override
   String admin_setting_range(String min, String max) {
@@ -4007,8 +3862,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get admin_remove_tester => 'Nem tesztelő többé';
 
   @override
-  String get admin_tester_info =>
-      'A tesztelő már a „Csak tesztelőknek” állású funkciókat is látja. A kezelők mindig látják ezeket.';
+  String get admin_tester_info => 'A tesztelő már a „Csak tesztelőknek” állású funkciókat is látja. A kezelők mindig látják ezeket.';
 
   @override
   String get admin_setting_off => 'Ki';
@@ -4089,18 +3943,12 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String shop_week(
-    int challenges,
-    int maxChallenges,
-    int machine,
-    int maxMachine,
-  ) {
+  String shop_week(int challenges, int maxChallenges, int machine, int maxMachine) {
     return 'Ezen a héten már számított: kihívás $challenges/$maxChallenges, gép elleni játék $machine/$maxMachine';
   }
 
   @override
-  String get shop_no_money =>
-      'Pénzért semmi sem kapható. Amit összegyűjtöttél, nem jár le, nem küldhető el és nem váltható be.';
+  String get shop_no_money => 'Pénzért semmi sem kapható. Amit összegyűjtöttél, nem jár le, nem küldhető el és nem váltható be.';
 
   @override
   String get shop_load_error => 'A boltot nem sikerült betölteni.';
@@ -4128,8 +3976,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get shop_take_off => 'Mégsem ezt használom';
 
   @override
-  String get shop_price_changed =>
-      'Közben megváltozott az ára. Nézd meg az újat!';
+  String get shop_price_changed => 'Közben megváltozott az ára. Nézd meg az újat!';
 
   @override
   String get shop_not_enough => 'Még nem gyűlt össze rá elég.';
@@ -4141,12 +3988,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get shop_emoji => 'Emojik';
 
   @override
-  String get shop_emoji_hint =>
-      'Kihívás végén és üzenetben is elküldheted őket.';
+  String get shop_emoji_hint => 'Kihívás végén és üzenetben is elküldheted őket.';
 
   @override
-  String get shop_emoji_owned =>
-      'A kihívások végén és az üzeneteknél választhatsz belőlük.';
+  String get shop_emoji_owned => 'A kihívások végén és az üzeneteknél választhatsz belőlük.';
 
   @override
   String get shop_emoji_joy => 'Jókedv';
@@ -4266,8 +4111,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get shop_cards => 'Kihíváskártyák';
 
   @override
-  String get shop_cards_hint =>
-      'Ha te hívsz ki valakit, a kihívásotok ezt a hátteret kapja.';
+  String get shop_cards_hint => 'Ha te hívsz ki valakit, a kihívásotok ezt a hátteret kapja.';
 
   @override
   String get shop_card_night => 'Esti meccs';
@@ -4282,8 +4126,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get shop_celebrations => 'Gólörömök';
 
   @override
-  String get shop_celebrations_hint =>
-      'Ha megnyersz egy kihívást, az ellenfeled is ezt látja.';
+  String get shop_celebrations_hint => 'Ha megnyersz egy kihívást, az ellenfeled is ezt látja.';
 
   @override
   String get shop_celebration_confetti => 'Konfetti';
@@ -4295,12 +4138,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get shop_crests => 'Csapatcímerek';
 
   @override
-  String get shop_crests_hint =>
-      'Az egész csapaté lesz, és az ellenfél is látja. Hogy melyik legyen kint, a kapitány dönti el.';
+  String get shop_crests_hint => 'Az egész csapaté lesz, és az ellenfél is látja. Hogy melyik legyen kint, a kapitány dönti el.';
 
   @override
-  String get shop_crest_captain =>
-      'Ez már a csapatodé. Hogy melyik címer legyen kint, a kapitány dönti el.';
+  String get shop_crest_captain => 'Ez már a csapatodé. Hogy melyik címer legyen kint, a kapitány dönti el.';
 
   @override
   String get shop_crest_fire => 'Tűz';
@@ -4329,8 +4170,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get rescue_waiting =>
-      'Egy tipped nem jött be. Ha a többi igen, VAR-t kérhetsz a szelvényre.';
+  String get rescue_waiting => 'Egy tipped nem jött be. Ha a többi igen, VAR-t kérhetsz a szelvényre.';
 
   @override
   String rescue_available(String coins) {
@@ -4356,8 +4196,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get rescue_month_used =>
-      'Ebben a hónapban már nem kérhetsz több VAR-t.';
+  String get rescue_month_used => 'Ebben a hónapban már nem kérhetsz több VAR-t.';
 
   @override
   String rescue_next(String date) {
@@ -4394,8 +4233,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get cups_intro_title => 'Saját kupa a barátaidnak';
 
   @override
-  String get cups_intro =>
-      'Hetente vagy naponta tippeltek közös meccsekre, tét nélkül. A győztes neve felkerül a kupára.';
+  String get cups_intro => 'Hetente vagy naponta tippeltek közös meccsekre, tét nélkül. A győztes neve felkerül a kupára.';
 
   @override
   String get cups_name => 'Mi legyen a kupa neve?';
@@ -4405,13 +4243,16 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String cups_trophy(String shape) {
-    String _temp0 = intl.Intl.selectLogic(shape, {
-      'classic': 'Klasszikus aranykupa',
-      'ball': 'Focilabdás kupa',
-      'stars': 'Csillagos kupa',
-      'mug': 'Bögre',
-      'other': 'Kupa',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      shape,
+      {
+        'classic': 'Klasszikus aranykupa',
+        'ball': 'Focilabdás kupa',
+        'stars': 'Csillagos kupa',
+        'mug': 'Bögre',
+        'other': 'Kupa',
+      },
+    );
     return '$_temp0';
   }
 
@@ -4439,8 +4280,7 @@ class AppLocalizationsHu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       matches,
       locale: localeName,
-      other:
-          'Naponta $matches közös meccs. Az a nap, amikor nincs elég meccs, kimarad, és a kupa tovább tart.',
+      other: 'Naponta $matches közös meccs. Az a nap, amikor nincs elég meccs, kimarad, és a kupa tovább tart.',
     );
     return '$_temp0';
   }
@@ -4472,8 +4312,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get cups_pick_friends => 'Kiket hívsz?';
 
   @override
-  String get cups_invite_later =>
-      'Később is hívhatsz játékosokat, linkkel azt is, akinek még nincs fiókja.';
+  String get cups_invite_later => 'Később is hívhatsz játékosokat, linkkel azt is, akinek még nincs fiókja.';
 
   @override
   String get cups_create => 'Kupa indítása';
@@ -4493,8 +4332,7 @@ class AppLocalizationsHu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       matches,
       locale: localeName,
-      other:
-          '$length hétig hetente ugyanarra a $matches meccsre tippeltek. Tét nincs, a legtöbb pont nyer.',
+      other: '$length hétig hetente ugyanarra a $matches meccsre tippeltek. Tét nincs, a legtöbb pont nyer.',
     );
     return '$_temp0';
   }
@@ -4504,8 +4342,7 @@ class AppLocalizationsHu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       matches,
       locale: localeName,
-      other:
-          '$length játéknapon át naponta ugyanarra a $matches meccsre tippeltek. Tét nincs, a legtöbb pont nyer.',
+      other: '$length játéknapon át naponta ugyanarra a $matches meccsre tippeltek. Tét nincs, a legtöbb pont nyer.',
     );
     return '$_temp0';
   }
@@ -4521,12 +4358,10 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get cups_status_ready_week =>
-      'Megvan a csapat! Az első forduló kedden vagy később nyílik, amint megvannak a hétvégi meccsek.';
+  String get cups_status_ready_week => 'Megvan a csapat! Az első forduló kedden vagy később nyílik, amint megvannak a hétvégi meccsek.';
 
   @override
-  String get cups_status_ready_day =>
-      'Megvan a csapat! Holnap kezdhettek, ha lesz elég meccs.';
+  String get cups_status_ready_day => 'Megvan a csapat! Holnap kezdhettek, ha lesz elég meccs.';
 
   @override
   String cups_status_open(String round, String time) {
@@ -4607,16 +4442,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get cups_history => 'A kupára vésett nevek';
 
   @override
-  String get cups_rules =>
-      'Minden találat annyi pontot ér, amennyi a tipp oddsa. Egyenlő pontnál több találat dönt, és ha az is egyenlő, közösen nyertek. A kupáért XP és TippCoin nem jár.';
+  String get cups_rules => 'Minden találat annyi pontot ér, amennyi a tipp oddsa. Egyenlő pontnál több találat dönt, és ha az is egyenlő, közösen nyertek. A kupáért XP és TippCoin nem jár.';
 
   @override
-  String get cups_rules_week =>
-      'A leggyengébb heted a második héttől nem számít bele.';
+  String get cups_rules_week => 'A leggyengébb heted a második héttől nem számít bele.';
 
   @override
-  String get cups_rules_day =>
-      'Minden hét játéknapból a leggyengébb napod nem számít bele, a második naptól.';
+  String get cups_rules_day => 'Minden hét játéknapból a leggyengébb napod nem számít bele, a második naptól.';
 
   @override
   String cups_tippers(int count) {
@@ -4644,8 +4476,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get cups_no_friends => 'Még nincs barátod. Küldd el a linket!';
 
   @override
-  String get cups_link_intro =>
-      'Küldd el neki ezt a linket. Regisztráció után a kupádba kerül.';
+  String get cups_link_intro => 'Küldd el neki ezt a linket. Regisztráció után a kupádba kerül.';
 
   @override
   String cups_invite_message(String cup, String link) {
@@ -4667,15 +4498,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get cups_call_off => 'Kupa törlése';
 
   @override
-  String get cups_call_off_question =>
-      'Törlöd a kupát? A többi játékos értesítést kap róla.';
+  String get cups_call_off_question => 'Törlöd a kupát? A többi játékos értesítést kap róla.';
 
   @override
   String get cups_leave => 'Kilépés a kupából';
 
   @override
-  String get cups_leave_question =>
-      'Kilépsz a kupából? A pontjaid elvesznek, és visszatérni nem lehet.';
+  String get cups_leave_question => 'Kilépsz a kupából? A pontjaid elvesznek, és visszatérni nem lehet.';
 
   @override
   String cups_wins(int count) {
@@ -4688,15 +4517,13 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get cups_error_too_many =>
-      'Egyszerre ennél több kupát nem szervezhetsz. Előbb fejezzetek be egyet!';
+  String get cups_error_too_many => 'Egyszerre ennél több kupát nem szervezhetsz. Előbb fejezzetek be egyet!';
 
   @override
   String get cups_error_full => 'Ez a kupa megtelt.';
 
   @override
-  String get cups_error_closed =>
-      'Ez a kupa már elindult, nem lehet beszállni.';
+  String get cups_error_closed => 'Ez a kupa már elindult, nem lehet beszállni.';
 
   @override
   String get cups_error_unavailable => 'Ez a játékos most nem hívható meg.';
@@ -4711,14 +4538,17 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String event_cup_body(String code, String place) {
-    String _temp0 = intl.Intl.selectLogic(code, {
-      'invited': 'Meghívtak ebbe a kupába. Beszállsz?',
-      'started': 'Elindult a kupa. Tippelj!',
-      'won': 'Megnyerted a kupát! A neved felkerült rá.',
-      'over': 'Véget ért a kupa. A helyezésed: $place.',
-      'called_off': 'Ez a kupa elmaradt.',
-      'other': 'Hír a kupáról',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'invited': 'Meghívtak ebbe a kupába. Beszállsz?',
+        'started': 'Elindult a kupa. Tippelj!',
+        'won': 'Megnyerted a kupát! A neved felkerült rá.',
+        'over': 'Véget ért a kupa. A helyezésed: $place.',
+        'called_off': 'Ez a kupa elmaradt.',
+        'other': 'Hír a kupáról',
+      },
+    );
     return '$_temp0';
   }
 
@@ -4737,8 +4567,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get guide_welcome => 'Szia!';
 
   @override
-  String get guide_welcome_text =>
-      'A Tipsterinóban meccsekre tippelsz a barátaid és a gép ellen, valódi pénz nélkül. Körbenézünk? Fél perc az egész.';
+  String get guide_welcome_text => 'A Tipsterinóban meccsekre tippelsz a barátaid és a gép ellen, valódi pénz nélkül. Körbenézünk? Fél perc az egész.';
 
   @override
   String get guide_begin => 'Kezdjük!';
@@ -4753,26 +4582,22 @@ class AppLocalizationsHu extends AppLocalizations {
   String get guide_play => 'Itt játszol másokkal';
 
   @override
-  String get guide_play_text =>
-      'Hívd ki egy barátodat, vagy játssz a gép ellen! TippCoint egyikhez sem kell feltenni.';
+  String get guide_play_text => 'Hívd ki egy barátodat, vagy játssz a gép ellen! TippCoint egyikhez sem kell feltenni.';
 
   @override
   String get guide_friends => 'Hozd a barátaidat is!';
 
   @override
-  String get guide_friends_text =>
-      'Itt rájuk kereshetsz név szerint, vagy küldhetsz nekik meghívólinket.';
+  String get guide_friends_text => 'Itt rájuk kereshetsz név szerint, vagy küldhetsz nekik meghívólinket.';
 
   @override
   String get guide_team => 'Csapatban könnyebb';
 
   @override
-  String get guide_team_together =>
-      'Ha neked rosszul megy, a többiek még megfordíthatják a heti csapatmeccset.';
+  String get guide_team_together => 'Ha neked rosszul megy, a többiek még megfordíthatják a heti csapatmeccset.';
 
   @override
-  String get guide_team_week_off =>
-      'Ha egy hét kimarad neked, a többiek akkor is játszanak a csapatért.';
+  String get guide_team_week_off => 'Ha egy hét kimarad neked, a többiek akkor is játszanak a csapatért.';
 
   @override
   String get guide_team_chat => 'A tippeket megbeszélhetitek a csapatchatben.';
@@ -4784,8 +4609,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get guide_ticket => 'Szelvényt is összerakhatsz';
 
   @override
-  String get guide_ticket_text =>
-      'Koppints egy oddsra, és már a szelvényeden van. Ehhez TippCoin kell, és naponta felvehetsz egy kis utánpótlást.';
+  String get guide_ticket_text => 'Koppints egy oddsra, és már a szelvényeden van. Ehhez TippCoin kell, és naponta felvehetsz egy kis utánpótlást.';
 
   @override
   String get guide_start => 'Kezdődhet a játék!';
@@ -4794,12 +4618,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get guide_start_machine => 'A gép ellen máris játszhatsz.';
 
   @override
-  String get guide_start_steps =>
-      'Az „Első lépések” mutatja, mit érdemes még kipróbálni.';
+  String get guide_start_steps => 'Az „Első lépések” mutatja, mit érdemes még kipróbálni.';
 
   @override
-  String get guide_start_again =>
-      'Ezt az útmutatót a Beállításokból bármikor újraindíthatod.';
+  String get guide_start_again => 'Ezt az útmutatót a Beállításokból bármikor újraindíthatod.';
 
   @override
   String get guide_play_machine => 'Játszom a gép ellen';
@@ -4810,5 +4632,110 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String guide_progress(int step, int count) {
     return '$step. lépés, összesen $count';
+  }
+
+  @override
+  String get shirt_title => 'Saját mez';
+
+  @override
+  String get shirt_design => 'Mezt tervezek';
+
+  @override
+  String get shirt_change => 'Átszínezem a mezem';
+
+  @override
+  String get shirt_pattern => 'Minta';
+
+  @override
+  String get shirt_colors => 'Színek';
+
+  @override
+  String get shirt_save => 'Mentem a mezt';
+
+  @override
+  String get shirt_saved => 'Kész, ez most a te mezed!';
+
+  @override
+  String get shirt_remove => 'Leveszem a mezt';
+
+  @override
+  String get shirt_removed => 'Levetted a mezt.';
+
+  @override
+  String get shirt_not_allowed => 'Új mezt most nem tervezhetsz. Amid van, az megmarad.';
+
+  @override
+  String get shirt_load_error => 'A mez nem töltődött be.';
+
+  @override
+  String get shirt_where => 'A mezed a profilodon, a kihívásokban, a kupákban és a csapatodnál látszik, a felhasználóneveddel a hátán. Aki az avatarodat látja, az a mezedet is.';
+
+  @override
+  String shirt_number(int number) {
+    return '$number. szám';
+  }
+
+  @override
+  String get shirt_number_less => 'Kisebb szám';
+
+  @override
+  String get shirt_number_more => 'Nagyobb szám';
+
+  @override
+  String shirt_pattern_name(String pattern) {
+    String _temp0 = intl.Intl.selectLogic(
+      pattern,
+      {
+        'plain': 'Egyszínű',
+        'stripes': 'Csíkos',
+        'hoops': 'Karikás',
+        'halves': 'Felezett',
+        'sash': 'Átlós sáv',
+        'checks': 'Kockás',
+        'chevron': 'V alakú',
+        'band': 'Mellcsík',
+        'lightning': 'Villám',
+        'rays': 'Napsugár',
+        'other': '?',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shirt_color(String color) {
+    String _temp0 = intl.Intl.selectLogic(
+      color,
+      {
+        'red': 'Piros',
+        'burgundy': 'Bordó',
+        'orange': 'Narancs',
+        'yellow': 'Sárga',
+        'green': 'Zöld',
+        'teal': 'Türkiz',
+        'sky': 'Égkék',
+        'blue': 'Kék',
+        'purple': 'Lila',
+        'pink': 'Rózsaszín',
+        'white': 'Fehér',
+        'black': 'Fekete',
+        'other': '?',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shirt_part(String part) {
+    String _temp0 = intl.Intl.selectLogic(
+      part,
+      {
+        'main': 'Alap',
+        'pattern': 'Minta',
+        'sleeves': 'Ujj és gallér',
+        'other': '?',
+      },
+    );
+    return '$_temp0';
   }
 }

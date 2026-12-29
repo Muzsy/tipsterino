@@ -62,8 +62,7 @@ import 'app_localizations_hu.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,18 +82,17 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('hu'),
+    Locale('hu')
   ];
 
   /// No description provided for @appTitle.
@@ -6648,12 +6645,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Counted this week: challenges {challenges}/{maxChallenges}, games against the machine {machine}/{maxMachine}'**
-  String shop_week(
-    int challenges,
-    int maxChallenges,
-    int machine,
-    int maxMachine,
-  );
+  String shop_week(int challenges, int maxChallenges, int machine, int maxMachine);
 
   /// No description provided for @shop_no_money.
   ///
@@ -7740,10 +7732,117 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Step {step} of {count}'**
   String guide_progress(int step, int count);
+
+  /// No description provided for @shirt_title.
+  ///
+  /// In en, this message translates to:
+  /// **'My shirt'**
+  String get shirt_title;
+
+  /// No description provided for @shirt_design.
+  ///
+  /// In en, this message translates to:
+  /// **'Design a shirt'**
+  String get shirt_design;
+
+  /// No description provided for @shirt_change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change my shirt'**
+  String get shirt_change;
+
+  /// No description provided for @shirt_pattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern'**
+  String get shirt_pattern;
+
+  /// No description provided for @shirt_colors.
+  ///
+  /// In en, this message translates to:
+  /// **'Colours'**
+  String get shirt_colors;
+
+  /// No description provided for @shirt_save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the shirt'**
+  String get shirt_save;
+
+  /// No description provided for @shirt_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Done, this is your shirt now!'**
+  String get shirt_saved;
+
+  /// No description provided for @shirt_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the shirt off'**
+  String get shirt_remove;
+
+  /// No description provided for @shirt_removed.
+  ///
+  /// In en, this message translates to:
+  /// **'You took the shirt off.'**
+  String get shirt_removed;
+
+  /// No description provided for @shirt_not_allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You can’t design a new shirt right now. The one you have stays.'**
+  String get shirt_not_allowed;
+
+  /// No description provided for @shirt_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The shirt could not be loaded.'**
+  String get shirt_load_error;
+
+  /// No description provided for @shirt_where.
+  ///
+  /// In en, this message translates to:
+  /// **'Your shirt shows on your profile, in challenges, in cups and in your team, with your nickname on the back. Whoever sees your avatar sees your shirt too.'**
+  String get shirt_where;
+
+  /// No description provided for @shirt_number.
+  ///
+  /// In en, this message translates to:
+  /// **'Number {number}'**
+  String shirt_number(int number);
+
+  /// No description provided for @shirt_number_less.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower number'**
+  String get shirt_number_less;
+
+  /// No description provided for @shirt_number_more.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher number'**
+  String get shirt_number_more;
+
+  /// No description provided for @shirt_pattern_name.
+  ///
+  /// In en, this message translates to:
+  /// **'{pattern, select, plain{Plain} stripes{Stripes} hoops{Hoops} halves{Halves} sash{Sash} checks{Checks} chevron{Chevron} band{Chest band} lightning{Lightning} rays{Sun rays} other{?}}'**
+  String shirt_pattern_name(String pattern);
+
+  /// No description provided for @shirt_color.
+  ///
+  /// In en, this message translates to:
+  /// **'{color, select, red{Red} burgundy{Burgundy} orange{Orange} yellow{Yellow} green{Green} teal{Teal} sky{Sky blue} blue{Blue} purple{Purple} pink{Pink} white{White} black{Black} other{?}}'**
+  String shirt_color(String color);
+
+  /// No description provided for @shirt_part.
+  ///
+  /// In en, this message translates to:
+  /// **'{part, select, main{Base} pattern{Pattern} sleeves{Sleeves and collar} other{?}}'**
+  String shirt_part(String part);
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -7752,26 +7851,25 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
-    case 'hu':
-      return AppLocalizationsHu();
+    case 'en': return AppLocalizationsEn();
+    case 'hu': return AppLocalizationsHu();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }

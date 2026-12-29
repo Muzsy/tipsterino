@@ -44,6 +44,7 @@ import 'package:tipsterino/src/features/profile/presentation/screens/profile_scr
 import 'package:tipsterino/src/features/profile/presentation/screens/user_profile_screen.dart';
 import 'package:tipsterino/src/features/safety/presentation/blocked_users_screen.dart';
 import 'package:tipsterino/src/features/settings/presentation/screens/settings_screen.dart';
+import 'package:tipsterino/src/features/shirts/presentation/screens/shirt_screen.dart';
 import 'package:tipsterino/src/features/shop/presentation/screens/shop_screen.dart';
 import 'package:tipsterino/src/features/tasks/presentation/screens/tasks_screen.dart';
 import 'package:tipsterino/src/features/teams/presentation/screens/team_chat_screen.dart';
@@ -333,6 +334,16 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
                 ],
               ),
             ],
+          ),
+          // Auth-gated: not in the guest allowlist.
+          GoRoute(
+            path: '/shirt',
+            name: 'shirt',
+            builder: (context, state) => const FeatureGate(
+              setting: 'own_shirt_enabled',
+              fallback: '/profile',
+              child: ShirtScreen(),
+            ),
           ),
           // Auth-gated: not in the guest allowlist.
           GoRoute(

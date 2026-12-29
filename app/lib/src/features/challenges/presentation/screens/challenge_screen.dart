@@ -13,6 +13,7 @@ import 'package:tipsterino/src/features/friends/providers/friends_providers.dart
 import 'package:tipsterino/src/features/match_questions/presentation/widgets/match_questions_section.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
+import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
@@ -308,7 +309,11 @@ class _Header extends ConsumerWidget {
                 spacing: 8,
                 children: [
                   Expanded(
-                    child: _Side(profile: me, name: loc.challenges_you),
+                    child: _Side(
+                      profile: me,
+                      name: loc.challenges_you,
+                      otherId: challenge.opponent.id,
+                    ),
                   ),
                   Text(
                     challenge.canTipAt(now)
@@ -322,6 +327,7 @@ class _Header extends ConsumerWidget {
                     child: _Side(
                       profile: challenge.opponent,
                       name: challenge.opponent.nickname,
+                      otherId: me?.id ?? '',
                     ),
                   ),
                 ],
@@ -347,26 +353,48 @@ class _Header extends ConsumerWidget {
   }
 }
 
-class _Side extends StatelessWidget {
-  const _Side({required this.profile, required this.name});
+/// A player in the own shirt. Who has none, stands there with the avatar: a big one
+/// against a shirt.
+class _Side extends ConsumerWidget {
+  const _Side({
+    required this.profile,
+    required this.name,
+    required this.otherId,
+  });
 
   final FriendProfile? profile;
   final String name;
 
+  /// The player on the other side.
+  final String otherId;
+
+  static const _shirtWidth = 96.0;
+
   @override
-  Widget build(BuildContext context) => Column(
-    spacing: 4,
-    children: [
-      ProfileAvatar(
-        profile: profile ?? FriendProfile(id: '', nickname: name),
-        radius: 28,
-      ),
-      Text(
-        name,
-        textAlign: TextAlign.center,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-      ),
-    ],
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final profile = this.profile ?? FriendProfile(id: '', nickname: name);
+    final shirt = ref.watch(shirtProvider(profile.id)).valueOrNull;
+    final isAgainstShirt =
+        ref.watch(shirtProvider(otherId)).valueOrNull != null;
+    return Column(
+      spacing: 4,
+      children: [
+        if (shirt != null)
+          ShirtPicture(shirt, name: profile.nickname, width: _shirtWidth)
+        else if (isAgainstShirt)
+          SizedBox(
+            height: _shirtWidth * 1.07,
+            child: Center(child: ProfileAvatar(profile: profile, radius: 44)),
+          )
+        else
+          ProfileAvatar(profile: profile, radius: 28),
+        Text(
+          name,
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ],
+    );
+  }
 }

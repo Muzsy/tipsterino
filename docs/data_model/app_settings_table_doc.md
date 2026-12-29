@@ -46,6 +46,7 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 | `cup_min_players`, `cup_max_players` | 4, 16 | 7 |
 | `cup_week_matches`, `cup_day_matches` | 5, 3 | 7 |
 | `cups_per_organiser`, `cup_waiting_days` | 2, 14 | 7 |
+| `own_shirt_enabled` | 0 (kikapcsolva) | 7 |
 | `shop_enabled` | 0 (kikapcsolva) | 7 |
 | `shop_game_points`, `shop_win_points` | 1, 1 | 7 |
 | `shop_challenges_per_week`, `shop_same_friend_per_week`, `shop_machine_per_week` | 3, 2, 3 | 7 |

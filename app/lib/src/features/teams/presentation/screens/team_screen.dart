@@ -9,10 +9,10 @@ import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
-import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/features/notifications/presentation/widgets/news_badge.dart';
+import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/hero_box.dart';
@@ -232,7 +232,14 @@ class _TeamView extends ConsumerWidget {
             match.isOpenAt(now) ? loc.teams_players_open : loc.teams_players,
           ),
           for (final player in match.players)
-            _PlayerRow(player: player, match: match, now: now),
+            _PlayerRow(
+              player: player,
+              listedIds: [
+                for (final player in match.players) ?player.profile?.id,
+              ],
+              match: match,
+              now: now,
+            ),
           if (match.tippers < match.minTippers)
             Padding(
               padding: const EdgeInsets.only(top: 8),
@@ -411,11 +418,13 @@ class _Names extends StatelessWidget {
 class _PlayerRow extends StatelessWidget {
   const _PlayerRow({
     required this.player,
+    required this.listedIds,
     required this.match,
     required this.now,
   });
 
   final TeamPlayer player;
+  final List<String> listedIds;
   final TeamMatch match;
   final DateTime now;
 
@@ -428,9 +437,7 @@ class _PlayerRow extends StatelessWidget {
     return ListTile(
       tileColor: player.isMe ? skin.palette.tint : null,
       shape: RoundedRectangleBorder(borderRadius: skin.controlRadius),
-      leading: ProfileAvatar(
-        profile: player.profile ?? const FriendProfile(id: '', nickname: ''),
-      ),
+      leading: PlayerPicture(profile: player.profile, listedIds: listedIds),
       title: Text(player.isMe ? loc.teams_me(name) : name),
       subtitle: Text(
         player.hasTipped

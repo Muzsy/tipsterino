@@ -1,0 +1,122 @@
+/// The names are the codes of the server.
+enum ShirtPattern {
+  plain,
+  stripes,
+  hoops,
+  halves,
+  sash,
+  checks,
+  chevron,
+  band,
+  lightning,
+  rays,
+}
+
+/// The names are the codes of the server.
+enum ShirtColor {
+  red,
+  burgundy,
+  orange,
+  yellow,
+  green,
+  teal,
+  sky,
+  blue,
+  purple,
+  pink,
+  white,
+  black,
+}
+
+/// The parts of a shirt that have a colour of their own.
+enum ShirtPart { main, pattern, sleeves }
+
+/// The football shirt that a user designed.
+class Shirt {
+  const Shirt({
+    required this.pattern,
+    required this.main,
+    required this.second,
+    required this.sleeves,
+    required this.number,
+  });
+
+  /// What the designer starts with.
+  static const initial = Shirt(
+    pattern: ShirtPattern.sash,
+    main: ShirtColor.blue,
+    second: ShirtColor.yellow,
+    sleeves: ShirtColor.white,
+    number: 10,
+  );
+
+  static const maxNumber = 99;
+
+  final ShirtPattern pattern;
+  final ShirtColor main;
+
+  /// Of the pattern.
+  final ShirtColor second;
+
+  /// Of the sleeves and the collar.
+  final ShirtColor sleeves;
+
+  /// From 1 to [maxNumber].
+  final int number;
+
+  /// Null when a newer server knows more than this app.
+  static Shirt? tryParse(Map<String, dynamic> map) {
+    final pattern = ShirtPattern.values.asNameMap()[map['pattern']];
+    final colors = ShirtColor.values.asNameMap();
+    final main = colors[map['main']];
+    final second = colors[map['second']];
+    final sleeves = colors[map['sleeves']];
+    if (pattern == null || main == null || second == null || sleeves == null) {
+      return null;
+    }
+    return Shirt(
+      pattern: pattern,
+      main: main,
+      second: second,
+      sleeves: sleeves,
+      number: map['number'] as int,
+    );
+  }
+
+  ShirtColor colorOf(ShirtPart part) => switch (part) {
+    ShirtPart.main => main,
+    ShirtPart.pattern => second,
+    ShirtPart.sleeves => sleeves,
+  };
+
+  Shirt copyWith({ShirtPattern? pattern, int? number}) => Shirt(
+    pattern: pattern ?? this.pattern,
+    main: main,
+    second: second,
+    sleeves: sleeves,
+    number: number ?? this.number,
+  );
+
+  Shirt paint(ShirtPart part, ShirtColor color) => Shirt(
+    pattern: pattern,
+    main: part == ShirtPart.main ? color : main,
+    second: part == ShirtPart.pattern ? color : second,
+    sleeves: part == ShirtPart.sleeves ? color : sleeves,
+    number: number,
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      other is Shirt &&
+      other.pattern == pattern &&
+      other.main == main &&
+      other.second == second &&
+      other.sleeves == sleeves &&
+      other.number == number;
+
+  @override
+  int get hashCode => Object.hash(pattern, main, second, sleeves, number);
+}
+
+/// The user's own shirt, null when there is none, and whether it may be designed.
+typedef MyShirt = ({Shirt? shirt, bool canDesign});
