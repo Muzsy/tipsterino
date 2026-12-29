@@ -7,7 +7,7 @@ Minden hónapnak egy ajándéka van, felváltva egy avatar és egy gólöröm. A
 | --- | --- | --- |
 | `monthly_gifts_enabled` | 0 | az ajándékok és a jelvény. 0 = ki, 1 = be, 2 = csak a tesztelőknek |
 
-Bekapcsolás előtt az adatkezelési tájékoztatóba és a fióktörlési oldalra be kell írni, milyen adat keletkezik.
+Az ajándékok szövege az adatkezelési tájékoztatóban és a fióktörlési oldalon benne van. Bekapcsolás előtt ezeket az oldalakat is ki kell adni.
 
 ## Ki kapja
 Most mindenki, aki abban a hónapban megnyitja az appot. A fizetős csomag indulásakor ezt egyetlen helyen kell átírni, a `gets_monthly_gift()` függvényben: aki az adott hónapra klubtag. A hónap magyar idő szerint vált.
