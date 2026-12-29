@@ -10,8 +10,8 @@ Heti játék barát nélkül is: a játékos ugyanarra az 5 meccsre tippel, mint
 | `machine_round_min_matches` | 3 | péntektől ennyi meccs is elég |
 | `machine_win_xp` | 30 | a heti forduló győzelmének XP-je |
 | `machine_games_enabled` | 0 | játék bármikor, választott meccsekre: 0 = ki, 1 = be, 2 = csak a tesztelőknek. A `machine_enabled` is kell hozzá |
-| `machine_game_win_xp` | 10 | választott játék: naponta egy győzelem XP-je |
-| `machine_games_per_day` | 5 | választott játék: ennyit indíthat egy játékos 24 óra alatt |
+| `machine_game_win_xp`, `machine_game_second_win_xp`, `machine_game_third_win_xp` | 10, 5, 5 | választott játék: a nap első, második és harmadik győzelmének XP-je |
+| `machine_games_per_day` | 3 | választott játék: ennyit indíthat egy játékos egy magyar nap alatt |
 
 Bekapcsolás előtt az adatkezelési tájékoztatóba be kell kerülnie, hogy ezeket a tippeket is tároljuk. A választott játék szövege az ÁSZF-ben és a tájékoztatóban benne van; a `machine_games_enabled` bekapcsolása előtt az oldalakat is ki kell adni.
 
@@ -24,7 +24,7 @@ Bekapcsolás előtt az adatkezelési tájékoztatóba be kell kerülnie, hogy ez
 A játékos maga választ 3–5 meccset (`challenge_min_matches`, `challenge_max_matches`), és a tippjeivel együtt indítja a játékot.
 - Ugyanazokban a táblákban van, mint a heti forduló: a `machine_rounds` sorában a `week` üres, a `user_id` a játékos. Ami a heti fordulóról szól, az a `week is not null` sorokat nézze.
 - Az odds az indításkor rögzül. A határidő, a módosítás, a pontozás és a lezárás a heti fordulóéval azonos.
-- XP naponta (magyar nap, a lezárás napja) egy győzelemért jár: az `xp_ledger` hivatkozása `game:<nap>`. A további győzelem 0 XP, ezt a `machine_rounds.win_xp` őrzi.
+- XP naponta (magyar nap, a lezárás napja) az első három győzelemért jár, a lezárás sorrendjében; mindegy, hányadikként indította. Az `xp_ledger` hivatkozása `game:<nap>`, `game:<nap>:2` és `game:<nap>:3`. További győzelem 0 XP. A kapott értéket a `machine_rounds.win_xp` őrzi.
 - Más nem látja, és a fiókkal együtt törlődik.
 - A lezárás eseményének adatában `game_id` is van, ez nyitja meg a játékot.
 

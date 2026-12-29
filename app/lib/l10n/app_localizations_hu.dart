@@ -3357,8 +3357,8 @@ class AppLocalizationsHu extends AppLocalizations {
   String get machine_start => 'Játék indítása';
 
   @override
-  String machine_game_rules_xp(int xp) {
-    return 'Naponta egy győzelemért $xp XP jár.';
+  String machine_game_rules_wins(int first, int second, int third) {
+    return 'Naponta legfeljebb három győzelemért jár XP: $first, $second és $third.';
   }
 
   @override

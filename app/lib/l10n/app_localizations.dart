@@ -5669,11 +5669,11 @@ abstract class AppLocalizations {
   /// **'Start the game'**
   String get machine_start;
 
-  /// No description provided for @machine_game_rules_xp.
+  /// No description provided for @machine_game_rules_wins.
   ///
   /// In en, this message translates to:
-  /// **'One win a day is worth {xp} XP.'**
-  String machine_game_rules_xp(int xp);
+  /// **'Up to three wins a day are worth XP: {first}, {second} and {third}.'**
+  String machine_game_rules_wins(int first, int second, int third);
 
   /// No description provided for @machine_game_not_found.
   ///

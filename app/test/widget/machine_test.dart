@@ -173,6 +173,8 @@ void main() {
               'machine_enabled': isEnabled ? 1 : 0,
               'machine_games_enabled': hasGames ? 1 : 0,
               'machine_game_win_xp': 10,
+              'machine_game_second_win_xp': 5,
+              'machine_game_third_win_xp': 5,
               'challenge_min_matches': 3,
               'challenge_max_matches': 5,
             }),
@@ -317,7 +319,10 @@ void main() {
     await tester.tap(find.text(loc.highlight_do_machine));
     await tester.pumpAndSettle();
     expect(find.text(loc.machine_choose(3, 5)), findsOneWidget);
-    expect(find.textContaining(loc.machine_game_rules_xp(10)), findsOneWidget);
+    expect(
+      find.textContaining(loc.machine_game_rules_wins(10, 5, 5)),
+      findsOneWidget,
+    );
 
     final start = find.widgetWithText(FilledButton, loc.machine_start);
     Finder homeOdds(int id) => find.text('$id.10');

@@ -3433,8 +3433,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get machine_start => 'Start the game';
 
   @override
-  String machine_game_rules_xp(int xp) {
-    return 'One win a day is worth $xp XP.';
+  String machine_game_rules_wins(int first, int second, int third) {
+    return 'Up to three wins a day are worth XP: $first, $second and $third.';
   }
 
   @override
