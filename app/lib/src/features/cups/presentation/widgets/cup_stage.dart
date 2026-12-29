@@ -1,7 +1,10 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
+import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/theme/look_palette.dart';
 import 'package:tipsterino/src/shared/widgets/hero_box.dart';
@@ -10,12 +13,13 @@ import '../../domain/cup.dart';
 import 'trophy_picture.dart';
 
 /// The trophy in the light, with what there is to say about it below.
-class CupStage extends StatelessWidget {
+class CupStage extends ConsumerWidget {
   const CupStage({
     super.key,
     required this.trophy,
     this.engraving = '',
     this.isWon = false,
+    this.winners = const [],
     required this.children,
   });
 
@@ -24,21 +28,45 @@ class CupStage extends StatelessWidget {
 
   /// Confetti for a finished cup.
   final bool isWon;
+
+  /// The shirts of the first two stand beside the trophy.
+  final List<FriendProfile> winners;
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => HeroBox(
-    background: CustomPaint(
-      painter: _StagePainter(AppSkin.of(context).palette, hasConfetti: isWon),
-    ),
-    child: Column(
-      spacing: 8,
-      children: [
-        TrophyPicture(trophy, engraving: engraving),
-        ...children,
-      ],
-    ),
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final shirts = [
+      for (final winner in winners)
+        if (ref.watch(shirtProvider(winner.id)).valueOrNull case final shirt?)
+          ShirtPicture(shirt, name: winner.nickname, width: 88),
+    ];
+    return HeroBox(
+      background: CustomPaint(
+        painter: _StagePainter(AppSkin.of(context).palette, hasConfetti: isWon),
+      ),
+      child: Column(
+        spacing: 8,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              if (shirts.length > 1) shirts[1],
+              // Smaller only where the shirts leave no place for it.
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: TrophyPicture(trophy, engraving: engraving),
+                ),
+              ),
+              if (shirts.isNotEmpty) shirts.first,
+            ],
+          ),
+          ...children,
+        ],
+      ),
+    );
+  }
 }
 
 class _StagePainter extends CustomPainter {

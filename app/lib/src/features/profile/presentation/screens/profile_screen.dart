@@ -9,10 +9,10 @@ import 'package:tipsterino/src/features/leaderboard/presentation/widgets/medals_
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/badges/presentation/state/badges_providers.dart';
 import 'package:tipsterino/src/features/badges/presentation/widgets/badges_card.dart';
-import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/play/play.dart';
+import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
 import 'package:tipsterino/src/features/tasks/presentation/widgets/level_progress.dart';
@@ -63,6 +63,7 @@ class ProfileScreen extends ConsumerWidget {
           ref.refresh(badgesProvider(null).future),
           ref.refresh(taskBoardProvider.future),
           ref.refresh(shopProvider.future),
+          ref.refresh(myShirtProvider.future),
         ]),
         child: ListView(
           padding: const EdgeInsets.all(16),
@@ -199,9 +200,10 @@ class _Header extends ConsumerWidget {
       authNotifierProvider.select((state) => state.session?.user.email),
     );
     final rewards = ref.watch(levelRewardsProvider).valueOrNull;
+    final myShirt = ref.watch(myShirtProvider).valueOrNull;
     return Column(
       children: [
-        ProfileAvatar(profile: profile.profile, radius: 48),
+        ProfilePicture(profile.profile),
         TextButton(
           onPressed: () => _changeAvatar(context, ref),
           child: Text(loc.auth_avatar_change),
@@ -214,6 +216,14 @@ class _Header extends ConsumerWidget {
               rewards: rewards,
             ),
             child: Text(loc.look_change),
+          ),
+        // Without the right to design, only to take it off.
+        if (myShirt != null && (myShirt.canDesign || myShirt.shirt != null))
+          TextButton(
+            onPressed: () => context.pushNamed('shirt'),
+            child: Text(
+              myShirt.shirt == null ? loc.shirt_design : loc.shirt_change,
+            ),
           ),
         Text(profile.profile.nickname, style: textTheme.headlineSmall),
         if (email != null) Text(email, style: textTheme.bodySmall),

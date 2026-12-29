@@ -1,7 +1,6 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/batch_loader.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
@@ -31,42 +30,15 @@ final _activeRepositoryProvider = Provider<LevelLooksRepository?>((ref) {
 
 /// Asks for the avatars of a screen in one call. Invalidate it to load every look
 /// again.
-final lookLoaderProvider = Provider<LookLoader?>((ref) {
+final lookLoaderProvider = Provider<BatchLoader<LevelLook>?>((ref) {
   final repository = ref.watch(_activeRepositoryProvider);
-  return repository == null ? null : LookLoader(repository);
+  return repository == null
+      ? null
+      : BatchLoader(
+          repository.fetchLooks,
+          maxIds: LevelLooksRepository.maxUsers,
+        );
 });
-
-class LookLoader {
-  LookLoader(this._repository);
-
-  final LevelLooksRepository _repository;
-  final _waiting = <String, Completer<LevelLook?>>{};
-
-  Future<LevelLook?> load(String userId) {
-    if (_waiting.isEmpty) scheduleMicrotask(_send);
-    return (_waiting[userId] ??= Completer()).future;
-  }
-
-  Future<void> _send() async {
-    final waiting = Map.of(_waiting);
-    _waiting.clear();
-    final ids = [...waiting.keys];
-    const size = LevelLooksRepository.maxUsers;
-    for (var start = 0; start < ids.length; start += size) {
-      final part = ids.skip(start).take(size).toList();
-      try {
-        final looks = await _repository.fetchLooks(part);
-        for (final id in part) {
-          waiting[id]!.complete(looks[id]);
-        }
-      } catch (error, stack) {
-        for (final id in part) {
-          waiting[id]!.completeError(error, stack);
-        }
-      }
-    }
-  }
-}
 
 /// What a user wears. Null when nothing, or when it cannot be seen. Kept, because
 /// the same avatars come again on every screen.

@@ -10,10 +10,10 @@ import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.d
 import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/friends/data/friends_repository.dart';
 import 'package:tipsterino/src/features/friends/presentation/friend_error_text.dart';
-import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/safety/data/safety_repository.dart';
 import 'package:tipsterino/src/features/safety/presentation/safety_actions.dart';
+import 'package:tipsterino/src/features/shirts/shirts.dart';
 
 import '../../domain/user_profile.dart';
 import '../state/profile_providers.dart';
@@ -152,7 +152,7 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                 Column(
                   spacing: 8,
                   children: [
-                    ProfileAvatar(profile: profile.profile, radius: 48),
+                    ProfilePicture(profile.profile),
                     Text(
                       profile.profile.nickname,
                       style: Theme.of(context).textTheme.headlineSmall,

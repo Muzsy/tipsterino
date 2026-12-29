@@ -1,0 +1,32 @@
+# Saját mez
+
+A játékos mezt tervez magának: egy minta a tízből, három szín a tizenkettőből (alap, minta, ujj és gallér) és egy szám 1 és 99 között. A hátán a felhasználóneve áll. Más szöveg vagy kép nem kerülhet rá, ezért nem kell moderálni. Csak kinézet: pontot, XP-t és előnyt nem ad.
+
+## Be- és kikapcsolás
+| `app_settings` kulcs | Alapérték | Mit állít |
+| --- | --- | --- |
+| `own_shirt_enabled` | 0 | 0 = ki, 1 = be, 2 = csak a tesztelőknek |
+
+**Bekapcsolás előtt** az adatkezelési tájékoztatóba be kell írni a mezt: mit tárolunk, és ki látja.
+
+## Ki tervezhet
+Most mindenki. A terv szerint a fizetős csomag része lesz, de még eldőlhet úgy is, hogy a boltba kerül. Ezt egyetlen helyen kell átírni, a `can_design_shirt()` függvényben; az app a `get_my_shirt()` válaszából tudja meg, a `save_shirt()` pedig ugyanezt ellenőrzi.
+
+- Akinek megszűnik a joga, annak a meze **megmarad**, de átszínezni nem tudja. Levenni bárki leveheti a sajátját.
+- A bolt kész mezt úgy adhat, hogy ugyanilyen sort ír a `shirts` táblába: a rajz kész hozzá.
+
+## Hol látszik
+Mindenkinek, aki az avatart is látja a bejelentkezett felhasználók közül; letiltott felek között nem.
+
+- profil: az avatar mellett (`ProfilePicture`)
+- kihívás fejléce: a két mez egymással szemben. Akinek nincs, az mez ellen nagy avatarral áll ott
+- kupa és csapat névsora: kicsiben, csak a szám (`PlayerPicture`). Ha a névsorban senkinek nincs meze, nem foglal helyet
+- a kupa győztesénél a kupa mellett, holtversenynél legfeljebb kettő
+
+## Rajz
+A mezt az app rajzolja (`shirt_drawing.dart`), a színek minden kinézetben ugyanazok (`shirt_colors.dart`). A felirat fehér vagy sötétkék, amelyik jobban olvasható, a másik színnel körberajzolva.
+
+**Új minta vagy szín:** a `shirts` tábla ellenőrzésébe és a `ShirtPattern` vagy `ShirtColor` értékei közé kell felvenni, névvel az ARB-fájlokban. Olyan mezt, amelyet egy régebbi app nem ismer, az app kihagy.
+
+## Szerver
+Migráció: `20261229190000_own_shirts.sql`, ellenőrzés: `supabase/sql_checks/shirts_checks.sql`. A táblához a kliens nem fér hozzá, csak a függvényekhez. A `get_shirts()` egy képernyő összes játékosát egy hívásban adja (`BatchLoader`). Fióktörléskor a mez is törlődik.

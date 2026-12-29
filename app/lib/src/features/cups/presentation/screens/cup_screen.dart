@@ -7,9 +7,9 @@ import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
-import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/invites/presentation/state/invites_providers.dart';
+import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/teams/presentation/widgets/ask_dialogs.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
@@ -178,6 +178,7 @@ class _CupScreenState extends ConsumerState<CupScreen> {
       trophy: cup.trophy,
       engraving: winners.isEmpty ? cup.name : loc.cupNames(winners),
       isWon: winners.isNotEmpty,
+      winners: [for (final winner in winners) ?winner.profile],
       children: [
         Builder(
           builder: (context) => Column(
@@ -285,7 +286,11 @@ class _CupScreenState extends ConsumerState<CupScreen> {
         hasPoints ? loc.cups_table : loc.cups_players(cup.players.length),
       ),
       for (final player in cup.players)
-        _PlayerRow(player: player, hasPoints: hasPoints),
+        _PlayerRow(
+          player: player,
+          listedIds: [for (final player in cup.players) ?player.profile?.id],
+          hasPoints: hasPoints,
+        ),
       for (final profile in cup.invited)
         if (cup.isJoinable && !cup.isFinished)
           ListTile(
@@ -333,9 +338,14 @@ class _CupScreenState extends ConsumerState<CupScreen> {
 }
 
 class _PlayerRow extends StatelessWidget {
-  const _PlayerRow({required this.player, required this.hasPoints});
+  const _PlayerRow({
+    required this.player,
+    required this.listedIds,
+    required this.hasPoints,
+  });
 
   final CupPlayer player;
+  final List<String> listedIds;
   final bool hasPoints;
 
   @override
@@ -352,10 +362,7 @@ class _PlayerRow extends StatelessWidget {
         spacing: 8,
         children: [
           if (hasPoints) Text('${player.place}.', style: textTheme.titleMedium),
-          ProfileAvatar(
-            profile:
-                player.profile ?? const FriendProfile(id: '', nickname: ''),
-          ),
+          PlayerPicture(profile: player.profile, listedIds: listedIds),
         ],
       ),
       title: Text(player.isMe ? loc.teams_me(name) : name),
