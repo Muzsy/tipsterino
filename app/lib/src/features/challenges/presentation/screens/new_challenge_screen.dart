@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
+import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
 
@@ -55,7 +56,9 @@ class _NewChallengeScreenState extends ConsumerState<NewChallengeScreen> {
     if (!mounted) return;
     switch (answer) {
       case ChallengeSaved(:final challenge):
-        ref.invalidate(challengesProvider);
+        ref
+          ..invalidate(challengesProvider)
+          ..invalidate(challengesLeftProvider);
         // Back leads to the list, not to a second challenge.
         context.goNamed(
           'challenge',
@@ -64,6 +67,9 @@ class _NewChallengeScreenState extends ConsumerState<NewChallengeScreen> {
       case final ChallengeRefused refusal:
         if (refusal.reason == 'matches_unavailable') {
           ref.invalidate(upcomingMatchesProvider);
+        }
+        if (refusal.reason == 'too_many_challenges') {
+          ref.invalidate(challengesLeftProvider);
         }
         _show(loc.challengeRefusal(refusal));
       case null:
@@ -80,6 +86,12 @@ class _NewChallengeScreenState extends ConsumerState<NewChallengeScreen> {
             .valueOrNull
             ?.nickname ??
         loc.challenges_friend;
+    if (ref.watch(challengesLeftProvider).valueOrNull == 0) {
+      return Scaffold(
+        appBar: AppBar(title: Text(loc.challenges_new)),
+        body: MessageView(text: loc.challenges_used),
+      );
+    }
     return TipChooser(
       title: loc.challenges_new,
       intro: (min, max) => min == null || max == null

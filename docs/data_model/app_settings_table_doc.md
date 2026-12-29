@@ -22,7 +22,7 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 | `tasks_per_day`, `tasks_per_week` | 3, 3 | 7 |
 | `xp_level_step` | 100 | 7 |
 | `challenge_min_matches`, `challenge_max_matches` | 3, 5 | 7 |
-| `challenges_per_day` | 5 | 7 |
+| `challenges_per_day` | 2 | 7 |
 | `challenge_win_xp` | 30 | 7 |
 | `teams_enabled` | 0 (kikapcsolva) | 7 |
 | `team_max_members`, `team_idle_days` | 10, 14 | 7 |
@@ -40,7 +40,7 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 | `free_tips_in_tasks` | 0 (kikapcsolva) | 7 |
 | `machine_round_matches`, `machine_round_min_matches`, `machine_win_xp` | 5, 3, 30 | 7 |
 | `machine_games_enabled`, `machine_games_per_day` | 0, 1 | 7 |
-| `machine_game_win_xp`, `machine_game_second_win_xp`, `machine_game_third_win_xp` | 10, 5, 5 | 7 |
+| `machine_game_win_xp` | 10 | 7 |
 | `shop_enabled` | 0 (kikapcsolva) | 7 |
 | `shop_game_points`, `shop_win_points` | 1, 1 | 7 |
 | `shop_challenges_per_week`, `shop_same_friend_per_week`, `shop_machine_per_week` | 3, 2, 3 | 7 |

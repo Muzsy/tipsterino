@@ -2224,6 +2224,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'You can only challenge your friends.';
 
   @override
+  String get challenges_used =>
+      'You have no challenges left to start today. Challenge your friends again tomorrow! You can still accept the ones you get.';
+
+  @override
+  String challenges_left(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You can start $count more challenges today.',
+      one: 'You can start 1 more challenge today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String challenges_error_limit(int limit) {
     return 'You can start at most $limit challenges a day.';
   }
@@ -3569,12 +3584,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String machine_game_rules_win(int xp) {
-    return 'A win is worth $xp XP.';
-  }
-
-  @override
-  String machine_game_rules_wins(int first, int second, int third) {
-    return 'Of the games started on one day, up to three wins are worth XP: $first, $second and $third.';
+    return 'The first win of the day is worth $xp XP.';
   }
 
   @override

@@ -59,10 +59,9 @@ class _NewMachineGameScreenState extends ConsumerState<NewMachineGameScreen> {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final settings = ref.watch(appSettingsProvider).valueOrNull;
-    final first = settings?['machine_game_win_xp'];
-    final second = settings?['machine_game_second_win_xp'];
-    final third = settings?['machine_game_third_win_xp'];
+    final xp = ref
+        .watch(appSettingsProvider)
+        .valueOrNull?['machine_game_win_xp'];
     return TipChooser(
       title: loc.machine_title,
       intro: (min, max) => min == null || max == null
@@ -73,14 +72,7 @@ class _NewMachineGameScreenState extends ConsumerState<NewMachineGameScreen> {
         child: Text(
           [
             loc.machine_rules,
-            if (first != null && settings?['machine_games_per_day'] == 1)
-              loc.machine_game_rules_win(first)
-            else if ((first, second, third) case (
-              final first?,
-              final second?,
-              final third?,
-            ))
-              loc.machine_game_rules_wins(first, second, third),
+            if (xp != null && xp > 0) loc.machine_game_rules_win(xp),
           ].join(' '),
           style: Theme.of(context).textTheme.bodySmall,
         ),

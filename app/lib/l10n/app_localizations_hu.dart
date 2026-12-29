@@ -2176,6 +2176,15 @@ class AppLocalizationsHu extends AppLocalizations {
   String get challenges_error_not_friends => 'Csak a barátaidat hívhatod ki.';
 
   @override
+  String get challenges_used =>
+      'Mára elfogytak az indítható kihívásaid. Holnap újra kihívhatod a barátaidat! A kapott kihívásokat ma is elfogadhatod.';
+
+  @override
+  String challenges_left(int count) {
+    return 'Ma még $count kihívást indíthatsz.';
+  }
+
+  @override
   String challenges_error_limit(int limit) {
     return 'Egy nap legfeljebb $limit kihívást indíthatsz.';
   }
@@ -3493,12 +3502,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String machine_game_rules_win(int xp) {
-    return 'A győzelemért $xp XP jár.';
-  }
-
-  @override
-  String machine_game_rules_wins(int first, int second, int third) {
-    return 'Az egy nap indított játékokból legfeljebb három győzelemért jár XP: $first, $second és $third.';
+    return 'A nap első győzelméért $xp XP jár.';
   }
 
   @override

@@ -57,6 +57,7 @@ class FakeChallengesRepository implements ChallengesRepository {
   List<Challenge> open = [];
   List<Challenge> closed = [];
   bool fails = false;
+  int left = 2;
 
   /// Given to new challenges and to tips; an [Exception] is thrown.
   Object? answer;
@@ -72,6 +73,9 @@ class FakeChallengesRepository implements ChallengesRepository {
   @override
   Future<Challenge?> fetch(String id) async =>
       [...open, ...closed].where((challenge) => challenge.id == id).firstOrNull;
+
+  @override
+  Future<int> fetchLeft() async => left;
 
   Future<ChallengeAnswer> _answer(String id, ChallengeTips tips) async {
     sent.add((id: id, tips: tips));

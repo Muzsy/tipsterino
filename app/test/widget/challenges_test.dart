@@ -336,6 +336,21 @@ void main() {
     expect(find.byType(NewChallengeScreen), findsOneWidget);
   });
 
+  testWidgets('without a challenge left for today both steps say so', (
+    tester,
+  ) async {
+    await open(tester, '/challenges/new');
+    expect(find.text(loc.challenges_left(2)), findsOneWidget);
+
+    repository.left = 0;
+    await tester.pumpWidget(const SizedBox());
+    await open(tester, '/challenges/new');
+    expect(find.text(loc.challenges_used), findsOneWidget);
+    await open(tester, '/challenges/new/zsofi');
+    expect(find.text(loc.challenges_used), findsOneWidget);
+    expect(find.text(loc.challenges_send), findsNothing);
+  });
+
   testWidgets('no rematch with someone who is not a friend any more', (
     tester,
   ) async {

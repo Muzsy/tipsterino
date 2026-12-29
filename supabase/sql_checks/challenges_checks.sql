@@ -160,8 +160,11 @@ BEGIN
     END;
   END LOOP;
 
-  -- Five a day, declined ones too.
-  FOR i IN 1..5 LOOP
+  -- Two a day, declined ones too.
+  FOR i IN 1..2 LOOP
+    IF pg_temp.run('a', 'to_jsonb(public.get_challenges_left())') <> to_jsonb(3 - i) THEN
+      RAISE EXCEPTION 'wrong number of challenges left before challenge %', i;
+    END IF;
     v_answer := pg_temp.challenge('a', 'b', 'h1 h2 h3');
     IF v_answer ->> 'status' <> 'created' THEN
       RAISE EXCEPTION 'challenge % was refused: %', i, v_answer;
@@ -169,8 +172,16 @@ BEGIN
     PERFORM pg_temp.run('b', 'public.decline_challenge($1)', (v_answer #>> '{challenge,id}')::uuid);
   END LOOP;
   v_answer := pg_temp.challenge('a', 'c', 'h1 h2 h3');
-  IF v_answer <> '{"status": "rejected", "reason": "too_many_challenges", "limit": 5}' THEN
+  IF v_answer <> '{"status": "rejected", "reason": "too_many_challenges", "limit": 2}' THEN
     RAISE EXCEPTION 'the daily limit does not work: %', v_answer;
+  END IF;
+  -- The invited one still has both, and yesterday does not count.
+  IF pg_temp.run('b', 'to_jsonb(public.get_challenges_left())') <> '2' THEN
+    RAISE EXCEPTION 'invitations count in the limit of the invited';
+  END IF;
+  UPDATE public.challenges SET created_at = now() - interval '1 day';
+  IF pg_temp.run('a', 'to_jsonb(public.get_challenges_left())') <> '2' THEN
+    RAISE EXCEPTION 'yesterday counts in the limit of today';
   END IF;
   PERFORM pg_temp.reset();
 END;
