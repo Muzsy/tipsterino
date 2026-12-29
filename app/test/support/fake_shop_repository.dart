@@ -7,7 +7,7 @@ import 'package:tipsterino/src/features/shop/domain/ticket_rescue.dart';
 class FakeShopRepository implements ShopRepository {
   int balance = 12;
   final prices = {
-    'phrases_banter': 5,
+    'emoji_joy': 5,
     'celebration_confetti': 10,
     'card_night': 10,
     'new_thing': 1,
@@ -15,7 +15,7 @@ class FakeShopRepository implements ShopRepository {
   final owned = <String>{};
   final used = <String>{};
   final rewards = <String, int>{};
-  final phrases = <({String challengeId, ChallengePhrase phrase})>[];
+  final emoji = <({String challengeId, ShopEmoji emoji})>[];
   bool fails = false;
 
   /// Whether the user is the captain of the team.
@@ -60,7 +60,7 @@ class FakeShopRepository implements ShopRepository {
     if (balance < price) return PurchaseResult.notEnough;
     balance -= price;
     owned.add(product.code);
-    if (product.kind != ShopItemKind.phrases) used.add(product.code);
+    if (product.kind != ShopItemKind.emoji) used.add(product.code);
     return PurchaseResult.bought;
   }
 
@@ -75,8 +75,8 @@ class FakeShopRepository implements ShopRepository {
       rewards['${game.code} $id'] ?? 0;
 
   @override
-  Future<bool> sendPhrase(String challengeId, ChallengePhrase phrase) async {
-    phrases.add((challengeId: challengeId, phrase: phrase));
+  Future<bool> sendEmoji(String challengeId, ShopEmoji emoji) async {
+    this.emoji.add((challengeId: challengeId, emoji: emoji));
     return !fails;
   }
 

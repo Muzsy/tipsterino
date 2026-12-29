@@ -14,6 +14,7 @@ import 'package:tipsterino/src/features/friends/providers/friends_providers.dart
 import 'package:tipsterino/src/features/safety/data/safety_repository.dart';
 import 'package:tipsterino/src/features/safety/presentation/safety_actions.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
+import 'package:tipsterino/src/features/shop/shop.dart';
 
 import '../widgets/message_input_bar.dart';
 
@@ -66,10 +67,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     super.dispose();
   }
 
-  Future<void> _sendMessage() async {
+  Future<void> _sendMessage([ShopEmoji? emoji]) async {
     if (_isSending) return;
 
-    final text = _textController.text.trim();
+    final text = emoji?.message ?? _textController.text.trim();
     if (text.isEmpty) return;
 
     final authState = ref.read(authNotifierProvider);
@@ -85,7 +86,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         receiverId: widget.friendId,
         content: text,
       );
-      _textController.clear();
+      if (emoji == null) _textController.clear();
       _scrollToBottom();
     } on ChatException catch (e) {
       if (!mounted) return;
@@ -101,12 +102,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         'chat_error_too_long' => loc.chat_error_too_long,
         _ => loc.chat_error_generic,
       };
-      _showError(message, canRetry: e.localizedKey == 'chat_error_generic');
+      _showError(
+        message,
+        canRetry: e.localizedKey == 'chat_error_generic',
+        emoji: emoji,
+      );
     } catch (_) {
       if (!mounted) return;
       _showError(
         AppLocalizations.of(context)!.chat_error_generic,
         canRetry: true,
+        emoji: emoji,
       );
     } finally {
       if (mounted) {
@@ -115,7 +121,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     }
   }
 
-  void _showError(String message, {required bool canRetry}) {
+  void _showError(String message, {required bool canRetry, ShopEmoji? emoji}) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
@@ -123,7 +129,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         action: canRetry
             ? SnackBarAction(
                 label: AppLocalizations.of(context)!.common_retry,
-                onPressed: _sendMessage,
+                onPressed: () => _sendMessage(emoji),
               )
             : null,
       ),
@@ -311,6 +317,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               isEnabled: areFriends && !_isSending,
               isSending: _isSending,
               onSend: _sendMessage,
+              onEmoji: _sendMessage,
             ),
           ],
         ),
@@ -359,14 +366,17 @@ class _MessageBubble extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                message.content,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: isMine
-                      ? colorScheme.onPrimaryContainer
-                      : colorScheme.onSurface,
+              if (ShopEmoji.ofMessage(message.content) case final emoji?)
+                EmojiPicture(emoji, size: 96)
+              else
+                Text(
+                  message.content,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: isMine
+                        ? colorScheme.onPrimaryContainer
+                        : colorScheme.onSurface,
+                  ),
                 ),
-              ),
               const SizedBox(height: 4),
               Text(
                 AppLocalizations.of(context)!.time(message.createdAt),

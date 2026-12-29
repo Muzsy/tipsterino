@@ -56,7 +56,7 @@ A `user_events` nem publikus. Anon felhasználó nem férhet hozzá.
 - `machine` (véget ért forduló a gép ellen): `code` = `won`, `lost` vagy `draw`, `amount` = győzelemnél az XP, `payload.round_id` = a forduló. Lásd `docs/core_logic/machine.md`.
 - `badge_earned` (új jelvény): `code` = a jelvény kódja, `amount` = a kapott XP. A név az appban van. Lásd `docs/core_logic/badges.md`.
 - `level_up` (szintlépés): `code` = `reached`, `amount` = az elért szint. Csak bekapcsolt szintjutalmaknál. Lásd `docs/core_logic/xp_and_tasks.md`.
-- `challenge` (kihívás): `code` = `invited`, `accepted`, `declined`, `expired`, `won`, `lost`, `draw` vagy `phrase` (az ellenfél mondatot küldött, push nélkül; `docs/core_logic/shop.md`), `amount` = győzelemnél az XP, `payload.challenge_id` = a kihívás. A kihívással együtt törlődik.
+- `challenge` (kihívás): `code` = `invited`, `accepted`, `declined`, `expired`, `won`, `lost`, `draw` vagy `phrase` (az ellenfél emojit küldött, push nélkül; `docs/core_logic/shop.md`), `amount` = győzelemnél az XP, `payload.challenge_id` = a kihívás. A kihívással együtt törlődik.
 - `team` (csapat): `code` = `captain` (kapitány lett) vagy `removed` (eltávolították), `payload.team_id` és `payload.team_name` = a csapat. A heti csapatmeccsé: `round` (elindult), `won`, `lost` vagy `draw` (csak a tippelőknek, `amount` = győzelemnél az XP, `payload.round_id` = a forduló).
 
 **Későbbi bővítéshez tervezett értékek (név konvenció):**

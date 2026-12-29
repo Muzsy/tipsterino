@@ -11,6 +11,7 @@ import 'package:tipsterino/src/features/safety/data/safety_repository.dart';
 import 'package:tipsterino/src/features/safety/presentation/safety_actions.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/features/shop/shop.dart';
 
 import '../../domain/team_message.dart';
 import '../state/teams_providers.dart';
@@ -113,8 +114,8 @@ class _TeamChatScreenState extends ConsumerState<TeamChatScreen> {
     }
   }
 
-  Future<void> _send() async {
-    final content = _text.text.trim();
+  Future<void> _send([ShopEmoji? emoji]) async {
+    final content = emoji?.message ?? _text.text.trim();
     if (_isSending || content.isEmpty) return;
     final loc = AppLocalizations.of(context)!;
     setState(() => _isSending = true);
@@ -139,7 +140,7 @@ class _TeamChatScreenState extends ConsumerState<TeamChatScreen> {
     });
     // A refused text stays in the field.
     if (message != null) return;
-    _text.clear();
+    if (emoji == null) _text.clear();
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
@@ -273,6 +274,7 @@ class _TeamChatScreenState extends ConsumerState<TeamChatScreen> {
               isEnabled: team.valueOrNull != null && !_isSending,
               isSending: _isSending,
               onSend: _send,
+              onEmoji: _send,
             ),
           ],
         ),
@@ -333,10 +335,13 @@ class _Bubble extends StatelessWidget {
             children: [
               if (!message.isMine)
                 Text(sender?.nickname ?? loc.teams_hidden_member, style: small),
-              Text(
-                content ?? loc.teams_chat_deleted,
-                style: content == null ? small : textTheme.bodyMedium,
-              ),
+              if (ShopEmoji.ofMessage(content) case final emoji?)
+                EmojiPicture(emoji, size: 96)
+              else
+                Text(
+                  content ?? loc.teams_chat_deleted,
+                  style: content == null ? small : textTheme.bodyMedium,
+                ),
               Text(loc.time(message.createdAt), style: small),
             ],
           ),

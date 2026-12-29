@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 
@@ -20,6 +21,19 @@ class TeamCrest extends StatelessWidget {
     final colors =
         crestColors(crest) ??
         (light: palette.onHero, dark: palette.onHero, figure: palette.hero);
+    final animal = switch (crest) {
+      ShopProduct.crestLion => 'lion',
+      ShopProduct.crestWolf => 'wolf',
+      ShopProduct.crestBear => 'bear',
+      ShopProduct.crestEagle => 'eagle',
+      ShopProduct.crestShark => 'shark',
+      ShopProduct.crestFox => 'fox',
+      ShopProduct.crestTiger => 'tiger',
+      ShopProduct.crestBoar => 'boar',
+      ShopProduct.crestDragon => 'dragon',
+      ShopProduct.crestOctopus => 'octopus',
+      _ => null,
+    };
     return ExcludeSemantics(
       child: Center(
         widthFactor: 1,
@@ -28,17 +42,25 @@ class TeamCrest extends StatelessWidget {
           painter: _ShieldPainter(colors, edge: palette.onHero),
           child: SizedBox.square(
             dimension: size,
-            child: Icon(
-              switch (crest) {
-                ShopProduct.crestFire => Icons.local_fire_department,
-                ShopProduct.crestBolt => Icons.bolt,
-                ShopProduct.crestPaw => Icons.pets,
-                ShopProduct.crestRocket => Icons.rocket_launch,
-                ShopProduct.crestAnchor => Icons.anchor,
-                _ => Icons.sports_soccer,
-              },
-              size: size * 0.5,
-              color: colors.figure,
+            child: Center(
+              child: animal != null
+                  ? SvgPicture.asset(
+                      'assets/crests/$animal.svg',
+                      width: size * 0.62,
+                      height: size * 0.62,
+                    )
+                  : Icon(
+                      switch (crest) {
+                        ShopProduct.crestFire => Icons.local_fire_department,
+                        ShopProduct.crestBolt => Icons.bolt,
+                        ShopProduct.crestPaw => Icons.pets,
+                        ShopProduct.crestRocket => Icons.rocket_launch,
+                        ShopProduct.crestAnchor => Icons.anchor,
+                        _ => Icons.sports_soccer,
+                      },
+                      size: size * 0.5,
+                      color: colors.figure,
+                    ),
             ),
           ),
         ),

@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../domain/shop.dart';
 
-/// Colours of a challenge card. The same in every look, so what is bought is what
+/// Colours of a challenge card, and of the stage of a celebration when there is no
+/// card. The same in every look, so what is bought is what
 /// both players see. Text must keep a contrast of 4.5:1 on every colour of [back].
 @immutable
 class CardColors {
@@ -13,7 +14,7 @@ class CardColors {
     required this.detail,
   });
 
-  static CardColors? of(ShopProduct? card) => _cards[card];
+  static CardColors? of(ShopProduct? product) => _cards[product];
 
   final List<Color> back;
   final Color onBack;
@@ -44,10 +45,35 @@ const _cards = {
     figure: Color(0xFFFFD35A),
     detail: Color(0xFFD9A32B),
   ),
+  ShopProduct.cardCrowd: CardColors(
+    back: [Color(0xFF04262C), Color(0xFF0C5552)],
+    onBack: Color(0xFFFFFFFF),
+    figure: Color(0xFFFFD27A),
+    detail: Color(0xFFFF6A2B),
+  ),
+  ShopProduct.celebrationConfetti: CardColors(
+    back: [Color(0xFF2A1068), Color(0xFF5A1E9C)],
+    onBack: Color(0xFFFFFFFF),
+    figure: Color(0xFFFFE14D),
+    detail: Color(0xFFFFFFFF),
+  ),
+  ShopProduct.celebrationFireworks: CardColors(
+    back: [Color(0xFF060A24), Color(0xFF1C1F5C)],
+    onBack: Color(0xFFFFFFFF),
+    figure: Color(0xFFFFE14D),
+    detail: Color(0xFFFFFFFF),
+  ),
+  ShopProduct.celebrationSmash: CardColors(
+    back: [Color(0xFF0B1B2E), Color(0xFF14405A)],
+    onBack: Color(0xFFFFFFFF),
+    figure: Color(0xFFFFE14D),
+    detail: Color(0xFFFFFFFF),
+  ),
 };
 
-/// The two halves of the shield and its picture.
-typedef CrestColors = ({Color light, Color dark, Color figure});
+/// The two halves of the shield and its picture. There is no `figure` for an
+/// animal, which is a drawing with its own colours.
+typedef CrestColors = ({Color light, Color dark, Color? figure});
 
 /// Null for the plain crest, which has the colours of the look.
 CrestColors? crestColors(ShopProduct? crest) => _crests[crest];
@@ -78,9 +104,59 @@ const _crests = <ShopProduct, CrestColors>{
     dark: Color(0xFF0B5C66),
     figure: Color(0xFFFFFFFF),
   ),
+  ShopProduct.crestLion: (
+    light: Color(0xFF2458B8),
+    dark: Color(0xFF173C85),
+    figure: null,
+  ),
+  ShopProduct.crestWolf: (
+    light: Color(0xFF7A2E8E),
+    dark: Color(0xFF56196A),
+    figure: null,
+  ),
+  ShopProduct.crestBear: (
+    light: Color(0xFF2E9A5B),
+    dark: Color(0xFF1D6E3F),
+    figure: null,
+  ),
+  ShopProduct.crestEagle: (
+    light: Color(0xFFD8323E),
+    dark: Color(0xFFA31C2A),
+    figure: null,
+  ),
+  ShopProduct.crestShark: (
+    light: Color(0xFF12A5C9),
+    dark: Color(0xFF0A7793),
+    figure: null,
+  ),
+  ShopProduct.crestFox: (
+    light: Color(0xFF1F6B52),
+    dark: Color(0xFF124636),
+    figure: null,
+  ),
+  ShopProduct.crestTiger: (
+    light: Color(0xFF30344A),
+    dark: Color(0xFF1C1F30),
+    figure: null,
+  ),
+  ShopProduct.crestBoar: (
+    light: Color(0xFFF0B429),
+    dark: Color(0xFFC98B0E),
+    figure: null,
+  ),
+  ShopProduct.crestDragon: (
+    light: Color(0xFF9E1B3C),
+    dark: Color(0xFF6E0E28),
+    figure: null,
+  ),
+  ShopProduct.crestOctopus: (
+    light: Color(0xFF1B3E86),
+    dark: Color(0xFF102A60),
+    figure: null,
+  ),
 };
 
-/// Of confetti, fireworks and scarves: seen on light and dark boxes alike.
+/// Of confetti.
 const partyColors = [
   Color(0xFFE5392B),
   Color(0xFF2F7DF0),

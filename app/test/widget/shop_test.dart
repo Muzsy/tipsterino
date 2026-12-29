@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -94,7 +96,7 @@ void main() {
     // The unknown product of a newer server is left out.
     expect(find.byType(ShopPreview), findsNWidgets(3));
     // What is sold is seen before it is opened.
-    expect(find.text(loc.phrase_banter_1), findsOneWidget);
+    expect(find.bySemanticsLabel(loc.emoji_laugh), findsOneWidget);
 
     await tap(tester, 'Night match');
     await tap(tester, loc.shop_buy(loc.shop_points(10)));
@@ -117,14 +119,13 @@ void main() {
 
   testWidgets('a new price has to be seen first', (tester) async {
     await open(tester, '/shop');
-    await tap(tester, 'Banter');
-    expect(find.text(loc.phrase_banter_3), findsOneWidget);
-    shop.prices['phrases_banter'] = 7;
+    await tap(tester, loc.shop_emoji_joy);
+    shop.prices['emoji_joy'] = 7;
     await tap(tester, loc.shop_buy(loc.shop_points(5)));
     expect(find.text(loc.shop_price_changed), findsOneWidget);
     expect(shop.balance, 12);
     await tap(tester, loc.shop_buy(loc.shop_points(7)));
-    expect(find.text(loc.shop_phrases_owned), findsOneWidget);
+    expect(find.text(loc.shop_emoji_owned), findsOneWidget);
   });
 
   testWidgets('the profile leads to the shop', (tester) async {
@@ -155,7 +156,7 @@ void main() {
     ).go('/challenges/c1');
     await tester.pumpAndSettle();
     expect(find.byType(ChallengeScreen), findsOneWidget);
-    expect(find.byType(ChallengePhrases), findsNothing);
+    expect(find.byType(ChallengeEmoji), findsNothing);
     expect(find.text('+${loc.shop_points(2)}'), findsNothing);
   });
 
@@ -171,30 +172,25 @@ void main() {
           'card': 'card_derby',
           'celebration': 'celebration_fireworks',
           'my_phrase': null,
-          'their_phrase': 'praise_1',
+          'their_phrase': 'match_1',
         },
       ),
     ];
     shop
       ..rewards['challenge c1'] = 2
-      ..owned.add('phrases_banter');
+      ..owned.add('emoji_joy');
     await open(tester, '/challenges/c1');
 
     final box = tester.widget<StyledHeroBox>(find.byType(StyledHeroBox));
     expect(box.card, ShopProduct.cardDerby);
     expect(box.celebration, ShopProduct.celebrationFireworks);
-    expect(
-      find.textContaining(loc.phrase_praise_1, findRichText: true),
-      findsOneWidget,
-    );
+    expect(find.bySemanticsLabel(loc.emoji_red_card), findsOneWidget);
     // The free ones and those of the pack, but nothing that is not bought.
-    expect(find.text(loc.phrase_free_1), findsOneWidget);
-    expect(find.text(loc.phrase_fans_1), findsNothing);
-    await tap(tester, loc.phrase_banter_1);
-    expect(shop.phrases.single, (
-      challengeId: 'c1',
-      phrase: ChallengePhrase.banter1,
-    ));
+    expect(find.byTooltip(loc.emoji_wink), findsOneWidget);
+    expect(find.byTooltip(loc.emoji_red_card), findsNothing);
+    await tester.tap(find.byTooltip(loc.emoji_laugh));
+    await tester.pumpAndSettle();
+    expect(shop.emoji.single, (challengeId: 'c1', emoji: ShopEmoji.laugh));
 
     await tap(tester, '+${loc.shop_points(2)}');
     expect(find.byType(ShopScreen), findsOneWidget);
@@ -268,9 +264,12 @@ void main() {
     expect(crests.map((crest) => crest.crest), [ShopProduct.crestPaw, null]);
   });
 
-  test('text can be read on every challenge card', () {
+  test('text can be read on every challenge card and celebration', () {
     final cards = ShopProduct.values.where(
-      (product) => product.kind == ShopItemKind.challengeCard,
+      (product) => const {
+        ShopItemKind.challengeCard,
+        ShopItemKind.celebration,
+      }.contains(product.kind),
     );
     for (final card in cards) {
       final colors = CardColors.of(card)!;
@@ -296,6 +295,15 @@ void main() {
     expect(crests.map(crestColors), isNot(contains(null)));
   });
 
+  test('every emoji and animal has its picture', () {
+    for (final emoji in ShopEmoji.values) {
+      expect(File('assets/emoji/${emoji.code}.svg').existsSync(), isTrue);
+      expect(ShopEmoji.ofMessage(emoji.message), emoji);
+    }
+    expect(ShopEmoji.ofMessage(':joy_9:'), isNull);
+    expect(Directory('assets/crests').listSync(), hasLength(11));
+  });
+
   testWidgets('large text fits in the shop', (tester) async {
     shop.prices.addAll({'card_derby': 10, 'crest_paw': 15, 'crest_fire': 15});
     await open(tester, '/shop', size: const Size(1080, 24000));
@@ -313,7 +321,7 @@ void main() {
       'their_phrase': 'free_1',
     });
     expect(style.card, isNull);
-    expect(style.myPhrase, isNull);
-    expect(style.theirPhrase, ChallengePhrase.free1);
+    expect(style.myEmoji, isNull);
+    expect(style.theirEmoji, ShopEmoji.wink);
   });
 }

@@ -17,9 +17,11 @@ import 'package:tipsterino/l10n/app_localizations_en.dart';
 import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/safety/presentation/safety_providers.dart';
+import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 
 import '../support/fake_safety_repository.dart';
+import '../support/fake_shop_repository.dart';
 
 Session _buildTestSession(String userId) {
   return Session.fromJson({
@@ -125,6 +127,7 @@ Widget _buildChatScreen({
   FakeChatRepository? repository,
   FakeSafetyRepository? safety,
   bool areFriends = true,
+  bool hasShop = false,
   String userId = 'current-user-123',
 }) {
   final session = _buildTestSession(userId);
@@ -141,6 +144,11 @@ Widget _buildChatScreen({
           autoListen: false,
         ),
       ),
+      shopEnabledProvider.overrideWithValue(hasShop),
+      if (hasShop)
+        shopRepositoryProvider.overrideWithValue(
+          FakeShopRepository()..owned.add('emoji_joy'),
+        ),
       if (repository != null)
         chatRepositoryProvider.overrideWithValue(repository),
       acceptedFriendsProvider.overrideWith(
@@ -179,6 +187,52 @@ Future<void> _openChat(WidgetTester tester) async {
 }
 
 void main() {
+  group('ChatScreen: emoji', () {
+    testWidgets('an own one is sent, the text stays', (tester) async {
+      final repository = FakeChatRepository();
+      await tester.pumpWidget(
+        _buildChatScreen(
+          friendId: 'friend-123',
+          repository: repository,
+          hasShop: true,
+        ),
+      );
+      await _openChat(tester);
+      await tester.enterText(find.byType(TextField), 'half a sentence');
+      await tester.tap(find.byTooltip(_loc.emoji_send));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip(_loc.emoji_cry), findsNothing);
+      expect(find.text(_loc.emoji_more), findsOneWidget);
+      await tester.tap(find.byTooltip(_loc.emoji_laugh));
+      await tester.pumpAndSettle();
+      expect(repository.sentMessages.single.content, ':joy_1:');
+      expect(find.byType(EmojiPicture), findsOneWidget);
+      expect(find.text('half a sentence'), findsOneWidget);
+    });
+
+    testWidgets('without a shop it is seen but cannot be sent', (tester) async {
+      await tester.pumpWidget(
+        _buildChatScreen(
+          friendId: 'friend-123',
+          repository: FakeChatRepository(
+            initialMessages: [
+              ChatMessage(
+                id: 'm',
+                senderId: 'friend-123',
+                receiverId: 'current-user-123',
+                content: ':match_6:',
+                createdAt: DateTime.utc(2026),
+              ),
+            ],
+          ),
+        ),
+      );
+      await _openChat(tester);
+      expect(find.bySemanticsLabel(_loc.emoji_on_fire), findsOneWidget);
+      expect(find.byTooltip(_loc.emoji_send), findsNothing);
+    });
+  });
+
   group('ChatScreen: blocking and reporting', () {
     late FakeSafetyRepository safety;
     setUp(() => safety = FakeSafetyRepository());
@@ -276,9 +330,7 @@ void main() {
 
   group('ChatScreen — rendering', () {
     testWidgets('renders empty state when no messages', (tester) async {
-      await tester.pumpWidget(
-        _buildChatScreen(friendId: 'friend-123'),
-      );
+      await tester.pumpWidget(_buildChatScreen(friendId: 'friend-123'));
       await tester.pumpAndSettle();
 
       final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
@@ -289,9 +341,7 @@ void main() {
     });
 
     testWidgets('shows send button', (tester) async {
-      await tester.pumpWidget(
-        _buildChatScreen(friendId: 'friend-123'),
-      );
+      await tester.pumpWidget(_buildChatScreen(friendId: 'friend-123'));
       await tester.pumpAndSettle();
 
       final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
@@ -302,9 +352,7 @@ void main() {
     });
 
     testWidgets('input field is present', (tester) async {
-      await tester.pumpWidget(
-        _buildChatScreen(friendId: 'friend-123'),
-      );
+      await tester.pumpWidget(_buildChatScreen(friendId: 'friend-123'));
       await tester.pumpAndSettle();
 
       final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
@@ -334,7 +382,9 @@ void main() {
   });
 
   group('ChatScreen — multiple messages', () {
-    testWidgets('renders multiple messages from both participants', (tester) async {
+    testWidgets('renders multiple messages from both participants', (
+      tester,
+    ) async {
       final now = DateTime.now();
       final messages = [
         ChatMessage(
@@ -394,7 +444,9 @@ void main() {
       expect(sendButton, findsOneWidget);
 
       // The button should be disabled (onPressed: null) when text is empty
-      final iconButton = tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.send));
+      final iconButton = tester.widget<IconButton>(
+        find.widgetWithIcon(IconButton, Icons.send),
+      );
       expect(iconButton.onPressed, isNull);
     });
 
@@ -416,7 +468,9 @@ void main() {
       await tester.pumpAndSettle();
 
       // Now the button should be enabled
-      final iconButton = tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.send));
+      final iconButton = tester.widget<IconButton>(
+        find.widgetWithIcon(IconButton, Icons.send),
+      );
       expect(iconButton.onPressed, isNotNull);
     });
 
@@ -446,7 +500,9 @@ void main() {
       expect(fakeRepo.sentMessages[0].content, equals('Test message'));
     });
 
-    testWidgets('send button shows loading indicator while sending', (tester) async {
+    testWidgets('send button shows loading indicator while sending', (
+      tester,
+    ) async {
       final sendGate = Completer<void>();
       final fakeRepo = FakeChatRepository(sendGate: sendGate.future);
 
@@ -479,8 +535,9 @@ void main() {
       expect(find.byIcon(Icons.send), findsOneWidget);
     });
 
-    testWidgets('shows error snackbar when sendMessage throws ChatException',
-        (tester) async {
+    testWidgets('shows error snackbar when sendMessage throws ChatException', (
+      tester,
+    ) async {
       final fakeRepo = FakeChatRepository(
         sendError: const ChatException('too_long'),
       );
@@ -508,7 +565,9 @@ void main() {
       expect(find.text(loc.chat_error_too_long), findsOneWidget);
     });
 
-    testWidgets('locks the field when the friendship has ended', (tester) async {
+    testWidgets('locks the field when the friendship has ended', (
+      tester,
+    ) async {
       final fakeRepo = FakeChatRepository(
         sendError: const ChatException('not_friends'),
       );
@@ -551,8 +610,9 @@ void main() {
       expect(fakeRepo.sentMessages.map((m) => m.content), ['Hello', 'Hello']);
     });
 
-    testWidgets('shows generic error snackbar on unknown exception',
-        (tester) async {
+    testWidgets('shows generic error snackbar on unknown exception', (
+      tester,
+    ) async {
       final fakeRepo = FakeChatRepository(
         sendError: Exception('network failure'),
       );
