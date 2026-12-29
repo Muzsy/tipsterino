@@ -8,6 +8,7 @@ Az első belépés után pár rövid lépésben, a valódi képernyőkön mutatj
 | `play` | `/play` | Új játék, Játék fül |
 | `friends` | `/play` | Barátok ikon a fejlécben |
 | `team` | `/team` | a csapatok bemutatása; csak bekapcsolt `teams_enabled` mellett |
+| `shop` | `/shop` | a pontok doboza; csak annak, aki a boltot látja (`shop_enabled`). A pontok nevét a `shop_points` kulcs adja |
 | `ticket` | `/matches` | az első meccs, Meccsek fül |
 | `start` | `/home` | Első lépések; innen egy gombbal gép elleni játék indítható, ha aznap még lehet |
 

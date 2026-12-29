@@ -7961,6 +7961,36 @@ abstract class AppLocalizations {
   /// **'If you win, everybody who tipped gets XP.'**
   String get guide_team_xp;
 
+  /// No description provided for @guide_shop.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing with others pays off'**
+  String get guide_shop;
+
+  /// No description provided for @guide_shop_points.
+  ///
+  /// In en, this message translates to:
+  /// **'A challenge, a team match or a game against the machine brings {game}, and {win} if you win.'**
+  String guide_shop_points(String game, String win);
+
+  /// No description provided for @guide_shop_items.
+  ///
+  /// In en, this message translates to:
+  /// **'In the shop you can spend them on shirts, emoji and goal celebrations, for example.'**
+  String get guide_shop_items;
+
+  /// No description provided for @guide_shop_place.
+  ///
+  /// In en, this message translates to:
+  /// **'You can open the shop from your profile.'**
+  String get guide_shop_place;
+
+  /// No description provided for @guide_shop_no_money.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing can be bought with money, and what you have collected does not expire.'**
+  String get guide_shop_no_money;
+
   /// No description provided for @guide_ticket.
   ///
   /// In en, this message translates to:

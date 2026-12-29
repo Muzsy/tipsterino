@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/machine/presentation/state/machine_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
+import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/app_logo.dart';
@@ -56,6 +57,7 @@ class GuideCard extends ConsumerWidget {
       GuideStep.play => loc.guide_play,
       GuideStep.friends => loc.guide_friends,
       GuideStep.team => loc.guide_team,
+      GuideStep.shop => loc.guide_shop,
       GuideStep.ticket => loc.guide_ticket,
       GuideStep.start => loc.guide_start,
     };
@@ -63,7 +65,7 @@ class GuideCard extends ConsumerWidget {
       GuideStep.welcome => loc.guide_welcome_text,
       GuideStep.play => loc.guide_play_text,
       GuideStep.friends => loc.guide_friends_text,
-      GuideStep.team => null,
+      GuideStep.team || GuideStep.shop => null,
       GuideStep.ticket => loc.guide_ticket_text,
       GuideStep.start => [
         if (canPlay) loc.guide_start_machine,
@@ -74,6 +76,31 @@ class GuideCard extends ConsumerWidget {
           loc.guide_start_again,
       ].join(' '),
     };
+
+    final shop = step == GuideStep.shop
+        ? ref.watch(shopProvider).valueOrNull
+        : null;
+    final reasons = [
+      if (step == GuideStep.team) ...[
+        (const Icon(Icons.groups), loc.guide_team_together),
+        (const Icon(Icons.event_busy_outlined), loc.guide_team_week_off),
+        (const Icon(Icons.chat_bubble_outline), loc.guide_team_chat),
+        (const Icon(Icons.emoji_events_outlined), loc.guide_team_xp),
+      ],
+      if (step == GuideStep.shop) ...[
+        if (shop != null)
+          (
+            const HighFiveIcon(size: 24),
+            loc.guide_shop_points(
+              loc.shop_points(shop.gamePoints),
+              loc.shop_points(shop.gamePoints + shop.winPoints),
+            ),
+          ),
+        (const Icon(Icons.storefront_outlined), loc.guide_shop_items),
+        (const Icon(Icons.person_outline), loc.guide_shop_place),
+        (const Icon(Icons.money_off), loc.guide_shop_no_money),
+      ],
+    ];
 
     return SafeArea(
       child: Padding(
@@ -132,21 +159,7 @@ class GuideCard extends ConsumerWidget {
                                       : null,
                                 )
                               else
-                                for (final (icon, reason) in [
-                                  (Icons.groups, loc.guide_team_together),
-                                  (
-                                    Icons.event_busy_outlined,
-                                    loc.guide_team_week_off,
-                                  ),
-                                  (
-                                    Icons.chat_bubble_outline,
-                                    loc.guide_team_chat,
-                                  ),
-                                  (
-                                    Icons.emoji_events_outlined,
-                                    loc.guide_team_xp,
-                                  ),
-                                ])
+                                for (final (icon, reason) in reasons)
                                   Padding(
                                     padding: const EdgeInsets.only(top: 4),
                                     child: Row(
@@ -154,7 +167,12 @@ class GuideCard extends ConsumerWidget {
                                           CrossAxisAlignment.start,
                                       spacing: 12,
                                       children: [
-                                        Icon(icon, color: palette.link),
+                                        IconTheme.merge(
+                                          data: IconThemeData(
+                                            color: palette.link,
+                                          ),
+                                          child: icon,
+                                        ),
                                         Expanded(child: Text(reason)),
                                       ],
                                     ),

@@ -5,6 +5,7 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
+import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/app_sheet.dart';
 import 'package:tipsterino/src/shared/widgets/hero_box.dart';
@@ -43,7 +44,7 @@ class ShopScreen extends ConsumerWidget {
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.all(16),
                 children: [
-                  _Header(shop),
+                  GuideTarget(spot: GuideSpot.shop, child: _Header(shop)),
                   for (final kind in ShopItemKind.values)
                     ..._section(context, loc, shop, kind),
                   if (ref.watch(ticketRescueEnabledProvider)) const _Rescue(),

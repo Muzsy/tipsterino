@@ -4792,6 +4792,23 @@ class AppLocalizationsHu extends AppLocalizations {
   String get guide_team_xp => 'Ha nyertek, minden tippelő XP-t kap.';
 
   @override
+  String get guide_shop => 'Megéri másokkal játszani';
+
+  @override
+  String guide_shop_points(String game, String win) {
+    return 'Kihívásért, csapatmeccsért és a gép elleni játékért $game jár, ha nyersz, akkor $win.';
+  }
+
+  @override
+  String get guide_shop_items => 'A boltban például mezt, emojikat és gólörömöt vehetsz belőle.';
+
+  @override
+  String get guide_shop_place => 'A boltot a Profilodból nyithatod meg.';
+
+  @override
+  String get guide_shop_no_money => 'Pénzért semmi sem kapható, és amit összegyűjtöttél, nem jár le.';
+
+  @override
   String get guide_ticket => 'Szelvényt is összerakhatsz';
 
   @override

@@ -22,6 +22,7 @@ import 'package:tipsterino/src/features/matches/domain/match.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/leagues_providers.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
+import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/features/tasks/domain/task_board.dart';
 import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
@@ -31,6 +32,7 @@ import '../support/app_fonts.dart';
 import '../support/fake_challenges_repository.dart';
 import '../support/fake_leagues_repository.dart';
 import '../support/fake_profile_repository.dart';
+import '../support/fake_shop_repository.dart';
 import '../support/fake_tasks_repository.dart';
 import '../support/fake_team_chat_repository.dart';
 import '../support/fake_teams_repository.dart';
@@ -151,6 +153,7 @@ void main() {
           profileRepositoryProvider.overrideWithValue(
             FakeProfileRepository(testProfile(level: 1)),
           ),
+          shopRepositoryProvider.overrideWithValue(FakeShopRepository()),
           teamsRepositoryProvider.overrideWithValue(FakeTeamsRepository()),
           teamChatRepositoryProvider.overrideWithValue(
             FakeTeamChatRepository(),
@@ -306,6 +309,24 @@ void main() {
     await tap(tester, loc.guide_look_around);
     expect(find.byType(GuideCard), findsNothing);
     expect(location(tester), '/home');
+  });
+
+  testWidgets('shows the shop to those who have it', (tester) async {
+    settings['shop_enabled'] = 1;
+    await pump(tester);
+    await tap(tester, loc.guide_begin);
+    for (var i = 0; i < 3; i++) {
+      await tap(tester, loc.guide_next);
+    }
+    expect(location(tester), '/shop');
+    expect(find.text(loc.guide_shop), findsOneWidget);
+    expect(
+      find.text(loc.guide_shop_points(loc.shop_points(1), loc.shop_points(2))),
+      findsOneWidget,
+    );
+    expectSpotVisible(tester, GuideSpot.shop);
+    await tap(tester, loc.guide_next);
+    expect(location(tester), '/matches');
   });
 
   testWidgets('is not there while switched off', (tester) async {
