@@ -3,11 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 
+import 'package:tipsterino/src/features/teams/presentation/state/teams_providers.dart';
+
 import '../../domain/shop.dart';
 import '../shop_labels.dart';
 import '../state/shop_providers.dart';
 import 'high_five_icon.dart';
 import 'styled_hero_box.dart';
+import 'team_crest.dart';
 
 /// Shows one item the way others will see it, to buy it or to put it on.
 class ShopItemSheet extends ConsumerStatefulWidget {
@@ -40,6 +43,11 @@ class _ShopItemSheetState extends ConsumerState<ShopItemSheet> {
     }
     if (!mounted) return;
     ref.invalidate(shopProvider);
+    if (widget.product.kind == ShopItemKind.teamCrest) {
+      ref
+        ..invalidate(teamProvider)
+        ..invalidate(teamMatchProvider);
+    }
     try {
       await ref.read(shopProvider.future);
     } catch (_) {
@@ -103,6 +111,8 @@ class _ShopItemSheetState extends ConsumerState<ShopItemSheet> {
               Text(loc.shop_missing(missing), textAlign: TextAlign.center),
           ] else if (item.product.kind == ShopItemKind.phrases)
             Text(loc.shop_phrases_owned, textAlign: TextAlign.center)
+          else if (!item.canUse)
+            Text(loc.shop_crest_captain, textAlign: TextAlign.center)
           else if (item.isUsed)
             OutlinedButton(
               onPressed: _isSending ? null : () => _use(item),
@@ -145,6 +155,9 @@ class _Preview extends StatelessWidget {
             if (phrase.pack == product) Text(loc.challengePhrase(phrase)),
         ],
       );
+    }
+    if (product.kind == ShopItemKind.teamCrest) {
+      return StyledHeroBox(child: Center(child: TeamCrest(product, size: 96)));
     }
     final isCard = product.kind == ShopItemKind.challengeCard;
     return StyledHeroBox(

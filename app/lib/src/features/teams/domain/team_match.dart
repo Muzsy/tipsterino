@@ -2,6 +2,7 @@ import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/match_questions/domain/match_question.dart';
+import 'package:tipsterino/src/features/shop/domain/shop.dart';
 
 import 'team.dart';
 
@@ -32,6 +33,7 @@ class TeamMatchScore {
       theirPoints = (map['their_points'] as num?)?.toDouble() ?? 0,
       opponentKind = TeamOpponentKind.parse(map['opponent_kind'] as String?),
       opponentName = map['opponent_name'] as String?,
+      opponentCrest = ShopProduct.tryParse(map['opponent_crest']),
       result = TeamResult.values.asNameMap()[map['result']],
       closedAt = DateTime.tryParse(map['closed_at'] as String? ?? '');
 
@@ -42,6 +44,9 @@ class TeamMatchScore {
 
   /// Null without another team, and for a team that ended.
   final String? opponentName;
+
+  /// Null for the plain one, and without another team.
+  final ShopProduct? opponentCrest;
 
   /// Null until the match is over.
   final TeamResult? result;
