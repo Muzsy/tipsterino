@@ -14,6 +14,7 @@ import 'package:tipsterino/src/features/admin/presentation/state/admin_providers
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/features/match_feed/presentation/state/match_feed_providers.dart';
+import 'package:tipsterino/src/features/membership/membership.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/features/tip_helper/tip_helper.dart';
@@ -125,6 +126,13 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 onTap: () => context.pushNamed('admin'),
               ),
+          if (ref.watch(membershipProvider).valueOrNull != null)
+            ListTile(
+              leading: const Icon(Icons.card_membership),
+              title: Text(loc.membership_title),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.pushNamed('membership'),
+            ),
           if (canUseAccount) const _PrivateProfileSwitch(),
           if (ref.watch(isMatchFeedOnProvider)) const _TipsSharedSwitch(),
           ListTile(

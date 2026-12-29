@@ -10,9 +10,9 @@ Minden hónapnak egy ajándéka van, felváltva egy avatar és egy gólöröm. A
 Az ajándékok szövege az adatkezelési tájékoztatóban és a fióktörlési oldalon benne van. Bekapcsolás előtt ezeket az oldalakat is ki kell adni.
 
 ## Ki kapja
-Most mindenki, aki abban a hónapban megnyitja az appot. A fizetős csomag indulásakor ezt egyetlen helyen kell átírni, a `gets_monthly_gift()` függvényben: aki az adott hónapra klubtag. A hónap magyar idő szerint vált.
+Aki abban a hónapban megnyitja az appot; ha a klubtagság be van kapcsolva, csak a klubtagok (`docs/core_logic/membership.md`). A hónap magyar idő szerint vált.
 
-A tagság hónapjai a `club_months` táblában vannak, hónaponként egy sor. Ezt a fizetés fogja írni, éves csomagnál előre is; a jövőbeli hónap még nem számít. A bétában üres, tehát jelvénye senkinek nincs. Aki tag volt egy hónapban, az akkor is megkapja annak az ajándékát, ha nem lépett be.
+A tagság hónapjai a `club_months` táblában vannak, hónaponként egy sor. Ezt a fizetés írja, éves csomagnál előre is; a jövőbeli hónap még nem számít. A bétában üres, tehát jelvénye senkinek nincs. Aki tag volt egy hónapban, az akkor is megkapja annak az ajándékát, ha nem lépett be.
 
 **Még nincs megépítve:** a terv szerint a kimaradt ajándék egy év múlva a boltban pacsiért megszerezhető, legkorábban 2028 januárjában.
 

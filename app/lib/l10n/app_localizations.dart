@@ -8224,6 +8224,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{hits, plural, =0{None of your {tips} tips in this league was right.} =1{One of your {tips} tips in this league was right.} other{{hits} of your {tips} tips in this league were right.}}'**
   String tip_helper_own_league(int hits, int tips);
+
+  /// No description provided for @membership_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Club membership'**
+  String get membership_title;
+
+  /// No description provided for @membership_open.
+  ///
+  /// In en, this message translates to:
+  /// **'More games with a membership'**
+  String get membership_open;
+
+  /// No description provided for @membership_headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Play more with your friends!'**
+  String get membership_headline;
+
+  /// No description provided for @membership_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'As a member you play more games a day, and you can organise the cup.'**
+  String get membership_intro;
+
+  /// No description provided for @membership_machine.
+  ///
+  /// In en, this message translates to:
+  /// **'{member} games a day against the machine ({free} for free)'**
+  String membership_machine(int member, int free);
+
+  /// No description provided for @membership_challenges.
+  ///
+  /// In en, this message translates to:
+  /// **'Start {member} challenges a day ({free} for free)'**
+  String membership_challenges(int member, int free);
+
+  /// No description provided for @membership_cups.
+  ///
+  /// In en, this message translates to:
+  /// **'Organise cups, your friends play in them for free'**
+  String get membership_cups;
+
+  /// No description provided for @membership_shirt.
+  ///
+  /// In en, this message translates to:
+  /// **'Design your own shirt'**
+  String get membership_shirt;
+
+  /// No description provided for @membership_gifts.
+  ///
+  /// In en, this message translates to:
+  /// **'A new gift every month and a member badge on your profile'**
+  String get membership_gifts;
+
+  /// No description provided for @membership_past.
+  ///
+  /// In en, this message translates to:
+  /// **'The tip helper also tells about your own earlier tips'**
+  String get membership_past;
+
+  /// No description provided for @membership_fair.
+  ///
+  /// In en, this message translates to:
+  /// **'It gives no TippCoin and no advantage in the rankings. Accepting challenges and joining cups stays free for everybody.'**
+  String get membership_fair;
+
+  /// No description provided for @membership_price.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one'**
+  String get membership_price;
+
+  /// No description provided for @membership_market.
+  ///
+  /// In en, this message translates to:
+  /// **'{market, select, hu{Hungary} other{Another country}}'**
+  String membership_market(String market);
+
+  /// No description provided for @membership_interval.
+  ///
+  /// In en, this message translates to:
+  /// **'{interval, select, year{Yearly membership} other{Monthly membership}}'**
+  String membership_interval(String interval);
+
+  /// No description provided for @membership_per_month.
+  ///
+  /// In en, this message translates to:
+  /// **'about {price} a month'**
+  String membership_per_month(String price);
+
+  /// No description provided for @membership_renews.
+  ///
+  /// In en, this message translates to:
+  /// **'{interval, select, year{It renews every year until you cancel.} other{It renews every month until you cancel.}} You can cancel at any time and stay a member until the end of the paid period.'**
+  String membership_renews(String interval);
+
+  /// No description provided for @membership_only_hungary.
+  ///
+  /// In en, this message translates to:
+  /// **'For now it can only be bought with a billing address in Hungary.'**
+  String get membership_only_hungary;
+
+  /// No description provided for @membership_consent.
+  ///
+  /// In en, this message translates to:
+  /// **'I accept the terms and ask for the membership to start right away. I can withdraw within 14 days of the purchase without giving a reason and get the full price back.'**
+  String get membership_consent;
+
+  /// No description provided for @membership_pay.
+  ///
+  /// In en, this message translates to:
+  /// **'Order with obligation to pay'**
+  String get membership_pay;
+
+  /// No description provided for @membership_stripe.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay on the page of Stripe. We do not see your card details.'**
+  String get membership_stripe;
+
+  /// No description provided for @membership_member.
+  ///
+  /// In en, this message translates to:
+  /// **'You are a member'**
+  String get membership_member;
+
+  /// No description provided for @membership_welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to the club!'**
+  String get membership_welcome;
+
+  /// No description provided for @membership_renews_on.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews on {date}'**
+  String membership_renews_on(String date);
+
+  /// No description provided for @membership_ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled. You are a member until {date}'**
+  String membership_ends(String date);
+
+  /// No description provided for @membership_payment_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your card could not be charged for the renewal. Please check it to stay a member.'**
+  String get membership_payment_failed;
+
+  /// No description provided for @membership_manage_info.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change your card and cancel the membership on the page of Stripe.'**
+  String get membership_manage_info;
+
+  /// No description provided for @membership_manage.
+  ///
+  /// In en, this message translates to:
+  /// **'Card and cancellation'**
+  String get membership_manage;
+
+  /// No description provided for @membership_withdraw_section.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed your mind?'**
+  String get membership_withdraw_section;
+
+  /// No description provided for @membership_withdraw_info.
+  ///
+  /// In en, this message translates to:
+  /// **'You can withdraw from the purchase without giving a reason until the end of {date}. The membership ends right away and you get the full price back.'**
+  String membership_withdraw_info(String date);
+
+  /// No description provided for @membership_withdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw from the purchase'**
+  String get membership_withdraw;
+
+  /// No description provided for @membership_withdraw_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw from the purchase?'**
+  String get membership_withdraw_title;
+
+  /// No description provided for @membership_withdraw_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your membership ends now. The money goes back to the card you paid with, which can take a few days.'**
+  String get membership_withdraw_body;
+
+  /// No description provided for @membership_withdraw_keep.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay a member'**
+  String get membership_withdraw_keep;
+
+  /// No description provided for @membership_withdraw_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm withdrawal'**
+  String get membership_withdraw_confirm;
+
+  /// No description provided for @membership_withdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your membership ended and the money is on its way back.'**
+  String get membership_withdrawn;
+
+  /// No description provided for @membership_processing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment is still being processed. Please check again in a few minutes.'**
+  String get membership_processing;
+
+  /// No description provided for @membership_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The membership is not available right now.'**
+  String get membership_unavailable;
+
+  /// No description provided for @membership_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The membership could not be loaded.'**
+  String get membership_load_error;
+
+  /// No description provided for @membership_error_member.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already a member.'**
+  String get membership_error_member;
+
+  /// No description provided for @membership_error_too_late.
+  ///
+  /// In en, this message translates to:
+  /// **'The time for withdrawal is over. You can cancel the membership at any time.'**
+  String get membership_error_too_late;
+
+  /// No description provided for @cups_members_only.
+  ///
+  /// In en, this message translates to:
+  /// **'Members can organise cups. If you are invited to one, you play for free.'**
+  String get cups_members_only;
+
+  /// No description provided for @delete_account_effect_membership.
+  ///
+  /// In en, this message translates to:
+  /// **'Your membership ends right away, and the remaining time is not refunded.'**
+  String get delete_account_effect_membership;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -26,7 +26,7 @@ A saját múltba minden játék tippje beleszámít, a kupáé is. Egy meccs egy
 Ha egy meccsről nincs mit mondani, a doboz nem jelenik meg.
 
 ## Mi lehet fizetős
-Csak a saját múlt. Most mindenki látja; a fizetős csomag indulásakor a `sees_own_tip_past()` függvényt kell átírni. **A meccs adatai nem kerülhetnek a csomagba**, mert az adatforrás feltételei nem engedik az adat eladását.
+Csak a saját múlt. Mindenki látja; ha a klubtagság be van kapcsolva, csak a klubtagok (`docs/core_logic/membership.md`). **A meccs adatai nem kerülhetnek a csomagba**, mert az adatforrás feltételei nem engedik az adat eladását.
 
 ## Hol látszik
 Bejelentkezett játékosnak, minden tippelhető meccs alatt: meccslista, kihívás, gép elleni játék, csapatmeccs, kupa. Új játéknál a `MatchFrame` `helpedFixtureId` mezőjét kell megadni. A meccs saját oldalán nincs, mert ott minden adat részletesen megvan.

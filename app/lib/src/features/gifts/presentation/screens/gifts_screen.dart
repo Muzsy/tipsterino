@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
+import 'package:tipsterino/src/features/membership/membership.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
@@ -45,6 +46,7 @@ class GiftsScreen extends ConsumerWidget {
           children: [
             if (mine.isMember) _Membership(mine),
             Text(loc.gifts_intro),
+            const MembershipButton(),
             for (final year in years) ...[
               const SizedBox(height: 16),
               SectionTitle('$year'),

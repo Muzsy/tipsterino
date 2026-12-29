@@ -57,6 +57,7 @@ extension CupLabels on AppLocalizations {
   /// Why the server refused something, by its code.
   String cupRefusal(String? code) => switch (code) {
     'invalid_name' => teams_error_name,
+    'members_only' => cups_members_only,
     'too_many_cups' => cups_error_too_many,
     'full' => cups_error_full,
     'closed' => cups_error_closed,

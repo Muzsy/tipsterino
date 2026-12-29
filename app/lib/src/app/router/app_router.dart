@@ -40,6 +40,7 @@ import 'package:tipsterino/src/features/match_feed/presentation/screens/match_fe
 import 'package:tipsterino/src/features/matches/presentation/screens/league_screen.dart';
 import 'package:tipsterino/src/features/matches/presentation/screens/match_screen.dart';
 import 'package:tipsterino/src/features/matches/presentation/screens/matches_screen.dart';
+import 'package:tipsterino/src/features/membership/presentation/screens/membership_screen.dart';
 import 'package:tipsterino/src/features/play/play.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/profile_screen.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/user_profile_screen.dart';
@@ -355,6 +356,15 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
               setting: 'monthly_gifts_enabled',
               fallback: '/profile',
               child: GiftsScreen(),
+            ),
+          ),
+          // Auth-gated: not in the guest allowlist. No gate: a member can cancel
+          // after it was switched off, and the screen knows when it is off.
+          GoRoute(
+            path: '/membership',
+            name: 'membership',
+            builder: (context, state) => MembershipScreen(
+              hasPaid: state.uri.queryParameters['paid'] == '1',
             ),
           ),
           // Auth-gated: not in the guest allowlist.

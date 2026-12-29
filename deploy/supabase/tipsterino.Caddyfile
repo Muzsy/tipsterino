@@ -17,7 +17,7 @@
 # Only what the app uses. Studio and everything else stay behind the SSH tunnel.
 http://{$API_DOMAIN} {
 	header -server
-	@app path /auth/v1/* /rest/v1/* /realtime/v1/*
+	@app path /auth/v1/* /rest/v1/* /realtime/v1/* /functions/v1/billing
 	handle @app {
 		reverse_proxy api-gw:8000 {
 			# One address, so that the limit on sign-in attempts counts per visitor.

@@ -7,6 +7,7 @@ import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
+import 'package:tipsterino/src/features/membership/membership.dart';
 
 import '../../domain/challenge.dart';
 import '../challenge_labels.dart';
@@ -90,7 +91,8 @@ class _NewChallengeScreenState extends ConsumerState<NewChallengeScreen> {
             ?.nickname ??
         loc.challenges_friend;
     final declined = ref.watch(declinedTodayProvider).valueOrNull ?? const {};
-    final obstacle = ref.watch(challengesLeftProvider).valueOrNull == 0
+    final isUsedUp = ref.watch(challengesLeftProvider).valueOrNull == 0;
+    final obstacle = isUsedUp
         ? loc.challenges_used
         : declined.contains(widget.friendId)
         ? loc.challenges_error_declined_today
@@ -98,7 +100,13 @@ class _NewChallengeScreenState extends ConsumerState<NewChallengeScreen> {
     if (obstacle != null) {
       return Scaffold(
         appBar: AppBar(title: Text(loc.challenges_new)),
-        body: MessageView(text: obstacle),
+        body: isUsedUp && ref.watch(canJoinProvider)
+            ? MessageView(
+                text: obstacle,
+                actionLabel: loc.membership_open,
+                onAction: () => context.pushNamed('membership'),
+              )
+            : MessageView(text: obstacle),
       );
     }
     return TipChooser(

@@ -387,6 +387,11 @@ verify_jwt = false
 [functions.send-push]
 verify_jwt = false
 
+# Called by the app with a session, by Stripe with a signature and by the database
+# with a secret: the function checks each.
+[functions.billing]
+verify_jwt = false
+
 [analytics]
 enabled = true
 port = 54327
