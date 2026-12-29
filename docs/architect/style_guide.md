@@ -62,7 +62,9 @@ Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre
 | `TeamPicture`, `TeamPairPicture` | csapat rajza, mindig a neve mellett |
 | `ProfileAvatar`, `AvatarChoices` | avatar és a választó |
 | `CoinIcon` | TippCoin jele |
+| `HighFiveIcon` | a pacsi jele, a bolt pontjaié |
 | `HeroBox` | a kiemelt doboz |
+| `StyledHeroBox` | kiemelt doboz a boltban vett kihíváskártyával és gólörömmel; leírása: `docs/core_logic/shop.md` |
 | `SectionTitle` | blokk címe, mellette hivatkozással |
 | `ProgressSegments` | haladás lépésenként |
 | `NewsBadge` | új dolgok száma egy ikonon |

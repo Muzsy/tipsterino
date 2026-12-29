@@ -12,6 +12,7 @@ import 'package:tipsterino/src/features/friends/presentation/widgets/profile_ava
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/play/play.dart';
+import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
 import 'package:tipsterino/src/features/tasks/presentation/widgets/level_progress.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
@@ -60,6 +61,7 @@ class ProfileScreen extends ConsumerWidget {
           ref.refresh(walletBalanceProvider.future),
           ref.refresh(badgesProvider(null).future),
           ref.refresh(taskBoardProvider.future),
+          ref.refresh(shopProvider.future),
         ]),
         child: ListView(
           padding: const EdgeInsets.all(16),
@@ -78,6 +80,7 @@ class ProfileScreen extends ConsumerWidget {
                 onRetry: () => ref.invalidate(profileProvider(null)),
               ),
             const BalanceCard(),
+            if (ref.watch(shopEnabledProvider)) const _ShopTile(),
             if (profile != null) StatsCard(profile: profile),
             const MedalsCard(),
             const BadgesCard(),
@@ -132,6 +135,26 @@ class ProfileScreen extends ConsumerWidget {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _ShopTile extends ConsumerWidget {
+  const _ShopTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final loc = AppLocalizations.of(context)!;
+    final shop = ref.watch(shopProvider).valueOrNull;
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        leading: const HighFiveIcon(),
+        title: Text(loc.shop_title),
+        subtitle: shop == null ? null : Text(loc.shop_points(shop.balance)),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.pushNamed('shop'),
       ),
     );
   }

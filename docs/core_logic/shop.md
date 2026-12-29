@@ -1,0 +1,54 @@
+# Bolt és pacsi
+
+A **pacsi** a harmadik jutalom a TippCoin (tét) és az XP (szint) mellett: végigjátszott, tét nélküli közös játékért jár, és a boltban költhető el. A bolt dolgai mások előtt látszanak, de játékbeli előnyt nem adnak.
+
+Nem változtatható szabályok: pacsi és bolti tétel **pénzért és TippCoinért nem kapható**, nem küldhető, nem váltható be, nem jár le, és nincs véletlenszerű tartalom. Ezekre épül a fizetési szolgáltató hozzájárulása is.
+
+## Be- és kikapcsolás
+| `app_settings` kulcs | Alapérték | Mit állít |
+| --- | --- | --- |
+| `shop_enabled` | 0 | 0 = ki, 1 = be, 2 = csak a tesztelőknek |
+| `shop_game_points` | 1 | pacsi egy végigjátszott játékért |
+| `shop_win_points` | 1 | ezen felül a győzelemért |
+| `shop_challenges_per_week` | 3 | hetente ennyi kihívásért jár |
+| `shop_same_friend_per_week` | 2 | ebből ennyi lehet ugyanazzal a baráttal |
+| `shop_machine_per_week` | 3 | hetente ennyi gép elleni játékért jár |
+
+Az árak a `shop_items` táblában vannak, az `is_enabled` veszi ki a tételt a boltból. Akinek már megvan, annál marad. Minden változás az `app_settings_log` táblába kerül.
+
+**Bekapcsolás előtt** az ÁSZF-be és az adatkezelési tájékoztatóba be kell kerülnie, és az oldalakat ki kell adni.
+
+## Mikor jár pacsi
+- Lezárt kihívásért, a csapat heti meccséért (annak, aki tippelt) és a gép elleni játékért. Szelvényért, feladatért, belépésért, meghívásért nem.
+- Ha minden meccs érvénytelen lett, nem jár.
+- A heti határ magyar hétfőtől számít, a játék **vége** szerint. A határok miatt egy második fiók vagy egy megbeszélt eredmény nem ér többet, mint a sok játék.
+- Az `award_shop_points()` ötpercenként adja, a játékok lezárása után, attól függetlenül: hibája a lezárást nem állítja meg, és a következő futás pótolja. Két napnál régebbi játékért nem jár, így bekapcsoláskor sincs visszamenőleges jóváírás.
+- A `get_shop()` és a `get_shop_reward()` előbb a hívóét írja jóvá, ezért az azonnal látszik.
+
+## Könyvelés
+A `shop_ledger` minden mozgást egy végleges sorban tárol. Az egyenleg a legújabb sor `balance_after` értéke. Csak a `post_shop_points()` ír bele, játékosonként egyszerre egyet, és ugyanazzal a hivatkozással kétszer nem. Kézi javítás SQL-ből: `select public.admin_adjust_shop_points('<user_id>', 5);`
+
+## Kínálat
+| Fajta | Mit csinál |
+| --- | --- |
+| `phrases` | 4 mondat; egy lezárt kihívás után egyet lehet küldeni az ellenfélnek. Kettő (`free_1`, `free_2`) mindenkié. A szöveg az appban van, szabad szöveg nem küldhető |
+| `challenge_card` | a kihívó kártyája a kihívás fejlécében |
+| `celebration` | a győztes gólöröme a lezárt kihívás fejlécében. Egyszer lejátszódik; kikapcsolt animációknál csak a vége látszik |
+
+Vétel után a kártya és a gólöröm rögtön használatba kerül. A kártyát és a gólörömöt mindkét fél látja, és a most viselt számít, nem a kihívás idején viselt.
+
+**Új tétel:** egy sor a `shop_items` táblába migrációval, és az appban a `ShopProduct` neve, felirata és rajza (`StyledHeroBox`), illetve a `ChallengePhrase` mondatai. Amit az app nem ismer, kihagyja.
+
+## Függvények
+- `get_shop()`: `balance`, `game_points`, `win_points`, `week`, `items`; kikapcsolva `null`.
+- `buy_shop_item(p_code, p_price)`: `bought`, vagy elutasítás `not_found`, `price_changed`, `not_enough` okkal. A `p_price` a látott ár. Ami már megvan, az ingyen „megvehető”, ezért a kérés ismételhető.
+- `use_shop_item(p_kind, p_code)`: használatba veszi, `null` kóddal leveszi.
+- `get_shop_reward(p_type, p_game_id)`: a játékért kapott pacsi. `challenge`, `machine` vagy `team_match`; az utóbbinál a forduló azonosítója kell.
+- `send_challenge_phrase(p_challenge_id, p_phrase)`: `sent`, vagy elutasítás `not_found`, `not_owned`, `already_sent` okkal.
+- `get_challenge()`: a `style` mezőben `card`, `celebration`, `my_phrase`, `their_phrase`; `null`, ha a hívónál nincs bolt.
+
+## Az appban
+A bolt a Profilból és a játékok végén a „+2 pacsi” feliratból nyílik (`/shop`), a kezdőlapon nincs.
+
+## Ellenőrzés
+`supabase/sql_checks/shop_checks.sql`, `app/test/widget/shop_test.dart`

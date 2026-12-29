@@ -13,9 +13,9 @@ import 'package:tipsterino/src/features/friends/providers/friends_providers.dart
 import 'package:tipsterino/src/features/match_questions/presentation/widgets/match_questions_section.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
+import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
-import 'package:tipsterino/src/shared/widgets/hero_box.dart';
 
 import '../../domain/challenge.dart';
 import '../challenge_labels.dart';
@@ -138,6 +138,19 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                     _Header(challenge: challenge, now: now),
                     if (challenge.status == ChallengeStatus.finished)
                       _RematchButton(challenge.opponent.id),
+                    if (challenge.style case final style?
+                        when challenge.status == ChallengeStatus.finished)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: ChallengePhrases(
+                          challengeId: challenge.id,
+                          style: style,
+                          opponentName: challenge.opponent.nickname,
+                          onSent: () => ref.invalidate(
+                            challengeProvider(widget.challengeId),
+                          ),
+                        ),
+                      ),
                     const SizedBox(height: 8),
                     for (final match in challenge.matches)
                       _match(loc, challenge, match, now),
@@ -281,7 +294,9 @@ class _Header extends ConsumerWidget {
     final loc = AppLocalizations.of(context)!;
     final me = ref.watch(profileProvider(null)).valueOrNull?.profile;
     final (:won, :draw, :lost) = challenge.record;
-    return HeroBox(
+    return StyledHeroBox(
+      card: challenge.style?.card,
+      celebration: challenge.style?.celebration,
       child: Builder(
         builder: (context) {
           final textTheme = Theme.of(context).textTheme;
@@ -322,6 +337,8 @@ class _Header extends ConsumerWidget {
                   textAlign: TextAlign.center,
                   style: textTheme.bodySmall,
                 ),
+              if (challenge.status == ChallengeStatus.finished)
+                GameReward(game: RewardedGame.challenge, id: challenge.id),
             ],
           );
         },

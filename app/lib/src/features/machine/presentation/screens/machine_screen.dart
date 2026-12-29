@@ -10,6 +10,7 @@ import 'package:tipsterino/src/features/challenges/presentation/widgets/challeng
 import 'package:tipsterino/src/features/challenges/presentation/widgets/challenge_tip_row.dart';
 import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame.dart';
+import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/hero_box.dart';
@@ -244,6 +245,8 @@ class _Header extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: textTheme.bodySmall,
                 ),
+              if (round.result != null)
+                GameReward(game: RewardedGame.machine, id: round.id),
             ],
           );
         },

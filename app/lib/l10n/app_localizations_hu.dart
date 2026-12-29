@@ -1148,6 +1148,7 @@ class AppLocalizationsHu extends AppLocalizations {
         'won': 'Nyertél! +$xp XP',
         'lost': 'Az ellenfeled nyert.',
         'draw': 'Döntetlen lett.',
+        'phrase': 'Az ellenfeled üzent neked.',
         'other': 'Kihívás',
       },
     );
@@ -3899,4 +3900,157 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get event_medal_title => 'Érmet szereztél';
+
+  @override
+  String get shop_title => 'Bolt';
+
+  @override
+  String shop_points(int count) {
+    return '$count pacsi';
+  }
+
+  @override
+  String shop_reward(int count) {
+    return '+$count pacsi';
+  }
+
+  @override
+  String shop_how(int game, int win) {
+    return 'Pacsit játékért kapsz: kihívásért, csapatmeccsért és a gép ellen. Egy végigjátszott játék $game, egy megnyert $win pacsit ér.';
+  }
+
+  @override
+  String shop_week(int challenges, int maxChallenges, int machine, int maxMachine) {
+    return 'Ezen a héten pacsit hozott: kihívás $challenges/$maxChallenges, gép elleni játék $machine/$maxMachine';
+  }
+
+  @override
+  String get shop_no_money => 'Pénzért semmi sem kapható. A pacsi nem jár le, nem küldhető el és nem váltható be.';
+
+  @override
+  String get shop_load_error => 'A boltot nem sikerült betölteni.';
+
+  @override
+  String get shop_owned => 'Megvan';
+
+  @override
+  String get shop_used => 'Ezt használod';
+
+  @override
+  String shop_buy(int price) {
+    return 'Megveszem $price pacsiért';
+  }
+
+  @override
+  String shop_missing(int count) {
+    return 'Még $count pacsi hiányzik hozzá.';
+  }
+
+  @override
+  String get shop_use => 'Ezt használom';
+
+  @override
+  String get shop_take_off => 'Mégsem ezt használom';
+
+  @override
+  String get shop_price_changed => 'Közben megváltozott az ára. Nézd meg az újat!';
+
+  @override
+  String get shop_not_enough => 'Nincs hozzá elég pacsid.';
+
+  @override
+  String get shop_not_available => 'Ez most nem kapható.';
+
+  @override
+  String get shop_phrases => 'Beszólások';
+
+  @override
+  String get shop_phrases_hint => 'Egy kihívás végén küldhetsz belőlük egyet az ellenfelednek.';
+
+  @override
+  String get shop_phrases_owned => 'A kihívások végén választhatsz belőlük.';
+
+  @override
+  String get shop_phrases_banter => 'Ugratás';
+
+  @override
+  String get shop_phrases_praise => 'Elismerés';
+
+  @override
+  String get shop_phrases_fans => 'Lelátó';
+
+  @override
+  String get shop_cards => 'Kihíváskártyák';
+
+  @override
+  String get shop_cards_hint => 'Ha te hívsz ki valakit, a kihívásotok ezt a hátteret kapja.';
+
+  @override
+  String get shop_card_night => 'Esti meccs';
+
+  @override
+  String get shop_card_derby => 'Rangadó';
+
+  @override
+  String get shop_card_final => 'Döntő';
+
+  @override
+  String get shop_celebrations => 'Gólörömök';
+
+  @override
+  String get shop_celebrations_hint => 'Ha megnyersz egy kihívást, az ellenfeled is ezt látja.';
+
+  @override
+  String get shop_celebration_confetti => 'Konfetti';
+
+  @override
+  String get shop_celebration_fireworks => 'Tűzijáték';
+
+  @override
+  String get shop_celebration_scarves => 'Sálak a magasban';
+
+  @override
+  String get phrase_choose => 'Üzenj valamit az ellenfelednek!';
+
+  @override
+  String get phrase_free_1 => 'Szép meccs volt!';
+
+  @override
+  String get phrase_free_2 => 'Jöhet a visszavágó?';
+
+  @override
+  String get phrase_banter_1 => 'Ezt a szerencsét csomagold be, elviszem!';
+
+  @override
+  String get phrase_banter_2 => 'A nagymamám is jobban tippel.';
+
+  @override
+  String get phrase_banter_3 => 'Legközelebb bekötött szemmel játszom, hogy izgalmasabb legyen.';
+
+  @override
+  String get phrase_banter_4 => 'Ezt a tippet még a VAR is megnézné.';
+
+  @override
+  String get phrase_praise_1 => 'Le a kalappal!';
+
+  @override
+  String get phrase_praise_2 => 'Ezt jól megláttad.';
+
+  @override
+  String get phrase_praise_3 => 'Kemény ellenfél vagy.';
+
+  @override
+  String get phrase_praise_4 => 'Tőled még tanulok.';
+
+  @override
+  String get phrase_fans_1 => 'Csak így tovább, hajrá!';
+
+  @override
+  String get phrase_fans_2 => 'Szól a tábor!';
+
+  @override
+  String get phrase_fans_3 => 'Neked tapsol a lelátó.';
+
+  @override
+  String get phrase_fans_4 => 'Ria, ria, győzelem!';
 }

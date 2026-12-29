@@ -2036,7 +2036,7 @@ abstract class AppLocalizations {
   /// No description provided for @event_challenge_body.
   ///
   /// In en, this message translates to:
-  /// **'{code, select, invited{A friend challenged you.} accepted{Your challenge was accepted.} declined{Your challenge was declined.} expired{Your challenge was not answered in time.} won{You won! +{xp} XP} lost{Your opponent won.} draw{It ended in a draw.} other{Challenge}}'**
+  /// **'{code, select, invited{A friend challenged you.} accepted{Your challenge was accepted.} declined{Your challenge was declined.} expired{Your challenge was not answered in time.} won{You won! +{xp} XP} lost{Your opponent won.} draw{It ended in a draw.} phrase{Your opponent sent you a message.} other{Challenge}}'**
   String event_challenge_body(String code, String xp);
 
   /// No description provided for @event_task_completed_title.
@@ -6574,6 +6574,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You won a medal'**
   String get event_medal_title;
+
+  /// No description provided for @shop_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get shop_title;
+
+  /// No description provided for @shop_points.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} high five} other{{count} high fives}}'**
+  String shop_points(int count);
+
+  /// No description provided for @shop_reward.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{+{count} high five} other{+{count} high fives}}'**
+  String shop_reward(int count);
+
+  /// No description provided for @shop_how.
+  ///
+  /// In en, this message translates to:
+  /// **'You get high fives for playing: challenges, team matches and games against the machine. A finished game is worth {game}, a won one {win}.'**
+  String shop_how(int game, int win);
+
+  /// No description provided for @shop_week.
+  ///
+  /// In en, this message translates to:
+  /// **'Brought high fives this week: challenges {challenges}/{maxChallenges}, games against the machine {machine}/{maxMachine}'**
+  String shop_week(int challenges, int maxChallenges, int machine, int maxMachine);
+
+  /// No description provided for @shop_no_money.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here can be bought with money. High fives do not expire, and cannot be sent or cashed in.'**
+  String get shop_no_money;
+
+  /// No description provided for @shop_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The shop could not be loaded.'**
+  String get shop_load_error;
+
+  /// No description provided for @shop_owned.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours'**
+  String get shop_owned;
+
+  /// No description provided for @shop_used.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get shop_used;
+
+  /// No description provided for @shop_buy.
+  ///
+  /// In en, this message translates to:
+  /// **'{price, plural, one{Buy for {price} high five} other{Buy for {price} high fives}}'**
+  String shop_buy(int price);
+
+  /// No description provided for @shop_missing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{You need {count} more high five.} other{You need {count} more high fives.}}'**
+  String shop_missing(int count);
+
+  /// No description provided for @shop_use.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this'**
+  String get shop_use;
+
+  /// No description provided for @shop_take_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop using this'**
+  String get shop_take_off;
+
+  /// No description provided for @shop_price_changed.
+  ///
+  /// In en, this message translates to:
+  /// **'The price has changed. Have a look at the new one.'**
+  String get shop_price_changed;
+
+  /// No description provided for @shop_not_enough.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have enough high fives.'**
+  String get shop_not_enough;
+
+  /// No description provided for @shop_not_available.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not available now.'**
+  String get shop_not_available;
+
+  /// No description provided for @shop_phrases.
+  ///
+  /// In en, this message translates to:
+  /// **'One-liners'**
+  String get shop_phrases;
+
+  /// No description provided for @shop_phrases_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Send one of them to your opponent at the end of a challenge.'**
+  String get shop_phrases_hint;
+
+  /// No description provided for @shop_phrases_owned.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from them at the end of your challenges.'**
+  String get shop_phrases_owned;
+
+  /// No description provided for @shop_phrases_banter.
+  ///
+  /// In en, this message translates to:
+  /// **'Banter'**
+  String get shop_phrases_banter;
+
+  /// No description provided for @shop_phrases_praise.
+  ///
+  /// In en, this message translates to:
+  /// **'Respect'**
+  String get shop_phrases_praise;
+
+  /// No description provided for @shop_phrases_fans.
+  ///
+  /// In en, this message translates to:
+  /// **'From the stands'**
+  String get shop_phrases_fans;
+
+  /// No description provided for @shop_cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge cards'**
+  String get shop_cards;
+
+  /// No description provided for @shop_cards_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'The background of the challenges you start. Your friend sees it too.'**
+  String get shop_cards_hint;
+
+  /// No description provided for @shop_card_night.
+  ///
+  /// In en, this message translates to:
+  /// **'Night match'**
+  String get shop_card_night;
+
+  /// No description provided for @shop_card_derby.
+  ///
+  /// In en, this message translates to:
+  /// **'Derby'**
+  String get shop_card_derby;
+
+  /// No description provided for @shop_card_final.
+  ///
+  /// In en, this message translates to:
+  /// **'Final'**
+  String get shop_card_final;
+
+  /// No description provided for @shop_celebrations.
+  ///
+  /// In en, this message translates to:
+  /// **'Celebrations'**
+  String get shop_celebrations;
+
+  /// No description provided for @shop_celebrations_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown when you win a challenge. Your opponent sees it too.'**
+  String get shop_celebrations_hint;
+
+  /// No description provided for @shop_celebration_confetti.
+  ///
+  /// In en, this message translates to:
+  /// **'Confetti'**
+  String get shop_celebration_confetti;
+
+  /// No description provided for @shop_celebration_fireworks.
+  ///
+  /// In en, this message translates to:
+  /// **'Fireworks'**
+  String get shop_celebration_fireworks;
+
+  /// No description provided for @shop_celebration_scarves.
+  ///
+  /// In en, this message translates to:
+  /// **'Scarves up'**
+  String get shop_celebration_scarves;
+
+  /// No description provided for @phrase_choose.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your opponent a message!'**
+  String get phrase_choose;
+
+  /// No description provided for @phrase_free_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Good game!'**
+  String get phrase_free_1;
+
+  /// No description provided for @phrase_free_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Up for a rematch?'**
+  String get phrase_free_2;
+
+  /// No description provided for @phrase_banter_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrap up that luck, I\'m taking it home!'**
+  String get phrase_banter_1;
+
+  /// No description provided for @phrase_banter_2.
+  ///
+  /// In en, this message translates to:
+  /// **'My grandma tips better than that.'**
+  String get phrase_banter_2;
+
+  /// No description provided for @phrase_banter_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Next time I\'ll play blindfolded to keep it exciting.'**
+  String get phrase_banter_3;
+
+  /// No description provided for @phrase_banter_4.
+  ///
+  /// In en, this message translates to:
+  /// **'Even VAR would check that tip.'**
+  String get phrase_banter_4;
+
+  /// No description provided for @phrase_praise_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Hats off!'**
+  String get phrase_praise_1;
+
+  /// No description provided for @phrase_praise_2.
+  ///
+  /// In en, this message translates to:
+  /// **'You saw that one coming.'**
+  String get phrase_praise_2;
+
+  /// No description provided for @phrase_praise_3.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re a tough opponent.'**
+  String get phrase_praise_3;
+
+  /// No description provided for @phrase_praise_4.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m still learning from you.'**
+  String get phrase_praise_4;
+
+  /// No description provided for @phrase_fans_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it up, come on!'**
+  String get phrase_fans_1;
+
+  /// No description provided for @phrase_fans_2.
+  ///
+  /// In en, this message translates to:
+  /// **'The fans are singing!'**
+  String get phrase_fans_2;
+
+  /// No description provided for @phrase_fans_3.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole stand is clapping for you.'**
+  String get phrase_fans_3;
+
+  /// No description provided for @phrase_fans_4.
+  ///
+  /// In en, this message translates to:
+  /// **'Olé, olé, what a win!'**
+  String get phrase_fans_4;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
