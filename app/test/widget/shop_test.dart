@@ -16,6 +16,8 @@ import 'package:tipsterino/src/features/challenges/presentation/screens/challeng
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/profile_screen.dart';
 import 'package:tipsterino/src/features/shop/presentation/screens/shop_screen.dart';
+import 'package:tipsterino/src/features/shop/presentation/shop_colors.dart';
+import 'package:tipsterino/src/features/shop/presentation/widgets/shop_preview.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/features/teams/presentation/state/teams_providers.dart';
 
@@ -39,8 +41,12 @@ void main() {
     settings = {'shop_enabled': 1, 'teams_enabled': 1};
   });
 
-  Future<void> open(WidgetTester tester, String location) async {
-    tester.view.physicalSize = const Size(1800, 6000);
+  Future<void> open(
+    WidgetTester tester,
+    String location, {
+    Size size = const Size(1800, 6000),
+  }) async {
+    tester.view.physicalSize = size;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
@@ -86,7 +92,9 @@ void main() {
     await open(tester, '/shop');
     expect(find.text('12 high fives'), findsOneWidget);
     // The unknown product of a newer server is left out.
-    expect(find.byType(ListTile), findsNWidgets(3));
+    expect(find.byType(ShopPreview), findsNWidgets(3));
+    // What is sold is seen before it is opened.
+    expect(find.text(loc.phrase_banter_1), findsOneWidget);
 
     await tap(tester, 'Night match');
     await tap(tester, loc.shop_buy(loc.shop_points(10)));
@@ -110,7 +118,7 @@ void main() {
   testWidgets('a new price has to be seen first', (tester) async {
     await open(tester, '/shop');
     await tap(tester, 'Banter');
-    expect(find.text(loc.phrase_banter_2), findsOneWidget);
+    expect(find.text(loc.phrase_banter_3), findsOneWidget);
     shop.prices['phrases_banter'] = 7;
     await tap(tester, loc.shop_buy(loc.shop_points(5)));
     expect(find.text(loc.shop_price_changed), findsOneWidget);
@@ -258,6 +266,43 @@ void main() {
     await open(tester, '/team');
     final crests = tester.widgetList<TeamCrest>(find.byType(TeamCrest));
     expect(crests.map((crest) => crest.crest), [ShopProduct.crestPaw, null]);
+  });
+
+  test('text can be read on every challenge card', () {
+    final cards = ShopProduct.values.where(
+      (product) => product.kind == ShopItemKind.challengeCard,
+    );
+    for (final card in cards) {
+      final colors = CardColors.of(card)!;
+      for (final text in [colors.onBack, colors.figure]) {
+        for (final back in colors.back) {
+          final lights = [text.computeLuminance(), back.computeLuminance()]
+            ..sort();
+          expect(
+            (lights.last + 0.05) / (lights.first + 0.05),
+            greaterThanOrEqualTo(4.5),
+            reason: '$card',
+          );
+        }
+      }
+    }
+  });
+
+  test('every crest has its own colours', () {
+    final crests = ShopProduct.values.where(
+      (product) => product.kind == ShopItemKind.teamCrest,
+    );
+    expect(crests.map(crestColors).toSet(), hasLength(crests.length));
+    expect(crests.map(crestColors), isNot(contains(null)));
+  });
+
+  testWidgets('large text fits in the shop', (tester) async {
+    shop.prices.addAll({'card_derby': 10, 'crest_paw': 15, 'crest_fire': 15});
+    await open(tester, '/shop', size: const Size(1080, 24000));
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpAndSettle();
+    expect(find.byType(ShopPreview), findsNWidgets(6));
   });
 
   test('what a newer server sends is skipped', () {

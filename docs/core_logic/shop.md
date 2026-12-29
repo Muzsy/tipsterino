@@ -46,6 +46,8 @@ A `shop_ledger` minden mozgást egy végleges sorban tárol. Az egyenleg a legú
 
 Vétel után a kártya és a gólöröm rögtön használatba kerül. A kártyát és a gólörömöt mindkét fél látja, és a most viselt számít, nem a kihívás idején viselt.
 
+**Látványterv:** a boltban minden tétel képe a `ShopPreview`, ugyanazokkal a rajzokkal, amelyeket a játékosok a kihívásban vagy a csapatmeccsen látnak. A kártyák és a címerek színei minden kinézetben ugyanazok (`shop_colors.dart`), a rajzok a `shop_art.dart` fájlban vannak.
+
 **Új tétel:** egy sor a `shop_items` táblába migrációval, és az appban a `ShopProduct` neve, felirata és rajza (`StyledHeroBox`, `TeamCrest`), illetve a `ChallengePhrase` mondatai. Amit az app nem ismer, kihagyja.
 
 ## VAR: vesztes szelvény mentése
