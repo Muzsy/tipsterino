@@ -58,10 +58,9 @@ class CupsScreen extends ConsumerWidget {
             )
           : state.isLoading
           ? const Center(child: CircularProgressIndicator())
-          : MessageView(
+          : MessageView.error(
               text: loc.cups_load_error,
-              actionLabel: loc.common_retry,
-              onAction: () => ref.invalidate(cupsProvider),
+              onRetry: () => ref.invalidate(cupsProvider),
             ),
     );
   }

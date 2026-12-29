@@ -3,13 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/profile/presentation/level_reward_labels.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/level_looks_providers.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/theme/scene_ink.dart';
 import 'package:tipsterino/src/shared/widgets/pop_in.dart';
 import 'package:tipsterino/src/shared/widgets/scene_card.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/ringed_avatar.dart';
+import 'package:tipsterino/src/shared/widgets/player_name.dart';
 
 import '../../domain/leaderboard.dart';
 import '../leaderboard_labels.dart';
@@ -105,16 +106,9 @@ class _Step extends ConsumerWidget {
                       height: 34,
                       excludeFromSemantics: true,
                     ),
-                  Container(
-                    padding: const EdgeInsets.all(3),
-                    decoration: const BoxDecoration(
-                      color: SceneInk.white,
-                      shape: BoxShape.circle,
-                    ),
-                    child: ProfileAvatar(
-                      profile: entry.profile,
-                      radius: rank == 1 ? 38 : 30,
-                    ),
+                  RingedAvatar(
+                    profile: entry.profile,
+                    radius: rank == 1 ? 38 : 30,
                   ),
                 ],
               ),
@@ -130,13 +124,10 @@ class _Step extends ConsumerWidget {
               ),
               child: Column(
                 children: [
-                  Text(
+                  PlayerName(
                     leaderboard.isMe(entry)
                         ? loc.leaderboard_me(entry.profile.nickname)
                         : entry.profile.nickname,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
                     style: textTheme.titleSmall,
                   ),
                   if (title != null)

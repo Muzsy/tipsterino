@@ -39,10 +39,8 @@ class AdminUserScreen extends ConsumerWidget {
                   ? MessageView(text: loc.admin_user_gone)
                   : _UserView(user, isAdmin: status.isAdmin),
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (_, _) => MessageView(
-                text: loc.unknown_error_try_again,
-                actionLabel: loc.common_retry,
-                onAction: () => ref.invalidate(staffUserProvider(userId)),
+              error: (_, _) => MessageView.error(
+                onRetry: () => ref.invalidate(staffUserProvider(userId)),
               ),
             ),
       );

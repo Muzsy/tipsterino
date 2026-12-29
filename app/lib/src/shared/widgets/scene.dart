@@ -108,13 +108,16 @@ class _SceneCanvasState extends State<SceneCanvas> {
 
 /// Two players of the current look against each other, [width] apart at most.
 class FriendScene extends StatelessWidget {
-  const FriendScene({super.key, this.width = 164, this.middle});
+  const FriendScene({super.key, this.width = 164, this.middle, this.right});
 
   /// At least as wide as the canvas.
   final double width;
 
   /// Between them, in the place of a ball.
   final Widget? middle;
+
+  /// In the place of the second player.
+  final Widget? right;
 
   @override
   Widget build(BuildContext context) {
@@ -124,7 +127,11 @@ class FriendScene extends StatelessWidget {
     return SceneCanvas(
       width: width,
       drawings: [
-        for (final name in ['left', 'right', if (middle == null) 'middle'])
+        for (final name in [
+          'left',
+          if (right == null) 'right',
+          if (middle == null) 'middle',
+        ])
           look.playAsset(name),
       ],
       children: [
@@ -137,7 +144,7 @@ class FriendScene extends StatelessWidget {
           child: PopIn(
             from: const Offset(0.6, 0),
             delay: const Duration(milliseconds: 100),
-            child: drawing('right'),
+            child: right ?? drawing('right'),
           ),
         ),
         Positioned.fill(

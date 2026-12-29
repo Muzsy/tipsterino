@@ -120,10 +120,9 @@ class _InviteLandingScreenState extends ConsumerState<InviteLandingScreen> {
         if (state.isLoading)
           const Center(child: CircularProgressIndicator())
         else if (state.hasError)
-          MessageView(
+          MessageView.error(
             text: loc.invites_load_error,
-            actionLabel: loc.common_retry,
-            onAction: () => ref.invalidate(inviteProvider(widget.code)),
+            onRetry: () => ref.invalidate(inviteProvider(widget.code)),
           )
         else if (invite == null)
           MessageView(

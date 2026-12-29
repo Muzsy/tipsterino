@@ -41,10 +41,9 @@ class TasksScreen extends ConsumerWidget {
             )
           : state.isLoading
           ? const Center(child: CircularProgressIndicator())
-          : MessageView(
+          : MessageView.error(
               text: loc.tasks_load_error,
-              actionLabel: loc.common_retry,
-              onAction: () => ref.invalidate(taskBoardProvider),
+              onRetry: () => ref.invalidate(taskBoardProvider),
             ),
     );
   }

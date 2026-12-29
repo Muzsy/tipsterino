@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/friends_button.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
@@ -69,10 +70,9 @@ class MatchesScreen extends ConsumerWidget {
                   // list on screen.
                   skipLoadingOnRefresh: !matches.hasError,
                   loading: () => const _Loading(),
-                  error: (_, _) => _Message(
+                  error: (_, _) => MessageView.error(
                     text: loc.matches_load_error,
-                    actionLabel: loc.matches_retry,
-                    onAction: () => ref.invalidate(upcomingMatchesProvider),
+                    onRetry: () => ref.invalidate(upcomingMatchesProvider),
                   ),
                   data: (matches) {
                     final list = _MatchList(
@@ -255,12 +255,12 @@ class _MatchListState extends ConsumerState<_MatchList> {
         Expanded(
           child: visible.isEmpty
               ? filter.isActive
-                    ? _Message(
+                    ? MessageView(
                         text: loc.matches_empty_filtered,
                         actionLabel: loc.matches_filter_clear,
                         onAction: () => _clearFilter(ref),
                       )
-                    : _Message(text: loc.matches_empty)
+                    : MessageView(text: loc.matches_empty)
               : RefreshIndicator(
                   onRefresh: () => _refresh(ref),
                   child: LayoutBuilder(
@@ -447,31 +447,4 @@ class _Loading extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       const Center(child: CircularProgressIndicator());
-}
-
-class _Message extends StatelessWidget {
-  const _Message({required this.text, this.actionLabel, this.onAction});
-
-  final String text;
-  final String? actionLabel;
-  final VoidCallback? onAction;
-
-  @override
-  Widget build(BuildContext context) {
-    final actionLabel = this.actionLabel;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 16,
-          children: [
-            Text(text, textAlign: TextAlign.center),
-            if (actionLabel != null)
-              FilledButton(onPressed: onAction, child: Text(actionLabel)),
-          ],
-        ),
-      ),
-    );
-  }
 }

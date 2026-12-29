@@ -43,11 +43,7 @@ class StaffList<T> extends StatelessWidget {
               ),
             ),
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (_, _) => MessageView(
-        text: loc.unknown_error_try_again,
-        actionLabel: loc.common_retry,
-        onAction: onRefresh,
-      ),
+      error: (_, _) => MessageView.error(onRetry: onRefresh),
     );
   }
 }

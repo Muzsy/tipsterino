@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
 import 'package:tipsterino/src/features/chat/providers/chat_providers.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_operation_exception.dart';
@@ -168,7 +169,6 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
 
     final friendsAsync = ref.watch(acceptedFriendsProvider);
     // Without the counts the list is still useful, so their error is not shown.
@@ -225,24 +225,12 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                 if (friends.isEmpty) {
                   return [
                     SliverToBoxAdapter(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: _EmptyState(
-                          icon: Icons.group_outlined,
-                          iconColor: colorScheme.secondary,
-                          message: loc.friends_empty_state,
-                        ),
-                      ),
-                    ),
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-                        child: Center(
-                          child: FilledButton(
-                            onPressed: () => context.pushNamed('inviteFriends'),
-                            child: Text(loc.invites_send_link),
-                          ),
-                        ),
+                      child: MessageView(
+                        scene: MessageScene.friends,
+                        text: loc.friends_empty_title,
+                        hint: loc.friends_empty_state,
+                        actionLabel: loc.invites_send_link,
+                        onAction: () => context.pushNamed('inviteFriends'),
                       ),
                     ),
                   ];
@@ -349,63 +337,6 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
   }
 
   List<Widget> _errorSliver(AppLocalizations loc, VoidCallback onRetry) {
-    return [
-      SliverToBoxAdapter(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          child: Center(
-            child: Column(
-              children: [
-                Text(
-                  loc.friends_error_generic,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
-                const SizedBox(height: 8),
-                TextButton(
-                  onPressed: onRetry,
-                  child: Text(loc.events_screen_refresh),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    ];
-  }
-}
-
-/// Simple empty state widget used across sections.
-class _EmptyState extends StatelessWidget {
-  const _EmptyState({
-    required this.icon,
-    required this.iconColor,
-    required this.message,
-  });
-
-  final IconData icon;
-  final Color iconColor;
-  final String message;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 48, color: iconColor),
-          const SizedBox(height: 12),
-          Text(
-            message,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
+    return [SliverToBoxAdapter(child: MessageView.error(onRetry: onRetry))];
   }
 }

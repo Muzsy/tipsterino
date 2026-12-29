@@ -9,6 +9,8 @@ import 'package:tipsterino/src/features/events/application/user_events_provider.
 import 'package:tipsterino/src/features/events/data/user_events_repository.dart';
 import 'package:tipsterino/src/features/events/domain/user_event.dart';
 import 'package:tipsterino/src/features/events/presentation/screens/events_inbox_screen.dart';
+import 'package:tipsterino/src/features/events/presentation/widgets/event_picture.dart';
+import 'package:tipsterino/src/shared/widgets/robot_picture.dart';
 
 class FakeUserEventsRepository implements UserEventsRepository {
   @override
@@ -20,7 +22,10 @@ class FakeUserEventsRepository implements UserEventsRepository {
   final List<String> readIds = [];
 
   @override
-  Future<List<UserEvent>> fetchPage({required int offset, required int limit}) async {
+  Future<List<UserEvent>> fetchPage({
+    required int offset,
+    required int limit,
+  }) async {
     await Future<void>.delayed(Duration.zero);
     return List<UserEvent>.from(_events);
   }
@@ -36,7 +41,9 @@ Widget _buildTestScreen(FakeUserEventsRepository repository) {
   return ProviderScope(
     overrides: [
       userEventsRepositoryProvider.overrideWithValue(repository),
-      supabaseConfigProvider.overrideWithValue(const SupabaseConfiguration(isConfigured: true)),
+      supabaseConfigProvider.overrideWithValue(
+        const SupabaseConfiguration(isConfigured: true),
+      ),
     ],
     child: MaterialApp(
       locale: const Locale('en'),
@@ -96,6 +103,26 @@ void main() {
 
     expect(find.text(loc.eventSignupBonusTitle), findsOneWidget);
     expect(find.text(loc.machine_title), findsNothing);
+  });
+
+  testWidgets('every row has a picture, an empty inbox has the robot', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _buildTestScreen(
+        FakeUserEventsRepository([_signupBonusEvent(), _machineEvent()]),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(EventPicture), findsNWidgets(2));
+    expect(find.byType(RobotPicture), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(_buildTestScreen(FakeUserEventsRepository([])));
+    await tester.pumpAndSettle();
+    expect(find.byType(EventPicture), findsNothing);
+    expect(find.byType(RobotPicture), findsOneWidget);
+    expect(find.text('No events yet'), findsOneWidget);
   });
 
   testWidgets('balance corrections show amount and reason under credits', (
@@ -209,7 +236,10 @@ void main() {
         type: 'task_completed',
         code: 'daily_hit',
         amount: 20,
-        payload: const {'title_hu': 'Találj el egy meccset', 'title_en': 'Get a match right'},
+        payload: const {
+          'title_hu': 'Találj el egy meccset',
+          'title_en': 'Get a match right',
+        },
         createdAt: DateTime.now(),
         readAt: null,
       ),
@@ -269,7 +299,10 @@ void main() {
       createdAt: DateTime.now(),
       readAt: null,
     );
-    final repo = FakeUserEventsRepository([challenge('invited'), challenge('won', 30)]);
+    final repo = FakeUserEventsRepository([
+      challenge('invited'),
+      challenge('won', 30),
+    ]);
     await tester.pumpWidget(_buildTestScreen(repo));
     await tester.pumpAndSettle();
 

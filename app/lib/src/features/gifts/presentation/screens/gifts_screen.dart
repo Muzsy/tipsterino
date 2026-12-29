@@ -28,10 +28,9 @@ class GiftsScreen extends ConsumerWidget {
       return Scaffold(
         appBar: AppBar(title: Text(loc.gifts_title)),
         body: state.hasError && !state.isLoading
-            ? MessageView(
+            ? MessageView.error(
                 text: loc.gifts_load_error,
-                actionLabel: loc.common_retry,
-                onAction: () => ref.invalidate(myGiftsProvider),
+                onRetry: () => ref.invalidate(myGiftsProvider),
               )
             : const Center(child: CircularProgressIndicator()),
       );

@@ -10,13 +10,13 @@ import 'package:tipsterino/src/features/challenges/presentation/widgets/challeng
 import 'package:tipsterino/src/features/challenges/presentation/widgets/challenge_tip_row.dart';
 import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
-import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/scoreboard.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/ringed_avatar.dart';
 
 import '../../domain/machine_round.dart';
 import '../machine_labels.dart';
@@ -128,10 +128,9 @@ class _MachineScreenState extends ConsumerState<MachineScreen> {
             : state.isLoading
             ? const Center(child: CircularProgressIndicator())
             : state.hasError
-            ? MessageView(
+            ? MessageView.error(
                 text: loc.machine_load_error,
-                actionLabel: loc.common_retry,
-                onAction: () => ref.invalidate(_provider),
+                onRetry: () => ref.invalidate(_provider),
               )
             : MessageView(
                 text: gameId == null
@@ -234,9 +233,10 @@ class _Header extends ConsumerWidget {
           line: switch (round.result) {
             ChallengeResult.won => loc.machine_says_lost,
             ChallengeResult.lost => loc.machine_says_won,
-            _ => lines[now.day % lines.length],
+            ChallengeResult.draw => loc.machine_says_draw,
+            null => lines[now.day % lines.length],
           },
-          player: ProfileAvatar(
+          player: RingedAvatar(
             profile: me ?? const FriendProfile(id: '', nickname: ''),
             radius: 42,
           ),

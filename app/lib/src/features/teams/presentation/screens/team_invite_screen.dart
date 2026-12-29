@@ -93,10 +93,9 @@ class _TeamInviteScreenState extends ConsumerState<TeamInviteScreen> {
             )
           : state.isLoading
           ? const Center(child: CircularProgressIndicator())
-          : MessageView(
+          : MessageView.error(
               text: loc.teams_load_error,
-              actionLabel: loc.common_retry,
-              onAction: () => ref.invalidate(teamProvider),
+              onRetry: () => ref.invalidate(teamProvider),
             ),
     );
   }

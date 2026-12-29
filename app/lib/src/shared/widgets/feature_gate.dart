@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 
@@ -31,14 +30,11 @@ class FeatureGate extends ConsumerWidget {
         if (context.mounted) context.go(fallback);
       });
     }
-    final loc = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(),
       body: settings.hasError && !settings.isLoading
-          ? MessageView(
-              text: loc.unknown_error_try_again,
-              actionLabel: loc.common_retry,
-              onAction: () => ref.invalidate(appSettingsProvider),
+          ? MessageView.error(
+              onRetry: () => ref.invalidate(appSettingsProvider),
             )
           : const Center(child: CircularProgressIndicator()),
     );

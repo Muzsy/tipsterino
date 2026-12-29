@@ -70,10 +70,9 @@ class _ShirtScreenState extends ConsumerState<ShirtScreen> {
       body: mine != null
           ? _designer(loc, mine)
           : state.hasError && !state.isLoading
-          ? MessageView(
+          ? MessageView.error(
               text: loc.shirt_load_error,
-              actionLabel: loc.common_retry,
-              onAction: () => ref.invalidate(myShirtProvider),
+              onRetry: () => ref.invalidate(myShirtProvider),
             )
           : const Center(child: CircularProgressIndicator()),
     );

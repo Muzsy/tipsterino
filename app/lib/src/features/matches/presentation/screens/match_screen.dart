@@ -35,10 +35,9 @@ class MatchScreen extends ConsumerWidget {
         body: state.isLoading && !state.hasValue
             ? const Center(child: CircularProgressIndicator())
             : state.hasError
-            ? MessageView(
+            ? MessageView.error(
                 text: loc.match_load_error,
-                actionLabel: loc.common_retry,
-                onAction: () => ref.invalidate(provider),
+                onRetry: () => ref.invalidate(provider),
               )
             : match == null
             ? MessageView(text: loc.match_not_found)

@@ -221,11 +221,12 @@ class _TeamChatScreenState extends ConsumerState<TeamChatScreen> {
     final isCaptain = team.valueOrNull?.isCaptain ?? false;
     final Widget body;
     if (team.valueOrNull == null && !team.isLoading) {
-      body = MessageView(
-        text: team.hasError ? loc.teams_load_error : loc.teams_join_hint,
-        actionLabel: team.hasError ? loc.common_retry : null,
-        onAction: () => ref.invalidate(teamProvider),
-      );
+      body = team.hasError
+          ? MessageView.error(
+              text: loc.teams_load_error,
+              onRetry: () => ref.invalidate(teamProvider),
+            )
+          : MessageView(scene: MessageScene.friends, text: loc.teams_join_hint);
     } else if (entries.isNotEmpty) {
       body = ListView.builder(
         controller: _scroll,
@@ -245,15 +246,14 @@ class _TeamChatScreenState extends ConsumerState<TeamChatScreen> {
         },
       );
     } else if (chat.hasError && !chat.isLoading) {
-      body = MessageView(
+      body = MessageView.error(
         text: loc.teams_chat_load_error,
-        actionLabel: loc.common_retry,
-        onAction: () => ref.invalidate(teamChatProvider),
+        onRetry: () => ref.invalidate(teamChatProvider),
       );
     } else if (!chat.hasValue) {
       body = const Center(child: CircularProgressIndicator());
     } else {
-      body = MessageView(text: loc.teams_chat_empty);
+      body = MessageView(scene: MessageScene.chat, text: loc.teams_chat_empty);
     }
     return Scaffold(
       appBar: AppBar(title: Text(loc.teams_chat)),

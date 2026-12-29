@@ -7,7 +7,7 @@ import 'package:tipsterino/src/shared/theme/app_skin.dart';
 
 import '../../domain/ticket.dart';
 import '../bet_labels.dart';
-import 'label_value_row.dart';
+import 'ticket_paper.dart';
 
 /// A ticket in the list. Tapping it opens the details.
 class TicketCard extends StatelessWidget {
@@ -19,93 +19,118 @@ class TicketCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final textTheme = Theme.of(context).textTheme;
     final settledAt = ticket.settledAt;
+    final won = ticket.tips.where((tip) => tip.status == TipStatus.won).length;
 
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () =>
-            context.goNamed('ticket', pathParameters: {'ticketId': ticket.id}),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                spacing: 8,
-                children: [
-                  Expanded(
-                    child: Text(
-                      loc.ticket_tips_count(ticket.tips.length),
-                      style: theme.textTheme.titleMedium,
-                    ),
+    return TicketPaper(
+      ticket: ticket,
+      onTap: () =>
+          context.goNamed('ticket', pathParameters: {'ticketId': ticket.id}),
+      header: TicketTeams(ticket),
+      parts: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 8,
+          children: [
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.end,
+              spacing: 20,
+              runSpacing: 4,
+              children: [
+                TicketNumbers(ticket),
+                TicketFigure(
+                  label: loc.ticketPayoutLabel(ticket),
+                  value: loc.coins(ticket.payout ?? ticket.potentialPayout),
+                  style: textTheme.titleLarge?.copyWith(
+                    color: ticket.status == TicketStatus.won
+                        ? AppSkin.of(context).palette.success
+                        : null,
                   ),
-                  TicketStatusLabel(ticket.status),
-                ],
-              ),
-              const SizedBox(height: 4),
-              LabelValueRow(loc.bet_slip_stake, loc.coins(ticket.stake)),
-              LabelValueRow(
-                loc.bet_slip_total_odds,
-                loc.odds(ticket.totalOdds),
-              ),
-              TicketPayoutRow(ticket),
-              const SizedBox(height: 4),
-              Text(
-                settledAt == null
-                    ? loc.countdown(ticket.nextKickoffAt, now)
-                    : loc.ticket_settled_at(loc.dateTime(settledAt)),
-                style: theme.textTheme.bodySmall,
-              ),
-            ],
-          ),
+                ),
+              ],
+            ),
+            Wrap(
+              spacing: 6,
+              children: [
+                if (won > 0 && ticket.status == TicketStatus.open)
+                  Text(loc.ticket_tips_won(won), style: textTheme.bodySmall),
+                if (won > 0 && ticket.status == TicketStatus.lost)
+                  Text(
+                    loc.ticket_tips_won_of(won, ticket.tips.length),
+                    style: textTheme.bodySmall,
+                  ),
+                Text(
+                  settledAt == null
+                      ? loc.countdown(ticket.nextKickoffAt, now)
+                      : loc.ticket_settled_at(loc.dateTime(settledAt)),
+                  style: textTheme.bodySmall,
+                ),
+              ],
+            ),
+          ],
         ),
-      ),
+      ],
     );
   }
 }
 
-/// Expected winnings of an open ticket, the credited amount of a settled one.
-class TicketPayoutRow extends StatelessWidget {
-  const TicketPayoutRow(this.ticket, {super.key});
+/// The stake and the total odds.
+class TicketNumbers extends StatelessWidget {
+  const TicketNumbers(this.ticket, {super.key});
 
   final Ticket ticket;
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final payout = ticket.payout;
-    return LabelValueRow(
-      payout == null
-          ? loc.ticket_expected_payout
-          : ticket.status == TicketStatus.refunded
-          ? loc.wallet_type_refund
-          : loc.ticket_payout,
-      loc.coins(payout ?? ticket.potentialPayout),
-      isStrong: true,
+    return Wrap(
+      spacing: 20,
+      runSpacing: 4,
+      children: [
+        TicketFigure(
+          label: loc.bet_slip_stake,
+          value: loc.number(ticket.stake),
+          semanticsValue: loc.coins(ticket.stake),
+        ),
+        TicketFigure(
+          label: loc.bet_slip_total_odds,
+          value: loc.odds(ticket.totalOdds),
+        ),
+      ],
     );
   }
 }
 
-class TicketStatusLabel extends StatelessWidget {
-  const TicketStatusLabel(this.status, {super.key});
+/// A number under its name.
+class TicketFigure extends StatelessWidget {
+  const TicketFigure({
+    super.key,
+    required this.label,
+    required this.value,
+    this.semanticsValue,
+    this.style,
+  });
 
-  final TicketStatus status;
+  final String label;
+  final String value;
+  final String? semanticsValue;
+  final TextStyle? style;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return Text(
-      AppLocalizations.of(context)!.ticketStatus(status),
-      style: theme.textTheme.labelLarge?.copyWith(
-        color: switch (status) {
-          TicketStatus.won => AppSkin.of(context).palette.success,
-          TicketStatus.lost => colors.error,
-          _ => colors.onSurfaceVariant,
-        },
-      ),
+    final textTheme = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: textTheme.bodySmall),
+        Text(
+          value,
+          semanticsLabel: semanticsValue,
+          style: style ?? textTheme.titleMedium,
+        ),
+      ],
     );
   }
 }

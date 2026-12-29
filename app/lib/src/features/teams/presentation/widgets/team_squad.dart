@@ -6,6 +6,7 @@ import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/theme/result_colors.dart';
+import 'package:tipsterino/src/shared/widgets/player_name.dart';
 
 import '../../domain/team_match.dart';
 
@@ -109,13 +110,10 @@ class _Player extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 4),
-            Text(
+            PlayerName(
               player.isMe
                   ? loc.challenges_you
                   : player.profile?.nickname ?? loc.teams_hidden_member,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
               style: textTheme.titleSmall,
             ),
             Text(

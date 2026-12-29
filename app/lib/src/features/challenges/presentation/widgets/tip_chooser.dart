@@ -144,10 +144,9 @@ class _TipChooserState extends ConsumerState<TipChooser> {
       body: matches == null || split == null
           ? state.isLoading || split == null
                 ? const Center(child: CircularProgressIndicator())
-                : MessageView(
+                : MessageView.error(
                     text: loc.matches_load_error,
-                    actionLabel: loc.common_retry,
-                    onAction: () => ref.invalidate(upcomingMatchesProvider),
+                    onRetry: () => ref.invalidate(upcomingMatchesProvider),
                   )
           : matches.isEmpty
           ? MessageView(text: loc.matches_empty)

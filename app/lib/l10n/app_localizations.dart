@@ -62,7 +62,8 @@ import 'app_localizations_hu.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,17 +84,18 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('hu')
+    Locale('hu'),
   ];
 
   /// No description provided for @appTitle.
@@ -809,16 +812,10 @@ abstract class AppLocalizations {
   /// **'Refresh'**
   String get matches_refresh;
 
-  /// No description provided for @matches_retry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get matches_retry;
-
   /// No description provided for @matches_load_error.
   ///
   /// In en, this message translates to:
-  /// **'The matches could not be loaded. Check your connection and try again.'**
+  /// **'The matches could not be loaded.'**
   String get matches_load_error;
 
   /// No description provided for @matches_empty.
@@ -1226,7 +1223,7 @@ abstract class AppLocalizations {
   /// No description provided for @tickets_load_error.
   ///
   /// In en, this message translates to:
-  /// **'Could not load your tickets. Check your connection and try again.'**
+  /// **'Could not load your tickets.'**
   String get tickets_load_error;
 
   /// No description provided for @tickets_guest_notice.
@@ -1244,7 +1241,7 @@ abstract class AppLocalizations {
   /// No description provided for @ticket_load_error.
   ///
   /// In en, this message translates to:
-  /// **'Could not load the ticket. Check your connection and try again.'**
+  /// **'Could not load the ticket.'**
   String get ticket_load_error;
 
   /// No description provided for @ticket_not_found.
@@ -1328,7 +1325,7 @@ abstract class AppLocalizations {
   /// No description provided for @ticket_status_won.
   ///
   /// In en, this message translates to:
-  /// **'Won'**
+  /// **'Won!'**
   String get ticket_status_won;
 
   /// No description provided for @ticket_status_lost.
@@ -1838,7 +1835,7 @@ abstract class AppLocalizations {
   /// No description provided for @eventsEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'We will show your events here as soon as they arrive.'**
+  /// **'We will tell you here when somebody challenges you or your match is over.'**
   String get eventsEmptyBody;
 
   /// No description provided for @eventsFilterAll.
@@ -2258,7 +2255,7 @@ abstract class AppLocalizations {
   /// No description provided for @friends_empty_state.
   ///
   /// In en, this message translates to:
-  /// **'No friends yet. Search above by username, or send an invite link.'**
+  /// **'Search above by username, or send an invite link.'**
   String get friends_empty_state;
 
   /// No description provided for @friends_requests_title.
@@ -2939,6 +2936,12 @@ abstract class AppLocalizations {
   /// **'I told you so!'**
   String get machine_says_won;
 
+  /// No description provided for @machine_says_draw.
+  ///
+  /// In en, this message translates to:
+  /// **'We will settle it next time!'**
+  String get machine_says_draw;
+
   /// No description provided for @tasks_kind_shared.
   ///
   /// In en, this message translates to:
@@ -3464,7 +3467,7 @@ abstract class AppLocalizations {
   /// No description provided for @challenges_empty_open.
   ///
   /// In en, this message translates to:
-  /// **'You have no open challenges. Challenge a friend!'**
+  /// **'You have no open challenges'**
   String get challenges_empty_open;
 
   /// No description provided for @challenges_empty_closed.
@@ -6879,7 +6882,12 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Counted this week: challenges {challenges}/{maxChallenges}, games against the machine {machine}/{maxMachine}'**
-  String shop_week(int challenges, int maxChallenges, int machine, int maxMachine);
+  String shop_week(
+    int challenges,
+    int maxChallenges,
+    int machine,
+    int maxMachine,
+  );
 
   /// No description provided for @shop_no_money.
   ///
@@ -8584,9 +8592,76 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your membership ends right away, and the remaining time is not refunded.'**
   String get delete_account_effect_membership;
+
+  /// No description provided for @load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this'**
+  String get load_error;
+
+  /// No description provided for @load_error_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet connection and try again.'**
+  String get load_error_hint;
+
+  /// No description provided for @robot_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Oops, the ball went out!'**
+  String get robot_load_error;
+
+  /// No description provided for @robot_quiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Even the bench is asleep…'**
+  String get robot_quiet;
+
+  /// No description provided for @tickets_empty_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a match and make your tip!'**
+  String get tickets_empty_hint;
+
+  /// No description provided for @ticket_tips_won.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 tip has already come in.} other{{count} tips have already come in.}}'**
+  String ticket_tips_won(int count);
+
+  /// No description provided for @ticket_tips_won_of.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total} tips came in.'**
+  String ticket_tips_won_of(int count, int total);
+
+  /// No description provided for @friends_empty_title.
+  ///
+  /// In en, this message translates to:
+  /// **'No friends yet'**
+  String get friends_empty_title;
+
+  /// No description provided for @challenges_empty_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge a friend!'**
+  String get challenges_empty_hint;
+
+  /// No description provided for @play_closed_empty_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first finished game will show up here.'**
+  String get play_closed_empty_hint;
+
+  /// No description provided for @chat_empty_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the first one!'**
+  String get chat_empty_hint;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -8595,25 +8670,26 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AppLocalizationsEn();
-    case 'hu': return AppLocalizationsHu();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'hu':
+      return AppLocalizationsHu();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }

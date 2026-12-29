@@ -397,7 +397,7 @@ void main() {
     expect(find.text(loc.matches_load_error), findsOneWidget);
 
     repository.fails = false;
-    await tester.tap(find.text(loc.matches_retry));
+    await tester.tap(find.text(loc.common_retry));
     await tester.pumpAndSettle();
     expect(find.text('Home'), findsOneWidget);
   });

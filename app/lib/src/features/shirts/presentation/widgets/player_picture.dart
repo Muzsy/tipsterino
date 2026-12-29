@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/ringed_avatar.dart';
 
 import '../state/shirts_providers.dart';
 import 'shirt_picture.dart';
@@ -61,7 +62,7 @@ class ProfilePicture extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final avatar = ProfileAvatar(profile: profile, radius: 48);
+    final avatar = RingedAvatar(profile: profile, radius: 48);
     final shirt = ref.watch(shirtProvider(profile.id)).valueOrNull;
     if (shirt == null) return avatar;
     return Row(
