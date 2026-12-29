@@ -20,6 +20,9 @@ abstract class ChallengesRepository {
   /// How many challenges the user can still start today.
   Future<int> fetchLeft();
 
+  /// The friends who declined so often that they cannot be challenged today.
+  Future<Set<String>> fetchDeclinedToday();
+
   /// The first tips of the invited user accept the challenge.
   Future<ChallengeAnswer> submitTips(String id, ChallengeTips tips);
 
@@ -70,6 +73,14 @@ class SupabaseChallengesRepository implements ChallengesRepository {
   @override
   Future<int> fetchLeft() =>
       _client.rpc<int>('get_challenges_left').timeout(_timeout);
+
+  @override
+  Future<Set<String>> fetchDeclinedToday() async =>
+      (await _client
+              .rpc<List<dynamic>>('get_friends_declined_today')
+              .timeout(_timeout))
+          .cast<String>()
+          .toSet();
 
   @override
   Future<ChallengeAnswer> submitTips(String id, ChallengeTips tips) => _send(

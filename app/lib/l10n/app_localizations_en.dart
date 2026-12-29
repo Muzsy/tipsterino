@@ -1677,6 +1677,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get play_new_friend_hint => 'Pick a few matches!';
 
   @override
+  String get play_new_friend_used =>
+      'You have used your challenges for today. Start new ones tomorrow!';
+
+  @override
   String get play_new_machine => 'Against the machine';
 
   @override
@@ -2237,6 +2241,10 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get challenges_friend_declined =>
+      'Cannot be challenged again today, try tomorrow.';
 
   @override
   String get challenges_error_declined_today =>

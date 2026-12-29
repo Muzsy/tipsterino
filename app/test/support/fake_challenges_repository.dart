@@ -58,6 +58,7 @@ class FakeChallengesRepository implements ChallengesRepository {
   List<Challenge> closed = [];
   bool fails = false;
   int left = 2;
+  Set<String> declinedToday = {};
 
   /// Given to new challenges and to tips; an [Exception] is thrown.
   Object? answer;
@@ -76,6 +77,9 @@ class FakeChallengesRepository implements ChallengesRepository {
 
   @override
   Future<int> fetchLeft() async => left;
+
+  @override
+  Future<Set<String>> fetchDeclinedToday() async => declinedToday;
 
   Future<ChallengeAnswer> _answer(String id, ChallengeTips tips) async {
     sent.add((id: id, tips: tips));

@@ -20,6 +20,7 @@ class ChallengeFriendScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     final left = ref.watch(challengesLeftProvider).valueOrNull;
+    final declined = ref.watch(declinedTodayProvider).valueOrNull ?? const {};
     return Scaffold(
       appBar: AppBar(title: Text(loc.challenges_pick_friend)),
       body: left == 0
@@ -52,11 +53,21 @@ class ChallengeFriendScreen extends ConsumerWidget {
                               Card(
                                 clipBehavior: Clip.antiAlias,
                                 child: ListTile(
+                                  enabled: !declined.contains(
+                                    friend.otherUserId,
+                                  ),
                                   leading: ProfileAvatar(
                                     profile: friend.profile,
                                   ),
                                   title: Text(friend.profile.nickname),
-                                  trailing: const Icon(Icons.chevron_right),
+                                  subtitle:
+                                      declined.contains(friend.otherUserId)
+                                      ? Text(loc.challenges_friend_declined)
+                                      : null,
+                                  trailing:
+                                      declined.contains(friend.otherUserId)
+                                      ? null
+                                      : const Icon(Icons.chevron_right),
                                   onTap: () => context.pushNamed(
                                     'newChallengeFor',
                                     pathParameters: {

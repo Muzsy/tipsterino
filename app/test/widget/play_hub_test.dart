@@ -320,6 +320,26 @@ void main() {
     expect(location(tester), '/team/chat');
   });
 
+  testWidgets('the hub says when no challenge is left for today', (
+    tester,
+  ) async {
+    challenges.left = 0;
+    await pump(tester);
+    await tap(tester, find.text(loc.playTab));
+    expect(find.text(loc.play_new_friend_used), findsOneWidget);
+    await tap(tester, find.text(loc.play_new_friend));
+    expect(location(tester), '/play');
+
+    // A declined one gives its place back, and its notice reloads the list.
+    challenges.left = 1;
+    ProviderScope.containerOf(
+      tester.element(find.byType(TipsterinoApp)),
+    ).invalidate(challengesProvider);
+    await tester.pumpAndSettle();
+    await tap(tester, find.text(loc.play_new_friend));
+    expect(location(tester), '/challenges/new');
+  });
+
   testWidgets('a task opens the place where it can be done', (tester) async {
     await pump(tester);
     await tap(tester, find.text(loc.playTab));

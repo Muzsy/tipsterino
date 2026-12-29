@@ -351,6 +351,21 @@ void main() {
     expect(find.text(loc.challenges_send), findsNothing);
   });
 
+  testWidgets('a friend who declined enough today cannot be chosen', (
+    tester,
+  ) async {
+    repository.declinedToday = {_friend.id};
+    await open(tester, '/challenges/new');
+    expect(find.text(loc.challenges_friend_declined), findsOneWidget);
+    await tap(tester, _friend.nickname);
+    expect(find.byType(NewChallengeScreen), findsNothing);
+
+    await tester.pumpWidget(const SizedBox());
+    await open(tester, '/challenges/new/zsofi');
+    expect(find.text(loc.challenges_error_declined_today), findsOneWidget);
+    expect(find.text(loc.challenges_send), findsNothing);
+  });
+
   testWidgets('no rematch with someone who is not a friend any more', (
     tester,
   ) async {

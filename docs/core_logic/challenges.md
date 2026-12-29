@@ -25,6 +25,7 @@ Két barát ugyanarra a 3–5 meccsre tippel. Minden találat a tipp oddsát ér
 | `create_challenge(kérésazonosító, barát, tippek)` | kihívás a saját tippekkel; ugyanaz a kérés ugyanazt a kihívást adja |
 | `submit_challenge_tips(id, tippek)` | a kihívott első tippjei elfogadást jelentenek, a későbbiek módosítást |
 | `get_challenges_left()` | hány kihívást indíthat még ma a hívó; elfogadni korlátlanul lehet |
+| `get_friends_declined_today()` | azok a barátok, akiket a hívó az elutasításaik miatt ma már nem hívhat ki |
 | `decline_challenge(id)` | elutasítás, csak a kihívottnak |
 | `get_challenge(id)`, `list_challenges(lezárt, …)` | olvasás a hívó szemszögéből, lapozás a `list_tickets` mintájára |
 

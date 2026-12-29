@@ -119,6 +119,7 @@ class _NewGame extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
+    final canChallenge = ref.watch(challengesLeftProvider).valueOrNull != 0;
     final canStart = ref.watch(canStartMachineGameProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -133,8 +134,10 @@ class _NewGame extends ConsumerWidget {
                 child: _NewGameCard(
                   icon: Icons.sports_score,
                   title: loc.play_new_friend,
-                  hint: loc.play_new_friend_hint,
-                  route: 'newChallenge',
+                  hint: canChallenge
+                      ? loc.play_new_friend_hint
+                      : loc.play_new_friend_used,
+                  route: canChallenge ? 'newChallenge' : null,
                 ),
               ),
               if (ref.watch(machineGamesEnabledProvider))
