@@ -191,8 +191,8 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> open(WidgetTester tester) async {
-    await tester.tap(find.text(loc.machine_versus));
+  Future<void> open(WidgetTester tester, [String? title]) async {
+    await tester.tap(find.text(title ?? loc.machine_versus));
     await tester.pumpAndSettle();
   }
 
@@ -270,9 +270,12 @@ void main() {
       matches: [_match(1, mine: 'home', machine: 'away', result: 'home')],
     );
     await pump(tester);
-    await open(tester);
+    // One sentence says it all.
+    expect(find.text(loc.machine_versus), findsNothing);
+    await open(tester, loc.machine_status_won_xp(30));
     expect(find.text(loc.machine_status_won_xp(30)), findsOneWidget);
     expect(find.text(loc.machine_record(1, 0, 0)), findsOneWidget);
+    expect(find.text(loc.machine_says_lost), findsOneWidget);
   });
 
   testWidgets('hidden while switched off, without a round and after a missed '

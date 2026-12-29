@@ -25,8 +25,9 @@ class ChallengeTile extends ConsumerWidget {
     final isNew = ref.watch(
       newsProvider.select((news) => news.challengeIds.contains(challenge.id)),
     );
+    final isFinished = challenge.status == ChallengeStatus.finished;
     final hasScore =
-        challenge.status == ChallengeStatus.finished ||
+        isFinished ||
         challenge.status == ChallengeStatus.accepted &&
             !challenge.canTipAt(now);
     return Card(
@@ -40,15 +41,21 @@ class ChallengeTile extends ConsumerWidget {
           isLabelVisible: isNew,
           child: ProfileAvatar(profile: challenge.opponent),
         ),
-        title: Text(loc.challenges_versus(challenge.opponent.nickname)),
-        subtitle: Text(
-          loc.challengeStatus(challenge, now),
-          style: needsAnswer
-              ? textTheme.titleSmall?.copyWith(
-                  color: AppSkin.of(context).palette.link,
-                )
-              : null,
+        title: Text(
+          isFinished
+              ? loc.challengeStatus(challenge, now)
+              : loc.challenges_versus(challenge.opponent.nickname),
         ),
+        subtitle: isFinished
+            ? null
+            : Text(
+                loc.challengeStatus(challenge, now),
+                style: needsAnswer
+                    ? textTheme.titleSmall?.copyWith(
+                        color: AppSkin.of(context).palette.link,
+                      )
+                    : null,
+              ),
         trailing: hasScore
             ? Text(loc.challengeScore(challenge), style: textTheme.titleMedium)
             : const Icon(Icons.chevron_right),

@@ -1649,6 +1649,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get play_robot_tomorrow => 'See you tomorrow!';
 
   @override
+  String get machine_says_lost => 'I want a rematch!';
+
+  @override
+  String get machine_says_won => 'I told you so!';
+
+  @override
   String get tasks_kind_shared => 'Weekly task with others';
 
   @override
@@ -2036,7 +2042,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String challenges_versus(String name) {
-    return 'You and $name';
+    return 'You vs $name';
   }
 
   @override
@@ -2117,12 +2123,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get challenges_status_won => 'You won!';
 
   @override
-  String challenges_status_lost(String name) {
-    return '$name won';
+  String challenges_result_won(String name) {
+    return 'You won against $name!';
   }
 
   @override
-  String get challenges_status_draw => 'Draw';
+  String challenges_result_draw(String name) {
+    return 'Draw against $name';
+  }
+
+  @override
+  String challenges_result_lost(String name) {
+    return 'You lost against $name';
+  }
 
   @override
   String get challenges_status_declined => 'Declined';
@@ -2436,7 +2449,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get teams_player_out => 'Sat this one out, does not lower the average';
+  String get teams_player_out => 'Sat this one out';
+
+  @override
+  String get teams_out_note => 'Who sat this one out does not lower the average.';
 
   @override
   String teams_min_tippers(int count) {
@@ -3550,7 +3566,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get machine_name => 'The machine';
 
   @override
-  String get machine_versus => 'You and the machine';
+  String get machine_versus => 'You vs Machine';
 
   @override
   String get machine_none => 'No round this week yet. Check back after Tuesday!';
@@ -3566,11 +3582,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String machine_status_won_xp(int xp) {
-    return 'You beat the machine! +$xp XP';
+    return 'You won against the machine! +$xp XP';
   }
 
   @override
-  String get machine_status_lost => 'The machine won this time.';
+  String get machine_status_won => 'You won against the machine!';
+
+  @override
+  String get machine_status_draw => 'Draw against the machine';
+
+  @override
+  String get machine_status_lost => 'You lost against the machine';
 
   @override
   String get machine_status_missed => 'You did not tip in this round.';

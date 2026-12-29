@@ -21,11 +21,13 @@ void main() {
   final loc = AppLocalizationsEn();
   late FakeMembershipRepository membership;
   late List<Uri> opened;
+  late int challengesPerDay;
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     membership = FakeMembershipRepository();
     opened = [];
+    challengesPerDay = 2;
   });
 
   Future<void> open(WidgetTester tester, String location) async {
@@ -49,9 +51,9 @@ void main() {
           ),
           currentUserIdProvider.overrideWithValue('me'),
           appSettingsProvider.overrideWith(
-            (_) async => const AppSettings({
+            (_) async => AppSettings({
               'cups_enabled': 1,
-              'challenges_per_day': 2,
+              'challenges_per_day': challengesPerDay,
               'member_challenges_per_day': 10,
             }),
           ),
@@ -224,9 +226,13 @@ void main() {
         renewsAt: DateTime(2027, 12, 15),
       ),
     );
+    // The server tells a member the raised limit.
+    challengesPerDay = 10;
     await open(tester, '/membership');
+    expect(find.text(loc.membership_challenges), findsOneWidget);
+    expect(find.text('10'), findsOneWidget);
     // What is free matters only before joining.
-    expect(find.text(loc.membership_free(2)), findsNothing);
+    expect(find.text(loc.membership_free(10)), findsNothing);
     await tester.tap(find.text(loc.membership_cups));
     await tester.pumpAndSettle();
     expect(

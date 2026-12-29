@@ -24,6 +24,9 @@ A találati arányt az app számolja: `won / (won + lost)`, ahogy a profilon.
 - Privát profil (`profile_visibility.rank`) csak a barátai baráti listáján és a saját listáján szerepel.
 - Aki rejtve van, helyet sem foglal: a hiányzó sorszám elárulná a tiltást. Ezért két néző ugyanazt a felhasználót eltérő helyen láthatja.
 
+## Az oldal kinézete
+Az első három bejegyzés dobogón áll (`Podium`), a negyediktől lista. A fokokon az eredmény, a szelvények száma és a találati arány áll. Vendég a dobogóról sem nyithat profilt.
+
 ## A hét és a hónap lezárása
 Kapcsoló: `period_results_enabled` (0 = ki, alapérték). Tesztelői állása nincs, mert az érmet mások is látják. Bekapcsoláskor az éppen lezárt hét és hónap rögtön eredményt kap.
 - A `close_periods()` tízpercenként fut, és minden lezárt hetet és hónapot egyszer zár le. A szelvény a lezárása szerinti időszakba tartozik, ezért az eredmény később nem változik.

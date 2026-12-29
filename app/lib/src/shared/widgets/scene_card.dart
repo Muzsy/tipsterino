@@ -25,6 +25,17 @@ class ScenePanel extends StatelessWidget {
           bodyColor: colors.text,
           displayColor: colors.text,
         ),
+        // What is made for a hero box can be seen here too.
+        extensions: [
+          ...theme.extensions.values.where((other) => other is! AppSkin),
+          skin.copyWith(
+            palette: skin.palette.withHero(
+              hero: colors.ground,
+              onHero: colors.text,
+              heroFigure: colors.text,
+            ),
+          ),
+        ],
       ),
       child: DefaultTextStyle.merge(
         style: TextStyle(color: colors.text),

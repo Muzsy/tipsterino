@@ -17,6 +17,7 @@ Kapcsoló: `play_hub_enabled`, alapból 0, 2 = csak a tesztelőknek. Csak bekapc
 
 - **Rád vár:** kihívás válasz nélkül, a gép heti fordulója és a csapatmeccs tipp nélkül, amíg tippelni lehet. A legközelebbi határidő van elöl.
 - **Friss eredmény:** a végigjátszott játék a lezárása után két napig.
+- **Szöveg (Ákos döntése, 2026-12-30):** az eredmény egy mondat, amely az ellenfelet is megnevezi („Nyertél a gép ellen!”, „Vesztettél kismuszy ellen”). Eredmény előtt „Te – Gép”, „Te – kismuszy” áll, „Te és …” sehol.
 - **Kezdőlap sorrendje** (Ákos döntése, 2026-12-29): elöl, amit játszani lehet, utána az eredmények, a végén a nézegetnivaló.
   1. Profilkártya, Napi bónusz
   2. Rád vár (`HomeWaitingGames`): minden rá váró játék; kihívásból legfeljebb három, a többi a Játék fülön

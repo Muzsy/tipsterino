@@ -34,7 +34,8 @@ class MemberBenefits extends ConsumerWidget {
     VoidCallback? to(String route) =>
         isMember ? () => context.pushNamed(route) : null;
 
-    /// Nothing when a member does not get more of it.
+    /// Nothing when a member does not get more of it. To a member the server
+    /// already tells the raised limit as the general one.
     ScenePoster? limit(
       String key,
       String title,
@@ -42,16 +43,20 @@ class MemberBenefits extends ConsumerWidget {
       String drawing,
       SceneColors colors,
     ) => switch ((settings?['member_$key'], settings?[key])) {
-      (final member?, final free?) when member > free => ScenePoster(
-        colors: colors,
-        scene: _NumberScene(number: member, drawing: drawing),
-        title: title,
-        semanticsLabel: '$member $title',
-        hint: loc.membership_daily,
-        footer: isMember ? null : _FreeLabel(loc.membership_free(free), colors),
-        onTap: to(route),
-        isPale: false,
-      ),
+      (final member?, final free?)
+          when member > free || (isMember && member == free) =>
+        ScenePoster(
+          colors: colors,
+          scene: _NumberScene(number: member, drawing: drawing),
+          title: title,
+          semanticsLabel: '$member $title',
+          hint: loc.membership_daily,
+          footer: isMember
+              ? null
+              : _FreeLabel(loc.membership_free(free), colors),
+          onTap: to(route),
+          isPale: false,
+        ),
       _ => null,
     };
 

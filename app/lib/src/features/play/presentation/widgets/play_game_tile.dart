@@ -87,12 +87,15 @@ class PlayGameTile extends ConsumerWidget {
             backgroundColor: skin.palette.tint,
           )
         : ProfileAvatar(profile: me, radius: _pictureSize / 2);
+    // A result says who it was against, so it needs no title.
     final (mine, theirs, title, status, score, isNew) = switch (game) {
       ChallengeGame(:final challenge) => (
         myAvatar,
         ProfileAvatar(profile: challenge.opponent, radius: _pictureSize / 2),
         isWaiting
             ? loc.play_challenged(challenge.opponent.nickname)
+            : challenge.status == ChallengeStatus.finished
+            ? null
             : loc.challenges_versus(challenge.opponent.nickname),
         loc.challengeStatus(challenge, now),
         challenge.status == ChallengeStatus.finished ||
@@ -105,7 +108,11 @@ class PlayGameTile extends ConsumerWidget {
       MachineGame(:final round, :final isWeekly) => (
         myAvatar,
         const RobotPicture(height: _pictureSize),
-        isWeekly ? loc.play_machine_week : loc.machine_versus,
+        round.result != null
+            ? null
+            : isWeekly
+            ? loc.play_machine_week
+            : loc.machine_versus,
         loc.machineStatus(round, now),
         round.isOpenAt(now) ? null : loc.machineScore(round),
         false,
@@ -146,17 +153,18 @@ class PlayGameTile extends ConsumerWidget {
             child: Text(score, style: textTheme.titleLarge),
           ),
         Text(
-          title,
+          title ?? status,
           textAlign: TextAlign.center,
           style: score == null ? textTheme.titleMedium : textTheme.titleSmall,
         ),
-        Text(
-          isWaiting
-              ? _sentence(loc.timeLeft(game.closesAt.difference(now)))
-              : status,
-          textAlign: TextAlign.center,
-          style: textTheme.bodySmall,
-        ),
+        if (title != null)
+          Text(
+            isWaiting
+                ? _sentence(loc.timeLeft(game.closesAt.difference(now)))
+                : status,
+            textAlign: TextAlign.center,
+            style: textTheme.bodySmall,
+          ),
       ],
     );
     final left = _side(mine);

@@ -3,15 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/features/friends/presentation/widgets/friends_button.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/friends_button.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 
 import '../../domain/leaderboard.dart';
 import '../state/leaderboard_providers.dart';
 import '../widgets/leaderboard_row.dart';
+import '../widgets/podium.dart';
 
 /// Who did best with settled tickets, among everyone or the user's friends.
 class LeaderboardScreen extends ConsumerStatefulWidget {
@@ -142,6 +143,38 @@ class _Places extends ConsumerWidget {
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               children: [
+                if (entries.isEmpty)
+                  MessageView(
+                    text: loc.leaderboard_empty,
+                    actionLabel: loc.bet_slip_to_matches,
+                    onAction: () => context.go('/matches'),
+                  )
+                else ...[
+                  Podium(leaderboard: leaderboard),
+                  if (entries.length > Podium.places)
+                    Card(
+                      margin: const EdgeInsets.only(top: 8),
+                      clipBehavior: Clip.antiAlias,
+                      child: Column(
+                        children: [
+                          for (final entry in entries.skip(Podium.places))
+                            LeaderboardRow(
+                              key: ValueKey(entry.profile.id),
+                              leaderboard: leaderboard,
+                              entry: entry,
+                              fillsWidth: true,
+                            ),
+                        ],
+                      ),
+                    ),
+                ],
+                if (hasFriendsHint)
+                  MessageView(
+                    text: loc.leaderboard_no_friends,
+                    actionLabel: loc.friends_title,
+                    onAction: () => context.pushNamed('friends'),
+                  ),
+                const SizedBox(height: 12),
                 Text(
                   [
                     loc.leaderboard_rules(leaderboard.minTickets),
@@ -150,26 +183,6 @@ class _Places extends ConsumerWidget {
                   ].join(' '),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
-                const SizedBox(height: 8),
-                if (entries.isEmpty)
-                  MessageView(
-                    text: loc.leaderboard_empty,
-                    actionLabel: loc.bet_slip_to_matches,
-                    onAction: () => context.go('/matches'),
-                  )
-                else
-                  for (final entry in entries)
-                    LeaderboardRow(
-                      key: ValueKey(entry.profile.id),
-                      leaderboard: leaderboard,
-                      entry: entry,
-                    ),
-                if (hasFriendsHint)
-                  MessageView(
-                    text: loc.leaderboard_no_friends,
-                    actionLabel: loc.friends_title,
-                    onAction: () => context.pushNamed('friends'),
-                  ),
               ],
             ),
           ),

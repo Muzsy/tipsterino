@@ -14,6 +14,7 @@ class PlayerPicture extends ConsumerWidget {
     super.key,
     required this.profile,
     required this.listedIds,
+    this.radius = 20,
   });
 
   /// Null for a player whose profile cannot be seen.
@@ -22,12 +23,16 @@ class PlayerPicture extends ConsumerWidget {
   /// Of everybody in the list, so the names stay below each other.
   final Iterable<String> listedIds;
 
+  /// Of the avatar.
+  final double radius;
+
   static const _shirtWidth = 34.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final avatar = ProfileAvatar(
       profile: profile ?? const FriendProfile(id: '', nickname: ''),
+      radius: radius,
     );
     final hasShirts = [
       for (final id in listedIds) ref.watch(shirtProvider(id)).valueOrNull,

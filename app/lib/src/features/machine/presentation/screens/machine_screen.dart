@@ -9,17 +9,20 @@ import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 import 'package:tipsterino/src/features/challenges/presentation/widgets/challenge_actions.dart';
 import 'package:tipsterino/src/features/challenges/presentation/widgets/challenge_tip_row.dart';
 import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
+import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame.dart';
+import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
-import 'package:tipsterino/src/shared/widgets/robot_picture.dart';
-import 'package:tipsterino/src/shared/widgets/hero_box.dart';
+import 'package:tipsterino/src/shared/widgets/scoreboard.dart';
 
 import '../../domain/machine_round.dart';
 import '../machine_labels.dart';
 import '../state/machine_providers.dart';
 import '../widgets/machine_games.dart';
+import '../widgets/machine_scene.dart';
 
 /// Matches against the machine: tipping, then both sides. Those of the week with
 /// the user's other games below, or one game on chosen matches.
@@ -209,50 +212,68 @@ class _MachineScreenState extends ConsumerState<MachineScreen> {
   }
 }
 
-/// The points of the two sides, and how the round stands.
-class _Header extends StatelessWidget {
+/// The user against the machine, and how the round stands.
+class _Header extends ConsumerWidget {
   const _Header({required this.round, required this.now});
 
   final MachineRound round;
   final DateTime now;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     final (:won, :draw, :lost) = round.record;
-    return HeroBox(
-      child: Builder(
-        builder: (context) {
-          final textTheme = Theme.of(context).textTheme;
-          return Column(
-            spacing: 8,
-            children: [
-              const RobotPicture(height: 72),
-              Text(loc.machine_versus, style: textTheme.titleMedium),
-              if (!round.isOpenAt(now))
-                Text(
-                  loc.machineScore(round),
-                  style: textTheme.headlineSmall?.copyWith(
-                    color: AppSkin.of(context).palette.heroFigure,
-                  ),
-                ),
-              Text(
-                loc.machineStatus(round, now),
-                textAlign: TextAlign.center,
-                style: textTheme.titleSmall,
-              ),
-              if (won + draw + lost > 0)
-                Text(
-                  loc.machine_record(won, draw, lost),
-                  textAlign: TextAlign.center,
-                  style: textTheme.bodySmall,
-                ),
-              if (round.result != null)
-                GameReward(game: RewardedGame.machine, id: round.id),
-            ],
-          );
-        },
+    final me = ref.watch(profileProvider(null)).valueOrNull?.profile;
+    final lines = [loc.play_robot_1, loc.play_robot_2, loc.play_robot_3];
+    return ScoreboardPanel(
+      colors: AppSkin.of(context).style.machineScene,
+      isWon: round.result == ChallengeResult.won,
+      picture: SizedBox(
+        height: 144,
+        child: MachineScene(
+          line: switch (round.result) {
+            ChallengeResult.won => loc.machine_says_lost,
+            ChallengeResult.lost => loc.machine_says_won,
+            _ => lines[now.day % lines.length],
+          },
+          player: ProfileAvatar(
+            profile: me ?? const FriendProfile(id: '', nickname: ''),
+            radius: 42,
+          ),
+        ),
       ),
+      children: [
+        Builder(
+          // The colours of the text are those of the panel.
+          builder: (context) {
+            final textTheme = Theme.of(context).textTheme;
+            return Column(
+              spacing: 6,
+              children: [
+                if (round.result == null)
+                  Text(loc.machine_versus, style: textTheme.titleLarge),
+                if (!round.isOpenAt(now))
+                  Text(loc.machineScore(round), style: textTheme.headlineSmall),
+                Text(
+                  loc.machineStatus(round, now),
+                  textAlign: TextAlign.center,
+                  style: round.result == null
+                      ? textTheme.titleSmall
+                      : textTheme.titleLarge,
+                ),
+                if (won + draw + lost > 0)
+                  Text(
+                    loc.machine_record(won, draw, lost),
+                    textAlign: TextAlign.center,
+                    style: textTheme.bodySmall,
+                  ),
+                if (round.result != null)
+                  GameReward(game: RewardedGame.machine, id: round.id),
+              ],
+            );
+          },
+        ),
+      ],
     );
   }
 }

@@ -60,6 +60,10 @@ enum AppLook {
   String get ballAsset =>
       this == arcade ? 'assets/play/ball_pixel.svg' : 'assets/play/ball.svg';
 
+  /// Between two sides that have not played yet.
+  String get versusAsset =>
+      this == comic ? 'assets/play/versus.svg' : ballAsset;
+
   /// [key] is one of `ProfileAvatar.keys`; every look draws all of them.
   String avatarAsset(String key) => '$_folder/avatars/$key.svg';
 }

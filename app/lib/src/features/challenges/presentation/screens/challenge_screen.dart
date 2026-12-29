@@ -18,6 +18,7 @@ import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/widgets/scoreboard.dart';
 
 import '../../domain/challenge.dart';
 import '../challenge_labels.dart';
@@ -297,61 +298,59 @@ class _Header extends ConsumerWidget {
     final loc = AppLocalizations.of(context)!;
     final me = ref.watch(profileProvider(null)).valueOrNull?.profile;
     final (:won, :draw, :lost) = challenge.record;
-    final box = StyledHeroBox(
-      card: challenge.style?.card,
-      celebration: challenge.style?.celebration,
-      child: Builder(
-        builder: (context) {
-          final textTheme = Theme.of(context).textTheme;
-          return Column(
-            spacing: 8,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 8,
-                children: [
-                  Expanded(
-                    child: _Side(
-                      profile: me,
-                      name: loc.challenges_you,
-                      otherId: challenge.opponent.id,
-                    ),
-                  ),
-                  Text(
-                    challenge.canTipAt(now)
-                        ? '–'
-                        : loc.challengeScore(challenge),
-                    style: textTheme.headlineSmall?.copyWith(
-                      color: AppSkin.of(context).palette.heroFigure,
-                    ),
-                  ),
-                  Expanded(
-                    child: _Side(
-                      profile: challenge.opponent,
-                      name: challenge.opponent.nickname,
-                      otherId: me?.id ?? '',
-                    ),
-                  ),
-                ],
-              ),
-              Text(
-                loc.challengeStatus(challenge, now),
-                textAlign: TextAlign.center,
-                style: textTheme.titleMedium,
-              ),
-              if (won + draw + lost > 0)
-                Text(
-                  loc.challenges_record(won, draw, lost),
-                  textAlign: TextAlign.center,
-                  style: textTheme.bodySmall,
-                ),
-              if (challenge.status == ChallengeStatus.finished)
-                GameReward(game: RewardedGame.challenge, id: challenge.id),
-            ],
-          );
-        },
+    final style = challenge.style;
+    final sides = ScoreboardSides(
+      left: _Side(
+        profile: me,
+        name: loc.challenges_you,
+        otherId: challenge.opponent.id,
       ),
+      right: _Side(
+        profile: challenge.opponent,
+        name: challenge.opponent.nickname,
+        otherId: me?.id ?? '',
+      ),
+      score: challenge.canTipAt(now) ? null : loc.challengeScore(challenge),
     );
+    final texts = Builder(
+      // The colours of the text are those of the box around it.
+      builder: (context) {
+        final textTheme = Theme.of(context).textTheme;
+        return Column(
+          spacing: 6,
+          children: [
+            Text(
+              loc.challengeStatus(challenge, now),
+              textAlign: TextAlign.center,
+              style: textTheme.titleLarge,
+            ),
+            if (won + draw + lost > 0)
+              Text(
+                loc.challenges_record(won, draw, lost),
+                textAlign: TextAlign.center,
+                style: textTheme.bodySmall,
+              ),
+            if (challenge.status == ChallengeStatus.finished)
+              GameReward(game: RewardedGame.challenge, id: challenge.id),
+          ],
+        );
+      },
+    );
+    // What somebody bought in the shop takes the place of the usual scene.
+    final box = style?.card == null && style?.celebration == null
+        ? ScoreboardPanel(
+            colors: AppSkin.of(context).style.friendScene,
+            isWon:
+                challenge.result == ChallengeResult.won &&
+                challenge.giftCelebration == null,
+            picture: sides,
+            children: [texts],
+          )
+        : StyledHeroBox(
+            card: style?.card,
+            celebration: style?.celebration,
+            child: Column(spacing: 12, children: [sides, texts]),
+          );
     final scene = challenge.giftCelebration;
     if (scene == null) return box;
     return Column(
@@ -385,6 +384,11 @@ class _Side extends ConsumerWidget {
     final shirt = ref.watch(shirtProvider(profile.id)).valueOrNull;
     final isAgainstShirt =
         ref.watch(shirtProvider(otherId)).valueOrNull != null;
+    // Becomes smaller, and not an oval, beside a score on a small phone.
+    final avatar = FittedBox(
+      fit: BoxFit.scaleDown,
+      child: ProfileAvatar(profile: profile, radius: 44),
+    );
     return Column(
       spacing: 4,
       children: [
@@ -393,10 +397,10 @@ class _Side extends ConsumerWidget {
         else if (isAgainstShirt)
           SizedBox(
             height: _shirtWidth * 1.07,
-            child: Center(child: ProfileAvatar(profile: profile, radius: 44)),
+            child: Center(child: avatar),
           )
         else
-          ProfileAvatar(profile: profile, radius: 28),
+          avatar,
         Text(
           name,
           textAlign: TextAlign.center,

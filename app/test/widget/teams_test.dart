@@ -21,7 +21,8 @@ import 'package:tipsterino/src/features/match_questions/presentation/state/match
 import 'package:tipsterino/src/features/teams/presentation/screens/team_screen.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/theme/app_look.dart';
-import 'package:tipsterino/src/shared/widgets/hero_box.dart';
+import 'package:tipsterino/src/shared/widgets/paper_rain.dart';
+import 'package:tipsterino/src/shared/widgets/scoreboard.dart';
 
 import '../support/app_fonts.dart';
 import '../support/fake_challenges_repository.dart';
@@ -233,6 +234,7 @@ void main() {
     expect(find.text(loc.teams_status_running(1)), findsOneWidget);
     expect(find.text('5.50'), findsOneWidget);
     expect(find.text(loc.teams_player_out), findsOneWidget);
+    expect(find.byType(PaperRain), findsNothing);
 
     await tap(tester, loc.teams_show_tips);
     expect(find.byType(OutcomeButtons), findsNothing);
@@ -250,6 +252,7 @@ void main() {
     );
     await open(tester, '/team', now: _afterKickoff);
     expect(find.text(loc.teams_status_won_xp(30)), findsOneWidget);
+    expect(find.byType(PaperRain), findsOneWidget);
   });
 
   testWidgets('the captain manages the team', (tester) async {
@@ -600,7 +603,7 @@ void main() {
     chat.unread = 1;
     await open(tester, '/team');
     expect(find.text('1'), findsWidgets, reason: 'the badges');
-    await tap(tester, loc.teams_chat);
+    await tap(tester, loc.play_chat);
 
     for (final text in [
       loc.teams_chat_result('2.50 – 1.00', loc.teams_status_won),
@@ -737,7 +740,7 @@ void main() {
       // A small phone.
       tester.view.physicalSize = const Size(1080, 6000);
       final settings = ProviderScope.containerOf(
-        tester.element(find.byType(HeroBox)),
+        tester.element(find.byType(ScoreboardPanel)),
       ).read(displaySettingsProvider.notifier);
       for (final look in AppLook.values) {
         await settings.setLook(look);
@@ -745,7 +748,7 @@ void main() {
         for (final name in [mine, theirs]) {
           final text = tester.renderObject<RenderParagraph>(
             find.descendant(
-              of: find.byType(HeroBox),
+              of: find.byType(ScoreboardPanel),
               matching: find.text(name, findRichText: true),
             ),
           );

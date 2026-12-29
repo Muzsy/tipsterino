@@ -7,12 +7,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tipsterino/l10n/app_localizations_en.dart';
 import 'package:tipsterino/src/app/app.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
+import 'package:tipsterino/src/core/settings/display_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/auth/presentation/screens/login_screen.dart';
 import 'package:tipsterino/src/features/leaderboard/domain/leaderboard.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/weekly_leaderboard_block.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/leaderboard_row.dart';
+import 'package:tipsterino/src/features/leaderboard/presentation/widgets/podium.dart';
+import 'package:tipsterino/src/shared/theme/app_look.dart';
 
 import '../support/fake_leaderboard_repository.dart';
 
@@ -91,7 +94,9 @@ void main() {
 
     expect(find.text('+1,240'), findsOneWidget);
     expect(find.text('-30'), findsOneWidget);
-    expect(find.text('3 tickets · 67% hits'), findsNWidgets(3));
+    // The podium has them in two lines, the own row in one.
+    expect(find.text('67% hits'), findsNWidgets(2));
+    expect(find.text('3 tickets · 67% hits'), findsOneWidget);
     expect(find.text(loc.leaderboard_me('nick_me')), findsOneWidget);
     expect(find.text(loc.leaderboard_missing(2)), findsOneWidget);
   });
@@ -104,8 +109,47 @@ void main() {
       me: _row('me', 2),
     );
     await open(tester, '/leaderboard');
-    expect(find.byType(LeaderboardRow), findsNWidgets(2));
+    expect(find.byType(LeaderboardRow), findsNothing);
     expect(find.text(loc.leaderboard_me('nick_me')), findsOneWidget);
+  });
+
+  testWidgets('the first three stand on a podium, in every look', (
+    tester,
+  ) async {
+    repository.leaderboard = _leaderboard(
+      entries: [
+        _row('a', 1, net: 1240),
+        _row('b', 2),
+        _row('c', 2),
+        _row('me', 4),
+      ],
+      me: _row('me', 4),
+    );
+    await open(tester, '/leaderboard');
+    // A small phone.
+    tester.view.physicalSize = const Size(960, 3000);
+    final settings = ProviderScope.containerOf(
+      tester.element(find.byType(Podium)),
+    ).read(displaySettingsProvider.notifier);
+    for (final look in AppLook.values) {
+      await settings.setLook(look);
+      await tester.pumpAndSettle();
+      expect(find.byType(LeaderboardRow), findsOneWidget);
+      final [winner, second, third] = [
+        for (final id in ['a', 'b', 'c'])
+          tester.getCenter(find.text('nick_$id')),
+      ];
+      expect(second.dx < winner.dx && winner.dx < third.dx, isTrue);
+      expect(winner.dy, lessThan(second.dy));
+      // They share the place.
+      expect(third.dy, second.dy);
+    }
+    await tester.tap(find.text('nick_b'));
+    await tester.pumpAndSettle();
+    expect(
+      GoRouter.of(tester.element(find.byType(Scaffold).last)).state.uri.path,
+      contains('b'),
+    );
   });
 
   testWidgets('period and friends are asked from the server', (tester) async {

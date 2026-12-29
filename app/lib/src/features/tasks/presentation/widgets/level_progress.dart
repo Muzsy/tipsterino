@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
-import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/widgets/pitch_progress.dart';
 
 import '../state/tasks_providers.dart';
 
@@ -17,18 +17,11 @@ class LevelProgress extends ConsumerWidget {
     final board = ref.watch(taskBoardProvider).valueOrNull;
     if (board == null) return const SizedBox.shrink();
     final loc = AppLocalizations.of(context)!;
-    final palette = AppSkin.of(context).palette;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 4,
+      spacing: 8,
       children: [
-        LinearProgressIndicator(
-          value: board.levelProgress,
-          minHeight: 8,
-          borderRadius: BorderRadius.circular(4),
-          color: palette.link,
-          backgroundColor: palette.raised,
-        ),
+        PitchProgress(value: board.levelProgress),
         Wrap(
           alignment: WrapAlignment.spaceBetween,
           spacing: 12,

@@ -67,11 +67,16 @@ Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre
 | `StyledHeroBox` | kiemelt doboz a boltban vett kihíváskártyával és gólörömmel; leírása: `docs/core_logic/shop.md` |
 | `SectionTitle` | blokk címe, mellette hivatkozással |
 | `ProgressSegments` | haladás lépésenként, a regisztrációnál |
-| `PitchProgress` | feladat haladása: labda a kapu felé |
+| `PitchProgress` | feladat és szint haladása: labda a kapu felé |
 | `RobotPicture` | a gép, minden kinézetben másképp; ikon helyett mindig ez |
 | `SceneGround`, `SceneCanvas` | rajzos jelenet háttere és vászna a Játék fülön és a Klubtagság oldalon, a kinézet `friendScene`, `machineScene` és `cupScene` színeivel |
 | `ScenePoster`, `SceneTile`, `ScenePanel` | kártya a saját színén rajzzal, kártya fölül képpel, és doboz a kinézet mintájával. `CardGrid` teszi őket egymás mellé |
 | `FriendScene`, `CupScene` | két játékos egymás ellen, illetve három kupa |
+| `ScoreboardPanel`, `ScoreboardSides` | eredményjelző egy játék oldalán: a két oldal képe, köztük az állás vagy a kinézet `versusAsset` rajza. Győzelemnél `PaperRain` hullik rá; ez egyszerűbb, mint a boltban vehető gólörömök, hogy azoknak legyen értelme |
+| `MachineScene`, `SpeechBubble` | a játékos és a robot, amelyik mond is valamit |
+| `Podium` | a Ranglista első három helye; azonos helyezés azonos magasságú fokon áll |
+| `TeamSquad` | a csapat minden tagja az avatarjával: ki tippelt már, és mennyit hozott |
+| `ProfilePanel` | a profil teteje: avatar, mez, név, szint |
 | `PopIn` | rajz, amely beugrik a helyére |
 | `NewsBadge` | új dolgok száma egy ikonon |
 | `NotificationsBell` | harang a fő oldalak fejlécében, az olvasatlanok számával |
