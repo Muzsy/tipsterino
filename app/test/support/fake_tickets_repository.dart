@@ -7,13 +7,14 @@ import 'package:tipsterino/src/features/bets/domain/ticket.dart';
 BetPick testPick(
   int id, {
   double odds = 2,
+  BetOutcome outcome = BetOutcome.home,
   String home = 'Home',
   DateTime? closesAt,
 }) {
   final closing = closesAt ?? DateTime.utc(2100);
   return BetPick(
     fixtureId: id,
-    outcome: BetOutcome.home,
+    outcome: outcome,
     odds: odds,
     homeTeam: '$home $id',
     awayTeam: 'Away $id',

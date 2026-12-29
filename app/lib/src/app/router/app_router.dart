@@ -400,13 +400,16 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
               GoRoute(
                 path: 'new',
                 name: 'newChallenge',
-                builder: (context, state) => const ChallengeFriendScreen(),
+                builder: (context, state) => ChallengeFriendScreen(
+                  fromSlip: state.uri.queryParameters['from'] == 'slip',
+                ),
               ),
               GoRoute(
                 path: 'new/:friendId',
                 name: 'newChallengeFor',
                 builder: (context, state) => NewChallengeScreen(
                   friendId: state.pathParameters['friendId']!,
+                  fromSlip: state.uri.queryParameters['from'] == 'slip',
                 ),
               ),
               GoRoute(

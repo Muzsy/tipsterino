@@ -9,7 +9,10 @@ import 'package:tipsterino/src/features/friends/providers/friends_providers.dart
 
 /// First step of a new challenge: which friend.
 class ChallengeFriendScreen extends ConsumerWidget {
-  const ChallengeFriendScreen({super.key});
+  const ChallengeFriendScreen({super.key, this.fromSlip = false});
+
+  /// Whether the tips of the bet slip are taken over.
+  final bool fromSlip;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -44,6 +47,7 @@ class ChallengeFriendScreen extends ConsumerWidget {
                             onTap: () => context.pushNamed(
                               'newChallengeFor',
                               pathParameters: {'friendId': friend.otherUserId},
+                              queryParameters: {if (fromSlip) 'from': 'slip'},
                             ),
                           ),
                         ),

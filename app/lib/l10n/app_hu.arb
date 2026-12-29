@@ -224,6 +224,7 @@
   },
   "bet_slip_total_odds": "Össz-odds",
   "bet_slip_submit": "Szelvény leadása",
+  "bet_slip_challenge": "Kihívok vele egy barátot",
   "bet_slip_login_notice": "A leadáshoz jelentkezz be. A tippjeid megmaradnak.",
   "bet_slip_checking": "Ellenőrizzük a szelvényt…",
   "bet_slip_unconfirmed": "Megszakadt a kapcsolat, és nem tudjuk, sikerült-e leadni a szelvényt. Ellenőrizd nyugodtan, nem adjuk le kétszer.",

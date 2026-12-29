@@ -1127,6 +1127,12 @@ abstract class AppLocalizations {
   /// **'Submit ticket'**
   String get bet_slip_submit;
 
+  /// No description provided for @bet_slip_challenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge a friend with it'**
+  String get bet_slip_challenge;
+
   /// No description provided for @bet_slip_login_notice.
   ///
   /// In en, this message translates to:

@@ -225,6 +225,7 @@
   },
   "bet_slip_total_odds": "Total odds",
   "bet_slip_submit": "Submit ticket",
+  "bet_slip_challenge": "Challenge a friend with it",
   "bet_slip_login_notice": "Sign in to submit. Your tips are kept.",
   "bet_slip_checking": "Checking your ticket…",
   "bet_slip_unconfirmed": "The connection was lost, so we do not know if the ticket was created. Checking will not submit a second one.",

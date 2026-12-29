@@ -593,6 +593,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get bet_slip_submit => 'Szelvény leadása';
 
   @override
+  String get bet_slip_challenge => 'Kihívok vele egy barátot';
+
+  @override
   String get bet_slip_login_notice => 'A leadáshoz jelentkezz be. A tippjeid megmaradnak.';
 
   @override

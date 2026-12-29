@@ -599,6 +599,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bet_slip_submit => 'Submit ticket';
 
   @override
+  String get bet_slip_challenge => 'Challenge a friend with it';
+
+  @override
   String get bet_slip_login_notice => 'Sign in to submit. Your tips are kept.';
 
   @override
