@@ -1094,6 +1094,18 @@ abstract class AppLocalizations {
   /// **'The stake must be between {min} and {max} TippCoins.'**
   String bet_slip_stake_range(String min, String max);
 
+  /// No description provided for @bet_slip_stake_no_profit.
+  ///
+  /// In en, this message translates to:
+  /// **'At these odds, stake at least {stake} TippCoins to make a profit.'**
+  String bet_slip_stake_no_profit(String stake);
+
+  /// No description provided for @bet_slip_odds_too_low.
+  ///
+  /// In en, this message translates to:
+  /// **'At these odds even the highest stake makes no profit. Add another match!'**
+  String get bet_slip_odds_too_low;
+
   /// No description provided for @bet_slip_stake_max.
   ///
   /// In en, this message translates to:

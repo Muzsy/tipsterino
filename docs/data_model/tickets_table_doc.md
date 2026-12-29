@@ -6,7 +6,7 @@ A leadott szelvények és tippjeik. Kliens egyik táblát sem éri el közvetlen
 ## 🧠 Fejlesztési részletek
 | Tábla | Kulcs | Tartalom |
 | --- | --- | --- |
-| `tickets` | `id` | felhasználó, kérésazonosító, tét, össz-odds (kerekítetlen), várható nyeremény, állapot, kifizetés, a leadáskori `payout_max` és `postponed_wait_hours` |
+| `tickets` | `id` | felhasználó, kérésazonosító, tét, össz-odds (kerekítetlen), várható nyeremény, állapot, kifizetés, a leadáskori `payout_max`, `postponed_wait_hours` és `min_profit` |
 | `ticket_tips` | szelvény + meccs | kimenetel, rögzített odds, a leadáskori kezdés, a tipp állapota |
 
 - **Szelvény állapota:** `open`, `won`, `lost`, `refunded`. Nyitott szelvénynek nincs `payout` és `settled_at` értéke, a többinek kötelező.
@@ -19,6 +19,7 @@ A leadott szelvények és tippjeik. Kliens egyik táblát sem éri el közvetlen
 - A felhasználó a munkamenetből, az odds az `odds` táblából, minden határérték az `app_settings` táblából jön.
 - A szelvény, a tippek és a tét könyvelése egy tranzakció.
 - Ugyanaz a `p_request_id` ugyanazt a szelvényt adja vissza, párhuzamos hívásnál is. Más tartalommal `TC003` hiba.
+- **Legkisebb tét az oddshoz:** a lefelé kerekített nyeremény legalább 1 TippCoinnal több legyen a tétnél, vagyis a tét legalább 1 / (össz-odds − 1), felfelé kerekítve: 1,08-nál 13. Kisebb tétnél `stake_out_of_range` a válasz, a `min` ilyenkor ez az érték. Az app ugyanezt előre kiszámolja (`BetSlip.minWinningStake`).
 - Ismeretlen mező vagy hibás típus: `22023` hiba.
 
 Válasz: `{"status": "accepted", "ticket": {…}}` vagy `{"status": "rejected", "reason": …}`.

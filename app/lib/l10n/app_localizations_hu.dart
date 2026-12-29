@@ -605,6 +605,15 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String bet_slip_stake_no_profit(String stake) {
+    return 'Ennél az oddsnál legalább $stake TippCoint tegyél fel, hogy nyerj is rajta.';
+  }
+
+  @override
+  String get bet_slip_odds_too_low =>
+      'Ezen az oddson a legnagyobb téttel sem nyernél. Válassz mellé még egy meccset!';
+
+  @override
   String get bet_slip_stake_max => 'Max';
 
   @override

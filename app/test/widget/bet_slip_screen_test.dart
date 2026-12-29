@@ -162,6 +162,53 @@ void main() {
     expect(isEnabled(tester, loc.bet_slip_submit), isTrue);
   });
 
+  testWidgets('low odds raise the lowest stake until the ticket can profit', (
+    tester,
+  ) async {
+    final container = await pumpApp(
+      tester,
+      location: '/matches/slip',
+      picks: [testPick(1, odds: 1.08)],
+      stake: 10,
+    );
+    expect(find.text(loc.bet_slip_stake_no_profit('13')), findsOneWidget);
+    expect(isEnabled(tester, loc.bet_slip_submit), isFalse);
+
+    await tester.tap(find.widgetWithText(ActionChip, '13'));
+    await tester.pumpAndSettle();
+    expect(find.text(loc.bet_slip_stake_range('13', '500')), findsOneWidget);
+    expect(find.text(loc.coins(14)), findsOneWidget);
+    expect(isEnabled(tester, loc.bet_slip_submit), isTrue);
+
+    // Another match raises the total odds, and the general limit is back.
+    await container.read(betSlipProvider.notifier).toggle(testPick(2));
+    await container.read(betSlipProvider.notifier).setStake(10);
+    await tester.pumpAndSettle();
+    expect(find.text(loc.bet_slip_stake_range('10', '500')), findsOneWidget);
+    expect(isEnabled(tester, loc.bet_slip_submit), isTrue);
+  });
+
+  testWidgets('odds that drop during the submission can raise the stake', (
+    tester,
+  ) async {
+    tickets.answers.addAll(const [
+      TipsUnavailable({1: OddsChanged(1.08)}),
+      StakeOutOfRange(min: 13, max: 500),
+    ]);
+    await pumpApp(
+      tester,
+      location: '/matches/slip',
+      picks: [testPick(1, odds: 1.10)],
+      stake: 10,
+    );
+    await tester.tap(button(loc.bet_slip_submit));
+    await tester.pumpAndSettle();
+    await tester.tap(button(loc.odds_change_accept));
+    await tester.pumpAndSettle();
+    expect(find.text(loc.bet_slip_stake_no_profit('13')), findsOneWidget);
+    expect(isEnabled(tester, loc.bet_slip_submit), isFalse);
+  });
+
   testWidgets('changed odds need approval before a ticket is created', (
     tester,
   ) async {
@@ -318,9 +365,7 @@ void main() {
     expect(container.read(betSlipProvider).picks.keys, [1]);
   });
 
-  testWidgets('signing in returns to the slip', (
-    tester,
-  ) async {
+  testWidgets('signing in returns to the slip', (tester) async {
     await pumpApp(
       tester,
       location: '/auth/login?from=%2Fmatches%2Fslip',

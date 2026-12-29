@@ -613,6 +613,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String bet_slip_stake_no_profit(String stake) {
+    return 'At these odds, stake at least $stake TippCoins to make a profit.';
+  }
+
+  @override
+  String get bet_slip_odds_too_low =>
+      'At these odds even the highest stake makes no profit. Add another match!';
+
+  @override
   String get bet_slip_stake_max => 'Max';
 
   @override

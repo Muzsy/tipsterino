@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -46,7 +48,11 @@ class BetSlipForm extends ConsumerWidget {
             : submission.problemOf(slip, pick.fixtureId),
     };
     final hasClosedTip = problems.values.any((problem) => problem is TipClosed);
-    final stakeMin = settings?['stake_min'];
+    final winningStake = slip.minWinningStake;
+    final stakeMin = switch (settings?['stake_min']) {
+      final min? => math.max(min, winningStake ?? min),
+      null => null,
+    };
     final stakeMax = settings?['stake_max'];
     final maxTips = settings?['ticket_max_tips'];
     final hasTooManyTips = maxTips != null && slip.picks.length > maxTips;
@@ -58,6 +64,7 @@ class BetSlipForm extends ConsumerWidget {
       stake: stake,
       min: stakeMin,
       max: stakeMax,
+      winningStake: winningStake,
       balance: balance,
       refusal: refusal,
     );
@@ -238,10 +245,18 @@ String? _stakeError(
   required int? stake,
   required int? min,
   required int? max,
+  required int? winningStake,
   required int? balance,
   required SubmitRefused? refusal,
 }) {
+  if (max != null && winningStake != null && winningStake > max) {
+    return loc.bet_slip_odds_too_low;
+  }
   if (stake == null) return null;
+  // Only when the odds set the minimum, not the general limit.
+  if (winningStake != null && winningStake == min && stake < winningStake) {
+    return loc.bet_slip_stake_no_profit(loc.number(winningStake));
+  }
   if (refusal is StakeOutOfRange) {
     return loc.bet_slip_stake_range(
       loc.number(refusal.min),

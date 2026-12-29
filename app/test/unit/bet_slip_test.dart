@@ -43,6 +43,22 @@ void main() {
     });
   });
 
+  test('the lowest winning stake is the first one with a profit', () {
+    for (final (odds, stake) in [
+      ([1.08], 13),
+      ([1.01], 100),
+      ([1.03], 34),
+      ([1.10], 10),
+      ([2.0], 1),
+      ([1.04, 1.03], 15),
+    ]) {
+      expect(slip(1, odds).minWinningStake, stake, reason: '$odds');
+      expect(slip(stake, odds).payout(), stake + 1, reason: '$odds');
+      expect(slip(stake - 1, odds).payout(), stake - 1, reason: '$odds');
+    }
+    expect(const BetSlip(stake: 10).minWinningStake, isNull);
+  });
+
   test('request ids are version 4 UUIDs and differ', () {
     final ids = {for (var i = 0; i < 50; i++) newRequestId()};
     expect(ids, hasLength(50));

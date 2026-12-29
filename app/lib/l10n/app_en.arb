@@ -213,6 +213,11 @@
   "@bet_slip_stake_range": {
     "placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}
   },
+  "bet_slip_stake_no_profit": "At these odds, stake at least {stake} TippCoins to make a profit.",
+  "@bet_slip_stake_no_profit": {
+    "placeholders": {"stake": {"type": "String"}}
+  },
+  "bet_slip_odds_too_low": "At these odds even the highest stake makes no profit. Add another match!",
   "bet_slip_stake_max": "Max",
   "bet_slip_low_balance": "You do not have enough TippCoins. Your balance: {balance}.",
   "@bet_slip_low_balance": {

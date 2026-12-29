@@ -1,0 +1,35 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/bets/winning_ticket_profit.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "supabase/migrations/20261228235000_winning_ticket_profit.sql"
+      - "supabase/sql_checks/tickets_checks.sql"
+      - "supabase/sql_checks/ticket_settlement_checks.sql"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/src/features/bets/domain/bet_slip.dart"
+      - "app/lib/src/features/bets/presentation/widgets/bet_slip_form.dart"
+      - "app/lib/src/features/bets/presentation/widgets/stake_field.dart"
+      - "app/test/unit/bet_slip_test.dart"
+      - "app/test/widget/bet_slip_screen_test.dart"
+      - "docs/data_model/tickets_table_doc.md"
+      - "docs/core_logic/ticket_settlement.md"
+      - "site/pages/aszf.html"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/bets/winning_ticket_profit.md
+    outputs:
+      - "codex/codex_checklist/bets/winning_ticket_profit.md"
+      - "codex/reports/bets/winning_ticket_profit.md"
+      - "codex/reports/bets/winning_ticket_profit.verify.log"

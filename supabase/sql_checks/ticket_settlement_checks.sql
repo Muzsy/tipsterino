@@ -226,6 +226,23 @@ BEGIN
   PERFORM pg_temp.play(7, 'FT', 1, 0);
   PERFORM public.settle_tickets();
   PERFORM pg_temp.expect('waiting', 'won', 250, '{won,won}');
+
+  -- 10 x 1.08 = 10 when the other tip falls out: the promised profit is paid.
+  -- A ticket from before the promise and one with only void tips get none.
+  UPDATE public.odds SET home = 1.08 WHERE fixture_id = -17;
+  PERFORM pg_temp.submit('low odds left', '{"17": "home", "18": "home"}');
+  PERFORM pg_temp.submit('low odds, older', '{"17": "home", "18": "home"}');
+  PERFORM pg_temp.submit('low odds, void', '{"18": "home"}');
+  UPDATE public.tickets SET stake = 10
+   WHERE id IN (SELECT id FROM pg_temp.test_tickets WHERE name LIKE 'low odds%');
+  UPDATE public.tickets SET min_profit = 0
+   WHERE id = (SELECT id FROM pg_temp.test_tickets WHERE name = 'low odds, older');
+  PERFORM pg_temp.play(17, 'FT', 1, 0);
+  PERFORM pg_temp.play(18, 'CANC', NULL, NULL);
+  PERFORM public.settle_tickets();
+  PERFORM pg_temp.expect('low odds left', 'won', 11, '{won,void}');
+  PERFORM pg_temp.expect('low odds, older', 'won', 10, '{won,void}');
+  PERFORM pg_temp.expect('low odds, void', 'refunded', 10, '{void}');
 END;
 $$;
 
