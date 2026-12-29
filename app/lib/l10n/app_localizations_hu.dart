@@ -1529,6 +1529,34 @@ class AppLocalizationsHu extends AppLocalizations {
   String get leaderboardTab => 'Ranglista';
 
   @override
+  String get playTab => 'Játék';
+
+  @override
+  String get play_guest_notice => 'Jelentkezz be, és játssz a barátaiddal vagy a gép ellen!';
+
+  @override
+  String get play_challenges_hint => 'Hívd ki egy barátodat!';
+
+  @override
+  String get play_machine_hint => 'Hetente új forduló, TippCoin nélkül.';
+
+  @override
+  String get play_team_hint => 'Tippeljetek együtt más csapatok ellen!';
+
+  @override
+  String get play_leaderboard_hint => 'Heti, havi és összesített helyezések';
+
+  @override
+  String play_challenges_open(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nyitott kihívás',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get leaderboard_week => 'Heti';
 
   @override

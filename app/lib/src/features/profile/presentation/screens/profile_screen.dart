@@ -10,6 +10,7 @@ import 'package:tipsterino/src/features/badges/presentation/widgets/badges_card.
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
+import 'package:tipsterino/src/features/play/play.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
@@ -32,6 +33,8 @@ class ProfileScreen extends ConsumerWidget {
     final state = ref.watch(profileProvider(null));
     final profile = state.valueOrNull;
     final news = ref.watch(newsProvider);
+    // The games are there then.
+    final hasPlayTab = ref.watch(playTabEnabledProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -80,19 +83,20 @@ class ProfileScreen extends ConsumerWidget {
                 onTap: () => context.pushNamed('tasks'),
               ),
             ),
-            Card(
-              clipBehavior: Clip.antiAlias,
-              child: ListTile(
-                leading: NewsBadge(
-                  count: news.challengeIds.length,
-                  child: const Icon(Icons.sports_score),
+            if (!hasPlayTab)
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  leading: NewsBadge(
+                    count: news.challengeIds.length,
+                    child: const Icon(Icons.sports_score),
+                  ),
+                  title: Text(loc.challenges_title),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.pushNamed('challenges'),
                 ),
-                title: Text(loc.challenges_title),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.pushNamed('challenges'),
               ),
-            ),
-            if (ref.watch(teamsEnabledProvider))
+            if (!hasPlayTab && ref.watch(teamsEnabledProvider))
               Card(
                 clipBehavior: Clip.antiAlias,
                 child: ListTile(

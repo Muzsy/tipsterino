@@ -1548,6 +1548,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get leaderboardTab => 'Leaderboard';
 
   @override
+  String get playTab => 'Play';
+
+  @override
+  String get play_guest_notice => 'Sign in to play with your friends or against the machine!';
+
+  @override
+  String get play_challenges_hint => 'Challenge a friend!';
+
+  @override
+  String get play_machine_hint => 'A new round every week, without TippCoins.';
+
+  @override
+  String get play_team_hint => 'Tip together against other teams!';
+
+  @override
+  String get play_leaderboard_hint => 'Weekly, monthly and all-time places';
+
+  @override
+  String play_challenges_open(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open challenges',
+      one: '$count open challenge',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get leaderboard_week => 'Week';
 
   @override

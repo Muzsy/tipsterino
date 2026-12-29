@@ -33,6 +33,7 @@ import 'package:tipsterino/src/features/match_feed/presentation/screens/match_fe
 import 'package:tipsterino/src/features/matches/presentation/screens/league_screen.dart';
 import 'package:tipsterino/src/features/matches/presentation/screens/match_screen.dart';
 import 'package:tipsterino/src/features/matches/presentation/screens/matches_screen.dart';
+import 'package:tipsterino/src/features/play/play.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/profile_screen.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/user_profile_screen.dart';
 import 'package:tipsterino/src/features/safety/presentation/blocked_users_screen.dart';
@@ -61,6 +62,7 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
     '/guest-info',
     '/tickets',
     '/leaderboard',
+    '/play',
   ];
 
   bool isGuestRoute(String path) =>
@@ -259,6 +261,11 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
               fallback: '/home',
               child: MatchFeedScreen(),
             ),
+          ),
+          GoRoute(
+            path: '/play',
+            name: 'play',
+            builder: (context, state) => const PlayScreen(),
           ),
           GoRoute(
             path: '/leaderboard',
