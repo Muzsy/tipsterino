@@ -4741,4 +4741,98 @@ class AppLocalizationsHu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get gifts_title => 'Ajándékaim';
+
+  @override
+  String get gifts_intro => 'Minden hónap első napján új ajándék jön: egy avatar vagy egy gólöröm. Ami egyszer a tiéd, az a tiéd is marad.';
+
+  @override
+  String gifts_of_month(String month) {
+    return 'Havi ajándék: $month';
+  }
+
+  @override
+  String gifts_arrived(String month) {
+    return 'Itt a ${month}i ajándékod!';
+  }
+
+  @override
+  String get gifts_avatar => 'Avatar';
+
+  @override
+  String get gifts_celebration => 'Gólöröm: a megnyert kihívásaid végén játszódik le, és az ellenfeled is látja.';
+
+  @override
+  String get gifts_use_avatar => 'Ez legyen az avatarom';
+
+  @override
+  String get gifts_use_celebration => 'Ezzel ünneplek';
+
+  @override
+  String get gifts_stop_celebration => 'Nem ünneplek ezzel';
+
+  @override
+  String get gifts_later => 'Elteszem későbbre';
+
+  @override
+  String get gifts_avatar_used => 'Most ez az avatarod. A profilodon bármikor másikat választhatsz.';
+
+  @override
+  String get gifts_forever => 'Ez már a tiéd marad.';
+
+  @override
+  String gifts_coming(String month) {
+    return 'Ez az ajándék $month elsején jön.';
+  }
+
+  @override
+  String get gifts_missed => 'Ez most kimaradt.';
+
+  @override
+  String get gifts_used => 'Ezt használod';
+
+  @override
+  String get gifts_load_error => 'Az ajándékaid nem töltődtek be.';
+
+  @override
+  String gift_name(String gift) {
+    String _temp0 = intl.Intl.selectLogic(
+      gift,
+      {
+        'polar': 'Jegesmedve kapus',
+        'slide': 'Térdcsúszás',
+        'panda': 'Panda bíró',
+        'ducks': 'Kacsák a pályán',
+        'lion': 'Oroszlán bajnok',
+        'seal': 'Fóka zsonglőr',
+        'tiger': 'Tigris csatár',
+        'other': '?',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gifts_club_grade(String grade) {
+    String _temp0 = intl.Intl.selectLogic(
+      grade,
+      {
+        'bronze': 'Bronz klubtag',
+        'silver': 'Ezüst klubtag',
+        'gold': 'Arany klubtag',
+        'other': 'Klubtag',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gifts_club_months(int months) {
+    return '$months hónapja';
+  }
+
+  @override
+  String get gifts_club_show => 'Látszódjon a jelvényem a profilomon';
 }

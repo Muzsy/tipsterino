@@ -10,6 +10,7 @@ import 'package:tipsterino/src/features/events/presentation/widgets/reads_events
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
+import 'package:tipsterino/src/features/gifts/gifts.dart';
 import 'package:tipsterino/src/features/match_questions/presentation/widgets/match_questions_section.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
@@ -295,7 +296,7 @@ class _Header extends ConsumerWidget {
     final loc = AppLocalizations.of(context)!;
     final me = ref.watch(profileProvider(null)).valueOrNull?.profile;
     final (:won, :draw, :lost) = challenge.record;
-    return StyledHeroBox(
+    final box = StyledHeroBox(
       card: challenge.style?.card,
       celebration: challenge.style?.celebration,
       child: Builder(
@@ -349,6 +350,13 @@ class _Header extends ConsumerWidget {
           );
         },
       ),
+    );
+    final scene = challenge.giftCelebration;
+    if (scene == null) return box;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 8,
+      children: [GiftScene(scene), box],
     );
   }
 }

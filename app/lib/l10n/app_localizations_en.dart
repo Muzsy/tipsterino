@@ -4854,4 +4854,104 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get gifts_title => 'My gifts';
+
+  @override
+  String get gifts_intro => 'A new gift comes on the first day of every month: an avatar or a goal celebration. What is yours stays yours.';
+
+  @override
+  String gifts_of_month(String month) {
+    return 'Monthly gift: $month';
+  }
+
+  @override
+  String gifts_arrived(String month) {
+    return 'Your $month gift is here!';
+  }
+
+  @override
+  String get gifts_avatar => 'Avatar';
+
+  @override
+  String get gifts_celebration => 'Goal celebration: it plays at the end of the challenges you win, and your opponent sees it too.';
+
+  @override
+  String get gifts_use_avatar => 'Make it my avatar';
+
+  @override
+  String get gifts_use_celebration => 'Celebrate with this';
+
+  @override
+  String get gifts_stop_celebration => 'Stop celebrating with this';
+
+  @override
+  String get gifts_later => 'Keep it for later';
+
+  @override
+  String get gifts_avatar_used => 'This is your avatar now. You can choose another one on your profile at any time.';
+
+  @override
+  String get gifts_forever => 'This one stays yours.';
+
+  @override
+  String gifts_coming(String month) {
+    return 'This gift comes on the first of $month.';
+  }
+
+  @override
+  String get gifts_missed => 'You missed this one.';
+
+  @override
+  String get gifts_used => 'In use';
+
+  @override
+  String get gifts_load_error => 'Your gifts could not be loaded.';
+
+  @override
+  String gift_name(String gift) {
+    String _temp0 = intl.Intl.selectLogic(
+      gift,
+      {
+        'polar': 'Polar bear keeper',
+        'slide': 'Knee slide',
+        'panda': 'Panda referee',
+        'ducks': 'Ducks on the pitch',
+        'lion': 'Lion champion',
+        'seal': 'Juggling seal',
+        'tiger': 'Tiger striker',
+        'other': '?',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gifts_club_grade(String grade) {
+    String _temp0 = intl.Intl.selectLogic(
+      grade,
+      {
+        'bronze': 'Bronze member',
+        'silver': 'Silver member',
+        'gold': 'Gold member',
+        'other': 'Member',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gifts_club_months(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'for $months months',
+      one: 'for 1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gifts_club_show => 'Show my badge on my profile';
 }

@@ -181,6 +181,7 @@ class AppShell extends ConsumerWidget {
         '/friends',
         '/shop',
         '/shirt',
+        '/gifts',
         '/invite-friends',
         '/users',
         '/chat',

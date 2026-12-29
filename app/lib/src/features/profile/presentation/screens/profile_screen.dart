@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/friends_button.dart';
+import 'package:tipsterino/src/features/gifts/gifts.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/medals_card.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/badges/presentation/state/badges_providers.dart';
@@ -65,6 +66,7 @@ class ProfileScreen extends ConsumerWidget {
           ref.refresh(taskBoardProvider.future),
           ref.refresh(shopProvider.future),
           ref.refresh(myShirtProvider.future),
+          ref.refresh(myGiftsProvider.future),
         ]),
         child: ListView(
           padding: const EdgeInsets.all(16),
@@ -177,6 +179,12 @@ class _Header extends ConsumerWidget {
       context,
       nickname: profile.profile.nickname,
       selected: profile.profile.avatarKey,
+      gifts: [
+        for (final gift
+            in ref.read(myGiftsProvider).valueOrNull?.gifts ??
+                const <MonthlyGift>[])
+          if (gift.isOwned && gift.gift.kind == GiftKind.avatar) gift.gift.code,
+      ],
     );
     if (key == null || key == profile.profile.avatarKey || !context.mounted) {
       return;
@@ -187,6 +195,7 @@ class _Header extends ConsumerWidget {
       // which then shows the avatar from before.
       container
         ..invalidate(profileProvider)
+        ..invalidate(myGiftsProvider)
         ..invalidate(leaderboardProvider);
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(loc.profile_avatar_error)));
@@ -202,6 +211,7 @@ class _Header extends ConsumerWidget {
     );
     final rewards = ref.watch(levelRewardsProvider).valueOrNull;
     final myShirt = ref.watch(myShirtProvider).valueOrNull;
+    final hasGifts = ref.watch(myGiftsProvider).valueOrNull != null;
     // What of the look can be changed, in the order of the sheet.
     final changes = <({IconData icon, String label, VoidCallback open})>[
       (
@@ -225,6 +235,12 @@ class _Header extends ConsumerWidget {
           icon: Icons.checkroom,
           label: myShirt.shirt == null ? loc.shirt_design : loc.shirt_change,
           open: () => context.pushNamed('shirt'),
+        ),
+      if (hasGifts)
+        (
+          icon: Icons.card_giftcard,
+          label: loc.gifts_title,
+          open: () => context.pushNamed('gifts'),
         ),
     ];
 
