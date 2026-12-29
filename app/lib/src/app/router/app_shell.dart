@@ -157,6 +157,7 @@ class AppShell extends ConsumerWidget {
         subPaths: [
           ..._gamePaths,
           '/machine',
+          '/cups',
           '/leaderboard',
           if (hasHub) '/tasks',
         ],
@@ -179,6 +180,7 @@ class AppShell extends ConsumerWidget {
         '/transactions',
         '/friends',
         '/shop',
+        '/shirt',
         '/invite-friends',
         '/users',
         '/chat',

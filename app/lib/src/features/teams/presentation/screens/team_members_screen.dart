@@ -4,10 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
-import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
-import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/safety/data/safety_repository.dart';
 import 'package:tipsterino/src/features/safety/presentation/safety_actions.dart';
+import 'package:tipsterino/src/features/shirts/shirts.dart';
 
 import '../../data/teams_repository.dart';
 import '../../domain/team.dart';
@@ -154,8 +153,9 @@ class _TeamMembersScreenState extends ConsumerState<TeamMembersScreen> {
     return Card(
       clipBehavior: Clip.antiAlias,
       child: ListTile(
-        leading: ProfileAvatar(
-          profile: profile ?? const FriendProfile(id: '', nickname: ''),
+        leading: PlayerPicture(
+          profile: profile,
+          listedIds: [for (final member in team.members) ?member.profile?.id],
         ),
         title: Text(member.isMe ? loc.teams_me(name) : name),
         subtitle: notes.isEmpty ? null : Text(notes.join(', ')),
