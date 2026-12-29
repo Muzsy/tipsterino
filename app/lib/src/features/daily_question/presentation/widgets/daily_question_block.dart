@@ -14,10 +14,16 @@ import '../../domain/daily_question.dart';
 import '../state/daily_question_providers.dart';
 import 'answer_buttons.dart';
 
+/// When a [DailyQuestionBlock] is there: always, only while the user can give
+/// the first answer, or only at other times.
+enum QuestionShow { always, waiting, done }
+
 /// Today's question for the home screen. Hidden while the feature is off and
 /// while there is nothing to show.
 class DailyQuestionBlock extends ConsumerWidget {
-  const DailyQuestionBlock({super.key});
+  const DailyQuestionBlock({super.key, this.show = QuestionShow.always});
+
+  final QuestionShow show;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -27,6 +33,13 @@ class DailyQuestionBlock extends ConsumerWidget {
     final hasError = state.hasError && !state.isLoading;
     if (!hasError && (board == null || board.isEmpty)) {
       return const SizedBox.shrink();
+    }
+    if (show != QuestionShow.always) {
+      final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+      final isWaiting = board?.question?.isWaitingAt(now) ?? false;
+      if (isWaiting != (show == QuestionShow.waiting)) {
+        return const SizedBox.shrink();
+      }
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -38,7 +51,7 @@ class DailyQuestionBlock extends ConsumerWidget {
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
-              child: _Board(board!),
+              child: _Board(board!, movesAway: show == QuestionShow.waiting),
             ),
           ),
       ],
@@ -47,9 +60,12 @@ class DailyQuestionBlock extends ConsumerWidget {
 }
 
 class _Board extends StatelessWidget {
-  const _Board(this.board);
+  const _Board(this.board, {required this.movesAway});
 
   final DailyQuestionBoard board;
+
+  /// Whether the answered question is in another place.
+  final bool movesAway;
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +79,12 @@ class _Board extends StatelessWidget {
         if (question == null)
           Text(loc.question_none)
         else
-          _Question(key: ValueKey(question.id), question, xp: board.xp),
+          _Question(
+            key: ValueKey(question.id),
+            question,
+            xp: board.xp,
+            movesAway: movesAway,
+          ),
         if (previous != null && previous.status != QuestionStatus.open)
           Text(
             loc.question_previous(
@@ -103,10 +124,16 @@ class _Board extends StatelessWidget {
 }
 
 class _Question extends ConsumerStatefulWidget {
-  const _Question(this.question, {super.key, required this.xp});
+  const _Question(
+    this.question, {
+    super.key,
+    required this.xp,
+    required this.movesAway,
+  });
 
   final DailyQuestion question;
   final int xp;
+  final bool movesAway;
 
   @override
   ConsumerState<_Question> createState() => _QuestionState();
@@ -168,27 +195,31 @@ class _QuestionState extends ConsumerState<_Question> {
 
   Future<void> _send(QuestionAnswer answer) async {
     setState(() => _sending = answer);
-    String? failure;
+    String? message;
     try {
       await ref
           .read(dailyQuestionProvider.notifier)
           .answer(widget.question.id, answer);
       // Some tasks count the answers.
       ref.invalidate(taskBoardProvider);
+      if (!mounted) return;
+      if (widget.movesAway) {
+        message = AppLocalizations.of(context)!.question_moved;
+      }
     } on QuestionClosedException {
       if (!mounted) return;
       ref.invalidate(dailyQuestionProvider);
-      failure = AppLocalizations.of(context)!.question_closed;
+      message = AppLocalizations.of(context)!.question_closed;
     } catch (_) {
       if (!mounted) return;
-      failure = AppLocalizations.of(context)!.question_send_error;
+      message = AppLocalizations.of(context)!.question_send_error;
     }
     if (!mounted) return;
     setState(() => _sending = null);
-    if (failure == null) return;
+    if (message == null) return;
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
-      ..showSnackBar(SnackBar(content: Text(failure)));
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 }
 

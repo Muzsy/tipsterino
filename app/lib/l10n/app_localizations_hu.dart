@@ -3068,6 +3068,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get question_title => 'Napi kérdés';
 
   @override
+  String get question_moved => 'Megvan a válaszod. Lejjebb a kezdésig még módosíthatod.';
+
+  @override
   String get question_none => 'Ma még nincs kérdés.';
 
   @override

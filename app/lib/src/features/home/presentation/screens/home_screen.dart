@@ -28,7 +28,6 @@ import 'package:tipsterino/src/features/matches/presentation/state/leagues_provi
 import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_rows.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
-import 'package:tipsterino/src/features/play/domain/play_game.dart';
 import 'package:tipsterino/src/features/play/play.dart';
 import 'package:tipsterino/src/features/play/presentation/widgets/home_games.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
@@ -48,6 +47,7 @@ import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../state/home_highlights_providers.dart';
 import '../state/home_providers.dart';
+import '../widgets/fresh_results.dart';
 import '../widgets/profile_header.dart';
 
 /// What happened to the user's tickets, and what can be bet on today.
@@ -68,28 +68,45 @@ class HomeScreen extends ConsumerWidget {
         status == AuthStatus.offline || status == AuthStatus.unauthenticated;
     final hasCard = !isGuest && ref.watch(homeCardEnabledProvider);
     final hasHub = ref.watch(playHubEnabledProvider);
-    final account = [
+    final top = [
       if (!hasCard) const BalanceCard(),
       if (!isGuest &&
           !ref.watch(
             dailyBonusClaimProvider.select((state) => state.isClaimedNow),
           ))
         const DailyBonusTile(),
-      const PeriodResultsBlock(),
-      const FirstStepsBlock(),
-      if (hasHub) const HomeGames(GameKind.team) else const TeamBlock(),
-      const MatchFeedBlock(),
-      const DailyQuestionBlock(),
-      if (hasHub) ...const [
-        HomeGames(GameKind.machine),
-        HomeGames(GameKind.challenge),
-        HomeGameOffer(),
-      ] else ...const [MachineBlock(), ChallengesBlock()],
-      const TasksBlock(),
-      const _OpenTickets(),
-      const _LastResult(),
-      const WeeklyLeaderboardBlock(),
     ];
+    // What can be played, then the results, then what is only to look at.
+    List<Widget> account({required bool hasMatches}) => hasHub
+        ? [
+            ...top,
+            const HomeWaitingGames(),
+            const DailyQuestionBlock(show: QuestionShow.waiting),
+            const FirstStepsBlock(),
+            const HomeGameOffer(),
+            const TasksBlock(),
+            if (hasMatches) const _TodayMatches(),
+            const FreshResults(),
+            const _OpenTickets(),
+            const DailyQuestionBlock(show: QuestionShow.done),
+            const MatchFeedBlock(),
+            const WeeklyLeaderboardBlock(),
+          ]
+        : [
+            ...top,
+            const PeriodResultsBlock(),
+            const FirstStepsBlock(),
+            const TeamBlock(),
+            const MatchFeedBlock(),
+            const DailyQuestionBlock(),
+            const MachineBlock(),
+            const ChallengesBlock(),
+            const TasksBlock(),
+            const _OpenTickets(),
+            const _LastResult(),
+            const WeeklyLeaderboardBlock(),
+            if (hasMatches) const _TodayMatches(),
+          ];
 
     return Scaffold(
       appBar: AppBar(
@@ -147,14 +164,17 @@ class HomeScreen extends ConsumerWidget {
                                 if (isGuest)
                                   const _GuestIntro()
                                 else
-                                  ...account,
+                                  ...account(hasMatches: false),
                               ]),
                             ),
                           ],
                         )
                       : _Column([
-                          if (isGuest) const _GuestIntro() else ...account,
-                          const _TodayMatches(),
+                          if (isGuest) ...const [
+                            _GuestIntro(),
+                            _TodayMatches(),
+                          ] else
+                            ...account(hasMatches: true),
                         ]),
                 ),
                 if (isGuest) const LegalLinks(),

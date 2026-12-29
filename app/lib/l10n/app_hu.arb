@@ -1079,6 +1079,7 @@
   "match_referee": "Játékvezető: {name}",
   "@match_referee": {"placeholders": {"name": {"type": "String"}}},
   "question_title": "Napi kérdés",
+  "question_moved": "Megvan a válaszod. Lejjebb a kezdésig még módosíthatod.",
   "question_none": "Ma még nincs kérdés.",
   "question_first_half_goal": "Lesz gól az első félidőben?",
   "question_both_score": "Mindkét csapat szerez gólt?",

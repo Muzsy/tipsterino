@@ -12,47 +12,49 @@ import '../../domain/play_game.dart';
 import '../state/play_games_provider.dart';
 import 'play_game_tile.dart';
 
-/// The games of a kind for the home screen: only what waits for the user, and
-/// the results of the last days. The others are on the Play tab.
-class HomeGames extends ConsumerWidget {
-  const HomeGames(this.kind, {super.key});
+/// Every game that waits for the user, the nearest deadline first. The others
+/// are on the Play tab.
+class HomeWaitingGames extends ConsumerWidget {
+  const HomeWaitingGames({super.key});
 
-  final GameKind kind;
-
-  static const _count = 2;
+  /// The team match and the machine always have a place.
+  static const _challenges = 3;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     final games = ref.watch(playGamesProvider);
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
-    final shown = [
-      ...games.waitingAt(now),
-      ...games.freshAt(now),
-    ].where((game) => game.kind == kind);
-    final hasFailed = games.failed.contains(kind);
-    if (shown.isEmpty && !hasFailed) return const SizedBox.shrink();
+    final waiting = games.waitingAt(now);
+    if (waiting.isEmpty && games.failed.isEmpty) return const SizedBox.shrink();
+    final hidden = waiting
+        .where((game) => game.kind == GameKind.challenge)
+        .skip(_challenges)
+        .toSet();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionTitle(
-          switch (kind) {
-            GameKind.challenge => loc.challenges_title,
-            GameKind.machine => loc.machine_title,
-            GameKind.team => loc.teams_title,
-          },
-          actionLabel: shown.length > _count ? loc.tasks_all : null,
+          loc.play_waiting,
+          actionLabel: hidden.isEmpty ? null : loc.tasks_all,
           onAction: () => context.go('/play'),
         ),
-        if (hasFailed) LoadErrorCard(onRetry: () => reloadGames(ref, kind)),
-        for (final game in shown.take(_count))
-          PlayGameTile(game: game, now: now),
+        if (games.failed.isNotEmpty)
+          LoadErrorCard(
+            onRetry: () {
+              for (final kind in games.failed) {
+                reloadGames(ref, kind);
+              }
+            },
+          ),
+        for (final game in waiting)
+          if (!hidden.contains(game)) PlayGameTile(game: game, now: now),
       ],
     );
   }
 }
 
-/// One game to start, while there is no other game on the home screen.
+/// One game to start, while none waits for the user.
 class HomeGameOffer extends ConsumerWidget {
   const HomeGameOffer({super.key});
 
@@ -60,9 +62,7 @@ class HomeGameOffer extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final games = ref.watch(playGamesProvider);
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
-    if (!games.isLoaded ||
-        games.waitingAt(now).isNotEmpty ||
-        games.freshAt(now).isNotEmpty) {
+    if (!games.isLoaded || games.waitingAt(now).isNotEmpty) {
       return const SizedBox.shrink();
     }
     final loc = AppLocalizations.of(context)!;

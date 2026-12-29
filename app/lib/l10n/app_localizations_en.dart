@@ -3144,6 +3144,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get question_title => 'Question of the day';
 
   @override
+  String get question_moved => 'Your answer is in. You can still change it further down until kick-off.';
+
+  @override
   String get question_none => 'No question yet today.';
 
   @override
