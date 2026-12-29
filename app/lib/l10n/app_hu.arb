@@ -1680,5 +1680,17 @@
   "@gifts_club_grade": {"placeholders": {"grade": {"type": "String"}}},
   "gifts_club_months": "{months} hónapja",
   "@gifts_club_months": {"placeholders": {"months": {"type": "int"}}},
-  "gifts_club_show": "Látszódjon a jelvényem a profilomon"
+  "gifts_club_show": "Látszódjon a jelvényem a profilomon",
+  "tip_helper_title": "Tippsegéd",
+  "tip_helper_info": "Rövid tények a meccsek alatt, tippelés közben",
+  "tip_helper_place": "{rank}. hely a tabellán, az ellenfél helye: {other}.",
+  "@tip_helper_place": {"placeholders": {"rank": {"type": "int"}, "other": {"type": "int"}}},
+  "tip_helper_run": "{run, select, allWon{az utolsó 5 meccsét mind megnyerte.} fourWon{az utolsó 5 meccséből 4-et megnyert.} unbeaten{az utolsó 5 meccsén nem kapott ki.} allLost{az utolsó 5 meccsét mind elvesztette.} fourLost{az utolsó 5 meccséből 4-et elvesztett.} winless{az utolsó 5 meccsén nem nyert.} other{}}",
+  "@tip_helper_run": {"placeholders": {"run": {"type": "String"}}},
+  "tip_helper_absent": "{count, plural, =1{egy játékosa biztosan hiányzik.} other{{count} játékosa biztosan hiányzik.}}",
+  "@tip_helper_absent": {"placeholders": {"count": {"type": "int"}}},
+  "tip_helper_own_team": "{hits, plural, =0{{tips} tipped volt a győzelmére, egyik sem jött be.} other{{tips} tipped volt a győzelmére, ebből {hits} bejött.}}",
+  "@tip_helper_own_team": {"placeholders": {"hits": {"type": "int"}, "tips": {"type": "int"}}},
+  "tip_helper_own_league": "{hits, plural, =0{Ebben a bajnokságban {tips} tipped volt, egyik sem jött be.} other{Ebben a bajnokságban {tips} tipped volt, ebből {hits} bejött.}}",
+  "@tip_helper_own_league": {"placeholders": {"hits": {"type": "int"}, "tips": {"type": "int"}}}
 }

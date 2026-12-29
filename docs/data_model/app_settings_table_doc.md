@@ -48,6 +48,8 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 | `cups_per_organiser`, `cup_waiting_days` | 2, 14 | 7 |
 | `own_shirt_enabled` | 0 (kikapcsolva) | 7 |
 | `monthly_gifts_enabled` | 0 (kikapcsolva) | 7 |
+| `tip_helper_enabled` | 0 (kikapcsolva) | 7 |
+| `tip_helper_min_tips` | 5 | 7 |
 | `shop_enabled` | 0 (kikapcsolva) | 7 |
 | `shop_game_points`, `shop_win_points` | 1, 1 | 7 |
 | `shop_challenges_per_week`, `shop_same_friend_per_week`, `shop_machine_per_week` | 3, 2, 3 | 7 |

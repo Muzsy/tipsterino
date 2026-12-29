@@ -1,18 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:tipsterino/l10n/app_localizations_en.dart';
+import 'package:tipsterino/l10n/app_localizations_hu.dart';
 import 'package:tipsterino/src/app/app.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
+import 'package:tipsterino/src/core/settings/display_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
 import 'package:tipsterino/src/features/gifts/gifts.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
+import 'package:tipsterino/src/shared/theme/app_look.dart';
 
+import '../support/app_fonts.dart';
 import '../support/fake_challenges_repository.dart';
 import '../support/fake_gifts_repository.dart';
 import '../support/fake_profile_repository.dart';
@@ -178,5 +183,34 @@ void main() {
       ClubGrade.gold,
       ClubGrade.gold,
     ]);
+  });
+
+  testWidgets('no name of a gift breaks inside a word', (tester) async {
+    await loadAppFonts(tester);
+    gifts.gifts = [
+      for (final gift in Gift.values)
+        MonthlyGift(gift: gift, month: DateTime(2100, gift.index + 1)),
+    ];
+    await open(tester, '/gifts');
+    final settings = ProviderScope.containerOf(
+      tester.element(find.byType(Scaffold).first),
+    ).read(displaySettingsProvider.notifier);
+    await settings.setLocale(const Locale('hu'));
+    for (final look in AppLook.values) {
+      await settings.setLook(look);
+      for (final width in [320.0, 360.0, 390.0, 412.0, 430.0, 600.0]) {
+        tester.view.physicalSize = Size(width * 3, 6000);
+        await tester.pumpAndSettle();
+        for (final gift in Gift.values) {
+          final name = AppLocalizationsHu().gift_name(gift.name);
+          final text = tester.renderObject<RenderParagraph>(find.text(name));
+          expect(
+            text.getMinIntrinsicWidth(double.infinity),
+            lessThanOrEqualTo(text.constraints.maxWidth),
+            reason: '$name, ${look.name}, $width',
+          );
+        }
+      }
+    }
   });
 }
