@@ -4132,19 +4132,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String shop_reward(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '+$count high fives',
-      one: '+$count high five',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String shop_how(int game, int win) {
-    return 'You get high fives for playing: challenges, team matches and games against the machine. A finished game is worth $game, a won one $win.';
+  String shop_how(String game, String win) {
+    return 'You get these for playing: challenges, team matches and games against the machine. A finished game: $game. A won game: $win.';
   }
 
   @override
@@ -4154,12 +4143,12 @@ class AppLocalizationsEn extends AppLocalizations {
     int machine,
     int maxMachine,
   ) {
-    return 'Brought high fives this week: challenges $challenges/$maxChallenges, games against the machine $machine/$maxMachine';
+    return 'Counted this week: challenges $challenges/$maxChallenges, games against the machine $machine/$maxMachine';
   }
 
   @override
   String get shop_no_money =>
-      'Nothing here can be bought with money. High fives do not expire, and cannot be sent or cashed in.';
+      'Nothing here can be bought with money. What you have collected does not expire, and cannot be sent or cashed in.';
 
   @override
   String get shop_load_error => 'The shop could not be loaded.';
@@ -4171,25 +4160,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shop_used => 'In use';
 
   @override
-  String shop_buy(int price) {
-    String _temp0 = intl.Intl.pluralLogic(
-      price,
-      locale: localeName,
-      other: 'Buy for $price high fives',
-      one: 'Buy for $price high five',
-    );
-    return '$_temp0';
+  String shop_buy(String points) {
+    return 'Buy ($points)';
   }
 
   @override
-  String shop_missing(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'You need $count more high fives.',
-      one: 'You need $count more high five.',
-    );
-    return '$_temp0';
+  String shop_missing(String points) {
+    return 'You still need $points.';
   }
 
   @override
@@ -4203,7 +4180,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The price has changed. Have a look at the new one.';
 
   @override
-  String get shop_not_enough => 'You do not have enough high fives.';
+  String get shop_not_enough => 'You have not collected enough yet.';
 
   @override
   String get shop_not_available => 'This is not available now.';
@@ -4361,25 +4338,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String rescue_button(int price) {
-    String _temp0 = intl.Intl.pluralLogic(
-      price,
-      locale: localeName,
-      other: 'VAR review for $price high fives',
-      one: 'VAR review for $price high five',
-    );
-    return '$_temp0';
+  String rescue_button(String points) {
+    return 'Ask for a VAR review ($points)';
   }
 
   @override
-  String rescue_question(int price, String coins) {
-    String _temp0 = intl.Intl.pluralLogic(
-      price,
-      locale: localeName,
-      other: 'Ask for a VAR review for $price high fives? You get back $coins.',
-      one: 'Ask for a VAR review for $price high five? You get back $coins.',
-    );
-    return '$_temp0';
+  String rescue_question(String points, String coins) {
+    return 'Ask for a VAR review? It costs $points, and you get back $coins.';
   }
 
   @override

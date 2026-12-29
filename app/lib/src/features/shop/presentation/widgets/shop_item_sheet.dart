@@ -105,10 +105,13 @@ class _ShopItemSheetState extends ConsumerState<ShopItemSheet> {
             FilledButton.icon(
               onPressed: _isSending || missing > 0 ? null : () => _buy(item),
               icon: const HighFiveIcon(),
-              label: Text(loc.shop_buy(item.price)),
+              label: Text(loc.shop_buy(loc.shop_points(item.price))),
             ),
             if (missing > 0)
-              Text(loc.shop_missing(missing), textAlign: TextAlign.center),
+              Text(
+                loc.shop_missing(loc.shop_points(missing)),
+                textAlign: TextAlign.center,
+              ),
           ] else if (item.product.kind == ShopItemKind.phrases)
             Text(loc.shop_phrases_owned, textAlign: TextAlign.center)
           else if (!item.canUse)

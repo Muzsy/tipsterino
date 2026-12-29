@@ -6590,28 +6590,22 @@ abstract class AppLocalizations {
   /// **'Shop'**
   String get shop_title;
 
-  /// No description provided for @shop_points.
+  /// The only text with the name of the points of the shop. Change it here to rename them.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} high five} other{{count} high fives}}'**
   String shop_points(int count);
 
-  /// No description provided for @shop_reward.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{+{count} high five} other{+{count} high fives}}'**
-  String shop_reward(int count);
-
   /// No description provided for @shop_how.
   ///
   /// In en, this message translates to:
-  /// **'You get high fives for playing: challenges, team matches and games against the machine. A finished game is worth {game}, a won one {win}.'**
-  String shop_how(int game, int win);
+  /// **'You get these for playing: challenges, team matches and games against the machine. A finished game: {game}. A won game: {win}.'**
+  String shop_how(String game, String win);
 
   /// No description provided for @shop_week.
   ///
   /// In en, this message translates to:
-  /// **'Brought high fives this week: challenges {challenges}/{maxChallenges}, games against the machine {machine}/{maxMachine}'**
+  /// **'Counted this week: challenges {challenges}/{maxChallenges}, games against the machine {machine}/{maxMachine}'**
   String shop_week(
     int challenges,
     int maxChallenges,
@@ -6622,7 +6616,7 @@ abstract class AppLocalizations {
   /// No description provided for @shop_no_money.
   ///
   /// In en, this message translates to:
-  /// **'Nothing here can be bought with money. High fives do not expire, and cannot be sent or cashed in.'**
+  /// **'Nothing here can be bought with money. What you have collected does not expire, and cannot be sent or cashed in.'**
   String get shop_no_money;
 
   /// No description provided for @shop_load_error.
@@ -6646,14 +6640,14 @@ abstract class AppLocalizations {
   /// No description provided for @shop_buy.
   ///
   /// In en, this message translates to:
-  /// **'{price, plural, one{Buy for {price} high five} other{Buy for {price} high fives}}'**
-  String shop_buy(int price);
+  /// **'Buy ({points})'**
+  String shop_buy(String points);
 
   /// No description provided for @shop_missing.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{You need {count} more high five.} other{You need {count} more high fives.}}'**
-  String shop_missing(int count);
+  /// **'You still need {points}.'**
+  String shop_missing(String points);
 
   /// No description provided for @shop_use.
   ///
@@ -6676,7 +6670,7 @@ abstract class AppLocalizations {
   /// No description provided for @shop_not_enough.
   ///
   /// In en, this message translates to:
-  /// **'You do not have enough high fives.'**
+  /// **'You have not collected enough yet.'**
   String get shop_not_enough;
 
   /// No description provided for @shop_not_available.
@@ -6952,14 +6946,14 @@ abstract class AppLocalizations {
   /// No description provided for @rescue_button.
   ///
   /// In en, this message translates to:
-  /// **'{price, plural, one{VAR review for {price} high five} other{VAR review for {price} high fives}}'**
-  String rescue_button(int price);
+  /// **'Ask for a VAR review ({points})'**
+  String rescue_button(String points);
 
   /// No description provided for @rescue_question.
   ///
   /// In en, this message translates to:
-  /// **'{price, plural, one{Ask for a VAR review for {price} high five? You get back {coins}.} other{Ask for a VAR review for {price} high fives? You get back {coins}.}}'**
-  String rescue_question(int price, String coins);
+  /// **'Ask for a VAR review? It costs {points}, and you get back {coins}.'**
+  String rescue_question(String points, String coins);
 
   /// No description provided for @rescue_confirm.
   ///

@@ -22,7 +22,9 @@ Nem változtatható szabályok: pacsi és bolti tétel **pénzért és TippCoin�
 
 Az árak a `shop_items` táblában vannak, az `is_enabled` veszi ki a tételt a boltból. Akinek már megvan, annál marad. Minden változás az `app_settings_log` táblába kerül.
 
-**Bekapcsolás előtt** az ÁSZF-be és az adatkezelési tájékoztatóba be kell kerülnie, és az oldalakat ki kell adni.
+**A pontok neve** („pacsi”) még változhat. Az appban egyetlen szövegben van, az ARB-fájlok `shop_points` kulcsában; a többi szöveg ezt illeszti be, ezért új szövegbe se írd be a nevet. A jele a `HighFiveIcon`. A név még a `site/pages` jogi szövegeiben és az `app_settings` leírásaiban szerepel.
+
+**Bekapcsolás előtt** az ÁSZF és az adatkezelési tájékoztató új szövegét ki kell adni.
 
 ## Mikor jár pacsi
 - Lezárt kihívásért, a csapat heti meccséért (annak, aki tippelt) és a gép elleni játékért. Szelvényért, feladatért, belépésért, meghívásért nem.
@@ -64,7 +66,7 @@ Ha egy szelvény **egyetlen tippen** bukott el, a szelvény oldalán pacsiért V
 - `get_challenge()`: a `style` mezőben `card`, `celebration`, `my_phrase`, `their_phrase`; `null`, ha a hívónál nincs bolt.
 
 ## Az appban
-A bolt a Profilból és a játékok végén a „+2 pacsi” feliratból nyílik (`/shop`), a kezdőlapon nincs.
+A bolt a Profilból és a játékok végén a „+2 pacsi” jelzésből nyílik (`/shop`), a kezdőlapon nincs.
 
 ## Ellenőrzés
 `supabase/sql_checks/shop_checks.sql`, `supabase/sql_checks/ticket_rescue_checks.sql`, `supabase/sql_checks/team_crests_checks.sql`, `app/test/widget/shop_test.dart`
