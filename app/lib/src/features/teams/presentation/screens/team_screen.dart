@@ -12,6 +12,7 @@ import 'package:tipsterino/src/features/events/presentation/widgets/reads_events
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/notifications/presentation/widgets/news_badge.dart';
+import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/hero_box.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
@@ -318,6 +319,8 @@ class _MatchHero extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: textTheme.bodySmall,
               ),
+              if (match.result != null && match.iTipped)
+                GameReward(game: RewardedGame.teamMatch, id: match.roundId),
             ],
           );
         },

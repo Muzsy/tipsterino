@@ -1167,6 +1167,7 @@ class AppLocalizationsEn extends AppLocalizations {
         'won': 'You won! +$xp XP',
         'lost': 'Your opponent won.',
         'draw': 'It ended in a draw.',
+        'phrase': 'Your opponent sent you a message.',
         'other': 'Challenge',
       },
     );
@@ -3978,4 +3979,181 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get event_medal_title => 'You won a medal';
+
+  @override
+  String get shop_title => 'Shop';
+
+  @override
+  String shop_points(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count high fives',
+      one: '$count high five',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shop_reward(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count high fives',
+      one: '+$count high five',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shop_how(int game, int win) {
+    return 'You get high fives for playing: challenges, team matches and games against the machine. A finished game is worth $game, a won one $win.';
+  }
+
+  @override
+  String shop_week(int challenges, int maxChallenges, int machine, int maxMachine) {
+    return 'Brought high fives this week: challenges $challenges/$maxChallenges, games against the machine $machine/$maxMachine';
+  }
+
+  @override
+  String get shop_no_money => 'Nothing here can be bought with money. High fives do not expire, and cannot be sent or cashed in.';
+
+  @override
+  String get shop_load_error => 'The shop could not be loaded.';
+
+  @override
+  String get shop_owned => 'Yours';
+
+  @override
+  String get shop_used => 'In use';
+
+  @override
+  String shop_buy(int price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      price,
+      locale: localeName,
+      other: 'Buy for $price high fives',
+      one: 'Buy for $price high five',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shop_missing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You need $count more high fives.',
+      one: 'You need $count more high five.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shop_use => 'Use this';
+
+  @override
+  String get shop_take_off => 'Stop using this';
+
+  @override
+  String get shop_price_changed => 'The price has changed. Have a look at the new one.';
+
+  @override
+  String get shop_not_enough => 'You do not have enough high fives.';
+
+  @override
+  String get shop_not_available => 'This is not available now.';
+
+  @override
+  String get shop_phrases => 'One-liners';
+
+  @override
+  String get shop_phrases_hint => 'Send one of them to your opponent at the end of a challenge.';
+
+  @override
+  String get shop_phrases_owned => 'Choose from them at the end of your challenges.';
+
+  @override
+  String get shop_phrases_banter => 'Banter';
+
+  @override
+  String get shop_phrases_praise => 'Respect';
+
+  @override
+  String get shop_phrases_fans => 'From the stands';
+
+  @override
+  String get shop_cards => 'Challenge cards';
+
+  @override
+  String get shop_cards_hint => 'The background of the challenges you start. Your friend sees it too.';
+
+  @override
+  String get shop_card_night => 'Night match';
+
+  @override
+  String get shop_card_derby => 'Derby';
+
+  @override
+  String get shop_card_final => 'Final';
+
+  @override
+  String get shop_celebrations => 'Celebrations';
+
+  @override
+  String get shop_celebrations_hint => 'Shown when you win a challenge. Your opponent sees it too.';
+
+  @override
+  String get shop_celebration_confetti => 'Confetti';
+
+  @override
+  String get shop_celebration_fireworks => 'Fireworks';
+
+  @override
+  String get shop_celebration_scarves => 'Scarves up';
+
+  @override
+  String get phrase_choose => 'Send your opponent a message!';
+
+  @override
+  String get phrase_free_1 => 'Good game!';
+
+  @override
+  String get phrase_free_2 => 'Up for a rematch?';
+
+  @override
+  String get phrase_banter_1 => 'Wrap up that luck, I\'m taking it home!';
+
+  @override
+  String get phrase_banter_2 => 'My grandma tips better than that.';
+
+  @override
+  String get phrase_banter_3 => 'Next time I\'ll play blindfolded to keep it exciting.';
+
+  @override
+  String get phrase_banter_4 => 'Even VAR would check that tip.';
+
+  @override
+  String get phrase_praise_1 => 'Hats off!';
+
+  @override
+  String get phrase_praise_2 => 'You saw that one coming.';
+
+  @override
+  String get phrase_praise_3 => 'You\'re a tough opponent.';
+
+  @override
+  String get phrase_praise_4 => 'I\'m still learning from you.';
+
+  @override
+  String get phrase_fans_1 => 'Keep it up, come on!';
+
+  @override
+  String get phrase_fans_2 => 'The fans are singing!';
+
+  @override
+  String get phrase_fans_3 => 'The whole stand is clapping for you.';
+
+  @override
+  String get phrase_fans_4 => 'Olé, olé, what a win!';
 }
