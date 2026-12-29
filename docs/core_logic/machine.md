@@ -13,7 +13,7 @@ Heti játék barát nélkül is: a játékos ugyanarra az 5 meccsre tippel, mint
 | `machine_game_win_xp` | 10 | választott játék: naponta egy győzelem XP-je |
 | `machine_games_per_day` | 5 | választott játék: ennyit indíthat egy játékos 24 óra alatt |
 
-Bekapcsolás előtt az adatkezelési tájékoztatóba be kell kerülnie, hogy ezeket a tippeket is tároljuk. A `machine_games_enabled` bekapcsolása előtt az ÁSZF-be és a tájékoztatóba is bekerül a választott játék szövege.
+Bekapcsolás előtt az adatkezelési tájékoztatóba be kell kerülnie, hogy ezeket a tippeket is tároljuk. A választott játék szövege az ÁSZF-ben és a tájékoztatóban benne van; a `machine_games_enabled` bekapcsolása előtt az oldalakat is ki kell adni.
 
 ## A forduló
 - Kedden 10:00-tól indul, a hét péntek–vasárnapi meccseiből. A meccseket ugyanaz a szabály választja, mint a csapatmeccsnél: `week_fixtures()`.
