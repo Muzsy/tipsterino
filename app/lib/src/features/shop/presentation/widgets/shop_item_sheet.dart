@@ -6,11 +6,9 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/teams/presentation/state/teams_providers.dart';
 
 import '../../domain/shop.dart';
-import '../shop_labels.dart';
 import '../state/shop_providers.dart';
 import 'high_five_icon.dart';
-import 'styled_hero_box.dart';
-import 'team_crest.dart';
+import 'shop_preview.dart';
 
 /// Shows one item the way others will see it, to buy it or to put it on.
 class ShopItemSheet extends ConsumerStatefulWidget {
@@ -100,7 +98,7 @@ class _ShopItemSheetState extends ConsumerState<ShopItemSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 16,
         children: [
-          _Preview(item.product),
+          ShopPreview(item.product, isLarge: true),
           if (!item.isOwned) ...[
             FilledButton.icon(
               onPressed: _isSending || missing > 0 ? null : () => _buy(item),
@@ -136,46 +134,6 @@ class _ShopItemSheetState extends ConsumerState<ShopItemSheet> {
               ),
             ),
         ],
-      ),
-    );
-  }
-}
-
-class _Preview extends StatelessWidget {
-  const _Preview(this.product);
-
-  final ShopProduct product;
-
-  @override
-  Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
-    if (product.kind == ShopItemKind.phrases) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 8,
-        children: [
-          for (final phrase in ChallengePhrase.values)
-            if (phrase.pack == product) Text(loc.challengePhrase(phrase)),
-        ],
-      );
-    }
-    if (product.kind == ShopItemKind.teamCrest) {
-      return StyledHeroBox(child: Center(child: TeamCrest(product, size: 96)));
-    }
-    final isCard = product.kind == ShopItemKind.challengeCard;
-    return StyledHeroBox(
-      card: isCard ? product : null,
-      celebration: isCard ? null : product,
-      child: SizedBox(
-        height: 120,
-        child: Center(
-          child: Builder(
-            builder: (context) => Text(
-              isCard ? loc.challenges_one : loc.challenges_status_won,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-          ),
-        ),
       ),
     );
   }
