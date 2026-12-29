@@ -110,8 +110,8 @@ class _ShopItemSheetState extends ConsumerState<ShopItemSheet> {
                 loc.shop_missing(loc.shop_points(missing)),
                 textAlign: TextAlign.center,
               ),
-          ] else if (item.product.kind == ShopItemKind.phrases)
-            Text(loc.shop_phrases_owned, textAlign: TextAlign.center)
+          ] else if (item.product.kind == ShopItemKind.emoji)
+            Text(loc.shop_emoji_owned, textAlign: TextAlign.center)
           else if (!item.canUse)
             Text(loc.shop_crest_captain, textAlign: TextAlign.center)
           else if (item.isUsed)

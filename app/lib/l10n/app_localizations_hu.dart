@@ -1148,7 +1148,7 @@ class AppLocalizationsHu extends AppLocalizations {
         'won': 'Nyertél! +$xp XP',
         'lost': 'Az ellenfeled nyert.',
         'draw': 'Döntetlen lett.',
-        'phrase': 'Az ellenfeled üzent neked.',
+        'phrase': 'Az ellenfeled emojit küldött neked.',
         'other': 'Kihívás',
       },
     );
@@ -3985,22 +3985,127 @@ class AppLocalizationsHu extends AppLocalizations {
   String get shop_not_available => 'Ez most nem kapható.';
 
   @override
-  String get shop_phrases => 'Beszólások';
+  String get shop_emoji => 'Emojik';
 
   @override
-  String get shop_phrases_hint => 'Egy kihívás végén küldhetsz belőlük egyet az ellenfelednek.';
+  String get shop_emoji_hint => 'Kihívás végén és üzenetben is elküldheted őket.';
 
   @override
-  String get shop_phrases_owned => 'A kihívások végén választhatsz belőlük.';
+  String get shop_emoji_owned => 'A kihívások végén és az üzeneteknél választhatsz belőlük.';
 
   @override
-  String get shop_phrases_banter => 'Ugratás';
+  String get shop_emoji_joy => 'Jókedv';
 
   @override
-  String get shop_phrases_praise => 'Elismerés';
+  String get shop_emoji_mad => 'Bosszúság';
 
   @override
-  String get shop_phrases_fans => 'Lelátó';
+  String get shop_emoji_match => 'Meccsnap';
+
+  @override
+  String get emoji_choose => 'Küldj egy emojit az ellenfelednek!';
+
+  @override
+  String get emoji_send => 'Emoji küldése';
+
+  @override
+  String get emoji_more => 'Még több a boltban';
+
+  @override
+  String get shop_card_crowd => 'Szurkolótábor';
+
+  @override
+  String get shop_celebration_smash => 'Bombagól';
+
+  @override
+  String get shop_crest_lion => 'Oroszlán';
+
+  @override
+  String get shop_crest_wolf => 'Farkas';
+
+  @override
+  String get shop_crest_bear => 'Medve';
+
+  @override
+  String get shop_crest_eagle => 'Sas';
+
+  @override
+  String get shop_crest_shark => 'Cápa';
+
+  @override
+  String get shop_crest_fox => 'Róka';
+
+  @override
+  String get shop_crest_tiger => 'Tigris';
+
+  @override
+  String get shop_crest_boar => 'Vadkan';
+
+  @override
+  String get shop_crest_dragon => 'Sárkány';
+
+  @override
+  String get shop_crest_octopus => 'Polip';
+
+  @override
+  String get emoji_wink => 'Kacsintó labda';
+
+  @override
+  String get emoji_high_five => 'Pacsizó labda';
+
+  @override
+  String get emoji_laugh => 'Könnyesre nevető labda';
+
+  @override
+  String get emoji_cool => 'Napszemüveges labda';
+
+  @override
+  String get emoji_love => 'Szerelmes labda';
+
+  @override
+  String get emoji_king => 'Koronás labda';
+
+  @override
+  String get emoji_party => 'Bulizó labda';
+
+  @override
+  String get emoji_cheeky => 'Nyelvét nyújtó labda';
+
+  @override
+  String get emoji_cry => 'Síró labda';
+
+  @override
+  String get emoji_angry => 'Mérges labda';
+
+  @override
+  String get emoji_shock => 'Döbbent labda';
+
+  @override
+  String get emoji_dizzy => 'Szédülő labda';
+
+  @override
+  String get emoji_nervous => 'Izguló labda';
+
+  @override
+  String get emoji_sleepy => 'Alvó labda';
+
+  @override
+  String get emoji_red_card => 'Piros lap';
+
+  @override
+  String get emoji_yellow_card => 'Sárga lap';
+
+  @override
+  String get emoji_whistle => 'Sípoló játékvezető';
+
+  @override
+  String get emoji_gloves => 'Kapuskesztyűs labda';
+
+  @override
+  String get emoji_fan => 'Szurkoló labda';
+
+  @override
+  String get emoji_on_fire => 'Lángoló labda';
 
   @override
   String get shop_cards => 'Kihíváskártyák';
@@ -4028,54 +4133,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get shop_celebration_fireworks => 'Tűzijáték';
-
-  @override
-  String get shop_celebration_scarves => 'Sálak a magasban';
-
-  @override
-  String get phrase_choose => 'Üzenj valamit az ellenfelednek!';
-
-  @override
-  String get phrase_free_1 => 'Szép meccs volt!';
-
-  @override
-  String get phrase_free_2 => 'Jöhet a visszavágó?';
-
-  @override
-  String get phrase_banter_1 => 'Ezt a szerencsét csomagold be, elviszem!';
-
-  @override
-  String get phrase_banter_2 => 'A nagymamám is jobban tippel.';
-
-  @override
-  String get phrase_banter_3 => 'Legközelebb bekötött szemmel játszom, hogy izgalmasabb legyen.';
-
-  @override
-  String get phrase_banter_4 => 'Ezt a tippet még a VAR is megnézné.';
-
-  @override
-  String get phrase_praise_1 => 'Le a kalappal!';
-
-  @override
-  String get phrase_praise_2 => 'Ezt jól megláttad.';
-
-  @override
-  String get phrase_praise_3 => 'Kemény ellenfél vagy.';
-
-  @override
-  String get phrase_praise_4 => 'Tőled még tanulok.';
-
-  @override
-  String get phrase_fans_1 => 'Csak így tovább, hajrá!';
-
-  @override
-  String get phrase_fans_2 => 'Szól a tábor!';
-
-  @override
-  String get phrase_fans_3 => 'Neked tapsol a lelátó.';
-
-  @override
-  String get phrase_fans_4 => 'Ria, ria, győzelem!';
 
   @override
   String get shop_crests => 'Csapatcímerek';

@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../../domain/shop.dart';
 import '../shop_colors.dart';
 
-/// The background of a challenge card.
+/// The background of a challenge card, or the plain stage of a celebration.
 class ChallengeCardPainter extends CustomPainter {
   const ChallengeCardPainter(this.card);
 
@@ -122,7 +122,7 @@ class ChallengeCardPainter extends CustomPainter {
             ..strokeWidth = 4
             ..color = colors.figure.withValues(alpha: 0.55),
         );
-      case _:
+      case ShopProduct.cardFinal:
         // The rays of the final around the score, in a golden frame.
         _fill(canvas, area, colors.back);
         final center = Offset(width / 2, height * 0.35);
@@ -149,6 +149,74 @@ class ChallengeCardPainter extends CustomPainter {
         ]) {
           _star(canvas, corner, 8, Paint()..color = colors.figure);
         }
+      case ShopProduct.cardCrowd:
+        // Flares light up their smoke above the crowd and its flags.
+        _fill(canvas, area, colors.back);
+        const dark = Color(0xFF05060F);
+        final random = Random(4);
+        for (final (x, y) in [
+          (0.05, 0.64),
+          (0.35, 0.66),
+          (0.65, 0.66),
+          (0.95, 0.64),
+        ]) {
+          final hand = Offset(x * width, y * height);
+          for (var i = 0; i < 9; i++) {
+            final up = i / 9;
+            paintGlow(
+              canvas,
+              hand +
+                  Offset(
+                    (random.nextDouble() - 0.35) * 46 * up,
+                    -height * 0.75 * up,
+                  ),
+              height * (0.14 + 0.2 * up),
+              Color.lerp(
+                colors.detail,
+                colors.back.last,
+                up * 0.8,
+              )!.withValues(alpha: 0.34 * (1 - up * 0.6)),
+            );
+          }
+          canvas.drawLine(
+            hand,
+            Offset(hand.dx, height),
+            Paint()
+              ..strokeWidth = 2.5
+              ..color = dark,
+          );
+          paintGlow(canvas, hand, height * 0.12, colors.figure);
+          paintGlow(canvas, hand, height * 0.045, colors.onBack);
+        }
+        // Away from the score where that is close.
+        final flight = width < 240 ? -1 : 1;
+        for (final side in [1, -1]) {
+          final pole = Offset(width * (side == 1 ? 0.24 : 0.76), height * 0.3);
+          Offset edge(int i, double drop) =>
+              pole +
+              Offset(
+                side * flight * i * width * 0.008,
+                drop + sin(i * 0.7) * 3 + i * 0.4,
+              );
+          canvas
+            ..drawPath(
+              Path()..addPolygon([
+                for (var i = 0; i <= 12; i++) edge(i, 0),
+                for (var i = 12; i >= 0; i--) edge(i, 22),
+              ], true),
+              Paint()..color = side == 1 ? colors.detail : colors.figure,
+            )
+            ..drawLine(
+              pole - const Offset(0, 4),
+              Offset(pole.dx, height),
+              Paint()
+                ..strokeWidth = 2.2
+                ..color = dark,
+            );
+        }
+        paintCrowd(canvas, size);
+      case _:
+        _fill(canvas, area, colors.back);
     }
   }
 
@@ -182,104 +250,51 @@ class ChallengeCardPainter extends CustomPainter {
   bool shouldRepaint(ChallengeCardPainter old) => old.card != card;
 }
 
-/// A celebration at a moment between 0 and 1. In the end little is left of it in
-/// the middle, where the text is.
-class CelebrationPainter extends CustomPainter {
-  CelebrationPainter(this.celebration, this.progress)
-    : super(repaint: progress);
+/// Light that gets weaker away from [center].
+void paintGlow(Canvas canvas, Offset center, double radius, Color color) {
+  if (radius <= 0 || color.a <= 0) return;
+  canvas.drawCircle(
+    center,
+    radius,
+    Paint()
+      ..blendMode = BlendMode.plus
+      ..shader = RadialGradient(
+        colors: [color, color.withValues(alpha: 0)],
+      ).createShader(Rect.fromCircle(center: center, radius: radius)),
+  );
+}
 
-  final ShopProduct celebration;
-  final Animation<double> progress;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Size(:width, :height) = size;
-    final random = Random(3);
-    final t = progress.value;
-    switch (celebration) {
-      case ShopProduct.celebrationConfetti:
-        // Falls and stays on the ground.
-        for (var i = 0; i < 120; i++) {
-          final x = random.nextDouble() * width;
-          final delay = random.nextDouble() * 0.5;
-          final fall = ((t - delay) / 0.5).clamp(0.0, 1.0);
-          final ground = height - 3 - random.nextDouble() * 12;
-          final turn = random.nextDouble() * pi;
-          if (fall == 0) continue;
-          canvas
-            ..save()
-            ..translate(
-              x + sin(fall * 9 + turn) * 8 * (1 - fall),
-              ground * fall,
-            )
-            ..rotate(turn + fall * 6)
-            ..drawRect(
-              const Rect.fromLTWH(-4, -2, 8, 4),
-              Paint()..color = partyColors[i % partyColors.length],
-            )
-            ..restore();
-        }
-      case ShopProduct.celebrationFireworks:
-        // One after the other; the last sparks stay faintly in the sky.
-        for (var i = 0; i < 6; i++) {
-          final center = Offset(
-            width * (0.1 + 0.8 * ((i * 0.37) % 1)),
-            height * (0.15 + 0.4 * random.nextDouble()),
-          );
-          final life = ((t - i * 0.13) / 0.35).clamp(0.0, 1.0);
-          if (life == 0) continue;
-          final reach = 14 + 34 * Curves.easeOut.transform(life);
-          final color = partyColors[i % partyColors.length];
-          final paint = Paint()
-            ..strokeWidth = 3
-            ..strokeCap = StrokeCap.round
-            ..color = color.withValues(alpha: 1 - 0.75 * life * life);
-          for (var ray = 0; ray < 14; ray++) {
-            final direction = Offset.fromDirection(ray * pi / 7);
-            canvas
-              ..drawLine(
-                center + direction * reach * 0.55,
-                center + direction * reach,
-                paint,
-              )
-              ..drawCircle(center + direction * reach * 0.3, 1.5, paint);
-          }
-        }
-      case _:
-        // Scarves rise at the bottom, held high, and stay there.
-        final up = Curves.easeOut.transform((t / 0.3).clamp(0.0, 1.0));
-        const scarf = 56.0;
-        final count = max(1, (width / (scarf + 8)).floor());
-        final gap = (width - count * scarf) / (count + 1);
-        for (var i = 0; i < count; i++) {
-          final wave = t == 1 ? 0.0 : sin(t * 30 + i) * 3;
-          final top = height - up * 22 + wave;
-          final left = gap + i * (scarf + gap);
-          final main = partyColors[i % (partyColors.length - 1)];
-          for (var stripe = 0; stripe < 7; stripe++) {
-            canvas.drawRect(
-              Rect.fromLTWH(left + stripe * scarf / 7, top, scarf / 7, 14),
-              Paint()..color = stripe.isEven ? main : partyColors.last,
-            );
-          }
-          // The fringes at both ends.
-          for (var thread = 0; thread < 4; thread++) {
-            final y = top + 2 + thread * 3.4;
-            final paint = Paint()
-              ..strokeWidth = 1.6
-              ..color = main;
-            canvas
-              ..drawLine(Offset(left - 4, y), Offset(left, y), paint)
-              ..drawLine(
-                Offset(left + scarf, y),
-                Offset(left + scarf + 4, y),
-                paint,
-              );
-          }
-        }
+/// Heads and arms along the bottom. They wave as [seconds] pass.
+void paintCrowd(Canvas canvas, Size size, {double seconds = 0}) {
+  final Size(:width, :height) = size;
+  final random = Random(8);
+  final dark = Paint()..color = const Color(0xFF05060F);
+  final count = (width / 9).ceil();
+  for (var i = 0; i <= count; i++) {
+    final x = i * width / count;
+    final head = height - 5 - random.nextDouble() * 5;
+    canvas
+      ..drawCircle(Offset(x, head), 4.2, dark)
+      ..drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTRB(x - 6.5, head + 3, x + 6.5, height + 6),
+          const Radius.circular(5),
+        ),
+        dark,
+      );
+    if (random.nextDouble() > 0.45) continue;
+    // Arms in the air.
+    final arm = Paint()
+      ..color = dark.color
+      ..strokeWidth = 2.4
+      ..strokeCap = StrokeCap.round;
+    final wave = sin(seconds * 6 + i) * 1.5;
+    for (final side in [1, -1]) {
+      canvas.drawLine(
+        Offset(x + side * 5, head + 6),
+        Offset(x + side * 7 + wave, head - 8),
+        arm,
+      );
     }
   }
-
-  @override
-  bool shouldRepaint(CelebrationPainter old) => old.celebration != celebration;
 }

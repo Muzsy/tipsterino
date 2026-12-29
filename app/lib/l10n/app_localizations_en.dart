@@ -1167,7 +1167,7 @@ class AppLocalizationsEn extends AppLocalizations {
         'won': 'You won! +$xp XP',
         'lost': 'Your opponent won.',
         'draw': 'It ended in a draw.',
-        'phrase': 'Your opponent sent you a message.',
+        'phrase': 'Your opponent sent you an emoji.',
         'other': 'Challenge',
       },
     );
@@ -4082,22 +4082,127 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shop_not_available => 'This is not available now.';
 
   @override
-  String get shop_phrases => 'One-liners';
+  String get shop_emoji => 'Emoji';
 
   @override
-  String get shop_phrases_hint => 'Send one of them to your opponent at the end of a challenge.';
+  String get shop_emoji_hint => 'Send them at the end of a challenge and in messages.';
 
   @override
-  String get shop_phrases_owned => 'Choose from them at the end of your challenges.';
+  String get shop_emoji_owned => 'Choose from them at the end of a challenge and in your messages.';
 
   @override
-  String get shop_phrases_banter => 'Banter';
+  String get shop_emoji_joy => 'Good mood';
 
   @override
-  String get shop_phrases_praise => 'Respect';
+  String get shop_emoji_mad => 'Bad day';
 
   @override
-  String get shop_phrases_fans => 'From the stands';
+  String get shop_emoji_match => 'Match day';
+
+  @override
+  String get emoji_choose => 'Send your opponent an emoji!';
+
+  @override
+  String get emoji_send => 'Send an emoji';
+
+  @override
+  String get emoji_more => 'More in the shop';
+
+  @override
+  String get shop_card_crowd => 'Home end';
+
+  @override
+  String get shop_celebration_smash => 'Screamer';
+
+  @override
+  String get shop_crest_lion => 'Lion';
+
+  @override
+  String get shop_crest_wolf => 'Wolf';
+
+  @override
+  String get shop_crest_bear => 'Bear';
+
+  @override
+  String get shop_crest_eagle => 'Eagle';
+
+  @override
+  String get shop_crest_shark => 'Shark';
+
+  @override
+  String get shop_crest_fox => 'Fox';
+
+  @override
+  String get shop_crest_tiger => 'Tiger';
+
+  @override
+  String get shop_crest_boar => 'Boar';
+
+  @override
+  String get shop_crest_dragon => 'Dragon';
+
+  @override
+  String get shop_crest_octopus => 'Octopus';
+
+  @override
+  String get emoji_wink => 'Winking ball';
+
+  @override
+  String get emoji_high_five => 'Ball giving a high five';
+
+  @override
+  String get emoji_laugh => 'Ball crying with laughter';
+
+  @override
+  String get emoji_cool => 'Ball in sunglasses';
+
+  @override
+  String get emoji_love => 'Ball in love';
+
+  @override
+  String get emoji_king => 'Ball with a crown';
+
+  @override
+  String get emoji_party => 'Ball at a party';
+
+  @override
+  String get emoji_cheeky => 'Ball sticking its tongue out';
+
+  @override
+  String get emoji_cry => 'Crying ball';
+
+  @override
+  String get emoji_angry => 'Angry ball';
+
+  @override
+  String get emoji_shock => 'Shocked ball';
+
+  @override
+  String get emoji_dizzy => 'Dizzy ball';
+
+  @override
+  String get emoji_nervous => 'Nervous ball';
+
+  @override
+  String get emoji_sleepy => 'Sleeping ball';
+
+  @override
+  String get emoji_red_card => 'Red card';
+
+  @override
+  String get emoji_yellow_card => 'Yellow card';
+
+  @override
+  String get emoji_whistle => 'Referee blowing the whistle';
+
+  @override
+  String get emoji_gloves => 'Ball in goalkeeper gloves';
+
+  @override
+  String get emoji_fan => 'Ball in a fan scarf';
+
+  @override
+  String get emoji_on_fire => 'Ball on fire';
 
   @override
   String get shop_cards => 'Challenge cards';
@@ -4125,54 +4230,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shop_celebration_fireworks => 'Fireworks';
-
-  @override
-  String get shop_celebration_scarves => 'Scarves up';
-
-  @override
-  String get phrase_choose => 'Send your opponent a message!';
-
-  @override
-  String get phrase_free_1 => 'Good game!';
-
-  @override
-  String get phrase_free_2 => 'Up for a rematch?';
-
-  @override
-  String get phrase_banter_1 => 'Wrap up that luck, I\'m taking it home!';
-
-  @override
-  String get phrase_banter_2 => 'My grandma tips better than that.';
-
-  @override
-  String get phrase_banter_3 => 'Next time I\'ll play blindfolded to keep it exciting.';
-
-  @override
-  String get phrase_banter_4 => 'Even VAR would check that tip.';
-
-  @override
-  String get phrase_praise_1 => 'Hats off!';
-
-  @override
-  String get phrase_praise_2 => 'You saw that one coming.';
-
-  @override
-  String get phrase_praise_3 => 'You\'re a tough opponent.';
-
-  @override
-  String get phrase_praise_4 => 'I\'m still learning from you.';
-
-  @override
-  String get phrase_fans_1 => 'Keep it up, come on!';
-
-  @override
-  String get phrase_fans_2 => 'The fans are singing!';
-
-  @override
-  String get phrase_fans_3 => 'The whole stand is clapping for you.';
-
-  @override
-  String get phrase_fans_4 => 'Olé, olé, what a win!';
 
   @override
   String get shop_crests => 'Team crests';

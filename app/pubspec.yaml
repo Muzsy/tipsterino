@@ -128,6 +128,8 @@ flutter:
           weight: 700
   assets:
     - assets/brand/
+    - assets/crests/
+    - assets/emoji/
     - assets/reactions/
     - assets/trophies/
     - assets/looks/stickers/

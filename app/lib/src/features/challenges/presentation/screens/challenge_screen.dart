@@ -143,7 +143,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                         when challenge.status == ChallengeStatus.finished)
                       Padding(
                         padding: const EdgeInsets.only(top: 8),
-                        child: ChallengePhrases(
+                        child: ChallengeEmoji(
                           challengeId: challenge.id,
                           style: style,
                           opponentName: challenge.opponent.nickname,

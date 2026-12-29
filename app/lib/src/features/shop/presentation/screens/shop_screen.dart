@@ -83,7 +83,7 @@ class ShopScreen extends ConsumerWidget {
       const SizedBox(height: 8),
       _Tiles(
         columns: switch (kind) {
-          ShopItemKind.phrases => 1,
+          ShopItemKind.emoji => 1,
           ShopItemKind.teamCrest => 3,
           _ => 2,
         },
@@ -126,7 +126,7 @@ class _Tiles extends StatelessWidget {
 }
 
 /// An item with its picture. The picture says nothing to a screen reader that
-/// the name does not, except for the sentences.
+/// the name does not, except for the emoji.
 class _ItemTile extends StatelessWidget {
   const _ItemTile(this.item);
 
@@ -152,7 +152,7 @@ class _ItemTile extends StatelessWidget {
             spacing: 8,
             children: [
               ExcludeSemantics(
-                excluding: item.product.kind != ShopItemKind.phrases,
+                excluding: item.product.kind != ShopItemKind.emoji,
                 child: ShopPreview(item.product),
               ),
               _TileFooter(

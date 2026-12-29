@@ -18,7 +18,7 @@ abstract class ShopRepository {
   Future<int> fetchReward(RewardedGame game, String id);
 
   /// Whether it was sent. One can be sent to each challenge.
-  Future<bool> sendPhrase(String challengeId, ChallengePhrase phrase);
+  Future<bool> sendEmoji(String challengeId, ShopEmoji emoji);
 
   /// Null for a ticket that cannot be rescued.
   Future<TicketRescue?> fetchRescue(String ticketId);
@@ -78,11 +78,11 @@ class SupabaseShopRepository implements ShopRepository {
       0;
 
   @override
-  Future<bool> sendPhrase(String challengeId, ChallengePhrase phrase) async {
+  Future<bool> sendEmoji(String challengeId, ShopEmoji emoji) async {
     final answer = await _client
         .rpc<Map<String, dynamic>>(
           'send_challenge_phrase',
-          params: {'p_challenge_id': challengeId, 'p_phrase': phrase.code},
+          params: {'p_challenge_id': challengeId, 'p_phrase': emoji.code},
         )
         .timeout(_timeout);
     return answer['status'] == 'sent';

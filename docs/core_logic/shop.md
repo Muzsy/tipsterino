@@ -39,16 +39,16 @@ A `shop_ledger` minden mozgást egy végleges sorban tárol. Az egyenleg a legú
 ## Kínálat
 | Fajta | Mit csinál |
 | --- | --- |
-| `phrases` | 4 mondat; egy lezárt kihívás után egyet lehet küldeni az ellenfélnek. Kettő (`free_1`, `free_2`) mindenkié. A szöveg az appban van, szabad szöveg nem küldhető |
+| `emoji` | 6 saját rajzú emoji egy csomagban (`joy`, `mad`, `match`). Egy lezárt kihívás után egyet lehet küldeni az ellenfélnek, a baráti és a csapatchatben akárhányat. Kettő (`free_1`, `free_2`) mindenkié. A chatben az emoji a `:joy_1:` szöveg; amelyik csomag nincs meg, azt a szerver nem engedi elküldeni |
 | `challenge_card` | a kihívó kártyája a kihívás fejlécében |
 | `celebration` | a győztes gólöröme a lezárt kihívás fejlécében. Egyszer lejátszódik; kikapcsolt animációknál csak a vége látszik |
 | `team_crest` | a csapat címere a heti meccsen. Bármelyik tag megveheti, az egész csapaté lesz (`team_items`), és akkor is marad, ha a vevő kilép. A kapitány választja ki, melyik van kint; az első vétel és a kapitány vétele rögtön kikerül. Csapat nélkül nem látszik a boltban |
 
 Vétel után a kártya és a gólöröm rögtön használatba kerül. A kártyát és a gólörömöt mindkét fél látja, és a most viselt számít, nem a kihívás idején viselt.
 
-**Látványterv:** a boltban minden tétel képe a `ShopPreview`, ugyanazokkal a rajzokkal, amelyeket a játékosok a kihívásban vagy a csapatmeccsen látnak. A kártyák és a címerek színei minden kinézetben ugyanazok (`shop_colors.dart`), a rajzok a `shop_art.dart` fájlban vannak.
+**Látványterv:** a boltban minden tétel képe a `ShopPreview`, ugyanazokkal a rajzokkal, amelyeket a játékosok a kihívásban vagy a csapatmeccsen látnak. A kártyák és a címerek színei minden kinézetben ugyanazok (`shop_colors.dart`), a rajzok a `shop_art.dart`, a gólörömök a `celebration_painter.dart` fájlban vannak. A gólöröm a boltban kártya nélkül, a saját színein látszik. Az állatos címerek a Noto Emoji rajzai (`app/assets/crests`, Apache 2.0), az emojik saját rajzok.
 
-**Új tétel:** egy sor a `shop_items` táblába migrációval, és az appban a `ShopProduct` neve, felirata és rajza (`StyledHeroBox`, `TeamCrest`), illetve a `ChallengePhrase` mondatai. Amit az app nem ismer, kihagyja.
+**Új tétel:** egy sor a `shop_items` táblába migrációval, és az appban a `ShopProduct` neve, felirata és rajza (`StyledHeroBox`, `TeamCrest`), illetve a `ShopEmoji` rajzai (`app/assets/emoji/<kód>.svg`). Amit az app nem ismer, kihagyja.
 
 ## VAR: vesztes szelvény mentése
 Ha egy szelvény **egyetlen tippen** bukott el, a szelvény oldalán pacsiért VAR kérhető. A rossz tipp úgy számít, mint az érvénytelen: a tét szorozva a nyertes tippek oddsaival jár vissza, legalább a tét, legfeljebb `ticket_rescue_max_payout`.
@@ -64,8 +64,8 @@ Ha egy szelvény **egyetlen tippen** bukott el, a szelvény oldalán pacsiért V
 - `buy_shop_item(p_code, p_price)`: `bought`, vagy elutasítás `not_found`, `price_changed`, `not_enough` okkal. A `p_price` a látott ár. Ami már megvan, az ingyen „megvehető”, ezért a kérés ismételhető.
 - `use_shop_item(p_kind, p_code)`: használatba veszi, `null` kóddal leveszi.
 - `get_shop_reward(p_type, p_game_id)`: a játékért kapott pacsi. `challenge`, `machine` vagy `team_match`; az utóbbinál a forduló azonosítója kell.
-- `send_challenge_phrase(p_challenge_id, p_phrase)`: `sent`, vagy elutasítás `not_found`, `not_owned`, `already_sent` okkal.
-- `get_challenge()`: a `style` mezőben `card`, `celebration`, `my_phrase`, `their_phrase`; `null`, ha a hívónál nincs bolt.
+- `send_challenge_phrase(p_challenge_id, p_phrase)`: emojit küld (a név régi). `sent`, vagy elutasítás `not_found`, `not_owned`, `already_sent` okkal.
+- `get_challenge()`: a `style` mezőben `card`, `celebration`, `my_phrase`, `their_phrase` (a két emoji kódja); `null`, ha a hívónál nincs bolt.
 
 ## Az appban
 A bolt a Profilból és a játékok végén a „+2 pacsi” jelzésből nyílik (`/shop`), a kezdőlapon nincs.

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/shop/shop.dart';
 
 /// Text field and send button at the bottom of a chat.
 class MessageInputBar extends StatelessWidget {
@@ -10,12 +11,16 @@ class MessageInputBar extends StatelessWidget {
     required this.isEnabled,
     required this.isSending,
     required this.onSend,
+    required this.onEmoji,
   });
 
   final TextEditingController controller;
   final bool isEnabled;
   final bool isSending;
   final VoidCallback onSend;
+
+  /// Sends it at once. What is in the field stays there.
+  final ValueChanged<ShopEmoji> onEmoji;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +40,7 @@ class MessageInputBar extends StatelessWidget {
       ),
       child: Row(
         children: [
+          EmojiButton(onChosen: isEnabled ? onEmoji : null),
           Expanded(
             child: TextField(
               controller: controller,

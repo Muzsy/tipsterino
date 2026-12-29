@@ -2036,7 +2036,7 @@ abstract class AppLocalizations {
   /// No description provided for @event_challenge_body.
   ///
   /// In en, this message translates to:
-  /// **'{code, select, invited{A friend challenged you.} accepted{Your challenge was accepted.} declined{Your challenge was declined.} expired{Your challenge was not answered in time.} won{You won! +{xp} XP} lost{Your opponent won.} draw{It ended in a draw.} phrase{Your opponent sent you a message.} other{Challenge}}'**
+  /// **'{code, select, invited{A friend challenged you.} accepted{Your challenge was accepted.} declined{Your challenge was declined.} expired{Your challenge was not answered in time.} won{You won! +{xp} XP} lost{Your opponent won.} draw{It ended in a draw.} phrase{Your opponent sent you an emoji.} other{Challenge}}'**
   String event_challenge_body(String code, String xp);
 
   /// No description provided for @event_task_completed_title.
@@ -6713,41 +6713,251 @@ abstract class AppLocalizations {
   /// **'This is not available now.'**
   String get shop_not_available;
 
-  /// No description provided for @shop_phrases.
+  /// No description provided for @shop_emoji.
   ///
   /// In en, this message translates to:
-  /// **'One-liners'**
-  String get shop_phrases;
+  /// **'Emoji'**
+  String get shop_emoji;
 
-  /// No description provided for @shop_phrases_hint.
+  /// No description provided for @shop_emoji_hint.
   ///
   /// In en, this message translates to:
-  /// **'Send one of them to your opponent at the end of a challenge.'**
-  String get shop_phrases_hint;
+  /// **'Send them at the end of a challenge and in messages.'**
+  String get shop_emoji_hint;
 
-  /// No description provided for @shop_phrases_owned.
+  /// No description provided for @shop_emoji_owned.
   ///
   /// In en, this message translates to:
-  /// **'Choose from them at the end of your challenges.'**
-  String get shop_phrases_owned;
+  /// **'Choose from them at the end of a challenge and in your messages.'**
+  String get shop_emoji_owned;
 
-  /// No description provided for @shop_phrases_banter.
+  /// No description provided for @shop_emoji_joy.
   ///
   /// In en, this message translates to:
-  /// **'Banter'**
-  String get shop_phrases_banter;
+  /// **'Good mood'**
+  String get shop_emoji_joy;
 
-  /// No description provided for @shop_phrases_praise.
+  /// No description provided for @shop_emoji_mad.
   ///
   /// In en, this message translates to:
-  /// **'Respect'**
-  String get shop_phrases_praise;
+  /// **'Bad day'**
+  String get shop_emoji_mad;
 
-  /// No description provided for @shop_phrases_fans.
+  /// No description provided for @shop_emoji_match.
   ///
   /// In en, this message translates to:
-  /// **'From the stands'**
-  String get shop_phrases_fans;
+  /// **'Match day'**
+  String get shop_emoji_match;
+
+  /// No description provided for @emoji_choose.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your opponent an emoji!'**
+  String get emoji_choose;
+
+  /// No description provided for @emoji_send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send an emoji'**
+  String get emoji_send;
+
+  /// No description provided for @emoji_more.
+  ///
+  /// In en, this message translates to:
+  /// **'More in the shop'**
+  String get emoji_more;
+
+  /// No description provided for @shop_card_crowd.
+  ///
+  /// In en, this message translates to:
+  /// **'Home end'**
+  String get shop_card_crowd;
+
+  /// No description provided for @shop_celebration_smash.
+  ///
+  /// In en, this message translates to:
+  /// **'Screamer'**
+  String get shop_celebration_smash;
+
+  /// No description provided for @shop_crest_lion.
+  ///
+  /// In en, this message translates to:
+  /// **'Lion'**
+  String get shop_crest_lion;
+
+  /// No description provided for @shop_crest_wolf.
+  ///
+  /// In en, this message translates to:
+  /// **'Wolf'**
+  String get shop_crest_wolf;
+
+  /// No description provided for @shop_crest_bear.
+  ///
+  /// In en, this message translates to:
+  /// **'Bear'**
+  String get shop_crest_bear;
+
+  /// No description provided for @shop_crest_eagle.
+  ///
+  /// In en, this message translates to:
+  /// **'Eagle'**
+  String get shop_crest_eagle;
+
+  /// No description provided for @shop_crest_shark.
+  ///
+  /// In en, this message translates to:
+  /// **'Shark'**
+  String get shop_crest_shark;
+
+  /// No description provided for @shop_crest_fox.
+  ///
+  /// In en, this message translates to:
+  /// **'Fox'**
+  String get shop_crest_fox;
+
+  /// No description provided for @shop_crest_tiger.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiger'**
+  String get shop_crest_tiger;
+
+  /// No description provided for @shop_crest_boar.
+  ///
+  /// In en, this message translates to:
+  /// **'Boar'**
+  String get shop_crest_boar;
+
+  /// No description provided for @shop_crest_dragon.
+  ///
+  /// In en, this message translates to:
+  /// **'Dragon'**
+  String get shop_crest_dragon;
+
+  /// No description provided for @shop_crest_octopus.
+  ///
+  /// In en, this message translates to:
+  /// **'Octopus'**
+  String get shop_crest_octopus;
+
+  /// No description provided for @emoji_wink.
+  ///
+  /// In en, this message translates to:
+  /// **'Winking ball'**
+  String get emoji_wink;
+
+  /// No description provided for @emoji_high_five.
+  ///
+  /// In en, this message translates to:
+  /// **'Ball giving a high five'**
+  String get emoji_high_five;
+
+  /// No description provided for @emoji_laugh.
+  ///
+  /// In en, this message translates to:
+  /// **'Ball crying with laughter'**
+  String get emoji_laugh;
+
+  /// No description provided for @emoji_cool.
+  ///
+  /// In en, this message translates to:
+  /// **'Ball in sunglasses'**
+  String get emoji_cool;
+
+  /// No description provided for @emoji_love.
+  ///
+  /// In en, this message translates to:
+  /// **'Ball in love'**
+  String get emoji_love;
+
+  /// No description provided for @emoji_king.
+  ///
+  /// In en, this message translates to:
+  /// **'Ball with a crown'**
+  String get emoji_king;
+
+  /// No description provided for @emoji_party.
+  ///
+  /// In en, this message translates to:
+  /// **'Ball at a party'**
+  String get emoji_party;
+
+  /// No description provided for @emoji_cheeky.
+  ///
+  /// In en, this message translates to:
+  /// **'Ball sticking its tongue out'**
+  String get emoji_cheeky;
+
+  /// No description provided for @emoji_cry.
+  ///
+  /// In en, this message translates to:
+  /// **'Crying ball'**
+  String get emoji_cry;
+
+  /// No description provided for @emoji_angry.
+  ///
+  /// In en, this message translates to:
+  /// **'Angry ball'**
+  String get emoji_angry;
+
+  /// No description provided for @emoji_shock.
+  ///
+  /// In en, this message translates to:
+  /// **'Shocked ball'**
+  String get emoji_shock;
+
+  /// No description provided for @emoji_dizzy.
+  ///
+  /// In en, this message translates to:
+  /// **'Dizzy ball'**
+  String get emoji_dizzy;
+
+  /// No description provided for @emoji_nervous.
+  ///
+  /// In en, this message translates to:
+  /// **'Nervous ball'**
+  String get emoji_nervous;
+
+  /// No description provided for @emoji_sleepy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleeping ball'**
+  String get emoji_sleepy;
+
+  /// No description provided for @emoji_red_card.
+  ///
+  /// In en, this message translates to:
+  /// **'Red card'**
+  String get emoji_red_card;
+
+  /// No description provided for @emoji_yellow_card.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow card'**
+  String get emoji_yellow_card;
+
+  /// No description provided for @emoji_whistle.
+  ///
+  /// In en, this message translates to:
+  /// **'Referee blowing the whistle'**
+  String get emoji_whistle;
+
+  /// No description provided for @emoji_gloves.
+  ///
+  /// In en, this message translates to:
+  /// **'Ball in goalkeeper gloves'**
+  String get emoji_gloves;
+
+  /// No description provided for @emoji_fan.
+  ///
+  /// In en, this message translates to:
+  /// **'Ball in a fan scarf'**
+  String get emoji_fan;
+
+  /// No description provided for @emoji_on_fire.
+  ///
+  /// In en, this message translates to:
+  /// **'Ball on fire'**
+  String get emoji_on_fire;
 
   /// No description provided for @shop_cards.
   ///
@@ -6802,102 +7012,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fireworks'**
   String get shop_celebration_fireworks;
-
-  /// No description provided for @shop_celebration_scarves.
-  ///
-  /// In en, this message translates to:
-  /// **'Scarves up'**
-  String get shop_celebration_scarves;
-
-  /// No description provided for @phrase_choose.
-  ///
-  /// In en, this message translates to:
-  /// **'Send your opponent a message!'**
-  String get phrase_choose;
-
-  /// No description provided for @phrase_free_1.
-  ///
-  /// In en, this message translates to:
-  /// **'Good game!'**
-  String get phrase_free_1;
-
-  /// No description provided for @phrase_free_2.
-  ///
-  /// In en, this message translates to:
-  /// **'Up for a rematch?'**
-  String get phrase_free_2;
-
-  /// No description provided for @phrase_banter_1.
-  ///
-  /// In en, this message translates to:
-  /// **'Wrap up that luck, I\'m taking it home!'**
-  String get phrase_banter_1;
-
-  /// No description provided for @phrase_banter_2.
-  ///
-  /// In en, this message translates to:
-  /// **'My grandma tips better than that.'**
-  String get phrase_banter_2;
-
-  /// No description provided for @phrase_banter_3.
-  ///
-  /// In en, this message translates to:
-  /// **'Next time I\'ll play blindfolded to keep it exciting.'**
-  String get phrase_banter_3;
-
-  /// No description provided for @phrase_banter_4.
-  ///
-  /// In en, this message translates to:
-  /// **'Even VAR would check that tip.'**
-  String get phrase_banter_4;
-
-  /// No description provided for @phrase_praise_1.
-  ///
-  /// In en, this message translates to:
-  /// **'Hats off!'**
-  String get phrase_praise_1;
-
-  /// No description provided for @phrase_praise_2.
-  ///
-  /// In en, this message translates to:
-  /// **'You saw that one coming.'**
-  String get phrase_praise_2;
-
-  /// No description provided for @phrase_praise_3.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'re a tough opponent.'**
-  String get phrase_praise_3;
-
-  /// No description provided for @phrase_praise_4.
-  ///
-  /// In en, this message translates to:
-  /// **'I\'m still learning from you.'**
-  String get phrase_praise_4;
-
-  /// No description provided for @phrase_fans_1.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep it up, come on!'**
-  String get phrase_fans_1;
-
-  /// No description provided for @phrase_fans_2.
-  ///
-  /// In en, this message translates to:
-  /// **'The fans are singing!'**
-  String get phrase_fans_2;
-
-  /// No description provided for @phrase_fans_3.
-  ///
-  /// In en, this message translates to:
-  /// **'The whole stand is clapping for you.'**
-  String get phrase_fans_3;
-
-  /// No description provided for @phrase_fans_4.
-  ///
-  /// In en, this message translates to:
-  /// **'Olé, olé, what a win!'**
-  String get phrase_fans_4;
 
   /// No description provided for @shop_crests.
   ///

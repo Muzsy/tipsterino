@@ -214,7 +214,7 @@ BEGIN
     '{"card": "card_night", "my_phrase": null, "celebration": "celebration_confetti", "their_phrase": null}');
   PERFORM pg_temp.act('a', 'public.use_shop_item(''challenge_card'', null)');
   PERFORM pg_temp.expect('plain card', pg_temp.act('b', format('public.get_challenge(%L)', v_id)) #>> '{style,card}', NULL);
-  FOREACH v_state IN ARRAY ARRAY['''celebration'', ''card_night''', '''challenge_card'', ''card_derby''', '''phrases'', null'] LOOP
+  FOREACH v_state IN ARRAY ARRAY['''celebration'', ''card_night''', '''challenge_card'', ''card_derby''', '''emoji'', null'] LOOP
     BEGIN
       PERFORM pg_temp.act('a', 'public.use_shop_item(' || v_state || ')');
       RAISE EXCEPTION 'can use %', v_state USING errcode = 'ZZ001';
@@ -222,23 +222,38 @@ BEGIN
     END;
   END LOOP;
 
-  -- One sentence each, of the own ones.
-  PERFORM pg_temp.expect('not owned', pg_temp.act('b', format('public.send_challenge_phrase(%L, ''banter_1'')', v_id)) ->> 'reason', 'not_owned');
+  -- One emoji each, of the own ones.
+  PERFORM pg_temp.expect('not owned', pg_temp.act('b', format('public.send_challenge_phrase(%L, ''joy_1'')', v_id)) ->> 'reason', 'not_owned');
   PERFORM pg_temp.expect('not a player', pg_temp.act('c', format('public.send_challenge_phrase(%L, ''free_1'')', v_id)) ->> 'reason', 'not_found');
   PERFORM pg_temp.expect('free one', pg_temp.act('b', format('public.send_challenge_phrase(%L, ''free_1'')', v_id)) ->> 'status', 'sent');
   PERFORM pg_temp.expect('second one', pg_temp.act('b', format('public.send_challenge_phrase(%L, ''free_2'')', v_id)) ->> 'reason', 'already_sent');
   PERFORM pg_temp.expect('arrives', pg_temp.act('a', format('public.get_challenge(%L)', v_id)) #>> '{style,their_phrase}', 'free_1');
   PERFORM pg_temp.expect('told once', (SELECT count(*)::text FROM public.user_events
     WHERE user_id = pg_temp.uid('a') AND type = 'challenge' AND code = 'phrase'), '1');
-  PERFORM public.admin_adjust_shop_points(pg_temp.uid('b'), 5, 'pack');
-  PERFORM pg_temp.act('b', 'public.buy_shop_item(''phrases_banter'', 5)');
+  PERFORM public.admin_adjust_shop_points(pg_temp.uid('b'), 10, 'pack');
+  PERFORM pg_temp.act('b', 'public.buy_shop_item(''emoji_joy'', 10)');
   v_id := pg_temp.challenge('a', 'b', 1);
-  PERFORM pg_temp.expect('from a pack', pg_temp.act('b', format('public.send_challenge_phrase(%L, ''banter_4'')', v_id)) ->> 'status', 'sent');
+  PERFORM pg_temp.expect('from a pack', pg_temp.act('b', format('public.send_challenge_phrase(%L, ''joy_6'')', v_id)) ->> 'status', 'sent');
   BEGIN
     PERFORM pg_temp.act('a', format('public.send_challenge_phrase(%L, ''Anything I want'')', v_id));
     RAISE EXCEPTION 'free text is accepted' USING errcode = 'ZZ001';
   EXCEPTION WHEN invalid_parameter_value THEN RESET ROLE;
   END;
+
+  -- In a chat too, only the own ones. Other text between colons is only a text.
+  INSERT INTO public.messages (sender_id, receiver_id, content) VALUES
+    (pg_temp.uid('b'), pg_temp.uid('a'), ':joy_1:'),
+    (pg_temp.uid('a'), pg_temp.uid('b'), ':free_1:'),
+    (pg_temp.uid('a'), pg_temp.uid('b'), ':ok_1:'),
+    (pg_temp.uid('a'), pg_temp.uid('b'), 'see :joy_1:');
+  BEGIN
+    INSERT INTO public.messages (sender_id, receiver_id, content) VALUES (pg_temp.uid('a'), pg_temp.uid('b'), ':joy_1:');
+    RAISE EXCEPTION 'an emoji of others is sent' USING errcode = 'ZZ001';
+  EXCEPTION WHEN invalid_parameter_value THEN NULL;
+  END;
+  IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'team_messages_check_emoji' AND tgrelid = 'public.team_messages'::regclass) THEN
+    RAISE EXCEPTION 'the team chat is not checked';
+  END IF;
 END;
 $$;
 
