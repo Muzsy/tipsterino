@@ -7,6 +7,7 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 import 'router/app_router.dart';
 import '../core/settings/display_settings.dart';
 import '../features/bets/bets.dart';
+import '../features/guide/guide.dart';
 import '../features/notifications/notifications.dart';
 import '../features/settings/presentation/state/account_display_provider.dart';
 import '../shared/theme/app_theme.dart';
@@ -32,7 +33,10 @@ class TipsterinoApp extends ConsumerWidget {
       darkTheme: AppTheme.of(display.look, Brightness.dark),
       themeMode: display.themeMode,
       routerConfig: router,
-      builder: (_, child) => NoticeHost(router: router, child: child!),
+      builder: (_, child) => GuideHost(
+        router: router,
+        child: NoticeHost(router: router, child: child!),
+      ),
       // With a mouse, the rows of filters could not be dragged sideways, nor a
       // list pulled down to refresh it.
       scrollBehavior: const MaterialScrollBehavior().copyWith(

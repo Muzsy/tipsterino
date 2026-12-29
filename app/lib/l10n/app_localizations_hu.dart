@@ -4306,4 +4306,94 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get wallet_type_rescue => 'VAR, visszakapott TippCoin';
+
+  @override
+  String get guide_title => 'Útmutató';
+
+  @override
+  String get guide_hint => 'Végigvezet az appon pár rövid lépésben';
+
+  @override
+  String guide_welcome_name(String name) {
+    return 'Szia, $name!';
+  }
+
+  @override
+  String get guide_welcome => 'Szia!';
+
+  @override
+  String get guide_welcome_text =>
+      'A Tipsterinóban meccsekre tippelsz a barátaid és a gép ellen, valódi pénz nélkül. Körbenézünk? Fél perc az egész.';
+
+  @override
+  String get guide_begin => 'Kezdjük!';
+
+  @override
+  String get guide_skip => 'Kihagyom';
+
+  @override
+  String get guide_next => 'Tovább';
+
+  @override
+  String get guide_play => 'Itt játszol másokkal';
+
+  @override
+  String get guide_play_text =>
+      'Hívd ki egy barátodat, vagy játssz a gép ellen! TippCoint egyikhez sem kell feltenni.';
+
+  @override
+  String get guide_friends => 'Hozd a barátaidat is!';
+
+  @override
+  String get guide_friends_text =>
+      'Itt rájuk kereshetsz név szerint, vagy küldhetsz nekik meghívólinket.';
+
+  @override
+  String get guide_team => 'Csapatban könnyebb';
+
+  @override
+  String get guide_team_together =>
+      'Ha neked rosszul megy, a többiek még megfordíthatják a heti csapatmeccset.';
+
+  @override
+  String get guide_team_week_off =>
+      'Ha egy hét kimarad neked, a többiek akkor is játszanak a csapatért.';
+
+  @override
+  String get guide_team_chat => 'A tippeket megbeszélhetitek a csapatchatben.';
+
+  @override
+  String get guide_team_xp => 'Ha nyertek, minden tippelő XP-t kap.';
+
+  @override
+  String get guide_ticket => 'Szelvényt is összerakhatsz';
+
+  @override
+  String get guide_ticket_text =>
+      'Koppints egy oddsra, és már a szelvényeden van. Ehhez TippCoin kell, és naponta felvehetsz egy kis utánpótlást.';
+
+  @override
+  String get guide_start => 'Kezdődhet a játék!';
+
+  @override
+  String get guide_start_machine => 'A gép ellen máris játszhatsz.';
+
+  @override
+  String get guide_start_steps =>
+      'Az „Első lépések” mutatja, mit érdemes még kipróbálni.';
+
+  @override
+  String get guide_start_again =>
+      'Ezt az útmutatót a Beállításokból bármikor újraindíthatod.';
+
+  @override
+  String get guide_play_machine => 'Játszom a gép ellen';
+
+  @override
+  String get guide_look_around => 'Körülnézek';
+
+  @override
+  String guide_progress(int step, int count) {
+    return '$step. lépés, összesen $count';
+  }
 }

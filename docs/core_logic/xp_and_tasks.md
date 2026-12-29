@@ -65,9 +65,10 @@ Kapcsoló: `free_tips_in_tasks`, alapból 0, 2 = csak a tesztelőknek.
 - Ha valaki ugyanarra a meccsre többféle kimenetelt tippelt, az nem találat: különben minden kimenetel megjátszása biztos XP lenne. Bekapcsolt `free_tips_in_tasks` mellett ez a különböző játékokban adott tippekre is igaz.
 
 ## Első lépések: `first_steps`
-Egyszeri feladatok az új játékosnak a főoldalon és a Feladatok oldalon: első szelvény, napi kérdés, barát, kihívás, értesítés. Mindegyik egyszer ad XP-t.
+Egyszeri feladatok az új játékosnak a főoldalon és a Feladatok oldalon, ebben a sorrendben: játék a gép ellen, barát, kihívás, csapat, napi kérdés, első szelvény, értesítés. Mindegyik egyszer ad XP-t.
 - Kapcsoló: `first_steps_enabled` (0 = ki, alapérték; 1 = be; 2 = csak a tesztelőknek). A regisztráció után `first_steps_days` (30) napig látszanak.
-- A napi kérdés és az értesítés lépése csak akkor jelenik meg, ha a saját kapcsolójuk is be van kapcsolva.
+- A gép, a csapat, a napi kérdés és az értesítés lépése csak akkor jelenik meg, ha a saját kapcsolójuk is be van kapcsolva.
+- Az új játékosnak induló útmutató ide vezet: `docs/core_logic/guide.md`.
 - A `get_tasks()` írja jóvá és adja vissza (`first_steps`), ezért külön ütemezett feladat nincs. Teljesítéskor `task_completed` esemény készül, `first_…` kóddal.
 - A játékos elrejtheti (`hide_first_steps()`); a teljesített lépésért ezután is jár az XP. Ha mind kész, magától eltűnik.
 - Az értesítéshez a böngésző engedélyt kér, de csak a Beállítások kapcsolójánál; a lépés oda visz.

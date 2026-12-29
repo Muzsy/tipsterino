@@ -6,6 +6,7 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/friends_button.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
+import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
@@ -181,6 +182,13 @@ class _MatchListState extends ConsumerState<_MatchList> {
       byDay.putIfAbsent(match.localDay, () => []).add(match);
     }
 
+    var hasSpot = false;
+    Widget spot(Widget row) {
+      if (hasSpot) return row;
+      hasSpot = true;
+      return GuideTarget(spot: GuideSpot.match, child: row);
+    }
+
     List<Widget> league(List<Match> matches, {required bool startsOpen}) {
       final first = matches.first;
       final key = (first.localDay, first.leagueId);
@@ -197,7 +205,7 @@ class _MatchListState extends ConsumerState<_MatchList> {
         ),
         if (isOpen)
           for (final row in MatchRow.split(matches, columns))
-            MatchRow(matches: row, columns: columns, now: now),
+            spot(MatchRow(matches: row, columns: columns, now: now)),
       ];
     }
 
