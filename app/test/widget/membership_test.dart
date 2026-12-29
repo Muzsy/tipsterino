@@ -191,6 +191,30 @@ void main() {
     expect(find.text(loc.membership_headline), findsOneWidget);
   });
 
+  testWidgets('withdrawing right after the payment leads back to joining', (
+    tester,
+  ) async {
+    membership.state = MembershipState(
+      membership: Membership(
+        interval: BillingInterval.month,
+        renewsAt: DateTime(2027, 2, 15),
+        withdrawUntil: DateTime(2027, 1, 30),
+      ),
+    );
+    await open(tester, '/membership?paid=1');
+    await tester.tap(find.text(loc.membership_withdraw));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(loc.membership_withdraw_confirm));
+    await tester.pumpAndSettle();
+
+    expect(membership.withdrawals, 1);
+    expect(find.text(loc.membership_processing), findsNothing);
+    expect(find.text(loc.membership_headline), findsOneWidget);
+    // Reloading the page must not bring it back either.
+    final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
+    expect(router.routeInformationProvider.value.uri, Uri.parse('/membership'));
+  });
+
   testWidgets('without the right to withdraw it is not offered', (
     tester,
   ) async {
