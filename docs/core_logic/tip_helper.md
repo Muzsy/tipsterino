@@ -8,6 +8,8 @@ Rövid tények egy meccsről, tippelés közben. Segít dönteni, de tippet nem 
 | `tip_helper_enabled` | 0 | 0 = ki, 1 = be, 2 = csak a tesztelőknek |
 | `tip_helper_min_tips` | 5 | ennyi eldőlt tipp után szól a játékos saját múltjáról |
 
+A szövege az adatkezelési tájékoztatóban benne van. Bekapcsolás előtt azt az oldalt is ki kell adni.
+
 A tabella és a hiányzók a `match_data_enabled` adataiból jönnek (`docs/core_logic/match_data.md`). Nélküle csak a saját múlt látszik.
 
 A játékos a Beállításokban kapcsolja ki magának. Ez a készüléken marad, és alapból be van kapcsolva. A meccsek oldalain szándékosan nincs kapcsoló. A tények meccsenként egy sorrá csukhatók, ez az app bezárásáig marad így.
