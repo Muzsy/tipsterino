@@ -5,13 +5,10 @@
 // deno-lint-ignore no-import-prefix
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 
-import {
-  Billing,
-  type BillingStore,
-  Refusal,
-  subscriptionOf,
-} from "./billing.ts";
-import { isSignedByStripe, StripeClient } from "./stripe.ts";
+import { Billing, type BillingStore, Refusal } from "./billing.ts";
+import { Invoices, type InvoiceStore } from "./invoices.ts";
+import { isSignedByStripe, type Stripe, StripeClient } from "./stripe.ts";
+import { SzamlazzClient } from "./szamlazz.ts";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -63,10 +60,41 @@ const store: BillingStore = {
     rpc("finish_subscription_cancellation", {
       p_subscription_id: subscriptionId,
     }),
+  requestInvoice: (stripeInvoiceId, isLive, reason) =>
+    rpc("request_membership_invoice", {
+      p_stripe_invoice_id: stripeInvoiceId,
+      p_is_live: isLive,
+      p_reversal_reason: reason ?? null,
+    }),
 };
 
+const createInvoiceStore = (isLive: boolean): InvoiceStore => ({
+  claim: () => rpc("claim_membership_invoices", { p_is_live: isLive }),
+  save: (id, { number, reversalNumber, heldReason }) =>
+    rpc("save_membership_invoice", {
+      p_stripe_invoice_id: id,
+      p_invoice_number: number ?? null,
+      p_reversal_number: reversalNumber ?? null,
+      p_held_reason: heldReason ?? null,
+    }),
+});
+
+/**
+ * Null while the key is missing: the invoices wait in the database. A key of the
+ * real Szamlazz.hu account handles only real payments, any other only test ones.
+ */
+function createInvoices(stripe: Stripe): Invoices | null {
+  const key = env("SZAMLAZZ_AGENT_KEY");
+  if (!key) return null;
+  return new Invoices(
+    stripe,
+    new SzamlazzClient(key),
+    createInvoiceStore(env("SZAMLAZZ_LIVE") === "true"),
+  );
+}
+
 /** Null while the keys are missing, or are of the live account without a yes. */
-function createBilling(): Billing | null {
+function createBilling() {
   const key = env("STRIPE_SECRET_KEY");
   const siteUrl = env("SITE_URL").replace(/\/+$/, "");
   if (!key || !siteUrl) return null;
@@ -74,7 +102,11 @@ function createBilling(): Billing | null {
     console.error("A live Stripe key needs STRIPE_LIVE=true");
     return null;
   }
-  return new Billing(new StripeClient(key), store, siteUrl);
+  const stripe = new StripeClient(key);
+  return {
+    billing: new Billing(stripe, store, siteUrl),
+    invoices: createInvoices(stripe),
+  };
 }
 
 async function sameSecret(given: string, expected: string): Promise<boolean> {
@@ -97,8 +129,7 @@ async function handleNews(billing: Billing, request: Request, header: string) {
     return answer({ error: "bad_signature" }, 400);
   }
   const event = JSON.parse(payload);
-  const subscriptionId = subscriptionOf(event);
-  if (subscriptionId) await billing.sync(subscriptionId);
+  const subscriptionId = await billing.handleEvent(event);
   console.log("billing", event.type, subscriptionId ?? "ignored");
   return answer({ received: true });
 }
@@ -146,8 +177,9 @@ Deno.serve(async (request) => {
   if (request.method !== "POST") {
     return answer({ error: "method_not_allowed" }, 405);
   }
-  const billing = createBilling();
-  if (!billing) return answer({ error: "not_configured" }, 503);
+  const created = createBilling();
+  if (!created) return answer({ error: "not_configured" }, 503);
+  const { billing, invoices } = created;
   try {
     const signature = request.headers.get("stripe-signature");
     if (signature !== null) {
@@ -159,7 +191,10 @@ Deno.serve(async (request) => {
       if (!expected || !await sameSecret(secret, expected)) {
         return answer({ error: "unauthorized" }, 401);
       }
-      return answer(await billing.runCancellations());
+      return answer({
+        cancellations: await billing.runCancellations(),
+        invoices: await invoices?.run() ?? null,
+      });
     }
     return await handleUser(billing, request);
   } catch (error) {

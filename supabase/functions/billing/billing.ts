@@ -1,5 +1,6 @@
 // What the membership does with Stripe. See docs/core_logic/membership.md
 
+import type { ReversalReason } from "./invoices.ts";
 import {
   type Params,
   type Stripe,
@@ -48,6 +49,12 @@ export interface BillingStore {
     { subscription_id: string; is_refunded: boolean }[]
   >;
   finishCancellation(subscriptionId: string): Promise<void>;
+  /** With a reason, the invoice has to be cancelled. */
+  requestInvoice(
+    stripeInvoiceId: string,
+    isLive: boolean,
+    reason?: ReversalReason,
+  ): Promise<void>;
 }
 
 /** An answer the app has words for. */
@@ -97,6 +104,10 @@ export function subscriptionOf(event: StripeObject): string | null {
       return null;
   }
 }
+
+/** Abroad Stripe is the seller, and it sends the invoice too. */
+const needsInvoice = (subscription: StripeObject) =>
+  subscription.metadata?.market === "hu";
 
 export class Billing {
   constructor(
@@ -227,17 +238,32 @@ export class Billing {
   }
 
   /** Copies the present state, so the order of the news does not matter. */
-  async sync(subscriptionId: string): Promise<void> {
-    await this.#apply(
-      await this.stripe.get(`/subscriptions/${subscriptionId}`),
+  async sync(subscriptionId: string): Promise<StripeObject> {
+    const subscription = await this.stripe.get(
+      `/subscriptions/${subscriptionId}`,
     );
+    await this.#apply(subscription);
+    return subscription;
+  }
+
+  /** News from Stripe. The subscription it was about, null for other news. */
+  async handleEvent(event: StripeObject): Promise<string | null> {
+    const subscriptionId = subscriptionOf(event);
+    if (!subscriptionId) return null;
+    const subscription = await this.sync(subscriptionId);
+    const { id, amount_paid, livemode } = event.data.object;
+    if (
+      event.type === "invoice.paid" && amount_paid > 0 &&
+      needsInvoice(subscription)
+    ) await this.store.requestInvoice(id, livemode);
+    return subscriptionId;
   }
 
   /** The member changed their mind within 14 days: it ends, the money goes back. */
   async withdraw(userId: string): Promise<void> {
     const { withdrawable_id } = await this.store.getCustomer(userId);
     if (!withdrawable_id) throw new Refusal("too_late");
-    await this.#stop(withdrawable_id, true);
+    await this.#stop(withdrawable_id, "withdrawal");
   }
 
   /** Stops what belongs to deleted accounts or was bought twice. */
@@ -245,7 +271,10 @@ export class Billing {
     const result = { done: 0, failed: 0 };
     for (const one of await this.store.getCancellations()) {
       try {
-        await this.#stop(one.subscription_id, one.is_refunded);
+        await this.#stop(
+          one.subscription_id,
+          one.is_refunded ? "refund" : null,
+        );
         await this.store.finishCancellation(one.subscription_id);
         result.done++;
       } catch (error) {
@@ -262,14 +291,19 @@ export class Billing {
     if (membership) await this.store.apply(membership);
   }
 
-  async #stop(subscriptionId: string, isRefunded: boolean): Promise<void> {
+  /** With a reason, the last payment goes back too. */
+  async #stop(
+    subscriptionId: string,
+    refundReason: ReversalReason | null,
+  ): Promise<void> {
     let subscription = await this.stripe.get(
       `/subscriptions/${subscriptionId}`,
       { expand: ["latest_invoice.payments"] },
     );
     // The money first: after a failure in between, a repeated call finishes it.
-    if (isRefunded) {
-      const payments = subscription.latest_invoice?.payments?.data ?? [];
+    if (refundReason) {
+      const invoice = subscription.latest_invoice;
+      const payments = invoice?.payments?.data ?? [];
       for (const { status, payment } of payments) {
         if (status !== "paid" || !payment?.payment_intent) continue;
         try {
@@ -282,6 +316,13 @@ export class Billing {
           const isDone = error instanceof StripeError &&
             error.code === "charge_already_refunded";
           if (!isDone) throw error;
+        }
+        if (needsInvoice(subscription)) {
+          await this.store.requestInvoice(
+            invoice.id,
+            invoice.livemode,
+            refundReason,
+          );
         }
       }
     }

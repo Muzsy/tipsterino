@@ -37,6 +37,8 @@ function subscription(changes: StripeObject = {}): StripeObject {
       }],
     },
     latest_invoice: {
+      id: "in_1",
+      livemode: false,
       payments: {
         data: [{ status: "paid", payment: { payment_intent: "pi_1" } }],
       },
@@ -105,6 +107,7 @@ class FakeStore implements BillingStore {
   sessions: string[] = [];
   cancellations: { subscription_id: string; is_refunded: boolean }[] = [];
   finished: string[] = [];
+  invoices: unknown[][] = [];
 
   startPayment = () => Promise.resolve(this.start);
   saveSession = (_: string, id: string) => {
@@ -119,6 +122,10 @@ class FakeStore implements BillingStore {
   getCancellations = () => Promise.resolve(this.cancellations);
   finishCancellation = (id: string) => {
     this.finished.push(id);
+    return Promise.resolve();
+  };
+  requestInvoice = (...request: unknown[]) => {
+    this.invoices.push(request);
     return Promise.resolve();
   };
 }
@@ -252,6 +259,37 @@ Deno.test("a withdrawal gives the money back and ends it at once", async () => {
     ["DELETE /subscriptions/sub_1"],
   ]);
   assertEquals(store.applied.at(-1)!.status, "canceled");
+  assertEquals(store.invoices, [["in_1", false, "withdrawal"]]);
+});
+
+Deno.test("a payment in Hungary needs an invoice, no other news does", async () => {
+  const { stripe, store, billing } = create();
+  const news = (type: string, amount_paid = 69000) =>
+    billing.handleEvent({
+      type,
+      data: {
+        object: {
+          object: "invoice",
+          id: "in_1",
+          livemode: false,
+          amount_paid,
+          parent: { subscription_details: { subscription: "sub_1" } },
+        },
+      },
+    });
+  assertEquals(await news("invoice.payment_failed"), "sub_1");
+  await news("invoice.paid", 0);
+  assertEquals(store.invoices, []);
+  await news("invoice.paid");
+  assertEquals(store.invoices, [["in_1", false]]);
+  // Every news brings the state of the membership.
+  assertEquals(store.applied.length, 3);
+
+  stripe.objects["/subscriptions/sub_1"] = subscription({
+    metadata: { user_id: "user-1", market: "abroad" },
+  });
+  await news("invoice.paid");
+  assertEquals(store.invoices.length, 1);
 });
 
 Deno.test("does not end it while the money cannot be given back", async () => {
@@ -279,4 +317,10 @@ Deno.test("stops deleted accounts without a refund, a failure waits", async () =
   assertEquals(await billing.runCancellations(), { done: 1, failed: 1 });
   assertEquals(store.finished, ["sub_1"]);
   assertEquals(stripe.calls, [["DELETE /subscriptions/sub_1"]]);
+  assertEquals(store.invoices, []);
+
+  // Bought twice: the money goes back, so its invoice is cancelled.
+  store.cancellations = [{ subscription_id: "sub_1", is_refunded: true }];
+  await billing.runCancellations();
+  assertEquals(store.invoices, [["in_1", false, "refund"]]);
 });

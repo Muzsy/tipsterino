@@ -32,6 +32,27 @@ Magyar vevő: sima Stripe-fizetés. Külföldi vevő: Managed Payments, ahol a S
 
 A `subscription_cancellations` sorban áll, amit a Stripe-nál le kell állítani: törölt fiók előfizetése (visszatérítés nélkül), illetve amit kétszer vettek meg vagy a fiók törlése után fizettek ki (visszatérítéssel). Az adatbázis azonnal indítja a függvényt, és tízpercenként újrapróbálja.
 
+## Magyar számla
+A belföldi befizetésekről a Számlázz.hu (Számla Agent) állít ki e-számlát, és el is küldi. Külföldön a Stripe az eladó, ott ő számláz.
+
+1. Az `invoice.paid` hírre, illetve visszatérítéskor sor kerül a `membership_invoices` táblába (`request_membership_invoice()`), ami rögtön indítja a függvényt; ami nem sikerült, tízpercenként újra sorra kerül.
+2. A függvény lefoglalja a nyitottakat (`claim_membership_invoices()`), a vevőt és az összeget a Stripe-tól kérdezi le. A számla külső azonosítója a Stripe-számla azonosítója: készítés előtt mindig megnézi, nincs-e már meg, így elveszett válasz után sem lesz belőle kettő.
+3. Visszatérítéskor sztornó készül. Elállásnál a sztornóval küldött levél egyben az elállás visszaigazolása.
+
+A táblában nincs személyes adat, ezért fióktörléskor megmarad, ahogy a számlának is meg kell.
+
+**Emberre vár** (`held_reason`), ilyenkor a `settlement_alert_url` címre jelzés megy:
+
+| Ok | Teendő |
+| --- | --- |
+| `foreign_address` | magyar úton vett, de külföldi számlázási címmel; a könyvelő dönt az adóról, a számla kézzel készül |
+| `incomplete_buyer`, `not_huf` | hiányzó adat, a számla kézzel készül |
+| `reversal_unknown`, `reversal_refused_<kód>` | a Számlázz.hu-n kell megnézni, elkészült-e a sztornó; ha nem, kézzel kell |
+
+Kézi számlánál az `invoice_number`, illetve a `reversal_number` mezőbe a számát kell írni, és a `held_reason` értékét törölni.
+
+A Stripe felületén kézzel indított visszatérítésről a függvény nem tud, annak a sztornója is kézi munka. A tétel áfakulcsa `AAM`: ha az eladó már nem alanyi adómentes, a `szamlazz.ts` fájlt módosítani kell.
+
 ## Titkok
 `.env.functions` a szerveren, `supabase/functions/.env` helyben:
 
@@ -39,7 +60,10 @@ A `subscription_cancellations` sorban áll, amit a Stripe-nál le kell állítan
 | --- | --- |
 | `STRIPE_SECRET_KEY` | Stripe, API keys |
 | `STRIPE_WEBHOOK_SECRET` | Stripe, a webhook adatlapja |
+| `SZAMLAZZ_AGENT_KEY` | Számlázz.hu, Számla Agent; nélküle a számlák a táblában várnak |
 | `SITE_URL`, `BILLING_SECRET` | a kiadás írja be, ha hiányzik |
+
+**A tesztkörnyezetbe csak számlázz.hu-s tesztfiók kulcsa kerülhet**, mert valódi fiókkal a tesztvásárlásról is valódi számla készülne. Valódi befizetést a függvény csak `SZAMLAZZ_LIVE=true` mellett számláz, tesztbefizetést csak nélküle.
 
 Éles kulcsot a függvény csak `STRIPE_LIVE=true` mellett fogad el. Kulcs nélkül minden hívásra `not_configured` a válasz, az app többi része működik.
 
@@ -48,11 +72,10 @@ A kulcs jogai: Checkout Sessions, Customers, Customer portal, Subscriptions, **C
 Webhook: `https://<API-cím>/functions/v1/billing`, eseményei: `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`.
 
 ## Bekapcsolás előtt hiányzik
-- magyar számla a Számlázz.hu-n át, visszatérítésnél sztornó
-- az elállás visszaigazolása e-mailben
-- ha valaki a magyar utat választja, de külföldi számlázási címet ad meg, azt most semmi nem szűri ki
+- a számla és a sztornó próbája egy számlázz.hu-s tesztfiókkal: a kód még nem beszélt a Számlázz.hu-val
+- könyvelői döntés: a teljesítés napja (most a fizetésé), és a külföldi számlázási cím
 - ÁSZF és adatkezelési tájékoztató
 - próba külföldi vevőként (Managed Payments); a magyar utat 2026-12-29-én végigpróbáltuk a tesztkörnyezetben
 
 ## Ellenőrzés
-`supabase/sql_checks/membership_checks.sql`, `supabase/functions/billing/*_test.ts`, `app/test/widget/membership_test.dart`
+`supabase/sql_checks/membership_checks.sql`, `membership_invoice_checks.sql`, `supabase/functions/billing/*_test.ts`, `app/test/widget/membership_test.dart`
