@@ -1,6 +1,6 @@
 # Bolt és pacsi
 
-A **pacsi** a harmadik jutalom a TippCoin (tét) és az XP (szint) mellett: végigjátszott, tét nélküli közös játékért jár, és a boltban költhető el. A bolt dolgai mások előtt látszanak, de játékbeli előnyt nem adnak.
+A **pacsi** a harmadik jutalom a TippCoin (tét) és az XP (szint) mellett: végigjátszott, tét nélküli közös játékért jár, és a boltban költhető el. A bolt dolgai mások előtt látszanak, de játékbeli előnyt nem adnak. Az egyetlen kivétel a VAR, amely TippCoint ad vissza; a ranglistát az sem érinti.
 
 Nem változtatható szabályok: pacsi és bolti tétel **pénzért és TippCoinért nem kapható**, nem küldhető, nem váltható be, nem jár le, és nincs véletlenszerű tartalom. Ezekre épül a fizetési szolgáltató hozzájárulása is.
 
@@ -13,10 +13,18 @@ Nem változtatható szabályok: pacsi és bolti tétel **pénzért és TippCoin�
 | `shop_challenges_per_week` | 3 | hetente ennyi kihívásért jár |
 | `shop_same_friend_per_week` | 2 | ebből ennyi lehet ugyanazzal a baráttal |
 | `shop_machine_per_week` | 3 | hetente ennyi gép elleni játékért jár |
+| `ticket_rescue_enabled` | 0 | VAR: 0 = ki, 1 = be, 2 = csak a tesztelőknek. A `shop_enabled` is kell hozzá |
+| `ticket_rescue_price` | 30 | a VAR ára pacsiban |
+| `ticket_rescue_max_payout` | 300 | legfeljebb ennyi TippCoin jár vissza |
+| `ticket_rescues_per_month` | 1 | havonta ennyiszer kérhető |
+| `ticket_rescue_min_tips` | 3 | legalább ennyi tippes szelvényre |
+| `ticket_rescue_days` | 7 | a szelvény utolsó meccsének kezdése után ennyi napig kérhető |
 
 Az árak a `shop_items` táblában vannak, az `is_enabled` veszi ki a tételt a boltból. Akinek már megvan, annál marad. Minden változás az `app_settings_log` táblába kerül.
 
-**Bekapcsolás előtt** az ÁSZF-be és az adatkezelési tájékoztatóba be kell kerülnie, és az oldalakat ki kell adni.
+**A pontok neve** („pacsi”) még változhat. Az appban egyetlen szövegben van, az ARB-fájlok `shop_points` kulcsában; a többi szöveg ezt illeszti be, ezért új szövegbe se írd be a nevet. A jele a `HighFiveIcon`. A név még a `site/pages` jogi szövegeiben és az `app_settings` leírásaiban szerepel.
+
+**Bekapcsolás előtt** az ÁSZF és az adatkezelési tájékoztató új szövegét ki kell adni.
 
 ## Mikor jár pacsi
 - Lezárt kihívásért, a csapat heti meccséért (annak, aki tippelt) és a gép elleni játékért. Szelvényért, feladatért, belépésért, meghívásért nem.
@@ -34,12 +42,22 @@ A `shop_ledger` minden mozgást egy végleges sorban tárol. Az egyenleg a legú
 | `phrases` | 4 mondat; egy lezárt kihívás után egyet lehet küldeni az ellenfélnek. Kettő (`free_1`, `free_2`) mindenkié. A szöveg az appban van, szabad szöveg nem küldhető |
 | `challenge_card` | a kihívó kártyája a kihívás fejlécében |
 | `celebration` | a győztes gólöröme a lezárt kihívás fejlécében. Egyszer lejátszódik; kikapcsolt animációknál csak a vége látszik |
+| `team_crest` | a csapat címere a heti meccsen. Bármelyik tag megveheti, az egész csapaté lesz (`team_items`), és akkor is marad, ha a vevő kilép. A kapitány választja ki, melyik van kint; az első vétel és a kapitány vétele rögtön kikerül. Csapat nélkül nem látszik a boltban |
 
 Vétel után a kártya és a gólöröm rögtön használatba kerül. A kártyát és a gólörömöt mindkét fél látja, és a most viselt számít, nem a kihívás idején viselt.
 
-**Új tétel:** egy sor a `shop_items` táblába migrációval, és az appban a `ShopProduct` neve, felirata és rajza (`StyledHeroBox`), illetve a `ChallengePhrase` mondatai. Amit az app nem ismer, kihagyja.
+**Új tétel:** egy sor a `shop_items` táblába migrációval, és az appban a `ShopProduct` neve, felirata és rajza (`StyledHeroBox`, `TeamCrest`), illetve a `ChallengePhrase` mondatai. Amit az app nem ismer, kihagyja.
+
+## VAR: vesztes szelvény mentése
+Ha egy szelvény **egyetlen tippen** bukott el, a szelvény oldalán pacsiért VAR kérhető. A rossz tipp úgy számít, mint az érvénytelen: a tét szorozva a nyertes tippek oddsaival jár vissza, legalább a tét, legfeljebb `ticket_rescue_max_payout`.
+
+- A szelvény **vesztes marad**: a ranglista, a statisztika, a feladatok és az érmek nem változnak. Csak egy `rescue` típusú sor kerül a `coins_ledger` és a `shop_ledger` táblába, és egy sor a `ticket_rescues` táblába.
+- Amíg van eldöntetlen tipp, az állapot `waiting`, mert még nem tudni, hogy egy tippen múlik-e.
+- A havi határ magyar naptári hónapra szól.
 
 ## Függvények
+- `get_ticket_rescue(p_ticket_id)`: `status` (`waiting`, `available`, `month_used`, `used`), `payout`, `price`, `balance`, `ends_at`, `next_at`; `null`, ha a szelvény nem menthető.
+- `rescue_ticket(p_ticket_id, p_price)`: `rescued` és `payout`, vagy elutasítás `not_available`, `price_changed`, `not_enough` okkal. Ismételhető.
 - `get_shop()`: `balance`, `game_points`, `win_points`, `week`, `items`; kikapcsolva `null`.
 - `buy_shop_item(p_code, p_price)`: `bought`, vagy elutasítás `not_found`, `price_changed`, `not_enough` okkal. A `p_price` a látott ár. Ami már megvan, az ingyen „megvehető”, ezért a kérés ismételhető.
 - `use_shop_item(p_kind, p_code)`: használatba veszi, `null` kóddal leveszi.
@@ -48,7 +66,7 @@ Vétel után a kártya és a gólöröm rögtön használatba kerül. A kártyá
 - `get_challenge()`: a `style` mezőben `card`, `celebration`, `my_phrase`, `their_phrase`; `null`, ha a hívónál nincs bolt.
 
 ## Az appban
-A bolt a Profilból és a játékok végén a „+2 pacsi” feliratból nyílik (`/shop`), a kezdőlapon nincs.
+A bolt a Profilból és a játékok végén a „+2 pacsi” jelzésből nyílik (`/shop`), a kezdőlapon nincs.
 
 ## Ellenőrzés
-`supabase/sql_checks/shop_checks.sql`, `app/test/widget/shop_test.dart`
+`supabase/sql_checks/shop_checks.sql`, `supabase/sql_checks/ticket_rescue_checks.sql`, `supabase/sql_checks/team_crests_checks.sql`, `app/test/widget/shop_test.dart`

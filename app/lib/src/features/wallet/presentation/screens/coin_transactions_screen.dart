@@ -148,6 +148,7 @@ class _TransactionTile extends StatelessWidget {
       CoinTransactionType.stake => loc.wallet_type_stake,
       CoinTransactionType.payout => loc.wallet_type_payout,
       CoinTransactionType.refund => loc.wallet_type_refund,
+      CoinTransactionType.rescue => loc.wallet_type_rescue,
       CoinTransactionType.adjustment => loc.wallet_type_adjustment,
       CoinTransactionType.unknown => loc.wallet_type_unknown,
     };

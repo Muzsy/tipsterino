@@ -12,8 +12,13 @@ import 'package:tipsterino/src/core/settings/display_settings.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
+import 'package:tipsterino/src/features/daily_question/data/daily_question_repository.dart';
+import 'package:tipsterino/src/features/daily_question/domain/daily_question.dart';
+import 'package:tipsterino/src/features/daily_question/presentation/state/daily_question_providers.dart';
+import 'package:tipsterino/src/features/leaderboard/presentation/widgets/weekly_leaderboard_block.dart';
 import 'package:tipsterino/src/features/machine/domain/machine_round.dart';
 import 'package:tipsterino/src/features/machine/presentation/state/machine_providers.dart';
+import 'package:tipsterino/src/features/match_feed/presentation/widgets/match_feed_block.dart';
 import 'package:tipsterino/src/features/play/presentation/widgets/home_games.dart';
 import 'package:tipsterino/src/features/play/presentation/widgets/play_game_tile.dart';
 import 'package:tipsterino/src/features/tasks/domain/task_board.dart';
@@ -62,6 +67,35 @@ MachineRound _round({bool hasTipped = false, String? closedAt}) =>
       'record': {'won': 0, 'draw': 0, 'lost': 0},
       'matches': [testChallengeMatch(1)],
     });
+
+class _FakeQuestions implements DailyQuestionRepository {
+  String? mine;
+
+  @override
+  Future<DailyQuestionBoard?> fetch() async => DailyQuestionBoard.fromMap({
+    'xp': 10,
+    'streak': 0,
+    'question': {
+      'id': 1,
+      'kind': 'both_score',
+      'options': ['yes', 'no'],
+      'home_team': 'Hosts',
+      'away_team': 'Guests',
+      'closes_at': '2030-01-09T17:00:00+00:00',
+      'status': 'open',
+      'correct_answer': null,
+      'my_answer': mine,
+    },
+    'previous': null,
+    'friends': <Map<String, dynamic>>[],
+  });
+
+  @override
+  Future<DailyQuestionBoard?> answer(int questionId, QuestionAnswer answer) {
+    mine = answer.name;
+    return fetch();
+  }
+}
 
 void main() {
   final loc = AppLocalizationsEn();
@@ -123,6 +157,7 @@ void main() {
               'machine_enabled': 1,
               'machine_games_enabled': 1,
               'teams_enabled': 1,
+              'daily_question_enabled': 1,
             }),
           ),
           clockProvider.overrideWith((_) => Stream.value(now ?? _before)),
@@ -132,6 +167,7 @@ void main() {
           ),
           challengesRepositoryProvider.overrideWithValue(challenges),
           tasksRepositoryProvider.overrideWithValue(tasks),
+          dailyQuestionRepositoryProvider.overrideWithValue(_FakeQuestions()),
           machineRoundProvider.overrideWith((_) async => round),
           machineGamesProvider.overrideWith((_) async => const []),
         ],
@@ -180,6 +216,53 @@ void main() {
     expect(find.text(loc.play_machine_any_time), findsNothing);
   });
 
+  testWidgets('the home screen starts with what can be played', (tester) async {
+    teams.match = testTeamMatch();
+    round = _round();
+    challenges
+      ..open = [for (var i = 0; i < 4; i++) testChallenge('c$i')]
+      ..closed = [
+        testChallenge(
+          'won',
+          status: 'finished',
+          result: 'won',
+          closedAt: '2030-01-08T20:00:00Z',
+        ),
+      ];
+    await pump(tester);
+
+    void expectOrder(List<Finder> finders) {
+      final tops = [for (final f in finders) tester.getTopLeft(f).dy];
+      expect(tops, [...tops]..sort());
+      expect(tops.toSet(), hasLength(tops.length));
+    }
+
+    // One of the four challenges is only on the Play tab.
+    expect(find.widgetWithText(FilledButton, loc.play_tip), findsNWidgets(5));
+    expectOrder([
+      find.text(loc.play_waiting),
+      find.text(loc.question_title),
+      find.text(loc.tasks_title),
+      find.text(loc.home_today_matches),
+      find.text(loc.play_results),
+      find.byType(WeeklyLeaderboardBlock),
+    ]);
+
+    await tap(tester, find.text(loc.question_yes));
+    expect(find.text(loc.question_moved), findsOneWidget);
+    expectOrder([
+      find.text(loc.play_results),
+      find.text(loc.question_title),
+      find.byType(MatchFeedBlock),
+    ]);
+    expect(
+      tester.getTopLeft(find.byType(WeeklyLeaderboardBlock)).dy,
+      greaterThanOrEqualTo(
+        tester.getBottomLeft(find.byType(MatchFeedBlock)).dy,
+      ),
+    );
+  });
+
   testWidgets('a failed kind can be loaded again, and there is no offer', (
     tester,
   ) async {
@@ -187,7 +270,7 @@ void main() {
     await pump(tester);
     expect(find.text(loc.play_machine_any_time), findsNothing);
     final retry = find.descendant(
-      of: find.byType(HomeGames),
+      of: find.byType(HomeWaitingGames),
       matching: find.text(loc.common_retry),
     );
     challenges

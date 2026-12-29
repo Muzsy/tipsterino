@@ -1,5 +1,7 @@
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 
+import 'package:tipsterino/src/features/shop/domain/shop.dart';
+
 import 'team_match.dart';
 
 /// The team of the user. See docs/core_logic/teams.md.
@@ -7,6 +9,7 @@ class Team {
   const Team({
     required this.id,
     required this.name,
+    required this.crest,
     required this.isCaptain,
     required this.maxMembers,
     required this.members,
@@ -19,6 +22,7 @@ class Team {
     return Team(
       id: map['id'] as String,
       name: map['name'] as String,
+      crest: ShopProduct.tryParse(map['crest']),
       isCaptain: map['is_captain'] as bool,
       maxMembers: map['max_members'] as int,
       members: [
@@ -39,6 +43,9 @@ class Team {
 
   final String id;
   final String name;
+
+  /// Null for the plain one.
+  final ShopProduct? crest;
 
   /// Whether the user is the captain.
   final bool isCaptain;

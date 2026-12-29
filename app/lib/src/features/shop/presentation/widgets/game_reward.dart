@@ -28,7 +28,7 @@ class GameReward extends ConsumerWidget {
       style: TextButton.styleFrom(foregroundColor: color, iconColor: color),
       onPressed: () => context.pushNamed('shop'),
       icon: const HighFiveIcon(),
-      label: Text(AppLocalizations.of(context)!.shop_reward(points)),
+      label: Text('+${AppLocalizations.of(context)!.shop_points(points)}'),
     );
   }
 }

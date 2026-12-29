@@ -29,7 +29,7 @@ Az éles oldalon is kipróbálható egy új funkció úgy, hogy a játékosok ne
 2. A Beállítások fülön a kapcsoló állása: „Csak tesztelőknek”.
 3. Ha rendben van, a kapcsoló „Be” állásba kerül. A tesztelő újratöltés után látja a változást.
 
-Ezt az állást a `daily_question_enabled`, `badges_enabled`, `machine_enabled`, `match_data_enabled` és `club_crests_enabled` ismeri. Szándékosan nincs a `teams_enabled`, a `feed_enabled` és a `push_enabled` kapcsolónál, mert azok más játékosokat is érintenek (meghívó, a barátok tippjei, értesítés). Ezeket a próbaoldalon kell kipróbálni.
+Ezt az állást a `daily_question_enabled`, `badges_enabled`, `machine_enabled`, `match_data_enabled`, `club_crests_enabled`, `shop_enabled` és `ticket_rescue_enabled` is ismeri. Szándékosan nincs a `teams_enabled`, a `feed_enabled` és a `push_enabled` kapcsolónál, mert azok más játékosokat is érintenek (meghívó, a barátok tippjei, értesítés). Ezeket a próbaoldalon kell kipróbálni.
 
 Tesztelői állásban is igaz:
 - A tesztelő jelvénye és XP-je megmarad, és mások is látják, például a ranglistán.

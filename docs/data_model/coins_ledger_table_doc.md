@@ -20,6 +20,7 @@ A TippCoin-mozgások főkönyve: minden jóváírás és levonás egy végleges 
 | `stake` | − | a szelvény azonosítója |
 | `payout` | + | a szelvény azonosítója |
 | `refund` | + | a szelvény azonosítója |
+| `rescue` | + | a szelvény azonosítója; VAR, `docs/core_logic/shop.md` |
 | `adjustment` | + vagy − | a javítás azonosítója, `note` kötelező |
 
 A `stake` sort a `submit_ticket()` írja, a szelvénnyel egy tranzakcióban.

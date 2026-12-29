@@ -10,31 +10,36 @@ import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
+import 'package:tipsterino/src/features/bets/domain/ticket.dart';
+import 'package:tipsterino/src/features/bets/presentation/state/tickets_providers.dart';
 import 'package:tipsterino/src/features/challenges/presentation/screens/challenge_screen.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/profile_screen.dart';
 import 'package:tipsterino/src/features/shop/presentation/screens/shop_screen.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
+import 'package:tipsterino/src/features/teams/presentation/state/teams_providers.dart';
 
 import '../support/fake_challenges_repository.dart';
 import '../support/fake_shop_repository.dart';
+import '../support/fake_teams_repository.dart';
+import '../support/fake_tickets_repository.dart';
 
 void main() {
   final loc = AppLocalizationsEn();
   late FakeShopRepository shop;
   late FakeChallengesRepository challenges;
+  late FakeTeamsRepository teams;
+  late Map<String, int> settings;
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     shop = FakeShopRepository();
     challenges = FakeChallengesRepository();
+    teams = FakeTeamsRepository();
+    settings = {'shop_enabled': 1, 'teams_enabled': 1};
   });
 
-  Future<void> open(
-    WidgetTester tester,
-    String location, {
-    int enabled = 1,
-  }) async {
+  Future<void> open(WidgetTester tester, String location) async {
     tester.view.physicalSize = const Size(1800, 6000);
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
@@ -53,14 +58,16 @@ void main() {
           supabaseConfigProvider.overrideWithValue(
             const SupabaseConfiguration(isConfigured: false),
           ),
-          appSettingsProvider.overrideWith(
-            (_) async => AppSettings({'shop_enabled': enabled}),
-          ),
+          appSettingsProvider.overrideWith((_) async => AppSettings(settings)),
           clockProvider.overrideWith(
             (_) => Stream.value(DateTime.utc(2030, 1, 11)),
           ),
           challengesRepositoryProvider.overrideWithValue(challenges),
           shopRepositoryProvider.overrideWithValue(shop),
+          teamsRepositoryProvider.overrideWithValue(teams),
+          ticketProvider.overrideWith(
+            (_, id) async => testTicket(id, status: TicketStatus.lost),
+          ),
         ],
         child: const TipsterinoApp(),
       ),
@@ -82,7 +89,7 @@ void main() {
     expect(find.byType(ListTile), findsNWidgets(3));
 
     await tap(tester, 'Night match');
-    await tap(tester, loc.shop_buy(10));
+    await tap(tester, loc.shop_buy(loc.shop_points(10)));
     expect(shop.used, {'card_night'});
     expect(find.text('2 high fives'), findsOneWidget);
     await tap(tester, loc.shop_take_off);
@@ -95,8 +102,8 @@ void main() {
 
     // Too expensive now.
     await tap(tester, 'Confetti');
-    expect(find.text(loc.shop_missing(8)), findsOneWidget);
-    await tap(tester, loc.shop_buy(10));
+    expect(find.text(loc.shop_missing(loc.shop_points(8))), findsOneWidget);
+    await tap(tester, loc.shop_buy(loc.shop_points(10)));
     expect(shop.owned, {'card_night'});
   });
 
@@ -105,10 +112,10 @@ void main() {
     await tap(tester, 'Banter');
     expect(find.text(loc.phrase_banter_2), findsOneWidget);
     shop.prices['phrases_banter'] = 7;
-    await tap(tester, loc.shop_buy(5));
+    await tap(tester, loc.shop_buy(loc.shop_points(5)));
     expect(find.text(loc.shop_price_changed), findsOneWidget);
     expect(shop.balance, 12);
-    await tap(tester, loc.shop_buy(7));
+    await tap(tester, loc.shop_buy(loc.shop_points(7)));
     expect(find.text(loc.shop_phrases_owned), findsOneWidget);
   });
 
@@ -131,7 +138,8 @@ void main() {
       testChallenge('c1', status: 'finished', result: 'won'),
     ];
     shop.rewards['challenge c1'] = 2;
-    await open(tester, '/shop', enabled: 0);
+    settings['shop_enabled'] = 0;
+    await open(tester, '/shop');
     expect(find.byType(ProfileScreen), findsOneWidget);
     expect(find.text(loc.shop_title), findsNothing);
     GoRouter.of(
@@ -140,7 +148,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ChallengeScreen), findsOneWidget);
     expect(find.byType(ChallengePhrases), findsNothing);
-    expect(find.text(loc.shop_reward(2)), findsNothing);
+    expect(find.text('+${loc.shop_points(2)}'), findsNothing);
   });
 
   testWidgets('a finished challenge shows the points and what was bought', (
@@ -180,8 +188,76 @@ void main() {
       phrase: ChallengePhrase.banter1,
     ));
 
-    await tap(tester, loc.shop_reward(2));
+    await tap(tester, '+${loc.shop_points(2)}');
     expect(find.byType(ShopScreen), findsOneWidget);
+  });
+
+  testWidgets('a ticket is rescued once', (tester) async {
+    settings['ticket_rescue_enabled'] = 1;
+    shop
+      ..balance = 31
+      ..ticketRescue = {
+        'status': 'available',
+        'payout': 200,
+        'price': 30,
+        'balance': 31,
+        'ends_at': '2030-01-17T18:00:00+00:00',
+        'next_at': null,
+      };
+    await open(tester, '/bets/t1');
+    await tap(tester, loc.rescue_button(loc.shop_points(30)));
+    await tap(tester, 'Cancel');
+    expect(shop.balance, 31);
+    await tap(tester, loc.rescue_button(loc.shop_points(30)));
+    await tap(tester, loc.rescue_confirm);
+    expect(shop.balance, 1);
+    expect(find.text(loc.rescue_used('200 TippCoins')), findsOneWidget);
+    expect(find.text(loc.rescue_button(loc.shop_points(30))), findsNothing);
+  });
+
+  testWidgets('a ticket cannot be rescued without enough points', (
+    tester,
+  ) async {
+    settings['ticket_rescue_enabled'] = 1;
+    shop.ticketRescue = {
+      'status': 'available',
+      'payout': 200,
+      'price': 30,
+      'balance': 12,
+    };
+    await open(tester, '/bets/t1');
+    expect(
+      find.textContaining(loc.shop_missing(loc.shop_points(18))),
+      findsOneWidget,
+    );
+    await tap(tester, loc.rescue_button(loc.shop_points(30)));
+    expect(find.text(loc.rescue_confirm), findsNothing);
+  });
+
+  testWidgets('no rescue while it is switched off', (tester) async {
+    shop.ticketRescue = {'status': 'waiting'};
+    await open(tester, '/bets/t1');
+    expect(find.text(loc.rescue_title), findsNothing);
+  });
+
+  testWidgets('only the captain changes the crest of the team', (tester) async {
+    shop
+      ..isCaptain = false
+      ..prices['crest_paw'] = 10;
+    await open(tester, '/shop');
+    await tap(tester, 'Paw');
+    await tap(tester, loc.shop_buy(loc.shop_points(10)));
+    expect(find.text(loc.shop_crest_captain), findsOneWidget);
+    expect(find.text(loc.shop_take_off), findsNothing);
+  });
+
+  testWidgets('both crests are on the match of the team', (tester) async {
+    teams
+      ..team = testTeam(crest: 'crest_paw')
+      ..match = testTeamMatch(opponentCrest: 'crest_from_the_future');
+    await open(tester, '/team');
+    final crests = tester.widgetList<TeamCrest>(find.byType(TeamCrest));
+    expect(crests.map((crest) => crest.crest), [ShopProduct.crestPaw, null]);
   });
 
   test('what a newer server sends is skipped', () {

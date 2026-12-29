@@ -62,7 +62,8 @@ import 'app_localizations_hu.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,17 +84,18 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('hu')
+    Locale('hu'),
   ];
 
   /// No description provided for @appTitle.
@@ -5273,6 +5276,12 @@ abstract class AppLocalizations {
   /// **'Question of the day'**
   String get question_title;
 
+  /// No description provided for @question_moved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer is in. You can still change it further down until kick-off.'**
+  String get question_moved;
+
   /// No description provided for @question_none.
   ///
   /// In en, this message translates to:
@@ -6581,34 +6590,33 @@ abstract class AppLocalizations {
   /// **'Shop'**
   String get shop_title;
 
-  /// No description provided for @shop_points.
+  /// The only text with the name of the points of the shop. Change it here to rename them.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} high five} other{{count} high fives}}'**
   String shop_points(int count);
 
-  /// No description provided for @shop_reward.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{+{count} high five} other{+{count} high fives}}'**
-  String shop_reward(int count);
-
   /// No description provided for @shop_how.
   ///
   /// In en, this message translates to:
-  /// **'You get high fives for playing: challenges, team matches and games against the machine. A finished game is worth {game}, a won one {win}.'**
-  String shop_how(int game, int win);
+  /// **'You get these for playing: challenges, team matches and games against the machine. A finished game: {game}. A won game: {win}.'**
+  String shop_how(String game, String win);
 
   /// No description provided for @shop_week.
   ///
   /// In en, this message translates to:
-  /// **'Brought high fives this week: challenges {challenges}/{maxChallenges}, games against the machine {machine}/{maxMachine}'**
-  String shop_week(int challenges, int maxChallenges, int machine, int maxMachine);
+  /// **'Counted this week: challenges {challenges}/{maxChallenges}, games against the machine {machine}/{maxMachine}'**
+  String shop_week(
+    int challenges,
+    int maxChallenges,
+    int machine,
+    int maxMachine,
+  );
 
   /// No description provided for @shop_no_money.
   ///
   /// In en, this message translates to:
-  /// **'Nothing here can be bought with money. High fives do not expire, and cannot be sent or cashed in.'**
+  /// **'Nothing here can be bought with money. What you have collected does not expire, and cannot be sent or cashed in.'**
   String get shop_no_money;
 
   /// No description provided for @shop_load_error.
@@ -6632,14 +6640,14 @@ abstract class AppLocalizations {
   /// No description provided for @shop_buy.
   ///
   /// In en, this message translates to:
-  /// **'{price, plural, one{Buy for {price} high five} other{Buy for {price} high fives}}'**
-  String shop_buy(int price);
+  /// **'Buy ({points})'**
+  String shop_buy(String points);
 
   /// No description provided for @shop_missing.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{You need {count} more high five.} other{You need {count} more high fives.}}'**
-  String shop_missing(int count);
+  /// **'You still need {points}.'**
+  String shop_missing(String points);
 
   /// No description provided for @shop_use.
   ///
@@ -6662,7 +6670,7 @@ abstract class AppLocalizations {
   /// No description provided for @shop_not_enough.
   ///
   /// In en, this message translates to:
-  /// **'You do not have enough high fives.'**
+  /// **'You have not collected enough yet.'**
   String get shop_not_enough;
 
   /// No description provided for @shop_not_available.
@@ -6856,9 +6864,136 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Olé, olé, what a win!'**
   String get phrase_fans_4;
+
+  /// No description provided for @shop_crests.
+  ///
+  /// In en, this message translates to:
+  /// **'Team crests'**
+  String get shop_crests;
+
+  /// No description provided for @shop_crests_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'It belongs to the whole team, and your opponents see it too. The captain decides which one to show.'**
+  String get shop_crests_hint;
+
+  /// No description provided for @shop_crest_captain.
+  ///
+  /// In en, this message translates to:
+  /// **'Your team already has it. The captain decides which crest to show.'**
+  String get shop_crest_captain;
+
+  /// No description provided for @shop_crest_fire.
+  ///
+  /// In en, this message translates to:
+  /// **'Fire'**
+  String get shop_crest_fire;
+
+  /// No description provided for @shop_crest_bolt.
+  ///
+  /// In en, this message translates to:
+  /// **'Lightning'**
+  String get shop_crest_bolt;
+
+  /// No description provided for @shop_crest_paw.
+  ///
+  /// In en, this message translates to:
+  /// **'Paw'**
+  String get shop_crest_paw;
+
+  /// No description provided for @shop_crest_rocket.
+  ///
+  /// In en, this message translates to:
+  /// **'Rocket'**
+  String get shop_crest_rocket;
+
+  /// No description provided for @shop_crest_anchor.
+  ///
+  /// In en, this message translates to:
+  /// **'Anchor'**
+  String get shop_crest_anchor;
+
+  /// No description provided for @rescue_title.
+  ///
+  /// In en, this message translates to:
+  /// **'VAR'**
+  String get rescue_title;
+
+  /// No description provided for @rescue_item.
+  ///
+  /// In en, this message translates to:
+  /// **'Review of a lost ticket'**
+  String get rescue_item;
+
+  /// No description provided for @rescue_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{If one single tip loses a ticket of at least {tips} tips, you can ask for a VAR review on its page. The wrong tip is taken out, and you get back up to {coins}. Once a month.} other{If one single tip loses a ticket of at least {tips} tips, you can ask for a VAR review on its page. The wrong tip is taken out, and you get back up to {coins}. {count} times a month.}}'**
+  String rescue_hint(int tips, String coins, int count);
+
+  /// No description provided for @rescue_waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'One of your tips was wrong. If the others are right, you can ask for a VAR review.'**
+  String get rescue_waiting;
+
+  /// No description provided for @rescue_available.
+  ///
+  /// In en, this message translates to:
+  /// **'Only one tip was wrong. With a VAR review it is taken out, and you get back {coins}. On the leaderboard the ticket stays lost.'**
+  String rescue_available(String coins);
+
+  /// No description provided for @rescue_button.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a VAR review ({points})'**
+  String rescue_button(String points);
+
+  /// No description provided for @rescue_question.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a VAR review? It costs {points}, and you get back {coins}.'**
+  String rescue_question(String points, String coins);
+
+  /// No description provided for @rescue_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for it'**
+  String get rescue_confirm;
+
+  /// No description provided for @rescue_until.
+  ///
+  /// In en, this message translates to:
+  /// **'Available until {date}'**
+  String rescue_until(String date);
+
+  /// No description provided for @rescue_month_used.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no VAR review left this month.'**
+  String get rescue_month_used;
+
+  /// No description provided for @rescue_next.
+  ///
+  /// In en, this message translates to:
+  /// **'The next one is available from {date}'**
+  String rescue_next(String date);
+
+  /// No description provided for @rescue_used.
+  ///
+  /// In en, this message translates to:
+  /// **'You got back {coins} after the VAR review.'**
+  String rescue_used(String coins);
+
+  /// No description provided for @wallet_type_rescue.
+  ///
+  /// In en, this message translates to:
+  /// **'VAR, TippCoin returned'**
+  String get wallet_type_rescue;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -6867,25 +7002,26 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AppLocalizationsEn();
-    case 'hu': return AppLocalizationsHu();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'hu':
+      return AppLocalizationsHu();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }
