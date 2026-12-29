@@ -64,6 +64,7 @@ class _Games extends ConsumerWidget {
     );
     final round = ref.watch(machineRoundProvider).valueOrNull;
     final hasMachineGames = ref.watch(machineGamesEnabledProvider);
+    final canStart = ref.watch(canStartMachineGameProvider);
     final hasTeams = ref.watch(teamsEnabledProvider);
     final match = ref.watch(teamMatchProvider).valueOrNull;
     return RefreshIndicator(
@@ -96,7 +97,9 @@ class _Games extends ConsumerWidget {
                   round != null && round.isActiveAt(now) && !round.isFinished
                   ? loc.machineStatus(round, now)
                   : hasMachineGames
-                  ? loc.play_machine_any_time
+                  ? canStart
+                        ? loc.play_machine_any_time
+                        : loc.machine_games_used
                   : round != null && round.isActiveAt(now)
                   ? loc.machineStatus(round, now)
                   : loc.play_machine_hint,

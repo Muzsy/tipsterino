@@ -1664,7 +1664,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get play_new_machine => 'Gép ellen';
 
   @override
-  String get play_new_machine_hint => 'Bármikor, tét nélkül';
+  String get play_new_machine_hint => 'A te meccseiddel, tét nélkül';
 
   @override
   String get play_team_and_results => 'Csapat és eredmények';
@@ -3182,7 +3182,8 @@ class AppLocalizationsHu extends AppLocalizations {
   String get question_title => 'Napi kérdés';
 
   @override
-  String get question_moved => 'Megvan a válaszod. Lejjebb a kezdésig még módosíthatod.';
+  String get question_moved =>
+      'Megvan a válaszod. Lejjebb a kezdésig még módosíthatod.';
 
   @override
   String get question_none => 'Ma még nincs kérdés.';
@@ -3460,14 +3461,14 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get play_machine_any_time =>
-      'Bármikor, az általad választott meccsekre, TippCoin nélkül.';
+      'Az általad választott meccsekre, TippCoin nélkül.';
 
   @override
   String get machine_games_title => 'Saját meccseid a gép ellen';
 
   @override
   String get machine_games_hint =>
-      'Válaszd ki te a meccseket, és játssz a gép ellen, amikor kedved van!';
+      'Válaszd ki te a meccseket, és játssz a gép ellen!';
 
   @override
   String machine_choose(int min, int max) {
@@ -3482,8 +3483,22 @@ class AppLocalizationsHu extends AppLocalizations {
   String get machine_start => 'Játék indítása';
 
   @override
-  String machine_game_rules_xp(int xp) {
-    return 'Naponta egy győzelemért $xp XP jár.';
+  String get machine_games_used =>
+      'Mára megvolt a játékod a gép ellen. Holnap újra kihívhatod!';
+
+  @override
+  String machine_games_limit(int limit) {
+    return 'Naponta $limit játékot indíthatsz.';
+  }
+
+  @override
+  String machine_game_rules_win(int xp) {
+    return 'A győzelemért $xp XP jár.';
+  }
+
+  @override
+  String machine_game_rules_wins(int first, int second, int third) {
+    return 'Az egy nap indított játékokból legfeljebb három győzelemért jár XP: $first, $second és $third.';
   }
 
   @override

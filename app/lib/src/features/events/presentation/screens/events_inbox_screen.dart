@@ -629,7 +629,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
       return loc.event_challenge_body(event.code ?? '', '${event.amount ?? 0}');
     }
     if (event.isMachine) {
-      // The second win of a day against the machine is not worth XP.
+      // Not every win against the machine is worth XP.
       if (event.code == 'won' && event.amount == null) {
         return loc.challenges_status_won;
       }

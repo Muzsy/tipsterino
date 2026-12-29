@@ -2861,7 +2861,7 @@ abstract class AppLocalizations {
   /// No description provided for @play_new_machine_hint.
   ///
   /// In en, this message translates to:
-  /// **'Any time, no stakes'**
+  /// **'On your matches, no stakes'**
   String get play_new_machine_hint;
 
   /// No description provided for @play_team_and_results.
@@ -5645,7 +5645,7 @@ abstract class AppLocalizations {
   /// No description provided for @play_machine_any_time.
   ///
   /// In en, this message translates to:
-  /// **'Any time, on matches you pick, without TippCoins.'**
+  /// **'On matches you pick, without TippCoins.'**
   String get play_machine_any_time;
 
   /// No description provided for @machine_games_title.
@@ -5657,7 +5657,7 @@ abstract class AppLocalizations {
   /// No description provided for @machine_games_hint.
   ///
   /// In en, this message translates to:
-  /// **'Pick the matches yourself and play the machine whenever you like!'**
+  /// **'Pick the matches yourself and play the machine!'**
   String get machine_games_hint;
 
   /// No description provided for @machine_choose.
@@ -5678,11 +5678,29 @@ abstract class AppLocalizations {
   /// **'Start the game'**
   String get machine_start;
 
-  /// No description provided for @machine_game_rules_xp.
+  /// No description provided for @machine_games_used.
   ///
   /// In en, this message translates to:
-  /// **'One win a day is worth {xp} XP.'**
-  String machine_game_rules_xp(int xp);
+  /// **'You have played the machine today. Take it on again tomorrow!'**
+  String get machine_games_used;
+
+  /// No description provided for @machine_games_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{limit, plural, =1{You can start 1 game a day.} other{You can start {limit} games a day.}}'**
+  String machine_games_limit(int limit);
+
+  /// No description provided for @machine_game_rules_win.
+  ///
+  /// In en, this message translates to:
+  /// **'A win is worth {xp} XP.'**
+  String machine_game_rules_win(int xp);
+
+  /// No description provided for @machine_game_rules_wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Of the games started on one day, up to three wins are worth XP: {first}, {second} and {third}.'**
+  String machine_game_rules_wins(int first, int second, int third);
 
   /// No description provided for @machine_game_not_found.
   ///

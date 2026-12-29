@@ -112,6 +112,7 @@ class _FakeMachine implements MachineRepository {
         ],
       ),
       'round_id': 'g1',
+      'started_today': true,
     };
     games.add(game);
     return MachineGameAnswer.fromMap({'status': 'created', 'game': game});
@@ -172,7 +173,10 @@ void main() {
             (_) async => AppSettings({
               'machine_enabled': isEnabled ? 1 : 0,
               'machine_games_enabled': hasGames ? 1 : 0,
+              'machine_games_per_day': 1,
               'machine_game_win_xp': 10,
+              'machine_game_second_win_xp': 5,
+              'machine_game_third_win_xp': 5,
               'challenge_min_matches': 3,
               'challenge_max_matches': 5,
             }),
@@ -317,7 +321,7 @@ void main() {
     await tester.tap(find.text(loc.highlight_do_machine));
     await tester.pumpAndSettle();
     expect(find.text(loc.machine_choose(3, 5)), findsOneWidget);
-    expect(find.textContaining(loc.machine_game_rules_xp(10)), findsOneWidget);
+    expect(find.textContaining(loc.machine_game_rules_win(10)), findsOneWidget);
 
     final start = find.widgetWithText(FilledButton, loc.machine_start);
     Finder homeOdds(int id) => find.text('$id.10');
@@ -349,8 +353,17 @@ void main() {
     expect(find.text(loc.highlight_do_machine), findsNothing);
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.text(loc.highlight_do_machine), findsOneWidget);
     expect(find.byIcon(Icons.chevron_right), findsWidgets);
+    // That was the one of today.
+    expect(find.text(loc.machine_games_used), findsOneWidget);
+    expect(
+      tester
+          .widget<FilledButton>(
+            find.widgetWithText(FilledButton, loc.highlight_do_machine),
+          )
+          .onPressed,
+      isNull,
+    );
   });
 
   testWidgets('chosen games stay hidden while switched off', (tester) async {

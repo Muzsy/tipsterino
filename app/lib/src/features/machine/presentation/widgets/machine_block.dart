@@ -23,7 +23,7 @@ class MachineBlock extends ConsumerWidget {
     final hasError = state.hasError && !state.isLoading;
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
     final isShown = round != null && round.isActiveAt(now);
-    final hasGames = ref.watch(machineGamesEnabledProvider);
+    final hasGames = ref.watch(canStartMachineGameProvider);
     if (!isShown && !hasError && !hasGames) return const SizedBox.shrink();
     final loc = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;

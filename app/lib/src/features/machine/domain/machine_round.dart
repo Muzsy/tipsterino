@@ -12,6 +12,7 @@ class MachineRound {
     required this.myPoints,
     required this.machinePoints,
     required this.hasTipped,
+    required this.isStartedToday,
     required this.result,
     required this.record,
     required this.matches,
@@ -29,6 +30,8 @@ class MachineRound {
       myPoints: (map['my_points'] as num).toDouble(),
       machinePoints: (map['machine_points'] as num).toDouble(),
       hasTipped: map['has_tipped'] as bool,
+      // An older server does not send it.
+      isStartedToday: map['started_today'] == true,
       result: result == null ? null : ChallengeResult.values.byName(result),
       record: (
         won: record['won'] as int,
@@ -53,6 +56,9 @@ class MachineRound {
   final double myPoints;
   final double machinePoints;
   final bool hasTipped;
+
+  /// Whether it is one of the games the user may start today.
+  final bool isStartedToday;
 
   /// Null until the round is over, and for somebody who did not tip.
   final ChallengeResult? result;

@@ -66,7 +66,7 @@ class HomeGameOffer extends ConsumerWidget {
       return const SizedBox.shrink();
     }
     final loc = AppLocalizations.of(context)!;
-    final hasMachine = ref.watch(machineGamesEnabledProvider);
+    final hasMachine = ref.watch(canStartMachineGameProvider);
     return Card(
       clipBehavior: Clip.antiAlias,
       child: ListTile(
