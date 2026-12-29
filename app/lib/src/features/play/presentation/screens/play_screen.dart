@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/friends_button.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
@@ -13,6 +14,9 @@ import 'package:tipsterino/src/features/machine/presentation/state/machine_provi
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/teams/presentation/team_labels.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
+
+import '../state/play_providers.dart';
+import '../widgets/play_hub.dart';
 
 /// The games with others and against the machine, and the leaderboard.
 class PlayScreen extends ConsumerWidget {
@@ -26,10 +30,12 @@ class PlayScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(loc.playTab),
-        actions: [if (isSignedIn) const NotificationsBell()],
+        actions: [const FriendsButton(), const NotificationsBell()],
       ),
       body: isSignedIn
-          ? const _Games()
+          ? ref.watch(playHubEnabledProvider)
+                ? const PlayHub()
+                : const _Games()
           : MessageView(
               text: loc.play_guest_notice,
               actionLabel: loc.logInButton,
@@ -40,7 +46,7 @@ class PlayScreen extends ConsumerWidget {
   }
 }
 
-/// What could not be loaded shows its hint, and its own page has the error.
+/// The list from before the hub. What could not be loaded shows its hint, and its own page has the error.
 class _Games extends ConsumerWidget {
   const _Games();
 

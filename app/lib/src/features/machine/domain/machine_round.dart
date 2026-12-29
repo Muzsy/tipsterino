@@ -7,7 +7,7 @@ class MachineRound {
   const MachineRound({
     required this.id,
     required this.closesAt,
-    required this.isFinished,
+    required this.closedAt,
     required this.winXp,
     required this.myPoints,
     required this.machinePoints,
@@ -24,7 +24,7 @@ class MachineRound {
     return MachineRound(
       id: map['round_id'] as String,
       closesAt: DateTime.parse(map['closes_at'] as String),
-      isFinished: map['closed_at'] != null,
+      closedAt: DateTime.tryParse(map['closed_at'] as String? ?? ''),
       winXp: map['win_xp'] as int,
       myPoints: (map['my_points'] as num).toDouble(),
       machinePoints: (map['machine_points'] as num).toDouble(),
@@ -46,7 +46,9 @@ class MachineRound {
 
   /// Tips can be given and changed until then.
   final DateTime closesAt;
-  final bool isFinished;
+
+  /// Null until the last match is decided.
+  final DateTime? closedAt;
   final int winXp;
   final double myPoints;
   final double machinePoints;
@@ -60,6 +62,8 @@ class MachineRound {
 
   /// The other side of each one is the machine.
   final List<ChallengeMatch> matches;
+
+  bool get isFinished => closedAt != null;
 
   bool isOpenAt(DateTime now) => !isFinished && now.isBefore(closesAt);
 

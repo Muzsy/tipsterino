@@ -148,6 +148,26 @@ BEGIN
   END LOOP;
 END $$;
 
+-- The app opens the place of a task by what it counts.
+DO $$
+DECLARE
+  v_task jsonb;
+BEGIN
+  PERFORM set_config('request.jwt.claim.sub',
+                     (SELECT id::text FROM auth.users ORDER BY id LIMIT 1), true);
+  FOR v_task IN SELECT * FROM jsonb_array_elements(public.get_tasks() -> 'tasks') LOOP
+    IF NOT EXISTS (
+      SELECT 1 FROM public.task_rounds r JOIN public.tasks t ON t.code = r.task_code
+       WHERE r.id::text = v_task ->> 'id' AND t.metric = v_task ->> 'metric'
+         AND t.is_shared = (v_task ->> 'is_shared')::boolean) THEN
+      RAISE EXCEPTION 'a task does not say what it counts: %', v_task;
+    END IF;
+  END LOOP;
+  IF v_task IS NULL THEN
+    RAISE EXCEPTION 'there was no task to check';
+  END IF;
+END $$;
+
 ROLLBACK;
 
 \echo 'free tips in tasks checks: PASS'

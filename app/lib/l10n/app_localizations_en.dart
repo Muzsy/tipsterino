@@ -1580,6 +1580,68 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get play_tip => 'Tip';
+
+  @override
+  String get play_look => 'View';
+
+  @override
+  String get play_waiting => 'Your turn';
+
+  @override
+  String get play_running => 'In progress';
+
+  @override
+  String get play_results => 'Latest results';
+
+  @override
+  String get play_nothing => 'Nothing is waiting for you. Start a new game!';
+
+  @override
+  String get play_new => 'New game';
+
+  @override
+  String get play_new_friend => 'Against a friend';
+
+  @override
+  String get play_new_friend_hint => 'Pick a few matches!';
+
+  @override
+  String get play_new_machine => 'Against the machine';
+
+  @override
+  String get play_new_machine_hint => 'Any time, no stakes';
+
+  @override
+  String get play_team_and_results => 'Team and results';
+
+  @override
+  String get play_results_title => 'Results';
+
+  @override
+  String get play_closed => 'Finished games';
+
+  @override
+  String get play_closed_hint => 'All your finished games in one place';
+
+  @override
+  String get play_closed_empty => 'You have no finished games yet.';
+
+  @override
+  String get play_chat => 'Chat';
+
+  @override
+  String get play_machine_week => 'Weekly round against the machine';
+
+  @override
+  String get tasks_kind_shared => 'Weekly task with others';
+
+  @override
+  String play_place(String place) {
+    return 'You are number $place this week';
+  }
+
+  @override
   String get leaderboard_week => 'Week';
 
   @override

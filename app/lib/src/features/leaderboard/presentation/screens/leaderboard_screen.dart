@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/friends_button.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
@@ -49,7 +50,7 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(loc.leaderboardTab),
-        actions: const [NotificationsBell()],
+        actions: const [FriendsButton(), NotificationsBell()],
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -47,6 +47,13 @@ final teamMatchProvider = FutureProvider.autoDispose<TeamMatch?>((ref) async {
   return repository?.fetchMatch();
 });
 
+/// The weekly matches of the user's team that are over, the latest first.
+final pastTeamMatchesProvider =
+    FutureProvider.autoDispose<List<TeamMatchScore>>((ref) async {
+      final repository = await _enabledRepository(ref);
+      return await repository?.fetchPastMatches() ?? const [];
+    });
+
 /// Null when Supabase is not configured or nobody is signed in.
 final teamChatRepositoryProvider = Provider<TeamChatRepository?>((ref) {
   final client = ref.watch(supabaseConfigProvider).client;

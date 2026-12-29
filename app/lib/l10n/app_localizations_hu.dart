@@ -1560,6 +1560,68 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get play_tip => 'Tippelek';
+
+  @override
+  String get play_look => 'Megnézem';
+
+  @override
+  String get play_waiting => 'Rád vár';
+
+  @override
+  String get play_running => 'Folyamatban';
+
+  @override
+  String get play_results => 'Friss eredmények';
+
+  @override
+  String get play_nothing => 'Most semmi nem vár rád. Indíts egy új játékot!';
+
+  @override
+  String get play_new => 'Új játék';
+
+  @override
+  String get play_new_friend => 'Barát ellen';
+
+  @override
+  String get play_new_friend_hint => 'Válassz néhány meccset!';
+
+  @override
+  String get play_new_machine => 'Gép ellen';
+
+  @override
+  String get play_new_machine_hint => 'Bármikor, tét nélkül';
+
+  @override
+  String get play_team_and_results => 'Csapat és eredmények';
+
+  @override
+  String get play_results_title => 'Eredmények';
+
+  @override
+  String get play_closed => 'Lezárt játékok';
+
+  @override
+  String get play_closed_hint => 'Minden befejezett játékod egy helyen';
+
+  @override
+  String get play_closed_empty => 'Még nincs lezárt játékod.';
+
+  @override
+  String get play_chat => 'Chat';
+
+  @override
+  String get play_machine_week => 'Heti forduló a gép ellen';
+
+  @override
+  String get tasks_kind_shared => 'Közös heti feladat';
+
+  @override
+  String play_place(String place) {
+    return 'Ezen a héten a $place. helyen állsz';
+  }
+
+  @override
   String get leaderboard_week => 'Heti';
 
   @override

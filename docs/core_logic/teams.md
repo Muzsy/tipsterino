@@ -62,7 +62,7 @@ A csapatok alapból rejtve vannak. Bekapcsolás a kezelőfelületen: `app_settin
 
 ## Képernyők
 Kikapcsolt állapotban egyik sem látszik (`teamsEnabledProvider`), és közvetlen címről sem nyílik meg (`TeamsGate`).
-- **Főoldal** (`TeamBlock`): a heti csapatmeccs, ha van. **Profil:** „Csapatom” sor.
+- **Főoldal** (`TeamBlock`): a heti csapatmeccs, ha van. Bekapcsolt `play_hub_enabled` mellett csak tippelésig és az eredménnyel (`docs/core_logic/play_tab.md`). **Profil:** „Csapatom” sor.
 - **`/team`**: csapat nélkül alapítás, csapattal a heti meccs, a tagok pontjai és az eddigi mérleg.
 - **`/team/tips`**: a hét meccsei, tippelés, majd a kezdés után mindenki tippje.
 - **`/team/members`**: tagok, kilépés, a név jelentése; a kapitánynak átnevezés, átadás, eltávolítás.

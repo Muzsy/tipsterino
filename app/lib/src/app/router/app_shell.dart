@@ -29,6 +29,7 @@ class AppShell extends ConsumerWidget {
       loc,
       news: ref.watch(newsProvider),
       hasPlayTab: ref.watch(playTabEnabledProvider),
+      hasHub: ref.watch(playHubEnabledProvider),
     );
     final location = router.state.uri.path;
 
@@ -123,10 +124,11 @@ class AppShell extends ConsumerWidget {
     AppLocalizations loc, {
     required News news,
     required bool hasPlayTab,
+    required bool hasHub,
   }) => [
     _ShellTab(
       path: '/home',
-      subPaths: ['/tasks'],
+      subPaths: [if (!hasHub) '/tasks'],
       icon: Icons.home,
       label: loc.homeTab,
     ),
@@ -139,7 +141,12 @@ class AppShell extends ConsumerWidget {
     if (hasPlayTab)
       _ShellTab(
         path: '/play',
-        subPaths: [..._gamePaths, '/machine', '/leaderboard'],
+        subPaths: [
+          ..._gamePaths,
+          '/machine',
+          '/leaderboard',
+          if (hasHub) '/tasks',
+        ],
         icon: Icons.sports_esports,
         label: loc.playTab,
         hasNews: news.hasGames,
@@ -165,7 +172,7 @@ class AppShell extends ConsumerWidget {
       ],
       icon: Icons.person,
       label: loc.profileTab,
-      hasNews: news.friends > 0 || (!hasPlayTab && news.hasGames),
+      hasNews: !hasHub && news.friends > 0 || (!hasPlayTab && news.hasGames),
     ),
   ];
 }

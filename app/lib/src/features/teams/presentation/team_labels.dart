@@ -6,7 +6,7 @@ import '../domain/team_match.dart';
 import '../domain/team_message.dart';
 
 extension TeamLabels on AppLocalizations {
-  String teamOpponent(TeamMatch match) =>
+  String teamOpponent(TeamMatchScore match) =>
       _opponent(match.opponentKind, match.opponentName);
 
   String _opponent(TeamOpponentKind kind, String? name) => switch (kind) {
@@ -15,8 +15,15 @@ extension TeamLabels on AppLocalizations {
     TeamOpponentKind.favourites => teams_opponent_favourites,
   };
 
-  String teamScore(TeamMatch match) =>
+  String teamScore(TeamMatchScore match) =>
       challenges_score(odds(match.myPoints), odds(match.theirPoints));
+
+  /// How a match that is over ended.
+  String teamResult(TeamMatchScore match) => switch (match.result) {
+    TeamResult.won => teams_status_won,
+    TeamResult.lost => teams_status_lost,
+    TeamResult.draw || null => teams_status_draw,
+  };
 
   /// How the match stands for the user.
   String teamStatus(TeamMatch match, DateTime now) => switch (match.result) {

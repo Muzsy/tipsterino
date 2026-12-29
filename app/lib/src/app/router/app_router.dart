@@ -285,6 +285,17 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
           ),
           GoRoute(
             path: '/play',
+            routes: [
+              GoRoute(
+                path: 'closed',
+                name: 'closedGames',
+                builder: (_, _) => const FeatureGate(
+                  setting: 'play_hub_enabled',
+                  fallback: '/play',
+                  child: ClosedGamesScreen(),
+                ),
+              ),
+            ],
             name: 'play',
             builder: (context, state) => const PlayScreen(),
           ),

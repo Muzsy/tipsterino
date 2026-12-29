@@ -27,6 +27,7 @@ class Challenge {
     required this.status,
     required this.isChallenger,
     required this.closesAt,
+    required this.closedAt,
     required this.opponent,
     required this.result,
     required this.myPoints,
@@ -47,6 +48,7 @@ class Challenge {
       ),
       isChallenger: map['is_challenger'] as bool,
       closesAt: DateTime.parse(map['closes_at'] as String),
+      closedAt: DateTime.tryParse(map['closed_at'] as String? ?? ''),
       opponent: FriendProfile.fromMap(map['opponent'] as Map<String, dynamic>),
       result: result == null ? null : ChallengeResult.values.byName(result),
       myPoints: (map['my_points'] as num).toDouble(),
@@ -70,6 +72,9 @@ class Challenge {
 
   /// Tips can be given and changed until then.
   final DateTime closesAt;
+
+  /// When it ended in any way. Null for an open one.
+  final DateTime? closedAt;
   final FriendProfile opponent;
 
   /// Null until the challenge is finished.
