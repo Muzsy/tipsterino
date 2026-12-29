@@ -13,6 +13,7 @@ import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame
 import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/widgets/robot_picture.dart';
 import 'package:tipsterino/src/shared/widgets/hero_box.dart';
 
 import '../../domain/machine_round.dart';
@@ -226,7 +227,7 @@ class _Header extends StatelessWidget {
           return Column(
             spacing: 8,
             children: [
-              const Icon(Icons.smart_toy_outlined, size: 40),
+              const RobotPicture(height: 72),
               Text(loc.machine_versus, style: textTheme.titleMedium),
               if (!round.isOpenAt(now))
                 Text(

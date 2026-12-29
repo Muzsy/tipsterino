@@ -13,7 +13,7 @@ A közös játékok egy helyen, egy koppintásra: kihívások, gép, csapat és 
 ## A játékok központja
 Kapcsoló: `play_hub_enabled`, alapból 0, 2 = csak a tesztelőknek. Csak bekapcsolt `play_tab_enabled` mellett hat.
 
-**A fül részei:** Rád vár (tippre váró játék, csapatmeghívás), Folyamatban, Friss eredmények, Új játék, Feladatok (a következő saját és a következő közös), Csapatom a chattel, Ranglista, Lezárt játékok (`/play/closed`).
+**A fül részei:** Rád vár (tippre váró játék, csapatmeghívás), Új játék, Folyamatban, Friss eredmények, Feladatok (a következő saját és a következő közös), Csapatom a chattel, Ranglista, Lezárt játékok (`/play/closed`).
 
 - **Rád vár:** kihívás válasz nélkül, a gép heti fordulója és a csapatmeccs tipp nélkül, amíg tippelni lehet. A legközelebbi határidő van elöl.
 - **Friss eredmény:** a végigjátszott játék a lezárása után két napig.
@@ -28,6 +28,16 @@ Kapcsoló: `play_hub_enabled`, alapból 0, 2 = csak a tesztelőknek. Csak bekapc
 - **Barátok:** a fejlécben, a csengő mellett. A Profil oldalról eltűnik a Feladatok és a Barátok sor.
 - Minden játék közös alakja a `PlayGame`. Új játékfajtát ott és a `playGamesProvider` listájában kell felvenni.
 - **Lezárt játékok:** a gép heti fordulóiból csak a legutóbbi, a választott játékokból az utolsó tíz szerepel, mert a szerver ennyit ad vissza. Korábbi csapatmeccsnek csak az eredménye látszik.
+
+## A játékok központjának kinézete
+Ákos döntése, 2026-12-29: vidám, rajzos oldal, nem szürke ikonok.
+
+- **Új játék:** `NewGamePosters`, három plakát. A robot naponta mást mond (`play_robot_1`–`3`). Ha aznap már nem indítható játék, a rajz halványabb.
+- **Játékok:** `PlayGameTile` eredményjelző: bal oldalt a játékos, jobb oldalt az ellenfél. A kezdőlapon és a Lezárt játékoknál is ez van.
+- **Feladatok:** `PitchProgress`, a labda a kapu felé gurul.
+- **Csapat és eredmények:** `TeamAndResults`, rajzos csempék.
+- A rajzok kinézetenként az `app/assets/looks/<név>/play/` mappában vannak, mind 164 × 136-os vásznon; a közösek az `app/assets/play/` mappában. Forrásuk a projektmappa `jatekkozpont/vidam/assets.js` fájlja.
+- A szereplők a fül minden megnyitásakor beugranak (`PopIn`). Kikapcsolt animációnál állnak.
 
 ## Ellenőrzés
 `app/test/widget/play_screen_test.dart`, `app/test/widget/play_hub_test.dart`

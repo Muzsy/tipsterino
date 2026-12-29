@@ -1593,9 +1593,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get play_results => 'Latest results';
 
   @override
-  String get play_nothing => 'Nothing is waiting for you. Start a new game!';
-
-  @override
   String get play_new => 'New game';
 
   @override
@@ -1632,7 +1629,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get play_chat => 'Chat';
 
   @override
-  String get play_machine_week => 'Weekly round against the machine';
+  String get play_machine_week => 'Weekly machine battle';
+
+  @override
+  String play_challenged(String name) {
+    return '$name challenged you!';
+  }
+
+  @override
+  String get play_robot_1 => 'I\'ll win anyway!';
+
+  @override
+  String get play_robot_2 => 'Do you dare?';
+
+  @override
+  String get play_robot_3 => 'This is my day!';
+
+  @override
+  String get play_robot_tomorrow => 'See you tomorrow!';
 
   @override
   String get tasks_kind_shared => 'Weekly task with others';

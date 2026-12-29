@@ -7,6 +7,7 @@ import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
 import 'package:tipsterino/src/features/machine/presentation/state/machine_providers.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
+import 'package:tipsterino/src/shared/widgets/robot_picture.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../../domain/play_game.dart';
@@ -74,9 +75,9 @@ class HomeGameOffer extends ConsumerWidget {
     return Card(
       clipBehavior: Clip.antiAlias,
       child: ListTile(
-        leading: Icon(
-          hasMachine ? Icons.smart_toy_outlined : Icons.sports_score,
-        ),
+        leading: hasMachine
+            ? const RobotPicture(height: 48)
+            : const Icon(Icons.sports_score),
         title: Text(
           hasMachine ? loc.highlight_do_machine : loc.play_challenges_hint,
         ),

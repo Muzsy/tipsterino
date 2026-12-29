@@ -1573,9 +1573,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get play_results => 'Friss eredmények';
 
   @override
-  String get play_nothing => 'Most semmi nem vár rád. Indíts egy új játékot!';
-
-  @override
   String get play_new => 'Új játék';
 
   @override
@@ -1612,7 +1609,24 @@ class AppLocalizationsHu extends AppLocalizations {
   String get play_chat => 'Chat';
 
   @override
-  String get play_machine_week => 'Heti forduló a gép ellen';
+  String get play_machine_week => 'Heti gépcsata';
+
+  @override
+  String play_challenged(String name) {
+    return '$name kihívott!';
+  }
+
+  @override
+  String get play_robot_1 => 'Úgyis én nyerek!';
+
+  @override
+  String get play_robot_2 => 'Na, kiállsz ellenem?';
+
+  @override
+  String get play_robot_3 => 'Ma jó napom van!';
+
+  @override
+  String get play_robot_tomorrow => 'Holnap folytatjuk!';
 
   @override
   String get tasks_kind_shared => 'Közös heti feladat';

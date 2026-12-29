@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,30 +12,88 @@ import 'package:tipsterino/src/features/cups/presentation/widgets/trophy_picture
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/machine/presentation/machine_labels.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
+import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
+import 'package:tipsterino/src/features/shop/presentation/widgets/team_crest.dart';
+import 'package:tipsterino/src/features/tasks/presentation/widgets/task_card.dart';
 import 'package:tipsterino/src/features/teams/presentation/team_labels.dart';
-import 'package:tipsterino/src/shared/l10n/date_labels.dart';
+import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/widgets/robot_picture.dart';
 
 import '../../domain/play_game.dart';
+import 'play_scene.dart';
 
-/// A game in a list. Tapping it opens the tips while they are missing, the
-/// details otherwise.
+/// Games below each other, or beside each other where there is room.
+class PlayGameGrid extends StatelessWidget {
+  const PlayGameGrid({super.key, required this.games, required this.now});
+
+  final List<PlayGame> games;
+  final DateTime now;
+
+  /// From this width there are columns.
+  static const _wideFrom = 600.0;
+  static const _maxColumns = 3;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final columns = constraints.maxWidth < _wideFrom || games.isEmpty
+          ? 1
+          : min(games.length, _maxColumns);
+      return PlayGrid(
+        columns: columns,
+        children: [
+          for (final game in games)
+            PlayGameTile(game: game, now: now, isNarrow: columns > 2),
+        ],
+      );
+    },
+  );
+}
+
+/// A game like a scoreboard: the user, how it stands, and who is on the other
+/// side. Tapping it opens the tips while they are missing, the details
+/// otherwise.
 class PlayGameTile extends ConsumerWidget {
-  const PlayGameTile({super.key, required this.game, required this.now});
+  const PlayGameTile({
+    super.key,
+    required this.game,
+    required this.now,
+    this.isNarrow = false,
+  });
 
   final PlayGame game;
   final DateTime now;
 
+  /// Whether the text is below the two sides and not between them.
+  final bool isNarrow;
+
+  static const _pictureSize = 52.0;
+
+  /// How much of the colour of the kind is on the card.
+  static const tint = 0.1;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
+    final skin = AppSkin.of(context);
     final textTheme = Theme.of(context).textTheme;
     final news = ref.watch(newsProvider.select((news) => news.challengeIds));
+    final me = ref.watch(profileProvider(null)).valueOrNull?.profile;
     final isWaiting = game.isWaitingAt(now);
-    final (icon, title, status, score, isNew) = switch (game) {
+    final myAvatar = me == null
+        ? CircleAvatar(
+            radius: _pictureSize / 2,
+            backgroundColor: skin.palette.tint,
+          )
+        : ProfileAvatar(profile: me, radius: _pictureSize / 2);
+    final (mine, theirs, title, status, score, isNew) = switch (game) {
       ChallengeGame(:final challenge) => (
-        ProfileAvatar(profile: challenge.opponent),
-        loc.challenges_versus(challenge.opponent.nickname),
+        myAvatar,
+        ProfileAvatar(profile: challenge.opponent, radius: _pictureSize / 2),
+        isWaiting
+            ? loc.play_challenged(challenge.opponent.nickname)
+            : loc.challenges_versus(challenge.opponent.nickname),
         loc.challengeStatus(challenge, now),
         challenge.status == ChallengeStatus.finished ||
                 challenge.status == ChallengeStatus.accepted &&
@@ -43,55 +103,112 @@ class PlayGameTile extends ConsumerWidget {
         news.contains(challenge.id),
       ),
       MachineGame(:final round, :final isWeekly) => (
-        const Icon(Icons.smart_toy_outlined),
+        myAvatar,
+        const RobotPicture(height: _pictureSize),
         isWeekly ? loc.play_machine_week : loc.machine_versus,
         loc.machineStatus(round, now),
         round.isOpenAt(now) ? null : loc.machineScore(round),
         false,
       ),
       TeamGame(:final match) => (
-        const Icon(Icons.groups),
+        TeamCrest(
+          ref.watch(teamProvider).valueOrNull?.crest,
+          size: _pictureSize,
+          isOnCard: true,
+        ),
+        TeamCrest(match.opponentCrest, size: _pictureSize, isOnCard: true),
         loc.teams_match,
         loc.teamStatus(match, now),
         match.isOpenAt(now) ? null : loc.teamScore(match),
         false,
       ),
       CupGame(:final cup) => (
-        TrophyPicture(cup.trophy, height: 40),
+        myAvatar,
+        TrophyPicture(cup.trophy, height: _pictureSize),
         cup.name,
         loc.cupStatus(cup, now),
         null,
         false,
       ),
     };
-    final deadline = loc.challenges_deadline(loc.dateTime(game.closesAt));
+    final colors = switch (game.kind) {
+      GameKind.challenge => skin.style.friendScene,
+      GameKind.machine => skin.style.machineScene,
+      GameKind.team || GameKind.cup => skin.style.cupScene,
+    };
     void open() => _open(context, isWaiting: isWaiting);
+    final text = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (score != null)
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(score, style: textTheme.titleLarge),
+          ),
+        Text(
+          title,
+          textAlign: TextAlign.center,
+          style: score == null ? textTheme.titleMedium : textTheme.titleSmall,
+        ),
+        Text(
+          isWaiting
+              ? _sentence(loc.timeLeft(game.closesAt.difference(now)))
+              : status,
+          textAlign: TextAlign.center,
+          style: textTheme.bodySmall,
+        ),
+      ],
+    );
+    final left = _side(mine);
+    final right = Badge(isLabelVisible: isNew, child: _side(theirs));
     return Card(
       clipBehavior: Clip.antiAlias,
-      child: ListTile(
+      color: Color.alphaBlend(
+        colors.ground.withValues(alpha: tint),
+        skin.palette.card,
+      ),
+      child: InkWell(
         onTap: open,
-        leading: Badge(isLabelVisible: isNew, child: icon),
-        title: Text(title),
-        subtitle: Text(
-          !isWaiting
-              ? status
-              : game is ChallengeGame
-              ? '$status\n$deadline'
-              : deadline,
-          style: isWaiting
-              ? textTheme.titleSmall?.copyWith(
-                  color: AppSkin.of(context).palette.link,
-                )
-              : null,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 8,
+            children: [
+              if (isNarrow) ...[
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  spacing: 14,
+                  children: [left, right],
+                ),
+                text,
+              ] else
+                Row(
+                  spacing: 10,
+                  children: [
+                    left,
+                    Expanded(child: text),
+                    right,
+                  ],
+                ),
+              if (isWaiting)
+                FilledButton(onPressed: open, child: Text(loc.play_tip)),
+            ],
+          ),
         ),
-        trailing: isWaiting
-            ? FilledButton(onPressed: open, child: Text(loc.play_tip))
-            : score == null
-            ? const Icon(Icons.chevron_right)
-            : Text(score, style: textTheme.titleMedium),
       ),
     );
   }
+
+  Widget _side(Widget picture) => SizedBox.square(
+    dimension: _pictureSize,
+    child: Center(child: picture),
+  );
+
+  /// The labels of the time left are made for the end of a line.
+  static String _sentence(String text) =>
+      text.isEmpty ? text : text[0].toUpperCase() + text.substring(1);
 
   void _open(BuildContext context, {required bool isWaiting}) {
     switch (game) {

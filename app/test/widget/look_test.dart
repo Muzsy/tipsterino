@@ -12,6 +12,7 @@ import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/display_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/play/presentation/widgets/play_game_tile.dart';
 import 'package:tipsterino/src/shared/theme/app_look.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/theme/app_theme.dart';
@@ -95,10 +96,31 @@ void main() {
     test('${look.name} has every drawing and a name for each avatar', () {
       expect(File(look.bannerAsset).existsSync(), isTrue);
       expect(File(look.panelAsset).existsSync(), isTrue);
+      for (final drawing in AppLook.playDrawings) {
+        expect(File(look.playAsset(drawing)).existsSync(), isTrue);
+      }
+      expect(File(look.ballAsset).existsSync(), isTrue);
       expect(loc.lookName(look), isNotEmpty);
       for (final key in ProfileAvatar.drawnKeys) {
         expect(File(look.avatarAsset(key)).existsSync(), isTrue, reason: key);
         expect(loc.avatarName(look, key), isNot(loc.avatar_monogram));
+      }
+    });
+
+    test('${look.name} text on the scenes of the Play tab is readable', () {
+      final LookStyle(:friendScene, :machineScene, :cupScene) = look.style;
+      for (final scene in [friendScene, machineScene, cupScene]) {
+        expect(_contrast(scene.text, scene.ground), greaterThanOrEqualTo(4.5));
+        // And on a game, which has a little of the same colour.
+        for (final palette in [look.style.light, look.style.dark]) {
+          final card = Color.alphaBlend(
+            scene.ground.withValues(alpha: PlayGameTile.tint),
+            palette.card,
+          );
+          for (final text in [palette.ink, palette.muted]) {
+            expect(_contrast(text, card), greaterThanOrEqualTo(4.5));
+          }
+        }
       }
     });
 
