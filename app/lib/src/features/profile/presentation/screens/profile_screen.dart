@@ -18,6 +18,7 @@ import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers
 import 'package:tipsterino/src/features/tasks/presentation/widgets/level_progress.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
+import 'package:tipsterino/src/shared/widgets/app_sheet.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
 
 import '../../domain/user_profile.dart';
@@ -201,30 +202,57 @@ class _Header extends ConsumerWidget {
     );
     final rewards = ref.watch(levelRewardsProvider).valueOrNull;
     final myShirt = ref.watch(myShirtProvider).valueOrNull;
+    // What of the look can be changed, in the order of the sheet.
+    final changes = <({IconData icon, String label, VoidCallback open})>[
+      (
+        icon: Icons.face,
+        label: loc.look_avatar,
+        open: () => _changeAvatar(context, ref),
+      ),
+      if (rewards != null && rewards.level > 1)
+        (
+          icon: Icons.workspace_premium_outlined,
+          label: loc.look_change,
+          open: () => showLookEditor(
+            context,
+            profile: profile.profile,
+            rewards: rewards,
+          ),
+        ),
+      // Without the right to design, only to take it off.
+      if (myShirt != null && (myShirt.canDesign || myShirt.shirt != null))
+        (
+          icon: Icons.checkroom,
+          label: myShirt.shirt == null ? loc.shirt_design : loc.shirt_change,
+          open: () => context.pushNamed('shirt'),
+        ),
+    ];
+
+    Future<void> changeLook() async {
+      if (changes case [final only]) return only.open();
+      final open = await showAppSheet<VoidCallback>(
+        context,
+        title: loc.look_edit,
+        builder: (context) => ListView(
+          shrinkWrap: true,
+          children: [
+            for (final change in changes)
+              ListTile(
+                leading: Icon(change.icon),
+                title: Text(change.label),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).pop(change.open),
+              ),
+          ],
+        ),
+      );
+      if (context.mounted) open?.call();
+    }
+
     return Column(
       children: [
         ProfilePicture(profile.profile),
-        TextButton(
-          onPressed: () => _changeAvatar(context, ref),
-          child: Text(loc.auth_avatar_change),
-        ),
-        if (rewards != null && rewards.level > 1)
-          TextButton(
-            onPressed: () => showLookEditor(
-              context,
-              profile: profile.profile,
-              rewards: rewards,
-            ),
-            child: Text(loc.look_change),
-          ),
-        // Without the right to design, only to take it off.
-        if (myShirt != null && (myShirt.canDesign || myShirt.shirt != null))
-          TextButton(
-            onPressed: () => context.pushNamed('shirt'),
-            child: Text(
-              myShirt.shirt == null ? loc.shirt_design : loc.shirt_change,
-            ),
-          ),
+        const SizedBox(height: 8),
         Text(profile.profile.nickname, style: textTheme.headlineSmall),
         if (email != null) Text(email, style: textTheme.bodySmall),
         if (profile.level case final level?) ...[
@@ -235,6 +263,11 @@ class _Header extends ConsumerWidget {
             child: const LevelProgress(),
           ),
         ],
+        TextButton.icon(
+          onPressed: changeLook,
+          icon: const Icon(Icons.brush),
+          label: Text(loc.look_edit),
+        ),
         if (profile.isPrivate)
           Chip(
             avatar: const Icon(Icons.lock_outline, size: 18),

@@ -281,9 +281,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_avatar_label => 'Avatar';
 
   @override
-  String get auth_avatar_change => 'Change avatar';
-
-  @override
   String get auth_avatar_sheet_title => 'Choose an avatar';
 
   @override
@@ -1829,6 +1826,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get level_rewards_endless => 'The levels never end. Your level goes on the last frame, and your title gets a new number every ten levels.';
+
+  @override
+  String get look_avatar => 'Avatar';
+
+  @override
+  String get look_edit => 'Change my look';
 
   @override
   String get look_change => 'Frame, title and badge';

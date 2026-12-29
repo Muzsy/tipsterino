@@ -11,7 +11,6 @@ import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.d
 import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/guide/guide.dart';
-import 'package:tipsterino/src/features/notifications/presentation/widgets/news_badge.dart';
 import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
@@ -206,6 +205,7 @@ class _TeamView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
+    final unread = ref.watch(unreadTeamMessagesProvider).valueOrNull ?? 0;
     final state = ref.watch(teamMatchProvider);
     final match = state.valueOrNull;
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
@@ -272,11 +272,16 @@ class _TeamView extends ConsumerWidget {
         const SizedBox(height: 24),
         OutlinedButton.icon(
           onPressed: () => context.pushNamed('teamChat'),
-          icon: NewsBadge(
-            count: ref.watch(unreadTeamMessagesProvider).valueOrNull ?? 0,
-            child: const Icon(Icons.chat_bubble_outline),
+          icon: const Icon(Icons.chat_bubble_outline),
+          // The number has more room beside the text than on the icon.
+          label: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 8,
+            children: [
+              Flexible(child: Text(loc.teams_chat)),
+              if (unread > 0) Badge.count(count: unread, maxCount: 99),
+            ],
           ),
-          label: Text(loc.teams_chat),
         ),
         const SizedBox(height: 8),
         if (team.freePlaces > 0)
