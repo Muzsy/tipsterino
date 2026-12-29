@@ -49,7 +49,8 @@ class GiftsScreen extends ConsumerWidget {
               const SizedBox(height: 16),
               SectionTitle('$year'),
               GridView.extent(
-                maxCrossAxisExtent: 160,
+                // Two columns on a phone: the names are long words.
+                maxCrossAxisExtent: 200,
                 childAspectRatio: 0.95,
                 mainAxisSpacing: 8,
                 crossAxisSpacing: 8,

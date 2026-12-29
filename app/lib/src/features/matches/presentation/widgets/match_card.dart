@@ -45,6 +45,10 @@ class MatchCard extends ConsumerWidget {
 
     return MatchFrame(
       linkedFixtureId: hasLink ? match.id : null,
+      // The page of the match has all of it in detail.
+      helpedFixtureId: hasLink && availability == MatchAvailability.open
+          ? match.id
+          : null,
       status: switch (availability) {
         MatchAvailability.closed => loc.matches_betting_closed,
         MatchAvailability.staleOdds => loc.matches_odds_stale,

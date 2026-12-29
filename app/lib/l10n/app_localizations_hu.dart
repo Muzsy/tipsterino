@@ -4859,4 +4859,65 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get gifts_club_show => 'Látszódjon a jelvényem a profilomon';
+
+  @override
+  String get tip_helper_title => 'Tippsegéd';
+
+  @override
+  String get tip_helper_info => 'Rövid tények a meccsek alatt, tippelés közben';
+
+  @override
+  String tip_helper_place(int rank, int other) {
+    return '$rank. hely a tabellán, az ellenfél helye: $other.';
+  }
+
+  @override
+  String tip_helper_run(String run) {
+    String _temp0 = intl.Intl.selectLogic(
+      run,
+      {
+        'allWon': 'az utolsó 5 meccsét mind megnyerte.',
+        'fourWon': 'az utolsó 5 meccséből 4-et megnyert.',
+        'unbeaten': 'az utolsó 5 meccsén nem kapott ki.',
+        'allLost': 'az utolsó 5 meccsét mind elvesztette.',
+        'fourLost': 'az utolsó 5 meccséből 4-et elvesztett.',
+        'winless': 'az utolsó 5 meccsén nem nyert.',
+        'other': '',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tip_helper_absent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count játékosa biztosan hiányzik.',
+      one: 'egy játékosa biztosan hiányzik.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tip_helper_own_team(int hits, int tips) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hits,
+      locale: localeName,
+      other: '$tips tipped volt a győzelmére, ebből $hits bejött.',
+      zero: '$tips tipped volt a győzelmére, egyik sem jött be.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tip_helper_own_league(int hits, int tips) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hits,
+      locale: localeName,
+      other: 'Ebben a bajnokságban $tips tipped volt, ebből $hits bejött.',
+      zero: 'Ebben a bajnokságban $tips tipped volt, egyik sem jött be.',
+    );
+    return '$_temp0';
+  }
 }

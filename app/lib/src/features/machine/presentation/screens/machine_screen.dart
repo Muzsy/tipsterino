@@ -164,6 +164,7 @@ class _MachineScreenState extends ConsumerState<MachineScreen> {
     final ChallengeMatch(:homeGoals, :awayGoals) = match;
     return MatchFrame(
       linkedFixtureId: match.fixtureId,
+      helpedFixtureId: round.isOpenAt(now) ? match.fixtureId : null,
       key: ValueKey(match.fixtureId),
       caption: match.leagueName,
       status: match.isVoid ? loc.tip_status_void : null,

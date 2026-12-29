@@ -105,6 +105,7 @@ class _TipChooserState extends ConsumerState<TipChooser> {
 
     Widget card(Match match) => MatchFrame(
       key: ValueKey(match.id),
+      helpedFixtureId: match.id,
       caption: match.leagueName,
       center: loc.time(match.kickoffAt),
       centerNote: loc.day(match.kickoffAt.toLocal()),

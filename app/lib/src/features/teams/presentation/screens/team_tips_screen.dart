@@ -132,6 +132,7 @@ class _TeamTipsScreenState extends ConsumerState<TeamTipsScreen> {
     final tips = fixture.tips;
     return MatchFrame(
       linkedFixtureId: match.fixtureId,
+      helpedFixtureId: teamMatch.isOpenAt(now) ? match.fixtureId : null,
       key: ValueKey(match.fixtureId),
       caption: match.leagueName,
       status: match.isVoid ? loc.tip_status_void : null,
