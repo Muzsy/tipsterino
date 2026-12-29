@@ -2819,12 +2819,6 @@ abstract class AppLocalizations {
   /// **'Latest results'**
   String get play_results;
 
-  /// No description provided for @play_nothing.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing is waiting for you. Start a new game!'**
-  String get play_nothing;
-
   /// No description provided for @play_new.
   ///
   /// In en, this message translates to:
@@ -2900,8 +2894,38 @@ abstract class AppLocalizations {
   /// No description provided for @play_machine_week.
   ///
   /// In en, this message translates to:
-  /// **'Weekly round against the machine'**
+  /// **'Weekly machine battle'**
   String get play_machine_week;
+
+  /// No description provided for @play_challenged.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} challenged you!'**
+  String play_challenged(String name);
+
+  /// No description provided for @play_robot_1.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll win anyway!'**
+  String get play_robot_1;
+
+  /// No description provided for @play_robot_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you dare?'**
+  String get play_robot_2;
+
+  /// No description provided for @play_robot_3.
+  ///
+  /// In en, this message translates to:
+  /// **'This is my day!'**
+  String get play_robot_3;
+
+  /// No description provided for @play_robot_tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'See you tomorrow!'**
+  String get play_robot_tomorrow;
 
   /// No description provided for @tasks_kind_shared.
   ///

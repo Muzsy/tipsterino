@@ -131,18 +131,25 @@ flutter:
     - assets/crests/
     - assets/emoji/
     - assets/gifts/
+    - assets/play/
     - assets/tip_helper/
     - assets/reactions/
     - assets/trophies/
     - assets/looks/stickers/
     - assets/looks/stickers/avatars/
+    - assets/looks/stickers/play/
     - assets/looks/stands/
     - assets/looks/stands/avatars/
+    - assets/looks/stands/play/
     - assets/looks/buttons/
     - assets/looks/buttons/avatars/
+    - assets/looks/buttons/play/
     - assets/looks/comic/
     - assets/looks/comic/avatars/
+    - assets/looks/comic/play/
     - assets/looks/arcade/
     - assets/looks/arcade/avatars/
+    - assets/looks/arcade/play/
     - assets/looks/calm/
     - assets/looks/calm/avatars/
+    - assets/looks/calm/play/

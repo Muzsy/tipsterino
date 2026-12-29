@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_skin.dart';
 import 'hero_box.dart';
-import 'progress_segments.dart';
+import 'pitch_progress.dart';
 
 /// A task or a challenge: what to do, how far it is, what it is worth. The
 /// reward is XP, never TippCoin.
@@ -38,9 +38,6 @@ class ChallengeCard extends StatelessWidget {
   /// Where it can be done.
   final VoidCallback? onTap;
 
-  /// Above this a bar for each step would be too thin.
-  static const _maxSegments = 10;
-
   @override
   Widget build(BuildContext context) {
     final palette = AppSkin.of(context).palette;
@@ -49,7 +46,6 @@ class ChallengeCard extends StatelessWidget {
     final content = Builder(
       builder: (context) {
         final textTheme = Theme.of(context).textTheme;
-        final segments = total <= _maxSegments ? total : _maxSegments;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 8,
@@ -63,12 +59,7 @@ class ChallengeCard extends StatelessWidget {
               ],
             ),
             Text(title, style: textTheme.titleLarge),
-            ProgressSegments(
-              done: total == 0 ? 0 : done * segments ~/ total,
-              total: segments,
-              color: isFeatured ? palette.heroFigure : palette.link,
-              restColor: foreground.withValues(alpha: 0.2),
-            ),
+            PitchProgress(value: total == 0 ? 0 : done / total),
             Row(
               spacing: 8,
               children: [
@@ -78,7 +69,10 @@ class ChallengeCard extends StatelessWidget {
                     color: isFeatured ? foreground : palette.success,
                   ),
                 Expanded(child: Text(progressText)),
-                Text(rewardText, style: textTheme.titleMedium),
+                if (isFeatured)
+                  Text(rewardText, style: textTheme.titleMedium)
+                else
+                  _Reward(rewardText),
                 if (onTap != null) Icon(Icons.chevron_right, color: foreground),
               ],
             ),
@@ -106,6 +100,30 @@ class ChallengeCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _Reward extends StatelessWidget {
+  const _Reward(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final skin = AppSkin.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+      decoration: BoxDecoration(
+        color: skin.palette.hero,
+        borderRadius: skin.controlRadius,
+      ),
+      child: Text(
+        text,
+        style: Theme.of(
+          context,
+        ).textTheme.titleMedium?.copyWith(color: skin.palette.heroFigure),
       ),
     );
   }

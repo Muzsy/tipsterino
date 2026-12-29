@@ -42,9 +42,30 @@ enum AppLook {
   /// Tall picture beside a form in a wide window.
   String get panelAsset => '$_folder/panel.svg';
 
+  /// A drawing of the Play tab, one of [playDrawings].
+  String playAsset(String drawing) => '$_folder/play/$drawing.svg';
+
+  /// `left`, `right` and `middle` are two players and what is between them;
+  /// `robot` is the machine, `robot_scene` the same as part of a scene;
+  /// `pattern` is white, for behind a scene.
+  static const playDrawings = [
+    'left',
+    'right',
+    'middle',
+    'robot',
+    'robot_scene',
+    'pattern',
+  ];
+
+  String get ballAsset =>
+      this == arcade ? 'assets/play/ball_pixel.svg' : 'assets/play/ball.svg';
+
   /// [key] is one of `ProfileAvatar.keys`; every look draws all of them.
   String avatarAsset(String key) => '$_folder/avatars/$key.svg';
 }
+
+/// The ground of a drawn scene, and the text on it. The same in both modes.
+typedef SceneColors = ({Color ground, Color text});
 
 /// What a look defines in code.
 @immutable
@@ -62,6 +83,9 @@ class LookStyle {
     this.displayScale = 1,
     required this.coin,
     required this.onCoin,
+    required this.friendScene,
+    required this.machineScene,
+    required this.cupScene,
     required this.teamSvg,
     required this.teamAspectRatio,
     required this.teamHeight,
@@ -91,6 +115,11 @@ class LookStyle {
   /// The TippCoin sign.
   final Color coin;
   final Color onCoin;
+
+  /// Behind what is about playing with a friend, the machine, and a team or a cup.
+  final SceneColors friendScene;
+  final SceneColors machineScene;
+  final SceneColors cupScene;
 
   /// Draws a team in its colours, as SVG source.
   final String Function(TeamColors colors) teamSvg;

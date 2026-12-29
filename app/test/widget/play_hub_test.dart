@@ -278,7 +278,7 @@ void main() {
       ..open = [testChallenge('c')];
     await tap(tester, retry);
     expect(retry, findsNothing);
-    expect(tile(loc.challenges_versus('Zsófi')), findsOneWidget);
+    expect(tile(loc.play_challenged('Zsófi')), findsOneWidget);
   });
 
   testWidgets('the hub sorts the games by what the user has to do', (
@@ -338,6 +338,21 @@ void main() {
     await tester.pumpAndSettle();
     await tap(tester, find.text(loc.play_new_friend));
     expect(location(tester), '/challenges/new');
+  });
+
+  testWidgets('the tab starts with the new games while nothing waits', (
+    tester,
+  ) async {
+    teams.match = testTeamMatch(iTipped: true);
+    await pump(tester);
+    await tap(tester, find.text(loc.playTab));
+    expect(find.text(loc.play_waiting), findsNothing);
+    expect(
+      tester.getTopLeft(find.text(loc.play_new)).dy,
+      lessThan(tester.getTopLeft(find.text(loc.play_running)).dy),
+    );
+    await tap(tester, find.text(loc.play_new_machine));
+    expect(location(tester), startsWith('/machine/'));
   });
 
   testWidgets('a task opens the place where it can be done', (tester) async {
