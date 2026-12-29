@@ -9,6 +9,7 @@ import 'package:tipsterino/src/features/challenges/presentation/state/challenges
 import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/cups/presentation/screens/cups_screen.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/weekly_leaderboard_block.dart';
 import 'package:tipsterino/src/features/machine/presentation/state/machine_providers.dart';
@@ -130,31 +131,34 @@ class _NewGame extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionTitle(loc.play_new),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 8,
-            children: [
-              Expanded(
-                child: _NewGameCard(
-                  icon: Icons.sports_score,
-                  title: loc.play_new_friend,
-                  hint: loc.play_new_friend_hint,
-                  route: 'newChallenge',
-                ),
-              ),
-              if (ref.watch(machineGamesEnabledProvider))
+        GuideTarget(
+          spot: GuideSpot.newGame,
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 8,
+              children: [
                 Expanded(
                   child: _NewGameCard(
-                    icon: Icons.smart_toy_outlined,
-                    title: loc.play_new_machine,
-                    hint: canStart
-                        ? loc.play_new_machine_hint
-                        : loc.machine_games_used,
-                    route: canStart ? 'newMachineGame' : null,
+                    icon: Icons.sports_score,
+                    title: loc.play_new_friend,
+                    hint: loc.play_new_friend_hint,
+                    route: 'newChallenge',
                   ),
                 ),
-            ],
+                if (ref.watch(machineGamesEnabledProvider))
+                  Expanded(
+                    child: _NewGameCard(
+                      icon: Icons.smart_toy_outlined,
+                      title: loc.play_new_machine,
+                      hint: canStart
+                          ? loc.play_new_machine_hint
+                          : loc.machine_games_used,
+                      route: canStart ? 'newMachineGame' : null,
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
         if (ref.watch(cupsEnabledProvider))

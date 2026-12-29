@@ -1,11 +1,11 @@
-/// The names of the kinds and the codes are what the server sends.
+/// In the order of the shop. The codes are what the server sends.
 enum ShopItemKind {
-  phrases('phrases'),
   challengeCard('challenge_card'),
   celebration('celebration'),
 
   /// For the whole team of the buyer.
-  teamCrest('team_crest');
+  teamCrest('team_crest'),
+  phrases('phrases');
 
   const ShopItemKind(this.code);
 

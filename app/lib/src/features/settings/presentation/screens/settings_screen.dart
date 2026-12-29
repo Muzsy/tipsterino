@@ -12,6 +12,7 @@ import 'package:tipsterino/src/core/settings/display_settings.dart';
 import 'package:tipsterino/src/features/admin/domain/staff_status.dart';
 import 'package:tipsterino/src/features/admin/presentation/state/admin_providers.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
+import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/features/match_feed/presentation/state/match_feed_providers.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
@@ -87,6 +88,13 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: displayNotifier.setThemeMode,
           ),
           if (ref.watch(isInMobileBrowserProvider)) const InstallTile(),
+          if (isSignedIn && ref.watch(guideEnabledProvider))
+            ListTile(
+              leading: const Icon(Icons.explore_outlined),
+              title: Text(loc.guide_title),
+              subtitle: Text(loc.guide_hint),
+              onTap: ref.read(guideProvider.notifier).start,
+            ),
           if (canUseAccount) const _PushSwitch(),
           if (canUseAccount) const _GamePushSwitches(),
           const Divider(),

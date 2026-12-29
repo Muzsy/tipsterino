@@ -6,6 +6,7 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 import '../../domain/shop.dart';
 import '../shop_labels.dart';
 import '../state/shop_providers.dart';
+import 'phrase_bubble.dart';
 
 /// The sentences of the two players after a challenge. Until the user has sent
 /// one, the own ones are there to choose from.
@@ -59,13 +60,20 @@ class _ChallengePhrasesState extends ConsumerState<ChallengePhrases> {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 8,
           children: [
             if (theirPhrase != null)
-              _line(widget.opponentName, loc.challengePhrase(theirPhrase)),
+              PhraseBubble(
+                loc.challengePhrase(theirPhrase),
+                name: widget.opponentName,
+              ),
             if (myPhrase != null)
-              _line(loc.challenges_you, loc.challengePhrase(myPhrase))
+              PhraseBubble(
+                loc.challengePhrase(myPhrase),
+                name: loc.challenges_you,
+                isMine: true,
+              )
             else ...[
               Text(
                 loc.phrase_choose,
@@ -93,16 +101,4 @@ class _ChallengePhrasesState extends ConsumerState<ChallengePhrases> {
       ),
     );
   }
-
-  Widget _line(String name, String text) => Text.rich(
-    TextSpan(
-      children: [
-        TextSpan(
-          text: '$name: ',
-          style: const TextStyle(fontWeight: FontWeight.w700),
-        ),
-        TextSpan(text: text),
-      ],
-    ),
-  );
 }

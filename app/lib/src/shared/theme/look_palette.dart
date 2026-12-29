@@ -77,4 +77,37 @@ class LookPalette {
   final Color onNavSelected;
   final Color success;
   final Color error;
+
+  /// The same with another eye-catching block, for one that has its own colours.
+  LookPalette withHero({
+    required Color hero,
+    required Color onHero,
+    required Color heroFigure,
+  }) => LookPalette(
+    brightness: brightness,
+    ground: ground,
+    card: card,
+    cardBorder: cardBorder,
+    raised: raised,
+    ink: ink,
+    muted: muted,
+    line: line,
+    primary: primary,
+    onPrimary: onPrimary,
+    link: link,
+    tint: tint,
+    hero: hero,
+    onHero: onHero,
+    heroFigure: heroFigure,
+    accent: accent,
+    onAccent: onAccent,
+    bar: bar,
+    onBar: onBar,
+    nav: nav,
+    onNav: onNav,
+    navSelected: navSelected,
+    onNavSelected: onNavSelected,
+    success: success,
+    error: error,
+  );
 }

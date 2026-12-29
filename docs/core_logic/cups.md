@@ -36,7 +36,7 @@ Bekapcsolás előtt az adatkezelési tájékoztatóba be kell kerülnie, hogy a 
 - Push csak emlékeztetőként megy, a naponta legfeljebb egy közös emlékeztetőben (`docs/core_logic/push.md`).
 
 ## Szerver
-Migráció: `20261229160000_friend_cups.sql`, ellenőrzés: `supabase/sql_checks/cups_checks.sql`. A fordulókat az `open_cup_rounds()` nyitja negyedóránként, és a `settle_cup_rounds()` zárja ötpercenként. A táblákhoz a kliens nem fér hozzá, csak a függvényekhez.
+Migráció: `20261229180000_friend_cups.sql`, ellenőrzés: `supabase/sql_checks/cups_checks.sql`. A fordulókat az `open_cup_rounds()` nyitja negyedóránként, és a `settle_cup_rounds()` zárja ötpercenként. A táblákhoz a kliens nem fér hozzá, csak a függvényekhez.
 
 ## Ismert hiány
 A kupa nevét nem lehet jelenteni. A név csak a meghívottaknak és a link birtokosainak látszik.
