@@ -29,6 +29,13 @@ extension BetLabels on AppLocalizations {
     TicketStatus.unknown => ticket_status_unknown,
   };
 
+  /// Expected winnings of an open ticket, the credited amount of a settled one.
+  String ticketPayoutLabel(Ticket ticket) => ticket.payout == null
+      ? ticket_expected_payout
+      : ticket.status == TicketStatus.refunded
+      ? wallet_type_refund
+      : ticket_payout;
+
   String tipStatus(TipStatus status) => switch (status) {
     TipStatus.open => tip_status_open,
     TipStatus.won => tip_status_won,

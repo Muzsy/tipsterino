@@ -60,10 +60,9 @@ class ShopScreen extends ConsumerWidget {
               ),
             )
           : state.hasError && !state.isLoading
-          ? MessageView(
+          ? MessageView.error(
               text: loc.shop_load_error,
-              actionLabel: loc.common_retry,
-              onAction: () => ref.invalidate(shopProvider),
+              onRetry: () => ref.invalidate(shopProvider),
             )
           : const Center(child: CircularProgressIndicator()),
     );

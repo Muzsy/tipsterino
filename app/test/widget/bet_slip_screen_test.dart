@@ -19,6 +19,7 @@ import 'package:tipsterino/src/features/bets/presentation/screens/bets_screen.da
 import 'package:tipsterino/src/features/bets/presentation/screens/ticket_screen.dart';
 import 'package:tipsterino/src/features/bets/presentation/state/ticket_submission_provider.dart';
 import 'package:tipsterino/src/features/bets/presentation/state/tickets_providers.dart';
+import 'package:tipsterino/src/features/bets/presentation/widgets/ticket_paper.dart';
 import 'package:tipsterino/src/features/wallet/application/wallet_providers.dart';
 import 'package:tipsterino/src/features/wallet/domain/coin_transaction.dart';
 
@@ -415,9 +416,59 @@ void main() {
     expect(find.text(loc.tickets_load_error), findsOneWidget);
 
     tickets.fails = false;
-    await tester.tap(button(loc.matches_retry));
+    await tester.tap(button(loc.common_retry));
     await tester.pumpAndSettle();
     expect(find.text(loc.tickets_empty_open), findsOneWidget);
+  });
+
+  testWidgets('a ticket shows how each of its tips went', (tester) async {
+    TicketTip tip(int id, TipStatus status) => TicketTip(
+      fixtureId: id,
+      leagueName: 'NB I',
+      homeTeam: 'Home $id',
+      awayTeam: 'Away $id',
+      kickoffAt: DateTime.utc(2026, 12, 25),
+      outcome: BetOutcome.home,
+      odds: 2,
+      status: status,
+    );
+    Ticket ticket(String id, TicketStatus status, List<TipStatus> tips) =>
+        Ticket(
+          id: id,
+          status: status,
+          stake: 100,
+          totalOdds: 4,
+          potentialPayout: 400,
+          payout: status == TicketStatus.open ? null : 0,
+          createdAt: DateTime.utc(2026, 12, 25),
+          settledAt: status == TicketStatus.open
+              ? null
+              : DateTime.utc(2026, 12, 26),
+          nextKickoffAt: DateTime.utc(2100),
+          tips: [for (final (i, status) in tips.indexed) tip(i, status)],
+        );
+    tickets
+      ..open = [
+        ticket('open', TicketStatus.open, [
+          TipStatus.won,
+          for (var i = 0; i < 7; i++) TipStatus.open,
+        ]),
+      ]
+      ..settled = [
+        ticket('lost', TicketStatus.lost, [TipStatus.won, TipStatus.lost]),
+      ];
+    await pumpApp(tester, location: '/bets');
+    expect(find.text(loc.ticket_tips_won(1)), findsOneWidget);
+    expect(find.byType(TipMark), findsNWidgets(6));
+    expect(find.text('+2'), findsOneWidget);
+
+    await tester.tap(find.text(loc.tickets_tab_settled));
+    await tester.pumpAndSettle();
+    expect(find.text(loc.ticket_tips_won_of(1, 2)), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('Home 1 – Away 1: ${loc.tip_status_lost}')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('an unknown ticket and a failed load are told apart', (
@@ -428,7 +479,7 @@ void main() {
     expect(find.text(loc.ticket_load_error), findsOneWidget);
 
     tickets.fails = false;
-    await tester.tap(button(loc.matches_retry));
+    await tester.tap(button(loc.common_retry));
     await tester.pumpAndSettle();
     expect(find.text(loc.ticket_not_found), findsOneWidget);
   });

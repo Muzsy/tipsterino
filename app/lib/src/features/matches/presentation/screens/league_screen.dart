@@ -41,10 +41,9 @@ class _LeagueScreenState extends ConsumerState<LeagueScreen> {
         body: state.isLoading && !state.hasValue
             ? const Center(child: CircularProgressIndicator())
             : state.hasError
-            ? MessageView(
+            ? MessageView.error(
                 text: loc.league_load_error,
-                actionLabel: loc.common_retry,
-                onAction: () => ref.invalidate(provider),
+                onRetry: () => ref.invalidate(provider),
               )
             : table == null
             ? MessageView(text: loc.league_empty)

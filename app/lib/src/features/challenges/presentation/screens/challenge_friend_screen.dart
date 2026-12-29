@@ -30,13 +30,13 @@ class ChallengeFriendScreen extends ConsumerWidget {
                 .when(
                   loading: () =>
                       const Center(child: CircularProgressIndicator()),
-                  error: (_, _) => MessageView(
+                  error: (_, _) => MessageView.error(
                     text: loc.challenges_error_generic,
-                    actionLabel: loc.common_retry,
-                    onAction: () => ref.invalidate(acceptedFriendsProvider),
+                    onRetry: () => ref.invalidate(acceptedFriendsProvider),
                   ),
                   data: (friends) => friends.isEmpty
                       ? MessageView(
+                          scene: MessageScene.friends,
                           text: loc.challenges_no_friends,
                           actionLabel: loc.challenges_find_friends,
                           onAction: () => context.pushNamed('friends'),

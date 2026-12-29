@@ -105,11 +105,7 @@ class _TeamScreenState extends ConsumerState<TeamScreen> {
             : state.isLoading
             ? const Center(child: CircularProgressIndicator())
             : state.hasError
-            ? MessageView(
-                text: loc.teams_load_error,
-                actionLabel: loc.common_retry,
-                onAction: _refresh,
-              )
+            ? MessageView.error(text: loc.teams_load_error, onRetry: _refresh)
             : _WithoutTeam(onCreate: _isCreating ? null : _create),
       ),
     );

@@ -111,10 +111,13 @@ class _TeamOpponentsScreenState extends ConsumerState<TeamOpponentsScreen> {
             )
           : state.isLoading
           ? const Center(child: CircularProgressIndicator())
+          : state.hasError
+          ? MessageView.error(
+              text: loc.teams_rival_load_error,
+              onRetry: _refresh,
+            )
           : MessageView(
-              text: state.hasError
-                  ? loc.teams_rival_load_error
-                  : loc.teams_unavailable,
+              text: loc.teams_unavailable,
               actionLabel: loc.common_retry,
               onAction: _refresh,
             ),

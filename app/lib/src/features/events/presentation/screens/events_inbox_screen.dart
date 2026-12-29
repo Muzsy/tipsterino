@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/badges/presentation/widgets/badges_card.dart';
+import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/chat/providers/chat_providers.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
@@ -16,11 +17,13 @@ import 'package:tipsterino/src/features/teams/presentation/widgets/team_invitati
 import 'package:tipsterino/src/features/teams/presentation/team_labels.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
+import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
 import 'package:tipsterino/src/features/events/domain/events_filter.dart';
 
 import '../../application/user_events_provider.dart';
 import '../../domain/user_event.dart';
+import '../widgets/event_picture.dart';
 
 class EventsInboxScreen extends ConsumerStatefulWidget {
   const EventsInboxScreen({super.key});
@@ -81,9 +84,6 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     final state = ref.watch(userEventsProvider);
     final notifier = ref.read(userEventsProvider.notifier);
     final theme = Theme.of(context);
-    final titleStyle = theme.textTheme.titleMedium?.copyWith(
-      fontWeight: FontWeight.w600,
-    );
     final bodyStyle = theme.textTheme.bodyMedium;
     final filteredItems = state.filteredItems;
     final unreadEvents =
@@ -117,7 +117,11 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     } else if (state.errorMessage != null && isEmpty) {
       content = _buildErrorState(state.errorMessage!, bodyStyle);
     } else if (isEmpty) {
-      content = _buildEmptyState(loc, titleStyle, bodyStyle);
+      content = MessageView(
+        scene: MessageScene.quiet,
+        text: loc.eventsEmptyTitle,
+        hint: loc.eventsEmptyBody,
+      );
     } else {
       content = _buildList(
         context,
@@ -224,6 +228,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     final rows = [
       for (final invitation in invitations ?? const <TeamInvitation>[])
         _InboxRow(
+          picture: EventPicture.person(invitation.inviter),
           time: invitation.createdAt,
           isUnread: true,
           title: loc.teams_invitation(
@@ -245,6 +250,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
         ),
       if (inTeam > 0)
         _InboxRow(
+          picture: const EventPicture.person(null),
           time: null,
           isUnread: true,
           title: loc.notice_team_message,
@@ -253,6 +259,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
         ),
       for (final request in receivedRequests(requests ?? const []))
         _InboxRow(
+          picture: EventPicture.person(request.profile),
           time: request.createdAt,
           isUnread: true,
           title: loc.notice_friend_request(request.profile.nickname),
@@ -262,14 +269,13 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     ];
     for (final sender in {...unread.keys, ...latest.keys}) {
       final count = unread[sender] ?? 0;
-      final nickname = ref
-          .watch(publicProfileProvider(sender))
-          .valueOrNull
-          ?.nickname;
+      final profile = ref.watch(publicProfileProvider(sender)).valueOrNull;
+      final nickname = profile?.nickname;
       // Nobody can be written to without a visible profile.
       if (nickname == null && count == 0) continue;
       rows.add(
         _InboxRow(
+          picture: EventPicture.person(profile),
           time: latest[sender],
           isUnread: count > 0,
           title: nickname == null
@@ -296,6 +302,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     final rows = [
       for (final event in state.filteredItems)
         _InboxRow(
+          picture: EventPicture(event),
           time: event.createdAt,
           isUnread: event.isUnread,
           title: _mapTitle(event, loc),
@@ -382,26 +389,6 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     );
   }
 
-  Widget _buildEmptyState(
-    AppLocalizations loc,
-    TextStyle? titleStyle,
-    TextStyle? bodyStyle,
-  ) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Text(loc.eventsEmptyTitle, style: titleStyle),
-        const SizedBox(height: 8),
-        Text(
-          loc.eventsEmptyBody,
-          style: bodyStyle,
-          textAlign: TextAlign.center,
-        ),
-      ],
-    );
-  }
-
   Widget _buildList(
     BuildContext context,
     UserEventsState state,
@@ -414,6 +401,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
         ? const NeverScrollableScrollPhysics()
         : const AlwaysScrollableScrollPhysics();
     final theme = Theme.of(context);
+    final skin = AppSkin.of(context);
     final hasItems = rows.isNotEmpty;
     final loadingExtras = hasItems && state.isLoadingMore ? 1 : 0;
     final itemCount = hasItems ? rows.length + loadingExtras : 1;
@@ -435,19 +423,12 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
               controller: _scrollController,
               physics: listPhysics,
               itemCount: itemCount,
-              separatorBuilder: (context, index) =>
-                  Divider(color: theme.dividerColor, height: 1),
+              separatorBuilder: (context, index) => const SizedBox(height: 4),
               itemBuilder: (context, index) {
                 if (!hasItems) {
-                  return Column(
-                    children: [
-                      const SizedBox(height: 32),
-                      Text(
-                        loc.eventsEmptyBody,
-                        style: theme.textTheme.bodyMedium,
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
+                  return MessageView(
+                    scene: MessageScene.quiet,
+                    text: loc.eventsEmptyTitle,
                   );
                 }
 
@@ -460,8 +441,16 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
 
                 final row = rows[index];
                 return ListTile(
-                  contentPadding: const EdgeInsets.symmetric(vertical: 8),
-                  leading: _buildUnreadIndicator(row.isUnread, theme),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
+                  shape: RoundedRectangleBorder(borderRadius: skin.cardRadius),
+                  tileColor: row.isUnread
+                      ? skin.palette.tint
+                      : skin.palette.card,
+                  leading: row.picture,
+                  trailing: row.isUnread ? _unreadDot(skin) : null,
                   title: Text(
                     row.title,
                     style: row.isUnread
@@ -524,18 +513,14 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     );
   }
 
-  Widget _buildUnreadIndicator(bool isUnread, ThemeData theme) {
-    final primary = theme.colorScheme.secondary;
-    final transparentIndicator = theme.colorScheme.onSurface.withAlpha(0);
-    return Container(
-      width: 12,
-      height: 12,
-      decoration: BoxDecoration(
-        color: isUnread ? primary : transparentIndicator,
-        shape: BoxShape.circle,
-      ),
-    );
-  }
+  Widget _unreadDot(AppSkin skin) => Container(
+    width: 12,
+    height: 12,
+    decoration: BoxDecoration(
+      color: skin.palette.primary,
+      shape: BoxShape.circle,
+    ),
+  );
 
   VoidCallback? _onTap(UserEvent event, UserEventsNotifier notifier) {
     final (route, parameters) = switch (event) {
@@ -701,6 +686,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
 /// An event, a conversation, a friend request or an invitation into a team.
 class _InboxRow {
   const _InboxRow({
+    required this.picture,
     required this.time,
     required this.isUnread,
     required this.title,
@@ -709,6 +695,7 @@ class _InboxRow {
     this.actions,
   });
 
+  final Widget picture;
   final DateTime? time;
   final bool isUnread;
   final String title;

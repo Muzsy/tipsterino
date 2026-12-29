@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
 import 'package:tipsterino/src/features/chat/data/chat_repository.dart';
 import 'package:tipsterino/src/features/chat/domain/chat_exception.dart';
@@ -242,17 +243,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               child: messagesAsync.when(
                 data: (messages) {
                   if (messages.isEmpty) {
-                    return Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: Text(
-                          loc.chat_empty_state,
-                          style: theme.textTheme.bodyLarge?.copyWith(
-                            color: colorScheme.onSurfaceVariant,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
+                    return MessageView(
+                      scene: MessageScene.chat,
+                      text: loc.chat_empty_state,
+                      hint: loc.chat_empty_hint,
                     );
                   }
                   return NotificationListener<ScrollNotification>(

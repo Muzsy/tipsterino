@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 
 import '../../domain/staff_status.dart';
@@ -26,14 +25,11 @@ class StaffGate extends ConsumerWidget {
         if (context.mounted) context.go('/home');
       });
     }
-    final loc = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(),
       body: status.hasError && !status.isLoading
-          ? MessageView(
-              text: loc.unknown_error_try_again,
-              actionLabel: loc.common_retry,
-              onAction: () => ref.invalidate(staffStatusProvider),
+          ? MessageView.error(
+              onRetry: () => ref.invalidate(staffStatusProvider),
             )
           : const Center(child: CircularProgressIndicator()),
     );

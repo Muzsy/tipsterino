@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
@@ -10,13 +11,15 @@ import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/shared/widgets/look_picture.dart';
+import 'package:tipsterino/src/shared/widgets/paper_rain.dart';
+import 'package:tipsterino/src/shared/widgets/pop_in.dart';
 
 import '../../domain/ticket.dart';
 import '../bet_labels.dart';
 import '../state/tickets_providers.dart';
-import '../widgets/label_value_row.dart';
 import '../widgets/message_view.dart';
 import '../widgets/ticket_card.dart';
+import '../widgets/ticket_paper.dart';
 
 /// Details of a submitted ticket.
 class TicketScreen extends ConsumerWidget {
@@ -38,13 +41,15 @@ class TicketScreen extends ConsumerWidget {
           // ticket on screen.
           skipLoadingOnRefresh: !ticket.hasError,
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (_, _) => MessageView(
+          error: (_, _) => MessageView.error(
             text: loc.ticket_load_error,
-            actionLabel: loc.matches_retry,
-            onAction: () => ref.invalidate(ticketProvider(ticketId)),
+            onRetry: () => ref.invalidate(ticketProvider(ticketId)),
           ),
           data: (ticket) => ticket == null
-              ? MessageView(text: loc.ticket_not_found)
+              ? MessageView(
+                  scene: MessageScene.ticket,
+                  text: loc.ticket_not_found,
+                )
               : RefreshIndicator(
                   onRefresh: () async {
                     try {
@@ -75,35 +80,93 @@ class _TicketDetails extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
     final settledAt = ticket.settledAt;
+    final isWon = ticket.status == TicketStatus.won;
+    final color = ticketColors(context, ticket.status).text;
 
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(16),
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                loc.ticket_tips_count(ticket.tips.length),
-                style: textTheme.titleLarge,
+        TicketPaper(
+          ticket: ticket,
+          cover: isWon ? const PaperRain() : null,
+          header: Row(
+            spacing: 8,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      loc.ticketPayoutLabel(ticket),
+                      style: textTheme.bodyMedium?.copyWith(color: color),
+                    ),
+                    Text(
+                      loc.coins(ticket.payout ?? ticket.potentialPayout),
+                      style: textTheme.headlineSmall?.copyWith(color: color),
+                    ),
+                  ],
+                ),
               ),
+              if (ticket.status != TicketStatus.lost)
+                PopIn(
+                  child: SvgPicture.asset(
+                    isWon
+                        ? 'assets/reactions/party.svg'
+                        : 'assets/play/coins.svg',
+                    height: 56,
+                    excludeFromSemantics: true,
+                  ),
+                ),
+            ],
+          ),
+          parts: [
+            Column(
+              children: [
+                for (final (index, tip) in ticket.tips.indexed) ...[
+                  if (index > 0) const Divider(height: 1),
+                  _TipTile(tip, now: now),
+                ],
+              ],
             ),
-            TicketStatusLabel(ticket.status),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 8,
+              children: [
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: 20,
+                  runSpacing: 4,
+                  children: [
+                    TicketNumbers(ticket),
+                    TicketFigure(
+                      label: loc.ticket_created_at,
+                      value: loc.dateTime(ticket.createdAt),
+                    ),
+                  ],
+                ),
+                if (settledAt != null)
+                  Text(
+                    loc.ticket_settled_at(loc.dateTime(settledAt)),
+                    style: textTheme.bodySmall,
+                  ),
+                Row(
+                  spacing: 12,
+                  children: [
+                    Expanded(
+                      child: SelectableText(
+                        loc.ticket_id(ticket.id),
+                        style: textTheme.bodySmall,
+                      ),
+                    ),
+                    TicketBarcode(ticket.id),
+                  ],
+                ),
+              ],
+            ),
           ],
         ),
-        const SizedBox(height: 8),
-        LabelValueRow(loc.bet_slip_stake, loc.coins(ticket.stake)),
-        LabelValueRow(loc.bet_slip_total_odds, loc.odds(ticket.totalOdds)),
-        TicketPayoutRow(ticket),
         if (ticket.status == TicketStatus.lost) TicketRescueCard(ticket.id),
-        const Divider(),
-        for (final tip in ticket.tips) _TipTile(tip, now: now),
-        const Divider(),
-        LabelValueRow(loc.ticket_created_at, loc.dateTime(ticket.createdAt)),
-        if (settledAt != null)
-          Text(loc.ticket_settled_at(loc.dateTime(settledAt))),
-        const SizedBox(height: 8),
-        SelectableText(loc.ticket_id(ticket.id), style: textTheme.bodySmall),
         const SizedBox(height: 8),
         Text(loc.matches_market_note, style: textTheme.bodySmall),
       ],
@@ -149,17 +212,24 @@ class _TipTile extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Text(loc.odds(tip.odds), style: theme.textTheme.titleMedium),
-          Text(
-            isWaiting
-                ? loc.ticket_waiting_for_result
-                : loc.tipStatus(tip.status),
-            style: theme.textTheme.labelMedium?.copyWith(
-              color: switch (tip.status) {
-                TipStatus.won => AppSkin.of(context).palette.success,
-                TipStatus.lost => colors.error,
-                _ => colors.onSurfaceVariant,
-              },
-            ),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 4,
+            children: [
+              TipMark(tip.status, size: 18),
+              Text(
+                isWaiting
+                    ? loc.ticket_waiting_for_result
+                    : loc.tipStatus(tip.status),
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: switch (tip.status) {
+                    TipStatus.won => AppSkin.of(context).palette.success,
+                    TipStatus.lost => colors.error,
+                    _ => colors.onSurfaceVariant,
+                  },
+                ),
+              ),
+            ],
           ),
         ],
       ),

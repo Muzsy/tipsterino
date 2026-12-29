@@ -108,10 +108,9 @@ class _CupInviteScreenState extends ConsumerState<CupInviteScreen> {
             )
           : state.isLoading
           ? const Center(child: CircularProgressIndicator())
-          : MessageView(
+          : MessageView.error(
               text: state.hasError ? loc.cups_load_error : loc.cups_not_found,
-              actionLabel: loc.common_retry,
-              onAction: () => ref.invalidate(cupsProvider),
+              onRetry: () => ref.invalidate(cupsProvider),
             ),
     );
   }

@@ -33,6 +33,7 @@ class BetSlipScreen extends ConsumerWidget {
       ),
       body: slip.picks.isEmpty
           ? MessageView(
+              scene: MessageScene.ticket,
               text: loc.bet_slip_empty,
               actionLabel: loc.bet_slip_to_matches,
               onAction: () => context.go('/matches'),

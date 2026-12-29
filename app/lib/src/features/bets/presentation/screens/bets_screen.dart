@@ -26,6 +26,7 @@ class BetsScreen extends ConsumerWidget {
       return Scaffold(
         appBar: AppBar(title: Text(loc.betsTab)),
         body: MessageView(
+          scene: MessageScene.ticket,
           text: loc.tickets_guest_notice,
           actionLabel: loc.logInButton,
           onAction: () =>
@@ -99,10 +100,9 @@ class _Footer extends StatelessWidget {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     if (state.hasError) {
-      return MessageView(
+      return MessageView.error(
         text: loc.tickets_load_error,
-        actionLabel: loc.matches_retry,
-        onAction: notifier.loadMore,
+        onRetry: notifier.loadMore,
       );
     }
     if (state.isLoading || state.items.isNotEmpty && state.hasMore) {
@@ -120,9 +120,14 @@ class _Footer extends StatelessWidget {
     }
     if (state.items.isNotEmpty) return const SizedBox.shrink();
     return settled
-        ? MessageView(text: loc.tickets_empty_settled)
+        ? MessageView(
+            scene: MessageScene.ticket,
+            text: loc.tickets_empty_settled,
+          )
         : MessageView(
+            scene: MessageScene.ticket,
             text: loc.tickets_empty_open,
+            hint: loc.tickets_empty_hint,
             actionLabel: loc.bet_slip_to_matches,
             onAction: () => context.go('/matches'),
           );

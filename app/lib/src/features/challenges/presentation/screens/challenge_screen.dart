@@ -8,7 +8,6 @@ import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
-import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/gifts/gifts.dart';
 import 'package:tipsterino/src/features/match_questions/presentation/widgets/match_questions_section.dart';
@@ -19,6 +18,8 @@ import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/scoreboard.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/ringed_avatar.dart';
+import 'package:tipsterino/src/shared/widgets/player_name.dart';
 
 import '../../domain/challenge.dart';
 import '../challenge_labels.dart';
@@ -173,10 +174,9 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
             : state.isLoading
             ? const Center(child: CircularProgressIndicator())
             : state.hasError
-            ? MessageView(
+            ? MessageView.error(
                 text: loc.challenges_load_error,
-                actionLabel: loc.common_retry,
-                onAction: () =>
+                onRetry: () =>
                     ref.invalidate(challengeProvider(widget.challengeId)),
               )
             : MessageView(text: loc.challenges_not_found),
@@ -387,7 +387,7 @@ class _Side extends ConsumerWidget {
     // Becomes smaller, and not an oval, beside a score on a small phone.
     final avatar = FittedBox(
       fit: BoxFit.scaleDown,
-      child: ProfileAvatar(profile: profile, radius: 44),
+      child: RingedAvatar(profile: profile, radius: 44),
     );
     return Column(
       spacing: 4,
@@ -401,12 +401,7 @@ class _Side extends ConsumerWidget {
           )
         else
           avatar,
-        Text(
-          name,
-          textAlign: TextAlign.center,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-        ),
+        PlayerName(name),
       ],
     );
   }

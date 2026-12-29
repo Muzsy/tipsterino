@@ -95,10 +95,9 @@ class _TeamTipsScreenState extends ConsumerState<TeamTipsScreen> {
           : state.isLoading
           ? const Center(child: CircularProgressIndicator())
           : state.hasError
-          ? MessageView(
+          ? MessageView.error(
               text: loc.teams_load_error,
-              actionLabel: loc.common_retry,
-              onAction: () => ref.invalidate(teamMatchProvider),
+              onRetry: () => ref.invalidate(teamMatchProvider),
             )
           : MessageView(text: loc.teams_no_match),
     );

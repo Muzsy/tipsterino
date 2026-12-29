@@ -176,10 +176,9 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
           : state.isLoading
           ? const Center(child: CircularProgressIndicator())
           : state.hasError
-          ? MessageView(
+          ? MessageView.error(
               text: loc.profile_load_error,
-              actionLabel: loc.common_retry,
-              onAction: () => ref.invalidate(profileProvider(widget.userId)),
+              onRetry: () => ref.invalidate(profileProvider(widget.userId)),
             )
           : MessageView(text: loc.profile_unavailable),
     );

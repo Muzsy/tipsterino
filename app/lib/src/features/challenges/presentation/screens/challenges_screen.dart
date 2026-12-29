@@ -110,10 +110,9 @@ class _ChallengeList extends ConsumerWidget {
     if (challenges == null || state.hasError) {
       return state.isLoading
           ? const Center(child: CircularProgressIndicator())
-          : MessageView(
+          : MessageView.error(
               text: loc.challenges_load_error,
-              actionLabel: loc.common_retry,
-              onAction: () => ref.invalidate(challengesProvider(closed)),
+              onRetry: () => ref.invalidate(challengesProvider(closed)),
             );
     }
     return RefreshIndicator(
@@ -132,9 +131,11 @@ class _ChallengeList extends ConsumerWidget {
         children: [
           if (challenges.isEmpty)
             MessageView(
+              scene: closed ? MessageScene.games : MessageScene.challenge,
               text: closed
                   ? loc.challenges_empty_closed
                   : loc.challenges_empty_open,
+              hint: closed ? null : loc.challenges_empty_hint,
             ),
           for (final challenge in challenges)
             ChallengeTile(

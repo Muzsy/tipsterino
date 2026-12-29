@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
@@ -46,7 +47,13 @@ class ClosedGamesScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(loc.play_closed)),
       body: rows.isEmpty && !hasError
           ? games.isLoaded && past.hasValue
-                ? MessageView(text: loc.play_closed_empty)
+                ? MessageView(
+                    scene: MessageScene.games,
+                    text: loc.play_closed_empty,
+                    hint: loc.play_closed_empty_hint,
+                    actionLabel: loc.play_new,
+                    onAction: () => context.go('/play'),
+                  )
                 : const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
               onRefresh: () async {

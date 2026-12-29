@@ -72,10 +72,9 @@ class _MembershipScreenState extends ConsumerState<MembershipScreen> {
       body: _isChecking || state.isLoading && !state.hasValue
           ? const Center(child: CircularProgressIndicator())
           : state.hasError
-          ? MessageView(
+          ? MessageView.error(
               text: loc.membership_load_error,
-              actionLabel: loc.common_retry,
-              onAction: () => ref.invalidate(membershipProvider),
+              onRetry: () => ref.invalidate(membershipProvider),
             )
           : switch (state.valueOrNull) {
               null => RobotMessage(text: loc.membership_unavailable),

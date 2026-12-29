@@ -39,6 +39,7 @@ class MatchFeedScreen extends ConsumerWidget {
                 children: [
                   if (cards.isEmpty)
                     MessageView(
+                      scene: MessageScene.friends,
                       text: loc.feed_empty,
                       actionLabel: loc.feed_tip,
                       onAction: () => context.go('/matches'),
@@ -57,10 +58,9 @@ class MatchFeedScreen extends ConsumerWidget {
             )
           : state.isLoading
           ? const Center(child: CircularProgressIndicator())
-          : MessageView(
+          : MessageView.error(
               text: loc.feed_load_error,
-              actionLabel: loc.common_retry,
-              onAction: () => ref.invalidate(matchFeedProvider),
+              onRetry: () => ref.invalidate(matchFeedProvider),
             ),
     );
   }

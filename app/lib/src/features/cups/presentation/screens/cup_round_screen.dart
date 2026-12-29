@@ -109,10 +109,9 @@ class _CupRoundScreenState extends ConsumerState<CupRoundScreen> {
           : state.isLoading
           ? const Center(child: CircularProgressIndicator())
           : state.hasError
-          ? MessageView(
+          ? MessageView.error(
               text: loc.cups_load_error,
-              actionLabel: loc.common_retry,
-              onAction: () => ref.invalidate(provider),
+              onRetry: () => ref.invalidate(provider),
             )
           : MessageView(text: loc.cups_not_found),
     );

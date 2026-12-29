@@ -77,6 +77,11 @@ Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre
 | `Podium` | a Ranglista első három helye; azonos helyezés azonos magasságú fokon áll |
 | `TeamSquad` | a csapat minden tagja az avatarjával: ki tippelt már, és mennyit hozott |
 | `ProfilePanel` | a profil teteje: avatar, mez, név, szint |
+| `MessageView` | üres oldal és hiba: rajz a kinézet szereplőivel, szöveg, és ha van következő lépés, gomb. A rajzot a `MessageScene` választja ki. Betöltési hibához mindig a `MessageView.error` kell |
+| `TicketPaper`, `TicketTeams`, `TipMark` | szelvény alakú kártya pecséttel, rajta a csapatok, és hogy bejött-e a tipp |
+| `EventPicture` | az Értesítések sorának rajza; új eseménytípushoz itt kell képet választani |
+| `RingedAvatar` | avatar rajzos háttéren: a fehér gyűrűtől az azonos színű keret is látszik |
+| `PlayerName` | név keskeny helyen: a hosszú szó kisebb betűt kap, nem törik ketté |
 | `PopIn` | rajz, amely beugrik a helyére |
 | `NewsBadge` | új dolgok száma egy ikonon |
 | `NotificationsBell` | harang a fő oldalak fejlécében, az olvasatlanok számával |

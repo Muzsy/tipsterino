@@ -98,10 +98,9 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
                 ? _Places(leaderboard: leaderboard, query: query)
                 : state.isLoading
                 ? const Center(child: CircularProgressIndicator())
-                : MessageView(
+                : MessageView.error(
                     text: loc.leaderboard_load_error,
-                    actionLabel: loc.common_retry,
-                    onAction: () => ref.invalidate(leaderboardProvider(query)),
+                    onRetry: () => ref.invalidate(leaderboardProvider(query)),
                   ),
           ),
         ],
@@ -145,6 +144,7 @@ class _Places extends ConsumerWidget {
               children: [
                 if (entries.isEmpty)
                   MessageView(
+                    scene: MessageScene.games,
                     text: loc.leaderboard_empty,
                     actionLabel: loc.bet_slip_to_matches,
                     onAction: () => context.go('/matches'),
@@ -170,6 +170,7 @@ class _Places extends ConsumerWidget {
                 ],
                 if (hasFriendsHint)
                   MessageView(
+                    scene: MessageScene.friends,
                     text: loc.leaderboard_no_friends,
                     actionLabel: loc.friends_title,
                     onAction: () => context.pushNamed('friends'),
