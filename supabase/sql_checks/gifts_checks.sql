@@ -102,6 +102,12 @@ BEGIN
   INSERT INTO public.club_months (user_id, month)
   SELECT pg_temp.uid('a'), (public.gift_month() + make_interval(months => step))::date
     FROM unnest(ARRAY[-2, 0, 1]) AS step;
+  PERFORM pg_temp.expect('paid months alone are no badge',
+    pg_temp.act('b', format('public.get_club_badge(%L)', pg_temp.uid('a')))::text, NULL);
+  INSERT INTO public.memberships (subscription_id, user_id, status, billing_interval, started_at,
+                                  period_start, period_end, is_abroad)
+  VALUES ('sub_gifts', pg_temp.uid('a'), 'active', 'month', now() - interval '3 months', now(),
+          now() + interval '1 month', false);
   PERFORM pg_temp.expect('of a paid month', pg_temp.gift('a', 'gift_past'), 'owned new');
   PERFORM pg_temp.expect('of a missed month', coalesce(pg_temp.gift('a', 'gift_last'), ''), '');
   PERFORM pg_temp.expect('of a month ahead', pg_temp.gift('a', 'gift_next'), '');
@@ -112,7 +118,7 @@ BEGIN
   PERFORM pg_temp.act('a', 'public.set_club_badge_hidden(false)');
   INSERT INTO public.blocks (blocker_id, blocked_id) VALUES (pg_temp.uid('a'), pg_temp.uid('c'));
   PERFORM pg_temp.expect('blocked', pg_temp.act('c', format('public.get_club_badge(%L)', pg_temp.uid('a')))::text, NULL);
-  DELETE FROM public.club_months WHERE user_id = pg_temp.uid('a') AND month = public.gift_month();
+  UPDATE public.memberships SET status = 'canceled' WHERE subscription_id = 'sub_gifts';
   PERFORM pg_temp.expect('over', pg_temp.act('b', format('public.get_club_badge(%L)', pg_temp.uid('a')))::text, NULL);
   PERFORM pg_temp.expect('gifts stay', pg_temp.gift('a', 'gift_past'), 'owned new');
 

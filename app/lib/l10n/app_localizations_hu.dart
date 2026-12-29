@@ -5043,4 +5043,169 @@ class AppLocalizationsHu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get membership_title => 'Klubtagság';
+
+  @override
+  String get membership_open => 'Több játék klubtagsággal';
+
+  @override
+  String get membership_headline => 'Játssz többet a barátaiddal!';
+
+  @override
+  String get membership_intro => 'A klubtagsággal több játékod van egy nap, és te szervezheted a kupát.';
+
+  @override
+  String membership_machine(int member, int free) {
+    return 'Naponta $member játék a gép ellen (ingyen $free)';
+  }
+
+  @override
+  String membership_challenges(int member, int free) {
+    return 'Naponta $member kihívást indíthatsz (ingyen $free)';
+  }
+
+  @override
+  String get membership_cups => 'Baráti kupát szervezhetsz, a barátaid ingyen játszanak benne';
+
+  @override
+  String get membership_shirt => 'Saját mezt tervezhetsz';
+
+  @override
+  String get membership_gifts => 'Havonta új ajándék és klubtag jelvény a profilodon';
+
+  @override
+  String get membership_past => 'A tippsegéd a saját korábbi tippjeidről is szól';
+
+  @override
+  String get membership_fair => 'TippCoin nem jár vele, és a ranglistán sem ad előnyt. A kapott kihívásokat és a meghívásos kupákat mindenki ingyen játssza.';
+
+  @override
+  String get membership_price => 'Válassz';
+
+  @override
+  String membership_market(String market) {
+    String _temp0 = intl.Intl.selectLogic(
+      market,
+      {
+        'hu': 'Magyarország',
+        'other': 'Más ország',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String membership_interval(String interval) {
+    String _temp0 = intl.Intl.selectLogic(
+      interval,
+      {
+        'year': 'Éves tagság',
+        'other': 'Havi tagság',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String membership_per_month(String price) {
+    return 'havonta kb. $price';
+  }
+
+  @override
+  String membership_renews(String interval) {
+    String _temp0 = intl.Intl.selectLogic(
+      interval,
+      {
+        'year': 'Évente magától megújul, amíg le nem mondod.',
+        'other': 'Havonta magától megújul, amíg le nem mondod.',
+      },
+    );
+    return '$_temp0 Bármikor lemondhatod, a kifizetett idő végéig tag maradsz.';
+  }
+
+  @override
+  String get membership_only_hungary => 'Egyelőre csak magyarországi számlázási címmel vehető meg.';
+
+  @override
+  String get membership_consent => 'Elfogadom az ÁSZF-et, és kérem, hogy a tagság rögtön elinduljon. A vásárlás után 14 napig indoklás nélkül elállhatok, és a teljes árat visszakapom.';
+
+  @override
+  String get membership_pay => 'Megrendelem, fizetési kötelezettséggel';
+
+  @override
+  String get membership_stripe => 'A fizetés a Stripe oldalán történik. A kártyád adatait nem látjuk.';
+
+  @override
+  String get membership_member => 'Klubtag vagy';
+
+  @override
+  String get membership_welcome => 'Üdv a klubban!';
+
+  @override
+  String membership_renews_on(String date) {
+    return 'Megújul: $date';
+  }
+
+  @override
+  String membership_ends(String date) {
+    return 'Lemondtad. Eddig vagy tag: $date';
+  }
+
+  @override
+  String get membership_payment_failed => 'A megújítást nem sikerült levonni a kártyádról. Ellenőrizd a kártyát, hogy tag maradhass!';
+
+  @override
+  String get membership_manage_info => 'A kártyádat a Stripe oldalán cserélheted le, és a tagságot is ott mondhatod le.';
+
+  @override
+  String get membership_manage => 'Kártya és lemondás';
+
+  @override
+  String get membership_withdraw_section => 'Meggondoltad magad?';
+
+  @override
+  String membership_withdraw_info(String date) {
+    return '$date végéig indoklás nélkül elállhatsz a vásárlástól. A tagság rögtön megszűnik, és a teljes árat visszakapod.';
+  }
+
+  @override
+  String get membership_withdraw => 'Elállás a vásárlástól';
+
+  @override
+  String get membership_withdraw_title => 'Biztosan elállsz a vásárlástól?';
+
+  @override
+  String get membership_withdraw_body => 'A klubtagságod most megszűnik. A pénz arra a kártyára megy vissza, amellyel fizettél, ez pár napig is eltarthat.';
+
+  @override
+  String get membership_withdraw_keep => 'Maradok tag';
+
+  @override
+  String get membership_withdraw_confirm => 'Elállás megerősítése';
+
+  @override
+  String get membership_withdrawn => 'A tagságod megszűnt, a pénzt visszaküldtük.';
+
+  @override
+  String get membership_processing => 'A fizetésed még feldolgozás alatt van. Nézz vissza pár perc múlva!';
+
+  @override
+  String get membership_unavailable => 'A klubtagság most nem vehető meg.';
+
+  @override
+  String get membership_load_error => 'A klubtagság adatai nem töltődtek be.';
+
+  @override
+  String get membership_error_member => 'Már klubtag vagy.';
+
+  @override
+  String get membership_error_too_late => 'Az elállás határideje lejárt. A tagságot bármikor lemondhatod.';
+
+  @override
+  String get cups_members_only => 'Kupát klubtagok szervezhetnek. Ha meghívnak egybe, ingyen játszhatsz.';
+
+  @override
+  String get delete_account_effect_membership => 'A klubtagságod azonnal megszűnik, a hátralévő időért nem jár vissza pénz.';
 }

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
+import 'package:tipsterino/src/features/membership/membership.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
@@ -44,6 +45,7 @@ class MachineGames extends ConsumerWidget {
           icon: const Icon(Icons.add),
           label: Text(loc.highlight_do_machine),
         ),
+        if (!canStart) const MembershipButton(),
         const SizedBox(height: 8),
         if (state.hasError && !state.isLoading)
           LoadErrorCard(onRetry: () => ref.invalidate(machineGamesProvider)),

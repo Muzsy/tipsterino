@@ -5,8 +5,10 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/bets/domain/bet_slip.dart';
+import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
+import 'package:tipsterino/src/features/membership/membership.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
@@ -91,6 +93,16 @@ class _NewCupScreenState extends ConsumerState<NewCupScreen> {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
+    if (ref.watch(canJoinProvider)) {
+      return Scaffold(
+        appBar: AppBar(title: Text(loc.cups_new)),
+        body: MessageView(
+          text: loc.cups_members_only,
+          actionLabel: loc.membership_open,
+          onAction: () => context.pushNamed('membership'),
+        ),
+      );
+    }
     final settings = ref.watch(appSettingsProvider).valueOrNull;
     final matches =
         settings?[_rhythm == CupRhythm.day

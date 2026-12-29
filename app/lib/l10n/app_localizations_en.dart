@@ -5166,4 +5166,169 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get membership_title => 'Club membership';
+
+  @override
+  String get membership_open => 'More games with a membership';
+
+  @override
+  String get membership_headline => 'Play more with your friends!';
+
+  @override
+  String get membership_intro => 'As a member you play more games a day, and you can organise the cup.';
+
+  @override
+  String membership_machine(int member, int free) {
+    return '$member games a day against the machine ($free for free)';
+  }
+
+  @override
+  String membership_challenges(int member, int free) {
+    return 'Start $member challenges a day ($free for free)';
+  }
+
+  @override
+  String get membership_cups => 'Organise cups, your friends play in them for free';
+
+  @override
+  String get membership_shirt => 'Design your own shirt';
+
+  @override
+  String get membership_gifts => 'A new gift every month and a member badge on your profile';
+
+  @override
+  String get membership_past => 'The tip helper also tells about your own earlier tips';
+
+  @override
+  String get membership_fair => 'It gives no TippCoin and no advantage in the rankings. Accepting challenges and joining cups stays free for everybody.';
+
+  @override
+  String get membership_price => 'Choose one';
+
+  @override
+  String membership_market(String market) {
+    String _temp0 = intl.Intl.selectLogic(
+      market,
+      {
+        'hu': 'Hungary',
+        'other': 'Another country',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String membership_interval(String interval) {
+    String _temp0 = intl.Intl.selectLogic(
+      interval,
+      {
+        'year': 'Yearly membership',
+        'other': 'Monthly membership',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String membership_per_month(String price) {
+    return 'about $price a month';
+  }
+
+  @override
+  String membership_renews(String interval) {
+    String _temp0 = intl.Intl.selectLogic(
+      interval,
+      {
+        'year': 'It renews every year until you cancel.',
+        'other': 'It renews every month until you cancel.',
+      },
+    );
+    return '$_temp0 You can cancel at any time and stay a member until the end of the paid period.';
+  }
+
+  @override
+  String get membership_only_hungary => 'For now it can only be bought with a billing address in Hungary.';
+
+  @override
+  String get membership_consent => 'I accept the terms and ask for the membership to start right away. I can withdraw within 14 days of the purchase without giving a reason and get the full price back.';
+
+  @override
+  String get membership_pay => 'Order with obligation to pay';
+
+  @override
+  String get membership_stripe => 'You pay on the page of Stripe. We do not see your card details.';
+
+  @override
+  String get membership_member => 'You are a member';
+
+  @override
+  String get membership_welcome => 'Welcome to the club!';
+
+  @override
+  String membership_renews_on(String date) {
+    return 'Renews on $date';
+  }
+
+  @override
+  String membership_ends(String date) {
+    return 'Cancelled. You are a member until $date';
+  }
+
+  @override
+  String get membership_payment_failed => 'Your card could not be charged for the renewal. Please check it to stay a member.';
+
+  @override
+  String get membership_manage_info => 'You can change your card and cancel the membership on the page of Stripe.';
+
+  @override
+  String get membership_manage => 'Card and cancellation';
+
+  @override
+  String get membership_withdraw_section => 'Changed your mind?';
+
+  @override
+  String membership_withdraw_info(String date) {
+    return 'You can withdraw from the purchase without giving a reason until the end of $date. The membership ends right away and you get the full price back.';
+  }
+
+  @override
+  String get membership_withdraw => 'Withdraw from the purchase';
+
+  @override
+  String get membership_withdraw_title => 'Withdraw from the purchase?';
+
+  @override
+  String get membership_withdraw_body => 'Your membership ends now. The money goes back to the card you paid with, which can take a few days.';
+
+  @override
+  String get membership_withdraw_keep => 'Stay a member';
+
+  @override
+  String get membership_withdraw_confirm => 'Confirm withdrawal';
+
+  @override
+  String get membership_withdrawn => 'Your membership ended and the money is on its way back.';
+
+  @override
+  String get membership_processing => 'Your payment is still being processed. Please check again in a few minutes.';
+
+  @override
+  String get membership_unavailable => 'The membership is not available right now.';
+
+  @override
+  String get membership_load_error => 'The membership could not be loaded.';
+
+  @override
+  String get membership_error_member => 'You are already a member.';
+
+  @override
+  String get membership_error_too_late => 'The time for withdrawal is over. You can cancel the membership at any time.';
+
+  @override
+  String get cups_members_only => 'Members can organise cups. If you are invited to one, you play for free.';
+
+  @override
+  String get delete_account_effect_membership => 'Your membership ends right away, and the remaining time is not refunded.';
 }

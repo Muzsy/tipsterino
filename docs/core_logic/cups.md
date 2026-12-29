@@ -2,7 +2,7 @@
 
 Egy játékos kupát indít a barátainak: hetente vagy naponta mindenki ugyanazokra a meccsekre tippel, a legtöbb pont nyer, és a győztes neve felkerül a kupára. Pontozása a kihívásé (`docs/core_logic/challenges.md`): a találat a tipp oddsát éri. Tét és nevezési díj nincs, a kupáért XP, TippCoin és pacsi nem jár. **Ez a Stripe feltétele is, nyereményt ne köss hozzá.**
 
-A kupa indítása később a fizetős csomag része lesz, beszállni mindig ingyenes. Amíg nincs fizetés, mindenki indíthat.
+Beszállni mindig ingyenes. Indítani mindenki tud; ha a klubtagság be van kapcsolva, csak a klubtagok (`docs/core_logic/membership.md`).
 
 ## Be- és kikapcsolás
 | `app_settings` kulcs | Alapérték | Mit állít |

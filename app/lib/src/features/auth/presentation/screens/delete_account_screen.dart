@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/membership/membership.dart';
 
 import '../../data/account_repository.dart';
 import '../state/account_provider.dart';
@@ -101,6 +102,8 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
             loc.delete_account_effect_data,
             loc.delete_account_effect_tickets,
             loc.delete_account_effect_nickname,
+            if (ref.watch(membershipProvider).valueOrNull?.membership != null)
+              loc.delete_account_effect_membership,
           ])
             ListTile(
               contentPadding: EdgeInsets.zero,

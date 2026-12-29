@@ -11,6 +11,7 @@ import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/badges/presentation/state/badges_providers.dart';
 import 'package:tipsterino/src/features/badges/presentation/widgets/badges_card.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
+import 'package:tipsterino/src/features/membership/membership.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/play/play.dart';
 import 'package:tipsterino/src/features/shirts/shirts.dart';
@@ -229,8 +230,11 @@ class _Header extends ConsumerWidget {
             rewards: rewards,
           ),
         ),
-      // Without the right to design, only to take it off.
-      if (myShirt != null && (myShirt.canDesign || myShirt.shirt != null))
+      // Without the right to design, only to take it off or to become a member.
+      if (myShirt != null &&
+          (myShirt.canDesign ||
+              myShirt.shirt != null ||
+              ref.watch(canJoinProvider)))
         (
           icon: Icons.checkroom,
           label: myShirt.shirt == null ? loc.shirt_design : loc.shirt_change,
