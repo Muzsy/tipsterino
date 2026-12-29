@@ -28,6 +28,7 @@ import 'package:tipsterino/src/features/bets/presentation/screens/bet_slip_scree
 import 'package:tipsterino/src/features/bets/presentation/screens/bets_screen.dart';
 import 'package:tipsterino/src/features/bets/presentation/screens/ticket_screen.dart';
 import 'package:tipsterino/src/features/forum/presentation/screens/forum_screen.dart';
+import 'package:tipsterino/src/features/gifts/presentation/screens/gifts_screen.dart';
 import 'package:tipsterino/src/features/guest_info/presentation/screens/guest_info_screen.dart';
 import 'package:tipsterino/src/features/home/presentation/screens/home_screen.dart';
 import 'package:tipsterino/src/features/invites/presentation/screens/invite_friends_screen.dart';
@@ -343,6 +344,16 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
               setting: 'own_shirt_enabled',
               fallback: '/profile',
               child: ShirtScreen(),
+            ),
+          ),
+          // Auth-gated: not in the guest allowlist.
+          GoRoute(
+            path: '/gifts',
+            name: 'gifts',
+            builder: (context, state) => const FeatureGate(
+              setting: 'monthly_gifts_enabled',
+              fallback: '/profile',
+              child: GiftsScreen(),
             ),
           ),
           // Auth-gated: not in the guest allowlist.

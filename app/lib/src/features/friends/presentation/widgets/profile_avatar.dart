@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/gifts/domain/gift.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/period_results_providers.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/place_mark.dart';
 import 'package:tipsterino/src/features/profile/domain/level_look.dart';
@@ -40,12 +41,13 @@ class ProfileAvatar extends ConsumerWidget {
   /// Of a new user.
   static const initialKey = 'fox';
 
-  /// The entry of [keys] that is shown for a stored value.
+  /// The entry of [keys], or the gift, that is shown for a stored value.
   static String shownKey(String? stored) => switch (stored) {
     // Avatars of the first version.
     'golden_mask' => 'owl',
     'arcade' => 'cat',
     _ when drawnKeys.contains(stored) => stored!,
+    _ when Gift.avatarOf(stored) != null => stored!,
     _ => monogramKey,
   };
 
@@ -107,7 +109,11 @@ class ProfileAvatar extends ConsumerWidget {
             )
           : ClipOval(
               child: SvgPicture.asset(
-                skin.look.avatarAsset(key),
+                // A gift is the same in every look.
+                switch (Gift.avatarOf(key)) {
+                  final gift? => 'assets/gifts/${gift.name}.svg',
+                  _ => skin.look.avatarAsset(key),
+                },
                 width: radius * 2,
                 height: radius * 2,
                 fit: BoxFit.cover,

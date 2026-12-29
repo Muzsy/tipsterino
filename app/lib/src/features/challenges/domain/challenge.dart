@@ -1,5 +1,6 @@
 import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
+import 'package:tipsterino/src/features/gifts/domain/gift.dart';
 import 'package:tipsterino/src/features/match_questions/domain/match_question.dart';
 import 'package:tipsterino/src/features/shop/domain/shop.dart';
 
@@ -37,6 +38,7 @@ class Challenge {
     required this.matches,
     required this.questions,
     this.style,
+    this.giftCelebration,
   });
 
   factory Challenge.fromMap(Map<String, dynamic> map) {
@@ -65,6 +67,7 @@ class Challenge {
           ChallengeMatch.fromMap(match as Map<String, dynamic>),
       ],
       questions: MatchQuestion.listFrom(map['questions'] as List<dynamic>?),
+      giftCelebration: Gift.tryParse(map['gift_celebration']),
       style: switch (map['style']) {
         final Map<String, dynamic> style => ChallengeStyle.fromMap(style),
         _ => null,
@@ -95,6 +98,9 @@ class Challenge {
 
   /// Null in a list, and while the shop is switched off.
   final ChallengeStyle? style;
+
+  /// The scene that the winner got as a monthly gift.
+  final Gift? giftCelebration;
 
   bool canTipAt(DateTime now) =>
       (status == ChallengeStatus.invited ||

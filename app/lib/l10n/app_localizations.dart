@@ -7894,6 +7894,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{part, select, main{Base} pattern{Pattern} sleeves{Sleeves and collar} other{?}}'**
   String shirt_part(String part);
+
+  /// No description provided for @gifts_title.
+  ///
+  /// In en, this message translates to:
+  /// **'My gifts'**
+  String get gifts_title;
+
+  /// No description provided for @gifts_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'A new gift comes on the first day of every month: an avatar or a goal celebration. What is yours stays yours.'**
+  String get gifts_intro;
+
+  /// No description provided for @gifts_of_month.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly gift: {month}'**
+  String gifts_of_month(String month);
+
+  /// No description provided for @gifts_arrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {month} gift is here!'**
+  String gifts_arrived(String month);
+
+  /// No description provided for @gifts_avatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar'**
+  String get gifts_avatar;
+
+  /// No description provided for @gifts_celebration.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal celebration: it plays at the end of the challenges you win, and your opponent sees it too.'**
+  String get gifts_celebration;
+
+  /// No description provided for @gifts_use_avatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it my avatar'**
+  String get gifts_use_avatar;
+
+  /// No description provided for @gifts_use_celebration.
+  ///
+  /// In en, this message translates to:
+  /// **'Celebrate with this'**
+  String get gifts_use_celebration;
+
+  /// No description provided for @gifts_stop_celebration.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop celebrating with this'**
+  String get gifts_stop_celebration;
+
+  /// No description provided for @gifts_later.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it for later'**
+  String get gifts_later;
+
+  /// No description provided for @gifts_avatar_used.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your avatar now. You can choose another one on your profile at any time.'**
+  String get gifts_avatar_used;
+
+  /// No description provided for @gifts_forever.
+  ///
+  /// In en, this message translates to:
+  /// **'This one stays yours.'**
+  String get gifts_forever;
+
+  /// No description provided for @gifts_coming.
+  ///
+  /// In en, this message translates to:
+  /// **'This gift comes on the first of {month}.'**
+  String gifts_coming(String month);
+
+  /// No description provided for @gifts_missed.
+  ///
+  /// In en, this message translates to:
+  /// **'You missed this one.'**
+  String get gifts_missed;
+
+  /// No description provided for @gifts_used.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get gifts_used;
+
+  /// No description provided for @gifts_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Your gifts could not be loaded.'**
+  String get gifts_load_error;
+
+  /// No description provided for @gift_name.
+  ///
+  /// In en, this message translates to:
+  /// **'{gift, select, polar{Polar bear keeper} slide{Knee slide} panda{Panda referee} ducks{Ducks on the pitch} lion{Lion champion} seal{Juggling seal} tiger{Tiger striker} other{?}}'**
+  String gift_name(String gift);
+
+  /// No description provided for @gifts_club_grade.
+  ///
+  /// In en, this message translates to:
+  /// **'{grade, select, bronze{Bronze member} silver{Silver member} gold{Gold member} other{Member}}'**
+  String gifts_club_grade(String grade);
+
+  /// No description provided for @gifts_club_months.
+  ///
+  /// In en, this message translates to:
+  /// **'{months, plural, one{for 1 month} other{for {months} months}}'**
+  String gifts_club_months(int months);
+
+  /// No description provided for @gifts_club_show.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my badge on my profile'**
+  String get gifts_club_show;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -12,6 +12,7 @@ Future<String?> showAvatarPicker(
   BuildContext context, {
   required String nickname,
   required String? selected,
+  List<String> gifts = const [],
 }) => showAppSheet<String>(
   context,
   title: AppLocalizations.of(context)!.auth_avatar_sheet_title,
@@ -20,6 +21,7 @@ Future<String?> showAvatarPicker(
     child: AvatarChoices(
       nickname: nickname,
       selected: selected,
+      gifts: gifts,
       onSelected: Navigator.of(context).pop,
     ),
   ),
@@ -31,11 +33,15 @@ class AvatarChoices extends StatelessWidget {
     super.key,
     required this.nickname,
     required this.selected,
+    this.gifts = const [],
     required this.onSelected,
   });
 
   final String nickname;
   final String? selected;
+
+  /// Avatars that only this user has, after the ones of everybody.
+  final List<String> gifts;
   final ValueChanged<String> onSelected;
 
   @override
@@ -47,7 +53,7 @@ class AvatarChoices extends StatelessWidget {
       spacing: 8,
       runSpacing: 8,
       children: [
-        for (final key in ProfileAvatar.keys)
+        for (final key in [...ProfileAvatar.keys, ...gifts])
           Semantics(
             label: loc.avatarName(skin.look, key),
             button: true,

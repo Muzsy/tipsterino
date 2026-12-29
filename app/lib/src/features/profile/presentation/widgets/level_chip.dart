@@ -6,12 +6,14 @@ import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/badges/presentation/widgets/badge_picture.dart';
 import 'package:tipsterino/src/features/badges/presentation/widgets/badges_card.dart';
 
+import 'package:tipsterino/src/features/gifts/gifts.dart';
+
 import '../level_reward_labels.dart';
 import '../state/level_looks_providers.dart';
 import 'level_rewards_sheet.dart';
 
-/// The level of a user with the title that they wear, and their pinned badges. A
-/// tap shows what the levels give.
+/// The level of a user with the title that they wear, and their badges: that of
+/// a member and the pinned ones. A tap shows what the levels give.
 class LevelChip extends ConsumerWidget {
   const LevelChip(this.level, {super.key, required this.userId});
 
@@ -24,7 +26,16 @@ class LevelChip extends ConsumerWidget {
     const icon = Icon(Icons.star, size: 18);
     final label = loc.tasks_level(level);
     final rewards = ref.watch(levelRewardsProvider).valueOrNull;
-    if (rewards == null) return Chip(avatar: icon, label: Text(label));
+    final clubMonths = ref.watch(clubMonthsProvider(userId)).valueOrNull;
+    if (rewards == null) {
+      return Column(
+        spacing: 8,
+        children: [
+          Chip(avatar: icon, label: Text(label)),
+          if (clubMonths != null) ClubBadge(clubMonths),
+        ],
+      );
+    }
     final look = ref.watch(lookProvider(userId)).valueOrNull;
     final title = loc.lookTitle(look);
     final badges = look?.badges ?? const [];
@@ -41,11 +52,12 @@ class LevelChip extends ConsumerWidget {
             isOwn: ref.read(currentUserIdProvider) == userId,
           ),
         ),
-        if (badges.isNotEmpty)
+        if (badges.isNotEmpty || clubMonths != null)
           Row(
             mainAxisSize: MainAxisSize.min,
             spacing: 8,
             children: [
+              if (clubMonths != null) ClubBadge(clubMonths),
               for (final badge in badges)
                 Tooltip(
                   message: loc.badgeName(badge),

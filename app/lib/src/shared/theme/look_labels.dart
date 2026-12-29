@@ -1,4 +1,5 @@
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/gifts/domain/gift.dart';
 
 import 'app_look.dart';
 
@@ -50,6 +51,9 @@ extension LookLabels on AppLocalizations {
     (AppLook.calm, 'frog') => avatar_calm_frog,
     (AppLook.calm, 'bunny') => avatar_calm_bunny,
     (AppLook.calm, 'cat') => avatar_calm_cat,
-    _ => avatar_monogram,
+    _ => switch (Gift.avatarOf(key)) {
+      final gift? => gift_name(gift.name),
+      _ => avatar_monogram,
+    },
   };
 }

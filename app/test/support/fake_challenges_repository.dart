@@ -37,6 +37,7 @@ Challenge testChallenge(
   List<Map<String, dynamic>>? matches,
   List<Map<String, dynamic>>? questions,
   Map<String, dynamic>? style,
+  String? giftCelebration,
 }) => Challenge.fromMap({
   'id': id,
   'status': status,
@@ -51,6 +52,7 @@ Challenge testChallenge(
   'matches': matches ?? [testChallengeMatch(1), testChallengeMatch(2)],
   'questions': ?questions,
   'style': ?style,
+  'gift_celebration': ?giftCelebration,
 });
 
 class FakeChallengesRepository implements ChallengesRepository {
