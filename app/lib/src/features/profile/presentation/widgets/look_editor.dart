@@ -8,6 +8,7 @@ import 'package:tipsterino/src/features/badges/presentation/widgets/badges_card.
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/shared/theme/frame_colors.dart';
+import 'package:tipsterino/src/shared/widgets/app_sheet.dart';
 
 import '../../domain/level_look.dart';
 import '../level_reward_labels.dart';
@@ -18,11 +19,9 @@ Future<void> showLookEditor(
   BuildContext context, {
   required FriendProfile profile,
   required LevelRewards rewards,
-}) => showModalBottomSheet<void>(
-  context: context,
-  isScrollControlled: true,
-  showDragHandle: true,
-  useSafeArea: true,
+}) => showAppSheet<void>(
+  context,
+  title: AppLocalizations.of(context)!.look_change,
   builder: (_) => _LookEditor(profile: profile, rewards: rewards),
 );
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/badges/presentation/widgets/badge_picture.dart';
 import 'package:tipsterino/src/features/badges/presentation/widgets/badges_card.dart';
 
@@ -33,8 +34,12 @@ class LevelChip extends ConsumerWidget {
         ActionChip(
           avatar: icon,
           label: Text(title == null ? label : '$label · $title'),
-          onPressed: () =>
-              showLevelRewards(context, rewards: rewards, level: level),
+          onPressed: () => showLevelRewards(
+            context,
+            rewards: rewards,
+            level: level,
+            isOwn: ref.read(currentUserIdProvider) == userId,
+          ),
         ),
         if (badges.isNotEmpty)
           Row(

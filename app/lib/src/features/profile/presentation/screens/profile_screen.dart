@@ -11,6 +11,8 @@ import 'package:tipsterino/src/features/friends/presentation/widgets/profile_ava
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/play/play.dart';
+import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
+import 'package:tipsterino/src/features/tasks/presentation/widgets/level_progress.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
@@ -53,6 +55,7 @@ class ProfileScreen extends ConsumerWidget {
           ref.refresh(profileProvider(null).future),
           ref.refresh(walletBalanceProvider.future),
           ref.refresh(badgesProvider(null).future),
+          ref.refresh(taskBoardProvider.future),
         ]),
         child: ListView(
           padding: const EdgeInsets.all(16),
@@ -183,8 +186,14 @@ class _Header extends ConsumerWidget {
           ),
         Text(profile.profile.nickname, style: textTheme.headlineSmall),
         if (email != null) Text(email, style: textTheme.bodySmall),
-        if (profile.level case final level?)
+        if (profile.level case final level?) ...[
           LevelChip(level, userId: profile.profile.id),
+          const SizedBox(height: 8),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 360),
+            child: const LevelProgress(),
+          ),
+        ],
         if (profile.isPrivate)
           Chip(
             avatar: const Icon(Icons.lock_outline, size: 18),

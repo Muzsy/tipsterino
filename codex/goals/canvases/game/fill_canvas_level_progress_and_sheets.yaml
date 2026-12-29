@@ -1,0 +1,30 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/level_progress_and_sheets.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      Tedd ki az XP-t a profilra és a Szintjutalmak ablakba, és nyisd a címes ablakokat a közös showAppSheet() függvénnyel.
+    outputs:
+      - "app/lib/src/shared/widgets/app_sheet.dart"
+      - "app/lib/src/features/tasks/presentation/widgets/level_progress.dart"
+      - "app/lib/src/features/profile/presentation/screens/profile_screen.dart"
+      - "app/lib/src/features/profile/presentation/widgets/avatar_picker.dart"
+      - "app/lib/src/features/profile/presentation/widgets/level_chip.dart"
+      - "app/lib/src/features/profile/presentation/widgets/level_rewards_sheet.dart"
+      - "app/lib/src/features/profile/presentation/widgets/look_editor.dart"
+      - "app/test/widget/level_rewards_test.dart"
+      - "app/test/widget/profile_screens_test.dart"
+      - "docs/architect/style_guide.md"
+      - "docs/core_logic/xp_and_tasks.md"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/level_progress_and_sheets.md
+    outputs:
+      - "codex/codex_checklist/game/level_progress_and_sheets.md"
+      - "codex/reports/game/level_progress_and_sheets.md"
+      - "codex/reports/game/level_progress_and_sheets.verify.log"
