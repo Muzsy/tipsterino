@@ -2852,6 +2852,12 @@ abstract class AppLocalizations {
   /// **'Pick a few matches!'**
   String get play_new_friend_hint;
 
+  /// No description provided for @play_new_friend_used.
+  ///
+  /// In en, this message translates to:
+  /// **'You have used your challenges for today. Start new ones tomorrow!'**
+  String get play_new_friend_used;
+
   /// No description provided for @play_new_machine.
   ///
   /// In en, this message translates to:
@@ -3661,6 +3667,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{You can start 1 more challenge today.} other{You can start {count} more challenges today.}}'**
   String challenges_left(int count);
+
+  /// No description provided for @challenges_friend_declined.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be challenged again today, try tomorrow.'**
+  String get challenges_friend_declined;
 
   /// No description provided for @challenges_error_declined_today.
   ///

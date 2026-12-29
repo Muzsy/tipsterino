@@ -1661,6 +1661,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get play_new_friend_hint => 'Válassz néhány meccset!';
 
   @override
+  String get play_new_friend_used =>
+      'Mára elfogytak a kihívásaid. Holnap újra indíthatsz!';
+
+  @override
   String get play_new_machine => 'Gép ellen';
 
   @override
@@ -2183,6 +2187,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String challenges_left(int count) {
     return 'Ma még $count kihívást indíthatsz.';
   }
+
+  @override
+  String get challenges_friend_declined =>
+      'Ma már nem hívható ki, holnap újra.';
 
   @override
   String get challenges_error_declined_today =>

@@ -71,6 +71,9 @@ class _NewChallengeScreenState extends ConsumerState<NewChallengeScreen> {
         if (refusal.reason == 'too_many_challenges') {
           ref.invalidate(challengesLeftProvider);
         }
+        if (refusal.reason == 'declined_today') {
+          ref.invalidate(declinedTodayProvider);
+        }
         _show(loc.challengeRefusal(refusal));
       case null:
         _show(loc.challenges_error_generic);
@@ -86,10 +89,16 @@ class _NewChallengeScreenState extends ConsumerState<NewChallengeScreen> {
             .valueOrNull
             ?.nickname ??
         loc.challenges_friend;
-    if (ref.watch(challengesLeftProvider).valueOrNull == 0) {
+    final declined = ref.watch(declinedTodayProvider).valueOrNull ?? const {};
+    final obstacle = ref.watch(challengesLeftProvider).valueOrNull == 0
+        ? loc.challenges_used
+        : declined.contains(widget.friendId)
+        ? loc.challenges_error_declined_today
+        : null;
+    if (obstacle != null) {
       return Scaffold(
         appBar: AppBar(title: Text(loc.challenges_new)),
-        body: MessageView(text: loc.challenges_used),
+        body: MessageView(text: obstacle),
       );
     }
     return TipChooser(

@@ -166,8 +166,17 @@ BEGIN
     IF v_answer ->> 'status' <> 'created' THEN
       RAISE EXCEPTION 'challenge % was refused: %', i, v_answer;
     END IF;
+    IF pg_temp.run('a', 'to_jsonb(public.get_friends_declined_today())') <> '[]' THEN
+      RAISE EXCEPTION 'b cannot be challenged before decline %', i;
+    END IF;
     PERFORM pg_temp.run('b', 'public.decline_challenge($1)', (v_answer #>> '{challenge,id}')::uuid);
   END LOOP;
+  IF pg_temp.run('a', 'to_jsonb(public.get_friends_declined_today())')
+       <> (SELECT jsonb_build_array(p.user_id) FROM public.challenge_participants p
+            WHERE p.challenge_id = (v_answer #>> '{challenge,id}')::uuid AND p.side = 2)
+     OR pg_temp.run('b', 'to_jsonb(public.get_friends_declined_today())') <> '[]' THEN
+    RAISE EXCEPTION 'wrong friends who declined today';
+  END IF;
   v_answer := pg_temp.challenge('a', 'b', 'h1 h2 h3');
   IF v_answer <> '{"status": "rejected", "reason": "declined_today", "limit": 2}' THEN
     RAISE EXCEPTION 'a friend who declined twice is challenged again: %', v_answer;
@@ -193,6 +202,9 @@ BEGIN
   UPDATE public.challenges SET created_at = now() - interval '1 day';
   IF pg_temp.run('a', 'to_jsonb(public.get_challenges_left())') <> '2' THEN
     RAISE EXCEPTION 'yesterday counts in the limit of today';
+  END IF;
+  IF pg_temp.run('a', 'to_jsonb(public.get_friends_declined_today())') <> '[]' THEN
+    RAISE EXCEPTION 'what was declined yesterday counts today';
   END IF;
   PERFORM pg_temp.reset();
 END;
