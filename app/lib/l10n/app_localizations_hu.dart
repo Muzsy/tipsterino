@@ -2217,7 +2217,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get safety_report_team => 'Csapatnév jelentése';
 
   @override
-  String event_team_body(String code, String xp) {
+  String event_team_body(String code, String xp, String opponent) {
     String _temp0 = intl.Intl.selectLogic(
       code,
       {
@@ -2227,6 +2227,8 @@ class AppLocalizationsHu extends AppLocalizations {
         'draw': 'A heti csapatmeccs döntetlen lett.',
         'captain': 'Te lettél a csapat kapitánya.',
         'removed': 'Már nem vagy a csapat tagja.',
+        'challenged': 'Kihívtak titeket! Ellenfél: $opponent',
+        'challenge_agreed': 'Elfogadták a kihívásotokat! Következő ellenfél: $opponent',
         'other': 'Csapathír',
       },
     );
@@ -2553,6 +2555,127 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get notice_team_message => 'Új üzenet a csapatchatben.';
+
+  @override
+  String teams_rival_challenged(String name) {
+    return 'Kihívott titeket: $name';
+  }
+
+  @override
+  String teams_rival_size(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teams_rival_new => 'Új csapat';
+
+  @override
+  String get teams_rival_accept => 'Elfogadjuk';
+
+  @override
+  String get teams_rival_gone => 'Ez a kihívás már nem érvényes.';
+
+  @override
+  String get teams_rival_next => 'Következő ellenfél';
+
+  @override
+  String teams_rival_next_at(String time) {
+    return 'Tippelni innentől lehet: $time';
+  }
+
+  @override
+  String get teams_rival_next_soon => 'Tippelni akkor lehet, amint megvannak a hétvégi meccsek.';
+
+  @override
+  String get teams_rival_none => 'Még nincs. Válasszatok egyet, különben mi keresünk nektek.';
+
+  @override
+  String teams_rival_too_small(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Legalább $count tag kell ahhoz, hogy másik csapattal játsszatok.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teams_rival_list => 'Kihívható csapatok';
+
+  @override
+  String teams_rival_until(String time) {
+    return 'A következő heti csapatmeccsre hívjátok ki őket. Válaszolni eddig lehet: $time';
+  }
+
+  @override
+  String get teams_rival_until_start => 'A következő heti csapatmeccsre hívjátok ki őket. Válaszolni a forduló indulásáig lehet.';
+
+  @override
+  String teams_rival_limit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Egyszerre $count csapatot hívhattok ki. Aki először elfogadja, az lesz az ellenfél.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teams_rival_challenge => 'Kihívjuk';
+
+  @override
+  String get teams_rival_sent => 'Kihívva';
+
+  @override
+  String get teams_rival_empty => 'Most nincs kihívható csapat. Ha nem lesz ellenfeletek, mi keresünk nektek.';
+
+  @override
+  String get teams_rival_load_error => 'A csapatokat nem sikerült betölteni.';
+
+  @override
+  String get teams_rival_unavailable => 'Ez a csapat most nem hívható ki.';
+
+  @override
+  String get teams_rival_has_opponent => 'Már megvan a következő ellenfeletek.';
+
+  @override
+  String get teams_rival_full => 'Elértétek a határt. Várjátok meg, hogy valamelyik csapat válaszoljon!';
+
+  @override
+  String get teams_rival_listed => 'Más csapatok is kihívhatnak minket';
+
+  @override
+  String get teams_rival_listed_hint => 'Kikapcsolva a csapat nem látszik mások listájában.';
+
+  @override
+  String teams_chat_challenge_sent(String name, String team) {
+    return '$name kihívta ezt a csapatot: $team';
+  }
+
+  @override
+  String teams_chat_challenge_received(String team) {
+    return 'Kihívást kaptunk! Ellenfél: $team';
+  }
+
+  @override
+  String teams_chat_challenge_accepted(String name, String team) {
+    return '$name elfogadta a kihívást. Következő ellenfél: $team';
+  }
+
+  @override
+  String teams_chat_challenge_declined(String name, String team) {
+    return '$name most nem fogadta el a kihívást: $team';
+  }
+
+  @override
+  String teams_chat_challenge_agreed(String team) {
+    return 'Elfogadták a kihívásunkat! Következő ellenfél: $team';
+  }
 
   @override
   String get teams_chat => 'Csapatchat';

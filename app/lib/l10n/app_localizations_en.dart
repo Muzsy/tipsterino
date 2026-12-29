@@ -2274,7 +2274,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get safety_report_team => 'Report team name';
 
   @override
-  String event_team_body(String code, String xp) {
+  String event_team_body(String code, String xp, String opponent) {
     String _temp0 = intl.Intl.selectLogic(
       code,
       {
@@ -2284,6 +2284,8 @@ class AppLocalizationsEn extends AppLocalizations {
         'draw': 'The weekly team match ended in a draw.',
         'captain': 'You are now the captain.',
         'removed': 'You are no longer in the team.',
+        'challenged': '$opponent challenged your team!',
+        'challenge_agreed': 'Your challenge was accepted! Next opponent: $opponent',
         'other': 'Team news',
       },
     );
@@ -2615,6 +2617,129 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notice_team_message => 'New message in the team chat.';
+
+  @override
+  String teams_rival_challenged(String name) {
+    return '$name challenged your team';
+  }
+
+  @override
+  String teams_rival_size(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teams_rival_new => 'New team';
+
+  @override
+  String get teams_rival_accept => 'Accept';
+
+  @override
+  String get teams_rival_gone => 'This challenge is not valid any more.';
+
+  @override
+  String get teams_rival_next => 'Next opponent';
+
+  @override
+  String teams_rival_next_at(String time) {
+    return 'Tipping opens: $time';
+  }
+
+  @override
+  String get teams_rival_next_soon => 'Tipping opens once the weekend games are known.';
+
+  @override
+  String get teams_rival_none => 'None yet. Choose one, or we will find one for you.';
+
+  @override
+  String teams_rival_too_small(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Your team needs at least $count members to play another team.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teams_rival_list => 'Teams to challenge';
+
+  @override
+  String teams_rival_until(String time) {
+    return 'You challenge them to the next weekly team match. They can answer until $time';
+  }
+
+  @override
+  String get teams_rival_until_start => 'You challenge them to the next weekly team match. They can answer until it starts.';
+
+  @override
+  String teams_rival_limit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You can challenge $count teams at a time. The first to accept is your opponent.',
+      one: 'You can challenge 1 team at a time.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teams_rival_challenge => 'Challenge';
+
+  @override
+  String get teams_rival_sent => 'Challenged';
+
+  @override
+  String get teams_rival_empty => 'There is no team to challenge right now. If you have no opponent, we will find one for you.';
+
+  @override
+  String get teams_rival_load_error => 'The teams could not be loaded.';
+
+  @override
+  String get teams_rival_unavailable => 'This team cannot be challenged now.';
+
+  @override
+  String get teams_rival_has_opponent => 'Your team already has its next opponent.';
+
+  @override
+  String get teams_rival_full => 'You have reached the limit. Wait until one of the teams answers!';
+
+  @override
+  String get teams_rival_listed => 'Other teams can challenge us';
+
+  @override
+  String get teams_rival_listed_hint => 'When off, your team is not on the list of others.';
+
+  @override
+  String teams_chat_challenge_sent(String name, String team) {
+    return '$name challenged $team';
+  }
+
+  @override
+  String teams_chat_challenge_received(String team) {
+    return '$team challenged us!';
+  }
+
+  @override
+  String teams_chat_challenge_accepted(String name, String team) {
+    return '$name accepted the challenge. Next opponent: $team';
+  }
+
+  @override
+  String teams_chat_challenge_declined(String name, String team) {
+    return '$name declined the challenge of $team';
+  }
+
+  @override
+  String teams_chat_challenge_agreed(String team) {
+    return 'Our challenge was accepted! Next opponent: $team';
+  }
 
   @override
   String get teams_chat => 'Team chat';

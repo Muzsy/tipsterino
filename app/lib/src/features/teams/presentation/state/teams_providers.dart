@@ -7,6 +7,7 @@ import 'package:tipsterino/src/features/auth/auth.dart';
 import '../../data/team_chat_repository.dart';
 import '../../data/teams_repository.dart';
 import '../../domain/team.dart';
+import '../../domain/team_challenge.dart';
 import '../../domain/team_invitation.dart';
 import '../../domain/team_match.dart';
 import '../../domain/team_message.dart';
@@ -54,6 +55,32 @@ final pastTeamMatchesProvider =
       return await repository?.fetchPastMatches() ?? const [];
     });
 
+/// Whether a team can choose its next opponent.
+final teamChallengesEnabledProvider = Provider.autoDispose<bool>(
+  (ref) =>
+      ref.watch(teamsEnabledProvider) &&
+      ref.watch(appSettingsProvider).valueOrNull?['team_challenges_enabled'] ==
+          1,
+);
+
+/// Null without a team, and while choosing an opponent is switched off.
+final teamChallengesProvider = FutureProvider.autoDispose<TeamChallenges?>((
+  ref,
+) async {
+  if (!ref.watch(teamChallengesEnabledProvider)) return null;
+  return ref.watch(teamsRepositoryProvider)?.fetchChallenges();
+});
+
+/// The teams that the user's team can challenge, and those it did.
+final challengeableTeamsProvider =
+    FutureProvider.autoDispose<List<ChallengeableTeam>>((ref) async {
+      if (!ref.watch(teamChallengesEnabledProvider)) return const [];
+      return await ref
+              .watch(teamsRepositoryProvider)
+              ?.fetchChallengeableTeams() ??
+          const [];
+    });
+
 /// Null when Supabase is not configured or nobody is signed in.
 final teamChatRepositoryProvider = Provider<TeamChatRepository?>((ref) {
   final client = ref.watch(supabaseConfigProvider).client;
@@ -89,7 +116,9 @@ final unreadTeamMessagesProvider = StreamProvider.autoDispose<int>((ref) {
       if (!isFirst) {
         ref
           ..invalidate(teamProvider)
-          ..invalidate(teamMatchProvider);
+          ..invalidate(teamMatchProvider)
+          ..invalidate(teamChallengesProvider)
+          ..invalidate(challengeableTeamsProvider);
       }
       isFirst = false;
       return count;

@@ -9,18 +9,32 @@ import '../shop_colors.dart';
 /// The crest of a team of friends, for a hero box. The name has to be beside it
 /// as text.
 class TeamCrest extends StatelessWidget {
-  const TeamCrest(this.crest, {super.key, this.size = 48});
+  const TeamCrest(
+    this.crest, {
+    super.key,
+    this.size = 48,
+    this.isOnCard = false,
+  });
 
   /// Null for the plain one with a ball, in the colours of the look.
   final ShopProduct? crest;
   final double size;
+
+  /// The plain one is made for a hero box, and could not be seen on a card.
+  final bool isOnCard;
 
   @override
   Widget build(BuildContext context) {
     final palette = AppSkin.of(context).palette;
     final colors =
         crestColors(crest) ??
-        (light: palette.onHero, dark: palette.onHero, figure: palette.hero);
+        (isOnCard
+            ? (light: palette.hero, dark: palette.hero, figure: palette.onHero)
+            : (
+                light: palette.onHero,
+                dark: palette.onHero,
+                figure: palette.hero,
+              ));
     final animal = switch (crest) {
       ShopProduct.crestLion => 'lion',
       ShopProduct.crestWolf => 'wolf',

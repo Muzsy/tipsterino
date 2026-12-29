@@ -29,6 +29,18 @@ sealed class TeamChatEntry {
           nickname: map['nickname'] as String?,
           hasJoined: map['kind'] == 'joined',
         );
+      case final String kind when kind.startsWith('challenge_'):
+        final step = TeamChallengeStep.values
+            .where((it) => kind == 'challenge_${it.name}')
+            .firstOrNull;
+        if (step == null) return null;
+        return TeamChallengeNews(
+          seq: seq,
+          createdAt: createdAt,
+          step: step,
+          nickname: map['nickname'] as String?,
+          teamName: data?['team_name'] as String?,
+        );
       case 'round' || 'result':
         final result = data?['result'] as String?;
         return TeamMatchNews(
@@ -94,6 +106,29 @@ class TeamMemberNews extends TeamChatEntry {
 
   /// Otherwise they left.
   final bool hasJoined;
+}
+
+/// The names are those of the server. [sent], [accepted] and [declined] were done
+/// by a member, the others by the other team.
+enum TeamChallengeStep { sent, received, accepted, declined, agreed }
+
+/// About the choice of the next opponent.
+class TeamChallengeNews extends TeamChatEntry {
+  const TeamChallengeNews({
+    required super.seq,
+    required super.createdAt,
+    required this.step,
+    required this.nickname,
+    required this.teamName,
+  });
+
+  final TeamChallengeStep step;
+
+  /// Of the member who did it.
+  final String? nickname;
+
+  /// Of the other team, null once it ended.
+  final String? teamName;
 }
 
 /// The weekly match started, or ended when there is a [result].

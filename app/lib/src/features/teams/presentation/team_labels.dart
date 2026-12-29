@@ -1,7 +1,9 @@
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
+import 'package:tipsterino/src/features/events/domain/user_event.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 
+import '../domain/team_challenge.dart';
 import '../domain/team_match.dart';
 import '../domain/team_message.dart';
 
@@ -57,6 +59,12 @@ extension TeamLabels on AppLocalizations {
         TeamResult.draw => teams_status_draw,
       },
     ),
+    TeamChallengeNews(:final step, :final nickname, :final teamName) =>
+      _challengeNews(
+        step,
+        nickname ?? teams_hidden_member,
+        teamName ?? teams_opponent_ended,
+      ),
     TeamFixtureNews(isVoid: true) => teams_chat_fixture_void(
       entry.homeTeam,
       entry.awayTeam,
@@ -70,6 +78,42 @@ extension TeamLabels on AppLocalizations {
       hits.isEmpty ? teams_chat_no_hits : teams_chat_hits(hits.join(', ')),
     ].join('\n'),
   };
+
+  String _challengeNews(TeamChallengeStep step, String name, String team) =>
+      switch (step) {
+        TeamChallengeStep.sent => teams_chat_challenge_sent(name, team),
+        TeamChallengeStep.received => teams_chat_challenge_received(team),
+        TeamChallengeStep.accepted => teams_chat_challenge_accepted(name, team),
+        TeamChallengeStep.declined => teams_chat_challenge_declined(name, team),
+        TeamChallengeStep.agreed => teams_chat_challenge_agreed(team),
+      };
+
+  /// The text of an event about the user's team.
+  String teamEvent(UserEvent event) => event_team_body(
+    event.code ?? '',
+    '${event.amount ?? 0}',
+    event.payload?['opponent_name']?.toString() ?? teams_opponent_ended,
+  );
+
+  /// The size and the results of another team.
+  String rivalInfo(RivalTeam team) => [
+    teams_rival_size(team.memberCount),
+    team.hasPlayed
+        ? '${team.won} $teams_letter_won, ${team.draw} $teams_letter_draw, '
+              '${team.lost} $teams_letter_lost'
+        : teams_rival_new,
+  ].join(' · ');
+
+  /// Why a team was not challenged, or an answer did not count.
+  String challengeRefusal(String reason, {required int minMembers}) =>
+      switch (reason) {
+        'too_small' => teams_rival_too_small(minMembers),
+        'has_opponent' => teams_rival_has_opponent,
+        'unavailable' => teams_rival_unavailable,
+        'limit' => teams_rival_full,
+        'invalid' => teams_rival_gone,
+        _ => unknown_error_try_again,
+      };
 
   String teamRefusal(String reason) => switch (reason) {
     'invalid_name' => teams_error_name,

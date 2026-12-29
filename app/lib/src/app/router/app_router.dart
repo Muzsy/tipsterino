@@ -51,6 +51,7 @@ import 'package:tipsterino/src/features/tasks/presentation/screens/tasks_screen.
 import 'package:tipsterino/src/features/teams/presentation/screens/team_chat_screen.dart';
 import 'package:tipsterino/src/features/teams/presentation/screens/team_invite_screen.dart';
 import 'package:tipsterino/src/features/teams/presentation/screens/team_members_screen.dart';
+import 'package:tipsterino/src/features/teams/presentation/screens/team_opponents_screen.dart';
 import 'package:tipsterino/src/features/teams/presentation/screens/team_screen.dart';
 import 'package:tipsterino/src/features/teams/presentation/screens/team_tips_screen.dart';
 import 'package:tipsterino/src/features/teams/presentation/widgets/teams_gate.dart';
@@ -507,6 +508,12 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
                 name: 'teamMembers',
                 builder: (context, state) =>
                     const TeamsGate(child: TeamMembersScreen()),
+              ),
+              GoRoute(
+                path: 'opponents',
+                name: 'teamOpponents',
+                builder: (context, state) =>
+                    const TeamsGate(child: TeamOpponentsScreen()),
               ),
               GoRoute(
                 path: 'invite',

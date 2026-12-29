@@ -3866,8 +3866,8 @@ abstract class AppLocalizations {
   /// No description provided for @event_team_body.
   ///
   /// In en, this message translates to:
-  /// **'{code, select, round{The weekly team match is on. Send your tips!} won{Your team won this week! +{xp} XP} lost{Your opponent won this week.} draw{The weekly team match ended in a draw.} captain{You are now the captain.} removed{You are no longer in the team.} other{Team news}}'**
-  String event_team_body(String code, String xp);
+  /// **'{code, select, round{The weekly team match is on. Send your tips!} won{Your team won this week! +{xp} XP} lost{Your opponent won this week.} draw{The weekly team match ended in a draw.} captain{You are now the captain.} removed{You are no longer in the team.} challenged{{opponent} challenged your team!} challenge_agreed{Your challenge was accepted! Next opponent: {opponent}} other{Team news}}'**
+  String event_team_body(String code, String xp, String opponent);
 
   /// No description provided for @teams_title.
   ///
@@ -4378,6 +4378,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New message in the team chat.'**
   String get notice_team_message;
+
+  /// No description provided for @teams_rival_challenged.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} challenged your team'**
+  String teams_rival_challenged(String name);
+
+  /// No description provided for @teams_rival_size.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 member} other{{count} members}}'**
+  String teams_rival_size(int count);
+
+  /// No description provided for @teams_rival_new.
+  ///
+  /// In en, this message translates to:
+  /// **'New team'**
+  String get teams_rival_new;
+
+  /// No description provided for @teams_rival_accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get teams_rival_accept;
+
+  /// No description provided for @teams_rival_gone.
+  ///
+  /// In en, this message translates to:
+  /// **'This challenge is not valid any more.'**
+  String get teams_rival_gone;
+
+  /// No description provided for @teams_rival_next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next opponent'**
+  String get teams_rival_next;
+
+  /// No description provided for @teams_rival_next_at.
+  ///
+  /// In en, this message translates to:
+  /// **'Tipping opens: {time}'**
+  String teams_rival_next_at(String time);
+
+  /// No description provided for @teams_rival_next_soon.
+  ///
+  /// In en, this message translates to:
+  /// **'Tipping opens once the weekend games are known.'**
+  String get teams_rival_next_soon;
+
+  /// No description provided for @teams_rival_none.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet. Choose one, or we will find one for you.'**
+  String get teams_rival_none;
+
+  /// No description provided for @teams_rival_too_small.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{Your team needs at least {count} members to play another team.}}'**
+  String teams_rival_too_small(int count);
+
+  /// No description provided for @teams_rival_list.
+  ///
+  /// In en, this message translates to:
+  /// **'Teams to challenge'**
+  String get teams_rival_list;
+
+  /// No description provided for @teams_rival_until.
+  ///
+  /// In en, this message translates to:
+  /// **'You challenge them to the next weekly team match. They can answer until {time}'**
+  String teams_rival_until(String time);
+
+  /// No description provided for @teams_rival_until_start.
+  ///
+  /// In en, this message translates to:
+  /// **'You challenge them to the next weekly team match. They can answer until it starts.'**
+  String get teams_rival_until_start;
+
+  /// No description provided for @teams_rival_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{You can challenge 1 team at a time.} other{You can challenge {count} teams at a time. The first to accept is your opponent.}}'**
+  String teams_rival_limit(int count);
+
+  /// No description provided for @teams_rival_challenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge'**
+  String get teams_rival_challenge;
+
+  /// No description provided for @teams_rival_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenged'**
+  String get teams_rival_sent;
+
+  /// No description provided for @teams_rival_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no team to challenge right now. If you have no opponent, we will find one for you.'**
+  String get teams_rival_empty;
+
+  /// No description provided for @teams_rival_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The teams could not be loaded.'**
+  String get teams_rival_load_error;
+
+  /// No description provided for @teams_rival_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This team cannot be challenged now.'**
+  String get teams_rival_unavailable;
+
+  /// No description provided for @teams_rival_has_opponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your team already has its next opponent.'**
+  String get teams_rival_has_opponent;
+
+  /// No description provided for @teams_rival_full.
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached the limit. Wait until one of the teams answers!'**
+  String get teams_rival_full;
+
+  /// No description provided for @teams_rival_listed.
+  ///
+  /// In en, this message translates to:
+  /// **'Other teams can challenge us'**
+  String get teams_rival_listed;
+
+  /// No description provided for @teams_rival_listed_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'When off, your team is not on the list of others.'**
+  String get teams_rival_listed_hint;
+
+  /// No description provided for @teams_chat_challenge_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} challenged {team}'**
+  String teams_chat_challenge_sent(String name, String team);
+
+  /// No description provided for @teams_chat_challenge_received.
+  ///
+  /// In en, this message translates to:
+  /// **'{team} challenged us!'**
+  String teams_chat_challenge_received(String team);
+
+  /// No description provided for @teams_chat_challenge_accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} accepted the challenge. Next opponent: {team}'**
+  String teams_chat_challenge_accepted(String name, String team);
+
+  /// No description provided for @teams_chat_challenge_declined.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} declined the challenge of {team}'**
+  String teams_chat_challenge_declined(String name, String team);
+
+  /// No description provided for @teams_chat_challenge_agreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Our challenge was accepted! Next opponent: {team}'**
+  String teams_chat_challenge_agreed(String team);
 
   /// No description provided for @teams_chat.
   ///

@@ -350,7 +350,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(menuHasDot(tester), isTrue);
     expect(find.byTooltip(loc.home_unread_events(1)), findsOneWidget);
-    await tester.tap(find.text(loc.event_team_body('round', '0')));
+    await tester.tap(find.text(loc.event_team_body('round', '0', '')));
     await tester.pumpAndSettle();
     expect(path(), '/team');
     expect(eventsRepository.read, [started.id]);

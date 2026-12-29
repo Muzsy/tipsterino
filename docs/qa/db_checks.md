@@ -78,6 +78,8 @@
      (friends and players found by name, daily limit, refusals are not told, blocks, answers, expiry).
    - `supabase/sql_checks/team_matches_checks.sql`
      (opening times, pairing, no answer gives away the other tips before the kickoff, averages, teams without a pair, changing teams, XP once).
+   - `supabase/sql_checks/team_challenges_checks.sql`
+     (what a stranger team may see, any member challenges and answers, one agreement per team, limit, pairing at the round).
    - `supabase/sql_checks/team_chat_checks.sql`
      (the table only signals, messages since joining, blocked pairs, unread count, the captain's deletion, reports, closed teams).
    Player search coverage:

@@ -1,0 +1,43 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a szabályokat és a DoD pontokat.
+    outputs:
+      - "canvases/game/team_challenges.md"
+
+  - name: "Megvalósítás, teszt, leírás"
+    description: >
+      Építsd meg a kihívható csapatok listáját, a kihívást, a választ és a párosítást a `team_challenges_enabled` kapcsoló mögött.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/app/router/app_router.dart"
+      - "app/lib/src/features/events/presentation/screens/events_inbox_screen.dart"
+      - "app/lib/src/features/notifications/presentation/widgets/notice_host.dart"
+      - "app/lib/src/features/shop/presentation/widgets/team_crest.dart"
+      - "app/lib/src/features/teams/data/teams_repository.dart"
+      - "app/lib/src/features/teams/domain/team_challenge.dart"
+      - "app/lib/src/features/teams/domain/team_message.dart"
+      - "app/lib/src/features/teams/presentation/screens/team_opponents_screen.dart"
+      - "app/lib/src/features/teams/presentation/screens/team_screen.dart"
+      - "app/lib/src/features/teams/presentation/state/teams_providers.dart"
+      - "app/lib/src/features/teams/presentation/team_labels.dart"
+      - "app/lib/src/features/teams/presentation/widgets/team_challenge_answer.dart"
+      - "app/test/support/fake_teams_repository.dart"
+      - "app/test/widget/notices_test.dart"
+      - "app/test/widget/teams_test.dart"
+      - "docs/core_logic/teams.md"
+      - "docs/qa/db_checks.md"
+      - "supabase/migrations/20261229233000_team_challenges.sql"
+      - "supabase/sql_checks/team_challenges_checks.sql"
+
+  - name: "Repo gate (automatikus verify)"
+    description: >
+      Futtasd: ./scripts/verify.sh --report codex/reports/game/team_challenges.md
+    outputs:
+      - "codex/codex_checklist/game/team_challenges.md"
+      - "codex/reports/game/team_challenges.md"
+      - "codex/reports/game/team_challenges.verify.log"
