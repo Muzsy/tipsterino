@@ -8273,23 +8273,53 @@ abstract class AppLocalizations {
   /// **'As a member you play more games a day, and you can organise the cup.'**
   String get membership_intro;
 
+  /// No description provided for @membership_gives.
+  ///
+  /// In en, this message translates to:
+  /// **'What you get'**
+  String get membership_gives;
+
+  /// No description provided for @membership_yours.
+  ///
+  /// In en, this message translates to:
+  /// **'All of this is yours'**
+  String get membership_yours;
+
   /// No description provided for @membership_machine.
   ///
   /// In en, this message translates to:
-  /// **'{member} games a day against the machine ({free} for free)'**
-  String membership_machine(int member, int free);
+  /// **'Games against the machine'**
+  String get membership_machine;
 
   /// No description provided for @membership_challenges.
   ///
   /// In en, this message translates to:
-  /// **'Start {member} challenges a day ({free} for free)'**
-  String membership_challenges(int member, int free);
+  /// **'Challenges you start'**
+  String get membership_challenges;
+
+  /// No description provided for @membership_daily.
+  ///
+  /// In en, this message translates to:
+  /// **'a day'**
+  String get membership_daily;
+
+  /// No description provided for @membership_free.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} for free'**
+  String membership_free(int count);
 
   /// No description provided for @membership_cups.
   ///
   /// In en, this message translates to:
-  /// **'Organise cups, your friends play in them for free'**
+  /// **'Organise your own cups'**
   String get membership_cups;
+
+  /// No description provided for @membership_cups_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your friends play in them for free.'**
+  String get membership_cups_hint;
 
   /// No description provided for @membership_shirt.
   ///
@@ -8300,14 +8330,32 @@ abstract class AppLocalizations {
   /// No description provided for @membership_gifts.
   ///
   /// In en, this message translates to:
-  /// **'A new gift every month and a member badge on your profile'**
+  /// **'A new gift every month'**
   String get membership_gifts;
+
+  /// No description provided for @membership_badge.
+  ///
+  /// In en, this message translates to:
+  /// **'And a member badge on your profile'**
+  String get membership_badge;
 
   /// No description provided for @membership_past.
   ///
   /// In en, this message translates to:
-  /// **'The tip helper also tells about your own earlier tips'**
+  /// **'It also tells about your own earlier tips.'**
   String get membership_past;
+
+  /// No description provided for @membership_fair_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair play'**
+  String get membership_fair_title;
+
+  /// No description provided for @membership_paid.
+  ///
+  /// In en, this message translates to:
+  /// **'{interval, select, year{a year} other{a month}}'**
+  String membership_paid(String interval);
 
   /// No description provided for @membership_fair.
   ///

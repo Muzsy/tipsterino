@@ -17,12 +17,18 @@ class NewsBadge extends StatelessWidget {
       PositionedDirectional(
         top: -4,
         end: -8,
-        child: Badge.count(
-          count: count,
-          maxCount: 99,
-          isLabelVisible: count > 0,
-        ),
+        child: count > 0 ? NewsCount(count) : const SizedBox.shrink(),
       ),
     ],
   );
+}
+
+/// The number alone, for beside a text.
+class NewsCount extends StatelessWidget {
+  const NewsCount(this.count, {super.key});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) => Badge.count(count: count, maxCount: 99);
 }

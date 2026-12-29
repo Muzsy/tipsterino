@@ -11,7 +11,8 @@ import '../../data/membership_repository.dart';
 import '../../domain/membership.dart';
 import '../membership_labels.dart';
 import '../state/membership_providers.dart';
-import 'membership_hero.dart';
+import 'member_benefits.dart';
+import 'member_card.dart';
 
 /// The own membership: until when it is paid, and how to change or end it.
 class MemberView extends ConsumerStatefulWidget {
@@ -92,8 +93,9 @@ class _MemberViewState extends ConsumerState<MemberView> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        MembershipHero(
+        MemberCard(
           months: months ?? 1,
+          isNew: widget.isNew,
           title: widget.isNew ? loc.membership_welcome : loc.membership_member,
           lines: [
             loc.membership_interval(widget.membership.interval.name),
@@ -105,11 +107,9 @@ class _MemberViewState extends ConsumerState<MemberView> {
         ),
         const SizedBox(height: 16),
         if (widget.membership.isPaymentFailing)
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.credit_card_off_outlined),
-              title: Text(loc.membership_payment_failed),
-            ),
+          PictureRow(
+            picture: 'assets/play/yellow_card.svg',
+            text: loc.membership_payment_failed,
           ),
         Text(loc.membership_manage_info),
         const SizedBox(height: 8),
@@ -141,6 +141,9 @@ class _MemberViewState extends ConsumerState<MemberView> {
             child: Text(loc.membership_withdraw),
           ),
         ],
+        const SizedBox(height: 16),
+        SectionTitle(loc.membership_yours),
+        const MemberBenefits(isMember: true),
         const SizedBox(height: 8),
         const LegalLinks(),
       ],

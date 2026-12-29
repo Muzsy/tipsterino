@@ -14,12 +14,10 @@ import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/shop/domain/shop.dart';
 import 'package:tipsterino/src/features/shop/presentation/widgets/team_crest.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
-import 'package:tipsterino/src/shared/theme/app_look.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/theme/team_colors.dart';
+import 'package:tipsterino/src/shared/widgets/scene_card.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
-
-import 'play_scene.dart';
 
 /// The team, the cups, the leaderboard and the finished games, one picture for
 /// each.
@@ -46,48 +44,52 @@ class TeamAndResults extends ConsumerWidget {
     final hasTeams = ref.watch(teamsEnabledProvider);
     final tiles = [
       if (hasTeams)
-        _Tile(
+        SceneTile(
           colors: style.friendScene,
           art: _TeamArt(crest: team?.crest, hasTeam: team != null),
           // The messages have their own number.
           news: team == null ? news.team : news.team - news.teamMessages,
           title: loc.teams_title,
           subtitle: team?.name ?? loc.play_team_hint,
-          route: 'team',
+          onTap: () => context.pushNamed('team'),
           action: team == null
               ? null
               : TextButton.icon(
                   onPressed: () => context.pushNamed('teamChat'),
-                  icon: NewsBadge(
-                    count: news.teamMessages,
-                    child: const Icon(Icons.chat_bubble_outline),
+                  icon: const Icon(Icons.chat_bubble_outline),
+                  label: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 8,
+                    children: [
+                      Flexible(child: Text(loc.play_chat)),
+                      if (news.teamMessages > 0) NewsCount(news.teamMessages),
+                    ],
                   ),
-                  label: Text(loc.play_chat),
                 ),
         ),
       if (ref.watch(cupsEnabledProvider))
-        _Tile(
+        SceneTile(
           colors: style.cupScene,
           art: const _CupArt(),
           title: loc.cups_title,
           subtitle: cup?.name ?? loc.cups_new_hint,
-          route: 'cups',
+          onTap: () => context.pushNamed('cups'),
         ),
-      _Tile(
+      SceneTile(
         colors: style.machineScene,
         art: const _LeaderboardArt(),
         title: loc.leaderboardTab,
         subtitle: place == null
             ? loc.play_leaderboard_hint
             : loc.play_place(loc.number(place)),
-        route: 'leaderboard',
+        onTap: () => context.pushNamed('leaderboard'),
       ),
-      _Tile(
+      SceneTile(
         colors: style.friendScene,
         art: SvgPicture.asset('assets/play/results.svg', height: 84),
         title: loc.play_closed,
         subtitle: loc.play_closed_hint,
-        route: 'closedGames',
+        onTap: () => context.pushNamed('closedGames'),
       ),
     ];
     return LayoutBuilder(
@@ -97,81 +99,12 @@ class TeamAndResults extends ConsumerWidget {
           SectionTitle(
             hasTeams ? loc.play_team_and_results : loc.play_results_title,
           ),
-          PlayGrid(
+          CardGrid(
             columns: constraints.maxWidth >= _wideFrom ? tiles.length : 2,
             fillsLastRow: true,
             children: tiles,
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _Tile extends StatelessWidget {
-  const _Tile({
-    required this.colors,
-    required this.art,
-    this.news = 0,
-    required this.title,
-    required this.subtitle,
-    required this.route,
-    this.action,
-  });
-
-  final SceneColors colors;
-
-  /// Stands on the lower edge of the picture.
-  final Widget art;
-  final int news;
-  final String title;
-  final String subtitle;
-  final String route;
-
-  /// Goes somewhere else than the tile.
-  final Widget? action;
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => context.pushNamed(route),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SizedBox(
-              height: 92,
-              child: SceneGround(
-                colors: colors,
-                child: Positioned.fill(
-                  child: ExcludeSemantics(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.bottomCenter,
-                      child: art,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  NewsBadge(
-                    count: news,
-                    child: Text(title, style: textTheme.titleMedium),
-                  ),
-                  Text(subtitle, style: textTheme.bodySmall),
-                  ?action,
-                ],
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
