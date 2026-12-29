@@ -16,6 +16,7 @@ import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/level_looks_providers.dart';
 import 'package:tipsterino/src/features/teams/domain/team_invitation.dart';
+import 'package:tipsterino/src/features/teams/presentation/team_labels.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 
@@ -195,11 +196,10 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
     if (event.isTeam) {
       ref
         ..invalidate(teamProvider)
-        ..invalidate(teamMatchProvider);
-      _show(
-        '/team',
-        loc.event_team_body(event.code ?? '', '${event.amount ?? 0}'),
-      );
+        ..invalidate(teamMatchProvider)
+        ..invalidate(teamChallengesProvider)
+        ..invalidate(challengeableTeamsProvider);
+      _show('/team', loc.teamEvent(event));
       return;
     }
     if (event.cupId case final cupId?) {

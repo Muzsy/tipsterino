@@ -4,6 +4,7 @@ import 'package:tipsterino/src/core/clients/live_query.dart';
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 
 import '../domain/team.dart';
+import '../domain/team_challenge.dart';
 import '../domain/team_invitation.dart';
 import '../domain/team_match.dart';
 
@@ -45,7 +46,20 @@ abstract class TeamsRepository {
   /// Null when the player is invited, otherwise why not.
   Future<String?> invite(String userId);
 
+  /// Where the team stands with its next opponent. Null without a team.
+  Future<TeamChallenges?> fetchChallenges();
+
+  Future<List<ChallengeableTeam>> fetchChallengeableTeams();
+
+  /// Null when the team is challenged, or agreed with when it had challenged the
+  /// user's, otherwise why not.
+  Future<String?> challenge(String teamId);
+
+  /// `accepted`, `declined`, `too_small` or `invalid`.
+  Future<String> answerChallenge(String id, {required bool accept});
+
   // The rights of the captain. Each returns whether it was done.
+  Future<bool> setListed(bool isListed);
   Future<bool> rename(String name);
   Future<bool> remove(String memberId);
   Future<bool> handOver(String memberId);
@@ -147,6 +161,33 @@ class SupabaseTeamsRepository implements TeamsRepository {
   @override
   Future<String?> invite(String userId) =>
       _refusal('invite_to_team', {'p_user_id': userId});
+
+  @override
+  Future<TeamChallenges?> fetchChallenges() async {
+    final row = await _call<Map<String, dynamic>?>('get_team_challenges');
+    return row == null ? null : TeamChallenges.fromMap(row);
+  }
+
+  @override
+  Future<List<ChallengeableTeam>> fetchChallengeableTeams() async => [
+    for (final row in await _call<List<dynamic>>('list_challengeable_teams'))
+      ChallengeableTeam.fromMap(row as Map<String, dynamic>),
+  ];
+
+  @override
+  Future<String?> challenge(String teamId) =>
+      _refusal('challenge_team', {'p_team_id': teamId});
+
+  @override
+  Future<String> answerChallenge(String id, {required bool accept}) =>
+      _call<String>('answer_team_challenge', {
+        'p_challenge_id': id,
+        'p_accept': accept,
+      });
+
+  @override
+  Future<bool> setListed(bool isListed) =>
+      _call<bool>('set_team_listed', {'p_is_listed': isListed});
 
   @override
   Future<bool> rename(String name) =>

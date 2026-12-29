@@ -13,6 +13,7 @@ import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/teams/data/team_chat_repository.dart';
 import 'package:tipsterino/src/features/teams/domain/team_invitation.dart';
 import 'package:tipsterino/src/features/teams/presentation/widgets/team_invitation_answer.dart';
+import 'package:tipsterino/src/features/teams/presentation/team_labels.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
@@ -643,7 +644,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
       return loc.event_cup_body(event.code ?? '', '${event.amount ?? 0}');
     }
     if (event.isTeam) {
-      return loc.event_team_body(event.code ?? '', '${event.amount ?? 0}');
+      return loc.teamEvent(event);
     }
     if (event.type == 'tip_reactions') {
       return loc.event_reactions_body(event.amount ?? 0);

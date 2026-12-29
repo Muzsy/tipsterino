@@ -57,6 +57,7 @@ void main() {
     AuthStatus status = AuthStatus.authenticated,
     DateTime? now,
     Duration? settingsDelay,
+    bool canChallenge = true,
   }) async {
     tester.view.physicalSize = const Size(1800, 6000);
     addTearDown(tester.view.reset);
@@ -81,7 +82,10 @@ void main() {
             if (settingsDelay != null) {
               await Future<void>.delayed(settingsDelay);
             }
-            return AppSettings({'teams_enabled': isEnabled ? 1 : 0});
+            return AppSettings({
+              'teams_enabled': isEnabled ? 1 : 0,
+              'team_challenges_enabled': canChallenge ? 1 : 0,
+            });
           }),
           clockProvider.overrideWith(
             (_) => Stream.value(now ?? _beforeKickoff),
@@ -472,6 +476,77 @@ void main() {
     expect(find.text('Keddi Kispad'), findsOneWidget);
   });
 
+  testWidgets('the next opponent is chosen from a list', (tester) async {
+    repository
+      ..team = testTeam()
+      ..match = testTeamMatch()
+      ..challenges = testTeamChallenges()
+      ..rivals = [
+        testRival('Iroda FC', isChallenged: true),
+        testRival('Lelátó Szélén'),
+        testRival('Hétfői Hősök', members: 3, won: 0),
+      ];
+    await open(tester, '/team');
+    expect(find.text(loc.teams_rival_none), findsOneWidget);
+    await tap(tester, loc.teams_rival_list);
+    expect(find.text('4 members · 3 W, 0 D, 0 L'), findsNWidgets(2));
+    expect(find.text('3 members · New team'), findsOneWidget);
+    expect(find.text(loc.teams_rival_sent), findsOneWidget);
+    await tap(tester, loc.teams_rival_challenge);
+    expect(repository.calls, ['challenge Hétfői Hősök']);
+    expect(find.text(loc.teams_rival_sent), findsNWidgets(2));
+    await tap(tester, loc.teams_rival_sent);
+    expect(repository.calls, hasLength(1), reason: 'already challenged');
+
+    repository.challengeRefusal = 'limit';
+    await tap(tester, loc.teams_rival_challenge);
+    expect(find.text(loc.teams_rival_full), findsOneWidget);
+
+    await tap(tester, loc.teams_rival_listed);
+    expect(repository.calls.last, 'listed false');
+  });
+
+  testWidgets('a challenge is answered on the page of the team', (
+    tester,
+  ) async {
+    repository
+      ..team = testTeam(isCaptain: false)
+      ..challenges = testTeamChallenges(received: ['Kanapé XI']);
+    await open(tester, '/team');
+    await tap(tester, loc.teams_rival_accept);
+    expect(repository.calls, ['answer from Kanapé XI true']);
+    expect(find.text(loc.teams_rival_accept), findsNothing);
+    expect(find.text('Kanapé XI'), findsOneWidget);
+    expect(find.textContaining('Tipping opens:'), findsOneWidget);
+
+    // On the list too, and only the captain can take the team off it.
+    repository.challenges = testTeamChallenges(received: ['Iroda FC']);
+    await open(tester, '/team/opponents');
+    expect(find.text(loc.teams_rival_empty), findsOneWidget);
+    expect(find.text(loc.teams_rival_listed), findsNothing);
+    repository.challengeAnswer = 'invalid';
+    await tap(tester, loc.teams_rival_accept);
+    expect(find.text(loc.teams_rival_gone), findsOneWidget);
+    expect(find.text(loc.teams_rival_accept), findsNothing);
+  });
+
+  testWidgets('a small team or the switch hides the list', (tester) async {
+    repository
+      ..team = testTeam()
+      ..challenges = testTeamChallenges(isBigEnough: false)
+      ..rivals = [testRival('Iroda FC')];
+    await open(tester, '/team');
+    expect(find.text(loc.teams_rival_too_small(3)), findsOneWidget);
+    expect(find.text(loc.teams_rival_list), findsNothing);
+
+    repository.challenges = testTeamChallenges(received: ['Kanapé XI']);
+    await open(tester, '/team', canChallenge: false);
+    expect(find.text(loc.teams_rival_next), findsNothing);
+    expect(find.text(loc.teams_rival_accept), findsNothing);
+    await open(tester, '/team/opponents', canChallenge: false);
+    expect(find.text('Iroda FC'), findsNothing);
+  });
+
   testWidgets('the chat shows messages and what happened', (tester) async {
     repository.team = testTeam();
     chat.latest = [
@@ -510,6 +585,17 @@ void main() {
         data: {'opponent_kind': 'favourites', 'result': 'won'},
       ),
       testChatEntry(3, kind: 'joined'),
+      testChatEntry(
+        2,
+        kind: 'challenge_accepted',
+        data: {'team_name': 'Kanapé XI'},
+      ),
+      testChatEntry(
+        1,
+        kind: 'challenge_agreed',
+        from: null,
+        data: {'team_name': null},
+      ),
     ];
     chat.unread = 1;
     await open(tester, '/team');
@@ -525,6 +611,8 @@ void main() {
       loc.teams_chat_deleted,
       loc.teams_chat_round(loc.teams_opponent_favourites),
       loc.teams_chat_joined('Zsófi'),
+      loc.teams_chat_challenge_accepted('Zsófi', 'Kanapé XI'),
+      loc.teams_chat_challenge_agreed(loc.teams_opponent_ended),
     ]) {
       expect(find.text(text), findsOneWidget);
     }

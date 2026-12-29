@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 import 'package:tipsterino/src/features/teams/data/teams_repository.dart';
 import 'package:tipsterino/src/features/teams/domain/team.dart';
+import 'package:tipsterino/src/features/teams/domain/team_challenge.dart';
 import 'package:tipsterino/src/features/teams/domain/team_invitation.dart';
 import 'package:tipsterino/src/features/teams/domain/team_match.dart';
 
@@ -132,6 +133,45 @@ TeamInvitation testTeamInvitation(String inviter, String team) =>
 TeamInvitee testTeamInvitee(String name, [String state = 'free']) =>
     TeamInvitee.fromMap({..._user(name), 'state': state});
 
+Map<String, dynamic> _rival(String name, {int members = 4, int won = 3}) => {
+  'team_id': name,
+  'name': name,
+  'crest': null,
+  'member_count': members,
+  'won': won,
+  'draw': 0,
+  'lost': 0,
+};
+
+/// A row of `list_challengeable_teams`.
+ChallengeableTeam testRival(
+  String name, {
+  int members = 4,
+  int won = 3,
+  bool isChallenged = false,
+}) => ChallengeableTeam.fromMap({
+  ..._rival(name, members: members, won: won),
+  'is_challenged': isChallenged,
+});
+
+/// The answer of `get_team_challenges`.
+TeamChallenges testTeamChallenges({
+  String? opponent,
+  List<String> received = const [],
+  bool isBigEnough = true,
+  bool isListed = true,
+}) => TeamChallenges.fromMap({
+  'is_listed': isListed,
+  'is_big_enough': isBigEnough,
+  'min_members': 3,
+  'max_open': 3,
+  'opens_at': '2030-01-15T09:00:00+00:00',
+  'opponent': opponent == null ? null : _rival(opponent),
+  'received': [
+    for (final name in received) {..._rival(name), 'id': 'from $name'},
+  ],
+});
+
 class FakeTeamsRepository implements TeamsRepository {
   Team? team;
   TeamMatch? match;
@@ -239,6 +279,47 @@ class FakeTeamsRepository implements TeamsRepository {
       players = [...players.map(mark)];
     }
     return _do('invite $userId', refusal);
+  }
+
+  TeamChallenges? challenges;
+  List<ChallengeableTeam> rivals = [];
+
+  /// Given to [challenge].
+  String? challengeRefusal;
+  String challengeAnswer = 'accepted';
+
+  @override
+  Future<TeamChallenges?> fetchChallenges() async =>
+      fails ? throw Exception('offline') : challenges;
+
+  @override
+  Future<List<ChallengeableTeam>> fetchChallengeableTeams() async =>
+      fails ? throw Exception('offline') : rivals;
+
+  @override
+  Future<String?> challenge(String teamId) async {
+    if (challengeRefusal == null) {
+      rivals = [
+        for (final it in rivals)
+          it.team.id == teamId ? testRival(teamId, isChallenged: true) : it,
+      ];
+    }
+    return _do('challenge $teamId', challengeRefusal);
+  }
+
+  @override
+  Future<String> answerChallenge(String id, {required bool accept}) async {
+    final answer = accept ? challengeAnswer : 'declined';
+    challenges = testTeamChallenges(
+      opponent: answer == 'accepted' ? id.replaceFirst('from ', '') : null,
+    );
+    return _do('answer $id $accept', answer);
+  }
+
+  @override
+  Future<bool> setListed(bool isListed) async {
+    challenges = testTeamChallenges(isListed: isListed);
+    return _do('listed $isListed', true);
   }
 
   @override

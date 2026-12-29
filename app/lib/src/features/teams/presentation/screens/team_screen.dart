@@ -13,17 +13,21 @@ import 'package:tipsterino/src/features/friends/presentation/widgets/profile_ava
 import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
+import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/hero_box.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../../domain/team.dart';
+import '../../domain/team_challenge.dart';
 import '../../domain/team_match.dart';
 import '../state/teams_providers.dart';
 import '../team_labels.dart';
 import '../widgets/ask_dialogs.dart';
+import '../widgets/team_challenge_answer.dart';
 import '../widgets/team_invitation_answer.dart';
+import 'team_opponents_screen.dart';
 
 /// The user's team with its weekly match, or how to get into one.
 class TeamScreen extends ConsumerStatefulWidget {
@@ -38,7 +42,8 @@ class _TeamScreenState extends ConsumerState<TeamScreen> {
 
   void _refresh() => ref
     ..invalidate(teamProvider)
-    ..invalidate(teamMatchProvider);
+    ..invalidate(teamMatchProvider)
+    ..invalidate(teamChallengesProvider);
 
   Future<void> _create() async {
     final loc = AppLocalizations.of(context)!;
@@ -210,11 +215,20 @@ class _TeamView extends ConsumerWidget {
     final match = state.valueOrNull;
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
     final (:won, :draw, :lost) = team.record;
+    final challenges = ref.watch(teamChallengesProvider).valueOrNull;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(16),
       children: [
         const _Invitations(),
+        if (challenges != null)
+          for (final (:id, team: rival) in challenges.received)
+            TeamChallengeCard(
+              key: ValueKey(id),
+              id: id,
+              team: rival,
+              minMembers: challenges.minMembers,
+            ),
         if (match != null) ...[
           _MatchHero(team: team, match: match, now: now),
           const SizedBox(height: 12),
@@ -257,6 +271,7 @@ class _TeamView extends ConsumerWidget {
           LoadErrorCard(onRetry: () => ref.invalidate(teamMatchProvider))
         else
           HeroBox(child: Text(loc.teams_no_match)),
+        if (challenges != null) _NextOpponent(challenges),
         if (won + draw + lost > 0) ...[
           SectionTitle(loc.teams_record_title),
           Wrap(
@@ -290,6 +305,41 @@ class _TeamView extends ConsumerWidget {
             icon: const Icon(Icons.person_add_alt),
             label: Text(loc.teams_invite),
           ),
+      ],
+    );
+  }
+}
+
+/// Whom the team plays next, or how to choose somebody.
+class _NextOpponent extends StatelessWidget {
+  const _NextOpponent(this.challenges);
+
+  final TeamChallenges challenges;
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionTitle(loc.teams_rival_next),
+        if (challenges.opponent case final opponent?) ...[
+          RivalTile(opponent),
+          const SizedBox(height: 4),
+          Text(switch (challenges.opensAt) {
+            final time? => loc.teams_rival_next_at(loc.dateTime(time)),
+            null => loc.teams_rival_next_soon,
+          }),
+        ] else if (!challenges.isBigEnough)
+          Text(loc.teams_rival_too_small(challenges.minMembers))
+        else ...[
+          Text(loc.teams_rival_none),
+          const SizedBox(height: 12),
+          FilledButton(
+            onPressed: () => context.pushNamed('teamOpponents'),
+            child: Text(loc.teams_rival_list),
+          ),
+        ],
       ],
     );
   }
