@@ -17,6 +17,7 @@ A repó nyilvános, ezért az üzemeltető neve, címe és e-mail-címe nincs be
 | `EMAIL_PROVIDER` | a megerősítő leveleket küldő (SMTP) szolgáltató cégneve és országa |
 | `HOSTING_PROVIDER` | a szervert (VPS) adó szolgáltató neve, címe, elérhetősége és országa; ezen fut a weboldal és az adatbázis is |
 | `EFFECTIVE_DATE` | a hatálybalépés napja, például `2027. január 15.` |
+| `MEMBERSHIP` | `true`, ahol a klubtagság megvehető: a szövegek csak ekkor írnak róla, és a nyilvántartási adat is kötelező |
 
 ## Elkészítés
 ```bash
@@ -24,6 +25,8 @@ A repó nyilvános, ezért az üzemeltető neve, címe és e-mail-címe nincs be
 ./scripts/build_site.py             # build/site, hiányzó adatnál hibával leáll
 ```
 A gyökérben (`/`) a böngészős alkalmazás fut. A kettőt együtt a `./scripts/build_web.sh` készíti el, a feltöltés leírása: `docs/setup/web_release.md`. A címeknek HTTPS-en, bejelentkezés nélkül kell megnyílniuk.
+
+A klubtagságról szóló részeket a forrásban `{{#MEMBERSHIP}}…{{/MEMBERSHIP}}` jelöli, a helyettük álló mostani mondatokat `{{^MEMBERSHIP}}…{{/MEMBERSHIP}}`. A `membership_enabled` = 1 kapcsolóval együtt kell átállítani, és ha már vannak játékosok, 15 nappal előtte értesíteni kell őket.
 
 ## Amit a szövegek ígérnek
 Ha ezek közül valami változik, a szöveget is módosítani kell:

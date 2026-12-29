@@ -16,6 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 OPTIONAL = {"OPERATOR_REGISTRATION"}
+# "true" where the membership can be bought: the pages are about it only there.
+SWITCHES = {"MEMBERSHIP"}
 LABELS = {
     "OPERATOR_NAME": "üzemeltető neve",
     "OPERATOR_ADDRESS": "üzemeltető címe",
@@ -25,6 +27,20 @@ LABELS = {
     "HOSTING_PROVIDER": "a szervert (VPS) adó szolgáltató neve, címe, elérhetősége",
     "EFFECTIVE_DATE": "hatálybalépés napja",
 }
+
+
+def choose(page: str, values: dict[str, str]) -> str:
+    """Keeps {{#KEY}}…{{/KEY}} where the switch is on, {{^KEY}}…{{/KEY}} where off."""
+    for key in SWITCHES:
+        is_on = values.get(key) == "true"
+        for mark, is_kept in (("#", is_on), ("^", not is_on)):
+            page = re.sub(
+                r"\{\{" + re.escape(mark) + key + r"\}\}\n?(.*?)\{\{/" + key + r"\}\}(\n(?=\s*<)|)",
+                lambda match, is_kept=is_kept: match[1] if is_kept else "",
+                page,
+                flags=re.DOTALL,
+            )
+    return page
 
 
 def fill(page: str, values: dict[str, str], preview: bool) -> str:
@@ -51,10 +67,12 @@ def main() -> int:
     source = SITE / "operator.json"
     values = json.loads(source.read_text("utf-8")) if source.exists() else {}
     values = {key: str(value).strip() for key, value in values.items()}
-    if unknown := values.keys() - LABELS.keys():
+    if unknown := values.keys() - LABELS.keys() - SWITCHES:
         print(f"Unknown keys in site/operator.json: {', '.join(sorted(unknown))}", file=sys.stderr)
         return 1
-    missing = [key for key in LABELS if key not in OPTIONAL and not values.get(key)]
+    # A seller has to be identified in full.
+    optional = set() if values.get("MEMBERSHIP") == "true" else OPTIONAL
+    missing = [key for key in LABELS if key not in optional and not values.get(key)]
     if missing and not args.preview:
         print(f"Missing from site/operator.json: {', '.join(missing)}", file=sys.stderr)
         return 1
@@ -70,10 +88,10 @@ def main() -> int:
         page = (
             layout.replace("{{PAGE_TITLE}}", title)
             .replace("{{STYLE}}", style)
-            .replace("{{CONTENT}}", content.strip())
+            .replace("{{CONTENT}}", choose(content, values).strip())
         )
         page = fill(page, values, args.preview)
-        if left := re.findall(r"\{\{\w+\}\}", page):
+        if left := re.findall(r"\{\{[^}]+\}\}", page):
             print(f"{path.name}: unknown placeholder {left[0]}", file=sys.stderr)
             return 1
         folder = target / path.stem

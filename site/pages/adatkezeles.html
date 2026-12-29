@@ -7,7 +7,7 @@
   <ul>
     <li>Csak annyi adatot kezelünk, amennyi a játékhoz és a biztonsághoz kell.</li>
     <li>Nem adjuk el az adataidat, nem mutatunk hirdetést, és nem követünk más alkalmazásokban.</li>
-    <li>Nem kérünk valódi nevet, születési dátumot, telefonszámot vagy bankkártyaadatot.</li>
+    <li>{{^MEMBERSHIP}}Nem kérünk valódi nevet, születési dátumot, telefonszámot vagy bankkártyaadatot.{{/MEMBERSHIP}}{{#MEMBERSHIP}}A játékhoz nem kérünk valódi nevet, születési dátumot vagy telefonszámot. Ha klubtagságot veszel, a számlához név és cím kell; a kártyád adatait csak a Stripe látja.{{/MEMBERSHIP}}</li>
     <li>A ranglistán a felhasználóneved és az eredményed a bejelentkezett felhasználók számára látható, hacsak privátra nem állítod a profilodat.</li>
     <li>A meccs kezdése után a barátaid látják, mire tippeltél, hacsak ki nem kapcsolod a beállításokban. A tétedet és a nyereményedet nem látják.</li>
     <li>A fiókodat bármikor törölheted az alkalmazásban vagy a <a href="/fioktorles/">fióktörlési oldalon</a>.</li>
@@ -37,6 +37,10 @@
     <tr><td>A szintjeidért kapott és általad kiválasztott profilkeret, keretszín, cím és kitűzött jelvények</td><td data-label="Cél">Az elért eredmények megjelenítése</td><td data-label="Jogalap">szerződés</td><td data-label="Meddig">a fiók törléséig</td></tr>
     <tr><td>Saját mez: a választott minta, a színek és a mezszám</td><td data-label="Cél">A mezed megjelenítése a játékban</td><td data-label="Jogalap">szerződés</td><td data-label="Meddig">a fiók törléséig, vagy amíg le nem veszed; ezt bármikor megteheted</td></tr>
     <tr><td>Havi ajándékok: melyiket kaptad meg és mikor, és melyiket használod</td><td data-label="Cél">Az ajándékok megjelenítése a játékban</td><td data-label="Jogalap">szerződés</td><td data-label="Meddig">a fiók törléséig</td></tr>
+{{#MEMBERSHIP}}
+    <tr><td>Klubtagság: a csomag, a fizetett időszak, a megújulás vagy a lemondás napja, a kifizetett hónapok, a vásárláskor tett elfogadásod ideje, a Stripe-azonosítóid</td><td data-label="Cél">A klubtagság nyújtása, megújítása és megszüntetése</td><td data-label="Jogalap">szerződés</td><td data-label="Meddig">a fiók törléséig</td></tr>
+    <tr><td>Számlázási név, cím, e-mail-cím, a vásárolt szolgáltatás és az összeg</td><td data-label="Cél">Számla és sztornó kiállítása</td><td data-label="Jogalap">jogi kötelezettség, 6. cikk (1) bekezdés c) pont</td><td data-label="Meddig">a jogszabályban előírt ideig, legfeljebb 8 évig; fióktörlés után is</td></tr>
+{{/MEMBERSHIP}}
     <tr><td>A gép ellen a heti fordulóban és az általad indított játékokban adott tippjeid, a pontjaid és az eredmény</td><td data-label="Cél">A „Győzd le a gépet” játék lebonyolítása</td><td data-label="Jogalap">szerződés</td><td data-label="Meddig">a fiók törléséig</td></tr>
     <tr><td>Baráti kupa: a kupa neve, a meghívás és a belépés ideje, a kupában adott tippjeid, a pontjaid és a helyezésed</td><td data-label="Cél">A kupák működtetése</td><td data-label="Jogalap">szerződés</td><td data-label="Meddig">a fiók törléséig; ha elindulás után kilépsz a kupából, a tippjeidet akkor töröljük</td></tr>
     <tr><td>A korábbi tippjeid eredménye csapatonként és bajnokságonként</td><td data-label="Cél">A tippsegéd tippelés közben megmutatja, hogyan mentek a saját tippjeid. Más felhasználó nem láthatja</td><td data-label="Jogalap">szerződés</td><td data-label="Meddig">a fiók törléséig</td></tr>
@@ -84,6 +88,9 @@
     <tr><td>Profilkereted, címed és kitűzött jelvényeid</td><td>A bejelentkezett felhasználók. Privát profilnál csak a barátaid.</td></tr>
     <tr><td>Saját vagy a boltban vett mez</td><td>A bejelentkezett felhasználók, a felhasználóneveddel együtt, privát profilnál is. Akit letiltasz, az nem látja.</td></tr>
     <tr><td>A használt havi ajándék</td><td>A bejelentkezett felhasználók: az avatart ott, ahol az avatarod máskor is látszik, a gólörömöt az ellenfeled az általad megnyert kihívás végén. Akit letiltasz, az nem látja.</td></tr>
+{{#MEMBERSHIP}}
+    <tr><td>Klubtag jelvény</td><td>A bejelentkezett felhasználók, a profilodon. Azt, hogy mennyit és mikor fizettél, más felhasználó nem látja.</td></tr>
+{{/MEMBERSHIP}}
     <tr><td>Érmeid és a havi első három helyezés jele</td><td>A bejelentkezett felhasználók. Privát profilnál csak te.</td></tr>
     <tr><td>A gép elleni tippjeid és eredményed</td><td>Más felhasználó nem láthatja.</td></tr>
     <tr><td>Kihívás</td><td>Te és a másik résztvevő. A tippedet a másik fél csak a meccs kezdése után látja.</td></tr>
@@ -115,9 +122,13 @@
     <tr><td>Functional Software, Inc., azaz Sentry (USA)</td><td data-label="Mire">hibajelentések</td><td data-label="Hol">Az adatok tárolása az Európai Unióban történik, a szolgáltató amerikai.</td></tr>
     <tr><td>{{EMAIL_PROVIDER}}</td><td data-label="Mire">megerősítő és jelszó-visszaállító levelek küldése</td><td data-label="Hol">a szolgáltató megnevezésénél feltüntetett ország</td></tr>
     <tr><td>Google Ireland Limited (Írország)</td><td data-label="Mire">a kapcsolati címünk postafiókja (Gmail)</td><td data-label="Hol">Írország, de a Google az EU-n kívül is tárolhat adatot</td></tr>
+{{#MEMBERSHIP}}
+    <tr><td>Stripe Payments Europe, Limited (Írország)</td><td data-label="Mire">a klubtagság fizetésének lebonyolítása: a felhasználói azonosítódat és az e-mail-címedet mi adjuk át, a neved, a címed és a kártyád adatait te adod meg nála, a kártya adatait mi nem látjuk; a csalás megelőzésénél önálló adatkezelő</td><td data-label="Hol">Írország, de az adatok egy részét az Egyesült Államokban is kezelheti</td></tr>
+    <tr><td>KBOSS.hu Kft. (Számlázz.hu, Magyarország)</td><td data-label="Mire">a számlák kiállítása és elküldése; a számla adatait a jogszabály szerint a NAV is megkapja, magánszemély nevét és címét azonban nem</td><td data-label="Hol">Magyarország</td></tr>
+{{/MEMBERSHIP}}
   </tbody>
 </table>
-<p>A Sentry és a Google az EU-n kívülről is hozzáférhet adatokhoz. Ilyenkor az Európai Bizottság általános szerződési feltételei (2021/914 határozat) és az EU–USA adatvédelmi keretrendszer védik az adataidat. A garanciákról a kapcsolati címünkön kérhetsz másolatot.</p>
+<p>A Sentry{{^MEMBERSHIP}} és a Google{{/MEMBERSHIP}}{{#MEMBERSHIP}}, a Google és a Stripe{{/MEMBERSHIP}} az EU-n kívülről is hozzáférhet adatokhoz. Ilyenkor az Európai Bizottság általános szerződési feltételei (2021/914 határozat) és az EU–USA adatvédelmi keretrendszer védik az adataidat. A garanciákról a kapcsolati címünkön kérhetsz másolatot.</p>
 <p>Az értesítéseket a böngésződ gyártójának (Apple, Google, Microsoft vagy Mozilla) kiszolgálója továbbítja az eszközödre, akár az EU-n kívülről is. A szöveget titkosítva küldjük, a gyártó nem tudja elolvasni, de látja, mikor érkezik.</p>
 <p>A meccsek adatait külső forrásból töltjük le, ennek a forrásnak rólad semmit nem küldünk.</p>
 <p>Hatóságnak vagy bíróságnak csak akkor adunk át adatot, ha jogszabály kötelez rá.</p>
