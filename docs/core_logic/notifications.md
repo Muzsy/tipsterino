@@ -27,7 +27,7 @@ Ami az app indításakor már ott volt, azt csak a számláló mutatja. A nyitva
 Olvasottá tétel után a számlálók azonnal újra lekérdeznek, nem várnak a Realtime-ra.
 
 ## Honnan jön
-A `messages`, a `team_messages`, a `friends` és a `user_events` tábla Realtime-változásaiból (`supabase_realtime` publikáció). A `watchUserRows()` minden változás és minden újracsatlakozás után újra lekérdez, és az app előtérbe kerülésekor is frissül, mert alvás közben a kapcsolat megszakadhat. Ha a szerver lezár vagy elutasít egy feliratkozást (például lejárt belépés miatt), az app 10 másodpercen belül újat nyit, és addig is lekérdez. A nyitott csapatchat ettől függetlenül 5 másodpercenként frissül.
+A `messages`, a `team_messages`, a `friends` és a `user_events` tábla Realtime-változásaiból (`supabase_realtime` publikáció). A `watchUserRows()` minden változás és minden újracsatlakozás után újra lekérdez, és az app előtérbe kerülésekor is frissül, mert alvás közben a kapcsolat megszakadhat. Ha a szerver lezár vagy elutasít egy feliratkozást (például lejárt belépés miatt), az app 10 másodpercen belül újat nyit, és addig is lekérdez. Minden belépés után az `AuthNotifier` adja át a belépést az élő kapcsolatnak, mert a Supabase kliens a jelszó-visszaállító linknél ezt kihagyja, és akkor semmilyen változás nem érkezne. A nyitott csapatchat ettől függetlenül 5 másodpercenként frissül.
 
 ## Ellenőrzés
 `app/test/widget/notices_test.dart`, `app/test/widget/challenges_test.dart`, `app/test/integration/profile_integration_test.dart`, `supabase/sql_checks/bonus_system_user_events_db_contract_checks.sql`
