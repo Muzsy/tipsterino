@@ -17,7 +17,14 @@ Kapcsoló: `play_hub_enabled`, alapból 0, 2 = csak a tesztelőknek. Csak bekapc
 
 - **Rád vár:** kihívás válasz nélkül, a gép heti fordulója és a csapatmeccs tipp nélkül, amíg tippelni lehet. A legközelebbi határidő van elöl.
 - **Friss eredmény:** a végigjátszott játék a lezárása után két napig.
-- **Kezdőlap:** a játékokból csak ez a kettő látszik, a blokkok a régi helyükön. Ha nincs ilyen, egyetlen ajánlat áll ott: gép, vagy ha az nem játszható, barát.
+- **Kezdőlap sorrendje** (Ákos döntése, 2026-12-29): elöl, amit játszani lehet, utána az eredmények, a végén a nézegetnivaló.
+  1. Profilkártya, Napi bónusz
+  2. Rád vár (`HomeWaitingGames`): minden rá váró játék; kihívásból legfeljebb három, a többi a Játék fülön
+  3. Napi kérdés, amíg nincs rá válasz; utána a Nyitott szelvények alá kerül
+  4. Első lépések, ajánlat (`HomeGameOffer`, csak ha semmi nem vár), Feladatok, Mai meccsek
+  5. Friss eredmények (`FreshResults`): játékok, legutóbbi szelvény (három napig), heti és havi összesítés
+  6. Nyitott szelvények, megválaszolt napi kérdés, Barátaid tippjei (legfeljebb három), Heti ranglista
+  - Széles ablakban a Mai meccsek a bal oldali oszlop. Kikapcsolt `play_hub_enabled` mellett a régi sorrend él.
 - **Barátok:** a fejlécben, a csengő mellett. A Profil oldalról eltűnik a Feladatok és a Barátok sor.
 - Minden játék közös alakja a `PlayGame`. Új játékfajtát ott és a `playGamesProvider` listájában kell felvenni.
 - **Lezárt játékok:** a gép heti fordulóiból csak a legutóbbi, a választott játékokból az utolsó tíz szerepel, mert a szerver ennyit ad vissza. Korábbi csapatmeccsnek csak az eredménye látszik.

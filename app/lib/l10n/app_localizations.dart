@@ -5276,6 +5276,12 @@ abstract class AppLocalizations {
   /// **'Question of the day'**
   String get question_title;
 
+  /// No description provided for @question_moved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer is in. You can still change it further down until kick-off.'**
+  String get question_moved;
+
   /// No description provided for @question_none.
   ///
   /// In en, this message translates to:

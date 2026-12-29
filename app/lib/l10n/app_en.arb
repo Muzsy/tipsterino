@@ -1080,6 +1080,7 @@
   "match_referee": "Referee: {name}",
   "@match_referee": {"placeholders": {"name": {"type": "String"}}},
   "question_title": "Question of the day",
+  "question_moved": "Your answer is in. You can still change it further down until kick-off.",
   "question_none": "No question yet today.",
   "question_first_half_goal": "Will there be a goal in the first half?",
   "question_both_score": "Will both teams score?",

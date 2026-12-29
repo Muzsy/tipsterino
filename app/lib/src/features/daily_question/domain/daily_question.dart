@@ -80,6 +80,8 @@ class DailyQuestion {
 
   bool isOpenAt(DateTime now) =>
       status == QuestionStatus.open && now.isBefore(closesAt);
+
+  bool isWaitingAt(DateTime now) => isOpenAt(now) && myAnswer == null;
 }
 
 /// Answer of the `get_daily_question` database function. See
