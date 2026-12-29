@@ -28,6 +28,7 @@ A szint a `get_profile()` válaszában is benne van (`level`), és ugyanaz látj
 - Szintlépéskor `level_up` esemény készül.
 - TippCoin nem lehet jutalom.
 - Kapcsoló: `level_rewards_enabled`, alapból 0, 2 = csak a tesztelőknek.
+- Az összes XP és a következő szintig hiányzó XP a Feladatok oldalon, a saját profilon és a saját Szintjutalmak ablakban látszik (`LevelProgress`). Másnak csak a szintje látszik.
 - Az oldal kinézete nem szintjutalom, az a Plusz csomagé. XP-t venni nem lehet.
 
 ## Feladatok: `tasks` és `task_rounds`

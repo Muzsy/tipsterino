@@ -57,6 +57,7 @@ Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre
 | Elem | Hol |
 | --- | --- |
 | `LookBanner`, `LookPanel` | a kinézet széles és álló képe, csak díszítés |
+| `showAppSheet()` | alulról feljövő ablak címmel és bezárás gombbal. Hosszabb tartalomhoz mindig ezt használd: a teljes ablak fölött nyílik, ezért széles ablakban a menüre kattintva is bezárul |
 | `ProfileHeader` | a kinézet képe a kezdőlapon, rajta a profilkártyával; leírása: `docs/core_logic/home_highlights.md` |
 | `TeamPicture`, `TeamPairPicture` | csapat rajza, mindig a neve mellett |
 | `ProfileAvatar`, `AvatarChoices` | avatar és a választó |

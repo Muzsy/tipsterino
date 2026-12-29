@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/l10n/app_localizations_en.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
+import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/badges/domain/badge.dart';
 import 'package:tipsterino/src/features/badges/presentation/widgets/badge_picture.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
@@ -15,9 +16,12 @@ import 'package:tipsterino/src/features/profile/presentation/state/level_looks_p
 import 'package:tipsterino/src/features/profile/presentation/widgets/level_chip.dart';
 import 'package:tipsterino/src/features/profile/presentation/widgets/level_frame.dart';
 import 'package:tipsterino/src/features/profile/presentation/widgets/look_editor.dart';
+import 'package:tipsterino/src/features/tasks/domain/task_board.dart';
+import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
 import 'package:tipsterino/src/shared/theme/frame_colors.dart';
 
 import '../support/fake_level_looks_repository.dart';
+import '../support/fake_tasks_repository.dart';
 
 void main() {
   final loc = AppLocalizationsEn();
@@ -29,6 +33,7 @@ void main() {
     WidgetTester tester,
     Widget child, {
     int enabled = 1,
+    String? userId,
   }) async {
     await tester.pumpWidget(
       ProviderScope(
@@ -37,6 +42,18 @@ void main() {
             (_) async => AppSettings({'level_rewards_enabled': enabled}),
           ),
           levelLooksRepositoryProvider.overrideWithValue(repository),
+          currentUserIdProvider.overrideWithValue(userId),
+          tasksRepositoryProvider.overrideWithValue(
+            FakeTasksRepository(
+              const TaskBoard(
+                xp: 1700,
+                level: 6,
+                levelXp: 1500,
+                nextLevelXp: 2100,
+                tasks: [],
+              ),
+            ),
+          ),
         ],
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -170,6 +187,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(loc.level_reward_color('blue')), findsOneWidget);
     expect(find.byIcon(Icons.check_circle_outline), findsNWidgets(4));
+  });
+
+  testWidgets('the own rewards show the XP, another player\'s do not', (
+    tester,
+  ) async {
+    for (final (userId, matcher) in [
+      ('a', findsOneWidget),
+      ('b', findsNothing),
+    ]) {
+      await pump(tester, const LevelChip(6, userId: 'a'), userId: userId);
+      await tester.tap(find.text(loc.tasks_level(6)));
+      await tester.pumpAndSettle();
+      expect(find.text(loc.tasks_xp('1,700')), matcher);
+      expect(find.text(loc.tasks_next_level('400')), matcher);
+      await tester.tap(find.byType(CloseButton));
+      await tester.pumpAndSettle();
+      expect(find.text(loc.level_rewards_title), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 
   testWidgets('choosing what to wear', (tester) async {

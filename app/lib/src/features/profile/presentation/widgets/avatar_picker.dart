@@ -5,34 +5,22 @@ import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/theme/look_labels.dart';
+import 'package:tipsterino/src/shared/widgets/app_sheet.dart';
 
 /// Lets the user choose an avatar for [nickname]. Null when closed.
 Future<String?> showAvatarPicker(
   BuildContext context, {
   required String nickname,
   required String? selected,
-}) => showModalBottomSheet<String>(
-  context: context,
-  isScrollControlled: true,
-  builder: (context) => SafeArea(
-    child: SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
-        children: [
-          Text(
-            AppLocalizations.of(context)!.auth_avatar_sheet_title,
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          AvatarChoices(
-            nickname: nickname,
-            selected: selected,
-            onSelected: Navigator.of(context).pop,
-          ),
-        ],
-      ),
+}) => showAppSheet<String>(
+  context,
+  title: AppLocalizations.of(context)!.auth_avatar_sheet_title,
+  builder: (context) => SingleChildScrollView(
+    padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+    child: AvatarChoices(
+      nickname: nickname,
+      selected: selected,
+      onSelected: Navigator.of(context).pop,
     ),
   ),
 );

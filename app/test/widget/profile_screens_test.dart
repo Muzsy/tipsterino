@@ -20,10 +20,14 @@ import 'package:tipsterino/src/features/profile/domain/user_profile.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/features/settings/presentation/widgets/install_tile.dart';
 import 'package:tipsterino/src/features/safety/presentation/safety_providers.dart';
+import 'package:tipsterino/src/features/tasks/domain/task_board.dart';
+import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
+import 'package:tipsterino/src/features/tasks/presentation/widgets/level_progress.dart';
 import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
 
 import '../support/fake_profile_repository.dart';
 import '../support/fake_safety_repository.dart';
+import '../support/fake_tasks_repository.dart';
 
 void main() {
   final loc = AppLocalizationsEn();
@@ -68,6 +72,17 @@ void main() {
           isInMobileBrowserProvider.overrideWithValue(inMobileBrowser),
           installBrowserProvider.overrideWithValue(installBrowser),
           safetyRepositoryProvider.overrideWithValue(FakeSafetyRepository()),
+          tasksRepositoryProvider.overrideWithValue(
+            FakeTasksRepository(
+              const TaskBoard(
+                xp: 1350,
+                level: 3,
+                levelXp: 1000,
+                nextLevelXp: 1500,
+                tasks: [],
+              ),
+            ),
+          ),
         ],
         child: const TipsterinoApp(),
       ),
@@ -120,6 +135,8 @@ void main() {
     repository.profile = testProfile(level: 3);
     await open(tester, '/profile');
     expect(find.text(loc.tasks_level(3)), findsOneWidget);
+    expect(find.text(loc.tasks_xp('1,350')), findsOneWidget);
+    expect(find.text(loc.tasks_next_level('150')), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
     repository.profile = testProfile(
@@ -129,6 +146,26 @@ void main() {
     );
     await open(tester, '/users/other');
     expect(find.text(loc.tasks_level(4)), findsOneWidget);
+    // Only the own XP is known.
+    expect(find.byType(LevelProgress), findsNothing);
+  });
+
+  testWidgets('a click on the side menu closes a sheet in a wide window', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(1400, 800)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await open(tester, '/profile');
+    for (final outside in const [Offset(100, 700), Offset(1390, 100)]) {
+      await tester.tap(find.text(loc.auth_avatar_change));
+      await tester.pumpAndSettle();
+      expect(find.text(loc.auth_avatar_sheet_title), findsOneWidget);
+      await tester.tapAt(outside);
+      await tester.pumpAndSettle();
+      expect(find.text(loc.auth_avatar_sheet_title), findsNothing);
+    }
   });
 
   testWidgets('own profile without a settled ticket', (tester) async {
