@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 
+import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/teams/presentation/state/teams_providers.dart';
 
 import '../../domain/shop.dart';
@@ -45,6 +46,9 @@ class _ShopItemSheetState extends ConsumerState<ShopItemSheet> {
       ref
         ..invalidate(teamProvider)
         ..invalidate(teamMatchProvider);
+    }
+    if (widget.product.kind == ShopItemKind.shirt) {
+      ref.invalidate(shirtLoaderProvider);
     }
     try {
       await ref.read(shopProvider.future);

@@ -43,8 +43,9 @@ A `shop_ledger` minden mozgást egy végleges sorban tárol. Az egyenleg a legú
 | `challenge_card` | a kihívó kártyája a kihívás fejlécében |
 | `celebration` | a győztes gólöröme a lezárt kihívás fejlécében. Egyszer lejátszódik; kikapcsolt animációknál csak a vége látszik |
 | `team_crest` | a csapat címere a heti meccsen. Bármelyik tag megveheti, az egész csapaté lesz (`team_items`), és akkor is marad, ha a vevő kilép. A kapitány választja ki, melyik van kint; az első vétel és a kapitány vétele rögtön kikerül. Csapat nélkül nem látszik a boltban |
+| `shirt` | kész mez a játékos avatarja mellett (`docs/core_logic/shirts.md`), nem átszínezhető. A száma a saját mezé, annak híján a rajzhoz tartozó. A saját terv megmarad, és a bolti mez levétele után újra látszik; új terv mentése a bolti mezt leveszi. Csak akkor kapható, ha az `own_shirt_enabled` is be van kapcsolva, és csak annak látszik, akinél a bolt is |
 
-Vétel után a kártya és a gólöröm rögtön használatba kerül. A kártyát és a gólörömöt mindkét fél látja, és a most viselt számít, nem a kihívás idején viselt.
+Vétel után a kártya, a mez és a gólöröm rögtön használatba kerül. A kártyát és a gólörömöt mindkét fél látja, és a most viselt számít, nem a kihívás idején viselt.
 
 **Látványterv:** a boltban minden tétel képe a `ShopPreview`, ugyanazokkal a rajzokkal, amelyeket a játékosok a kihívásban vagy a csapatmeccsen látnak. A kártyák és a címerek színei minden kinézetben ugyanazok (`shop_colors.dart`), a rajzok a `shop_art.dart`, a gólörömök a `celebration_painter.dart` fájlban vannak. A gólöröm a boltban kártya nélkül, a saját színein látszik. Az állatos címerek a Noto Emoji rajzai (`app/assets/crests`, Apache 2.0), az emojik saját rajzok.
 

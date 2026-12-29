@@ -6959,6 +6959,54 @@ abstract class AppLocalizations {
   /// **'Ball on fire'**
   String get emoji_on_fire;
 
+  /// No description provided for @shop_shirts.
+  ///
+  /// In en, this message translates to:
+  /// **'Shirts'**
+  String get shop_shirts;
+
+  /// No description provided for @shop_shirts_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown beside your avatar. If you have designed a shirt, it gets that number, and your own shirt is back when you take this one off.'**
+  String get shop_shirts_hint;
+
+  /// No description provided for @shop_shirt_tiger.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiger stripes'**
+  String get shop_shirt_tiger;
+
+  /// No description provided for @shop_shirt_galaxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Galaxy'**
+  String get shop_shirt_galaxy;
+
+  /// No description provided for @shop_shirt_flames.
+  ///
+  /// In en, this message translates to:
+  /// **'Flames'**
+  String get shop_shirt_flames;
+
+  /// No description provided for @shop_shirt_retro.
+  ///
+  /// In en, this message translates to:
+  /// **'Retro'**
+  String get shop_shirt_retro;
+
+  /// No description provided for @shop_shirt_ice.
+  ///
+  /// In en, this message translates to:
+  /// **'Ice'**
+  String get shop_shirt_ice;
+
+  /// No description provided for @shop_shirt_nineties.
+  ///
+  /// In en, this message translates to:
+  /// **'Nineties'**
+  String get shop_shirt_nineties;
+
   /// No description provided for @shop_cards.
   ///
   /// In en, this message translates to:

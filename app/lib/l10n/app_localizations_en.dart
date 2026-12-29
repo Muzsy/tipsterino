@@ -4205,6 +4205,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emoji_on_fire => 'Ball on fire';
 
   @override
+  String get shop_shirts => 'Shirts';
+
+  @override
+  String get shop_shirts_hint => 'Shown beside your avatar. If you have designed a shirt, it gets that number, and your own shirt is back when you take this one off.';
+
+  @override
+  String get shop_shirt_tiger => 'Tiger stripes';
+
+  @override
+  String get shop_shirt_galaxy => 'Galaxy';
+
+  @override
+  String get shop_shirt_flames => 'Flames';
+
+  @override
+  String get shop_shirt_retro => 'Retro';
+
+  @override
+  String get shop_shirt_ice => 'Ice';
+
+  @override
+  String get shop_shirt_nineties => 'Nineties';
+
+  @override
   String get shop_cards => 'Challenge cards';
 
   @override

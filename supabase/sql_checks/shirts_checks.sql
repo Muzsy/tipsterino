@@ -35,6 +35,11 @@ CREATE FUNCTION pg_temp.seen(p_viewer text, p_owner text) RETURNS text LANGUAGE 
          -> pg_temp.uid(p_owner)::text ->> 'number';
 $$;
 
+CREATE FUNCTION pg_temp.shirt(p_viewer text, p_owner text) RETURNS jsonb LANGUAGE sql AS $$
+  SELECT pg_temp.act(p_viewer, format('public.get_shirts(array[%L]::uuid[])', pg_temp.uid(p_owner)))
+         -> pg_temp.uid(p_owner)::text;
+$$;
+
 DO $$
 DECLARE
   v_save constant text := 'public.save_shirt(''sash'', ''blue'', ''yellow'', ''white'', 10)';
@@ -72,6 +77,32 @@ BEGIN
     END;
     RAISE EXCEPTION 'accepted: %', v_bad;
   END LOOP;
+
+  -- A shirt of the shop is worn instead of the own one, with its number.
+  PERFORM pg_temp.expect('not sold without a shop', pg_temp.act('a', 'public.buy_shop_item(''shirt_tiger'', 20)') ->> 'reason', 'not_found');
+  UPDATE public.app_settings SET value = 1 WHERE key = 'shop_enabled';
+  PERFORM public.admin_adjust_shop_points(pg_temp.uid('a'), 40);
+  PERFORM public.admin_adjust_shop_points(pg_temp.uid('b'), 20);
+  PERFORM pg_temp.expect('bought', pg_temp.act('a', 'public.buy_shop_item(''shirt_tiger'', 20)') ->> 'status', 'bought');
+  PERFORM pg_temp.expect('worn at once', pg_temp.shirt('b', 'a')::text, '{"number": 7, "product": "shirt_tiger"}');
+  PERFORM pg_temp.act('b', 'public.buy_shop_item(''shirt_ice'', 20)');
+  PERFORM pg_temp.expect('without an own one', pg_temp.shirt('a', 'b')::text, '{"number": null, "product": "shirt_ice"}');
+  UPDATE public.app_settings SET value = 0 WHERE key = 'shop_enabled';
+  PERFORM pg_temp.expect('the own one without a shop', pg_temp.shirt('b', 'a') ->> 'pattern', 'rays');
+  PERFORM pg_temp.expect('nothing without a shop', pg_temp.shirt('a', 'b')::text, NULL);
+  UPDATE public.app_settings SET value = 1 WHERE key = 'shop_enabled';
+  PERFORM pg_temp.act('a', 'public.use_shop_item(''shirt'', null)');
+  PERFORM pg_temp.expect('taken off', pg_temp.shirt('b', 'a') ->> 'pattern', 'rays');
+  PERFORM pg_temp.act('a', 'public.use_shop_item(''shirt'', ''shirt_tiger'')');
+  PERFORM pg_temp.act('a', 'public.save_shirt(''rays'', ''red'', ''white'', ''red'', 7)');
+  PERFORM pg_temp.expect('the new design is worn', pg_temp.shirt('b', 'a') ->> 'pattern', 'rays');
+  PERFORM pg_temp.act('a', 'public.use_shop_item(''shirt'', ''shirt_tiger'')');
+  UPDATE public.app_settings SET value = 0 WHERE key = 'own_shirt_enabled';
+  IF pg_temp.act('a', 'public.get_shop()') -> 'items' @> '[{"kind": "shirt"}]' THEN
+    RAISE EXCEPTION 'shirts are sold that nobody can see';
+  END IF;
+  PERFORM pg_temp.expect('not sold unseen', pg_temp.act('a', 'public.buy_shop_item(''shirt_retro'', 20)') ->> 'reason', 'not_found');
+  UPDATE public.app_settings SET value = 1 WHERE key = 'own_shirt_enabled';
 
   INSERT INTO public.blocks (blocker_id, blocked_id) VALUES (pg_temp.uid('a'), pg_temp.uid('c'));
   PERFORM pg_temp.expect('hidden from a blocked user', pg_temp.seen('c', 'a'), NULL);

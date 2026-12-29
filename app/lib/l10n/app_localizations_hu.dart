@@ -4108,6 +4108,30 @@ class AppLocalizationsHu extends AppLocalizations {
   String get emoji_on_fire => 'Lángoló labda';
 
   @override
+  String get shop_shirts => 'Mezek';
+
+  @override
+  String get shop_shirts_hint => 'Az avatarod mellett látszik. Ha van saját mezed, annak a számát kapja, és ha ezt leveszed, újra a saját lesz rajtad.';
+
+  @override
+  String get shop_shirt_tiger => 'Tigriscsíkos';
+
+  @override
+  String get shop_shirt_galaxy => 'Galaxis';
+
+  @override
+  String get shop_shirt_flames => 'Lángoló';
+
+  @override
+  String get shop_shirt_retro => 'Retró';
+
+  @override
+  String get shop_shirt_ice => 'Jég';
+
+  @override
+  String get shop_shirt_nineties => '90-es évek';
+
+  @override
   String get shop_cards => 'Kihíváskártyák';
 
   @override

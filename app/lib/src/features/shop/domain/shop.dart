@@ -5,6 +5,7 @@ enum ShopItemKind {
 
   /// For the whole team of the buyer.
   teamCrest('team_crest'),
+  shirt('shirt'),
   emoji('emoji');
 
   const ShopItemKind(this.code);
@@ -37,6 +38,12 @@ enum ShopProduct {
   crestBoar('crest_boar', ShopItemKind.teamCrest),
   crestDragon('crest_dragon', ShopItemKind.teamCrest),
   crestOctopus('crest_octopus', ShopItemKind.teamCrest),
+  shirtTiger('shirt_tiger', ShopItemKind.shirt),
+  shirtGalaxy('shirt_galaxy', ShopItemKind.shirt),
+  shirtFlames('shirt_flames', ShopItemKind.shirt),
+  shirtRetro('shirt_retro', ShopItemKind.shirt),
+  shirtIce('shirt_ice', ShopItemKind.shirt),
+  shirtNineties('shirt_nineties', ShopItemKind.shirt),
   emojiJoy('emoji_joy', ShopItemKind.emoji),
   emojiMad('emoji_mad', ShopItemKind.emoji),
   emojiMatch('emoji_match', ShopItemKind.emoji);
