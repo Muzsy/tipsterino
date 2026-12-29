@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/features/leaderboard/presentation/widgets/medals_card.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/badges/presentation/widgets/badges_card.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
@@ -11,13 +10,13 @@ import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/friends/data/friends_repository.dart';
 import 'package:tipsterino/src/features/friends/presentation/friend_error_text.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
+import 'package:tipsterino/src/features/leaderboard/presentation/widgets/medals_card.dart';
 import 'package:tipsterino/src/features/safety/data/safety_repository.dart';
 import 'package:tipsterino/src/features/safety/presentation/safety_actions.dart';
-import 'package:tipsterino/src/features/shirts/shirts.dart';
 
 import '../../domain/user_profile.dart';
 import '../state/profile_providers.dart';
-import '../widgets/level_chip.dart';
+import '../widgets/profile_panel.dart';
 import '../widgets/stats_card.dart';
 
 /// The profile of another user.
@@ -149,16 +148,12 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
           ? ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                ProfilePanel(profile: profile),
+                const SizedBox(height: 12),
                 Column(
                   spacing: 8,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    ProfilePicture(profile.profile),
-                    Text(
-                      profile.profile.nickname,
-                      style: Theme.of(context).textTheme.headlineSmall,
-                    ),
-                    if (profile.level case final level?)
-                      LevelChip(level, userId: widget.userId),
                     ?friendButton,
                     if (profile.relation == ProfileRelation.friend)
                       OutlinedButton.icon(

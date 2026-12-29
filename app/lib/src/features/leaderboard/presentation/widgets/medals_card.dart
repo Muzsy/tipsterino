@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 
 import '../state/period_results_providers.dart';
-import 'place_mark.dart';
 
 /// The medals on a profile, the months first. Hidden while there is none.
 class MedalsCard extends ConsumerWidget {
@@ -33,7 +33,11 @@ class MedalsCard extends ConsumerWidget {
               Row(
                 spacing: 12,
                 children: [
-                  PlaceMark(place: medal.place, size: 28),
+                  SvgPicture.asset(
+                    'assets/play/medal_${medal.place}.svg',
+                    height: 56,
+                    excludeFromSemantics: true,
+                  ),
                   Expanded(
                     child: Text(
                       medal.isMonth

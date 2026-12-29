@@ -24,7 +24,7 @@ A kapott kihívás és a meghívásos kupa mindenkinek ingyenes marad.
 ## Az oldal kinézete
 Ákos döntése, 2026-12-29: vidám, rajzos oldal, mint a Játék fül.
 
-- **Csatlakozás:** `MemberBenefits`, rajzos kártyák; a napi keretnél az ingyenes szám is ott van. Csak az látszik, ami be van kapcsolva. Az ár két egyforma bérlet (`PricePass`).
+- **Csatlakozás:** `MemberBenefits`, rajzos kártyák; a napi keretnél az ingyenes szám is ott van. Csak az látszik, ami be van kapcsolva. Tagnak a `get_app_settings()` már a megemelt keretet adja, ezért nála az egyenlő érték is előny. Az ár két egyforma bérlet (`PricePass`).
 - **Tag:** `MemberCard`, klubkártya a névvel, az avatárral és a jelvénnyel, vásárlás után konfettivel. Alatta a kezelés és az elállás, csak utána az előnyök, amelyek itt gombok. A lemondás és az elállás ne kerüljön lejjebb.
 - **Sikertelen megújítás:** sárga lap. **Feldolgozás alatt, nem vehető meg:** `RobotMessage`.
 - A megújulás, a lemondás és az elállás szövege jogi tartalmú, átírás előtt Ákosnak meg kell mutatni.

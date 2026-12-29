@@ -13,6 +13,7 @@ class RankingRow extends StatelessWidget {
     this.detail,
     required this.score,
     this.isMe = false,
+    this.fillsWidth = false,
     this.onTap,
   });
 
@@ -28,6 +29,9 @@ class RankingRow extends StatelessWidget {
   final String? detail;
   final String score;
   final bool isMe;
+
+  /// Whether the tint goes to the edges of the card around the list.
+  final bool fillsWidth;
   final VoidCallback? onTap;
 
   @override
@@ -38,7 +42,7 @@ class RankingRow extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     return Material(
       color: isMe ? skin.palette.tint : Colors.transparent,
-      borderRadius: skin.controlRadius,
+      borderRadius: fillsWidth ? null : skin.controlRadius,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,

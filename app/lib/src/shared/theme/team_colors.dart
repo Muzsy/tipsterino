@@ -21,6 +21,13 @@ class TeamColors {
     TeamPattern.sleeves,
   );
 
+  /// For an opponent that is not one team.
+  static const nobody = TeamColors(
+    Color(0xFFD5DCEA),
+    Color(0xFF5B6478),
+    TeamPattern.stripes,
+  );
+
   /// Finds the club by the name the match source gives, such as
   /// "Ferencvarosi TC". The longest listed name that a word of it starts wins.
   static TeamColors of(String team) => _cache.putIfAbsent(team, () {

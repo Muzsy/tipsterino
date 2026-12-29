@@ -127,8 +127,8 @@ void main() {
   testWidgets('winners of the month have medals and a mark', (tester) async {
     await open(tester);
     expect(find.text(loc.medals_month(1)), findsOneWidget);
-    // In the list of medals, and on one of the two avatars.
-    expect(find.byType(PlaceMark), findsNWidgets(2));
+    // On one of the two avatars.
+    expect(find.byType(PlaceMark), findsOneWidget);
   });
 
   testWidgets('nothing is shown while switched off', (tester) async {

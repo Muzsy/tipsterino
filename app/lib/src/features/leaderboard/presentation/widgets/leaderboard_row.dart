@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/profile/presentation/level_reward_labels.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/level_looks_providers.dart';
 import 'package:tipsterino/src/shared/widgets/ranking_row.dart';
 
 import '../../domain/leaderboard.dart';
+import '../leaderboard_labels.dart';
 
 /// A place of [leaderboard]. Opens the profile, unless a guest is looking.
 class LeaderboardRow extends ConsumerWidget {
@@ -18,16 +16,20 @@ class LeaderboardRow extends ConsumerWidget {
     super.key,
     required this.leaderboard,
     required this.entry,
+    this.fillsWidth = false,
   });
 
   final Leaderboard leaderboard;
   final LeaderboardEntry entry;
 
+  /// Whether it is in a card without a margin.
+  final bool fillsWidth;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     final isMe = leaderboard.isMe(entry);
-    final hitRate = entry.hitRate;
+    final hitRate = loc.leaderboardHitRate(entry);
     final tickets = loc.leaderboard_tickets(entry.tickets);
     final title = loc.lookTitle(
       ref.watch(lookProvider(entry.profile.id)).valueOrNull,
@@ -39,19 +41,13 @@ class LeaderboardRow extends ConsumerWidget {
           ? loc.leaderboard_me(entry.profile.nickname)
           : entry.profile.nickname,
       title: title,
-      detail: hitRate == null
-          ? tickets
-          : '$tickets · ${loc.leaderboard_hit_rate(NumberFormat.percentPattern(loc.localeName).format(hitRate))}',
-      score: '${entry.net > 0 ? '+' : ''}${loc.number(entry.net)}',
+      detail: hitRate == null ? tickets : '$tickets · $hitRate',
+      score: loc.leaderboardScore(entry),
       isMe: isMe,
+      fillsWidth: fillsWidth,
       onTap: leaderboard.me == null
           ? null
-          : () => isMe
-                ? context.go('/profile')
-                : context.pushNamed(
-                    'userProfile',
-                    pathParameters: {'userId': entry.profile.id},
-                  ),
+          : () => openLeaderboardProfile(context, leaderboard, entry),
     );
   }
 }

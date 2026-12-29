@@ -2,21 +2,24 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
-import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/guide/guide.dart';
-import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/theme/result_colors.dart';
+import 'package:tipsterino/src/shared/theme/team_colors.dart';
 import 'package:tipsterino/src/shared/widgets/hero_box.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
+import 'package:tipsterino/src/shared/widgets/scene_card.dart';
+import 'package:tipsterino/src/shared/widgets/scoreboard.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../../domain/team.dart';
@@ -27,6 +30,7 @@ import '../team_labels.dart';
 import '../widgets/ask_dialogs.dart';
 import '../widgets/team_challenge_answer.dart';
 import '../widgets/team_invitation_answer.dart';
+import '../widgets/team_squad.dart';
 import 'team_opponents_screen.dart';
 
 /// The user's team with its weekly match, or how to get into one.
@@ -216,6 +220,7 @@ class _TeamView extends ConsumerWidget {
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
     final (:won, :draw, :lost) = team.record;
     final challenges = ref.watch(teamChallengesProvider).valueOrNull;
+    final style = AppSkin.of(context).style;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(16),
@@ -245,20 +250,20 @@ class _TeamView extends ConsumerWidget {
           SectionTitle(
             match.isOpenAt(now) ? loc.teams_players_open : loc.teams_players,
           ),
-          for (final player in match.players)
-            _PlayerRow(
-              player: player,
-              listedIds: [
-                for (final player in match.players) ?player.profile?.id,
-              ],
-              match: match,
-              now: now,
-            ),
+          TeamSquad(match: match, now: now),
           if (match.tippers < match.minTippers)
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
                 loc.teams_min_tippers(match.minTippers),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            )
+          else if (!match.isOpenAt(now) && match.tippers < match.players.length)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                loc.teams_out_note,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
@@ -274,41 +279,52 @@ class _TeamView extends ConsumerWidget {
         if (challenges != null) _NextOpponent(challenges),
         if (won + draw + lost > 0) ...[
           SectionTitle(loc.teams_record_title),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              for (final result in team.latestResults) _ResultMark(result),
-              Text(loc.teams_record(won, draw, lost)),
-            ],
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  for (final result in team.latestResults) _ResultMark(result),
+                  Text(loc.teams_record(won, draw, lost)),
+                ],
+              ),
+            ),
           ),
         ],
-        const SizedBox(height: 24),
-        OutlinedButton.icon(
-          onPressed: () => context.pushNamed('teamChat'),
-          icon: const Icon(Icons.chat_bubble_outline),
-          // The number has more room beside the text than on the icon.
-          label: Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 8,
-            children: [
-              Flexible(child: Text(loc.teams_chat)),
-              if (unread > 0) Badge.count(count: unread, maxCount: 99),
-            ],
-          ),
+        const SizedBox(height: 16),
+        CardGrid(
+          columns: 2,
+          fillsLastRow: true,
+          children: [
+            SceneTile(
+              colors: style.cupScene,
+              art: _art('chat'),
+              news: unread,
+              title: loc.play_chat,
+              onTap: () => context.pushNamed('teamChat'),
+            ),
+            if (team.freePlaces > 0)
+              SceneTile(
+                colors: style.machineScene,
+                art: _art('invite'),
+                title: loc.teams_invite,
+                subtitle: loc.teams_invite_intro(team.freePlaces),
+                onTap: () => context.pushNamed('teamInvite'),
+              ),
+          ],
         ),
-        const SizedBox(height: 8),
-        if (team.freePlaces > 0)
-          OutlinedButton.icon(
-            onPressed: () => context.pushNamed('teamInvite'),
-            icon: const Icon(Icons.person_add_alt),
-            label: Text(loc.teams_invite),
-          ),
       ],
     );
   }
 }
+
+Widget _art(String name) => Padding(
+  padding: const EdgeInsets.only(bottom: 8),
+  child: SvgPicture.asset('assets/play/$name.svg', height: 74),
+);
 
 /// Whom the team plays next, or how to choose somebody.
 class _NextOpponent extends StatelessWidget {
@@ -345,7 +361,7 @@ class _NextOpponent extends StatelessWidget {
   }
 }
 
-class _MatchHero extends ConsumerWidget {
+class _MatchHero extends StatelessWidget {
   const _MatchHero({
     required this.team,
     required this.match,
@@ -356,53 +372,58 @@ class _MatchHero extends ConsumerWidget {
   final TeamMatch match;
   final DateTime now;
 
+  static const _crestSize = 88.0;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    return HeroBox(
-      child: Builder(
-        builder: (context) {
-          final textTheme = Theme.of(context).textTheme;
-          return Column(
-            spacing: 8,
-            children: [
-              Text(loc.teams_match),
-              if (ref.watch(shopEnabledProvider))
-                Row(
-                  spacing: 32,
-                  children: [
-                    Expanded(child: TeamCrest(team.crest)),
-                    Expanded(
-                      child: match.opponentKind == TeamOpponentKind.team
-                          ? TeamCrest(match.opponentCrest)
-                          : const SizedBox.shrink(),
-                    ),
-                  ],
-                ),
-              _Names(team.name, loc.teamOpponent(match)),
-              if (!match.isOpenAt(now))
-                Text(
-                  loc.teamScore(match),
-                  style: textTheme.headlineSmall?.copyWith(
-                    color: AppSkin.of(context).palette.heroFigure,
+    final style = AppSkin.of(context).style;
+    return ScoreboardPanel(
+      colors: style.friendScene,
+      isWon: match.result == TeamResult.won,
+      picture: Builder(
+        builder: (context) => ScoreboardSides(
+          left: TeamCrest(team.crest, size: _crestSize),
+          right: match.opponentKind == TeamOpponentKind.team
+              ? TeamCrest(match.opponentCrest, size: _crestSize)
+              // Not one team: a shirt of nobody.
+              : Center(
+                  child: SvgPicture.string(
+                    style.teamSvg(TeamColors.nobody),
+                    height: _crestSize * 0.8,
+                    excludeFromSemantics: true,
                   ),
                 ),
-              Text(
-                loc.teamStatus(match, now),
-                textAlign: TextAlign.center,
-                style: textTheme.titleSmall,
-              ),
-              Text(
-                loc.teams_average,
-                textAlign: TextAlign.center,
-                style: textTheme.bodySmall,
-              ),
-              if (match.result != null && match.iTipped)
-                GameReward(game: RewardedGame.teamMatch, id: match.roundId),
-            ],
-          );
-        },
+          score: match.isOpenAt(now) ? null : loc.teamScore(match),
+        ),
       ),
+      children: [
+        Builder(
+          // The colours of the text are those of the panel.
+          builder: (context) {
+            final textTheme = Theme.of(context).textTheme;
+            return Column(
+              spacing: 6,
+              children: [
+                _Names(team.name, loc.teamOpponent(match)),
+                Text(loc.teams_match, style: textTheme.bodySmall),
+                Text(
+                  loc.teamStatus(match, now),
+                  textAlign: TextAlign.center,
+                  style: textTheme.titleMedium,
+                ),
+                Text(
+                  loc.teams_average,
+                  textAlign: TextAlign.center,
+                  style: textTheme.bodySmall,
+                ),
+                if (match.result != null && match.iTipped)
+                  GameReward(game: RewardedGame.teamMatch, id: match.roundId),
+              ],
+            );
+          },
+        ),
+      ],
     );
   }
 }
@@ -443,10 +464,7 @@ class _Names extends StatelessWidget {
         return Row(
           children: [
             name(first),
-            SizedBox(
-              width: gap,
-              child: Text('–', textAlign: TextAlign.center, style: style),
-            ),
+            const SizedBox(width: gap),
             name(second),
           ],
         );
@@ -470,51 +488,6 @@ class _Names extends StatelessWidget {
   }
 }
 
-class _PlayerRow extends StatelessWidget {
-  const _PlayerRow({
-    required this.player,
-    required this.listedIds,
-    required this.match,
-    required this.now,
-  });
-
-  final TeamPlayer player;
-  final List<String> listedIds;
-  final TeamMatch match;
-  final DateTime now;
-
-  @override
-  Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
-    final skin = AppSkin.of(context);
-    final name = player.profile?.nickname ?? loc.teams_hidden_member;
-    final isOpen = match.isOpenAt(now);
-    return ListTile(
-      tileColor: player.isMe ? skin.palette.tint : null,
-      shape: RoundedRectangleBorder(borderRadius: skin.controlRadius),
-      leading: PlayerPicture(profile: player.profile, listedIds: listedIds),
-      title: Text(player.isMe ? loc.teams_me(name) : name),
-      subtitle: Text(
-        player.hasTipped
-            ? isOpen
-                  ? loc.teams_player_tipped
-                  : loc.teams_player_hits(player.hits)
-            : isOpen
-            ? loc.teams_player_waiting
-            : loc.teams_player_out,
-      ),
-      trailing: isOpen
-          ? player.hasTipped
-                ? Icon(Icons.check_circle, color: skin.palette.success)
-                : null
-          : Text(
-              player.hasTipped ? loc.odds(player.points) : '–',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-    );
-  }
-}
-
 class _ResultMark extends StatelessWidget {
   const _ResultMark(this.result);
 
@@ -525,14 +498,27 @@ class _ResultMark extends StatelessWidget {
     final loc = AppLocalizations.of(context)!;
     final skin = AppSkin.of(context);
     return Container(
+      constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: skin.palette.raised,
-        borderRadius: skin.controlRadius,
+        color: switch (result) {
+          TeamResult.won => ResultColors.won,
+          TeamResult.draw => ResultColors.draw,
+          TeamResult.lost => ResultColors.lost,
+        },
+        borderRadius: BorderRadius.circular(
+          skin.style.controlRadius == 0 ? 0 : 18,
+        ),
       ),
-      child: Text(
-        loc.teamResultLetter(result),
-        style: Theme.of(context).textTheme.titleSmall,
+      child: Center(
+        widthFactor: 1,
+        heightFactor: 1,
+        child: Text(
+          loc.teamResultLetter(result),
+          style: Theme.of(
+            context,
+          ).textTheme.titleSmall?.copyWith(color: ResultColors.text),
+        ),
       ),
     );
   }

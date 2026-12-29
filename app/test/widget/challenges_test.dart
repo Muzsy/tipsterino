@@ -317,7 +317,7 @@ void main() {
     ];
     await open(tester, '/challenges');
     await tap(tester, loc.challenges_closed);
-    await tap(tester, loc.challenges_status_won);
+    await tap(tester, loc.challenges_result_won('Zsófi'));
 
     expect(find.text('2.10 – 0.00'), findsOneWidget);
     expect(find.text(loc.challenges_record(2, 0, 1)), findsOneWidget);
@@ -372,7 +372,7 @@ void main() {
     friends = [];
     repository.closed = [testChallenge('c', status: 'finished', result: 'won')];
     await open(tester, '/challenges/c');
-    expect(find.text(loc.challenges_status_won), findsOneWidget);
+    expect(find.text(loc.challenges_result_won('Zsófi')), findsOneWidget);
     expect(find.text(loc.challenges_rematch), findsNothing);
   });
 

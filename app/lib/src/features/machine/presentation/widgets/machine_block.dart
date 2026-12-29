@@ -23,6 +23,7 @@ class MachineBlock extends ConsumerWidget {
     final hasError = state.hasError && !state.isLoading;
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
     final isShown = round != null && round.isActiveAt(now);
+    final hasResult = round?.result != null;
     final hasGames = ref.watch(canStartMachineGameProvider);
     if (!isShown && !hasError && !hasGames) return const SizedBox.shrink();
     final loc = AppLocalizations.of(context)!;
@@ -49,15 +50,19 @@ class MachineBlock extends ConsumerWidget {
             clipBehavior: Clip.antiAlias,
             child: ListTile(
               leading: const Icon(Icons.smart_toy_outlined),
-              title: Text(loc.machine_versus),
-              subtitle: Text(
-                loc.machineStatus(round, now),
-                style: round.hasTipped
-                    ? null
-                    : textTheme.titleSmall?.copyWith(
-                        color: AppSkin.of(context).palette.link,
-                      ),
+              title: Text(
+                hasResult ? loc.machineStatus(round, now) : loc.machine_versus,
               ),
+              subtitle: hasResult
+                  ? null
+                  : Text(
+                      loc.machineStatus(round, now),
+                      style: round.hasTipped
+                          ? null
+                          : textTheme.titleSmall?.copyWith(
+                              color: AppSkin.of(context).palette.link,
+                            ),
+                    ),
               trailing: round.isOpenAt(now)
                   ? const Icon(Icons.chevron_right)
                   : Text(loc.machineScore(round), style: textTheme.titleMedium),

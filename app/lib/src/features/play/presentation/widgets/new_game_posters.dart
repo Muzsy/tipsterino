@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
@@ -10,8 +9,8 @@ import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/cups/presentation/widgets/cup_scene.dart';
 import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/features/machine/presentation/state/machine_providers.dart';
+import 'package:tipsterino/src/features/machine/presentation/widgets/machine_scene.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
-import 'package:tipsterino/src/shared/widgets/pop_in.dart';
 import 'package:tipsterino/src/shared/widgets/scene.dart';
 import 'package:tipsterino/src/shared/widgets/scene_card.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
@@ -54,7 +53,7 @@ class NewGamePosters extends ConsumerWidget {
           if (hasMachine)
             ScenePoster(
               colors: style.machineScene,
-              scene: _MachineScene(
+              scene: MachineScene(
                 line: canStart
                     ? lines[now.day % lines.length]
                     : loc.play_robot_tomorrow,
@@ -92,63 +91,6 @@ class NewGamePosters extends ConsumerWidget {
           ],
         );
       },
-    );
-  }
-}
-
-/// The machine and what it says.
-class _MachineScene extends StatelessWidget {
-  const _MachineScene({required this.line});
-
-  final String line;
-
-  static const _paper = Color(0xFFFFFFFF);
-  static const _ink = Color(0xFF111111);
-
-  @override
-  Widget build(BuildContext context) {
-    final skin = AppSkin.of(context);
-    final robot = skin.look.playAsset('robot_scene');
-    return SceneCanvas(
-      drawings: [robot],
-      children: [
-        Positioned.fill(
-          child: PopIn(
-            from: const Offset(0.6, 0),
-            child: SvgPicture.asset(robot),
-          ),
-        ),
-        Positioned(
-          left: 6,
-          top: 4,
-          child: PopIn(
-            delay: const Duration(milliseconds: 400),
-            child: Container(
-              constraints: const BoxConstraints(maxWidth: 100),
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: _paper,
-                borderRadius: BorderRadius.circular(
-                  skin.style.controlRadius.clamp(0, 12),
-                ),
-                border: skin.style.outlineWidth == 0
-                    ? null
-                    : Border.all(color: _ink, width: skin.style.outlineWidth),
-              ),
-              child: Text(
-                line,
-                // A part of the drawing.
-                textScaler: TextScaler.noScaling,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: _ink,
-                  height: 1.2,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

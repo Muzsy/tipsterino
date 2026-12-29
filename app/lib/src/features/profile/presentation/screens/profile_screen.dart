@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/features/cups/cups.dart';
-import 'package:tipsterino/src/features/friends/presentation/widgets/friends_button.dart';
-import 'package:tipsterino/src/features/gifts/gifts.dart';
-import 'package:tipsterino/src/features/leaderboard/presentation/widgets/medals_card.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/badges/presentation/state/badges_providers.dart';
 import 'package:tipsterino/src/features/badges/presentation/widgets/badges_card.dart';
+import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
+import 'package:tipsterino/src/features/cups/cups.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/friends_button.dart';
+import 'package:tipsterino/src/features/gifts/gifts.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
+import 'package:tipsterino/src/features/leaderboard/presentation/widgets/medals_card.dart';
 import 'package:tipsterino/src/features/membership/membership.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/play/play.dart';
@@ -18,17 +20,19 @@ import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
 import 'package:tipsterino/src/features/tasks/presentation/widgets/level_progress.dart';
-import 'package:tipsterino/src/features/wallet/wallet.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
+import 'package:tipsterino/src/features/wallet/wallet.dart';
+import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/app_sheet.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
+import 'package:tipsterino/src/shared/widgets/scene_card.dart';
 
 import '../../domain/user_profile.dart';
 import '../state/level_looks_providers.dart';
 import '../state/profile_providers.dart';
 import '../widgets/avatar_picker.dart';
-import '../widgets/level_chip.dart';
 import '../widgets/look_editor.dart';
+import '../widgets/profile_panel.dart';
 import '../widgets/stats_card.dart';
 
 /// The signed-in user's own profile.
@@ -85,8 +89,7 @@ class ProfileScreen extends ConsumerWidget {
                 text: loc.profile_load_error,
                 onRetry: () => ref.invalidate(profileProvider(null)),
               ),
-            const BalanceCard(),
-            if (ref.watch(shopEnabledProvider)) const _ShopTile(),
+            const _CoinsAndShop(),
             if (profile != null) StatsCard(profile: profile),
             const MedalsCard(),
             const CupWinsCard(),
@@ -147,22 +150,50 @@ class ProfileScreen extends ConsumerWidget {
   }
 }
 
-class _ShopTile extends ConsumerWidget {
-  const _ShopTile();
+/// The way to the TippCoins and to the shop.
+class _CoinsAndShop extends ConsumerWidget {
+  const _CoinsAndShop();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
+    final style = AppSkin.of(context).style;
+    final balance = ref.watch(walletBalanceProvider);
+    final coins = balance.valueOrNull;
+    final hasFailed = balance.hasError && !balance.isLoading;
     final shop = ref.watch(shopProvider).valueOrNull;
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: ListTile(
-        leading: const HighFiveIcon(),
-        title: Text(loc.shop_title),
-        subtitle: shop == null ? null : Text(loc.shop_points(shop.balance)),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () => context.pushNamed('shop'),
-      ),
+    Widget art(String name) => Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: SvgPicture.asset('assets/play/$name.svg', height: 74),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // Tells about the failure.
+        if (hasFailed) const BalanceCard(),
+        CardGrid(
+          columns: 2,
+          fillsLastRow: true,
+          children: [
+            if (!hasFailed && (coins != null || balance.isLoading))
+              SceneTile(
+                colors: style.cupScene,
+                art: art('coins'),
+                title: coins == null ? '…' : loc.coins(coins),
+                subtitle: loc.wallet_balance_label,
+                onTap: () => context.pushNamed('transactions'),
+              ),
+            if (ref.watch(shopEnabledProvider))
+              SceneTile(
+                colors: style.machineScene,
+                art: art('shop'),
+                title: loc.shop_title,
+                subtitle: shop == null ? null : loc.shop_points(shop.balance),
+                onTap: () => context.pushNamed('shop'),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -206,7 +237,6 @@ class _Header extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
-    final textTheme = Theme.of(context).textTheme;
     final email = ref.watch(
       authNotifierProvider.select((state) => state.session?.user.email),
     );
@@ -270,28 +300,27 @@ class _Header extends ConsumerWidget {
     }
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ProfilePicture(profile.profile),
-        const SizedBox(height: 8),
-        Text(profile.profile.nickname, style: textTheme.headlineSmall),
-        if (email != null) Text(email, style: textTheme.bodySmall),
-        if (profile.level case final level?) ...[
-          LevelChip(level, userId: profile.profile.id),
-          const SizedBox(height: 8),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 360),
-            child: const LevelProgress(),
+        ProfilePanel(profile: profile, email: email),
+        // Empty until the XP is known.
+        if (ref.watch(taskBoardProvider).valueOrNull != null)
+          const Card(
+            margin: EdgeInsets.only(top: 8),
+            child: Padding(padding: EdgeInsets.all(16), child: LevelProgress()),
           ),
-        ],
-        TextButton.icon(
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
           onPressed: changeLook,
           icon: const Icon(Icons.brush),
           label: Text(loc.look_edit),
         ),
         if (profile.isPrivate)
-          Chip(
-            avatar: const Icon(Icons.lock_outline, size: 18),
-            label: Text(loc.settings_private_profile),
+          Center(
+            child: Chip(
+              avatar: const Icon(Icons.lock_outline, size: 18),
+              label: Text(loc.settings_private_profile),
+            ),
           ),
       ],
     );

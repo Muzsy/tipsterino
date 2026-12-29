@@ -2927,6 +2927,18 @@ abstract class AppLocalizations {
   /// **'See you tomorrow!'**
   String get play_robot_tomorrow;
 
+  /// No description provided for @machine_says_lost.
+  ///
+  /// In en, this message translates to:
+  /// **'I want a rematch!'**
+  String get machine_says_lost;
+
+  /// No description provided for @machine_says_won.
+  ///
+  /// In en, this message translates to:
+  /// **'I told you so!'**
+  String get machine_says_won;
+
   /// No description provided for @tasks_kind_shared.
   ///
   /// In en, this message translates to:
@@ -3494,7 +3506,7 @@ abstract class AppLocalizations {
   /// No description provided for @challenges_versus.
   ///
   /// In en, this message translates to:
-  /// **'You and {name}'**
+  /// **'You vs {name}'**
   String challenges_versus(String name);
 
   /// No description provided for @challenges_you.
@@ -3605,17 +3617,23 @@ abstract class AppLocalizations {
   /// **'You won!'**
   String get challenges_status_won;
 
-  /// No description provided for @challenges_status_lost.
+  /// No description provided for @challenges_result_won.
   ///
   /// In en, this message translates to:
-  /// **'{name} won'**
-  String challenges_status_lost(String name);
+  /// **'You won against {name}!'**
+  String challenges_result_won(String name);
 
-  /// No description provided for @challenges_status_draw.
+  /// No description provided for @challenges_result_draw.
   ///
   /// In en, this message translates to:
-  /// **'Draw'**
-  String get challenges_status_draw;
+  /// **'Draw against {name}'**
+  String challenges_result_draw(String name);
+
+  /// No description provided for @challenges_result_lost.
+  ///
+  /// In en, this message translates to:
+  /// **'You lost against {name}'**
+  String challenges_result_lost(String name);
 
   /// No description provided for @challenges_status_declined.
   ///
@@ -4100,8 +4118,14 @@ abstract class AppLocalizations {
   /// No description provided for @teams_player_out.
   ///
   /// In en, this message translates to:
-  /// **'Sat this one out, does not lower the average'**
+  /// **'Sat this one out'**
   String get teams_player_out;
+
+  /// No description provided for @teams_out_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sat this one out does not lower the average.'**
+  String get teams_out_note;
 
   /// No description provided for @teams_min_tippers.
   ///
@@ -5816,7 +5840,7 @@ abstract class AppLocalizations {
   /// No description provided for @machine_versus.
   ///
   /// In en, this message translates to:
-  /// **'You and the machine'**
+  /// **'You vs Machine'**
   String get machine_versus;
 
   /// No description provided for @machine_none.
@@ -5846,13 +5870,25 @@ abstract class AppLocalizations {
   /// No description provided for @machine_status_won_xp.
   ///
   /// In en, this message translates to:
-  /// **'You beat the machine! +{xp} XP'**
+  /// **'You won against the machine! +{xp} XP'**
   String machine_status_won_xp(int xp);
+
+  /// No description provided for @machine_status_won.
+  ///
+  /// In en, this message translates to:
+  /// **'You won against the machine!'**
+  String get machine_status_won;
+
+  /// No description provided for @machine_status_draw.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw against the machine'**
+  String get machine_status_draw;
 
   /// No description provided for @machine_status_lost.
   ///
   /// In en, this message translates to:
-  /// **'The machine won this time.'**
+  /// **'You lost against the machine'**
   String get machine_status_lost;
 
   /// No description provided for @machine_status_missed.

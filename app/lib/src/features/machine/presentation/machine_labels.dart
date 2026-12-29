@@ -20,15 +20,16 @@ extension MachineLabels on AppLocalizations {
     _ => challenges_error_generic,
   };
 
-  /// How the round stands for the user.
+  /// How the round stands for the user. A result names the machine, so nothing
+  /// else has to.
   String machineStatus(MachineRound round, DateTime now) =>
       switch (round.result) {
         ChallengeResult.won =>
           round.winXp > 0
               ? machine_status_won_xp(round.winXp)
-              : challenges_status_won,
+              : machine_status_won,
         ChallengeResult.lost => machine_status_lost,
-        ChallengeResult.draw => challenges_status_draw,
+        ChallengeResult.draw => machine_status_draw,
         null when round.isOpenAt(now) =>
           round.hasTipped
               ? teams_status_tipped(dateTime(round.closesAt))

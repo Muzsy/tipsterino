@@ -314,7 +314,13 @@ void main() {
     expect(find.widgetWithText(FilledButton, loc.play_tip), findsNWidgets(2));
     expect(top(tile(loc.play_machine_week)), lessThan(running));
     expect(top(tile(loc.teams_match)), inExclusiveRange(running, results));
-    expect(top(find.text(loc.challenges_status_won)), greaterThan(results));
+    expect(
+      top(find.text(loc.challenges_result_won('Zsófi'))),
+      greaterThan(results),
+    );
+    // The result alone says who it was against, only the running and the
+    // declined one have a title.
+    expect(find.text(loc.challenges_versus('Zsófi')), findsOneWidget);
 
     await tap(tester, find.text(loc.play_chat));
     expect(location(tester), '/team/chat');
@@ -414,7 +420,7 @@ void main() {
     await tap(tester, find.text(loc.playTab));
     await tap(tester, find.text(loc.play_closed));
     expect(find.text(loc.teams_versus('Iroda FC')), findsOneWidget);
-    expect(tile(loc.play_machine_week), findsOneWidget);
+    expect(tile(loc.machine_status_won_xp(30)), findsOneWidget);
   });
 
   testWidgets('the friends are on the title bar, not on the profile', (

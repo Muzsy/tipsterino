@@ -4,6 +4,7 @@ import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import '../domain/challenge.dart';
 
 extension ChallengeLabels on AppLocalizations {
+  /// A finished one names the opponent, so nothing else has to.
   String challengeStatus(Challenge challenge, DateTime now) {
     final name = challenge.opponent.nickname;
     return switch (challenge.status) {
@@ -18,9 +19,9 @@ extension ChallengeLabels on AppLocalizations {
             ? challenges_status_ready
             : challenges_status_running,
       ChallengeStatus.finished => switch (challenge.result) {
-        ChallengeResult.won => challenges_status_won,
-        ChallengeResult.lost => challenges_status_lost(name),
-        ChallengeResult.draw || null => challenges_status_draw,
+        ChallengeResult.won => challenges_result_won(name),
+        ChallengeResult.lost => challenges_result_lost(name),
+        ChallengeResult.draw || null => challenges_result_draw(name),
       },
       ChallengeStatus.declined => challenges_status_declined,
       ChallengeStatus.expired => challenges_status_expired,

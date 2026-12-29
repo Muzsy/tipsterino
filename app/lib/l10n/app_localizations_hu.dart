@@ -1629,6 +1629,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get play_robot_tomorrow => 'Holnap folytatjuk!';
 
   @override
+  String get machine_says_lost => 'Ezt még visszakapod!';
+
+  @override
+  String get machine_says_won => 'Ugye megmondtam?';
+
+  @override
   String get tasks_kind_shared => 'Közös heti feladat';
 
   @override
@@ -1986,7 +1992,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String challenges_versus(String name) {
-    return 'Te és $name';
+    return 'Te – $name';
   }
 
   @override
@@ -2066,12 +2072,19 @@ class AppLocalizationsHu extends AppLocalizations {
   String get challenges_status_won => 'Nyertél!';
 
   @override
-  String challenges_status_lost(String name) {
-    return '$name nyert';
+  String challenges_result_won(String name) {
+    return 'Nyertél $name ellen!';
   }
 
   @override
-  String get challenges_status_draw => 'Döntetlen';
+  String challenges_result_draw(String name) {
+    return 'Döntetlen $name ellen';
+  }
+
+  @override
+  String challenges_result_lost(String name) {
+    return 'Vesztettél $name ellen';
+  }
 
   @override
   String get challenges_status_declined => 'Elutasítva';
@@ -2377,7 +2390,10 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get teams_player_out => 'Most kihagyta, nem rontja az átlagot';
+  String get teams_player_out => 'Most kihagyta';
+
+  @override
+  String get teams_out_note => 'Aki most kihagyta, nem rontja az átlagot.';
 
   @override
   String teams_min_tippers(int count) {
@@ -3466,7 +3482,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get machine_name => 'A gép';
 
   @override
-  String get machine_versus => 'Te és a gép';
+  String get machine_versus => 'Te – Gép';
 
   @override
   String get machine_none => 'Még nincs heti forduló. Kedd után nézz vissza!';
@@ -3482,11 +3498,17 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String machine_status_won_xp(int xp) {
-    return 'Legyőzted a gépet! +$xp XP';
+    return 'Nyertél a gép ellen! +$xp XP';
   }
 
   @override
-  String get machine_status_lost => 'Most a gép nyert.';
+  String get machine_status_won => 'Nyertél a gép ellen!';
+
+  @override
+  String get machine_status_draw => 'Döntetlen a gép ellen';
+
+  @override
+  String get machine_status_lost => 'Vesztettél a gép ellen';
 
   @override
   String get machine_status_missed => 'Ebben a fordulóban nem tippeltél.';

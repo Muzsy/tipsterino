@@ -77,7 +77,7 @@ Kapcsoló: `team_challenges_enabled`, alapból 0. Bekapcsolni ott szabad, ahol a
 ## Képernyők
 Kikapcsolt állapotban egyik sem látszik (`teamsEnabledProvider`), és közvetlen címről sem nyílik meg (`TeamsGate`).
 - **Főoldal** (`TeamBlock`): a heti csapatmeccs, ha van. Bekapcsolt `play_hub_enabled` mellett csak tippelésig és az eredménnyel (`docs/core_logic/play_tab.md`). **Profil:** „Csapatom” sor.
-- **`/team`**: csapat nélkül alapítás, csapattal a heti meccs, a tagok pontjai és az eddigi mérleg.
+- **`/team`**: csapat nélkül alapítás, csapattal a heti meccs eredményjelzője, minden tag az avatarjával (ki tippelt már, a kezdés után ki mennyit hozott), az eddigi mérleg, a chat és a meghívás.
 - **`/team/tips`**: a hét meccsei, tippelés, majd a kezdés után mindenki tippje.
 - **`/team/opponents`**: kihívható csapatok, a kapitánynak a listáról levétel kapcsolója is.
 - **`/team/members`**: tagok, kilépés, a név jelentése; a kapitánynak átnevezés, átadás, eltávolítás.
