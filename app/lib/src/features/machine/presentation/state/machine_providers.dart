@@ -44,3 +44,15 @@ final machineGamesProvider = FutureProvider.autoDispose<List<MachineRound>>((
       ? repository.fetchGames()
       : const [];
 });
+
+/// Whether the user can start one more game today. True while the games are not
+/// known yet: the server checks it again.
+final canStartMachineGameProvider = Provider.autoDispose<bool>((ref) {
+  if (!ref.watch(machineGamesEnabledProvider)) return false;
+  final limit = ref
+      .watch(appSettingsProvider)
+      .valueOrNull?['machine_games_per_day'];
+  final games = ref.watch(machineGamesProvider).valueOrNull ?? const [];
+  return limit == null ||
+      games.where((game) => game.isStartedToday).length < limit;
+});

@@ -119,6 +119,7 @@ class _NewGame extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
+    final canStart = ref.watch(canStartMachineGameProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -141,8 +142,10 @@ class _NewGame extends ConsumerWidget {
                   child: _NewGameCard(
                     icon: Icons.smart_toy_outlined,
                     title: loc.play_new_machine,
-                    hint: loc.play_new_machine_hint,
-                    route: 'newMachineGame',
+                    hint: canStart
+                        ? loc.play_new_machine_hint
+                        : loc.machine_games_used,
+                    route: canStart ? 'newMachineGame' : null,
                   ),
                 ),
             ],
@@ -164,15 +167,18 @@ class _NewGameCard extends StatelessWidget {
   final IconData icon;
   final String title;
   final String hint;
-  final String route;
+
+  /// Null while it cannot be started.
+  final String? route;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final route = this.route;
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => context.pushNamed(route),
+        onTap: route == null ? null : () => context.pushNamed(route),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(

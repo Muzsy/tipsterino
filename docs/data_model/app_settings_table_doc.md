@@ -39,7 +39,7 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 | `slip_challenge_enabled` | 0 (kikapcsolva) | 7 |
 | `free_tips_in_tasks` | 0 (kikapcsolva) | 7 |
 | `machine_round_matches`, `machine_round_min_matches`, `machine_win_xp` | 5, 3, 30 | 7 |
-| `machine_games_enabled`, `machine_games_per_day` | 0, 3 | 7 |
+| `machine_games_enabled`, `machine_games_per_day` | 0, 1 | 7 |
 | `machine_game_win_xp`, `machine_game_second_win_xp`, `machine_game_third_win_xp` | 10, 5, 5 | 7 |
 | `shop_enabled` | 0 (kikapcsolva) | 7 |
 | `shop_game_points`, `shop_win_points` | 1, 1 | 7 |

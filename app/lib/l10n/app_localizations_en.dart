@@ -1680,7 +1680,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get play_new_machine => 'Against the machine';
 
   @override
-  String get play_new_machine_hint => 'Any time, no stakes';
+  String get play_new_machine_hint => 'On your matches, no stakes';
 
   @override
   String get play_team_and_results => 'Team and results';
@@ -3253,7 +3253,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get question_title => 'Question of the day';
 
   @override
-  String get question_moved => 'Your answer is in. You can still change it further down until kick-off.';
+  String get question_moved =>
+      'Your answer is in. You can still change it further down until kick-off.';
 
   @override
   String get question_none => 'No question yet today.';
@@ -3530,15 +3531,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get play_machine_any_time =>
-      'Any time, on matches you pick, without TippCoins.';
+  String get play_machine_any_time => 'On matches you pick, without TippCoins.';
 
   @override
   String get machine_games_title => 'Your own matches against the machine';
 
   @override
   String get machine_games_hint =>
-      'Pick the matches yourself and play the machine whenever you like!';
+      'Pick the matches yourself and play the machine!';
 
   @override
   String machine_choose(int min, int max) {
@@ -3553,8 +3553,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get machine_start => 'Start the game';
 
   @override
+  String get machine_games_used =>
+      'You have played the machine today. Take it on again tomorrow!';
+
+  @override
+  String machine_games_limit(int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: 'You can start $limit games a day.',
+      one: 'You can start 1 game a day.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String machine_game_rules_win(int xp) {
+    return 'A win is worth $xp XP.';
+  }
+
+  @override
   String machine_game_rules_wins(int first, int second, int third) {
-    return 'Up to three wins a day are worth XP: $first, $second and $third.';
+    return 'Of the games started on one day, up to three wins are worth XP: $first, $second and $third.';
   }
 
   @override

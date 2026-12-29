@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
@@ -19,15 +20,27 @@ class MachineGames extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     final state = ref.watch(machineGamesProvider);
+    final canStart = ref.watch(canStartMachineGameProvider);
+    final limit = ref
+        .watch(appSettingsProvider)
+        .valueOrNull?['machine_games_per_day'];
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionTitle(loc.machine_games_title),
-        Text(loc.machine_games_hint),
+        Text(
+          !canStart
+              ? loc.machine_games_used
+              : limit == null
+              ? loc.machine_games_hint
+              : '${loc.machine_games_hint} ${loc.machine_games_limit(limit)}',
+        ),
         const SizedBox(height: 8),
         FilledButton.icon(
-          onPressed: () => context.pushNamed('newMachineGame'),
+          onPressed: canStart
+              ? () => context.pushNamed('newMachineGame')
+              : null,
           icon: const Icon(Icons.add),
           label: Text(loc.highlight_do_machine),
         ),
