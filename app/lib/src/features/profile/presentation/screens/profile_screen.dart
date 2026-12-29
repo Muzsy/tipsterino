@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/friends_button.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/medals_card.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/badges/presentation/state/badges_providers.dart';
@@ -37,11 +38,14 @@ class ProfileScreen extends ConsumerWidget {
     final news = ref.watch(newsProvider);
     // The games are there then.
     final hasPlayTab = ref.watch(playTabEnabledProvider);
+    // The tasks are on the Play tab and the friends on the title bar then.
+    final hasHub = ref.watch(playHubEnabledProvider);
 
     return Scaffold(
       appBar: AppBar(
         title: Text(loc.profileTab),
         actions: [
+          const FriendsButton(),
           const NotificationsBell(),
           IconButton(
             icon: const Icon(Icons.settings),
@@ -77,15 +81,16 @@ class ProfileScreen extends ConsumerWidget {
             if (profile != null) StatsCard(profile: profile),
             const MedalsCard(),
             const BadgesCard(),
-            Card(
-              clipBehavior: Clip.antiAlias,
-              child: ListTile(
-                leading: const Icon(Icons.task_alt),
-                title: Text(loc.tasks_title),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.pushNamed('tasks'),
+            if (!hasHub)
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  leading: const Icon(Icons.task_alt),
+                  title: Text(loc.tasks_title),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.pushNamed('tasks'),
+                ),
               ),
-            ),
             if (!hasPlayTab)
               Card(
                 clipBehavior: Clip.antiAlias,
@@ -112,18 +117,19 @@ class ProfileScreen extends ConsumerWidget {
                   onTap: () => context.pushNamed('team'),
                 ),
               ),
-            Card(
-              clipBehavior: Clip.antiAlias,
-              child: ListTile(
-                leading: NewsBadge(
-                  count: news.friends,
-                  child: const Icon(Icons.group_outlined),
+            if (!hasHub)
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  leading: NewsBadge(
+                    count: news.friends,
+                    child: const Icon(Icons.group_outlined),
+                  ),
+                  title: Text(loc.friends_title),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.pushNamed('friends'),
                 ),
-                title: Text(loc.friends_title),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.pushNamed('friends'),
               ),
-            ),
           ],
         ),
       ),

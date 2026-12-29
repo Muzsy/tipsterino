@@ -1,12 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
+import 'package:tipsterino/src/features/play/play.dart';
 import 'package:tipsterino/src/shared/widgets/challenge_card.dart';
 
 import '../../domain/task_board.dart';
+import '../state/tasks_providers.dart';
 
-class TaskCard extends StatelessWidget {
+/// Where a task of each metric can be done. One that only a newer server knows
+/// cannot be tapped.
+const _routes = {
+  'ticket_leagues': '/matches',
+  'matches': '/matches',
+  'leagues': '/matches',
+  'active_days': '/matches',
+  'hits': '/matches',
+  'question_answers': '/home',
+  'question_hits': '/home',
+  'challenges': '/challenges/new',
+  'games': '/machine',
+  'game_hits': '/machine',
+};
+
+/// A task. Tapping it opens the place where it can be done.
+class TaskCard extends ConsumerWidget {
   const TaskCard({
     super.key,
     required this.task,
@@ -19,11 +39,15 @@ class TaskCard extends StatelessWidget {
   final bool isFeatured;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final route = task.isCompleted || !ref.watch(playHubEnabledProvider)
+        ? null
+        : _routes[task.metric];
     final loc = AppLocalizations.of(context)!;
     return ChallengeCard(
       kind: switch (task.period) {
         TaskPeriod.day => loc.tasks_kind_day,
+        TaskPeriod.week when task.isShared => loc.tasks_kind_shared,
         TaskPeriod.week => loc.tasks_kind_week,
       },
       title: task.title(loc.localeName),
@@ -38,7 +62,16 @@ class TaskCard extends StatelessWidget {
           : loc.timeLeft(task.endsAt.difference(now)),
       isFeatured: isFeatured,
       isCompleted: task.isCompleted,
+      onTap: route == null ? null : () => _open(context, ref, route),
     );
+  }
+
+  Future<void> _open(BuildContext context, WidgetRef ref, String route) async {
+    // Pages of the menu.
+    if (route == '/matches' || route == '/home') return context.go(route);
+    await context.push(route);
+    // It may have been done there.
+    if (context.mounted) ref.invalidate(taskBoardProvider);
   }
 }
 

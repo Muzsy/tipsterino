@@ -18,6 +18,7 @@ class ChallengeCard extends StatelessWidget {
     this.deadlineText,
     this.isFeatured = false,
     this.isCompleted = false,
+    this.onTap,
   });
 
   /// For example "Weekly challenge".
@@ -33,6 +34,9 @@ class ChallengeCard extends StatelessWidget {
   final bool isFeatured;
 
   final bool isCompleted;
+
+  /// Where it can be done.
+  final VoidCallback? onTap;
 
   /// Above this a bar for each step would be too thin.
   static const _maxSegments = 10;
@@ -75,16 +79,34 @@ class ChallengeCard extends StatelessWidget {
                   ),
                 Expanded(child: Text(progressText)),
                 Text(rewardText, style: textTheme.titleMedium),
+                if (onTap != null) Icon(Icons.chevron_right, color: foreground),
               ],
             ),
           ],
         );
       },
     );
-    return isFeatured
+    final card = isFeatured
         ? HeroBox(child: content)
         : Card(
             child: Padding(padding: const EdgeInsets.all(16), child: content),
           );
+    if (onTap == null) return card;
+    return MergeSemantics(
+      child: Stack(
+        children: [
+          card,
+          Positioned.fill(
+            child: Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                onTap: onTap,
+                borderRadius: AppSkin.of(context).cardRadius,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

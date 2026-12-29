@@ -2795,6 +2795,126 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} open challenge} other{{count} open challenges}}'**
   String play_challenges_open(int count);
 
+  /// No description provided for @play_tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip'**
+  String get play_tip;
+
+  /// No description provided for @play_look.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get play_look;
+
+  /// No description provided for @play_waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn'**
+  String get play_waiting;
+
+  /// No description provided for @play_running.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get play_running;
+
+  /// No description provided for @play_results.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest results'**
+  String get play_results;
+
+  /// No description provided for @play_nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is waiting for you. Start a new game!'**
+  String get play_nothing;
+
+  /// No description provided for @play_new.
+  ///
+  /// In en, this message translates to:
+  /// **'New game'**
+  String get play_new;
+
+  /// No description provided for @play_new_friend.
+  ///
+  /// In en, this message translates to:
+  /// **'Against a friend'**
+  String get play_new_friend;
+
+  /// No description provided for @play_new_friend_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a few matches!'**
+  String get play_new_friend_hint;
+
+  /// No description provided for @play_new_machine.
+  ///
+  /// In en, this message translates to:
+  /// **'Against the machine'**
+  String get play_new_machine;
+
+  /// No description provided for @play_new_machine_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Any time, no stakes'**
+  String get play_new_machine_hint;
+
+  /// No description provided for @play_team_and_results.
+  ///
+  /// In en, this message translates to:
+  /// **'Team and results'**
+  String get play_team_and_results;
+
+  /// No description provided for @play_results_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get play_results_title;
+
+  /// No description provided for @play_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished games'**
+  String get play_closed;
+
+  /// No description provided for @play_closed_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'All your finished games in one place'**
+  String get play_closed_hint;
+
+  /// No description provided for @play_closed_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no finished games yet.'**
+  String get play_closed_empty;
+
+  /// No description provided for @play_chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get play_chat;
+
+  /// No description provided for @play_machine_week.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly round against the machine'**
+  String get play_machine_week;
+
+  /// No description provided for @tasks_kind_shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly task with others'**
+  String get tasks_kind_shared;
+
+  /// No description provided for @play_place.
+  ///
+  /// In en, this message translates to:
+  /// **'You are number {place} this week'**
+  String play_place(String place);
+
   /// No description provided for @leaderboard_week.
   ///
   /// In en, this message translates to:

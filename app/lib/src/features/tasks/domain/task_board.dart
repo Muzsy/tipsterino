@@ -11,6 +11,8 @@ class GameTask {
     required this.xp,
     required this.isCompleted,
     required this.endsAt,
+    this.metric,
+    this.isShared = false,
   });
 
   /// Null for a period that only a newer version of the app knows.
@@ -29,6 +31,8 @@ class GameTask {
       xp: map['xp'] as int,
       isCompleted: map['completed'] as bool,
       endsAt: DateTime.parse(map['ends_at'] as String),
+      metric: map['metric'] as String?,
+      isShared: map['is_shared'] as bool? ?? false,
     );
   }
 
@@ -42,6 +46,13 @@ class GameTask {
   final int xp;
   final bool isCompleted;
   final DateTime endsAt;
+
+  /// What it counts, see docs/core_logic/xp_and_tasks.md. Null from an older
+  /// server.
+  final String? metric;
+
+  /// Whether it is about the games with others.
+  final bool isShared;
 
   String title(String languageCode) => titles[languageCode] ?? titles['en']!;
 }
@@ -116,8 +127,15 @@ class TaskBoard {
   double get levelProgress => (xp - levelXp) / (nextLevelXp - levelXp);
 
   /// The next one to do, today's before the week's.
-  GameTask? get next => TaskPeriod.values
+  GameTask? get next => _open.firstOrNull;
+
+  /// The next one of the user alone, and the next one with others.
+  List<GameTask> get nextOfEachKind => [
+    ?_open.where((task) => !task.isShared).firstOrNull,
+    ?_open.where((task) => task.isShared).firstOrNull,
+  ];
+
+  Iterable<GameTask> get _open => TaskPeriod.values
       .expand((period) => tasks.where((task) => task.period == period))
-      .where((task) => !task.isCompleted)
-      .firstOrNull;
+      .where((task) => !task.isCompleted);
 }

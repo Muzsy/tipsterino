@@ -15,6 +15,9 @@ abstract class TeamsRepository {
   /// The latest weekly match. Null without a team or a match.
   Future<TeamMatch?> fetchMatch();
 
+  /// The matches that are over, the latest first.
+  Future<List<TeamMatchScore>> fetchPastMatches();
+
   /// Null when the team was created, otherwise why not.
   Future<String?> create(String name);
 
@@ -80,6 +83,12 @@ class SupabaseTeamsRepository implements TeamsRepository {
     final row = await _call<Map<String, dynamic>?>('get_team_match');
     return row == null ? null : TeamMatch.fromMap(row);
   }
+
+  @override
+  Future<List<TeamMatchScore>> fetchPastMatches() async => [
+    for (final row in await _call<List<dynamic>>('list_team_matches'))
+      TeamMatchScore.fromMap(row as Map<String, dynamic>),
+  ];
 
   @override
   Future<String?> create(String name) =>

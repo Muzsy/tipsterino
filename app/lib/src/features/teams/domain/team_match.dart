@@ -24,48 +24,16 @@ enum TeamOpponentKind {
   );
 }
 
-/// The weekly match of the user's team.
-class TeamMatch {
-  const TeamMatch({
-    required this.roundId,
-    required this.myPoints,
-    required this.theirPoints,
-    required this.opponentKind,
-    required this.opponentName,
-    required this.result,
-    required this.closesAt,
-    required this.canTip,
-    required this.winXp,
-    required this.minTippers,
-    required this.players,
-    required this.fixtures,
-    required this.questions,
-  });
-
-  factory TeamMatch.fromMap(Map<String, dynamic> map) {
-    final result = map['result'] as String?;
-    return TeamMatch(
-      roundId: map['round_id'] as String,
-      myPoints: (map['my_points'] as num).toDouble(),
-      theirPoints: (map['their_points'] as num?)?.toDouble() ?? 0,
-      opponentKind: TeamOpponentKind.parse(map['opponent_kind'] as String?),
-      opponentName: map['opponent_name'] as String?,
-      result: result == null ? null : TeamResult.values.byName(result),
-      closesAt: DateTime.parse(map['closes_at'] as String),
-      canTip: map['can_tip'] as bool,
-      winXp: map['win_xp'] as int,
-      minTippers: map['min_tippers'] as int,
-      players: [
-        for (final player in map['players'] as List<dynamic>)
-          TeamPlayer.fromMap(player as Map<String, dynamic>),
-      ],
-      fixtures: [
-        for (final match in map['matches'] as List<dynamic>)
-          TeamFixture.fromMap(match as Map<String, dynamic>),
-      ],
-      questions: MatchQuestion.listFrom(map['questions'] as List<dynamic>?),
-    );
-  }
+/// The two sides of a weekly match of the user's team.
+class TeamMatchScore {
+  TeamMatchScore.fromMap(Map<String, dynamic> map)
+    : roundId = map['round_id'] as String,
+      myPoints = (map['my_points'] as num).toDouble(),
+      theirPoints = (map['their_points'] as num?)?.toDouble() ?? 0,
+      opponentKind = TeamOpponentKind.parse(map['opponent_kind'] as String?),
+      opponentName = map['opponent_name'] as String?,
+      result = TeamResult.values.asNameMap()[map['result']],
+      closedAt = DateTime.tryParse(map['closed_at'] as String? ?? '');
 
   final String roundId;
   final double myPoints;
@@ -77,6 +45,26 @@ class TeamMatch {
 
   /// Null until the match is over.
   final TeamResult? result;
+  final DateTime? closedAt;
+}
+
+/// The weekly match with everything its members may see.
+class TeamMatch extends TeamMatchScore {
+  TeamMatch.fromMap(super.map)
+    : closesAt = DateTime.parse(map['closes_at'] as String),
+      canTip = map['can_tip'] as bool,
+      winXp = map['win_xp'] as int,
+      minTippers = map['min_tippers'] as int,
+      players = [
+        for (final player in map['players'] as List<dynamic>)
+          TeamPlayer.fromMap(player as Map<String, dynamic>),
+      ],
+      fixtures = [
+        for (final match in map['matches'] as List<dynamic>)
+          TeamFixture.fromMap(match as Map<String, dynamic>),
+      ],
+      questions = MatchQuestion.listFrom(map['questions'] as List<dynamic>?),
+      super.fromMap();
 
   /// Tips can be given and changed until then.
   final DateTime closesAt;

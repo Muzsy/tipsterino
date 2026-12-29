@@ -161,6 +161,12 @@ class FakeTeamsRepository implements TeamsRepository {
   Future<TeamMatch?> fetchMatch() async =>
       fails ? throw Exception('offline') : match;
 
+  List<TeamMatchScore> past = [];
+
+  @override
+  Future<List<TeamMatchScore>> fetchPastMatches() async =>
+      fails ? throw Exception('offline') : past;
+
   @override
   Future<String?> create(String name) async {
     if (refusal == null) team = testTeam(latest: []);

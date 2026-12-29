@@ -1,0 +1,319 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:tipsterino/l10n/app_localizations_en.dart';
+import 'package:tipsterino/src/app/app.dart';
+import 'package:tipsterino/src/core/clients/supabase_provider.dart';
+import 'package:tipsterino/src/core/settings/app_settings.dart';
+import 'package:tipsterino/src/core/settings/display_settings.dart';
+import 'package:tipsterino/src/core/time/clock_provider.dart';
+import 'package:tipsterino/src/features/auth/auth.dart';
+import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
+import 'package:tipsterino/src/features/machine/domain/machine_round.dart';
+import 'package:tipsterino/src/features/machine/presentation/state/machine_providers.dart';
+import 'package:tipsterino/src/features/play/presentation/widgets/home_games.dart';
+import 'package:tipsterino/src/features/play/presentation/widgets/play_game_tile.dart';
+import 'package:tipsterino/src/features/tasks/domain/task_board.dart';
+import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
+import 'package:tipsterino/src/features/tasks/presentation/widgets/task_card.dart';
+import 'package:tipsterino/src/features/teams/domain/team_match.dart';
+import 'package:tipsterino/src/features/teams/teams.dart';
+import 'package:tipsterino/src/shared/theme/app_look.dart';
+
+import '../support/app_fonts.dart';
+import '../support/fake_challenges_repository.dart';
+import '../support/fake_tasks_repository.dart';
+import '../support/fake_team_chat_repository.dart';
+import '../support/fake_teams_repository.dart';
+
+/// Before the deadline of the games.
+final _before = DateTime.utc(2030, 1, 9, 12);
+
+GameTask _task(
+  String metric, {
+  bool isShared = false,
+  bool isCompleted = false,
+}) => GameTask(
+  id: metric,
+  period: isShared ? TaskPeriod.week : TaskPeriod.day,
+  titles: {'en': 'Do $metric'},
+  progress: 0,
+  target: 2,
+  xp: 30,
+  isCompleted: isCompleted,
+  endsAt: DateTime.utc(2030, 1, 14),
+  metric: metric,
+  isShared: isShared,
+);
+
+MachineRound _round({bool hasTipped = false, String? closedAt}) =>
+    MachineRound.fromMap({
+      'round_id': 'r1',
+      'closes_at': '2030-01-10T16:58:00+00:00',
+      'closed_at': closedAt,
+      'win_xp': 30,
+      'my_points': 4,
+      'machine_points': 2,
+      'has_tipped': hasTipped,
+      'result': closedAt != null && hasTipped ? 'won' : null,
+      'record': {'won': 0, 'draw': 0, 'lost': 0},
+      'matches': [testChallengeMatch(1)],
+    });
+
+void main() {
+  final loc = AppLocalizationsEn();
+  late FakeTeamsRepository teams;
+  late FakeChallengesRepository challenges;
+  late FakeTasksRepository tasks;
+  MachineRound? round;
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    teams = FakeTeamsRepository()..team = testTeam();
+    challenges = FakeChallengesRepository();
+    tasks = FakeTasksRepository(
+      TaskBoard(
+        xp: 0,
+        level: 1,
+        levelXp: 0,
+        nextLevelXp: 100,
+        tasks: [_task('hits'), _task('games', isShared: true)],
+      ),
+    );
+    round = null;
+  });
+
+  Future<void> pump(
+    WidgetTester tester, {
+    DateTime? now,
+    int hub = 1,
+    Size size = const Size(390, 4000),
+    DisplaySettings display = const DisplaySettings(locale: Locale('en')),
+  }) async {
+    await loadAppFonts(tester);
+    tester.view
+      ..physicalSize = size
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        key: UniqueKey(),
+        overrides: [
+          initialDisplaySettingsProvider.overrideWithValue(display),
+          authNotifierProvider.overrideWith(
+            (ref) => AuthNotifier(
+              ref,
+              initialState: const AuthViewState(
+                status: AuthStatus.authenticated,
+              ),
+              autoListen: false,
+            ),
+          ),
+          currentUserIdProvider.overrideWithValue('me'),
+          supabaseConfigProvider.overrideWithValue(
+            const SupabaseConfiguration(isConfigured: false),
+          ),
+          appSettingsProvider.overrideWith(
+            (_) async => AppSettings({
+              'play_tab_enabled': 1,
+              'play_hub_enabled': hub,
+              'machine_enabled': 1,
+              'machine_games_enabled': 1,
+              'teams_enabled': 1,
+            }),
+          ),
+          clockProvider.overrideWith((_) => Stream.value(now ?? _before)),
+          teamsRepositoryProvider.overrideWithValue(teams),
+          teamChatRepositoryProvider.overrideWithValue(
+            FakeTeamChatRepository(),
+          ),
+          challengesRepositoryProvider.overrideWithValue(challenges),
+          tasksRepositoryProvider.overrideWithValue(tasks),
+          machineRoundProvider.overrideWith((_) async => round),
+          machineGamesProvider.overrideWith((_) async => const []),
+        ],
+        child: const TipsterinoApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> tap(WidgetTester tester, Finder finder) async {
+    await tester.tap(finder);
+    await tester.pumpAndSettle();
+  }
+
+  Finder tile(String title) => find.widgetWithText(PlayGameTile, title);
+  String location(WidgetTester tester) => GoRouter.of(
+    tester.element(find.byType(Scaffold).last),
+  ).state.uri.toString();
+
+  testWidgets('the home screen has the team match until the user tips, and its '
+      'result for two days', (tester) async {
+    teams.match = testTeamMatch();
+    await pump(tester);
+    expect(tile(loc.teams_match), findsOneWidget);
+    await tap(tester, find.widgetWithText(FilledButton, loc.play_tip));
+    expect(location(tester), '/team/tips');
+
+    teams.match = testTeamMatch(iTipped: true);
+    await pump(tester);
+    expect(find.byType(PlayGameTile), findsNothing);
+
+    teams.match = testTeamMatch(iTipped: true, result: 'won');
+    await pump(tester, now: DateTime.utc(2030, 1, 15));
+    expect(tile(loc.teams_match), findsOneWidget);
+    await pump(tester, now: DateTime.utc(2030, 1, 16));
+    expect(find.byType(PlayGameTile), findsNothing);
+  });
+
+  testWidgets('one offer while nothing waits', (tester) async {
+    await pump(tester);
+    expect(find.text(loc.play_machine_any_time), findsOneWidget);
+
+    round = _round();
+    await pump(tester);
+    expect(tile(loc.play_machine_week), findsOneWidget);
+    expect(find.text(loc.play_machine_any_time), findsNothing);
+  });
+
+  testWidgets('a failed kind can be loaded again, and there is no offer', (
+    tester,
+  ) async {
+    challenges.fails = true;
+    await pump(tester);
+    expect(find.text(loc.play_machine_any_time), findsNothing);
+    final retry = find.descendant(
+      of: find.byType(HomeGames),
+      matching: find.text(loc.common_retry),
+    );
+    challenges
+      ..fails = false
+      ..open = [testChallenge('c')];
+    await tap(tester, retry);
+    expect(retry, findsNothing);
+    expect(tile(loc.challenges_versus('Zsófi')), findsOneWidget);
+  });
+
+  testWidgets('the hub sorts the games by what the user has to do', (
+    tester,
+  ) async {
+    teams.match = testTeamMatch(iTipped: true);
+    round = _round();
+    challenges
+      ..open = [
+        testChallenge('mine', isChallenger: true),
+        testChallenge('theirs'),
+      ]
+      ..closed = [
+        testChallenge(
+          'won',
+          status: 'finished',
+          result: 'won',
+          closedAt: '2030-01-08T20:00:00Z',
+        ),
+        testChallenge(
+          'declined',
+          status: 'declined',
+          closedAt: '2030-01-08T20:00:00Z',
+        ),
+      ];
+    await pump(tester);
+    await tap(tester, find.text(loc.playTab));
+
+    double top(Finder finder) => tester.getTopLeft(finder).dy;
+    final running = top(find.text(loc.play_running));
+    final results = top(find.text(loc.play_results));
+    expect(find.byType(PlayGameTile), findsNWidgets(5));
+    expect(find.widgetWithText(FilledButton, loc.play_tip), findsNWidgets(2));
+    expect(top(tile(loc.play_machine_week)), lessThan(running));
+    expect(top(tile(loc.teams_match)), inExclusiveRange(running, results));
+    expect(top(find.text(loc.challenges_status_won)), greaterThan(results));
+
+    await tap(tester, find.text(loc.play_chat));
+    expect(location(tester), '/team/chat');
+  });
+
+  testWidgets('a task opens the place where it can be done', (tester) async {
+    await pump(tester);
+    await tap(tester, find.text(loc.playTab));
+    expect(find.text(loc.tasks_kind_shared), findsOneWidget);
+    await tap(tester, find.widgetWithText(TaskCard, 'Do games'));
+    expect(location(tester), '/machine');
+
+    tasks.board = TaskBoard(
+      xp: 0,
+      level: 1,
+      levelXp: 0,
+      nextLevelXp: 100,
+      tasks: [_task('from_a_newer_server')],
+    );
+    await pump(tester);
+    await tap(tester, find.text(loc.playTab));
+    await tap(tester, find.widgetWithText(TaskCard, 'Do from_a_newer_server'));
+    expect(location(tester), '/play');
+  });
+
+  testWidgets('the finished games of every kind are together', (tester) async {
+    round = _round(hasTipped: true, closedAt: '2030-01-05T20:00:00Z');
+    teams.past = [
+      TeamMatchScore.fromMap({
+        'round_id': 'old',
+        'closed_at': '2030-01-06T20:00:00Z',
+        'my_points': 3,
+        'their_points': 2,
+        'opponent_kind': 'team',
+        'opponent_name': 'Iroda FC',
+        'result': 'won',
+      }),
+    ];
+    await pump(tester);
+    await tap(tester, find.text(loc.playTab));
+    await tap(tester, find.text(loc.play_closed));
+    expect(find.text(loc.teams_versus('Iroda FC')), findsOneWidget);
+    expect(tile(loc.play_machine_week), findsOneWidget);
+  });
+
+  testWidgets('the friends are on the title bar, not on the profile', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tap(tester, find.text(loc.profileTab));
+    expect(find.text(loc.friends_title), findsNothing);
+    expect(find.text(loc.tasks_title), findsNothing);
+    await tap(tester, find.byTooltip(loc.friends_title));
+    expect(location(tester), '/friends');
+  });
+
+  testWidgets('switched off, everything is where it was', (tester) async {
+    teams.match = testTeamMatch(iTipped: true);
+    await pump(tester, hub: 0);
+    expect(find.text(loc.teams_match), findsOneWidget);
+    expect(find.byTooltip(loc.friends_title), findsNothing);
+    await tap(tester, find.text(loc.playTab));
+    expect(find.text(loc.play_new), findsNothing);
+    expect(find.text(loc.challenges_new), findsOneWidget);
+    await tap(tester, find.text(loc.profileTab));
+    expect(find.text(loc.friends_title), findsOneWidget);
+    expect(find.text(loc.tasks_title), findsOneWidget);
+  });
+
+  testWidgets('fits in every look on a small phone', (tester) async {
+    teams.match = testTeamMatch();
+    round = _round();
+    challenges.open = [testChallenge('c')];
+    teams.invitations = [testTeamInvitation('Nagyon_Hosszu_Nevu', 'Csapat')];
+    for (final look in AppLook.values) {
+      await pump(
+        tester,
+        size: const Size(320, 3000),
+        display: DisplaySettings(locale: const Locale('hu'), look: look),
+      );
+      await tap(tester, find.text('Játék'));
+      expect(tester.takeException(), isNull, reason: look.name);
+    }
+  });
+}

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/friends_button.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
@@ -27,6 +28,9 @@ import 'package:tipsterino/src/features/matches/presentation/state/leagues_provi
 import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_rows.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
+import 'package:tipsterino/src/features/play/domain/play_game.dart';
+import 'package:tipsterino/src/features/play/play.dart';
+import 'package:tipsterino/src/features/play/presentation/widgets/home_games.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/features/rewards/rewards.dart';
 import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
@@ -63,6 +67,7 @@ class HomeScreen extends ConsumerWidget {
     final isGuest =
         status == AuthStatus.offline || status == AuthStatus.unauthenticated;
     final hasCard = !isGuest && ref.watch(homeCardEnabledProvider);
+    final hasHub = ref.watch(playHubEnabledProvider);
     final account = [
       if (!hasCard) const BalanceCard(),
       if (!isGuest &&
@@ -72,11 +77,14 @@ class HomeScreen extends ConsumerWidget {
         const DailyBonusTile(),
       const PeriodResultsBlock(),
       const FirstStepsBlock(),
-      const TeamBlock(),
+      if (hasHub) const HomeGames(GameKind.team) else const TeamBlock(),
       const MatchFeedBlock(),
       const DailyQuestionBlock(),
-      const MachineBlock(),
-      const ChallengesBlock(),
+      if (hasHub) ...const [
+        HomeGames(GameKind.machine),
+        HomeGames(GameKind.challenge),
+        HomeGameOffer(),
+      ] else ...const [MachineBlock(), ChallengesBlock()],
       const TasksBlock(),
       const _OpenTickets(),
       const _LastResult(),
@@ -90,7 +98,7 @@ class HomeScreen extends ConsumerWidget {
             : MediaQuery.sizeOf(context).width < _sideMenuWidth
             ? AppLogo(height: 36, color: AppSkin.of(context).palette.onBar)
             : Text(loc.homeTab),
-        actions: [if (!isGuest) const NotificationsBell()],
+        actions: const [FriendsButton(), NotificationsBell()],
       ),
       bottomNavigationBar: const BetSlipBar(),
       body: RefreshIndicator(
@@ -106,6 +114,7 @@ class HomeScreen extends ConsumerWidget {
             ..invalidate(matchFeedProvider)
             ..invalidate(dailyQuestionProvider)
             ..invalidate(machineRoundProvider)
+            ..invalidate(machineGamesProvider)
             ..invalidate(challengesProvider)
             ..invalidate(taskBoardProvider)
             ..invalidate(leaderboardProvider)

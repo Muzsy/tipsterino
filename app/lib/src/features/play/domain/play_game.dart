@@ -1,0 +1,118 @@
+import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
+import 'package:tipsterino/src/features/machine/domain/machine_round.dart';
+import 'package:tipsterino/src/features/teams/domain/team_match.dart';
+
+enum GameKind { challenge, machine, team }
+
+/// A game of any kind as the Play tab and the home screen need it.
+sealed class PlayGame {
+  const PlayGame();
+
+  GameKind get kind;
+
+  /// Tips can be given until then.
+  DateTime get closesAt;
+
+  /// When it ended in any way. Null for an open one.
+  DateTime? get closedAt;
+
+  /// Whether the user has to tip.
+  bool isWaitingAt(DateTime now);
+
+  /// Whether it goes on without anything to do for the user.
+  bool isRunningAt(DateTime now);
+
+  /// Whether it was played to the end.
+  bool get hasResult;
+
+  static const _freshFor = Duration(days: 2);
+
+  bool isFreshAt(DateTime now) {
+    final closedAt = this.closedAt;
+    return hasResult &&
+        closedAt != null &&
+        now.difference(closedAt) < _freshFor;
+  }
+}
+
+class ChallengeGame extends PlayGame {
+  const ChallengeGame(this.challenge);
+
+  final Challenge challenge;
+
+  @override
+  GameKind get kind => GameKind.challenge;
+
+  @override
+  DateTime get closesAt => challenge.closesAt;
+
+  @override
+  DateTime? get closedAt => challenge.closedAt;
+
+  @override
+  bool isWaitingAt(DateTime now) => challenge.needsAnswerAt(now);
+
+  @override
+  bool isRunningAt(DateTime now) => switch (challenge.status) {
+    ChallengeStatus.invited =>
+      challenge.isChallenger && challenge.canTipAt(now),
+    ChallengeStatus.accepted => true,
+    _ => false,
+  };
+
+  @override
+  bool get hasResult => challenge.status == ChallengeStatus.finished;
+}
+
+class MachineGame extends PlayGame {
+  const MachineGame(this.round, {required this.isWeekly});
+
+  final MachineRound round;
+
+  /// False for one on matches that the user chose.
+  final bool isWeekly;
+
+  @override
+  GameKind get kind => GameKind.machine;
+
+  @override
+  DateTime get closesAt => round.closesAt;
+
+  @override
+  DateTime? get closedAt => round.closedAt;
+
+  @override
+  bool isWaitingAt(DateTime now) => !round.hasTipped && round.isOpenAt(now);
+
+  @override
+  bool isRunningAt(DateTime now) => round.hasTipped && !round.isFinished;
+
+  @override
+  bool get hasResult => round.isFinished && round.hasTipped;
+}
+
+/// The match of this week.
+class TeamGame extends PlayGame {
+  const TeamGame(this.match);
+
+  final TeamMatch match;
+
+  @override
+  GameKind get kind => GameKind.team;
+
+  @override
+  DateTime get closesAt => match.closesAt;
+
+  @override
+  DateTime? get closedAt => match.closedAt;
+
+  @override
+  bool isWaitingAt(DateTime now) => match.canTipAt(now) && !match.iTipped;
+
+  /// The team plays without the user too.
+  @override
+  bool isRunningAt(DateTime now) => match.result == null && !isWaitingAt(now);
+
+  @override
+  bool get hasResult => match.result != null;
+}
