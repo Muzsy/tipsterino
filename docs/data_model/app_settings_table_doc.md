@@ -33,6 +33,7 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 | `daily_question_enabled`, `daily_question_xp` | 0 (kikapcsolva), 10 | 7 |
 | `badges_enabled` | 0 (kikapcsolva) | 7 |
 | `machine_enabled` | 0 (kikapcsolva) | 7 |
+| `home_highlights_enabled` | 0 (kikapcsolva) | 7 |
 | `machine_round_matches`, `machine_round_min_matches`, `machine_win_xp` | 5, 3, 30 | 7 |
 | `forum_topics_per_day`, `forum_posts_per_minute` | 5, 5 | 7 |
 | `forum_edit_minutes` | 15 | 7 |

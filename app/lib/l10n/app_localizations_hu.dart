@@ -576,8 +576,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get bet_slip_odds_too_low =>
-      'Ezen az oddson a legnagyobb téttel sem nyernél. Válassz mellé még egy meccset!';
+  String get bet_slip_odds_too_low => 'Ezen az oddson a legnagyobb téttel sem nyernél. Válassz mellé még egy meccset!';
 
   @override
   String get bet_slip_stake_max => 'Max';
@@ -821,6 +820,146 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get home_block_error => 'Ezt most nem sikerült betölteni.';
+
+  @override
+  String highlight_waiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'kihívás vár rád',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get highlight_team_score => 'csapatmeccs';
+
+  @override
+  String highlight_running(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'futó kihívás',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String highlight_open_tips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'nyitott tipp',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get highlight_challenge_won => 'Kihívást nyertél';
+
+  @override
+  String get highlight_team_won => 'Nyert a csapatod';
+
+  @override
+  String get highlight_machine_won => 'Legyőzted a gépet';
+
+  @override
+  String get highlight_badge_earned => 'Új jelvényed van';
+
+  @override
+  String get highlight_ticket_won => 'TippCoin nyeremény';
+
+  @override
+  String get highlight_hit_streak => 'találat sorban';
+
+  @override
+  String get highlight_question_streak => 'jó napi válasz sorban';
+
+  @override
+  String get highlight_badge_near => 'a következő jelvényig';
+
+  @override
+  String get highlight_best_odds => 'legnagyobb eltalált odds';
+
+  @override
+  String highlight_hits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'találat összesen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String highlight_challenge_wins(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'megnyert kihívás',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String highlight_machine_wins(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'győzelem a gép ellen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String highlight_badges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'megszerzett jelvény',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get highlight_do_machine => 'Hívd ki a gépet!';
+
+  @override
+  String get highlight_do_friend => 'Hívj meg egy barátot!';
+
+  @override
+  String get highlight_do_challenge => 'Hívd ki egy barátodat!';
+
+  @override
+  String get highlight_do_tip => 'Tippelj egy meccsre!';
+
+  @override
+  String get highlight_do_task => 'Nézd meg a feladatokat!';
+
+  @override
+  String highlight_level_near(int level) {
+    return 'a $level. szintig';
+  }
+
+  @override
+  String highlight_score(String mine, String theirs) {
+    return '$mine – $theirs';
+  }
+
+  @override
+  String highlight_missing(String count) {
+    return 'Még $count';
+  }
+
+  @override
+  String highlight_xp(String count) {
+    return '$count XP';
+  }
+
+  @override
+  String highlight_won(String count) {
+    return '+$count';
+  }
 
   @override
   String get settings_install => 'Ikon a kezdőképernyőre';

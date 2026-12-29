@@ -32,6 +32,13 @@ enum AppLook {
   /// Wide strip, cropped at its sides.
   String get bannerAsset => '$_folder/banner.svg';
 
+  /// Behind the profile card of the home screen, which covers all but the top
+  /// 40% in a narrow window. The other banners show enough up there.
+  String get headerAsset => switch (this) {
+    stickers || stands || calm => '$_folder/header.svg',
+    buttons || comic || arcade => bannerAsset,
+  };
+
   /// Tall picture beside a form in a wide window.
   String get panelAsset => '$_folder/panel.svg';
 
