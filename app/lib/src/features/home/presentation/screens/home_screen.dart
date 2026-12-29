@@ -42,7 +42,9 @@ import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
 import 'package:tipsterino/src/shared/widgets/look_picture.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
+import '../state/home_highlights_providers.dart';
 import '../state/home_providers.dart';
+import '../widgets/profile_header.dart';
 
 /// What happened to the user's tickets, and what can be bet on today.
 class HomeScreen extends ConsumerWidget {
@@ -60,8 +62,9 @@ class HomeScreen extends ConsumerWidget {
     final status = ref.watch(authNotifierProvider).status;
     final isGuest =
         status == AuthStatus.offline || status == AuthStatus.unauthenticated;
+    final hasCard = !isGuest && ref.watch(homeCardEnabledProvider);
     final account = [
-      const BalanceCard(),
+      if (!hasCard) const BalanceCard(),
       if (!isGuest &&
           !ref.watch(
             dailyBonusClaimProvider.select((state) => state.isClaimedNow),
@@ -81,24 +84,20 @@ class HomeScreen extends ConsumerWidget {
     ];
 
     return Scaffold(
-      appBar: isGuest
-          ? AppBar(
-              title: MediaQuery.sizeOf(context).width < _sideMenuWidth
-                  ? AppLogo(
-                      height: 36,
-                      color: AppSkin.of(context).palette.onBar,
-                    )
-                  : Text(loc.homeTab),
-            )
-          : AppBar(
-              title: const _Header(),
-              actions: const [NotificationsBell()],
-            ),
+      appBar: AppBar(
+        title: !isGuest && !hasCard
+            ? const _Header()
+            : MediaQuery.sizeOf(context).width < _sideMenuWidth
+            ? AppLogo(height: 36, color: AppSkin.of(context).palette.onBar)
+            : Text(loc.homeTab),
+        actions: [if (!isGuest) const NotificationsBell()],
+      ),
       bottomNavigationBar: const BetSlipBar(),
       body: RefreshIndicator(
         onRefresh: () async {
           ref
             ..invalidate(profileProvider(null))
+            ..invalidate(homeHighlightsProvider)
             ..invalidate(walletBalanceProvider)
             ..invalidate(unreadEventsProvider)
             ..invalidate(homeOpenTicketsProvider)
@@ -121,7 +120,10 @@ class HomeScreen extends ConsumerWidget {
             final isWide = constraints.maxWidth >= _twoColumnWidth;
             return ListView(
               children: [
-                LookBanner(height: isWide ? 220 : 128),
+                if (hasCard)
+                  ProfileHeader(isWide: isWide)
+                else
+                  LookBanner(height: isWide ? 220 : 128),
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: isWide

@@ -57,6 +57,7 @@ Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre
 | Elem | Hol |
 | --- | --- |
 | `LookBanner`, `LookPanel` | a kinézet széles és álló képe, csak díszítés |
+| `ProfileHeader` | a kinézet képe a kezdőlapon, rajta a profilkártyával; leírása: `docs/core_logic/home_highlights.md` |
 | `TeamPicture`, `TeamPairPicture` | csapat rajza, mindig a neve mellett |
 | `ProfileAvatar`, `AvatarChoices` | avatar és a választó |
 | `CoinIcon` | TippCoin jele |
@@ -95,7 +96,7 @@ Klubok címerét nem használjuk, csak a színeiket. Új klub egy sor a `team_co
 
 1. `looks/<név>_look.dart`: egy `LookStyle` világos és sötét palettával, betűkkel, sarkokkal és a csapat rajzával.
 2. Egy sor az `AppLook` felsorolásban. A neve mentésre kerül, később ne nevezd át.
-3. Rajzok: `app/assets/looks/<név>/` alatt `banner.svg` (1200 × 300), `panel.svg` (720 × 900) és `avatars/` minden `ProfileAvatar.drawnKeys` kulcshoz. A mappák a `pubspec.yaml` fájlba is bekerülnek.
+3. Rajzok: `app/assets/looks/<név>/` alatt `banner.svg` (1200 × 300), `panel.svg` (720 × 900) és `avatars/` minden `ProfileAvatar.drawnKeys` kulcshoz. A profilkártya telefonon a `banner.svg` felső 40%-át hagyja szabadon; ha ott nem látszik a lényeg, kell egy `header.svg` is (1200 × 300, feljebb tolt rajzzal), és egy sor az `AppLook.headerAsset` alatt. A mappák a `pubspec.yaml` fájlba is bekerülnek.
 4. Új betű: a `.ttf` és a licence az `app/fonts/` mappába, a család a `pubspec.yaml` fájlba. Külső szerverről nem tölthető. A böngésző induláskor minden betűt letölt, ezért a fájlban csak a latin betűk és az írásjelek maradjanak (nagyjából 80 kB alatt), ha a licenc engedi az átalakítást (nincs benne „Reserved Font Name”).
 5. A kinézet és az avatarok neve magyarul és angolul: `look_labels.dart` és a két `.arb` fájl.
 6. Ha kell: `outlineWidth` vonalat húz a fő gombok és a `HeroBox` köré, a `displayScale` kiegyenlíti a kicsinek vagy szélesnek látszó címbetűt.

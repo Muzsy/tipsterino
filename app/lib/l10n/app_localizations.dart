@@ -1553,6 +1553,168 @@ abstract class AppLocalizations {
   /// **'This could not be loaded.'**
   String get home_block_error;
 
+  /// No description provided for @highlight_waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{challenge waiting} other{challenges waiting}}'**
+  String highlight_waiting(int count);
+
+  /// No description provided for @highlight_team_score.
+  ///
+  /// In en, this message translates to:
+  /// **'team match'**
+  String get highlight_team_score;
+
+  /// No description provided for @highlight_running.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{challenge running} other{challenges running}}'**
+  String highlight_running(int count);
+
+  /// No description provided for @highlight_open_tips.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{open tip} other{open tips}}'**
+  String highlight_open_tips(int count);
+
+  /// No description provided for @highlight_challenge_won.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge won'**
+  String get highlight_challenge_won;
+
+  /// No description provided for @highlight_team_won.
+  ///
+  /// In en, this message translates to:
+  /// **'Your team won'**
+  String get highlight_team_won;
+
+  /// No description provided for @highlight_machine_won.
+  ///
+  /// In en, this message translates to:
+  /// **'You beat the machine'**
+  String get highlight_machine_won;
+
+  /// No description provided for @highlight_badge_earned.
+  ///
+  /// In en, this message translates to:
+  /// **'New badge'**
+  String get highlight_badge_earned;
+
+  /// No description provided for @highlight_ticket_won.
+  ///
+  /// In en, this message translates to:
+  /// **'TippCoins won'**
+  String get highlight_ticket_won;
+
+  /// No description provided for @highlight_hit_streak.
+  ///
+  /// In en, this message translates to:
+  /// **'hits in a row'**
+  String get highlight_hit_streak;
+
+  /// No description provided for @highlight_question_streak.
+  ///
+  /// In en, this message translates to:
+  /// **'right daily answers in a row'**
+  String get highlight_question_streak;
+
+  /// No description provided for @highlight_badge_near.
+  ///
+  /// In en, this message translates to:
+  /// **'to your next badge'**
+  String get highlight_badge_near;
+
+  /// No description provided for @highlight_best_odds.
+  ///
+  /// In en, this message translates to:
+  /// **'highest odds hit'**
+  String get highlight_best_odds;
+
+  /// No description provided for @highlight_hits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{hit in total} other{hits in total}}'**
+  String highlight_hits(int count);
+
+  /// No description provided for @highlight_challenge_wins.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{challenge won} other{challenges won}}'**
+  String highlight_challenge_wins(int count);
+
+  /// No description provided for @highlight_machine_wins.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{win against the machine} other{wins against the machine}}'**
+  String highlight_machine_wins(int count);
+
+  /// No description provided for @highlight_badges.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{badge earned} other{badges earned}}'**
+  String highlight_badges(int count);
+
+  /// No description provided for @highlight_do_machine.
+  ///
+  /// In en, this message translates to:
+  /// **'Take on the machine!'**
+  String get highlight_do_machine;
+
+  /// No description provided for @highlight_do_friend.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend!'**
+  String get highlight_do_friend;
+
+  /// No description provided for @highlight_do_challenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge a friend!'**
+  String get highlight_do_challenge;
+
+  /// No description provided for @highlight_do_tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip on a match!'**
+  String get highlight_do_tip;
+
+  /// No description provided for @highlight_do_task.
+  ///
+  /// In en, this message translates to:
+  /// **'See your tasks!'**
+  String get highlight_do_task;
+
+  /// No description provided for @highlight_level_near.
+  ///
+  /// In en, this message translates to:
+  /// **'to level {level}'**
+  String highlight_level_near(int level);
+
+  /// No description provided for @highlight_score.
+  ///
+  /// In en, this message translates to:
+  /// **'{mine} – {theirs}'**
+  String highlight_score(String mine, String theirs);
+
+  /// No description provided for @highlight_missing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more'**
+  String highlight_missing(String count);
+
+  /// No description provided for @highlight_xp.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} XP'**
+  String highlight_xp(String count);
+
+  /// No description provided for @highlight_won.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count}'**
+  String highlight_won(String count);
+
   /// No description provided for @settings_install.
   ///
   /// In en, this message translates to:

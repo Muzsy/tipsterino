@@ -582,8 +582,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bet_slip_odds_too_low =>
-      'At these odds even the highest stake makes no profit. Add another match!';
+  String get bet_slip_odds_too_low => 'At these odds even the highest stake makes no profit. Add another match!';
 
   @override
   String get bet_slip_stake_max => 'Max';
@@ -833,6 +832,153 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get home_block_error => 'This could not be loaded.';
+
+  @override
+  String highlight_waiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'challenges waiting',
+      one: 'challenge waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get highlight_team_score => 'team match';
+
+  @override
+  String highlight_running(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'challenges running',
+      one: 'challenge running',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String highlight_open_tips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'open tips',
+      one: 'open tip',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get highlight_challenge_won => 'Challenge won';
+
+  @override
+  String get highlight_team_won => 'Your team won';
+
+  @override
+  String get highlight_machine_won => 'You beat the machine';
+
+  @override
+  String get highlight_badge_earned => 'New badge';
+
+  @override
+  String get highlight_ticket_won => 'TippCoins won';
+
+  @override
+  String get highlight_hit_streak => 'hits in a row';
+
+  @override
+  String get highlight_question_streak => 'right daily answers in a row';
+
+  @override
+  String get highlight_badge_near => 'to your next badge';
+
+  @override
+  String get highlight_best_odds => 'highest odds hit';
+
+  @override
+  String highlight_hits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hits in total',
+      one: 'hit in total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String highlight_challenge_wins(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'challenges won',
+      one: 'challenge won',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String highlight_machine_wins(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'wins against the machine',
+      one: 'win against the machine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String highlight_badges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'badges earned',
+      one: 'badge earned',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get highlight_do_machine => 'Take on the machine!';
+
+  @override
+  String get highlight_do_friend => 'Invite a friend!';
+
+  @override
+  String get highlight_do_challenge => 'Challenge a friend!';
+
+  @override
+  String get highlight_do_tip => 'Tip on a match!';
+
+  @override
+  String get highlight_do_task => 'See your tasks!';
+
+  @override
+  String highlight_level_near(int level) {
+    return 'to level $level';
+  }
+
+  @override
+  String highlight_score(String mine, String theirs) {
+    return '$mine – $theirs';
+  }
+
+  @override
+  String highlight_missing(String count) {
+    return '$count more';
+  }
+
+  @override
+  String highlight_xp(String count) {
+    return '$count XP';
+  }
+
+  @override
+  String highlight_won(String count) {
+    return '+$count';
+  }
 
   @override
   String get settings_install => 'Add to home screen';

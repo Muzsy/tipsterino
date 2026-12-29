@@ -1,8 +1,5 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -26,6 +23,7 @@ import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/theme/app_look.dart';
 import 'package:tipsterino/src/shared/widgets/hero_box.dart';
 
+import '../support/app_fonts.dart';
 import '../support/fake_challenges_repository.dart';
 import '../support/fake_invites_repository.dart';
 import '../support/fake_match_questions_repository.dart';
@@ -639,18 +637,7 @@ void main() {
     tester,
   ) async {
     // The real letters: how wide a name is depends on them.
-    await tester.runAsync(() async {
-      final fonts = jsonDecode(
-        await rootBundle.loadString('FontManifest.json'),
-      );
-      for (final font in fonts as List) {
-        final loader = FontLoader(font['family'] as String);
-        for (final file in font['fonts'] as List) {
-          loader.addFont(rootBundle.load(file['asset'] as String));
-        }
-        await loader.load();
-      }
-    });
+    await loadAppFonts(tester);
     for (final (mine, theirs) in [
       ('Próba Baglyok', 'Megszűnt csapat'),
       ('Káposztásmegyeriek FC', 'Az esélyesek'),
