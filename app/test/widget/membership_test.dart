@@ -29,7 +29,7 @@ void main() {
   });
 
   Future<void> open(WidgetTester tester, String location) async {
-    tester.view.physicalSize = const Size(400, 1600);
+    tester.view.physicalSize = const Size(400, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
@@ -87,7 +87,9 @@ void main() {
 
     // Only what is switched on.
     expect(find.text(loc.membership_cups), findsOneWidget);
-    expect(find.text(loc.membership_challenges(10, 2)), findsOneWidget);
+    expect(find.text(loc.membership_challenges), findsOneWidget);
+    expect(find.text('10'), findsOneWidget);
+    expect(find.text(loc.membership_free(2)), findsOneWidget);
     expect(find.text(loc.membership_shirt), findsNothing);
     // Nothing to choose while it is sold in Hungary only.
     expect(find.text(loc.membership_market('abroad')), findsNothing);
@@ -213,6 +215,24 @@ void main() {
     // Reloading the page must not bring it back either.
     final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
     expect(router.routeInformationProvider.value.uri, Uri.parse('/membership'));
+  });
+
+  testWidgets('a member gets to what the membership gives', (tester) async {
+    membership.state = MembershipState(
+      membership: Membership(
+        interval: BillingInterval.year,
+        renewsAt: DateTime(2027, 12, 15),
+      ),
+    );
+    await open(tester, '/membership');
+    // What is free matters only before joining.
+    expect(find.text(loc.membership_free(2)), findsNothing);
+    await tester.tap(find.text(loc.membership_cups));
+    await tester.pumpAndSettle();
+    expect(
+      GoRouter.of(tester.element(find.byType(Scaffold).last)).state.uri.path,
+      '/cups/new',
+    );
   });
 
   testWidgets('without the right to withdraw it is not offered', (

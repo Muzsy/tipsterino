@@ -18,10 +18,10 @@ import 'package:tipsterino/src/features/tasks/presentation/widgets/task_card.dar
 import 'package:tipsterino/src/features/teams/presentation/team_labels.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/widgets/scene_card.dart';
 import 'package:tipsterino/src/shared/widgets/robot_picture.dart';
 
 import '../../domain/play_game.dart';
-import 'play_scene.dart';
 
 /// Games below each other, or beside each other where there is room.
 class PlayGameGrid extends StatelessWidget {
@@ -40,7 +40,7 @@ class PlayGameGrid extends StatelessWidget {
       final columns = constraints.maxWidth < _wideFrom || games.isEmpty
           ? 1
           : min(games.length, _maxColumns);
-      return PlayGrid(
+      return CardGrid(
         columns: columns,
         children: [
           for (final game in games)

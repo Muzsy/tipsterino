@@ -5071,26 +5071,57 @@ class AppLocalizationsHu extends AppLocalizations {
   String get membership_intro => 'A klubtagsággal több játékod van egy nap, és te szervezheted a kupát.';
 
   @override
-  String membership_machine(int member, int free) {
-    return 'Naponta $member játék a gép ellen (ingyen $free)';
+  String get membership_gives => 'Ezt kapod';
+
+  @override
+  String get membership_yours => 'Ez mind a tiéd';
+
+  @override
+  String get membership_machine => 'Játék a gép ellen';
+
+  @override
+  String get membership_challenges => 'Indított kihívás';
+
+  @override
+  String get membership_daily => 'naponta';
+
+  @override
+  String membership_free(int count) {
+    return 'Ingyen $count';
   }
 
   @override
-  String membership_challenges(int member, int free) {
-    return 'Naponta $member kihívást indíthatsz (ingyen $free)';
-  }
+  String get membership_cups => 'Baráti kupát szervezhetsz';
 
   @override
-  String get membership_cups => 'Baráti kupát szervezhetsz, a barátaid ingyen játszanak benne';
+  String get membership_cups_hint => 'A barátaid ingyen játszanak benne.';
 
   @override
   String get membership_shirt => 'Saját mezt tervezhetsz';
 
   @override
-  String get membership_gifts => 'Havonta új ajándék és klubtag jelvény a profilodon';
+  String get membership_gifts => 'Havonta új ajándék';
 
   @override
-  String get membership_past => 'A tippsegéd a saját korábbi tippjeidről is szól';
+  String get membership_badge => 'És klubtag jelvény a profilodon';
+
+  @override
+  String get membership_past => 'A saját korábbi tippjeidről is szól.';
+
+  @override
+  String get membership_fair_title => 'Fair play';
+
+  @override
+  String membership_paid(String interval) {
+    String _temp0 = intl.Intl.selectLogic(
+      interval,
+      {
+        'year': 'évente',
+        'other': 'havonta',
+      },
+    );
+    return '$_temp0';
+  }
 
   @override
   String get membership_fair => 'TippCoin nem jár vele, és a ranglistán sem ad előnyt. A kapott kihívásokat és a meghívásos kupákat mindenki ingyen játssza.';

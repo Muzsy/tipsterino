@@ -69,7 +69,9 @@ Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre
 | `ProgressSegments` | haladás lépésenként, a regisztrációnál |
 | `PitchProgress` | feladat haladása: labda a kapu felé |
 | `RobotPicture` | a gép, minden kinézetben másképp; ikon helyett mindig ez |
-| `SceneGround`, `SceneCanvas` | rajzos jelenet háttere és vászna a Játék fülön, a kinézet `friendScene`, `machineScene` és `cupScene` színeivel |
+| `SceneGround`, `SceneCanvas` | rajzos jelenet háttere és vászna a Játék fülön és a Klubtagság oldalon, a kinézet `friendScene`, `machineScene` és `cupScene` színeivel |
+| `ScenePoster`, `SceneTile`, `ScenePanel` | kártya a saját színén rajzzal, kártya fölül képpel, és doboz a kinézet mintájával. `CardGrid` teszi őket egymás mellé |
+| `FriendScene`, `CupScene` | két játékos egymás ellen, illetve három kupa |
 | `PopIn` | rajz, amely beugrik a helyére |
 | `NewsBadge` | új dolgok száma egy ikonon |
 | `NotificationsBell` | harang a fő oldalak fejlécében, az olvasatlanok számával |

@@ -2,16 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/core/settings/app_settings.dart';
+import 'package:tipsterino/src/features/gifts/gifts.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/legal_links.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
+import 'package:tipsterino/src/shared/widgets/scene.dart';
+import 'package:tipsterino/src/shared/widgets/scene_card.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../../domain/membership.dart';
 import '../membership_labels.dart';
 import '../state/membership_providers.dart';
-import 'membership_hero.dart';
+import 'member_benefits.dart';
+import 'price_pass.dart';
 
 /// What the membership gives, what it costs, and the way to pay.
 class JoinView extends ConsumerStatefulWidget {
@@ -69,12 +72,11 @@ class _JoinViewState extends ConsumerState<JoinView> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        MembershipHero(
-          title: loc.membership_headline,
-          lines: [loc.membership_intro],
-        ),
+        const _Welcome(),
         const SizedBox(height: 8),
-        const _Benefits(),
+        SectionTitle(loc.membership_gives),
+        const MemberBenefits(isMember: false),
+        const SizedBox(height: 8),
         SectionTitle(loc.membership_price),
         if (widget.canBuyAbroad)
           Padding(
@@ -109,7 +111,7 @@ class _JoinViewState extends ConsumerState<JoinView> {
               children: [
                 for (final one in prices)
                   Expanded(
-                    child: _PriceCard(
+                    child: PricePass(
                       one,
                       isSelected: one == price,
                       onTap: () => setState(() => _interval = one.interval),
@@ -153,109 +155,58 @@ class _JoinViewState extends ConsumerState<JoinView> {
   }
 }
 
-/// Only what is switched on, next to what is free.
-class _Benefits extends ConsumerWidget {
-  const _Benefits();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final loc = AppLocalizations.of(context)!;
-    final settings = ref.watch(appSettingsProvider).valueOrNull;
-    bool isOn(String key) => settings?[key] == 1;
-    String? limit(String key, String Function(int, int) text) =>
-        switch ((settings?['member_$key'], settings?[key])) {
-          (final member?, final free?) when member > free => text(member, free),
-          _ => null,
-        };
-    return Column(
-      children: [
-        for (final (icon, text) in [
-          if (isOn('machine_enabled') && isOn('machine_games_enabled'))
-            (
-              Icons.smart_toy_outlined,
-              limit('machine_games_per_day', loc.membership_machine),
-            ),
-          (
-            Icons.sports_kabaddi,
-            limit('challenges_per_day', loc.membership_challenges),
-          ),
-          if (isOn('cups_enabled'))
-            (Icons.emoji_events_outlined, loc.membership_cups),
-          if (isOn('own_shirt_enabled'))
-            (Icons.checkroom, loc.membership_shirt),
-          if (isOn('monthly_gifts_enabled'))
-            (Icons.card_giftcard, loc.membership_gifts),
-          if (isOn('tip_helper_enabled'))
-            (Icons.assignment_outlined, loc.membership_past),
-        ])
-          if (text != null)
-            ListTile(
-              dense: true,
-              contentPadding: EdgeInsets.zero,
-              leading: Icon(icon),
-              title: Text(text, style: Theme.of(context).textTheme.bodyLarge),
-            ),
-        Text(loc.membership_fair),
-      ],
-    );
-  }
-}
-
-class _PriceCard extends StatelessWidget {
-  const _PriceCard(this.price, {required this.isSelected, required this.onTap});
-
-  final MembershipPrice price;
-  final bool isSelected;
-  final VoidCallback onTap;
+/// Two players with the badge of the club between them.
+class _Welcome extends StatelessWidget {
+  const _Welcome();
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final textTheme = Theme.of(context).textTheme;
-    final palette = AppSkin.of(context).palette;
-    final isYear = price.interval == BillingInterval.year;
-    // Rounded up, so that it never looks cheaper than it is.
-    final perMonth = price.currency == 'HUF'
-        ? (price.amount / 12).ceil()
-        : (price.amount * 100 / 12).ceil() / 100;
-    return Semantics(
-      selected: isSelected,
-      button: true,
-      child: Card(
-        margin: EdgeInsets.zero,
-        clipBehavior: Clip.antiAlias,
-        color: isSelected ? palette.tint : null,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              spacing: 4,
-              children: [
-                Icon(
-                  isSelected
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_off,
-                ),
-                Text(loc.membership_interval(price.interval.name)),
-                FittedBox(
-                  child: Text(
-                    loc.money(price.amount, price.currency),
-                    style: textTheme.titleLarge,
-                  ),
-                ),
-                if (isYear)
-                  Text(
-                    loc.membership_per_month(
-                      loc.money(perMonth, price.currency),
-                    ),
-                    style: textTheme.bodySmall,
-                    textAlign: TextAlign.center,
-                  ),
-              ],
+    final colors = AppSkin.of(context).style.friendScene;
+    return ScenePanel(
+      colors: colors,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(
+            height: 164,
+            child: FriendScene(
+              width: 232,
+              middle: Padding(
+                padding: EdgeInsets.only(bottom: 20),
+                child: ClubBadge(1, height: 92),
+              ),
             ),
           ),
-        ),
+          DecoratedBox(
+            // The pattern fades out behind the text.
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [colors.ground.withValues(alpha: 0), colors.ground],
+                stops: const [0, 0.12],
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              child: Builder(
+                // The colours of the text are those of the panel.
+                builder: (context) => Column(
+                  spacing: 4,
+                  children: [
+                    Text(
+                      loc.membership_headline,
+                      style: Theme.of(context).textTheme.headlineSmall,
+                      textAlign: TextAlign.center,
+                    ),
+                    Text(loc.membership_intro, textAlign: TextAlign.center),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

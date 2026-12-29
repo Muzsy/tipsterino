@@ -12,6 +12,7 @@ import '../../domain/membership.dart';
 import '../state/membership_providers.dart';
 import '../widgets/join_view.dart';
 import '../widgets/member_view.dart';
+import '../widgets/robot_message.dart';
 
 /// Joining the club, or the own membership.
 class MembershipScreen extends ConsumerStatefulWidget {
@@ -77,13 +78,13 @@ class _MembershipScreenState extends ConsumerState<MembershipScreen> {
               onAction: () => ref.invalidate(membershipProvider),
             )
           : switch (state.valueOrNull) {
-              null => MessageView(text: loc.membership_unavailable),
+              null => RobotMessage(text: loc.membership_unavailable),
               MembershipState(:final membership?) => MemberView(
                 membership,
                 isNew: widget.hasPaid,
                 onChanged: _onEnded,
               ),
-              _ when widget.hasPaid => MessageView(
+              _ when widget.hasPaid => RobotMessage(
                 text: loc.membership_processing,
                 actionLabel: loc.common_retry,
                 onAction: _check,

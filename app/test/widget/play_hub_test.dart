@@ -102,6 +102,7 @@ void main() {
   late FakeTeamsRepository teams;
   late FakeChallengesRepository challenges;
   late FakeTasksRepository tasks;
+  late FakeTeamChatRepository chat;
   MachineRound? round;
 
   setUp(() {
@@ -118,6 +119,7 @@ void main() {
       ),
     );
     round = null;
+    chat = FakeTeamChatRepository();
   });
 
   Future<void> pump(
@@ -162,9 +164,7 @@ void main() {
           ),
           clockProvider.overrideWith((_) => Stream.value(now ?? _before)),
           teamsRepositoryProvider.overrideWithValue(teams),
-          teamChatRepositoryProvider.overrideWithValue(
-            FakeTeamChatRepository(),
-          ),
+          teamChatRepositoryProvider.overrideWithValue(chat),
           challengesRepositoryProvider.overrideWithValue(challenges),
           tasksRepositoryProvider.overrideWithValue(tasks),
           dailyQuestionRepositoryProvider.overrideWithValue(_FakeQuestions()),
@@ -318,6 +318,28 @@ void main() {
 
     await tap(tester, find.text(loc.play_chat));
     expect(location(tester), '/team/chat');
+  });
+
+  testWidgets('the number of unread team messages is beside the text', (
+    tester,
+  ) async {
+    chat.unread = 12;
+    await pump(tester);
+    await tap(tester, find.text(loc.playTab));
+
+    final button = find.widgetWithText(TextButton, loc.play_chat);
+    final number = tester.getRect(
+      find.descendant(of: button, matching: find.byType(Badge)),
+    );
+    expect(number.overlaps(tester.getRect(find.text(loc.play_chat))), isFalse);
+    expect(
+      number.overlaps(
+        tester.getRect(
+          find.descendant(of: button, matching: find.byType(Icon)),
+        ),
+      ),
+      isFalse,
+    );
   });
 
   testWidgets('the hub says when no challenge is left for today', (

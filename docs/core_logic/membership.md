@@ -21,6 +21,14 @@ TippCoin, XP, nyeremény vagy ranglistaelőny nem lehet benne: a Stripe ezzel a 
 
 A kapott kihívás és a meghívásos kupa mindenkinek ingyenes marad.
 
+## Az oldal kinézete
+Ákos döntése, 2026-12-29: vidám, rajzos oldal, mint a Játék fül.
+
+- **Csatlakozás:** `MemberBenefits`, rajzos kártyák; a napi keretnél az ingyenes szám is ott van. Csak az látszik, ami be van kapcsolva. Az ár két egyforma bérlet (`PricePass`).
+- **Tag:** `MemberCard`, klubkártya a névvel, az avatárral és a jelvénnyel, vásárlás után konfettivel. Alatta a kezelés és az elállás, csak utána az előnyök, amelyek itt gombok. A lemondás és az elállás ne kerüljön lejjebb.
+- **Sikertelen megújítás:** sárga lap. **Feldolgozás alatt, nem vehető meg:** `RobotMessage`.
+- A megújulás, a lemondás és az elállás szövege jogi tartalmú, átírás előtt Ákosnak meg kell mutatni.
+
 ## Hogyan működik
 1. Az app a `billing` Edge Functiont hívja, az a Stripe fizetőoldalának címét adja vissza. Egyszerre egy fizetőoldal él, a korábbi lezárul.
 2. Fizetés után a Stripe webhookja szól. A függvény ilyenkor **mindig a Stripe-tól kérdezi le az előfizetés mostani állapotát**, és azt írja be (`apply_membership()`), így a hírek sorrendje nem számít. Visszatéréskor az app is kér egy frissítést, tehát egy elveszett webhook sem gond.

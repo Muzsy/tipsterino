@@ -5194,26 +5194,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get membership_intro => 'As a member you play more games a day, and you can organise the cup.';
 
   @override
-  String membership_machine(int member, int free) {
-    return '$member games a day against the machine ($free for free)';
+  String get membership_gives => 'What you get';
+
+  @override
+  String get membership_yours => 'All of this is yours';
+
+  @override
+  String get membership_machine => 'Games against the machine';
+
+  @override
+  String get membership_challenges => 'Challenges you start';
+
+  @override
+  String get membership_daily => 'a day';
+
+  @override
+  String membership_free(int count) {
+    return '$count for free';
   }
 
   @override
-  String membership_challenges(int member, int free) {
-    return 'Start $member challenges a day ($free for free)';
-  }
+  String get membership_cups => 'Organise your own cups';
 
   @override
-  String get membership_cups => 'Organise cups, your friends play in them for free';
+  String get membership_cups_hint => 'Your friends play in them for free.';
 
   @override
   String get membership_shirt => 'Design your own shirt';
 
   @override
-  String get membership_gifts => 'A new gift every month and a member badge on your profile';
+  String get membership_gifts => 'A new gift every month';
 
   @override
-  String get membership_past => 'The tip helper also tells about your own earlier tips';
+  String get membership_badge => 'And a member badge on your profile';
+
+  @override
+  String get membership_past => 'It also tells about your own earlier tips.';
+
+  @override
+  String get membership_fair_title => 'Fair play';
+
+  @override
+  String membership_paid(String interval) {
+    String _temp0 = intl.Intl.selectLogic(
+      interval,
+      {
+        'year': 'a year',
+        'other': 'a month',
+      },
+    );
+    return '$_temp0';
+  }
 
   @override
   String get membership_fair => 'It gives no TippCoin and no advantage in the rankings. Accepting challenges and joining cups stays free for everybody.';
