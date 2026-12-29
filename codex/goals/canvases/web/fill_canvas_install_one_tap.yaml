@@ -1,0 +1,36 @@
+steps:
+  - name: "Canvas megírása"
+    description: >
+      Rögzítsd a DoD pontokat.
+    outputs:
+      - "canvases/web/install_one_tap.md"
+
+  - name: "Megvalósítás"
+    description: >
+      A canvas szerint.
+    outputs:
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/lib/src/core/browser/install_browser.dart"
+      - "app/lib/src/core/browser/install_browser_none.dart"
+      - "app/lib/src/core/browser/install_browser_web.dart"
+      - "app/lib/src/features/settings/domain/install_guide.dart"
+      - "app/lib/src/features/settings/presentation/screens/settings_screen.dart"
+      - "app/lib/src/features/settings/presentation/widgets/install_tile.dart"
+      - "app/test/unit/install_guide_test.dart"
+      - "app/test/widget/profile_screens_test.dart"
+      - "app/test/widget/push_test.dart"
+      - "app/web/index.html"
+      - "app/web/install-prompt.js"
+      - "docs/setup/web_release.md"
+
+  - name: "Repo gate"
+    description: >
+      ./scripts/verify.sh --report codex/reports/web/install_one_tap.md
+    outputs:
+      - "codex/codex_checklist/web/install_one_tap.md"
+      - "codex/reports/web/install_one_tap.md"
+      - "codex/reports/web/install_one_tap.verify.log"
