@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/play/play.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
@@ -83,7 +84,7 @@ class AppShell extends ConsumerWidget {
                     NavigationRailDestination(
                       icon: Badge(
                         isLabelVisible: tab.hasNews,
-                        child: Icon(tab.icon),
+                        child: _spot(tab, Icon(tab.icon)),
                       ),
                       label: Text(tab.label),
                     ),
@@ -106,15 +107,27 @@ class AppShell extends ConsumerWidget {
           onDestinationSelected: open,
           destinations: [
             for (final tab in tabs)
-              NavigationDestination(
-                icon: Badge(isLabelVisible: tab.hasNews, child: Icon(tab.icon)),
-                label: tab.label,
+              _spot(
+                tab,
+                NavigationDestination(
+                  icon: Badge(
+                    isLabelVisible: tab.hasNews,
+                    child: Icon(tab.icon),
+                  ),
+                  label: tab.label,
+                ),
               ),
           ],
         ),
       ),
     );
   }
+
+  static Widget _spot(_ShellTab tab, Widget child) => switch (tab.path) {
+    '/play' => GuideTarget(spot: GuideSpot.playTab, child: child),
+    '/matches' => GuideTarget(spot: GuideSpot.matchesTab, child: child),
+    _ => child,
+  };
 
   static const _gamePaths = ['/challenges', '/team'];
 

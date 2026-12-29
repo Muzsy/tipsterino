@@ -11,6 +11,7 @@ import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.d
 import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/features/notifications/presentation/widgets/news_badge.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
@@ -119,18 +120,21 @@ class _WithoutTeam extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       children: [
         const _Invitations(),
-        HeroBox(
-          child: Builder(
-            builder: (context) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 8,
-              children: [
-                Text(
-                  loc.teams_intro_title,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                Text(loc.teams_intro),
-              ],
+        GuideTarget(
+          spot: GuideSpot.team,
+          child: HeroBox(
+            child: Builder(
+              builder: (context) => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 8,
+                children: [
+                  Text(
+                    loc.teams_intro_title,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  Text(loc.teams_intro),
+                ],
+              ),
             ),
           ),
         ),

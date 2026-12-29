@@ -4404,4 +4404,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wallet_type_rescue => 'VAR, TippCoin returned';
+
+  @override
+  String get guide_title => 'Guide';
+
+  @override
+  String get guide_hint => 'Shows you around the app in a few short steps';
+
+  @override
+  String guide_welcome_name(String name) {
+    return 'Hi, $name!';
+  }
+
+  @override
+  String get guide_welcome => 'Hi!';
+
+  @override
+  String get guide_welcome_text =>
+      'In Tipsterino you tip on matches against your friends and the machine, without real money. Shall we look around? It takes half a minute.';
+
+  @override
+  String get guide_begin => 'Let\'s start!';
+
+  @override
+  String get guide_skip => 'Skip';
+
+  @override
+  String get guide_next => 'Next';
+
+  @override
+  String get guide_play => 'Here you play with others';
+
+  @override
+  String get guide_play_text =>
+      'Challenge a friend, or play against the machine! Neither needs any TippCoin.';
+
+  @override
+  String get guide_friends => 'Bring your friends too!';
+
+  @override
+  String get guide_friends_text =>
+      'Here you can search for them by name, or send them an invite link.';
+
+  @override
+  String get guide_team => 'Easier in a team';
+
+  @override
+  String get guide_team_together =>
+      'If you have a bad week, the others can still turn the weekly team match around.';
+
+  @override
+  String get guide_team_week_off =>
+      'If you miss a week, the others still play for the team.';
+
+  @override
+  String get guide_team_chat => 'You can talk about the tips in the team chat.';
+
+  @override
+  String get guide_team_xp => 'If you win, everybody who tipped gets XP.';
+
+  @override
+  String get guide_ticket => 'You can build tickets too';
+
+  @override
+  String get guide_ticket_text =>
+      'Tap an odds, and it is on your slip. Tickets need TippCoin, and you can pick up a little more every day.';
+
+  @override
+  String get guide_start => 'Let the game begin!';
+
+  @override
+  String get guide_start_machine =>
+      'You can play against the machine right now.';
+
+  @override
+  String get guide_start_steps =>
+      '“First steps” shows what else is worth trying.';
+
+  @override
+  String get guide_start_again =>
+      'You can restart this guide from the settings at any time.';
+
+  @override
+  String get guide_play_machine => 'Play the machine';
+
+  @override
+  String get guide_look_around => 'Look around';
+
+  @override
+  String guide_progress(int step, int count) {
+    return 'Step $step of $count';
+  }
 }

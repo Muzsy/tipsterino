@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
+import 'package:tipsterino/src/features/guide/guide.dart';
 
 import '../../domain/task_board.dart';
 import '../state/tasks_providers.dart';
@@ -14,6 +15,8 @@ class FirstStepsBlock extends ConsumerWidget {
 
   /// Where a step can be done. The daily question is on the front page itself.
   static const _routes = {
+    'machine': '/machine',
+    'team': '/team',
     'ticket': '/matches',
     'daily_question': '/home',
     'friend': '/friends',
@@ -51,50 +54,53 @@ class FirstStepsBlock extends ConsumerWidget {
     if (steps.isEmpty) return const SizedBox.shrink();
     final theme = Theme.of(context);
     final done = steps.where((step) => step.isCompleted).length;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    loc.first_steps_title,
-                    style: theme.textTheme.titleMedium,
+    return GuideTarget(
+      spot: GuideSpot.firstSteps,
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      loc.first_steps_title,
+                      style: theme.textTheme.titleMedium,
+                    ),
                   ),
-                ),
-                Text(loc.tasks_progress(done, steps.length)),
-                IconButton(
-                  onPressed: () => _hide(context, ref),
-                  tooltip: loc.first_steps_hide,
-                  icon: const Icon(Icons.close),
-                ),
-              ],
-            ),
-            for (final step in steps)
-              ListTile(
-                contentPadding: const EdgeInsets.only(right: 8),
-                dense: true,
-                enabled: !step.isCompleted,
-                leading: Icon(
-                  step.isCompleted
-                      ? Icons.check_circle
-                      : Icons.radio_button_unchecked,
-                  color: step.isCompleted ? theme.colorScheme.primary : null,
-                ),
-                title: Text(
-                  step.title(loc.localeName),
-                  style: theme.textTheme.bodyMedium,
-                ),
-                trailing: Text(loc.tasks_xp('+${loc.number(step.xp)}')),
-                onTap: switch (_routes[step.code]) {
-                  final route? => () => _open(context, ref, route),
-                  null => null,
-                },
+                  Text(loc.tasks_progress(done, steps.length)),
+                  IconButton(
+                    onPressed: () => _hide(context, ref),
+                    tooltip: loc.first_steps_hide,
+                    icon: const Icon(Icons.close),
+                  ),
+                ],
               ),
-          ],
+              for (final step in steps)
+                ListTile(
+                  contentPadding: const EdgeInsets.only(right: 8),
+                  dense: true,
+                  enabled: !step.isCompleted,
+                  leading: Icon(
+                    step.isCompleted
+                        ? Icons.check_circle
+                        : Icons.radio_button_unchecked,
+                    color: step.isCompleted ? theme.colorScheme.primary : null,
+                  ),
+                  title: Text(
+                    step.title(loc.localeName),
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                  trailing: Text(loc.tasks_xp('+${loc.number(step.xp)}')),
+                  onTap: switch (_routes[step.code]) {
+                    final route? => () => _open(context, ref, route),
+                    null => null,
+                  },
+                ),
+            ],
+          ),
         ),
       ),
     );

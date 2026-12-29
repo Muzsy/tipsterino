@@ -15,6 +15,7 @@ import 'package:tipsterino/src/features/daily_question/presentation/state/daily_
 import 'package:tipsterino/src/features/daily_question/presentation/widgets/daily_question_block.dart';
 import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/period_results_providers.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/period_results_block.dart';
@@ -68,6 +69,12 @@ class HomeScreen extends ConsumerWidget {
         status == AuthStatus.offline || status == AuthStatus.unauthenticated;
     final hasCard = !isGuest && ref.watch(homeCardEnabledProvider);
     final hasHub = ref.watch(playHubEnabledProvider);
+    // Only here, so it does not interrupt an invitation or a game.
+    ref.listen(guideDueProvider, (_, isDue) {
+      if (isDue.valueOrNull ?? false) {
+        ref.read(guideProvider.notifier).startIfNew();
+      }
+    });
     final top = [
       if (!hasCard) const BalanceCard(),
       if (!isGuest &&
