@@ -19,6 +19,10 @@ self.addEventListener('push', (event) => {
   event.waitUntil((async () => {
     // The open page shows its own notice.
     if (maySkip && (await pages()).some((page) => page.focused && page.visibilityState === 'visible')) return;
+    // The tag alone does not replace the earlier one on every iPhone.
+    // https://bugs.webkit.org/show_bug.cgi?id=258922
+    const earlier = await self.registration.getNotifications({ tag }).catch(() => []);
+    for (const notification of earlier) notification.close();
     await self.registration.showNotification(title, {
       body,
       tag,

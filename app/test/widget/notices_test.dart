@@ -240,11 +240,53 @@ void main() {
     messages.add({'a': 1, 'b': 2});
     await tester.pumpAndSettle();
     expect(find.text(loc.notice_message('n_b')), findsNothing);
-    messages.add({'a': 2, 'b': 2});
+    messages.add({'c': 1, 'b': 2});
+    await tester.pumpAndSettle();
+    expect(find.text(loc.notice_message('n_c')), findsOneWidget);
+    await finish(tester);
+    expect(find.text(loc.notice_message('n_c')), findsNothing);
+  });
+
+  testWidgets('a busy conversation is announced once until it is read', (
+    tester,
+  ) async {
+    await pump(tester, unread: {'a': 1});
+    messages.add({'a': 2});
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.close), findsNothing);
+
+    messages.add({});
+    await tester.pumpAndSettle();
+    messages.add({'a': 1});
     await tester.pumpAndSettle();
     expect(find.text(loc.notice_message('n_a')), findsOneWidget);
     await finish(tester);
-    expect(find.text(loc.notice_message('n_a')), findsNothing);
+    messages.add({'a': 2});
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.close), findsNothing);
+    expect(find.byTooltip(loc.home_unread_events(1)), findsOneWidget);
+  });
+
+  testWidgets('a busy team chat is announced once until it is read', (
+    tester,
+  ) async {
+    await pump(tester);
+    for (final (count, isAnnounced) in [
+      (3, false), // There at the start.
+      (4, false),
+      (0, false),
+      (1, true),
+      (2, false),
+    ]) {
+      teamMessages.add(count);
+      await tester.pumpAndSettle();
+      expect(
+        find.text(loc.notice_team_message),
+        isAnnounced ? findsOneWidget : findsNothing,
+      );
+      await finish(tester);
+    }
+    expect(find.byTooltip(loc.home_unread_events(1)), findsOneWidget);
   });
 
   testWidgets('a message without a visible sender is announced too', (

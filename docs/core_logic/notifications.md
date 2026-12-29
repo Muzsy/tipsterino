@@ -15,7 +15,7 @@
 
 Az Események egy sora egy koppintással a beszélgetést, a barátkéréseket, a kihívást vagy a szelvényt nyitja meg. A Barátok listában a sor a beszélgetést, az avatar a profilt nyitja meg.
 
-Ami az app indításakor már ott volt, azt csak a számláló mutatja. A nyitva lévő beszélgetésről és kihívásról nincs felugró jelzés.
+Ami az app indításakor már ott volt, azt csak a számláló mutatja. A nyitva lévő beszélgetésről és kihívásról nincs felugró jelzés. Egy beszélgetés és a csapatchat csak az első olvasatlan üzenetnél ugrik fel, a következő jelzés olvasás után jön.
 
 ## Mikor tűnik el
 * Üzenet: a beszélgetés megnyitásakor.

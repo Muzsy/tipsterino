@@ -192,9 +192,12 @@ BEGIN
   PERFORM pg_temp.expect('seen on the open page', pg_temp.claim(), NULL);
   PERFORM pg_temp.write('a', 'b', 'five');
   PERFORM pg_temp.expect('after reading', pg_temp.claim(), 'message a 1');
-  UPDATE public.messages SET created_at = now() - interval '2 hours' WHERE receiver_id = pg_temp.uid('b');
+  UPDATE public.messages SET created_at = now() - interval '23 hours' WHERE receiver_id = pg_temp.uid('b');
   PERFORM pg_temp.write('a', 'b', 'six');
-  PERFORM pg_temp.expect('later again', pg_temp.claim(), 'message a 1');
+  PERFORM pg_temp.expect('not hours later', pg_temp.claim(), NULL);
+  UPDATE public.messages SET created_at = now() - interval '25 hours' WHERE receiver_id = pg_temp.uid('b');
+  PERFORM pg_temp.write('a', 'b', 'seven');
+  PERFORM pg_temp.expect('a day later again', pg_temp.claim(), 'message a 1');
 
   -- Friend requests.
   INSERT INTO public.friends (user_id, friend_id, status) VALUES
@@ -219,6 +222,14 @@ BEGIN
   PERFORM pg_temp.run('a', 'public.send_team_message(''hello'')');
   PERFORM pg_temp.run('a', 'public.send_team_message(''again'')');
   PERFORM pg_temp.expect('one for each member',
+    pg_temp.claim(), 'team_message a Push team 1, team_message a Push team 1');
+  UPDATE public.team_messages SET created_at = now() - interval '23 hours' WHERE team_id = v_team;
+  UPDATE public.team_members SET joined_at = now() - interval '2 days' WHERE team_id = v_team;
+  PERFORM pg_temp.run('a', 'public.send_team_message(''hours later'')');
+  PERFORM pg_temp.expect('the team is not repeated hours later', pg_temp.claim(), NULL);
+  UPDATE public.team_messages SET created_at = now() - interval '25 hours' WHERE team_id = v_team;
+  PERFORM pg_temp.run('a', 'public.send_team_message(''a day later'')');
+  PERFORM pg_temp.expect('the team a day later again',
     pg_temp.claim(), 'team_message a Push team 1, team_message a Push team 1');
   INSERT INTO public.blocks (blocker_id, blocked_id) VALUES (pg_temp.uid('b'), pg_temp.uid('c'));
   UPDATE public.team_members SET chat_read_seq = (SELECT max(seq) FROM public.team_messages) WHERE team_id = v_team;
