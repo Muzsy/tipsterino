@@ -10,6 +10,24 @@ enum ShirtPattern {
   band,
   lightning,
   rays,
+
+  // Only on the ready shirts, over the sleeves too.
+  tiger(isReadyMade: true),
+  retro(isReadyMade: true),
+  flames(isReadyMade: true),
+  galaxy(isReadyMade: true),
+  ice(isReadyMade: true),
+  nineties(isReadyMade: true);
+
+  const ShirtPattern({this.isReadyMade = false});
+
+  final bool isReadyMade;
+
+  /// What the designer offers.
+  static final designable = [
+    for (final pattern in values)
+      if (!pattern.isReadyMade) pattern,
+  ];
 }
 
 /// The names are the codes of the server.
@@ -31,7 +49,7 @@ enum ShirtColor {
 /// The parts of a shirt that have a colour of their own.
 enum ShirtPart { main, pattern, sleeves }
 
-/// The football shirt that a user designed.
+/// The football shirt of a user, designed or ready.
 class Shirt {
   const Shirt({
     required this.pattern,
@@ -66,6 +84,13 @@ class Shirt {
 
   /// Null when a newer server knows more than this app.
   static Shirt? tryParse(Map<String, dynamic> map) {
+    if (map['product'] case final code?) {
+      return ReadyShirt.values
+          .where((ready) => ready.code == code)
+          .firstOrNull
+          ?.shirt
+          .copyWith(number: map['number'] as int?);
+    }
     final pattern = ShirtPattern.values.asNameMap()[map['pattern']];
     final colors = ShirtColor.values.asNameMap();
     final main = colors[map['main']];
@@ -116,6 +141,78 @@ class Shirt {
 
   @override
   int get hashCode => Object.hash(pattern, main, second, sleeves, number);
+}
+
+/// The shirts of the shop. Their colours cannot be changed.
+enum ReadyShirt {
+  tiger(
+    'shirt_tiger',
+    Shirt(
+      pattern: ShirtPattern.tiger,
+      main: ShirtColor.orange,
+      second: ShirtColor.black,
+      sleeves: ShirtColor.black,
+      number: 9,
+    ),
+  ),
+  retro(
+    'shirt_retro',
+    Shirt(
+      pattern: ShirtPattern.retro,
+      main: ShirtColor.white,
+      second: ShirtColor.orange,
+      sleeves: ShirtColor.burgundy,
+      number: 10,
+    ),
+  ),
+  flames(
+    'shirt_flames',
+    Shirt(
+      pattern: ShirtPattern.flames,
+      main: ShirtColor.black,
+      second: ShirtColor.burgundy,
+      sleeves: ShirtColor.red,
+      number: 7,
+    ),
+  ),
+  galaxy(
+    'shirt_galaxy',
+    Shirt(
+      pattern: ShirtPattern.galaxy,
+      main: ShirtColor.purple,
+      second: ShirtColor.black,
+      sleeves: ShirtColor.pink,
+      number: 42,
+    ),
+  ),
+  ice(
+    'shirt_ice',
+    Shirt(
+      pattern: ShirtPattern.ice,
+      main: ShirtColor.sky,
+      second: ShirtColor.white,
+      sleeves: ShirtColor.blue,
+      number: 11,
+    ),
+  ),
+  nineties(
+    'shirt_nineties',
+    Shirt(
+      pattern: ShirtPattern.nineties,
+      main: ShirtColor.purple,
+      second: ShirtColor.teal,
+      sleeves: ShirtColor.yellow,
+      number: 1,
+    ),
+  );
+
+  const ReadyShirt(this.code, this.shirt);
+
+  /// Of the product on the server.
+  final String code;
+
+  /// With the number of somebody who has not chosen one.
+  final Shirt shirt;
 }
 
 /// The user's own shirt, null when there is none, and whether it may be designed.
