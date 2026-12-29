@@ -82,7 +82,8 @@ Webhook: `https://<API-cím>/functions/v1/billing`, eseményei: `checkout.sessio
 ## Bekapcsolás előtt hiányzik
 - a számla és a sztornó próbája egy számlázz.hu-s tesztfiókkal: a kód még nem beszélt a Számlázz.hu-val
 - könyvelői döntés: a teljesítés napja (most a fizetésé), és a külföldi számlázási cím
-- ÁSZF és adatkezelési tájékoztató
+- a jogi oldalak átállítása (`MEMBERSHIP`, `docs/setup/website.md`); a szöveget Ákos jóváhagyta (2026-12-29), hiányzik a vállalkozás nyilvántartási adata
+- 14 napos elállás levélben is kérhető: kézzel, a Stripe-ban kell visszatéríteni, a sztornót is kézzel
 - próba külföldi vevőként (Managed Payments); a magyar utat 2026-12-29-én végigpróbáltuk a tesztkörnyezetben
 
 ## Ellenőrzés

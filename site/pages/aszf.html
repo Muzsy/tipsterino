@@ -5,7 +5,7 @@
 <div class="box">
   <p><strong>Röviden</strong></p>
   <ul>
-    <li>A Tipsterino ingyenes játék 18 éven felülieknek.</li>
+    <li>{{^MEMBERSHIP}}A Tipsterino ingyenes játék 18 éven felülieknek.{{/MEMBERSHIP}}{{#MEMBERSHIP}}A Tipsterino ingyenesen játszható, 18 éven felülieknek. A klubtagság fizetős, és nem kötelező.{{/MEMBERSHIP}}</li>
     <li>A TippCoin játékpénz: nem vásárolható, nem váltható pénzre, és nem ad jogot nyereményre.</li>
     <li>A pacsi játékkal szerezhető pont, amelyet az alkalmazás boltjában költhetsz el. Pénzért nem vehető, és nem váltható pénzre.</li>
     <li>A leadott szelvény nem módosítható és nem vonható vissza.</li>
@@ -38,7 +38,7 @@
 </ul>
 
 <h2>4. Mi a Tipsterino, és mi nem?</h2>
-<p>Az alkalmazásban futballmeccsek végeredményére tippelhetsz játékpénzzel, követheted a szelvényeidet, feladatokat teljesíthetsz, napi kérdésre válaszolhatsz, jelvényeket gyűjthetsz, a gép ellen játszhatsz, szerepelhetsz a ranglistán, kihívhatod a barátaidat, csapatban játszhatsz velük, a játékért kapott pacsit a boltban elköltheted, és kapcsolatot tarthatsz velük. A használata ingyenes, vásárlás nincs benne. Az internetkapcsolat díját a szolgáltatódnak fizeted.</p>
+<p>Az alkalmazásban futballmeccsek végeredményére tippelhetsz játékpénzzel, követheted a szelvényeidet, feladatokat teljesíthetsz, napi kérdésre válaszolhatsz, jelvényeket gyűjthetsz, a gép ellen játszhatsz, szerepelhetsz a ranglistán, kihívhatod a barátaidat, csapatban játszhatsz velük, a játékért kapott pacsit a boltban elköltheted, és kapcsolatot tarthatsz velük. {{^MEMBERSHIP}}A használata ingyenes, vásárlás nincs benne.{{/MEMBERSHIP}}{{#MEMBERSHIP}}A használata ingyenes. Az egyetlen, amit pénzért vehetsz, a klubtagság (16. pont); TippCoin, pacsi vagy nyereményre jogosító dolog nem vehető.{{/MEMBERSHIP}} Az internetkapcsolat díját a szolgáltatódnak fizeted.</p>
 <p>A Tipsterino <strong>nem szerencsejáték és nem fogadóiroda</strong>. Nem lehet benne pénzt feltenni, és nem lehet pénzt vagy más vagyoni értékű nyereményt szerezni. Az oddsok és a statisztikák nem tanácsok valódi fogadáshoz, és az itt elért eredmény nem jelzi, hogy valódi fogadáson is nyernél. Ha a szerencsejáték gondot okoz neked, kérjük, ne használd az alkalmazást, és keress szakmai segítséget.</p>
 <p>A csapatok és bajnokságok neve és címere a jogosultjaiké, csak a meccsek azonosítására szolgál. A Tipsterino nem áll velük kapcsolatban.</p>
 
@@ -89,8 +89,8 @@
   <li><strong>Napi kérdés:</strong> naponta legfeljebb egy kérdést teszünk fel egy aznapi meccsről. A válasz a meccs kezdéséig módosítható. A helyes válaszért XP jár, induláskor 10. Ha a meccs elmarad, vagy nincs adat az eldöntéséhez, a kérdés érvénytelen, és a sorozatodat nem érinti.</li>
   <li><strong>Jelvények:</strong> az alkalmazásban leírt feltételek teljesítéséért járnak, mindegyik egyszer szerezhető meg, egyszeri XP-vel. A feltételeket és az XP-t a még meg nem szerzett jelvényeknél módosíthatjuk.</li>
   <li><strong>Győzd le a gépet:</strong> hetente ugyanarra a néhány meccsre tippelsz, mint a gép, tét nélkül. A bejött tipp annyi pontot ér, amennyi a forduló indulásakor rögzített oddsa. Tippelni és módosítani az első meccs fogadási zárásáig lehet. A győzelemért XP jár, induláskor 30. Az elszámolásra a 6. pont szabályai érvényesek. A gép tippje külső előrejelzésen vagy az oddsokon alapul, és nem tanács valódi fogadáshoz.</li>
-  <li><strong>Gép elleni játék bármikor:</strong> a heti forduló mellett te is kiválaszthatsz 3–5 meccset, és azokon játszhatsz a gép ellen, tét nélkül. Az odds a játék indításakor rögzül, a pontozás, a határidő és az elszámolás a heti fordulóéval azonos. Naponta egy ilyen játékot indíthatsz. A győzelemért XP jár, induláskor 10.</li>
-  <li><strong>Baráti kupa:</strong> a szervező által indított kupában a meghívott játékosok hetente vagy naponta ugyanazokra a meccsekre tippelnek, tét nélkül. A bejött tipp annyi pontot ér, amennyi a forduló nyitásakor rögzített oddsa. Heti kupában a leggyengébb forduló, napi kupában minden hét forduló közül a leggyengébb nem számít bele. A legtöbb pont nyer, egyenlőségnél a több találat dönt, ha az is egyenlő, a győzelem közös. A győztes felhasználóneve felkerül a kupára. A kupa akkor indul el, ha legalább négyen beszálltak; ha ez 14 napig nem jön össze, elmarad. Részt venni ingyenes. Az elszámolásra a 6. pont szabályai érvényesek.</li>
+  <li><strong>Gép elleni játék bármikor:</strong> a heti forduló mellett te is kiválaszthatsz 3–5 meccset, és azokon játszhatsz a gép ellen, tét nélkül. Az odds a játék indításakor rögzül, a pontozás, a határidő és az elszámolás a heti fordulóéval azonos. {{^MEMBERSHIP}}Naponta egy ilyen játékot indíthatsz.{{/MEMBERSHIP}}{{#MEMBERSHIP}}Naponta egy, klubtagként öt ilyen játékot indíthatsz.{{/MEMBERSHIP}} A győzelemért XP jár, induláskor 10.</li>
+  <li><strong>Baráti kupa:</strong> a szervező által indított kupában a meghívott játékosok hetente vagy naponta ugyanazokra a meccsekre tippelnek, tét nélkül. A bejött tipp annyi pontot ér, amennyi a forduló nyitásakor rögzített oddsa. Heti kupában a leggyengébb forduló, napi kupában minden hét forduló közül a leggyengébb nem számít bele. A legtöbb pont nyer, egyenlőségnél a több találat dönt, ha az is egyenlő, a győzelem közös. A győztes felhasználóneve felkerül a kupára. A kupa akkor indul el, ha legalább négyen beszálltak; ha ez 14 napig nem jön össze, elmarad. {{^MEMBERSHIP}}Részt venni ingyenes.{{/MEMBERSHIP}}{{#MEMBERSHIP}}Kupát klubtag indíthat, részt venni mindenkinek ingyenes.{{/MEMBERSHIP}} Az elszámolásra a 6. pont szabályai érvényesek.</li>
   <li><strong>Meccskérdések:</strong> a kihíváshoz és a csapatmeccshez kérdések is tartozhatnak. A helyes válasz a kérdésnél feltüntetett pontot ér, ez induláskor 1. A válasz az első meccs fogadási zárásáig módosítható, és csapatmeccsen csak akkor számít, ha a meccsekre is tippeltél. Az érvénytelen kérdésért senki nem kap pontot.</li>
   <li><strong>Statisztikán alapuló kérdés:</strong> külső forrás adatai alapján dől el. A lezárt kérdést akkor sem számoljuk újra, ha a forrás később javítja az adatot.</li>
   <li><strong>Pacsi:</strong> végigjátszott kihívásért, csapatmeccsért és gép elleni játékért jár, győzelemért több. Induláskor egy játék 1, egy megnyert játék 2 pacsit ér, hetente legfeljebb 3 kihívásért (ebből ugyanazzal a baráttal 2) és 3 gép elleni játékért. Ha minden meccs érvénytelen, nem jár. A pacsinak pénzbeli értéke nincs, pénzért és TippCoinért nem vehető, nem váltható be, és másnak nem küldhető. Nem jár le.</li>
@@ -116,15 +116,15 @@
 <p>A digitális szolgáltatásokról szóló (EU) 2022/2065 rendelet szerinti kapcsolattartó pontunk a hatóságok és a felhasználók számára is a <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> cím. Magyarul és angolul írhatsz.</p>
 
 <h2>10. Próbaváltozat, elérhetőség</h2>
-<p>Az alkalmazás jelenleg próbaváltozat (béta). Előfordulhat hiba, kiesés, és egyes funkciók változhatnak vagy megszűnhetnek. A próbaidőszak végén az egyenlegeket, a szelvényeket, a ranglistát, az XP-t, a pacsit, a boltban vett dolgokat, a jelvényeket, a kérdések sorozatát, a gép elleni eredményeket, a kihívásokat, a baráti kupákat és a csapatok eredményeit lenullázhatjuk. Erről legalább 15 nappal korábban szólunk.</p>
+<p>Az alkalmazás jelenleg próbaváltozat (béta). Előfordulhat hiba, kiesés, és egyes funkciók változhatnak vagy megszűnhetnek. A próbaidőszak végén az egyenlegeket, a szelvényeket, a ranglistát, az XP-t, a pacsit, a boltban vett dolgokat, a jelvényeket, a kérdések sorozatát, a gép elleni eredményeket, a kihívásokat, a baráti kupákat és a csapatok eredményeit lenullázhatjuk. {{#MEMBERSHIP}}A kifizetett klubtagságot és a havi ajándékokat ez nem érinti. {{/MEMBERSHIP}}Erről legalább 15 nappal korábban szólunk.</p>
 
 <h2>11. Felelősség</h2>
-<p>A szolgáltatást ingyen nyújtjuk, és gondosan működtetjük, de nem ígérjük, hogy mindig hibátlan és elérhető lesz, vagy hogy a külső forrásból származó meccsadatok és oddsok mindig pontosak. A TippCoin elvesztése nem vagyoni kár, mert a TippCoinnak nincs pénzbeli értéke. Nem felelünk azért a kárért, amelyet más felhasználó okoz, vagy amely abból ered, hogy az itteni oddsok alapján máshol valódi pénzzel fogadsz.</p>
+<p>{{^MEMBERSHIP}}A szolgáltatást ingyen nyújtjuk, és gondosan működtetjük,{{/MEMBERSHIP}}{{#MEMBERSHIP}}A szolgáltatást gondosan működtetjük,{{/MEMBERSHIP}} de nem ígérjük, hogy mindig hibátlan és elérhető lesz, vagy hogy a külső forrásból származó meccsadatok és oddsok mindig pontosak. A TippCoin elvesztése nem vagyoni kár, mert a TippCoinnak nincs pénzbeli értéke. Nem felelünk azért a kárért, amelyet más felhasználó okoz, vagy amely abból ered, hogy az itteni oddsok alapján máshol valódi pénzzel fogadsz.</p>
 <p>Semmi sem korlátozza a felelősségünket a szándékosan okozott, valamint az emberi életet, testi épséget vagy egészséget megkárosító szerződésszegésért, és a fogyasztóként jogszabály alapján járó jogaidat sem.</p>
 
 <h2>12. A szerződés megszűnése</h2>
 <ul>
-  <li><strong>Te</strong> bármikor, indoklás nélkül megszüntetheted a fiókod törlésével, az alkalmazásban vagy a <a href="/fioktorles/">fióktörlési oldalon</a> leírt módon. Ezzel a 14 napos elállási vagy felmondási jogot is gyakorolhatod. Mivel nem fizettél, visszatérítés nincs.</li>
+  <li><strong>Te</strong> bármikor, indoklás nélkül megszüntetheted a fiókod törlésével, az alkalmazásban vagy a <a href="/fioktorles/">fióktörlési oldalon</a> leírt módon. Ezzel a 14 napos elállási vagy felmondási jogot is gyakorolhatod. {{^MEMBERSHIP}}Mivel nem fizettél, visszatérítés nincs.{{/MEMBERSHIP}}{{#MEMBERSHIP}}Az ingyenes használatért nincs mit visszatéríteni; a klubtagság díjára a 16. pont érvényes.{{/MEMBERSHIP}}</li>
   <li><strong>Mi</strong> legalább 30 napos értesítéssel mondhatjuk fel, például ha a szolgáltatás megszűnik. Súlyos vagy ismételt szabálysértésnél, illetve ha kiderül, hogy nem múltál el 18 éves, azonnali hatállyal is.</li>
 </ul>
 <p>A törléssel az egyenleged, a szelvényeid, az XP-d, a pacsijaid, a boltban vett dolgaid, a jelvényeid, a kérdésekre adott válaszaid, a gép elleni tippjeid és a kihívásaid is megszűnnek, a kihívások a másik félnél is. A törléssel a csapattagságod, a csapatmeccsekre adott tippjeid és a csapatchatbe írt üzeneteid is törlődnek. A csapat korábbi eredményei név nélkül megmaradnak, és a csapatnak vett címer a csapatnál marad. A nyitott szelvény tétje nem jár vissza.</p>
@@ -152,3 +152,24 @@
 
 <h2>15. Egyéb</h2>
 <p>A személyes adataid kezeléséről az <a href="/adatkezeles/">adatkezelési tájékoztató</a> szól. Az alkalmazás neve, felülete és programkódja az üzemeltetőt vagy a jogosultját illeti; a használat joga személyes, és nem ad jogot a másolásra vagy a továbbadásra. A csapatok és bajnokságok neve a jogosultjaiké, azokat csak a meccsek azonosítására használjuk. Ha valamelyik rendelkezés érvénytelen, a többi érvényben marad.</p>
+
+{{#MEMBERSHIP}}
+<h2>16. Klubtagság</h2>
+<ul>
+  <li><strong>Mi ez?</strong> A klubtagság fizetős előfizetés, amely több játéklehetőséget és díszítő elemeket ad. Nem kötelező: a játék nélküle is ingyenes.</li>
+  <li><strong>Mit ad?</strong> Induláskor naponta 5 játékot indíthatsz a gép ellen (ingyen 1-et) és 10 kihívást (ingyen 2-t). Baráti kupát szervezhetsz, saját mezt tervezhetsz, havonta ajándékot kapsz, klubtag jelvényed lesz, és a tippsegéd a saját korábbi tippjeid eredményét is mutatja. A kapott kihívás elfogadása és a meghívásos kupa mindenkinek ingyenes.</li>
+  <li><strong>Mit nem ad?</strong> TippCoint, pacsit, több XP-t, nyereményt vagy előnyt a ranglistán nem.</li>
+  <li><strong>Ár:</strong> a havi és az éves díjat a vásárlás előtt, a végösszeggel mutatjuk. Az eladó alanyi adómentes, ezért az ár áfát nem tartalmaz.</li>
+  <li><strong>Vásárlás:</strong> a csomag kiválasztása és a feltételek elfogadása után a Stripe oldalán, bankkártyával fizetsz. A szerződés a sikeres fizetéssel jön létre, és a tagság rögtön elindul. A fizetés előtt visszalépve módosíthatsz. A kártyád adatait nem látjuk és nem tároljuk.</li>
+  <li><strong>Számla:</strong> elektronikus számlát küldünk e-mailben. A vásárlással ezt elfogadod.</li>
+  <li><strong>Megújulás:</strong> a tagság havonta vagy évente magától megújul, és a díjat levonjuk a kártyádról, amíg le nem mondod. A közelgő megújulásról e-mailben értesítést kapsz. Ha a levonás nem sikerül, néhányszor újra megpróbáljuk, és ha végül sem sikerül, a tagság megszűnik.</li>
+  <li><strong>Lemondás:</strong> bármikor, indoklás nélkül lemondhatod a Klubtagság oldalon. A kifizetett idő végéig tag maradsz, és utána nem vonunk le többet. A megkezdett időszak díja ilyenkor nem jár vissza.</li>
+  <li><strong>Elállás:</strong> a vásárlástól számított 14 napig indoklás nélkül elállhatsz a Klubtagság oldalon lévő gombbal, vagy a <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> címre írt levéllel. A tagság ekkor megszűnik, és a teljes díjat legkésőbb 14 napon belül visszatérítjük arra a kártyára, amellyel fizettél. Az elállást e-mailben visszaigazoljuk. Azért sem vonunk le semmit, amit addig használtál.</li>
+  <li><strong>Árváltozás:</strong> az új ár az új vásárlásokra érvényes. A meglévő előfizetésed árát csak úgy emelhetjük, ha legalább 30 nappal előtte e-mailben szólunk, és te elfogadod. Ha nem fogadod el, a tagságod a kifizetett idő végén lejár.</li>
+  <li><strong>Változás a tartalomban:</strong> a klubtagság tartalmát bővíthetjük, és a 13. pont szerint módosíthatjuk. Ha a változás neked hátrányos, azonnal felmondhatod, és a hátralévő idő díját arányosan visszatérítjük.</li>
+  <li><strong>Mi marad meg utána?</strong> A havi ajándékaid és a mezed megmaradnak, de a mezt tagság nélkül nem tervezheted át. A már elindult kupáid végigmennek.</li>
+  <li><strong>Fióktörlés:</strong> a fiókod törlésével a tagság is azonnal megszűnik. A hátralévő idő díja nem jár vissza, kivéve, ha előtte a 14 napos határidőn belül elállsz.</li>
+  <li><strong>Ha mi szüntetjük meg:</strong> ha a szolgáltatást vagy a klubtagságot megszüntetjük, a hátralévő idő díját arányosan visszatérítjük. Ha a fiókodat súlyos szabálysértés miatt szüntetjük meg, visszatérítés nem jár.</li>
+  <li><strong>Hiba esetén:</strong> ha a klubtagság nem azt nyújtja, amit ígértünk, szólj nekünk. Kérheted, hogy ingyen kijavítsuk, és ha ez nem sikerül ésszerű időn belül, arányos árleszállítást kérhetsz, vagy megszüntetheted a szerződést.</li>
+</ul>
+{{/MEMBERSHIP}}
