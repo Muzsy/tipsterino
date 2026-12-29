@@ -5,6 +5,7 @@ import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/play/play.dart';
+import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 
 import '../../data/guide_repository.dart';
@@ -40,9 +41,15 @@ final guideDueProvider = FutureProvider.autoDispose<bool>((ref) async {
 /// The steps that are about something the user can see.
 final guideStepsProvider = Provider.autoDispose<List<GuideStep>>((ref) {
   final hasTeams = ref.watch(teamsEnabledProvider);
+  final hasShop = ref.watch(shopEnabledProvider);
   return [
     for (final step in GuideStep.values)
-      if (step != GuideStep.team || hasTeams) step,
+      if (switch (step) {
+        GuideStep.team => hasTeams,
+        GuideStep.shop => hasShop,
+        _ => true,
+      })
+        step,
   ];
 });
 

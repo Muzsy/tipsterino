@@ -4907,6 +4907,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guide_team_xp => 'If you win, everybody who tipped gets XP.';
 
   @override
+  String get guide_shop => 'Playing with others pays off';
+
+  @override
+  String guide_shop_points(String game, String win) {
+    return 'A challenge, a team match or a game against the machine brings $game, and $win if you win.';
+  }
+
+  @override
+  String get guide_shop_items => 'In the shop you can spend them on shirts, emoji and goal celebrations, for example.';
+
+  @override
+  String get guide_shop_place => 'You can open the shop from your profile.';
+
+  @override
+  String get guide_shop_no_money => 'Nothing can be bought with money, and what you have collected does not expire.';
+
+  @override
   String get guide_ticket => 'You can build tickets too';
 
   @override

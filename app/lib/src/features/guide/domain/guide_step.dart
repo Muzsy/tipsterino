@@ -5,6 +5,7 @@ enum GuideSpot {
   newGame,
   friends,
   team,
+  shop,
   match,
   firstSteps,
 }
@@ -15,6 +16,7 @@ enum GuideStep {
   play('/play', [GuideSpot.newGame, GuideSpot.playTab]),
   friends('/play', [GuideSpot.friends]),
   team('/team', [GuideSpot.team]),
+  shop('/shop', [GuideSpot.shop]),
   ticket('/matches', [GuideSpot.match, GuideSpot.matchesTab]),
   start('/home', [GuideSpot.firstSteps]);
 
