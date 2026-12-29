@@ -62,8 +62,7 @@ import 'app_localizations_hu.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,18 +82,17 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('hu'),
+    Locale('hu')
   ];
 
   /// No description provided for @appTitle.
@@ -1562,17 +1559,101 @@ abstract class AppLocalizations {
   /// **'Add to home screen'**
   String get settings_install;
 
-  /// No description provided for @settings_install_body_ios.
+  /// No description provided for @settings_install_title.
   ///
   /// In en, this message translates to:
-  /// **'Tap the Share button of the browser, then “Add to Home Screen”. Opened from the icon, it asks you to sign in once more.'**
-  String get settings_install_body_ios;
+  /// **'How to add it'**
+  String get settings_install_title;
 
-  /// No description provided for @settings_install_body_android.
+  /// No description provided for @settings_install_done.
   ///
   /// In en, this message translates to:
-  /// **'Open the menu of the browser, then choose “Add to Home screen”.'**
-  String get settings_install_body_android;
+  /// **'Done! The icon will be on your home screen in a few seconds.'**
+  String get settings_install_done;
+
+  /// No description provided for @settings_install_in_app.
+  ///
+  /// In en, this message translates to:
+  /// **'This page is open inside another app, which cannot add it. Open it in your browser!'**
+  String get settings_install_in_app;
+
+  /// No description provided for @settings_install_in_app_menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the menu at the edge of the screen.'**
+  String get settings_install_in_app_menu;
+
+  /// No description provided for @settings_install_in_app_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose to open it in the browser. If there is no such option, copy the link and paste it into your browser.'**
+  String get settings_install_in_app_open;
+
+  /// No description provided for @settings_install_android_menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the menu of the browser.'**
+  String get settings_install_android_menu;
+
+  /// No description provided for @settings_install_android_add.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose “Add to Home screen” or “Install”.'**
+  String get settings_install_android_add;
+
+  /// No description provided for @settings_install_page_menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap this at the left end of the address bar. If you cannot see it, tap the address first.'**
+  String get settings_install_page_menu;
+
+  /// No description provided for @settings_install_dots.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap this next to the address bar. If you see the Share button, start with that.'**
+  String get settings_install_dots;
+
+  /// No description provided for @settings_install_share.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose “Share”.'**
+  String get settings_install_share;
+
+  /// No description provided for @settings_install_share_bottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the Share button at the bottom of the screen.'**
+  String get settings_install_share_bottom;
+
+  /// No description provided for @settings_install_share_top.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the Share button at the address bar.'**
+  String get settings_install_share_top;
+
+  /// No description provided for @settings_install_share_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Share in the menu of the browser.'**
+  String get settings_install_share_other;
+
+  /// No description provided for @settings_install_ios_add.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose “Add to Home Screen”. It is further down or under the arrow pointing down.'**
+  String get settings_install_ios_add;
+
+  /// No description provided for @settings_install_ios_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap “Add”, and you are done!'**
+  String get settings_install_ios_confirm;
+
+  /// No description provided for @settings_install_ios_sign_in.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened from the icon, it asks you to sign in once more.'**
+  String get settings_install_ios_sign_in;
 
   /// No description provided for @home_unread_events.
   ///
@@ -6111,8 +6192,7 @@ abstract class AppLocalizations {
   String get event_medal_title;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -6121,26 +6201,25 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
-    case 'hu':
-      return AppLocalizationsHu();
+    case 'en': return AppLocalizationsEn();
+    case 'hu': return AppLocalizationsHu();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }

@@ -265,7 +265,7 @@ class _PushSwitch extends ConsumerWidget {
         title: Text(loc.settings_push),
         subtitle: Text(loc.settings_push_install),
         trailing: const Icon(Icons.chevron_right),
-        onTap: () => showInstallSteps(context),
+        onTap: () => installPage(context, ref),
       );
     }
     final isBlocked = status == PushStatus.blocked;

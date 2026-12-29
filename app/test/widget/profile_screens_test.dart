@@ -11,6 +11,7 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/l10n/app_localizations_en.dart';
 import 'package:tipsterino/l10n/app_localizations_hu.dart';
 import 'package:tipsterino/src/app/app.dart';
+import 'package:tipsterino/src/core/browser/install_browser.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/display_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
@@ -35,10 +36,12 @@ void main() {
     streak: 7,
   );
   late FakeProfileRepository repository;
+  late _FakeInstallBrowser installBrowser;
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     repository = FakeProfileRepository(testProfile());
+    installBrowser = _FakeInstallBrowser();
   });
 
   Future<void> open(
@@ -63,6 +66,7 @@ void main() {
           ),
           profileRepositoryProvider.overrideWithValue(repository),
           isInMobileBrowserProvider.overrideWithValue(inMobileBrowser),
+          installBrowserProvider.overrideWithValue(installBrowser),
           safetyRepositoryProvider.overrideWithValue(FakeSafetyRepository()),
         ],
         child: const TipsterinoApp(),
@@ -200,10 +204,10 @@ void main() {
       await tester.tap(find.text(loc.settings_install));
       await tester.pumpAndSettle();
       expect(
-        find.text(
+        find.textContaining(
           defaultTargetPlatform == TargetPlatform.iOS
-              ? loc.settings_install_body_ios
-              : loc.settings_install_body_android,
+              ? loc.settings_install_ios_add
+              : loc.settings_install_android_add,
         ),
         findsOneWidget,
       );
@@ -213,6 +217,46 @@ void main() {
       TargetPlatform.android,
     }),
   );
+
+  testWidgets('one tap opens the window of the browser, if it has one', (
+    tester,
+  ) async {
+    installBrowser.offers = [true];
+    await open(tester, '/settings', inMobileBrowser: true);
+    await tester.tap(find.text(loc.settings_install));
+    await tester.pumpAndSettle();
+    expect(find.text(loc.settings_install_done), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('refusing the window of the browser leaves the steps', (
+    tester,
+  ) async {
+    installBrowser.offers = [false];
+    await open(tester, '/settings', inMobileBrowser: true);
+    await tester.tap(find.text(loc.settings_install));
+    await tester.pumpAndSettle();
+    expect(find.text(loc.settings_install_done), findsNothing);
+    expect(find.byType(AlertDialog), findsNothing);
+
+    await tester.tap(find.text(loc.settings_install));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsOneWidget);
+  });
+
+  testWidgets('a page inside another app has to be opened in the browser', (
+    tester,
+  ) async {
+    installBrowser.userAgent =
+        'Mozilla/5.0 (Linux; Android 16; wv) FB_IAB/Orca';
+    await open(tester, '/settings', inMobileBrowser: true);
+    await tester.tap(find.text(loc.settings_install));
+    await tester.pumpAndSettle();
+    expect(find.text(loc.settings_install_in_app), findsOneWidget);
+    await tester.tap(find.text(loc.invites_copy));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+  });
 
   testWidgets('the settings of the app do not mention the home screen', (
     tester,
@@ -257,4 +301,18 @@ void main() {
     expect(find.text(loc.service_unavailable), findsOneWidget);
     expect(find.text(loc.offlineNotice), findsNothing);
   });
+}
+
+class _FakeInstallBrowser implements InstallBrowser {
+  /// The answers of the player to the windows that the browser can still show.
+  List<bool> offers = [];
+
+  @override
+  String userAgent = 'Safari/604.1 Version/18.5 iPhone';
+
+  @override
+  bool get canPrompt => offers.isNotEmpty;
+
+  @override
+  Future<bool> prompt() async => offers.removeLast();
 }

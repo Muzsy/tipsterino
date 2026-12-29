@@ -283,7 +283,7 @@ void main() {
       expect(tile, findsNothing);
       await tester.tap(find.text(loc.settings_push));
       await tester.pumpAndSettle();
-      expect(find.text(loc.settings_install_body_ios), findsOneWidget);
+      expect(find.byType(AlertDialog), findsOneWidget);
     },
     variant: const TargetPlatformVariant({TargetPlatform.iOS}),
   );
