@@ -36,7 +36,8 @@ Elutasítás: `{"status": "rejected", "reason": …}`
 | --- | --- |
 | `wrong_match_count` | `min`, `max` |
 | `matches_unavailable` | `fixture_ids`: zárt vagy friss odds nélküli meccsek |
-| `too_many_challenges` | `limit`: magyar naponta ennyi indítható (`challenges_per_day`, 2); a visszavágó, az elutasított és a lejárt is számít |
+| `too_many_challenges` | `limit`: magyar naponta ennyi indítható (`challenges_per_day`, 2); a visszavágó és a lejárt is számít, az elutasított nem |
+| `declined_today` | `limit`: ennyi elutasítás után (`challenge_declines_per_friend`, 2) aznap nem hívható ki újra ugyanaz a barát |
 | `duplicate_fixture`, `not_friends`, `not_found`, `not_open`, `closed` | – |
 
 A válaszban `result` a hívó szemszögéből `won`, `lost` vagy `draw`, `record` pedig a két fél eddigi mérlege.

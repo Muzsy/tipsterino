@@ -3662,6 +3662,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{You can start 1 more challenge today.} other{You can start {count} more challenges today.}}'**
   String challenges_left(int count);
 
+  /// No description provided for @challenges_error_declined_today.
+  ///
+  /// In en, this message translates to:
+  /// **'They have declined your challenge more than once today. Challenge them again tomorrow!'**
+  String get challenges_error_declined_today;
+
   /// No description provided for @challenges_error_limit.
   ///
   /// In en, this message translates to:

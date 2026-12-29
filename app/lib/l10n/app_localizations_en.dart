@@ -2239,6 +2239,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get challenges_error_declined_today =>
+      'They have declined your challenge more than once today. Challenge them again tomorrow!';
+
+  @override
   String challenges_error_limit(int limit) {
     return 'You can start at most $limit challenges a day.';
   }

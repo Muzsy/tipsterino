@@ -160,16 +160,27 @@ BEGIN
     END;
   END LOOP;
 
-  -- Two a day, declined ones too.
+  -- What b declines gives the place back, but after two of them b has peace for the day.
   FOR i IN 1..2 LOOP
-    IF pg_temp.run('a', 'to_jsonb(public.get_challenges_left())') <> to_jsonb(3 - i) THEN
-      RAISE EXCEPTION 'wrong number of challenges left before challenge %', i;
-    END IF;
     v_answer := pg_temp.challenge('a', 'b', 'h1 h2 h3');
     IF v_answer ->> 'status' <> 'created' THEN
       RAISE EXCEPTION 'challenge % was refused: %', i, v_answer;
     END IF;
     PERFORM pg_temp.run('b', 'public.decline_challenge($1)', (v_answer #>> '{challenge,id}')::uuid);
+  END LOOP;
+  v_answer := pg_temp.challenge('a', 'b', 'h1 h2 h3');
+  IF v_answer <> '{"status": "rejected", "reason": "declined_today", "limit": 2}' THEN
+    RAISE EXCEPTION 'a friend who declined twice is challenged again: %', v_answer;
+  END IF;
+  -- Two a day, others can still be challenged.
+  FOR i IN 1..2 LOOP
+    IF pg_temp.run('a', 'to_jsonb(public.get_challenges_left())') <> to_jsonb(3 - i) THEN
+      RAISE EXCEPTION 'wrong number of challenges left before challenge %', i;
+    END IF;
+    v_answer := pg_temp.challenge('a', 'c', 'h1 h2 h3');
+    IF v_answer ->> 'status' <> 'created' THEN
+      RAISE EXCEPTION 'challenge % was refused: %', i, v_answer;
+    END IF;
   END LOOP;
   v_answer := pg_temp.challenge('a', 'c', 'h1 h2 h3');
   IF v_answer <> '{"status": "rejected", "reason": "too_many_challenges", "limit": 2}' THEN

@@ -1,4 +1,5 @@
--- Daily limits: two challenges to start instead of five, accepting stays unlimited. In
+-- Daily limits: two challenges to start instead of five, accepting stays unlimited and
+-- a declined one gives its place back. In
 -- the games against the machine on chosen matches only the first win of a day is worth XP.
 -- Contract is verified by supabase/sql_checks/challenges_checks.sql and
 -- machine_games_checks.sql. See docs/core_logic/challenges.md and machine.md.
@@ -6,14 +7,17 @@
 update public.app_settings
    set value = 2, description = 'Kihívás: ennyit indíthat egy játékos egy nap'
  where key = 'challenges_per_day';
+insert into public.app_settings (key, value, min_value, max_value, description) values
+  ('challenge_declines_per_friend', 2, 1, 1000,
+   'Kihívás: ennyi elutasítás után aznap már nem hívható ki ugyanaz a barát');
 update public.app_settings
    set description = 'Gép elleni választott játék: az egy nap indított játékok első győzelmének XP-je'
  where key = 'machine_game_win_xp';
 delete from public.app_settings
  where key in ('machine_game_second_win_xp', 'machine_game_third_win_xp');
 
--- How many challenges a player can still start on the Hungarian day. Declined and
--- expired ones count too, and so does a rematch.
+-- How many challenges a player can still start on the Hungarian day. Expired
+-- ones count too, and so does a rematch, but not what the friend declined.
 create function public.challenges_left(p_user_id uuid)
 returns integer
 language sql
@@ -23,7 +27,7 @@ set search_path = ''
 as $$
   select greatest(0, public.app_setting('challenges_per_day') - count(*))::integer
     from public.challenges c
-   where c.created_by = p_user_id
+   where c.created_by = p_user_id and c.status <> 'declined'
      -- Narrows it down for the index; the day itself is decided below.
      and c.created_at > now() - interval '2 days'
      and public.game_day(c.created_at) = public.game_day(now());
@@ -49,7 +53,9 @@ revoke all on function public.challenges_left(uuid), public.get_challenges_left(
   from public, anon, authenticated, service_role;
 grant execute on function public.get_challenges_left() to authenticated;
 
--- The same as before, but the limit is for the Hungarian day.
+-- The same as before, but the limit is for the Hungarian day. A friend who declined
+-- twice on a day cannot be challenged again by the same player until the next one:
+--   declined_today   limit
 create or replace function public.create_challenge(p_request_id uuid, p_friend_id uuid, p_tips jsonb)
 returns jsonb
 language plpgsql
@@ -103,6 +109,17 @@ begin
          or (f.user_id = p_friend_id and f.friend_id = v_user_id))
   ) then
     return jsonb_build_object('status', 'rejected', 'reason', 'not_friends');
+  end if;
+
+  if (select count(*)
+        from public.challenges c
+        join public.challenge_participants p on p.challenge_id = c.id and p.user_id = p_friend_id
+       where c.created_by = v_user_id and c.status = 'declined'
+         and c.created_at > now() - interval '2 days'
+         and public.game_day(c.created_at) = public.game_day(now()))
+     >= public.app_setting('challenge_declines_per_friend') then
+    return jsonb_build_object('status', 'rejected', 'reason', 'declined_today',
+                              'limit', public.app_setting('challenge_declines_per_friend'));
   end if;
 
   if public.challenges_left(v_user_id) = 0 then

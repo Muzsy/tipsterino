@@ -63,6 +63,8 @@ for n in 0 1 2 3; do
     echo "ERROR: challenge $n was not accepted: $ANSWER" >&2
     exit 1
   fi
+  # Started days ago, so the daily limit has room for the next one.
+  sql "UPDATE public.challenges SET created_at = now() - interval '7 days' WHERE id = '$CHALLENGE_ID'"
 done
 
 # Kickoff passes. From here everything is done by the scheduled commands.

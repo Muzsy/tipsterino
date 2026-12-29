@@ -22,7 +22,7 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 | `tasks_per_day`, `tasks_per_week` | 3, 3 | 7 |
 | `xp_level_step` | 100 | 7 |
 | `challenge_min_matches`, `challenge_max_matches` | 3, 5 | 7 |
-| `challenges_per_day` | 2 | 7 |
+| `challenges_per_day`, `challenge_declines_per_friend` | 2, 2 | 7 |
 | `challenge_win_xp` | 30 | 7 |
 | `teams_enabled` | 0 (kikapcsolva) | 7 |
 | `team_max_members`, `team_idle_days` | 10, 14 | 7 |

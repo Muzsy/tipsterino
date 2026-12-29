@@ -2185,6 +2185,10 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get challenges_error_declined_today =>
+      'Ma már többször elutasította a kihívásodat. Holnap újra kihívhatod!';
+
+  @override
   String challenges_error_limit(int limit) {
     return 'Egy nap legfeljebb $limit kihívást indíthatsz.';
   }

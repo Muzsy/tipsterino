@@ -762,6 +762,7 @@
   "challenges_used": "Mára elfogytak az indítható kihívásaid. Holnap újra kihívhatod a barátaidat! A kapott kihívásokat ma is elfogadhatod.",
   "challenges_left": "Ma még {count} kihívást indíthatsz.",
   "@challenges_left": {"placeholders": {"count": {"type": "int"}}},
+  "challenges_error_declined_today": "Ma már többször elutasította a kihívásodat. Holnap újra kihívhatod!",
   "challenges_error_limit": "Egy nap legfeljebb {limit} kihívást indíthatsz.",
   "@challenges_error_limit": {"placeholders": {"limit": {"type": "int"}}},
   "challenges_error_unavailable": "Az egyik meccsre már nem lehet tippelni. Válassz másikat!",
