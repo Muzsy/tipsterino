@@ -100,7 +100,9 @@ class TicketSubmissionNotifier extends Notifier<TicketSubmissionState> {
       case SubmitAccepted(:final ticketId):
         await slipNotifier.clear();
         state = const TicketSubmissionState();
-        ref.invalidate(walletBalanceProvider);
+        ref
+          ..invalidate(walletBalanceProvider)
+          ..invalidate(ticketListProvider(false));
         return ticketId;
       case final SubmitRefused refusal:
         slipNotifier.unlock();

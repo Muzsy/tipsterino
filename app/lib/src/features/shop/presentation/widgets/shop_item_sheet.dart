@@ -54,7 +54,9 @@ class _ShopItemSheetState extends ConsumerState<ShopItemSheet> {
         ..invalidate(teamMatchProvider);
     }
     if (widget.product.kind == ShopItemKind.shirt) {
-      ref.invalidate(shirtLoaderProvider);
+      ref
+        ..invalidate(shirtLoaderProvider)
+        ..invalidate(myShirtProvider);
     }
     try {
       await ref.read(shopProvider.future);
