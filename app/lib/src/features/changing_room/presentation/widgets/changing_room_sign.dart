@@ -15,9 +15,6 @@ class ChangingRoomSign extends StatelessWidget {
 
   final VoidCallback onTap;
 
-  /// The room it takes, with the usual text size.
-  static const height = 64.0;
-
   static const _hangerWidth = 74.0;
 
   @override

@@ -3296,6 +3296,24 @@ abstract class AppLocalizations {
   /// **'Rare as a unicorn'**
   String get feed_reaction_unicorn;
 
+  /// No description provided for @profile_xp_to_level.
+  ///
+  /// In en, this message translates to:
+  /// **'{article, select, other{{xp} XP to level {level}}}'**
+  String profile_xp_to_level(String xp, int level, String article);
+
+  /// No description provided for @profile_level_reached.
+  ///
+  /// In en, this message translates to:
+  /// **'{article, select, other{You reached level {level}!}}'**
+  String profile_level_reached(int level, String article);
+
+  /// No description provided for @profile_goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal! Level {level}'**
+  String profile_goal(int level);
+
   /// No description provided for @level_rewards_title.
   ///
   /// In en, this message translates to:
