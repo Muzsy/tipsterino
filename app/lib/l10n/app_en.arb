@@ -1416,7 +1416,7 @@
   "@medals_count": {"placeholders": {"count": {"type": "int"}}},
   "event_medal_title": "You won a medal",
   "shop_title": "Shop",
-  "shop_points": "{count, plural, one{{count} high five} other{{count} high fives}}",
+  "shop_points": "{count, plural, one{{count} TippDuck} other{{count} TippDucks}}",
   "@shop_points": {"description": "The only text with the name of the points of the shop. Change it here to rename them.", "placeholders": {"count": {"type": "int"}}},
   "shop_how": "You get these for playing: challenges, team matches and games against the machine. A finished game: {game}. A won game: {win}.",
   "@shop_how": {"placeholders": {"game": {"type": "String"}, "win": {"type": "String"}}},

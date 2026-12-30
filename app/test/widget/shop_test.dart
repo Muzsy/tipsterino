@@ -20,6 +20,7 @@ import 'package:tipsterino/src/features/profile/presentation/screens/profile_scr
 import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/shop/presentation/screens/shop_screen.dart';
 import 'package:tipsterino/src/features/shop/presentation/shop_colors.dart';
+import 'package:tipsterino/src/features/shop/presentation/widgets/duck_splash.dart';
 import 'package:tipsterino/src/features/shop/presentation/widgets/shop_preview.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/features/teams/presentation/state/teams_providers.dart';
@@ -93,7 +94,7 @@ void main() {
 
   testWidgets('something is bought, used and taken off', (tester) async {
     await open(tester, '/shop');
-    expect(find.text('12 high fives'), findsOneWidget);
+    expect(find.text('12 TippDucks'), findsOneWidget);
     // The unknown product of a newer server is left out.
     expect(find.byType(ShopPreview), findsNWidgets(3));
     // What is sold is seen before it is opened.
@@ -102,7 +103,7 @@ void main() {
     await tap(tester, 'Night match');
     await tap(tester, loc.shop_buy(loc.shop_points(10)));
     expect(shop.used, {'card_night'});
-    expect(find.text('2 high fives'), findsOneWidget);
+    expect(find.text('2 TippDucks'), findsOneWidget);
     await tap(tester, loc.shop_take_off);
     expect(shop.used, isEmpty);
     await tap(tester, loc.shop_use);
@@ -116,6 +117,55 @@ void main() {
     expect(find.text(loc.shop_missing(loc.shop_points(8))), findsOneWidget);
     await tap(tester, loc.shop_buy(loc.shop_points(10)));
     expect(shop.owned, {'card_night'});
+  });
+
+  testWidgets('ducks fly when something is bought, and a tap skips them', (
+    tester,
+  ) async {
+    shop.balance = 30;
+    await open(tester, '/shop');
+    Future<void> buy(String name, int price) async {
+      await tap(tester, name);
+      await tester.tap(find.text(loc.shop_buy(loc.shop_points(price))));
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 10));
+      }
+    }
+
+    await buy('Night match', 10);
+    expect(find.byType(DuckSplash), findsOneWidget);
+    // What was bought is shown after them.
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text(loc.shop_take_off), findsNothing);
+    await tester.tap(find.byType(DuckSplash));
+    await tester.pumpAndSettle();
+    expect(find.byType(DuckSplash), findsNothing);
+    expect(find.text(loc.shop_take_off), findsOneWidget);
+    await tester.tap(find.byType(CloseButton));
+    await tester.pumpAndSettle();
+
+    // They leave by themselves too.
+    await buy('Confetti', 10);
+    expect(find.byType(DuckSplash), findsOneWidget);
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    expect(find.byType(DuckSplash), findsNothing);
+    expect(find.text(loc.shop_take_off), findsOneWidget);
+  });
+
+  testWidgets('without animations nothing flies', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await open(tester, '/shop');
+    await tap(tester, 'Night match');
+    await tester.tap(find.text(loc.shop_buy(loc.shop_points(10))));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 10));
+      expect(find.byType(DuckSplash), findsNothing);
+    }
+    await tester.pumpAndSettle();
+    expect(find.text(loc.shop_take_off), findsOneWidget);
   });
 
   testWidgets('a new price has to be seen first', (tester) async {
@@ -140,7 +190,7 @@ void main() {
     await open(tester, '/shop');
     shop.fails = false;
     await tap(tester, loc.common_retry);
-    expect(find.text('12 high fives'), findsOneWidget);
+    expect(find.text('12 TippDucks'), findsOneWidget);
   });
 
   testWidgets('switched off, it is nowhere', (tester) async {

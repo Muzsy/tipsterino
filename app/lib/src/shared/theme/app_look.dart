@@ -47,7 +47,8 @@ enum AppLook {
 
   /// `left`, `right` and `middle` are two players and what is between them;
   /// `robot` is the machine, `robot_scene` the same as part of a scene;
-  /// `pattern` is white, for behind a scene.
+  /// `pattern` is white, for behind a scene. `duck` is the TippDuck, `duck_small`
+  /// the same for an icon, `duck_front` in flight and `duck_flat` on the glass.
   static const playDrawings = [
     'left',
     'right',
@@ -55,6 +56,10 @@ enum AppLook {
     'robot',
     'robot_scene',
     'pattern',
+    'duck',
+    'duck_small',
+    'duck_front',
+    'duck_flat',
   ];
 
   String get ballAsset =>
@@ -87,6 +92,8 @@ class LookStyle {
     this.displayScale = 1,
     required this.coin,
     required this.onCoin,
+    required this.duck,
+    required this.duckLine,
     required this.friendScene,
     required this.machineScene,
     required this.cupScene,
@@ -119,6 +126,10 @@ class LookStyle {
   /// The TippCoin sign.
   final Color coin;
   final Color onCoin;
+
+  /// The feathers of the TippDuck and the line around them, as in its drawings.
+  final Color duck;
+  final Color duckLine;
 
   /// Behind what is about playing with a friend, the machine, and a team or a cup.
   final SceneColors friendScene;

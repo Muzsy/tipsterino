@@ -62,7 +62,8 @@ Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre
 | `TeamPicture`, `TeamPairPicture` | csapat rajza, mindig a neve mellett |
 | `ProfileAvatar`, `AvatarChoices` | avatar és a választó |
 | `CoinIcon` | TippCoin jele |
-| `HighFiveIcon` | a pacsi jele, a bolt pontjaié |
+| `DuckIcon` | a TippDuck jele, a bolt pontjaié |
+| `showDuckSplash()` | a beváltott TippDuckok a képernyőnek csapódnak; csak akkor, amikor a játékos elkölti őket |
 | `HeroBox` | a kiemelt doboz |
 | `StyledHeroBox` | kiemelt doboz a boltban vett kihíváskártyával és gólörömmel; leírása: `docs/core_logic/shop.md` |
 | `SectionTitle` | blokk címe, mellette hivatkozással |

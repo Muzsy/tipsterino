@@ -8,7 +8,8 @@ import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 
 import '../../domain/ticket_rescue.dart';
 import '../state/shop_providers.dart';
-import 'high_five_icon.dart';
+import 'duck_icon.dart';
+import 'duck_splash.dart';
 
 /// "VAR" on a lost ticket. Nothing when it cannot be asked for.
 class TicketRescueCard extends ConsumerStatefulWidget {
@@ -56,6 +57,7 @@ class _TicketRescueCardState extends ConsumerState<TicketRescueCard> {
     } catch (error) {
       debugPrint('The rescue failed: $error');
     }
+    if (isDone && mounted) await showDuckSplash(context);
     if (!mounted) return;
     setState(() => _isSending = false);
     ref
@@ -104,7 +106,7 @@ class _TicketRescueCardState extends ConsumerState<TicketRescueCard> {
                 onPressed: _isSending || missing > 0
                     ? null
                     : () => _rescue(rescue),
-                icon: const HighFiveIcon(),
+                icon: const DuckIcon(),
                 label: Text(loc.rescue_button(loc.shop_points(rescue.price))),
               ),
               Text(

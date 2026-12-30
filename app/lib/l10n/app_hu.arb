@@ -1415,7 +1415,7 @@
   "@medals_count": {"placeholders": {"count": {"type": "int"}}},
   "event_medal_title": "Érmet szereztél",
   "shop_title": "Bolt",
-  "shop_points": "{count} pacsi",
+  "shop_points": "{count} TippDuck",
   "@shop_points": {"description": "The only text with the name of the points of the shop. Change it here to rename them.", "placeholders": {"count": {"type": "int"}}},
   "shop_how": "Játékért kapod: kihívásért, csapatmeccsért és a gép ellen. Egy végigjátszott játék: {game}. Egy megnyert játék: {win}.",
   "@shop_how": {"placeholders": {"game": {"type": "String"}, "win": {"type": "String"}}},

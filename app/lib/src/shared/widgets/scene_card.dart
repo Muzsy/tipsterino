@@ -21,10 +21,7 @@ class ScenePanel extends StatelessWidget {
     final theme = Theme.of(context);
     return Theme(
       data: theme.copyWith(
-        textTheme: theme.textTheme.apply(
-          bodyColor: colors.text,
-          displayColor: colors.text,
-        ),
+        textTheme: _sceneText(theme.textTheme, colors),
         // What is made for a hero box can be seen here too.
         extensions: [
           ...theme.extensions.values.where((other) => other is! AppSkin),
@@ -53,6 +50,17 @@ class ScenePanel extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Small thin letters look pale on a strong colour with a pattern.
+TextTheme _sceneText(TextTheme textTheme, SceneColors colors) {
+  final colored = textTheme.apply(
+    bodyColor: colors.text,
+    displayColor: colors.text,
+  );
+  return colored.copyWith(
+    bodySmall: colored.bodySmall?.copyWith(fontWeight: FontWeight.w700),
+  );
 }
 
 RoundedRectangleBorder _sceneShape(AppSkin skin) => RoundedRectangleBorder(
@@ -114,7 +122,13 @@ class ScenePoster extends StatelessWidget {
             semanticsLabel: semanticsLabel,
             style: textTheme.titleLarge?.copyWith(color: colors.text),
           ),
-          Text(hint, style: textTheme.bodySmall?.copyWith(color: colors.text)),
+          Text(
+            hint,
+            style: textTheme.bodySmall?.copyWith(
+              color: colors.text,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           ?footer,
         ],
       ),

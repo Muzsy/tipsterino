@@ -68,6 +68,8 @@ const standsLook = LookStyle(
   cardBorderWidth: 0,
   coin: Color(0xFFFFD98A),
   onCoin: Color(0xFF0E2A33),
+  duck: Color(0xFFFFE08A),
+  duckLine: Color(0xFF0E2A33),
   friendScene: (ground: Color(0xFF17606F), text: Color(0xFFFFFFFF)),
   machineScene: (ground: Color(0xFFFF7D5E), text: Color(0xFF0E2A33)),
   cupScene: (ground: Color(0xFFFFD98A), text: Color(0xFF0E2A33)),

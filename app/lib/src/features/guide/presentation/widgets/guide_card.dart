@@ -90,7 +90,7 @@ class GuideCard extends ConsumerWidget {
       if (step == GuideStep.shop) ...[
         if (shop != null)
           (
-            const HighFiveIcon(size: 24),
+            const DuckIcon(size: 24),
             loc.guide_shop_points(
               loc.shop_points(shop.gamePoints),
               loc.shop_points(shop.gamePoints + shop.winPoints),

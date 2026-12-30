@@ -6869,7 +6869,7 @@ abstract class AppLocalizations {
   /// The only text with the name of the points of the shop. Change it here to rename them.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} high five} other{{count} high fives}}'**
+  /// **'{count, plural, one{{count} TippDuck} other{{count} TippDucks}}'**
   String shop_points(int count);
 
   /// No description provided for @shop_how.
