@@ -44,8 +44,10 @@ void main() {
     String location, {
     bool isEnabled = true,
     bool hasHub = false,
+    bool hasFriends = true,
+    Size size = const Size(1320, 6000),
   }) async {
-    tester.view.physicalSize = const Size(1320, 6000);
+    tester.view.physicalSize = size;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
@@ -77,7 +79,7 @@ void main() {
           shareTextProvider.overrideWithValue((text) async => shared.add(text)),
           acceptedFriendsProvider.overrideWith(
             (_) => Stream.value([
-              for (final name in ['Anna', 'Bence'])
+              for (final name in hasFriends ? ['Anna', 'Bence'] : const [])
                 Friendship(
                   userId: 'me',
                   friendId: 'id-$name',
@@ -142,6 +144,43 @@ void main() {
     expect(cups.invited, ['id-Anna']);
     expect(find.text(loc.cups_status_missing(3)), findsOneWidget);
   });
+
+  testWidgets('the perk of the beta is told only once', (tester) async {
+    cups.hasBetaPerkNotice = true;
+    await open(tester, '/cups/new');
+    expect(find.text(loc.cups_beta_perk), findsOneWidget);
+    await open(tester, '/cups');
+    await open(tester, '/cups/new');
+    expect(find.text(loc.cups_beta_perk), findsNothing);
+  });
+
+  testWidgets(
+    'on a phone a missing name is shown, and friends are not needed',
+    (tester) async {
+      await open(
+        tester,
+        '/cups/new',
+        hasFriends: false,
+        size: const Size(1080, 1700),
+      );
+      await tester.drag(find.byType(ListView), const Offset(0, -2000));
+      await tester.pumpAndSettle();
+      expect(find.text(loc.cups_no_friends_yet), findsOneWidget);
+      expect(find.byType(TextField).hitTestable(), findsNothing);
+      await tester.tap(find.text(loc.cups_create));
+      await tester.pumpAndSettle();
+      expect(find.text(loc.teams_error_name).hitTestable(), findsOneWidget);
+      expect(tester.testTextInput.isVisible, isTrue);
+
+      await tester.enterText(find.byType(TextField), 'Office Cup');
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(ListView), const Offset(0, -2000));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(loc.cups_create));
+      await tester.pumpAndSettle();
+      expect(cups.created, hasLength(1));
+    },
+  );
 
   testWidgets('a refused cup says why', (tester) async {
     cups.refusal = 'too_many_cups';

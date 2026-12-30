@@ -91,6 +91,7 @@ class FakeCupsRepository implements CupsRepository {
 
   /// The reason a new cup is refused.
   String? refusal;
+  bool hasBetaPerkNotice = false;
   String inviteAnswer = 'invited';
   String joinAnswer = 'joined';
   String tipsAnswer = 'saved';
@@ -140,6 +141,13 @@ class FakeCupsRepository implements CupsRepository {
         length: length,
       ),
     );
+  }
+
+  @override
+  Future<bool> takeBetaPerkNotice() async {
+    final isFirst = hasBetaPerkNotice;
+    hasBetaPerkNotice = false;
+    return isFirst;
   }
 
   @override

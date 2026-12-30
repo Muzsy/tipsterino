@@ -26,6 +26,10 @@ abstract class CupsRepository {
     required int length,
   });
 
+  /// Whether to tell now that organising is free only in the beta. True once for
+  /// a user.
+  Future<bool> takeBetaPerkNotice();
+
   /// Starts the next edition with the same players invited.
   Future<CupAnswer> repeat(String cupId);
 
@@ -100,6 +104,9 @@ class SupabaseCupsRepository implements CupsRepository {
       'p_length': length,
     }),
   );
+
+  @override
+  Future<bool> takeBetaPerkNotice() => _call('take_beta_perk_notice');
 
   @override
   Future<CupAnswer> repeat(String cupId) async =>

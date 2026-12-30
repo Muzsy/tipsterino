@@ -13,6 +13,7 @@ import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/pop_in.dart';
 import 'package:tipsterino/src/shared/widgets/scene.dart';
 import 'package:tipsterino/src/shared/widgets/scene_card.dart';
+import 'package:tipsterino/src/shared/widgets/small_label.dart';
 
 /// What the membership gives, one picture for each. Only what is switched on.
 class MemberBenefits extends ConsumerWidget {
@@ -53,7 +54,7 @@ class MemberBenefits extends ConsumerWidget {
           hint: loc.membership_daily,
           footer: isMember
               ? null
-              : _FreeLabel(loc.membership_free(free), colors),
+              : SmallLabel(loc.membership_free(free), color: colors.text),
           onTap: to(route),
           isPale: false,
         ),
@@ -226,31 +227,6 @@ class _NumberScene extends StatelessWidget {
       ],
     );
   }
-}
-
-class _FreeLabel extends StatelessWidget {
-  const _FreeLabel(this.text, this.colors);
-
-  final String text;
-  final SceneColors colors;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      borderRadius: AppSkin.of(context).controlRadius,
-      border: Border.all(color: colors.text, width: 1.5),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-      child: Text(
-        text,
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-          color: colors.text,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    ),
-  );
 }
 
 /// A shirt with the name of the user between two others.
