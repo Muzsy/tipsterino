@@ -4192,14 +4192,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get admin_adjust_balance => 'Correct TippCoins';
 
   @override
-  String get admin_adjust_balance_submit => 'Correct';
+  String get admin_adjust_credit => 'Credit';
+
+  @override
+  String get admin_adjust_debit => 'Deduct';
 
   @override
   String get admin_adjust_balance_amount => 'TippCoin';
-
-  @override
-  String get admin_adjust_balance_info =>
-      'The balance changes by this much. Use a minus sign to take away.';
 
   @override
   String get admin_adjust_balance_reason_info =>
@@ -4207,7 +4206,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get admin_adjust_balance_invalid =>
-      'Enter a whole number other than zero, at most one million.';
+      'Enter a whole number above zero, at most one million.';
 
   @override
   String get admin_adjust_points => 'Correct TippDucks';
@@ -4221,7 +4220,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String admin_adjust_points_invalid(int max) {
-    return 'Enter a whole number other than zero, at most $max.';
+    return 'Enter a whole number above zero, at most $max.';
   }
 
   @override

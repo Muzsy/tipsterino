@@ -6608,23 +6608,23 @@ abstract class AppLocalizations {
   /// **'Correct TippCoins'**
   String get admin_adjust_balance;
 
-  /// No description provided for @admin_adjust_balance_submit.
+  /// No description provided for @admin_adjust_credit.
   ///
   /// In en, this message translates to:
-  /// **'Correct'**
-  String get admin_adjust_balance_submit;
+  /// **'Credit'**
+  String get admin_adjust_credit;
+
+  /// No description provided for @admin_adjust_debit.
+  ///
+  /// In en, this message translates to:
+  /// **'Deduct'**
+  String get admin_adjust_debit;
 
   /// No description provided for @admin_adjust_balance_amount.
   ///
   /// In en, this message translates to:
   /// **'TippCoin'**
   String get admin_adjust_balance_amount;
-
-  /// No description provided for @admin_adjust_balance_info.
-  ///
-  /// In en, this message translates to:
-  /// **'The balance changes by this much. Use a minus sign to take away.'**
-  String get admin_adjust_balance_info;
 
   /// No description provided for @admin_adjust_balance_reason_info.
   ///
@@ -6635,7 +6635,7 @@ abstract class AppLocalizations {
   /// No description provided for @admin_adjust_balance_invalid.
   ///
   /// In en, this message translates to:
-  /// **'Enter a whole number other than zero, at most one million.'**
+  /// **'Enter a whole number above zero, at most one million.'**
   String get admin_adjust_balance_invalid;
 
   /// No description provided for @admin_adjust_points.
@@ -6659,7 +6659,7 @@ abstract class AppLocalizations {
   /// No description provided for @admin_adjust_points_invalid.
   ///
   /// In en, this message translates to:
-  /// **'Enter a whole number other than zero, at most {max}.'**
+  /// **'Enter a whole number above zero, at most {max}.'**
   String admin_adjust_points_invalid(int max);
 
   /// No description provided for @admin_make_moderator.

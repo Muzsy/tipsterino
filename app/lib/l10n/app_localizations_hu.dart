@@ -4104,14 +4104,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get admin_adjust_balance => 'TippCoin helyesbítése';
 
   @override
-  String get admin_adjust_balance_submit => 'Helyesbítés';
+  String get admin_adjust_credit => 'Jóváírás';
+
+  @override
+  String get admin_adjust_debit => 'Levonás';
 
   @override
   String get admin_adjust_balance_amount => 'TippCoin';
-
-  @override
-  String get admin_adjust_balance_info =>
-      'Ennyivel változik az egyenleg. Levonásnál mínusz jellel írd.';
 
   @override
   String get admin_adjust_balance_reason_info =>
@@ -4119,7 +4118,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get admin_adjust_balance_invalid =>
-      'Adj meg egy nullától különböző egész számot, legfeljebb egymilliót.';
+      'Adj meg egy nullánál nagyobb egész számot, legfeljebb egymilliót.';
 
   @override
   String get admin_adjust_points => 'TippDuck helyesbítése';
@@ -4133,7 +4132,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String admin_adjust_points_invalid(int max) {
-    return 'Adj meg egy nullától különböző egész számot, legfeljebb ennyit: $max.';
+    return 'Adj meg egy nullánál nagyobb egész számot, legfeljebb ennyit: $max.';
   }
 
   @override

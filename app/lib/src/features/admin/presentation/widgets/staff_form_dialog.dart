@@ -66,6 +66,8 @@ class _StaffFormDialogState extends State<StaffFormDialog> {
     final error = _error;
     return AlertDialog(
       scrollable: true,
+      // Little is left of a phone above the keyboard.
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       title: Text(widget.title),
       content: SizedBox(
         width: 480,
