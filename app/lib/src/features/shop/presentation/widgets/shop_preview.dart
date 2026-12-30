@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/hats/hats.dart';
@@ -51,14 +50,16 @@ class ShopPreview extends StatelessWidget {
         return StyledHeroBox(
           child: Center(
             child: isLarge
-                ? _OnUser(shirt: shirt)
+                ? _NamedShirt(shirt)
                 : ShirtPicture(shirt, width: 116),
           ),
         );
       case ShopItemKind.hat:
         final hat = Hat.tryParse(product.code)!;
         return StyledHeroBox(
-          child: Center(child: isLarge ? _OnUser(hat: hat) : _SmallHat(hat)),
+          child: Center(
+            child: _WornHat(hat, height: isLarge ? 200 : 116 * 1.07),
+          ),
         );
       case ShopItemKind.challengeCard:
         return StyledHeroBox(
@@ -111,58 +112,32 @@ class ShopPreview extends StatelessWidget {
   }
 }
 
-/// The user with something new on, and with everything else that is worn.
-class _OnUser extends ConsumerWidget {
-  const _OnUser({this.hat, this.shirt});
+/// With the name of the user on it. Only what is bought is shown, not the rest of
+/// what the user wears.
+class _NamedShirt extends ConsumerWidget {
+  const _NamedShirt(this.shirt);
 
-  /// Null for the one that is worn.
-  final Hat? hat;
-  final Shirt? shirt;
+  final Shirt shirt;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final userId = ref.watch(currentUserIdProvider) ?? '';
-    final profile =
-        ref.watch(profileProvider(null)).valueOrNull?.profile ??
-        FriendProfile(id: userId, nickname: '');
-    final hat = this.hat ?? ref.watch(hatProvider(userId)).valueOrNull;
-    final shirt = this.shirt ?? ref.watch(shirtProvider(userId)).valueOrNull;
-    return Padding(
-      // The place of a hat over the avatar.
-      padding: EdgeInsets.only(
-        top: hat == null ? 0 : 96 * ProfileAvatar.seatOf(context, profile).over,
-      ),
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.end,
-          spacing: 12,
-          children: [
-            ProfileAvatar.wearing(
-              profile: profile,
-              look: null,
-              hat: hat,
-              radius: 48,
-            ),
-            if (shirt != null)
-              ShirtPicture(shirt, name: profile.nickname, width: 150),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context, WidgetRef ref) => ShirtPicture(
+    shirt,
+    name: ref.watch(profileProvider(null)).valueOrNull?.profile.nickname ?? '',
+    width: 187,
+  );
 }
 
-/// On the avatar of the user, as big as the picture of a shirt.
-class _SmallHat extends ConsumerWidget {
-  const _SmallHat(this.hat);
+/// On the avatar of the user, without anything else that is worn.
+class _WornHat extends ConsumerWidget {
+  const _WornHat(this.hat, {required this.height});
 
   final Hat hat;
 
+  /// Of the avatar with the highest hat.
+  final double height;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    const height = 116 * 1.07;
     final profile =
         ref.watch(profileProvider(null)).valueOrNull?.profile ??
         const FriendProfile(id: '', nickname: '');
