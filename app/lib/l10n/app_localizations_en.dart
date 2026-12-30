@@ -808,10 +808,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profile_stat_hit_rate => 'Hit rate';
 
   @override
-  String get profile_stat_net => 'Net result';
+  String get profile_stat_net => 'Net result, TippCoins';
 
   @override
-  String get profile_stat_biggest_win => 'Biggest payout';
+  String get profile_stat_biggest_win => 'Biggest payout, TippCoins';
 
   @override
   String get profile_stat_streak => 'Current winning streak';

@@ -83,6 +83,7 @@ Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre
 | `TeamSquad` | a csapat minden tagja az avatarjával: ki tippelt már, és mennyit hozott |
 | `ProfilePanel` | a profil teteje: név, szint, jelvények, alattuk a pályán álló avatar és mez; a sajáton az Öltöző táblája és az XP (`ProfilePitch`) |
 | `ProfilePitch` | a profilkártya alja: kinézetenként más pálya (`AppLook.pitchAsset`), rajta a labda a következő szint kapuja felé; szintlépéskor gól |
+| `StatsCard` | a profil statisztikája: a szám körvonallal, matricaként ül a rajzon, alatta a jelentése. A hosszú szám kisebb lesz, hogy kiférjen |
 | `MessageView` | üres oldal és hiba: rajz a kinézet szereplőivel, szöveg, és ha van következő lépés, gomb. A rajzot a `MessageScene` választja ki. Betöltési hibához mindig a `MessageView.error` kell |
 | `TicketPaper`, `TicketTeams`, `TipMark` | szelvény alakú kártya pecséttel, rajta a csapatok, és hogy bejött-e a tipp |
 | `EventPicture` | az Értesítések sorának rajza; új eseménytípushoz itt kell képet választani |

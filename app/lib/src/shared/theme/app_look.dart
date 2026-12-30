@@ -114,6 +114,7 @@ class LookStyle {
     required this.cardBorderWidth,
     this.outlineWidth = 0,
     this.displayScale = 1,
+    this.numberWeight = FontWeight.w800,
     required this.coin,
     required this.onCoin,
     required this.duck,
@@ -137,6 +138,10 @@ class LookStyle {
 
   /// Evens out fonts that run small or wide at the same size.
   final double displayScale;
+
+  /// Of a number with an outline, in the display font. The regular one for a
+  /// font without a bold cut: thickened, its 3 looks like an 8.
+  final FontWeight numberWeight;
 
   /// Line height of titles.
   final double displayHeight;

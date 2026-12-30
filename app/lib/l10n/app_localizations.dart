@@ -1427,13 +1427,13 @@ abstract class AppLocalizations {
   /// No description provided for @profile_stat_net.
   ///
   /// In en, this message translates to:
-  /// **'Net result'**
+  /// **'Net result, TippCoins'**
   String get profile_stat_net;
 
   /// No description provided for @profile_stat_biggest_win.
   ///
   /// In en, this message translates to:
-  /// **'Biggest payout'**
+  /// **'Biggest payout, TippCoins'**
   String get profile_stat_biggest_win;
 
   /// No description provided for @profile_stat_streak.

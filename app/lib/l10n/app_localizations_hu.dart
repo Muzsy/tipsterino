@@ -796,10 +796,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get profile_stat_hit_rate => 'Találati arány';
 
   @override
-  String get profile_stat_net => 'Nettó eredmény';
+  String get profile_stat_net => 'Nettó eredmény, TippCoin';
 
   @override
-  String get profile_stat_biggest_win => 'Legnagyobb nyeremény';
+  String get profile_stat_biggest_win => 'Legnagyobb nyeremény, TippCoin';
 
   @override
   String get profile_stat_streak => 'Jelenlegi nyerő sorozat';
