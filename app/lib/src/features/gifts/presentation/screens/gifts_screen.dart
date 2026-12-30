@@ -49,25 +49,58 @@ class GiftsScreen extends ConsumerWidget {
             for (final year in years) ...[
               const SizedBox(height: 16),
               SectionTitle('$year'),
-              GridView.extent(
-                // Two columns on a phone: the names are long words.
-                maxCrossAxisExtent: 200,
-                childAspectRatio: 0.95,
-                mainAxisSpacing: 8,
-                crossAxisSpacing: 8,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                children: [
-                  for (final gift in mine.gifts)
-                    if (gift.month.year == year) _GiftTile(gift),
-                ],
-              ),
+              _GiftGrid([
+                for (final gift in mine.gifts)
+                  if (gift.month.year == year) gift,
+              ]),
             ],
           ],
         ),
       ),
     );
   }
+}
+
+/// The gifts of a year. They come in two at a time, frame by frame: building all of
+/// them at once would hold up the page while it opens. Their places are kept.
+class _GiftGrid extends StatefulWidget {
+  const _GiftGrid(this.gifts);
+
+  final List<MonthlyGift> gifts;
+
+  @override
+  State<_GiftGrid> createState() => _GiftGridState();
+}
+
+class _GiftGridState extends State<_GiftGrid> {
+  int _shown = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _showMore();
+  }
+
+  void _showMore() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!mounted) return;
+    setState(() => _shown += 2);
+    if (_shown < widget.gifts.length) _showMore();
+  });
+
+  @override
+  Widget build(BuildContext context) => GridView.extent(
+    // Two columns on a phone: the names are long words.
+    maxCrossAxisExtent: 200,
+    childAspectRatio: 0.95,
+    mainAxisSpacing: 8,
+    crossAxisSpacing: 8,
+    shrinkWrap: true,
+    physics: const NeverScrollableScrollPhysics(),
+    children: [
+      for (final (i, gift) in widget.gifts.indexed)
+        i < _shown ? _GiftTile(gift) : const SizedBox.shrink(),
+    ],
+  );
 }
 
 class _GiftTile extends StatelessWidget {
