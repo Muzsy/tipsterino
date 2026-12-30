@@ -1965,6 +1965,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feed_reaction_unicorn => 'Rare as a unicorn';
 
   @override
+  String profile_xp_to_level(String xp, int level, String article) {
+    String _temp0 = intl.Intl.selectLogic(article, {
+      'other': '$xp XP to level $level',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String profile_level_reached(int level, String article) {
+    String _temp0 = intl.Intl.selectLogic(article, {
+      'other': 'You reached level $level!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String profile_goal(int level) {
+    return 'Goal! Level $level';
+  }
+
+  @override
   String get level_rewards_title => 'Level rewards';
 
   @override

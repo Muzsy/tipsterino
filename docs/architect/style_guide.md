@@ -72,7 +72,7 @@ Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre
 | `ShelfItem` | egy holmi az Öltöző polcán; a színe és a formája a `RoomStyle`-ból jön, leírása: `docs/core_logic/changing_room.md` |
 | `SectionTitle` | blokk címe, mellette hivatkozással |
 | `ProgressSegments` | haladás lépésenként, a regisztrációnál |
-| `PitchProgress` | feladat és szint haladása: labda a kapu felé |
+| `PitchProgress` | feladat, kihívás és a Szintjutalmak ablak haladása: labda a kapu felé |
 | `RobotPicture` | a gép, minden kinézetben másképp; ikon helyett mindig ez |
 | `SceneGround`, `SceneCanvas` | rajzos jelenet háttere és vászna a Játék fülön és a Klubtagság oldalon, a kinézet `friendScene`, `machineScene` és `cupScene` színeivel |
 | `ScenePoster`, `SceneTile`, `ScenePanel` | kártya a saját színén rajzzal, kártya fölül képpel, és doboz a kinézet mintájával. `CardGrid` teszi őket egymás mellé |
@@ -81,7 +81,8 @@ Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre
 | `MachineScene`, `SpeechBubble` | a játékos és a robot, amelyik mond is valamit |
 | `Podium` | a Ranglista első három helye; azonos helyezés azonos magasságú fokon áll |
 | `TeamSquad` | a csapat minden tagja az avatarjával: ki tippelt már, és mennyit hozott |
-| `ProfilePanel` | a profil teteje: avatar, mez, név, szint |
+| `ProfilePanel` | a profil teteje: név, szint, jelvények, alattuk a pályán álló avatar és mez; a sajáton az Öltöző táblája és az XP (`ProfilePitch`) |
+| `ProfilePitch` | a profilkártya alja: kinézetenként más pálya (`PitchGroundPainter`), rajta a labda a következő szint kapuja felé; szintlépéskor gól |
 | `MessageView` | üres oldal és hiba: rajz a kinézet szereplőivel, szöveg, és ha van következő lépés, gomb. A rajzot a `MessageScene` választja ki. Betöltési hibához mindig a `MessageView.error` kell |
 | `TicketPaper`, `TicketTeams`, `TipMark` | szelvény alakú kártya pecséttel, rajta a csapatok, és hogy bejött-e a tipp |
 | `EventPicture` | az Értesítések sorának rajza; új eseménytípushoz itt kell képet választani |
@@ -121,10 +122,11 @@ Klubok címerét nem használjuk, csak a színeiket. Új klub egy sor a `team_co
 
 1. `looks/<név>_look.dart`: egy `LookStyle` világos és sötét palettával, betűkkel, sarkokkal és a csapat rajzával.
 2. Egy sor az `AppLook` felsorolásban. A neve mentésre kerül, később ne nevezd át.
-3. Rajzok: `app/assets/looks/<név>/` alatt `banner.svg` (1200 × 300), `panel.svg` (720 × 900) és `avatars/` minden `ProfileAvatar.drawnKeys` kulcshoz. A profilkártya telefonon a `banner.svg` felső 40%-át hagyja szabadon; ha ott nem látszik a lényeg, kell egy `header.svg` is (1200 × 300, feljebb tolt rajzzal), és egy sor az `AppLook.headerAsset` alatt. A mappák a `pubspec.yaml` fájlba is bekerülnek.
+3. A profilkártya pályája: egy ág a `PitchGroundPainter`-ben, és ha kell, a kapu és a pálya vonalának színe ugyanott (`pitch_ground.dart`).
+4. Rajzok: `app/assets/looks/<név>/` alatt `banner.svg` (1200 × 300), `panel.svg` (720 × 900) és `avatars/` minden `ProfileAvatar.drawnKeys` kulcshoz. A profilkártya telefonon a `banner.svg` felső 40%-át hagyja szabadon; ha ott nem látszik a lényeg, kell egy `header.svg` is (1200 × 300, feljebb tolt rajzzal), és egy sor az `AppLook.headerAsset` alatt. A mappák a `pubspec.yaml` fájlba is bekerülnek.
    A Játék fül rajzai a `play/` mappába kerülnek (`AppLook.playDrawings`), a jelenetek színei a `LookStyle`-ba. Az elrejtett szövegeknek is kell hely a képen: `BannerWordsPainter`.
    Az Öltözőhöz `room.webp`, `play/gift.svg` és egy ág a `RoomStyle`-ban kell: `docs/core_logic/changing_room.md`.
-4. Új betű: a `.ttf` és a licence az `app/fonts/` mappába, a család a `pubspec.yaml` fájlba. Külső szerverről nem tölthető. A böngésző induláskor minden betűt letölt, ezért a fájlban csak a latin betűk és az írásjelek maradjanak (nagyjából 80 kB alatt), ha a licenc engedi az átalakítást (nincs benne „Reserved Font Name”).
-5. A kinézet és az avatarok neve magyarul és angolul: `look_labels.dart` és a két `.arb` fájl.
-6. Ha kell: `outlineWidth` vonalat húz a fő gombok és a `HeroBox` köré, a `displayScale` kiegyenlíti a kicsinek vagy szélesnek látszó címbetűt.
-7. A `look_test.dart` minden kinézetet végigellenőriz.
+5. Új betű: a `.ttf` és a licence az `app/fonts/` mappába, a család a `pubspec.yaml` fájlba. Külső szerverről nem tölthető. A böngésző induláskor minden betűt letölt, ezért a fájlban csak a latin betűk és az írásjelek maradjanak (nagyjából 80 kB alatt), ha a licenc engedi az átalakítást (nincs benne „Reserved Font Name”).
+6. A kinézet és az avatarok neve magyarul és angolul: `look_labels.dart` és a két `.arb` fájl.
+7. Ha kell: `outlineWidth` vonalat húz a fő gombok és a `HeroBox` köré, a `displayScale` kiegyenlíti a kicsinek vagy szélesnek látszó címbetűt.
+8. A `look_test.dart` minden kinézetet végigellenőriz.
