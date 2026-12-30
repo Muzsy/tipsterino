@@ -12,7 +12,7 @@ import '../../domain/gift.dart';
 import '../gift_labels.dart';
 import '../state/gifts_providers.dart';
 import '../widgets/club_badge.dart';
-import '../widgets/gift_picture.dart';
+import '../widgets/gift_thumbnail.dart';
 import '../widgets/gift_sheet.dart';
 
 /// The gifts of the user, and the ones that come this year.
@@ -95,12 +95,10 @@ class _GiftTile extends StatelessWidget {
                 child: Center(
                   child: FittedBox(
                     // What the user does not have is paler.
-                    child: Opacity(
+                    child: GiftThumbnail(
+                      gift.gift,
+                      width: gift.gift.kind == GiftKind.avatar ? 72 : 96,
                       opacity: gift.isOwned ? 1 : 0.45,
-                      child: GiftPicture(
-                        gift.gift,
-                        width: gift.gift.kind == GiftKind.avatar ? 72 : 96,
-                      ),
                     ),
                   ),
                 ),

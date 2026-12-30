@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -128,6 +129,14 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('avatar_gift_polar')));
     await tester.pumpAndSettle();
     expect(profiles.avatars, ['gift_polar']);
+  });
+
+  testWidgets('every gift has a small picture', (tester) async {
+    // Made by scripts/gift_thumbnails.mjs.
+    for (final gift in Gift.values) {
+      final file = 'assets/gifts/small/${gift.name}.webp';
+      expect((await rootBundle.load(file)).lengthInBytes, isPositive);
+    }
   });
 
   testWidgets('a celebration is put on and taken off', (tester) async {
