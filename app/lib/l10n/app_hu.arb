@@ -1788,7 +1788,7 @@
   "play_closed_empty_hint": "Az első végigjátszott játékod ide kerül.",
   "chat_empty_hint": "Írd meg az első üzenetet!",
   "surprise_names": "Fanni|Kornél|Lili",
-  "surprise_players": "Fej Elek|Szer Elek|Cser Elek\nTipp Elek|Les Elek|Véd Elek\nRúg Ottó|Csel Géza|Passz Pál\nGól Ica|Kapus Éva|Csel Csilla\nÖcsi|Cucu|Csikar\nMister|Kapitány|Szerti\nFalábú|Vasfejű|Gumikezű\nVillám|Rakéta|Csiga\nPárduc|Tigris|Cica\nPisti|Józsi|Laci\nBéla bá|Feri bá|Lali bá\nSzotyi|Perec|Tea\nBalos|Jobbos|Ablakos\nNagyi|Nagypapi|Bodri",
+  "surprise_players": "Puskás|Kocsis|Czibor\nGrosics|Bozsik|Hidegkuti\nÖcsi|Cucu|Csikar\nAlbert|Bene|Farkas\nTörőcsik|Nyilasi|Détári\nSzoboszlai|Gulácsi|Sallai\nKirály|Gera|Dzsudzsák\nSebes|Baróti|Rossi\nPelé|Maradona|Cruyff\nMessi|Ronaldo|Neymar\nZizou|CR7|Fenomeno\nKaiser|Bomber|La Pulga\nFerguson|Mourinho|Klopp\nJasin|Buffon|Neuer",
   "surprise_sentences": "Nem|volt|les!\nMég|egy|meccs!\nBíró!|Hol a|szemed?\nCsak|még|öt perc!\nMa is|jó nap|lesz!\nKi látta|a|labdát?\nEz|bement|volna!\nKapufa!|Megint|kapufa!\nItt járt|a|kacsa\nKérek|egy|szotyit!\nA pálya|jó volt,|mi nem\nA labda|kerek,|sajnos\nPszt!|Alszik|a kapus\nEz nem|hiba,|ez csel!\nAnya,|benn|vagyok!\n4-4-2|vagy|4-3-3?\nNézd|csak,|ki van itt!\nInnen|még|megvan!\nMajdnem|gól|volt!\nHol|a|félidő?\nKi kér|még|teát?\nDrukkolj|velem|is!",
   "surprise_days": "01-01=Boldog|új|évet!\n02-14=Szeretem|a|focit\n04-01=Ez nem|áprilisi|tréfa\n05-23=7 : 1|Budapest|1954\n05-25=0–3-ról|is van|élet!\n06-22=3 : 3|Lyon|2016\n07-13=Az első|vb-meccs|1930\n08-02=Helsinki|1952|arany\n11-25=6 : 3|London|1953\n12-06=Jó|voltál|idén?\n12-24=Békés|boldog|ünnepet!\n12-25=Békés|boldog|ünnepet!\n12-31=Jövőre|veled|ugyanitt!",
   "surprise_cheer": "Hajrá, {first},\n{second} és {third}!",
