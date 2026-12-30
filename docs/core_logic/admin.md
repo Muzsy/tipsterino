@@ -9,7 +9,7 @@ Az `/admin` oldalon, a Beállításokból nyílik, és csak a kezelőknek látsz
 | Figyelmeztetés, üzenet törlése, név cseréje | igen | igen |
 | Felfüggesztés | legfeljebb 30 nap | határozatlan ideig is |
 | Ki jelentett, e-mail-cím, egyenleg, utolsó belépés | nem | igen |
-| Egyenleg helyesbítése, fiók törlése, moderátor kijelölése, beállítások | nem | igen |
+| TippCoin és TippDuck helyesbítése (jóváírás, levonás), fiók törlése, moderátor kijelölése, beállítások | nem | igen |
 
 Admin ellen senki, moderátor ellen csak admin intézkedhet. Saját maga ellen senki.
 
@@ -56,7 +56,8 @@ Minden admin jelzést kap, amikor egy új játékos megerősíti az e-mail-cím�
 ## Szabályok
 - A jogosultságot minden `staff_…` függvény elején a `require_staff()` ellenőrzi. A `staff` és a `staff_decisions` táblát a kliens nem éri el. Új kezelői függvénynél is ez legyen az első sor.
 - Ugyanarról az üzenetről, profilról vagy csapatnévről szóló jelentések egy kártyán vannak, és együtt zárulnak le.
-- Egy döntés több intézkedést is tartalmazhat. Vagy mind megtörténik, vagy egyik sem.
+- Egy döntés több intézkedést is tartalmazhat. Vagy mind megtörténik, vagy egyik sem. A TippCoin és a TippDuck helyesbítése (`adjust_balance`, `adjust_points`) nem lehet egy döntésben, mert közös az összeg mezőjük.
+- A TippDuck helyesbítéséről a játékos az appban nem kap jelzést, a TippCoinéról igen. Ki, mikor, mennyit és miért adott, az Intézkedések között marad meg.
 - Az ÁSZF e-mailes értesítést ígér minden döntésről. Az app nem küld levelet: az admin az Intézkedések fülön kész szöveggel nyitja meg a levelezőjét, majd elküldöttnek jelöli. A moderátor döntése is itt várja az admint.
 - Fióktörlés előtt kell levelet írni, mert a törléssel a cím és a döntések is eltűnnek.
 - A felfüggesztés az `auth.users.banned_until` mező: a belépést és a token megújítását a Supabase utasítja el. A már kiadott token legfeljebb egy óráig él; addig triggerek tiltják az üzenetet, a csapatchatet, a barátkérést és a csapatnevet.

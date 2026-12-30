@@ -187,7 +187,14 @@ class _UserView extends ConsumerWidget {
                     loc.dateTime(time),
                   ),
                 if (user.balance case final balance?)
-                  LabelValueRow(loc.admin_user_balance, loc.coins(balance)),
+                  LabelValueRow(
+                    loc.admin_user_balance,
+                    [
+                      loc.coins(balance),
+                      if (user.points case final points?)
+                        loc.shop_points(points),
+                    ].join(' · '),
+                  ),
                 if (user.teamName case final team?)
                   LabelValueRow(
                     loc.admin_user_team,
@@ -232,6 +239,14 @@ class _UserView extends ConsumerWidget {
                   onPressed: () =>
                       _open(context, ref, AdjustBalanceDialog(user: profile)),
                   child: Text(loc.admin_adjust_balance),
+                ),
+                OutlinedButton(
+                  onPressed: () => _open(
+                    context,
+                    ref,
+                    AdjustBalanceDialog(user: profile, isPoints: true),
+                  ),
+                  child: Text(loc.admin_adjust_points),
                 ),
                 OutlinedButton(
                   onPressed: () => _setModerator(

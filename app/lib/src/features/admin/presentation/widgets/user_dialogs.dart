@@ -56,11 +56,17 @@ class _LiftSuspensionDialogState extends ConsumerState<LiftSuspensionDialog> {
   }
 }
 
-/// Adds to the balance of [user], or takes away from it.
+/// Adds to the TippCoins of [user], or takes away from them. With [isPoints] the
+/// same for the points of the shop.
 class AdjustBalanceDialog extends ConsumerStatefulWidget {
-  const AdjustBalanceDialog({super.key, required this.user});
+  const AdjustBalanceDialog({
+    super.key,
+    required this.user,
+    this.isPoints = false,
+  });
 
   final FriendProfile user;
+  final bool isPoints;
 
   @override
   ConsumerState<AdjustBalanceDialog> createState() =>
@@ -68,7 +74,8 @@ class AdjustBalanceDialog extends ConsumerStatefulWidget {
 }
 
 class _AdjustBalanceDialogState extends ConsumerState<AdjustBalanceDialog> {
-  static const _maxAmount = 1000000;
+  /// Against typing mistakes. A shop item costs a few dozen points at most.
+  int get _maxAmount => widget.isPoints ? 1000 : 1000000;
 
   final _amount = TextEditingController();
   final _reason = TextEditingController();
@@ -86,13 +93,16 @@ class _AdjustBalanceDialogState extends ConsumerState<AdjustBalanceDialog> {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
+    final isPoints = widget.isPoints;
     return StaffFormDialog(
-      title: loc.admin_adjust_balance,
+      title: isPoints ? loc.admin_adjust_points : loc.admin_adjust_balance,
       submitLabel: loc.admin_adjust_balance_submit,
       validate: () {
         final value = _value;
         if (value == null || value == 0 || value.abs() > _maxAmount) {
-          return loc.admin_adjust_balance_invalid;
+          return isPoints
+              ? loc.admin_adjust_points_invalid(_maxAmount)
+              : loc.admin_adjust_balance_invalid;
         }
         return _reason.text.trim().isEmpty ? loc.admin_reason_missing : null;
       },
@@ -101,7 +111,9 @@ class _AdjustBalanceDialogState extends ConsumerState<AdjustBalanceDialog> {
           .decide(
             DecisionRequest(
               userId: widget.user.id,
-              actions: const {StaffAction.adjustBalance},
+              actions: {
+                isPoints ? StaffAction.adjustPoints : StaffAction.adjustBalance,
+              },
               reason: _reason.text.trim(),
               amount: _value,
             ),
@@ -111,7 +123,9 @@ class _AdjustBalanceDialogState extends ConsumerState<AdjustBalanceDialog> {
           controller: _amount,
           keyboardType: const TextInputType.numberWithOptions(signed: true),
           decoration: InputDecoration(
-            labelText: loc.admin_adjust_balance_amount,
+            labelText: isPoints
+                ? loc.admin_adjust_points_amount
+                : loc.admin_adjust_balance_amount,
             helperText: loc.admin_adjust_balance_info,
             helperMaxLines: 2,
           ),
@@ -121,7 +135,9 @@ class _AdjustBalanceDialogState extends ConsumerState<AdjustBalanceDialog> {
           maxLength: 500,
           decoration: InputDecoration(
             labelText: loc.admin_reason,
-            helperText: loc.admin_adjust_balance_reason_info,
+            helperText: isPoints
+                ? loc.admin_adjust_points_reason_info
+                : loc.admin_adjust_balance_reason_info,
             helperMaxLines: 2,
           ),
         ),

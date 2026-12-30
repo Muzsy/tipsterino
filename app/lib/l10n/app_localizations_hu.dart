@@ -4086,7 +4086,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get admin_lift_suspension => 'Felfüggesztés feloldása';
 
   @override
-  String get admin_adjust_balance => 'Egyenleg helyesbítése';
+  String get admin_adjust_balance => 'TippCoin helyesbítése';
 
   @override
   String get admin_adjust_balance_submit => 'Helyesbítés';
@@ -4105,6 +4105,21 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get admin_adjust_balance_invalid =>
       'Adj meg egy nullától különböző egész számot, legfeljebb egymilliót.';
+
+  @override
+  String get admin_adjust_points => 'TippDuck helyesbítése';
+
+  @override
+  String get admin_adjust_points_amount => 'TippDuck';
+
+  @override
+  String get admin_adjust_points_reason_info =>
+      'A felhasználó az appban nem kap róla jelzést, csak a levélben, ha elküldöd.';
+
+  @override
+  String admin_adjust_points_invalid(int max) {
+    return 'Adj meg egy nullától különböző egész számot, legfeljebb ennyit: $max.';
+  }
 
   @override
   String get admin_make_moderator => 'Moderátorrá teszem';

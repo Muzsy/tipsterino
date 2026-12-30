@@ -56,10 +56,16 @@ extension AdminLabels on AppLocalizations {
         StaffAction.adjustBalance => admin_done_adjust_balance(
           signedCoins(decision.amount ?? 0),
         ),
+        StaffAction.adjustPoints => admin_done_adjust_balance(
+          _signed(decision.amount ?? 0, shop_points),
+        ),
       },
   ];
 
-  String signedCoins(int amount) => '${amount > 0 ? '+' : ''}${coins(amount)}';
+  String signedCoins(int amount) => _signed(amount, coins);
+
+  String _signed(int amount, String Function(int) label) =>
+      '${amount > 0 ? '+' : ''}${label(amount)}';
 
   /// Text of the email that the terms promise: the decision, the reason, and how
   /// to object.

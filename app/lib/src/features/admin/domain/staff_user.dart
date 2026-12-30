@@ -44,6 +44,7 @@ class StaffUser {
     this.isEmailConfirmed = false,
     this.lastSignInAt,
     this.balance,
+    this.points,
   });
 
   factory StaffUser.fromMap(Map<String, dynamic> map) => StaffUser(
@@ -62,6 +63,7 @@ class StaffUser {
     isEmailConfirmed: map['is_email_confirmed'] == true,
     lastSignInAt: _time(map['last_sign_in_at']),
     balance: map['balance'] as int?,
+    points: map['points'] as int?,
   );
 
   final FriendProfile profile;
@@ -89,6 +91,9 @@ class StaffUser {
   final bool isEmailConfirmed;
   final DateTime? lastSignInAt;
   final int? balance;
+
+  /// Points of the shop.
+  final int? points;
 }
 
 DateTime? _time(Object? value) =>
