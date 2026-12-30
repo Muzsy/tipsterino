@@ -70,6 +70,7 @@ Kapcsoló: `team_challenges_enabled`, alapból 0. Bekapcsolni ott szabad, ahol a
 - **Ki látja:** a mostani tagok, a csatlakozásuk óta írt üzeneteket. A letiltott pár egyik tagja sem látja a másik üzeneteit.
 - **Élő frissítés:** a `team_messages` táblából a kliens csak az azonosítót és a csapatot olvashatja. A realtime ezért csak azt jelzi, hogy változott valami; a tartalom mindig a `get_team_messages()` válasza. Belépéskor, kilépéskor és a csapatmeccs változásakor is kerül bejegyzés a chatbe, ezért a jelzésre a csapat és a heti meccs is újra betöltődik.
 - **Események** ugyanitt: `joined`, `left`, `round` (indul a forduló), `match` (vége egy meccsnek, és ki találta el), `result` (a csapatmeccs vége), `challenge_…` (a csapatkihívás lépései). Olvasatlannak nem számítanak.
+- **Olvasottság:** a saját üzenet sarkában egy pipa az elküldött, kettő az olvasott, mellette az, hányan olvasták (`read_by`). Csak szám, név nélkül. Az számít, aki az üzenet írásakor már tag volt; a letiltott pár egymásét nem látja. A chat csak akkor számít olvasottnak, ha látszik is: takart oldalon vagy rejtett lapon nem (`ReadsMessages`). A baráti chatben ugyanez a `messages.read_at` alapján működik, szám nélkül.
 - **Korlát:** legfeljebb 2000 karakter, percenként 20 üzenet.
 - **Törlés:** csak a kapitány törölhet, a helye megmarad. A jelentés a szöveg másolatát őrzi.
 - **Megőrzés:** a fiókkal együtt a saját üzenetek, a csapat bezárásával az egész chat törlődik.

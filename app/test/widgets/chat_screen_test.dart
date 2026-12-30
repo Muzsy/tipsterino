@@ -62,6 +62,9 @@ class FakeChatRepository implements ChatRepository {
   final List<SendCall> _sentMessages = [];
   List<SendCall> get sentMessages => List.unmodifiable(_sentMessages);
 
+  void receive(List<ChatMessage> messages) => _messagesController.add(messages);
+
+  int readCalls = 0;
   bool markConversationAsReadCalled = false;
   String? lastCurrentUserId;
   String? lastFriendId;
@@ -80,6 +83,7 @@ class FakeChatRepository implements ChatRepository {
     required String currentUserId,
     required String friendId,
   }) async {
+    readCalls++;
     markConversationAsReadCalled = true;
     lastCurrentUserId = currentUserId;
     lastFriendId = friendId;
@@ -426,6 +430,76 @@ void main() {
       await tester.tap(find.text(_loc.common_retry));
       await tester.pumpAndSettle();
       expect(find.text('Hello!'), findsOneWidget);
+    });
+  });
+
+  group('ChatScreen: read or not', () {
+    ChatMessage message({required bool isMine, DateTime? readAt}) =>
+        ChatMessage(
+          id: isMine ? 'mine' : 'theirs',
+          senderId: isMine ? 'current-user-123' : 'friend-123',
+          receiverId: isMine ? 'friend-123' : 'current-user-123',
+          content: 'Hello!',
+          createdAt: DateTime.utc(2026),
+          readAt: readAt,
+        );
+
+    testWidgets('an own message has one tick, two once it is read', (
+      tester,
+    ) async {
+      final repository = FakeChatRepository(
+        initialMessages: [message(isMine: true)],
+      );
+      await tester.pumpWidget(
+        _buildChatScreen(friendId: 'friend-123', repository: repository),
+      );
+      await _openChat(tester);
+      expect(find.byIcon(Icons.done), findsOneWidget);
+      expect(find.byTooltip(_loc.chat_sent), findsOneWidget);
+
+      repository.receive([message(isMine: true, readAt: DateTime.utc(2026))]);
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.done), findsNothing);
+      expect(find.byIcon(Icons.done_all), findsOneWidget);
+      expect(find.byTooltip(_loc.chat_read), findsOneWidget);
+
+      // Nobody has to be told whether they read it themselves.
+      repository.receive([message(isMine: false, readAt: DateTime.utc(2026))]);
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.done_all), findsNothing);
+    });
+
+    testWidgets('only what the user can see counts as read', (tester) async {
+      final repository = FakeChatRepository();
+      await tester.pumpWidget(
+        _buildChatScreen(friendId: 'friend-123', repository: repository),
+      );
+      await _openChat(tester);
+      expect(repository.readCalls, 1);
+
+      // Another page over the chat.
+      final router = GoRouter.of(tester.element(find.byType(TextField)));
+      unawaited(router.push('/users/friend-123'));
+      await tester.pumpAndSettle();
+      repository.receive([message(isMine: false)]);
+      await tester.pumpAndSettle();
+      expect(repository.readCalls, 1);
+      router.pop();
+      await tester.pumpAndSettle();
+      expect(repository.readCalls, 2);
+
+      // Another browser tab.
+      tester.binding
+        ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+        ..handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      repository.receive([message(isMine: false)]);
+      await tester.pump(const Duration(seconds: 1));
+      expect(repository.readCalls, 2);
+      tester.binding
+        ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+        ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      expect(repository.readCalls, 3);
     });
   });
 

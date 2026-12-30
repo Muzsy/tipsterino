@@ -2168,6 +2168,24 @@ abstract class AppLocalizations {
   /// **'No messages yet'**
   String get chat_empty_state;
 
+  /// No description provided for @chat_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get chat_sent;
+
+  /// No description provided for @chat_read.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get chat_read;
+
+  /// No description provided for @teams_chat_read_by.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Read by 1 teammate} other{Read by {count} teammates}}'**
+  String teams_chat_read_by(int count);
+
   /// No description provided for @chat_error_empty.
   ///
   /// In en, this message translates to:

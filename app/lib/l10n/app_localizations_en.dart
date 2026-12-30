@@ -1304,6 +1304,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chat_empty_state => 'No messages yet';
 
   @override
+  String get chat_sent => 'Sent';
+
+  @override
+  String get chat_read => 'Read';
+
+  @override
+  String teams_chat_read_by(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Read by $count teammates',
+      one: 'Read by 1 teammate',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get chat_error_empty => 'Cannot send an empty message.';
 
   @override
