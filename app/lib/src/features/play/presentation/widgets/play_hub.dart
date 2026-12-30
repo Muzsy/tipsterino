@@ -8,6 +8,7 @@ import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/cups/presentation/screens/cups_screen.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
+import 'package:tipsterino/src/features/membership/membership.dart';
 import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
 import 'package:tipsterino/src/features/tasks/presentation/widgets/task_card.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
@@ -30,7 +31,8 @@ class PlayHub extends ConsumerWidget {
     ref
       ..invalidate(teamProvider)
       ..invalidate(taskBoardProvider)
-      ..invalidate(leaderboardProvider);
+      ..invalidate(leaderboardProvider)
+      ..invalidate(membershipProvider);
   }
 
   @override

@@ -64,7 +64,8 @@ class ProfileScreen extends ConsumerWidget {
         ..invalidate(taskBoardProvider)
         ..invalidate(shopProvider)
         ..invalidate(myShirtProvider)
-        ..invalidate(myGiftsProvider),
+        ..invalidate(myGiftsProvider)
+        ..invalidate(membershipProvider),
       child: Scaffold(
         appBar: AppBar(
           title: Text(loc.profileTab),

@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/src/core/settings/app_settings.dart';
+import 'package:tipsterino/src/features/home/presentation/state/home_providers.dart';
+import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
 
 import '../../domain/bet_slip.dart';
@@ -102,7 +104,11 @@ class TicketSubmissionNotifier extends Notifier<TicketSubmissionState> {
         state = const TicketSubmissionState();
         ref
           ..invalidate(walletBalanceProvider)
-          ..invalidate(ticketListProvider(false));
+          ..invalidate(ticketListProvider(false))
+          // The page that shows these stays alive, and does not load again when
+          // the user is back within seconds.
+          ..invalidate(homeOpenTicketsProvider)
+          ..invalidate(taskBoardProvider);
         return ticketId;
       case final SubmitRefused refusal:
         slipNotifier.unlock();
