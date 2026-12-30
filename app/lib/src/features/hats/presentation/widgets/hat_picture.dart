@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../domain/hat.dart';
+import '../../domain/hat_seat.dart';
 
 /// The drawing of a hat. It is made for a head that is a circle: [HatOn] puts it
 /// there.
@@ -30,6 +31,7 @@ class HatOn extends StatelessWidget {
     super.key,
     required this.hat,
     required this.diameter,
+    this.seat = HatSeat.round,
     this.isFramed = false,
     required this.child,
   });
@@ -38,6 +40,7 @@ class HatOn extends StatelessWidget {
 
   /// Of [child], with its frame.
   final double diameter;
+  final HatSeat seat;
 
   /// Whether a part of the [diameter] is a frame around the picture.
   final bool isFramed;
@@ -47,19 +50,27 @@ class HatOn extends StatelessWidget {
   Widget build(BuildContext context) {
     final hat = this.hat;
     if (hat == null) return child;
-    // It covers the top of the frame, so it is a bit bigger than the picture.
-    final head = diameter * (isFramed ? 0.87 : 1);
-    final inset = (diameter - head) / 2;
+    // Without a head it covers the top of the frame, so it is a bit bigger.
+    final picture =
+        diameter *
+        (!isFramed
+            ? 1
+            : seat == HatSeat.round
+            ? 0.87
+            : 0.8);
+    final inset = (diameter - picture) / 2;
     const area = HatPicture.area;
+    const rim = HatSeat.round;
+    final unit = picture / 100 * seat.width / rim.width;
     return Stack(
       clipBehavior: Clip.none,
       children: [
         child,
         Positioned(
-          left: inset + head * area.left / 100,
-          top: inset + head * area.top / 100,
+          left: inset + picture * seat.x / 100 + unit * (area.left - rim.x),
+          top: inset + picture * seat.y / 100 + unit * (area.top - rim.y),
           child: IgnorePointer(
-            child: HatPicture(hat, width: head * area.width / 100),
+            child: HatPicture(hat, width: unit * area.width),
           ),
         ),
       ],

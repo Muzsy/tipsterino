@@ -10,6 +10,7 @@ class ScenePlayer extends StatefulWidget {
     required this.scene,
     required this.duration,
     this.isPlaying = true,
+    this.isLooping = false,
     this.radius,
     required this.builder,
   });
@@ -19,12 +20,18 @@ class ScenePlayer extends StatefulWidget {
   final Duration duration;
   final bool isPlaying;
 
+  /// Plays it again and again, for a small picture. A tap does nothing then.
+  final bool isLooping;
+
   /// Of the corners. Null: the same as the cards.
   final double? radius;
 
   /// Builds the scene in [size]. The animation goes from 0 to 1.
   final Widget Function(BuildContext context, Animation<double> progress)
   builder;
+
+  /// Of the time of a loop, that the end is shown for.
+  static const _pause = 0.12;
 
   /// Of the drawings.
   static const size = Size(320, 190);
@@ -40,6 +47,9 @@ class _ScenePlayerState extends State<ScenePlayer>
     duration: widget.duration,
     value: 1,
   );
+  late final Animation<double> _shown = _progress.drive(
+    CurveTween(curve: const Interval(0, 1 - ScenePlayer._pause)),
+  );
   bool _hasStarted = false;
 
   @override
@@ -52,7 +62,13 @@ class _ScenePlayerState extends State<ScenePlayer>
 
   void _play() {
     if (!widget.isPlaying || MediaQuery.disableAnimationsOf(context)) return;
-    _progress.forward(from: 0);
+    if (widget.isLooping) {
+      _progress
+        ..value = 0
+        ..repeat(period: widget.duration * (1 / (1 - ScenePlayer._pause)));
+    } else {
+      _progress.forward(from: 0);
+    }
   }
 
   @override
@@ -79,12 +95,15 @@ class _ScenePlayerState extends State<ScenePlayer>
         child: FittedBox(
           child: SizedBox.fromSize(
             size: ScenePlayer.size,
-            child: widget.builder(context, _progress),
+            child: widget.builder(
+              context,
+              widget.isLooping ? _shown : _progress,
+            ),
           ),
         ),
       ),
     );
-    if (!widget.isPlaying) return scene;
+    if (!widget.isPlaying || widget.isLooping) return scene;
     return GestureDetector(
       excludeFromSemantics: true,
       onTap: _play,
