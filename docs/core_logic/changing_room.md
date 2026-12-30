@@ -4,13 +4,13 @@ Egy helyen cseréli a játékos az avatarját, a mezét, a kitűzött jelvényei
 
 | Polc | Mikor látszik | Honnan van a holmi |
 | --- | --- | --- |
-| Avatar | mindig | a kinézet rajzai, a monogram és a megkapott ajándékok (`gifts.md`) |
+| Avatar | mindig | a kinézet rajzai, a monogram és a megkapott ajándékok (`gifts.md`); alattuk a megvett sapkák, ha van (`shop.md`) |
 | Mez | `own_shirt_enabled` | a saját terv, a megvett kész mezek, az Őskacsa mez (`shirts.md`, `shop.md`, `first_players.md`) |
 | Jelvény, keret, cím | `level_rewards_enabled` | a szintek jutalmai (`xp_and_tasks.md`) |
 
 ## Működés
 - Mentés gomb nincs: amire a játékos koppint, az rögtön rajta van, és az app elmenti (`outfitProvider`). Gyors koppintásoknál csak az utolsó állapot megy el. A mentés akkor is befejeződik, ha a játékos közben elhagyja az oldalt. Ha nem sikerül, visszakerül rá, ami a szerveren van, és üzenetet kap.
-- Csak az megy a szerverre, ami változott: `setAvatar`, `wear_shirt`, `set_look`.
+- Csak az megy a szerverre, ami változott: `setAvatar`, `wear_shirt`, `use_shop_item` (sapka), `set_look`.
 - „Mez nélkül”: a mez nem látszik senkinek, de a saját terv megmarad. Törölni a mez tervezőjében lehet.
 - Az első jelvény az avatarra kerül, a többi a név alá. A helyek között nincs lyuk, ezért az üres hely az első üres helyet jelenti (`pinBadge`).
 - A legmagasabb keret vagy cím választása „mindig a legmagasabb”-ként mentődik, így a következő szinttel együtt nő.

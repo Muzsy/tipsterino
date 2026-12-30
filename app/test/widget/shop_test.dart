@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:tipsterino/l10n/app_localizations_en.dart';
+import 'package:tipsterino/l10n/app_localizations_hu.dart';
 import 'package:tipsterino/src/app/app.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
@@ -16,16 +17,23 @@ import 'package:tipsterino/src/features/bets/domain/ticket.dart';
 import 'package:tipsterino/src/features/bets/presentation/state/tickets_providers.dart';
 import 'package:tipsterino/src/features/challenges/presentation/screens/challenge_screen.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
+import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/hats/hats.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/profile_screen.dart';
 import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/shop/presentation/screens/shop_screen.dart';
 import 'package:tipsterino/src/features/shop/presentation/shop_colors.dart';
+import 'package:tipsterino/src/features/shop/presentation/shop_labels.dart';
 import 'package:tipsterino/src/features/shop/presentation/widgets/duck_splash.dart';
 import 'package:tipsterino/src/features/shop/presentation/widgets/shop_preview.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/features/teams/presentation/state/teams_providers.dart';
+import 'package:tipsterino/src/shared/theme/app_look.dart';
+import 'package:tipsterino/src/shared/theme/app_theme.dart';
 
 import '../support/fake_challenges_repository.dart';
+import '../support/fake_hats_repository.dart';
 import '../support/fake_shop_repository.dart';
 import '../support/fake_teams_repository.dart';
 import '../support/fake_tickets_repository.dart';
@@ -92,13 +100,21 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  Future<void> openShelf(WidgetTester tester, String name) async {
+    await tester.tap(find.byKey(ValueKey('tab_$name')));
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('something is bought, used and taken off', (tester) async {
     await open(tester, '/shop');
     expect(find.text('12 TippDucks'), findsOneWidget);
+    await openShelf(tester, 'emoji');
     // The unknown product of a newer server is left out.
-    expect(find.byType(ShopPreview), findsNWidgets(3));
+    expect(find.byType(ShopPreview), findsOneWidget);
     // What is sold is seen before it is opened.
     expect(find.bySemanticsLabel(loc.emoji_laugh), findsOneWidget);
+    await openShelf(tester, 'challenge');
+    expect(find.byType(ShopPreview), findsNWidgets(2));
 
     await tap(tester, 'Night match');
     await tap(tester, loc.shop_buy(loc.shop_points(10)));
@@ -124,6 +140,7 @@ void main() {
   ) async {
     shop.balance = 30;
     await open(tester, '/shop');
+    await openShelf(tester, 'challenge');
     Future<void> buy(String name, int price) async {
       await tap(tester, name);
       await tester.tap(find.text(loc.shop_buy(loc.shop_points(price))));
@@ -158,6 +175,7 @@ void main() {
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await open(tester, '/shop');
+    await openShelf(tester, 'challenge');
     await tap(tester, 'Night match');
     await tester.tap(find.text(loc.shop_buy(loc.shop_points(10))));
     for (var i = 0; i < 10; i++) {
@@ -170,6 +188,7 @@ void main() {
 
   testWidgets('a new price has to be seen first', (tester) async {
     await open(tester, '/shop');
+    await openShelf(tester, 'emoji');
     await tap(tester, loc.shop_emoji_joy);
     shop.prices['emoji_joy'] = 7;
     await tap(tester, loc.shop_buy(loc.shop_points(5)));
@@ -300,6 +319,7 @@ void main() {
       ..isCaptain = false
       ..prices['crest_paw'] = 10;
     await open(tester, '/shop');
+    await openShelf(tester, 'team');
     await tap(tester, 'Paw');
     await tap(tester, loc.shop_buy(loc.shop_points(10)));
     expect(find.text(loc.shop_crest_captain), findsOneWidget);
@@ -317,10 +337,11 @@ void main() {
 
   test('text can be read on every challenge card and celebration', () {
     final cards = ShopProduct.values.where(
-      (product) => const {
-        ShopItemKind.challengeCard,
-        ShopItemKind.celebration,
-      }.contains(product.kind),
+      (product) =>
+          product.kind == ShopItemKind.challengeCard ||
+          // A scene has nothing written on it.
+          (product.kind == ShopItemKind.celebration &&
+              !CelebrationScene.has(product)),
     );
     for (final card in cards) {
       final colors = CardColors.of(card)!;
@@ -351,6 +372,7 @@ void main() {
       ..balance = 20
       ..prices['shirt_tiger'] = 20;
     await open(tester, '/shop');
+    await openShelf(tester, 'shirts');
     await tap(tester, 'Tiger stripes');
     await tap(tester, loc.shop_buy(loc.shop_points(20)));
     expect(shop.used, {'shirt_tiger'});
@@ -376,13 +398,170 @@ void main() {
     expect(Directory('assets/crests').listSync(), hasLength(11));
   });
 
+  test('every hat, card and scene has its picture', () {
+    final hats = ShopProduct.values.where(
+      (product) => product.kind == ShopItemKind.hat,
+    );
+    expect(
+      hats.map((product) => product.code).toSet(),
+      Hat.values.map((hat) => hat.code).toSet(),
+    );
+    final pictures = [
+      for (final hat in Hat.values) 'hats/${hat.name}',
+      for (final product in ShopProduct.values)
+        if (CardColors.of(product)?.picture case final name?) 'cards/$name',
+    ];
+    for (final picture in pictures) {
+      for (final size in ['', '_small']) {
+        expect(
+          File('assets/shop/$picture$size.webp').existsSync(),
+          isTrue,
+          reason: '$picture$size',
+        );
+      }
+    }
+    for (final season in ShopSeason.values) {
+      expect(CardColors.of(season.card)?.picture, isNotNull);
+    }
+  });
+
+  void sellSnow() {
+    shop
+      ..prices.addAll({'hat_bobble': 10, 'card_snow': 10, 'hat_cap': 10})
+      ..seasons.addAll({'hat_bobble': 'snow', 'card_snow': 'snow'})
+      ..fresh.add('hat_cap')
+      ..season = {'code': 'snow', 'ends_on': '2027-01-31'}
+      ..nextSeason = {'code': 'carnival', 'starts_on': '2027-02-01'};
+  }
+
+  testWidgets('a collection is sold with its last day', (tester) async {
+    sellSnow();
+    await open(tester, '/shop');
+    expect(find.text('Available until January 31'), findsOneWidget);
+    expect(find.text(loc.shop_season_again), findsOneWidget);
+    expect(find.byType(ShopPreview), findsNWidgets(3));
+
+    await tap(tester, loc.shop_hat_bobble);
+    expect(
+      find.text(loc.shop_season_item('Available until January 31')),
+      findsOneWidget,
+    );
+    await tap(tester, loc.shop_buy(loc.shop_points(10)));
+    expect(shop.used, {'hat_bobble'});
+    expect(find.text(loc.shop_season_kept), findsOneWidget);
+  });
+
+  testWidgets('after a collection its things stay with the owner', (
+    tester,
+  ) async {
+    sellSnow();
+    shop
+      ..season = null
+      ..prices.remove('card_snow')
+      ..owned.add('hat_bobble')
+      ..unsold.add('hat_bobble');
+    await open(tester, '/shop');
+    expect(find.text(loc.shop_season_again), findsNothing);
+    expect(find.text(loc.shop_season_next('February 1')), findsOneWidget);
+    expect(find.text(loc.shop_hat_bobble), findsNothing);
+
+    await openShelf(tester, 'hats');
+    await tap(tester, loc.shop_hat_bobble);
+    expect(find.text(loc.shop_season_over), findsOneWidget);
+    await tap(tester, loc.shop_use);
+    expect(shop.used, {'hat_bobble'});
+  });
+
+  testWidgets('a collection of a newer server is left out', (tester) async {
+    shop
+      ..season = {'code': 'future', 'ends_on': '2027-03-31'}
+      ..nextSeason = {'code': 'future_too', 'starts_on': '2027-04-01'};
+    await open(tester, '/shop');
+    expect(find.text('12 TippDucks'), findsOneWidget);
+    expect(find.text(loc.shop_season_again), findsNothing);
+  });
+
+  test('the last day is written right in Hungarian', () {
+    final hungarian = AppLocalizationsHu();
+    expect(hungarian.shopUntil(DateTime(2027, 1, 31)), 'Január 31-ig kapható');
+    expect(hungarian.shopUntil(DateTime(2027, 11)), 'November 1-jéig kapható');
+  });
+
+  testWidgets('a celebration that is a scene plays over the score', (
+    tester,
+  ) async {
+    challenges.closed = [
+      testChallenge(
+        'c1',
+        status: 'finished',
+        result: 'won',
+        style: {
+          'card': 'card_snow',
+          'celebration': 'celebration_ducks',
+          'my_phrase': null,
+          'their_phrase': 'duck_1',
+        },
+      ),
+    ];
+    await open(tester, '/challenges/c1');
+    expect(find.byType(CelebrationScene), findsOneWidget);
+    final box = tester.widget<StyledHeroBox>(find.byType(StyledHeroBox));
+    expect(box.card, ShopProduct.cardSnow);
+    expect(box.celebration, isNull);
+    expect(find.bySemanticsLabel(loc.emoji_duck_laugh), findsOneWidget);
+  });
+
+  testWidgets('a hat is seen on every avatar of its owner', (tester) async {
+    final hats = FakeHatsRepository()..worn = {'friend': Hat.crown};
+    Future<void> show(FriendProfile profile, double radius) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          key: UniqueKey(),
+          overrides: [
+            hatsRepositoryProvider.overrideWithValue(hats),
+            appSettingsProvider.overrideWith(
+              (_) async => AppSettings(settings),
+            ),
+            supabaseConfigProvider.overrideWithValue(
+              const SupabaseConfiguration(isConfigured: false),
+            ),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.of(AppLook.stickers, Brightness.light),
+            home: Center(
+              child: ProfileAvatar(profile: profile, radius: radius),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    const friend = FriendProfile(id: 'friend', nickname: 'Friend');
+    await show(friend, 20);
+    expect(tester.widget<HatPicture>(find.byType(HatPicture)).hat, Hat.crown);
+    // It takes as much place as without a hat.
+    expect(tester.getSize(find.byType(ProfileAvatar)), const Size(40, 40));
+    await show(friend, 48);
+    expect(tester.getSize(find.byType(ProfileAvatar)), const Size(96, 96));
+    await show(const FriendProfile(id: 'other', nickname: 'Other'), 20);
+    expect(find.byType(HatPicture), findsNothing);
+    settings['shop_enabled'] = 0;
+    await show(friend, 20);
+    expect(find.byType(HatPicture), findsNothing);
+  });
+
   testWidgets('large text fits in the shop', (tester) async {
+    sellSnow();
     shop.prices.addAll({'card_derby': 10, 'crest_paw': 15, 'crest_fire': 15});
     await open(tester, '/shop', size: const Size(1080, 24000));
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.pumpAndSettle();
-    expect(find.byType(ShopPreview), findsNWidgets(6));
+    for (final shelf in ['now', 'hats', 'challenge', 'emoji', 'team']) {
+      await openShelf(tester, shelf);
+      expect(find.byType(ShopPreview), findsWidgets);
+    }
   });
 
   test('what a newer server sends is skipped', () {

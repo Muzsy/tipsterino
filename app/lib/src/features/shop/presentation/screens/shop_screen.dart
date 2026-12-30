@@ -1,25 +1,46 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/guide/guide.dart';
+import 'package:tipsterino/src/features/hats/hats.dart';
 import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/surprises/surprises.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/app_sheet.dart';
 import 'package:tipsterino/src/shared/widgets/hero_box.dart';
+import 'package:tipsterino/src/shared/widgets/picture_tabs.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../../domain/shop.dart';
 import '../shop_labels.dart';
 import '../state/shop_providers.dart';
 import '../widgets/duck_icon.dart';
+import '../widgets/duck_in_hat.dart';
+import '../widgets/season_card.dart';
+import '../widgets/emoji_picture.dart';
 import '../widgets/shop_item_sheet.dart';
 import '../widgets/shop_preview.dart';
+import '../widgets/team_crest.dart';
 import '../widgets/ticket_rescue_picture.dart';
+
+/// The parts of the shop, in the order of their tabs.
+enum _Shelf {
+  now([]),
+  shirts([ShopItemKind.shirt]),
+  hats([ShopItemKind.hat]),
+  challenge([ShopItemKind.challengeCard, ShopItemKind.celebration]),
+  emoji([ShopItemKind.emoji]),
+  team([ShopItemKind.teamCrest]);
+
+  const _Shelf(this.kinds);
+
+  final List<ShopItemKind> kinds;
+}
 
 /// The points of the user, how to get more, and what they can buy.
 class ShopScreen extends ConsumerStatefulWidget {
@@ -33,6 +54,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
   /// While something moves on the page, the rest of it is shown as images. A
   /// browser would draw every picture again in each frame.
   final _still = SnapshotController();
+  var _shelf = _Shelf.now;
 
   @override
   void dispose() {
@@ -66,10 +88,18 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                     spot: GuideSpot.shop,
                     child: _Header(shop, still: _still),
                   ),
-                  for (final kind in ShopItemKind.values)
-                    ..._section(context, loc, shop, kind),
-                  if (ref.watch(ticketRescueEnabledProvider))
-                    SnapshotWidget(controller: _still, child: const _Rescue()),
+                  const SizedBox(height: 12),
+                  _tabs(loc, shop),
+                  if (_shelf == _Shelf.now) ...[
+                    ..._now(loc, shop),
+                    if (ref.watch(ticketRescueEnabledProvider))
+                      SnapshotWidget(
+                        controller: _still,
+                        child: const _Rescue(),
+                      ),
+                  ] else
+                    for (final kind in _shelf.kinds)
+                      ..._section(context, loc, shop, kind),
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     child: Text(
@@ -90,13 +120,140 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
     );
   }
 
+  Widget _tabs(AppLocalizations loc, Shop shop) {
+    bool has(ShopItemKind kind) =>
+        shop.items.any((item) => item.product.kind == kind);
+    final skin = AppSkin.of(context);
+    return SnapshotWidget(
+      controller: _still,
+      child: ClipRRect(
+        borderRadius: skin.controlRadius,
+        child: PictureTabs(
+          label: loc.shop_shelves,
+          tabs: [
+            for (final shelf in _Shelf.values)
+              if (shelf == _Shelf.now || shelf.kinds.any(has))
+                (
+                  value: shelf,
+                  name: switch (shelf) {
+                    _Shelf.now => loc.shop_shelf_now,
+                    _Shelf.challenge => loc.shop_shelf_challenge,
+                    _Shelf.team => loc.shop_shelf_team,
+                    _ => loc.shopKind(shelf.kinds.single),
+                  },
+                  picture: switch (shelf) {
+                    _Shelf.now => SvgPicture.asset(
+                      'assets/play/shop.svg',
+                      height: 34,
+                    ),
+                    _Shelf.shirts => ShirtPicture(
+                      ReadyShirt.melon.shirt,
+                      width: 33,
+                      isBlank: true,
+                    ),
+                    _Shelf.hats => const FittedBox(
+                      child: HatAlone(Hat.propeller, width: 78),
+                    ),
+                    _Shelf.challenge => ClipRRect(
+                      borderRadius: BorderRadius.circular(6),
+                      child: Image.asset(
+                        'assets/shop/scenes/ducks.webp',
+                        height: 30,
+                        excludeFromSemantics: true,
+                      ),
+                    ),
+                    _Shelf.emoji => const EmojiPicture(
+                      ShopEmoji.laugh,
+                      size: 33,
+                    ),
+                    _Shelf.team => const TeamCrest(
+                      ShopProduct.crestLion,
+                      size: 34,
+                    ),
+                  },
+                ),
+          ],
+          current: _shelf,
+          onOpen: (shelf) => setState(() => _shelf = shelf),
+        ),
+      ),
+    );
+  }
+
+  /// The collection of the season, and one of each kind from the new things.
+  List<Widget> _now(AppLocalizations loc, Shop shop) {
+    final current = shop.season;
+    final collection = [
+      if (current != null)
+        for (final item in shop.items)
+          if (item.season == current.season) item,
+    ];
+    final fresh = [
+      for (final kind in ShopItemKind.values)
+        ?shop.items
+            .where((item) => item.isNew && item.product.kind == kind)
+            .firstOrNull,
+    ];
+    bool isWide(ShopItem item) => item.product.kind == ShopItemKind.emoji;
+    return [
+      const SizedBox(height: 16),
+      if (collection.isNotEmpty)
+        SeasonCard(
+          current!,
+          items: _Tiles(
+            still: _still,
+            columns: 2,
+            children: [for (final item in collection) _ItemTile(item)],
+          ),
+        )
+      else if (shop.nextSeason case final next?)
+        SnapshotWidget(controller: _still, child: NextSeasonCard(next)),
+      if (fresh.isNotEmpty) ...[
+        const SizedBox(height: 8),
+        SectionTitle(loc.shop_new),
+        const SizedBox(height: 8),
+        _Tiles(
+          still: _still,
+          columns: 2,
+          children: [
+            for (final item in fresh)
+              if (!isWide(item)) _ItemTile(item),
+          ],
+        ),
+        for (final item in fresh)
+          if (isWide(item))
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: _Tiles(
+                still: _still,
+                columns: 1,
+                children: [_ItemTile(item)],
+              ),
+            ),
+      ],
+    ];
+  }
+
   List<Widget> _section(
     BuildContext context,
     AppLocalizations loc,
     Shop shop,
     ShopItemKind kind,
   ) {
-    final items = shop.items.where((item) => item.product.kind == kind);
+    final all = shop.items.where((item) => item.product.kind == kind);
+    // What is sold only now comes first, then the new ones, and last what the user
+    // has from earlier collections.
+    int rank(ShopItem item) => !item.isSold
+        ? 3
+        : item.season != null
+        ? 0
+        : item.isNew
+        ? 1
+        : 2;
+    final items = [
+      for (var place = 0; place <= 3; place++)
+        ...all.where((item) => rank(item) == place),
+    ];
     if (items.isEmpty) return const [];
     return [
       const SizedBox(height: 8),
@@ -125,7 +282,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
 }
 
 /// Rows of equally wide tiles. A last row with fewer of them is filled as well.
-/// With large text there is one in a row.
+/// With large text there is one in a row, in a wide window twice [columns].
 class _Tiles extends StatelessWidget {
   const _Tiles({
     required this.still,
@@ -139,9 +296,14 @@ class _Tiles extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final columns = MediaQuery.textScalerOf(context).scale(10) > 14
-        ? 1
-        : this.columns;
+    if (MediaQuery.textScalerOf(context).scale(10) > 14) return _rows(1);
+    return LayoutBuilder(
+      builder: (_, constraints) =>
+          _rows(constraints.maxWidth > 680 ? columns * 2 : columns),
+    );
+  }
+
+  Widget _rows(int columns) {
     return Column(
       spacing: 8,
       children: [
@@ -476,7 +638,9 @@ class _HeaderState extends ConsumerState<_Header> {
                       onPoke: ref.watch(surprisesEnabledProvider)
                           ? _poke
                           : null,
-                      child: const DuckIcon(size: 46),
+                      child: DuckInHat(
+                        (shop.season ?? shop.nextSeason)?.season.hat,
+                      ),
                     ),
                     Flexible(
                       child: Text(

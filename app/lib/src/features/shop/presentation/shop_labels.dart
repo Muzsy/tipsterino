@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 import 'package:tipsterino/l10n/app_localizations.dart';
 
 import '../domain/shop.dart';
@@ -5,6 +7,7 @@ import '../domain/shop.dart';
 extension ShopLabels on AppLocalizations {
   String shopKind(ShopItemKind kind) => switch (kind) {
     ShopItemKind.shirt => shop_shirts,
+    ShopItemKind.hat => shop_hats,
     ShopItemKind.emoji => shop_emoji,
     ShopItemKind.celebration => shop_celebrations,
     ShopItemKind.challengeCard => shop_cards,
@@ -13,6 +16,7 @@ extension ShopLabels on AppLocalizations {
 
   String shopKindHint(ShopItemKind kind) => switch (kind) {
     ShopItemKind.shirt => shop_shirts_hint,
+    ShopItemKind.hat => shop_hats_hint,
     ShopItemKind.emoji => shop_emoji_hint,
     ShopItemKind.celebration => shop_celebrations_hint,
     ShopItemKind.challengeCard => shop_cards_hint,
@@ -52,6 +56,53 @@ extension ShopLabels on AppLocalizations {
     ShopProduct.emojiJoy => shop_emoji_joy,
     ShopProduct.emojiMad => shop_emoji_mad,
     ShopProduct.emojiMatch => shop_emoji_match,
+    ShopProduct.celebrationSnowballs => shop_celebration_snowballs,
+    ShopProduct.celebrationPinata => shop_celebration_pinata,
+    ShopProduct.celebrationTrophy => shop_celebration_trophy,
+    ShopProduct.celebrationPumpkin => shop_celebration_pumpkin,
+    ShopProduct.celebrationDucks => shop_celebration_ducks,
+    ShopProduct.celebrationWave => shop_celebration_wave,
+    ShopProduct.cardSnow => shop_card_snow,
+    ShopProduct.cardCarnival => shop_card_carnival,
+    ShopProduct.cardPodium => shop_card_podium,
+    ShopProduct.cardSpooky => shop_card_spooky,
+    ShopProduct.cardRain => shop_card_rain,
+    ShopProduct.cardStreet => shop_card_street,
+    ShopProduct.shirtKnit => shop_shirt_knit,
+    ShopProduct.shirtHarlequin => shop_shirt_harlequin,
+    ShopProduct.shirtGold => shop_shirt_gold,
+    ShopProduct.shirtBones => shop_shirt_bones,
+    ShopProduct.shirtDucky => shop_shirt_ducky,
+    ShopProduct.shirtMelon => shop_shirt_melon,
+    ShopProduct.shirtNeon => shop_shirt_neon,
+    ShopProduct.hatCap => shop_hat_cap,
+    ShopProduct.hatViking => shop_hat_viking,
+    ShopProduct.hatPropeller => shop_hat_propeller,
+    ShopProduct.hatCrown => shop_hat_crown,
+    ShopProduct.hatCowboy => shop_hat_cowboy,
+    ShopProduct.hatChef => shop_hat_chef,
+    ShopProduct.hatBobble => shop_hat_bobble,
+    ShopProduct.hatJester => shop_hat_jester,
+    ShopProduct.hatLaurel => shop_hat_laurel,
+    ShopProduct.hatWitch => shop_hat_witch,
+    ShopProduct.emojiDuck => shop_emoji_duck,
+  };
+
+  String shopDay(DateTime day) => DateFormat.MMMMd(localeName).format(day);
+
+  /// The last day that a collection is sold.
+  String shopUntil(DateTime day) {
+    // The suffix comes after the number, without the dot of the date.
+    final date = shopDay(day).replaceFirst(RegExp(r'\.$'), '');
+    final text = shop_season_until(date, day.day == 1 ? 'yes' : 'other');
+    return text[0].toUpperCase() + text.substring(1);
+  }
+
+  String shopSeason(ShopSeason season) => switch (season) {
+    ShopSeason.snow => shop_season_snow,
+    ShopSeason.carnival => shop_season_carnival,
+    ShopSeason.finals => shop_season_finals,
+    ShopSeason.halloween => shop_season_halloween,
   };
 
   String shopEmoji(ShopEmoji emoji) => switch (emoji) {
@@ -75,5 +126,11 @@ extension ShopLabels on AppLocalizations {
     ShopEmoji.gloves => emoji_gloves,
     ShopEmoji.fan => emoji_fan,
     ShopEmoji.onFire => emoji_on_fire,
+    ShopEmoji.duckLaugh => emoji_duck_laugh,
+    ShopEmoji.duckCool => emoji_duck_cool,
+    ShopEmoji.duckLove => emoji_duck_love,
+    ShopEmoji.duckCry => emoji_duck_cry,
+    ShopEmoji.duckAngry => emoji_duck_angry,
+    ShopEmoji.duckShock => emoji_duck_shock,
   };
 }

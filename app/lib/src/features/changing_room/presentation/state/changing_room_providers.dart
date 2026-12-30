@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/first_players/first_players.dart';
 import 'package:tipsterino/src/features/gifts/gifts.dart';
+import 'package:tipsterino/src/features/hats/hats.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/level_looks_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
@@ -20,6 +21,7 @@ final wardrobeProvider = Provider.autoDispose<AsyncValue<Wardrobe>>((ref) {
   final profile = ref.watch(profileProvider(null));
   final rewards = ref.watch(levelRewardsProvider);
   final shirts = ref.watch(myShirtProvider);
+  final hats = ref.watch(myHatsProvider);
   final gifts = ref.watch(myGiftsProvider);
   final user = profile.valueOrNull;
   if (user == null) {
@@ -30,7 +32,7 @@ final wardrobeProvider = Provider.autoDispose<AsyncValue<Wardrobe>>((ref) {
             profile.stackTrace ?? StackTrace.empty,
           );
   }
-  for (final state in [rewards, shirts, gifts]) {
+  for (final state in [rewards, shirts, hats, gifts]) {
     if (state.isLoading && !state.hasValue && !state.hasError) {
       return const AsyncLoading();
     }
@@ -40,6 +42,7 @@ final wardrobeProvider = Provider.autoDispose<AsyncValue<Wardrobe>>((ref) {
       profile: user.profile,
       rewards: rewards.valueOrNull,
       shirts: shirts.valueOrNull,
+      hats: hats.valueOrNull,
       gifts: [
         for (final gift in gifts.valueOrNull?.gifts ?? const <MonthlyGift>[])
           if (gift.isOwned && gift.gift.kind == GiftKind.avatar) gift.gift,
@@ -101,6 +104,7 @@ class OutfitNotifier extends Notifier<OutfitState> {
     bool isSameUser() => ref.read(currentUserIdProvider) == userId;
     final profiles = ref.read(profileRepositoryProvider);
     final shirts = ref.read(shirtsRepositoryProvider);
+    final hats = ref.read(hatsRepositoryProvider);
     final looks = ref.read(levelLooksRepositoryProvider);
     var saved = wardrobe.worn;
     try {
@@ -113,6 +117,7 @@ class OutfitNotifier extends Notifier<OutfitState> {
           await profiles!.setAvatar(key);
         }
         if (draft.shirt != saved.shirt) await shirts!.wear(draft.shirt);
+        if (draft.hat != saved.hat) await hats!.wear(draft.hat);
         if (draft.look case final look? when !draft.hasSameLook(saved)) {
           await looks!.save(look);
         }
@@ -140,6 +145,8 @@ class OutfitNotifier extends Notifier<OutfitState> {
       ..invalidate(profileProvider)
       ..invalidate(shirtLoaderProvider)
       ..invalidate(myShirtProvider)
+      ..invalidate(hatLoaderProvider)
+      ..invalidate(myHatsProvider)
       ..invalidate(lookLoaderProvider)
       ..invalidate(levelRewardsProvider)
       ..invalidate(myGiftsProvider)
@@ -150,6 +157,7 @@ class OutfitNotifier extends Notifier<OutfitState> {
       await Future.wait([
         ref.read(profileProvider(null).future),
         ref.read(myShirtProvider.future),
+        ref.read(myHatsProvider.future),
         ref.read(levelRewardsProvider.future),
       ]);
     } catch (error) {

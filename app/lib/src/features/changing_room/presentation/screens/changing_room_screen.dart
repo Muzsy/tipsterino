@@ -10,6 +10,7 @@ import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.d
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/gifts/gifts.dart';
+import 'package:tipsterino/src/features/hats/hats.dart';
 import 'package:tipsterino/src/features/profile/domain/level_look.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/level_looks_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
@@ -17,6 +18,7 @@ import 'package:tipsterino/src/features/profile/presentation/widgets/level_frame
 import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/theme/room_style.dart';
+import 'package:tipsterino/src/shared/widgets/picture_tabs.dart';
 
 import '../../domain/outfit.dart';
 import '../state/changing_room_providers.dart';
@@ -47,6 +49,7 @@ class ChangingRoomScreen extends ConsumerWidget {
                 ..invalidate(profileProvider(null))
                 ..invalidate(levelRewardsProvider)
                 ..invalidate(myShirtProvider)
+                ..invalidate(myHatsProvider)
                 ..invalidate(myGiftsProvider),
             )
           : const Center(child: CircularProgressIndicator()),
@@ -296,64 +299,18 @@ class _Tabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final palette = AppSkin.of(context).palette;
-    return Semantics(
-      container: true,
+    return PictureTabs(
       label: loc.room_shelves,
-      child: Material(
-        color: palette.card,
-        child: Row(
-          children: [
-            for (final shelf in shelves)
-              Expanded(
-                child: Semantics(
-                  button: true,
-                  selected: shelf == current,
-                  label: _name(loc, shelf),
-                  excludeSemantics: true,
-                  onTap: () => onOpen(shelf),
-                  child: InkWell(
-                    key: ValueKey('tab_${shelf.name}'),
-                    onTap: () => onOpen(shelf),
-                    child: Container(
-                      padding: const EdgeInsets.fromLTRB(2, 8, 2, 4),
-                      decoration: BoxDecoration(
-                        color: shelf == current ? palette.tint : null,
-                        border: Border(
-                          bottom: BorderSide(
-                            color: shelf == current
-                                ? palette.primary
-                                : palette.cardBorder,
-                            width: 4,
-                          ),
-                        ),
-                      ),
-                      child: Column(
-                        spacing: 4,
-                        children: [
-                          SizedBox(
-                            height: 36,
-                            child: Center(child: _picture(context, shelf)),
-                          ),
-                          Text(
-                            _name(loc, shelf),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.labelMedium
-                                ?.copyWith(
-                                  color: palette.ink,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
+      tabs: [
+        for (final shelf in shelves)
+          (
+            value: shelf,
+            name: _name(loc, shelf),
+            picture: _picture(context, shelf),
+          ),
+      ],
+      current: current,
+      onOpen: onOpen,
     );
   }
 
@@ -374,6 +331,7 @@ class _Tabs extends StatelessWidget {
     return switch (shelf) {
       Shelf.avatar => ProfileAvatar.wearing(
         look: null,
+        hat: outfit.hat,
         radius: 18,
         profile: FriendProfile(
           id: '',

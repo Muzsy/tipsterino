@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../domain/shop.dart';
 
 /// Colours of a challenge card, and of the stage of a celebration when there is no
-/// card. The same in every look, so what is bought is what
+/// card. A celebration that is a scene has none. The same in every look, so what is bought is what
 /// both players see. Text must keep a contrast of 4.5:1 on every colour of [back].
 @immutable
 class CardColors {
@@ -12,6 +12,7 @@ class CardColors {
     required this.onBack,
     required this.figure,
     required this.detail,
+    this.picture,
   });
 
   static CardColors? of(ShopProduct? product) => _cards[product];
@@ -24,6 +25,10 @@ class CardColors {
 
   /// The larger parts of the drawing.
   final Color detail;
+
+  /// The name of the picture that is the background. The text has a glow of [back]
+  /// then.
+  final String? picture;
 }
 
 const _cards = {
@@ -50,6 +55,48 @@ const _cards = {
     onBack: Color(0xFFFFFFFF),
     figure: Color(0xFFFFD27A),
     detail: Color(0xFFFF6A2B),
+  ),
+  ShopProduct.cardSnow: CardColors(
+    back: [Color(0xFF0B1B4A)],
+    onBack: Color(0xFFFFFFFF),
+    figure: Color(0xFFFFE66B),
+    detail: Color(0xFFFFFFFF),
+    picture: 'snow',
+  ),
+  ShopProduct.cardCarnival: CardColors(
+    back: [Color(0xFF2A0B45)],
+    onBack: Color(0xFFFFFFFF),
+    figure: Color(0xFFFFE66B),
+    detail: Color(0xFFFFD02E),
+    picture: 'carnival',
+  ),
+  ShopProduct.cardPodium: CardColors(
+    back: [Color(0xFF0E1740)],
+    onBack: Color(0xFFFFFFFF),
+    figure: Color(0xFFFFE66B),
+    detail: Color(0xFFFFD02E),
+    picture: 'podium',
+  ),
+  ShopProduct.cardSpooky: CardColors(
+    back: [Color(0xFF1B0B35)],
+    onBack: Color(0xFFFFFFFF),
+    figure: Color(0xFFFFE66B),
+    detail: Color(0xFFFF8F26),
+    picture: 'spooky',
+  ),
+  ShopProduct.cardRain: CardColors(
+    back: [Color(0xFF13263A)],
+    onBack: Color(0xFFFFFFFF),
+    figure: Color(0xFFFFE66B),
+    detail: Color(0xFFA9D6E6),
+    picture: 'rain',
+  ),
+  ShopProduct.cardStreet: CardColors(
+    back: [Color(0xFF3A150C)],
+    onBack: Color(0xFFFFFFFF),
+    figure: Color(0xFFFFE66B),
+    detail: Color(0xFFFFCE7A),
+    picture: 'street',
   ),
   ShopProduct.celebrationConfetti: CardColors(
     back: [Color(0xFF2A1068), Color(0xFF5A1E9C)],

@@ -1,5 +1,6 @@
 export 'domain/shop.dart';
 export 'presentation/state/shop_providers.dart';
+export 'presentation/widgets/celebration_scene.dart';
 export 'presentation/widgets/challenge_emoji.dart';
 export 'presentation/widgets/emoji_choice.dart';
 export 'presentation/widgets/emoji_picture.dart';

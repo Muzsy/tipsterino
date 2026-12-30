@@ -135,6 +135,9 @@ flutter:
     - assets/gifts/small/
     - assets/play/
     - assets/shirts/
+    - assets/shop/cards/
+    - assets/shop/hats/
+    - assets/shop/scenes/
     - assets/tip_helper/
     - assets/reactions/
     - assets/trophies/

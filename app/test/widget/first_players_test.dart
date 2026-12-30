@@ -148,6 +148,8 @@ void main() {
     shop.prices['shirt_og'] = 1;
     shop.owned.add('shirt_og');
     await open(tester, '/shop');
+    await tester.tap(find.byKey(const ValueKey('tab_shirts')));
+    await tester.pumpAndSettle();
     expect(find.text(loc.og_not_sold), findsOneWidget);
     await tester.tap(find.text(loc.og_not_sold));
     await tester.pumpAndSettle();

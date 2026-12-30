@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 140 344 80">
+<g>
+<g fill="#131c52">
+<circle cx="11" cy="177" r="8.5"/>
+<rect x="1" y="185" width="20" height="40" rx="8"/>
+</g>
+<g fill="#131c52">
+<circle cx="34" cy="177" r="8.5"/>
+<rect x="24" y="185" width="20" height="40" rx="8"/>
+<path d="M26 191l-7-26M42 191l7-26" stroke="#131c52" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g fill="#131c52">
+<circle cx="57" cy="177" r="8.5"/>
+<rect x="47" y="185" width="20" height="40" rx="8"/>
+</g>
+<g fill="#131c52">
+<circle cx="80" cy="177" r="8.5"/>
+<rect x="70" y="185" width="20" height="40" rx="8"/>
+<path d="M72 191l-7-26M88 191l7-26" stroke="#131c52" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g fill="#131c52">
+<circle cx="103" cy="177" r="8.5"/>
+<rect x="93" y="185" width="20" height="40" rx="8"/>
+</g>
+<g fill="#131c52">
+<circle cx="126" cy="177" r="8.5"/>
+<rect x="116" y="185" width="20" height="40" rx="8"/>
+<path d="M118 191l-7-26M134 191l7-26" stroke="#131c52" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g fill="#131c52">
+<circle cx="149" cy="177" r="8.5"/>
+<rect x="139" y="185" width="20" height="40" rx="8"/>
+</g>
+<g fill="#131c52">
+<circle cx="172" cy="177" r="8.5"/>
+<rect x="162" y="185" width="20" height="40" rx="8"/>
+<path d="M164 191l-7-26M180 191l7-26" stroke="#131c52" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g fill="#131c52">
+<circle cx="195" cy="177" r="8.5"/>
+<rect x="185" y="185" width="20" height="40" rx="8"/>
+</g>
+<g fill="#131c52">
+<circle cx="218" cy="177" r="8.5"/>
+<rect x="208" y="185" width="20" height="40" rx="8"/>
+<path d="M210 191l-7-26M226 191l7-26" stroke="#131c52" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g fill="#131c52">
+<circle cx="241" cy="177" r="8.5"/>
+<rect x="231" y="185" width="20" height="40" rx="8"/>
+</g>
+<g fill="#131c52">
+<circle cx="264" cy="177" r="8.5"/>
+<rect x="254" y="185" width="20" height="40" rx="8"/>
+<path d="M256 191l-7-26M272 191l7-26" stroke="#131c52" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g fill="#131c52">
+<circle cx="287" cy="177" r="8.5"/>
+<rect x="277" y="185" width="20" height="40" rx="8"/>
+</g>
+<g fill="#131c52">
+<circle cx="310" cy="177" r="8.5"/>
+<rect x="300" y="185" width="20" height="40" rx="8"/>
+<path d="M302 191l-7-26M318 191l7-26" stroke="#131c52" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g fill="#131c52">
+<circle cx="333" cy="177" r="8.5"/>
+<rect x="323" y="185" width="20" height="40" rx="8"/>
+</g>
+</g>
+</svg>

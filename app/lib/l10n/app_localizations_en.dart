@@ -4536,6 +4536,174 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shop_shirt_nineties => 'Nineties';
 
   @override
+  String get shop_shelves => 'Shelves';
+
+  @override
+  String get shop_shelf_now => 'Now';
+
+  @override
+  String get shop_shelf_challenge => 'Challenge';
+
+  @override
+  String get shop_shelf_team => 'Team';
+
+  @override
+  String get shop_new => 'New in the shop';
+
+  @override
+  String get shop_hats => 'Hats';
+
+  @override
+  String get shop_hats_hint =>
+      'They fit every avatar, and are seen wherever your avatar is.';
+
+  @override
+  String get shop_season_snow => 'Snow match';
+
+  @override
+  String get shop_season_carnival => 'Carnival';
+
+  @override
+  String get shop_season_finals => 'Month of finals';
+
+  @override
+  String get shop_season_halloween => 'Halloween';
+
+  @override
+  String shop_season_until(String day, String isFirst) {
+    return 'Available until $day';
+  }
+
+  @override
+  String get shop_season_again =>
+      'It is back next year. What you buy stays yours.';
+
+  @override
+  String shop_season_next(String day) {
+    return 'The next collection arrives on $day.';
+  }
+
+  @override
+  String shop_season_item(String until) {
+    return '$until, and again next year. If you buy it, it stays yours.';
+  }
+
+  @override
+  String get shop_season_kept => 'It is yours, and stays yours.';
+
+  @override
+  String get shop_season_over =>
+      'It is not sold now, but it is yours, and you can use it.';
+
+  @override
+  String get shop_celebration_snowballs => 'Snowball storm';
+
+  @override
+  String get shop_celebration_pinata => 'Piñata';
+
+  @override
+  String get shop_celebration_trophy => 'Trophy lift';
+
+  @override
+  String get shop_celebration_pumpkin => 'Pumpkin head';
+
+  @override
+  String get shop_celebration_ducks => 'Raining ducks';
+
+  @override
+  String get shop_celebration_wave => 'The wave';
+
+  @override
+  String get shop_card_snow => 'Snow match';
+
+  @override
+  String get shop_card_carnival => 'Carnival night';
+
+  @override
+  String get shop_card_podium => 'Trophy ceremony';
+
+  @override
+  String get shop_card_spooky => 'Haunted pitch';
+
+  @override
+  String get shop_card_rain => 'Rainy match';
+
+  @override
+  String get shop_card_street => 'Street football';
+
+  @override
+  String get shop_shirt_knit => 'Knitted';
+
+  @override
+  String get shop_shirt_harlequin => 'Harlequin';
+
+  @override
+  String get shop_shirt_gold => 'Gold';
+
+  @override
+  String get shop_shirt_bones => 'Skeleton';
+
+  @override
+  String get shop_shirt_ducky => 'Rubber ducks';
+
+  @override
+  String get shop_shirt_melon => 'Watermelon';
+
+  @override
+  String get shop_shirt_neon => 'Neon';
+
+  @override
+  String get shop_hat_cap => 'Baseball cap';
+
+  @override
+  String get shop_hat_viking => 'Viking helmet';
+
+  @override
+  String get shop_hat_propeller => 'Propeller hat';
+
+  @override
+  String get shop_hat_crown => 'Crown';
+
+  @override
+  String get shop_hat_cowboy => 'Cowboy hat';
+
+  @override
+  String get shop_hat_chef => 'Chef’s hat';
+
+  @override
+  String get shop_hat_bobble => 'Bobble hat';
+
+  @override
+  String get shop_hat_jester => 'Jester hat';
+
+  @override
+  String get shop_hat_laurel => 'Laurel wreath';
+
+  @override
+  String get shop_hat_witch => 'Witch’s hat';
+
+  @override
+  String get shop_emoji_duck => 'TippDuck';
+
+  @override
+  String get emoji_duck_laugh => 'Laughing duck';
+
+  @override
+  String get emoji_duck_cool => 'Cool duck in sunglasses';
+
+  @override
+  String get emoji_duck_love => 'Duck in love';
+
+  @override
+  String get emoji_duck_cry => 'Crying duck';
+
+  @override
+  String get emoji_duck_angry => 'Angry duck';
+
+  @override
+  String get emoji_duck_shock => 'Surprised duck';
+
+  @override
   String get shop_cards => 'Challenge cards';
 
   @override
@@ -5730,6 +5898,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get room_shirt => 'Shirt';
+
+  @override
+  String get room_hats => 'Your hats';
+
+  @override
+  String get room_hat_none => 'No hat';
 
   @override
   String get room_badge => 'Badge';
