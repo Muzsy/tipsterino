@@ -165,9 +165,15 @@ void main() {
     await poke(tester, duck, 1);
     await loadDrawings(tester);
     expect(names, findsOneWidget);
+    // The rest of the page does not slow them down.
+    bool isStill() => tester
+        .widgetList<SnapshotWidget>(find.byType(SnapshotWidget))
+        .every((widget) => widget.controller.allowSnapshotting);
+    expect(isStill(), isTrue);
     await tester.pump(const Duration(seconds: 8));
     await tester.pumpAndSettle();
     expect(find.byType(DucklingParade), findsNothing);
+    expect(isStill(), isFalse);
 
     await poke(tester, duck);
     await loadDrawings(tester);
