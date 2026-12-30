@@ -33,5 +33,7 @@ A szövegek a fordítási fájlokban vannak, soronként egy, a három részt `|`
 ## Rajzok
 `BannerWordsPainter` a kinézet képére rajzol, a kép 1200 × 300-as vásznán, telefonra és széles ablakra külön helyekkel. Új kinézetnek itt is kell hely. A kiskacsa teste a `play/duckling.svg`, a sálat, a nevet és a lábakat a `DucklingParade` rajzolja hozzá.
 
+**Simaság:** a böngésző minden képkockán az egész oldalt újrarajzolja, nem csak azt, ami mozog. Ezért a kiskacsák egyszer rajzolódnak képpé (`_Sprites`), és amíg sétálnak, a bolt többi része is képként látszik (`SnapshotWidget`). Új mozgásnál is így érdemes.
+
 ## Ellenőrzés
 `supabase/sql_checks/surprises_checks.sql`, `app/test/unit/banner_calendar_test.dart`, `app/test/widget/surprises_test.dart`

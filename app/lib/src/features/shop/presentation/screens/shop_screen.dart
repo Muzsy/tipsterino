@@ -22,11 +22,27 @@ import '../widgets/shop_preview.dart';
 import '../widgets/ticket_rescue_picture.dart';
 
 /// The points of the user, how to get more, and what they can buy.
-class ShopScreen extends ConsumerWidget {
+class ShopScreen extends ConsumerStatefulWidget {
   const ShopScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ShopScreen> createState() => _ShopScreenState();
+}
+
+class _ShopScreenState extends ConsumerState<ShopScreen> {
+  /// While something moves on the page, the rest of it is shown as images. A
+  /// browser would draw every picture again in each frame.
+  final _still = SnapshotController();
+
+  @override
+  void dispose() {
+    _still.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.listen(shopProvider, (_, _) => _still.clear());
     final loc = AppLocalizations.of(context)!;
     final state = ref.watch(shopProvider);
     final shop = state.valueOrNull;
@@ -46,10 +62,14 @@ class ShopScreen extends ConsumerWidget {
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.all(16),
                 children: [
-                  GuideTarget(spot: GuideSpot.shop, child: _Header(shop)),
+                  GuideTarget(
+                    spot: GuideSpot.shop,
+                    child: _Header(shop, still: _still),
+                  ),
                   for (final kind in ShopItemKind.values)
                     ..._section(context, loc, shop, kind),
-                  if (ref.watch(ticketRescueEnabledProvider)) const _Rescue(),
+                  if (ref.watch(ticketRescueEnabledProvider))
+                    SnapshotWidget(controller: _still, child: const _Rescue()),
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     child: Text(
@@ -85,10 +105,11 @@ class ShopScreen extends ConsumerWidget {
       const SizedBox(height: 8),
       for (final item in items)
         if (item.product == ShopProduct.shirtOg) ...[
-          _OgTile(item),
+          SnapshotWidget(controller: _still, child: _OgTile(item)),
           const SizedBox(height: 8),
         ],
       _Tiles(
+        still: _still,
         columns: switch (kind) {
           ShopItemKind.emoji => 1,
           ShopItemKind.teamCrest => 3,
@@ -106,8 +127,13 @@ class ShopScreen extends ConsumerWidget {
 /// Rows of equally wide tiles. A last row with fewer of them is filled as well.
 /// With large text there is one in a row.
 class _Tiles extends StatelessWidget {
-  const _Tiles({required this.columns, required this.children});
+  const _Tiles({
+    required this.still,
+    required this.columns,
+    required this.children,
+  });
 
+  final SnapshotController still;
   final int columns;
   final List<Widget> children;
 
@@ -120,14 +146,17 @@ class _Tiles extends StatelessWidget {
       spacing: 8,
       children: [
         for (var i = 0; i < children.length; i += columns)
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 8,
-              children: [
-                for (final child in children.skip(i).take(columns))
-                  Expanded(child: child),
-              ],
+          SnapshotWidget(
+            controller: still,
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 8,
+                children: [
+                  for (final child in children.skip(i).take(columns))
+                    Expanded(child: child),
+                ],
+              ),
             ),
           ),
       ],
@@ -380,9 +409,10 @@ class _Price extends StatelessWidget {
 }
 
 class _Header extends ConsumerStatefulWidget {
-  const _Header(this.shop);
+  const _Header(this.shop, {required this.still});
 
   final Shop shop;
+  final SnapshotController still;
 
   @override
   ConsumerState<_Header> createState() => _HeaderState();
@@ -395,28 +425,31 @@ class _HeaderState extends ConsumerState<_Header> {
     if (count < Pokeable.pokes || _hasDucklings) return;
     // Once for a player, ever.
     final found = await findSurprise(ref, Surprise.ducks);
-    if (mounted && found == 1) setState(() => _hasDucklings = true);
+    if (mounted && found == 1) _showDucklings(true);
+  }
+
+  void _showDucklings(bool isShown) {
+    widget.still.allowSnapshotting = isShown;
+    setState(() => _hasDucklings = isShown);
   }
 
   @override
   Widget build(BuildContext context) {
-    final box = _box(context);
-    if (!_hasDucklings) return box;
+    final box = SnapshotWidget(controller: widget.still, child: _box(context));
     return Stack(
       children: [
         box,
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: 0,
-          height: DucklingParade.height,
-          child: ClipRRect(
-            borderRadius: AppSkin.of(context).cardRadius,
-            child: DucklingParade(
-              onDone: () => setState(() => _hasDucklings = false),
+        if (_hasDucklings)
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: DucklingParade.height,
+            child: ClipRRect(
+              borderRadius: AppSkin.of(context).cardRadius,
+              child: DucklingParade(onDone: () => _showDucklings(false)),
             ),
           ),
-        ),
       ],
     );
   }
