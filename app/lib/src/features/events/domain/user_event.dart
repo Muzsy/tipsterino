@@ -60,6 +60,16 @@ class UserEvent {
     return type == 'cup' && code != 'called_off' && id is String ? id : null;
   }
 
+  /// The player who has just registered. Only admins get such an event.
+  String? get newPlayerId => _newPlayer('user_id');
+
+  String? get newPlayerName => _newPlayer('nickname');
+
+  String? _newPlayer(String key) {
+    final value = payload?[key];
+    return type == 'new_player' && value is String ? value : null;
+  }
+
   /// The title of the completed task, stored with the event in both languages.
   String? taskTitle(String languageCode) {
     if (type != 'task_completed') return null;
@@ -85,6 +95,7 @@ class UserEvent {
     'badge_earned' => badge != null,
     'medal' => const {'week', 'month'}.contains(code),
     'level_up' => amount != null,
+    'new_player' => newPlayerId != null && newPlayerName != null,
     'task_completed' => taskTitle('en') != null,
     'cup' => const {
       'invited',

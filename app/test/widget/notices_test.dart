@@ -337,6 +337,23 @@ void main() {
     expect(eventsRepository.read, [invited.id]);
   });
 
+  testWidgets('an admin is told of a new player', (tester) async {
+    await pump(tester);
+    final event = testEvent(
+      'new-player',
+      type: 'new_player',
+      payload: {'user_id': 'p1', 'nickname': 'zsofi'},
+      createdAt: DateTime.utc(2030, 1, 1, 12),
+    );
+    eventsRepository.page = [event];
+    events.add([event]);
+    await tester.pumpAndSettle();
+    expect(find.byTooltip(loc.home_unread_events(1)), findsOneWidget);
+    await tester.tap(find.text(loc.event_new_player_body('zsofi')));
+    await tester.pumpAndSettle();
+    expect(path(), '/events');
+  });
+
   testWidgets('news of the team opens it, which reads the news', (
     tester,
   ) async {

@@ -20,7 +20,7 @@ extension EventsFilterMatch on EventsFilter {
       case EventsFilter.social:
         return event.type == 'challenge' || event.isTeam;
       case EventsFilter.system:
-        return false;
+        return event.type == 'new_player';
     }
   }
 }

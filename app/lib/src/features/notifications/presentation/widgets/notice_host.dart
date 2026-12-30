@@ -188,7 +188,10 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
         .where((event) => event.createdAt.isAfter(known))
         .where(
           (event) =>
-              event.challengeId != null || event.isTeam || event.cupId != null,
+              event.challengeId != null ||
+              event.isTeam ||
+              event.cupId != null ||
+              event.newPlayerName != null,
         )
         .firstOrNull;
     if (event == null) return;
@@ -209,6 +212,10 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
         '/cups/$cupId',
         '$name: ${loc.event_cup_body(event.code ?? '', '${event.amount ?? 0}')}',
       );
+      return;
+    }
+    if (event.newPlayerName case final nickname?) {
+      _show('/events', loc.event_new_player_body(nickname));
       return;
     }
     // The challenge changed too, wherever it is on screen.

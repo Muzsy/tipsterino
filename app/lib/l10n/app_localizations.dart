@@ -2462,6 +2462,18 @@ abstract class AppLocalizations {
   /// **'{nickname} sent you a friend request.'**
   String notice_friend_request(String nickname);
 
+  /// No description provided for @event_new_player_title.
+  ///
+  /// In en, this message translates to:
+  /// **'New player'**
+  String get event_new_player_title;
+
+  /// No description provided for @event_new_player_body.
+  ///
+  /// In en, this message translates to:
+  /// **'{nickname} signed up.'**
+  String event_new_player_body(String nickname);
+
   /// No description provided for @notice_close.
   ///
   /// In en, this message translates to:

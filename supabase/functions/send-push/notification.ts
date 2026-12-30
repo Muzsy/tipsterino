@@ -11,7 +11,8 @@ export type Kind =
   | "team_invitation"
   | "team_message"
   | "ticket"
-  | "reminder";
+  | "reminder"
+  | "new_player";
 
 /** One row of public.claim_pushes(). */
 export interface Push {
@@ -44,6 +45,7 @@ interface Texts {
   challenge: Record<string, (push: Push) => string>;
   ticket: (push: Push) => string;
   reminder: (push: Push) => string;
+  new_player: (push: Push) => string;
 }
 
 const hu: Texts = {
@@ -55,6 +57,7 @@ const hu: Texts = {
     team_message: "Csapatchat",
     ticket: "Szelvény",
     reminder: "Még tippelhetsz",
+    new_player: "Új játékos",
   },
   message: ({ nickname }) => `${nickname} üzenetet küldött.`,
   friend_request: ({ nickname }) => `${nickname} barátnak jelölt.`,
@@ -71,6 +74,7 @@ const hu: Texts = {
       : code === "machine"
       ? "Hamarosan lezárul a gép elleni forduló, és még nem tippeltél."
       : "Ma még nem válaszoltál a napi kérdésre.",
+  new_player: ({ nickname }) => `${nickname} regisztrált.`,
   challenge: {
     invited: () => "Egy barátod kihívott.",
     accepted: () => "Elfogadták a kihívásodat.",
@@ -92,6 +96,7 @@ const en: Texts = {
     team_message: "Team chat",
     ticket: "Ticket",
     reminder: "You can still tip",
+    new_player: "New player",
   },
   message: ({ nickname }) => `${nickname} sent you a message.`,
   friend_request: ({ nickname }) => `${nickname} sent you a friend request.`,
@@ -108,6 +113,7 @@ const en: Texts = {
       : code === "machine"
       ? "The round against the machine closes soon and you have not tipped yet."
       : "You have not answered the question of the day yet.",
+  new_player: ({ nickname }) => `${nickname} signed up.`,
   challenge: {
     invited: () => "A friend challenged you.",
     accepted: () => "Your challenge was accepted.",
@@ -145,6 +151,8 @@ function pathOf(push: Push): string {
         : push.code === "machine"
         ? "/machine"
         : "/home";
+    case "new_player":
+      return "/events";
   }
 }
 

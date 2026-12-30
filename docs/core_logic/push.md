@@ -40,6 +40,9 @@ Külön kapcsoló: `game_push_enabled` (0 = ki, 1 = be, 2 = csak a tesztelőknek
 
 Új fajta csak a már kint lévő `send-push` függvénnyel együtt jelenhet meg.
 
+## Az adminoknak
+Új regisztrációról, külön kapcsoló nélkül: `docs/core_logic/admin.md`.
+
 ## Beállítás
 | Hol | Név | Mi |
 | --- | --- | --- |

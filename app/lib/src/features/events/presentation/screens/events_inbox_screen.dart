@@ -536,6 +536,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
         {'gameId': gameId},
       ),
       UserEvent(isMachine: true) => ('machine', const <String, String>{}),
+      UserEvent(:final newPlayerId?) => ('adminUser', {'userId': newPlayerId}),
       UserEvent(type: 'tip_reactions') => (
         'matchFeed',
         const <String, String>{},
@@ -582,6 +583,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     if (event.type == 'tip_reactions') {
       return loc.event_reactions_title;
     }
+    if (event.type == 'new_player') return loc.event_new_player_title;
     if (event.type == 'medal') return loc.event_medal_title;
     if (event.type == 'level_up') return loc.event_level_up_title;
     if (event.badge != null) return loc.event_badge_title;
@@ -633,6 +635,9 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     }
     if (event.type == 'tip_reactions') {
       return loc.event_reactions_body(event.amount ?? 0);
+    }
+    if (event.newPlayerName case final nickname?) {
+      return loc.event_new_player_body(nickname);
     }
     if (event.type == 'level_up') {
       return loc.event_level_up_body(event.amount ?? 0);

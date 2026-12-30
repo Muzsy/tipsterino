@@ -87,6 +87,7 @@ class EventPicture extends StatelessWidget {
         style.machineScene,
         _asset('assets/play/medal_${(event.amount ?? 1).clamp(1, 3)}.svg'),
       ),
+      'new_player' => (style.friendScene, _asset('assets/play/somebody.svg')),
       'level_up' => (style.friendScene, _asset('assets/play/growth.svg')),
       'task_completed' => (
         style.machineScene,
