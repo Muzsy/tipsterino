@@ -50,7 +50,11 @@ Vétel után a kártya, a mez, a sapka és a gólöröm rögtön használatba ke
 
 **Látványterv:** a boltban minden tétel képe a `ShopPreview`, ugyanazokkal a rajzokkal, amelyeket a játékosok a kihívásban vagy a csapatmeccsen látnak. A kártyák és a címerek színei minden kinézetben ugyanazok (`shop_colors.dart`), a rajzok a `shop_art.dart`, a gólörömök a `celebration_painter.dart` fájlban vannak. A gólöröm a boltban kártya nélkül, a saját színein látszik. Az állatos címerek a Noto Emoji rajzai (`app/assets/crests`, Apache 2.0), az emojik saját rajzok.
 
-**Képek:** a sapkák, az újabb kártyák és a jelenetek rajzai a `scripts/shop_art` mappában vannak. Átrajzolás után futtasd: `node scripts/shop_art.mjs` (Playwright kell hozzá), ez készíti az `app/assets/shop` képeit. A sapka rajza egy 0–100-as körre illik, a képkivágás `-24 -62 148 172`. 28-as sugárig az avatar összehúzódik, hogy a sapka a helyén belül maradjon; nagyobbnál a sapka kilóg fölé, ezért ott helyet kell hagyni. Sapkával a keret csillagai alulra kerülnek.
+**Képek:** a sapkák, az újabb kártyák és a jelenetek rajzai a `scripts/shop_art` mappában vannak. Átrajzolás után futtasd: `node scripts/shop_art.mjs` (Playwright kell hozzá), ez készíti az `app/assets/shop` képeit. A sapka rajzán a karima közepe az (50, 16) pont, a karima 72 széles, a képkivágás `-24 -62 148 172`.
+
+**Hol ül a sapka:** minden avatarnál a saját fején. A helyét és a szélességét a `hatSeatOf` adja meg (`friends/domain/avatar_head.dart`), a rajzokról mérve; ahol nincs fej (monogram, Letisztult), ott a kör tetején ül. Amelyik avatarnak van saját sisakja, sapkája vagy magas haja, annak sapkával a `_bare` végű rajza látszik, ezeket a `node scripts/bare_avatars.mjs` készíti. Átrajzolt vagy új avatarnál mindkettőt frissíteni kell.
+
+**Kis avatar:** 28-as sugárig az avatar összehúzódik, hogy a sapka a helyén belül maradjon; nagyobbnál a sapka kilóg fölé, ezért ott helyet kell hagyni. Sapkával a keret csillagai alulra kerülnek.
 
 **Új tétel:** egy sor a `shop_items` táblába migrációval, és az appban a `ShopProduct` neve, felirata és rajza (`StyledHeroBox`, `TeamCrest`), illetve a `ShopEmoji` rajzai (`app/assets/emoji/<kód>.svg`). Amit az app nem ismer, kihagyja.
 
@@ -91,7 +95,7 @@ Ha egy szelvény **egyetlen tippen** bukott el, a szelvény oldalán TippDuckér
 - `get_challenge()`: a `style` mezőben `card`, `celebration`, `my_phrase`, `their_phrase` (a két emoji kódja); `null`, ha a hívónál nincs bolt.
 
 ## Az appban
-A bolt a Profilból és a játékok végén a „+2 TippDuck” jelzésből nyílik (`/shop`), a kezdőlapon nincs. Hat polcfüle van: Most (a futó vagy a következő kollekció, az újdongságok és a VAR), Mezek, Sapkák, Kihívás, Emojik, Csapat. Egy polcon elöl van, ami csak most kapható, aztán az új, a végén a korábbi kollekciókból megvett. A fejléc kacsáján a kollekció sapkája van.
+A bolt a Profilból és a játékok végén a „+2 TippDuck” jelzésből nyílik (`/shop`), a kezdőlapon nincs. A gólörömök a polcon folyamatosan mennek, amíg a képernyőn vannak (`InView`). Hat polcfüle van: Most (a futó vagy a következő kollekció, az újdongságok és a VAR), Mezek, Sapkák, Kihívás, Emojik, Csapat. Egy polcon elöl van, ami csak most kapható, aztán az új, a végén a korábbi kollekciókból megvett. A fejléc kacsáján a kollekció sapkája van.
 
 **Beváltás:** sikeres vétel és VAR után három kacsa a képernyőnek csapódik, szétlapul, lecsúszik, és szállnak a tollak (`showDuckSplash`), utána jelenik meg a megvett dolog. 2,75 másodperc, egy koppintás átugorja, csökkentett mozgásnál elmarad. A kacsát minden kinézet maga rajzolja: `duck`, `duck_small`, `duck_front` és `duck_flat` a kinézet `play` mappájában, a tollak színe a `LookStyle.duck` és `duckLine`.
 

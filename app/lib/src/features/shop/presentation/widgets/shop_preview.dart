@@ -9,6 +9,7 @@ import 'package:tipsterino/src/features/hats/hats.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/widgets/in_view.dart';
 
 import '../../domain/shop.dart';
 import '../shop_colors.dart';
@@ -69,25 +70,26 @@ class ShopPreview extends StatelessWidget {
               : _Score(height: height, isLarge: isLarge),
         );
       case ShopItemKind.celebration when CelebrationScene.has(product):
-        final scene = CelebrationScene(product, isPlaying: isLarge);
+        final scene = CelebrationScene(product, isLooping: !isLarge);
         // As high as the other small ones.
         return isLarge
             ? scene
-            : ClipRRect(
-                borderRadius: AppSkin.of(context).cardRadius,
-                child: SizedBox(
-                  height: height + 32,
-                  child: FittedBox(
-                    fit: BoxFit.cover,
-                    child: SizedBox(width: 320, child: scene),
+            : InView(
+                child: ClipRRect(
+                  borderRadius: AppSkin.of(context).cardRadius,
+                  child: SizedBox(
+                    height: height + 32,
+                    child: FittedBox(
+                      fit: BoxFit.cover,
+                      child: SizedBox(width: 320, child: scene),
+                    ),
                   ),
                 ),
               );
       case ShopItemKind.celebration:
-        return StyledHeroBox(
+        final box = StyledHeroBox(
           celebration: product,
-          canReplay: isLarge,
-          rounds: isLarge ? 1 : 3,
+          isLooping: !isLarge,
           restAt: isLarge
               ? 1
               : switch (product) {
@@ -104,6 +106,7 @@ class ShopPreview extends StatelessWidget {
                 )
               : SizedBox(height: height),
         );
+        return isLarge ? box : InView(child: box);
     }
   }
 }
@@ -126,7 +129,9 @@ class _OnUser extends ConsumerWidget {
     final shirt = this.shirt ?? ref.watch(shirtProvider(userId)).valueOrNull;
     return Padding(
       // The place of a hat over the avatar.
-      padding: EdgeInsets.only(top: hat == null ? 0 : 40),
+      padding: EdgeInsets.only(
+        top: hat == null ? 0 : 96 * ProfileAvatar.seatOf(context, profile).over,
+      ),
       child: FittedBox(
         fit: BoxFit.scaleDown,
         child: Row(
@@ -156,20 +161,25 @@ class _SmallHat extends ConsumerWidget {
   final Hat hat;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => SizedBox(
-    height: 116 * 1.07,
-    child: Align(
-      alignment: Alignment.bottomCenter,
-      child: ProfileAvatar.wearing(
-        profile:
-            ref.watch(profileProvider(null)).valueOrNull?.profile ??
-            const FriendProfile(id: '', nickname: ''),
-        look: null,
-        hat: hat,
-        radius: 37,
+  Widget build(BuildContext context, WidgetRef ref) {
+    const height = 116 * 1.07;
+    final profile =
+        ref.watch(profileProvider(null)).valueOrNull?.profile ??
+        const FriendProfile(id: '', nickname: '');
+    return SizedBox(
+      height: height,
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        child: ProfileAvatar.wearing(
+          profile: profile,
+          look: null,
+          hat: hat,
+          radius:
+              height / 2 / (1 + ProfileAvatar.seatOf(context, profile).over),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// Stands for the score of a challenge.

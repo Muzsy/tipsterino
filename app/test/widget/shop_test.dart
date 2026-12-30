@@ -17,8 +17,10 @@ import 'package:tipsterino/src/features/bets/domain/ticket.dart';
 import 'package:tipsterino/src/features/bets/presentation/state/tickets_providers.dart';
 import 'package:tipsterino/src/features/challenges/presentation/screens/challenge_screen.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
+import 'package:tipsterino/src/features/friends/domain/avatar_head.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/gifts/domain/gift.dart';
 import 'package:tipsterino/src/features/hats/hats.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/profile_screen.dart';
 import 'package:tipsterino/src/features/shirts/shirts.dart';
@@ -57,7 +59,12 @@ void main() {
     WidgetTester tester,
     String location, {
     Size size = const Size(1800, 6000),
+    bool hasMotion = false,
   }) async {
+    // The celebrations on the shelves never stop.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        FakeAccessibilityFeatures(disableAnimations: !hasMotion);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     tester.view.physicalSize = size;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
@@ -138,11 +145,20 @@ void main() {
   testWidgets('ducks fly when something is bought, and a tap skips them', (
     tester,
   ) async {
+    // The confetti on the shelf never settles.
+    Future<void> settle() async {
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
     shop.balance = 30;
-    await open(tester, '/shop');
-    await openShelf(tester, 'challenge');
+    await open(tester, '/shop', hasMotion: true);
+    await tester.tap(find.byKey(const ValueKey('tab_challenge')));
+    await settle();
     Future<void> buy(String name, int price) async {
-      await tap(tester, name);
+      await tester.tap(find.text(name));
+      await settle();
       await tester.tap(find.text(loc.shop_buy(loc.shop_points(price))));
       for (var i = 0; i < 10; i++) {
         await tester.pump(const Duration(milliseconds: 10));
@@ -155,25 +171,22 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.text(loc.shop_take_off), findsNothing);
     await tester.tap(find.byType(DuckSplash));
-    await tester.pumpAndSettle();
+    await settle();
     expect(find.byType(DuckSplash), findsNothing);
     expect(find.text(loc.shop_take_off), findsOneWidget);
     await tester.tap(find.byType(CloseButton));
-    await tester.pumpAndSettle();
+    await settle();
 
     // They leave by themselves too.
     await buy('Confetti', 10);
     expect(find.byType(DuckSplash), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
-    await tester.pumpAndSettle();
+    await settle();
     expect(find.byType(DuckSplash), findsNothing);
     expect(find.text(loc.shop_take_off), findsOneWidget);
   });
 
   testWidgets('without animations nothing flies', (tester) async {
-    tester.platformDispatcher.accessibilityFeaturesTestValue =
-        const FakeAccessibilityFeatures(disableAnimations: true);
-    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await open(tester, '/shop');
     await openShelf(tester, 'challenge');
     await tap(tester, 'Night match');
@@ -549,6 +562,37 @@ void main() {
     settings['shop_enabled'] = 0;
     await show(friend, 20);
     expect(find.byType(HatPicture), findsNothing);
+  });
+
+  testWidgets('a celebration in the shop never stops', (tester) async {
+    shop.prices
+      ..clear()
+      ..['celebration_confetti'] = 10
+      ..['celebration_ducks'] = 10;
+    await open(tester, '/shop', size: const Size(1200, 2000), hasMotion: true);
+    await tester.tap(find.byKey(const ValueKey('tab_challenge')));
+    await tester.pump(const Duration(minutes: 5));
+    expect(tester.binding.transientCallbackCount, greaterThan(0));
+  });
+
+  test('there is a drawing without a hat for every avatar that needs one', () {
+    for (final look in AppLook.values) {
+      for (final key in [
+        ...ProfileAvatar.keys,
+        for (final gift in Gift.values)
+          if (gift.kind == GiftKind.avatar) gift.code,
+      ]) {
+        final gift = Gift.avatarOf(key);
+        final asset = gift == null
+            ? look.avatarAsset(key)
+            : 'assets/gifts/${gift.name}.svg';
+        expect(
+          File(asset.replaceFirst('.svg', '_bare.svg')).existsSync(),
+          hatSeatOf(look, key).isBare,
+          reason: '$look $key',
+        );
+      }
+    }
   });
 
   testWidgets('large text fits in the shop', (tester) async {

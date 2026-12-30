@@ -359,7 +359,8 @@ class _ItemTile extends StatelessWidget {
                 child: ShopPreview(item.product),
               ),
               _TileFooter(
-                isNarrow: item.product.kind == ShopItemKind.teamCrest,
+                isWide: item.product.kind == ShopItemKind.emoji,
+                isCentered: item.product.kind == ShopItemKind.teamCrest,
                 name: loc.shopProduct(item.product),
                 state: item.isOwned
                     ? _Owned(isUsed: item.isUsed)
@@ -427,15 +428,18 @@ class _OgTile extends StatelessWidget {
   }
 }
 
-/// The name and the price beside each other, or below each other in a narrow tile.
+/// The name and below it the price, at the same place in every tile. With
+/// [isWide] they are beside each other.
 class _TileFooter extends StatelessWidget {
   const _TileFooter({
     required this.name,
     required this.state,
-    this.isNarrow = false,
+    this.isWide = false,
+    this.isCentered = false,
   });
 
-  final bool isNarrow;
+  final bool isWide;
+  final bool isCentered;
 
   final String name;
   final Widget state;
@@ -443,8 +447,14 @@ class _TileFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Text(name, style: Theme.of(context).textTheme.titleSmall);
-    return isNarrow
-        ? Column(spacing: 4, children: [text, state])
+    return !isWide
+        ? Column(
+            crossAxisAlignment: isCentered
+                ? CrossAxisAlignment.center
+                : CrossAxisAlignment.start,
+            spacing: 4,
+            children: [text, state],
+          )
         : Wrap(
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
@@ -522,7 +532,11 @@ class _Rescue extends ConsumerWidget {
               spacing: 8,
               children: [
                 const TicketRescuePicture(),
-                _TileFooter(name: loc.rescue_item, state: _Price(price)),
+                _TileFooter(
+                  isWide: true,
+                  name: loc.rescue_item,
+                  state: _Price(price),
+                ),
               ],
             ),
           ),

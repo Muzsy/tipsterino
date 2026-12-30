@@ -13,14 +13,14 @@ class CelebrationScene extends StatelessWidget {
   const CelebrationScene(
     this.celebration, {
     super.key,
-    this.isPlaying = true,
+    this.isLooping = false,
     this.radius,
   });
 
   final ShopProduct celebration;
 
-  /// Without it a picture of the scene is shown.
-  final bool isPlaying;
+  /// For a small picture, see [ScenePlayer].
+  final bool isLooping;
 
   /// Of the corners. Null: the same as the cards.
   final double? radius;
@@ -47,17 +47,9 @@ class CelebrationScene extends StatelessWidget {
     return ScenePlayer(
       scene: celebration,
       duration: _duration,
-      isPlaying: isPlaying,
+      isLooping: isLooping,
       radius: radius,
-      builder: (_, progress) => isPlaying
-          ? _Stage(scene, progress)
-          : Image.asset(
-              _asset(scene.name),
-              fit: BoxFit.fill,
-              filterQuality: FilterQuality.medium,
-              excludeFromSemantics: true,
-              gaplessPlayback: true,
-            ),
+      builder: (_, progress) => _Stage(scene, progress),
     );
   }
 }
@@ -128,7 +120,12 @@ class _StageState extends State<_Stage> {
   @override
   Widget build(BuildContext context) =>
       _images.length <= widget.scene.parts.length
-      ? const SizedBox.expand()
+      ? Image.asset(
+          CelebrationScene._asset(widget.scene.name),
+          fit: BoxFit.fill,
+          filterQuality: FilterQuality.medium,
+          excludeFromSemantics: true,
+        )
       : CustomPaint(
           size: ScenePlayer.size,
           painter: _ScenePainter(widget.scene, {

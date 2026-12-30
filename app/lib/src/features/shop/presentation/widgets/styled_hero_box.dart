@@ -10,17 +10,15 @@ import 'shop_art.dart';
 
 /// A hero box with a card and a celebration from the shop behind its content.
 ///
-/// The celebration plays once and stays as it ended; with animations switched off
-/// only its end is shown. A card brings its own colours, the same in every look,
+/// The celebration plays once and stays as it ended. A card brings its own colours, the same in every look,
 /// and so does a celebration without a card.
 class StyledHeroBox extends StatefulWidget {
   const StyledHeroBox({
     super.key,
     this.card,
     this.celebration,
-    this.rounds = 1,
+    this.isLooping = false,
     this.restAt = 1,
-    this.canReplay = true,
     this.isPlain = false,
     required this.child,
   });
@@ -28,15 +26,13 @@ class StyledHeroBox extends StatefulWidget {
   final ShopProduct? card;
   final ShopProduct? celebration;
 
-  /// How many times the celebration plays.
-  final int rounds;
+  /// Plays the celebration again and again, for a small picture. A tap plays it again
+  /// otherwise.
+  final bool isLooping;
 
-  /// Where it stops after that, from 0 to 1: a small picture of it in the shop
-  /// stays at its best moment.
+  /// What is shown with animations switched off, from 0 to 1: the best moment of a
+  /// small picture.
   final double restAt;
-
-  /// Whether a tap plays the celebration again.
-  final bool canReplay;
 
   /// Without text over it: the picture of a card is as bright as it can be.
   final bool isPlain;
@@ -60,25 +56,16 @@ class _StyledHeroBoxState extends State<StyledHeroBox>
     );
   }
 
-  Future<void> _play() async {
+  void _play() {
     if (widget.celebration == null) return;
     if (MediaQuery.disableAnimationsOf(context)) {
       _progress.value = widget.restAt;
+    } else if (widget.isLooping) {
+      _progress
+        ..value = 0
+        ..repeat();
     } else {
-      try {
-        for (var round = 1; round < widget.rounds; round++) {
-          await _progress.forward(from: 0).orCancel;
-        }
-        _progress.value = 0;
-        await _progress
-            .animateTo(
-              widget.restAt,
-              duration: CelebrationPainter.duration * widget.restAt,
-            )
-            .orCancel;
-      } on TickerCanceled {
-        // Started again, or gone.
-      }
+      _progress.forward(from: 0);
     }
   }
 
@@ -126,7 +113,7 @@ class _StyledHeroBoxState extends State<StyledHeroBox>
             ),
       child: widget.child,
     );
-    if (celebration != null && widget.canReplay) {
+    if (celebration != null && !widget.isLooping) {
       box = GestureDetector(
         excludeFromSemantics: true,
         onTap: _play,
