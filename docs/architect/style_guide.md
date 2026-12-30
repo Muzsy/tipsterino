@@ -64,6 +64,7 @@ Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre
 | `CoinIcon` | TippCoin jele |
 | `DuckIcon` | a TippDuck jele, a bolt pontjaié |
 | `showDuckSplash()` | a beváltott TippDuckok a képernyőnek csapódnak; csak akkor, amikor a játékos elkölti őket |
+| `FirstPlayerCard`, `FirstPlayerBadge`, `IceBlock` | az Őskacsa jelvénye és jégtömbje; leírásuk: `docs/core_logic/first_players.md` |
 | `Pokeable`, `BannerWordsLayer`, `DucklingParade` | elrejtett meglepetések; leírásuk: `docs/core_logic/surprises.md` |
 | `HeroBox` | a kiemelt doboz |
 | `StyledHeroBox` | kiemelt doboz a boltban vett kihíváskártyával és gólörömmel; leírása: `docs/core_logic/shop.md` |

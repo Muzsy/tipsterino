@@ -50,6 +50,7 @@ enum AppLook {
   /// `pattern` is white, for behind a scene. `duck` is the TippDuck, `duck_small`
   /// the same for an icon, `duck_front` in flight and `duck_flat` on the glass;
   /// `duckling` has neither legs nor the end of its scarf, `DucklingParade` adds them.
+  /// `og_duck`, `og_badge` and `og_badge_small` are those of the first players.
   static const playDrawings = [
     'left',
     'right',

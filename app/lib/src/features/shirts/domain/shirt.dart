@@ -17,7 +17,10 @@ enum ShirtPattern {
   flames(isReadyMade: true),
   galaxy(isReadyMade: true),
   ice(isReadyMade: true),
-  nineties(isReadyMade: true);
+  nineties(isReadyMade: true),
+
+  /// Of the first players. It has OG on it instead of a number.
+  og(isReadyMade: true);
 
   const ShirtPattern({this.isReadyMade = false});
 
@@ -143,7 +146,7 @@ class Shirt {
   int get hashCode => Object.hash(pattern, main, second, sleeves, number);
 }
 
-/// The shirts of the shop. Their colours cannot be changed.
+/// The shirts that are not designed. Their colours cannot be changed.
 enum ReadyShirt {
   tiger(
     'shirt_tiger',
@@ -202,6 +205,18 @@ enum ReadyShirt {
       main: ShirtColor.purple,
       second: ShirtColor.teal,
       sleeves: ShirtColor.yellow,
+      number: 1,
+    ),
+  ),
+
+  /// Not sold: of the first players.
+  og(
+    'shirt_og',
+    Shirt(
+      pattern: ShirtPattern.og,
+      main: ShirtColor.burgundy,
+      second: ShirtColor.burgundy,
+      sleeves: ShirtColor.burgundy,
       number: 1,
     ),
   );

@@ -6,6 +6,7 @@ import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/guide/guide.dart';
+import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/surprises/surprises.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/app_sheet.dart';
@@ -82,13 +83,21 @@ class ShopScreen extends ConsumerWidget {
       SectionTitle(loc.shopKind(kind)),
       Text(loc.shopKindHint(kind)),
       const SizedBox(height: 8),
+      for (final item in items)
+        if (item.product == ShopProduct.shirtOg) ...[
+          _OgTile(item),
+          const SizedBox(height: 8),
+        ],
       _Tiles(
         columns: switch (kind) {
           ShopItemKind.emoji => 1,
           ShopItemKind.teamCrest => 3,
           _ => 2,
         },
-        children: [for (final item in items) _ItemTile(item)],
+        children: [
+          for (final item in items)
+            if (item.product != ShopProduct.shirtOg) _ItemTile(item),
+        ],
       ),
     ];
   }
@@ -126,6 +135,12 @@ class _Tiles extends StatelessWidget {
   }
 }
 
+Future<void> _open(BuildContext context, ShopItem item) => showAppSheet<void>(
+  context,
+  title: AppLocalizations.of(context)!.shopProduct(item.product),
+  builder: (_) => ShopItemSheet(item.product),
+);
+
 /// An item with its picture. The picture says nothing to a screen reader that
 /// the name does not, except for the emoji.
 class _ItemTile extends StatelessWidget {
@@ -140,11 +155,7 @@ class _ItemTile extends StatelessWidget {
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => showAppSheet<void>(
-          context,
-          title: loc.shopProduct(item.product),
-          builder: (_) => ShopItemSheet(item.product),
-        ),
+        onTap: () => _open(context, item),
         child: Padding(
           padding: const EdgeInsets.all(8),
           child: Column(
@@ -163,6 +174,60 @@ class _ItemTile extends StatelessWidget {
                     ? _Owned(isUsed: item.isUsed)
                     : _Price(item.price),
               ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The shirt of the first players, in the shop of its owner only.
+class _OgTile extends StatelessWidget {
+  const _OgTile(this.item);
+
+  final ShopItem item;
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => _open(context, item),
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 8,
+            children: [
+              HeroBox(
+                child: Row(
+                  spacing: 16,
+                  children: [
+                    ExcludeSemantics(
+                      child: ShirtPicture(ReadyShirt.og.shirt, width: 116),
+                    ),
+                    Expanded(
+                      child: Builder(
+                        builder: (context) => Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: 4,
+                          children: [
+                            Text(
+                              loc.og_name,
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
+                            Text(loc.og_not_sold),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              _Owned(isUsed: item.isUsed),
             ],
           ),
         ),

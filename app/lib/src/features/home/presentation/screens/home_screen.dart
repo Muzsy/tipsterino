@@ -15,6 +15,7 @@ import 'package:tipsterino/src/features/daily_question/presentation/state/daily_
 import 'package:tipsterino/src/features/daily_question/presentation/widgets/daily_question_block.dart';
 import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/first_players/first_players.dart';
 import 'package:tipsterino/src/features/gifts/gifts.dart';
 import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
@@ -82,6 +83,7 @@ class HomeScreen extends ConsumerWidget {
     ..invalidate(leaderboardProvider)
     ..invalidate(periodResultsProvider)
     ..invalidate(myGiftsProvider)
+    ..invalidate(myFirstPlayerProvider)
     ..invalidate(tipHintsProvider)
     ..invalidate(upcomingMatchesProvider);
 
@@ -100,7 +102,7 @@ class HomeScreen extends ConsumerWidget {
             dailyBonusClaimProvider.select((state) => state.isClaimedNow),
           ))
         const DailyBonusTile(),
-      if (!isGuest) const NewGiftCard(),
+      if (!isGuest) ...const [FirstPlayerSurprise(), NewGiftCard()],
     ];
     // What can be played, then the results, then what is only to look at.
     List<Widget> account({required bool hasMatches}) => hasHub

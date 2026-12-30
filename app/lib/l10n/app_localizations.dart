@@ -8764,6 +8764,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My developer is glad you’re here. So am I.\nA human dreamt me up, and thinks I turned out well.\nEvery button here was made with love.\nThank you for playing! All of this is made for you.\nLike something? Tell my developer, it will be a happy day!'**
   String get surprise_robot_kind;
+
+  /// No description provided for @og_name.
+  ///
+  /// In en, this message translates to:
+  /// **'OG Duck'**
+  String get og_name;
+
+  /// No description provided for @og_badge_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Here from the start.'**
+  String get og_badge_hint;
+
+  /// No description provided for @og_not_sold.
+  ///
+  /// In en, this message translates to:
+  /// **'Not for sale. First players only.'**
+  String get og_not_sold;
+
+  /// No description provided for @og_surprise.
+  ///
+  /// In en, this message translates to:
+  /// **'Surprise'**
+  String get og_surprise;
+
+  /// No description provided for @og_someone.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone’s in there!'**
+  String get og_someone;
+
+  /// No description provided for @og_card_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'See who is in the ice!'**
+  String get og_card_hint;
+
+  /// No description provided for @og_ice_0.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the ice to set them free!'**
+  String get og_ice_0;
+
+  /// No description provided for @og_ice_1.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s cracking! Two more!'**
+  String get og_ice_1;
+
+  /// No description provided for @og_ice_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost out!'**
+  String get og_ice_2;
+
+  /// No description provided for @og_won_title.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re an OG Duck!'**
+  String get og_won_title;
+
+  /// No description provided for @og_won_text.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve been here from the start. This shirt and badge are yours forever, and no one can ever buy them.'**
+  String get og_won_text;
+
+  /// No description provided for @og_wear.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the shirt on'**
+  String get og_wear;
+
+  /// No description provided for @og_later.
+  ///
+  /// In en, this message translates to:
+  /// **'Save it for later'**
+  String get og_later;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

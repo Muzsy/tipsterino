@@ -42,6 +42,7 @@ extension ShopLabels on AppLocalizations {
     ShopProduct.crestBoar => shop_crest_boar,
     ShopProduct.crestDragon => shop_crest_dragon,
     ShopProduct.crestOctopus => shop_crest_octopus,
+    ShopProduct.shirtOg => og_name,
     ShopProduct.shirtTiger => shop_shirt_tiger,
     ShopProduct.shirtGalaxy => shop_shirt_galaxy,
     ShopProduct.shirtFlames => shop_shirt_flames,

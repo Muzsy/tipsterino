@@ -7,6 +7,7 @@ import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/badges/presentation/widgets/badges_card.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/cups/cups.dart';
+import 'package:tipsterino/src/features/first_players/first_players.dart';
 import 'package:tipsterino/src/features/friends/data/friends_repository.dart';
 import 'package:tipsterino/src/features/friends/presentation/friend_error_text.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
@@ -170,6 +171,7 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                 StatsCard(profile: profile),
                 MedalsCard(userId: widget.userId),
                 CupWinsCard(userId: widget.userId),
+                FirstPlayerCard(userId: widget.userId),
                 BadgesCard(userId: widget.userId),
               ],
             )

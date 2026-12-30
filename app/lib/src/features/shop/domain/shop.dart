@@ -38,6 +38,9 @@ enum ShopProduct {
   crestBoar('crest_boar', ShopItemKind.teamCrest),
   crestDragon('crest_dragon', ShopItemKind.teamCrest),
   crestOctopus('crest_octopus', ShopItemKind.teamCrest),
+
+  /// Not sold: only the first players have it.
+  shirtOg('shirt_og', ShopItemKind.shirt),
   shirtTiger('shirt_tiger', ShopItemKind.shirt),
   shirtGalaxy('shirt_galaxy', ShopItemKind.shirt),
   shirtFlames('shirt_flames', ShopItemKind.shirt),
