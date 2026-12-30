@@ -4,12 +4,13 @@ import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
+import 'package:tipsterino/src/features/chat/presentation/widgets/message_footer.dart';
 import 'package:tipsterino/src/features/chat/presentation/widgets/message_input_bar.dart';
+import 'package:tipsterino/src/features/chat/presentation/widgets/reads_messages.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/safety/data/safety_repository.dart';
 import 'package:tipsterino/src/features/safety/presentation/safety_actions.dart';
-import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
 
@@ -26,7 +27,8 @@ class TeamChatScreen extends ConsumerStatefulWidget {
   ConsumerState<TeamChatScreen> createState() => _TeamChatScreenState();
 }
 
-class _TeamChatScreenState extends ConsumerState<TeamChatScreen> {
+class _TeamChatScreenState extends ConsumerState<TeamChatScreen>
+    with ReadsMessages {
   final _text = TextEditingController();
   final _scroll = ScrollController();
 
@@ -75,11 +77,13 @@ class _TeamChatScreenState extends ConsumerState<TeamChatScreen> {
       }
       _latest = latest;
     });
-    _markRead(latest.first.seq);
+    readMessages();
   }
 
-  Future<void> _markRead(int seq) async {
-    if (seq <= _readSeq) return;
+  @override
+  Future<void> readMessages() async {
+    final seq = _latest.firstOrNull?.seq ?? 0;
+    if (!isSeen || seq <= _readSeq) return;
     _readSeq = seq;
     try {
       await ref.read(teamChatRepositoryProvider)?.markRead(seq);
@@ -331,7 +335,9 @@ class _Bubble extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: message.isMine
+                ? CrossAxisAlignment.end
+                : CrossAxisAlignment.start,
             children: [
               if (!message.isMine)
                 Text(sender?.nickname ?? loc.teams_hidden_member, style: small),
@@ -342,7 +348,17 @@ class _Bubble extends StatelessWidget {
                   content ?? loc.teams_chat_deleted,
                   style: content == null ? small : textTheme.bodyMedium,
                 ),
-              Text(loc.time(message.createdAt), style: small),
+              if (message.readBy case final readBy?)
+                MessageFooter.toTeam(
+                  sentAt: message.createdAt,
+                  color: textTheme.bodyMedium?.color ?? skin.palette.muted,
+                  readBy: readBy,
+                )
+              else
+                MessageFooter(
+                  sentAt: message.createdAt,
+                  color: skin.palette.muted,
+                ),
             ],
           ),
         ),

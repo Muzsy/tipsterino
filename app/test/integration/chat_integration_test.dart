@@ -271,6 +271,34 @@ void main() {
       expect((await received.future).senderId, userA.id);
     });
 
+    test('the sender sees over realtime that it was read', () async {
+      await sendFromA('tick');
+      final isRead = Completer<void>();
+      final subscription = chatA
+          .watchConversation(currentUserId: userA.id, otherUserId: userB.id)
+          .listen((messages) {
+            final ticks = messages.where((m) => m.content.startsWith('tick'));
+            if (ticks.any((m) => m.readAt != null) && !isRead.isCompleted) {
+              isRead.complete();
+            }
+          }, onError: isRead.completeError);
+      addTearDown(subscription.cancel);
+
+      // As above, the first changes may be missed.
+      for (var i = 0; i < 20 && !isRead.isCompleted; i++) {
+        await sendFromA('tick $i');
+        await chatB.markConversationAsRead(
+          currentUserId: userB.id,
+          friendId: userA.id,
+        );
+        await Future.any([
+          isRead.future,
+          Future<void>.delayed(const Duration(seconds: 1)),
+        ]);
+      }
+      expect(isRead.isCompleted, isTrue, reason: 'Not told within 20 s');
+    });
+
     test('database rejects messages longer than 2000 characters', () async {
       await expectLater(
         userA.client.from('messages').insert({
