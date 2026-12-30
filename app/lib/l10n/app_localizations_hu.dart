@@ -5375,4 +5375,43 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get surprise_robot_kind => 'A fejlesztőm örül, hogy itt vagy. Én is.\nEngem is ember álmodott meg. Szerinte jól sikerültem.\nMinden gombot szeretettel raktunk ide.\nKöszönjük, hogy itt játszol! Neked készül az egész.\nTetszik valami? Mondd el a fejlesztőmnek, örülni fog!';
+
+  @override
+  String get og_name => 'Őskacsa';
+
+  @override
+  String get og_badge_hint => 'Itt volt az elejétől.';
+
+  @override
+  String get og_not_sold => 'Nem eladó. Csak az első játékosoké.';
+
+  @override
+  String get og_surprise => 'Meglepetés';
+
+  @override
+  String get og_someone => 'Van itt valaki!';
+
+  @override
+  String get og_card_hint => 'Nézd meg, ki van a jégben!';
+
+  @override
+  String get og_ice_0 => 'Koppints a jégre, és szabadítsd ki!';
+
+  @override
+  String get og_ice_1 => 'Reped! Még kettő!';
+
+  @override
+  String get og_ice_2 => 'Mindjárt kint van!';
+
+  @override
+  String get og_won_title => 'Őskacsa vagy!';
+
+  @override
+  String get og_won_text => 'Itt voltál az elejétől. Ez a mez és ez a jelvény örökre a tiéd, később senki nem veheti meg.';
+
+  @override
+  String get og_wear => 'Felveszem a mezt';
+
+  @override
+  String get og_later => 'Elteszem későbbre';
 }

@@ -15,7 +15,8 @@ const _outline =
 /// the folds and the seam, which would only be noise on a small picture.
 String shirtSvg(Shirt shirt, {required bool isDetailed}) {
   final main = _hex(shirt.main.value);
-  final sleeves = _hex(shirt.sleeves.value);
+  final isOg = shirt.pattern == ShirtPattern.og;
+  final sleeves = isOg ? _spots : _hex(shirt.sleeves.value);
   final line = _hex(shirtOutline);
   final details = isDetailed
       ? '<g fill="none" stroke="#000" stroke-linecap="round" stroke-opacity=".16" stroke-width="3">'
@@ -31,12 +32,16 @@ String shirtSvg(Shirt shirt, {required bool isDetailed}) {
       '<stop offset=".62" stop-color="#fff" stop-opacity="0"/>'
       '<stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>'
       '<g clip-path="url(#c)">'
-      '${shirt.pattern.isReadyMade ? _ready(shirt.pattern) : '<rect width="200" height="214" fill="$main"/>'
+      '${isOg
+          ? _og(isDetailed: isDetailed)
+          : shirt.pattern.isReadyMade
+          ? _ready(shirt.pattern)
+          : '<rect width="200" height="214" fill="$main"/>'
                 '<g fill="${_hex(shirt.second.value)}">${_pattern(shirt.pattern)}</g>'
                 '<path d="M0 0H60L48 84 39 104 0 110ZM200 0H140L152 84 161 104 200 110Z" fill="$sleeves"/>'}'
       // The cuffs.
-      '<path d="M0 80 42 97 38 108-4 92ZM200 80 158 97 162 108 204 92Z" '
-      'fill="${shirt.pattern.isReadyMade ? sleeves : main}"/>'
+      '${isOg ? '' : '<path d="M0 80 42 97 38 108-4 92ZM200 80 158 97 162 108 204 92Z" '
+                'fill="${shirt.pattern.isReadyMade ? sleeves : main}"/>'}'
       // The shading.
       '<rect x="48" width="104" height="214" fill="url(#g)"/>'
       '<path d="M0 60 50 84V20L20 40ZM200 60 150 84V20L180 40Z" fill="#000" fill-opacity=".1"/>'
@@ -45,7 +50,8 @@ String shirtSvg(Shirt shirt, {required bool isDetailed}) {
       '<path d="M68 20Q100 40 132 20L126 15Q100 28 74 15Z" fill="$sleeves" stroke="$line" '
       'stroke-width="3" stroke-linejoin="round"/>'
       '<path d="$_outline" fill="none" stroke="$line" stroke-width="${isDetailed ? 4 : 7}" '
-      'stroke-linejoin="round"/></svg>';
+      'stroke-linejoin="round"/>'
+      '${isOg ? _ogLetters(isDetailed: isDetailed) : ''}</svg>';
 }
 
 String _pattern(ShirtPattern pattern) => switch (pattern) {
@@ -227,6 +233,80 @@ String _nineties(List<String> colors) =>
     '<path d="M104 150 132 132 126 164Z" fill="${colors[3]}"/>'
     '<circle cx="80" cy="190" r="9" fill="none" stroke="#fff" stroke-width="5"/>'
     '<circle cx="138" cy="106" r="8" fill="none" stroke="#fff" stroke-width="5"/>';
+
+const _hide = '#f2b24c';
+const _spots = '#4b2915';
+
+/// The hide of a caveman over one shoulder, on a wall with paintings.
+String _og({required bool isDetailed}) {
+  String spot((num, num, num, num) spot) =>
+      '<path transform="translate(${spot.$1} ${spot.$2}) rotate(${spot.$4}) scale(${spot.$3})" '
+      'd="M-1-.3Q-.7-1 .1-.8T1-.1Q.9.8 0 .7T-1-.3Z"/>';
+  String hunter(int x, int y) =>
+      '<g transform="translate($x $y) scale(.95)">'
+      '<path d="M-9 2Q-4 6 0 4L2-3Q3-9 8-9T13-4L17-3 12-1Q12 11 1 11T-9 2Z"/>'
+      '<path d="M0 10l-3 8M6 10l4 7M-2 4L-9-8" fill="none" stroke-width="2.4"/>'
+      '<ellipse cx="-10" cy="-10" rx="3" ry="5" transform="rotate(-30 -10 -10)"/></g>';
+  String track(int x, int y, int angle, double scale) =>
+      '<path transform="translate($x $y) rotate($angle) scale($scale)" '
+      'd="M0 9V-1M0 2L-7-7M0 2L7-7M0 2V-10" fill="none" stroke-width="3.4"/>';
+  final paintings = isDetailed
+      ? '<path d="M100 150l60-20v40zM40 150l50 10-20 50H40zM150 20l50 10v40z" fill="#fff" fill-opacity=".07"/>'
+            '<g fill="#f7dfae" stroke="#f7dfae" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
+            '${hunter(66, 172)}${hunter(97, 176)}'
+            '<circle cx="128" cy="184" r="7.5" fill="none" stroke-width="3"/><circle cx="128" cy="184" r="2"/>'
+            '<path d="M137 174l6-5M139 181l7-2" stroke-width="2.4"/>'
+            '${track(176, 58, 20, 0.8)}${track(168, 78, 20, 0.7)}${track(137, 64, -14, 0.75)}</g>'
+      : '';
+  const few = [
+    (62, 46, 10, 20),
+    (92, 78, 11, 60),
+    (122, 112, 11, 10),
+    (144, 152, 10, 40),
+  ];
+  const many = [
+    (62, 40, 7, 20),
+    (80, 36, 5, 80),
+    (54, 60, 5, 10),
+    (73, 66, 7, 50),
+    (92, 86, 7, 30),
+    (70, 88, 5, 90),
+    (108, 78, 5, 10),
+    (116, 108, 7, 70),
+    (96, 112, 5, 20),
+    (132, 100, 5, 40),
+    (139, 128, 7, 10),
+    (121, 134, 5, 60),
+    (146, 152, 6, 80),
+    (32, 52, 6, 10),
+    (42, 72, 5, 60),
+    (24, 72, 5, 30),
+    (46, 42, 4, 0),
+  ];
+  return '<defs><linearGradient id="w" x2="0" y2="1"><stop offset="0" stop-color="#a4643a"/>'
+      '<stop offset="1" stop-color="#6b3a20"/></linearGradient></defs>'
+      '<rect width="200" height="214" fill="url(#w)"/>$paintings'
+      '<path d="M-4 30L60 14 84 26 100 52 112 56 122 78 136 84 142 104 158 112V172L146 166 140 156 126 158 '
+      '118 140 103 142 96 124 80 126 74 108 60 110 52 92 40 108-4 96Z" fill="$_hide" stroke="$_spots" '
+      'stroke-width="${isDetailed ? 3.5 : 6}" stroke-linejoin="round"/>'
+      '<g fill="$_spots">${(isDetailed ? many : few).map(spot).join()}</g>'
+      '<path d="M210 78L156 96 160 86 168 90 172 80 181 85 186 74 194 79 200 68Z" fill="$_hide" '
+      'stroke="$_spots" stroke-width="3" stroke-linejoin="round" transform="translate(0 4)"/>';
+}
+
+/// Drawn, because they stand in the place of the number in every look.
+String _ogLetters({required bool isDetailed}) {
+  const letters =
+      '<rect width="30" height="42" rx="14"/>'
+      '<path d="M79 12Q77 0 64 0 50 0 50 15V27Q50 42 64 42 79 42 79 28V24H66"/>';
+  final scale = isDetailed ? 1.0 : 1.32;
+  final width = isDetailed ? 13 : 14;
+  final halo = width + (isDetailed ? 9 : 14);
+  return '<g transform="translate(${100 - 39.5 * scale} ${122 - 21 * scale}) scale($scale)" '
+      'fill="none" stroke-linecap="round" stroke-linejoin="round">'
+      '<g stroke="${_hex(shirtOutline)}" stroke-width="$halo">$letters</g>'
+      '<g stroke="#fff" stroke-width="$width">$letters</g></g>';
+}
 
 String _onCircle(int degrees) {
   final angle = degrees * pi / 180;

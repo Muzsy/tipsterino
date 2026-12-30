@@ -5504,4 +5504,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get surprise_robot_kind => 'My developer is glad you’re here. So am I.\nA human dreamt me up, and thinks I turned out well.\nEvery button here was made with love.\nThank you for playing! All of this is made for you.\nLike something? Tell my developer, it will be a happy day!';
+
+  @override
+  String get og_name => 'OG Duck';
+
+  @override
+  String get og_badge_hint => 'Here from the start.';
+
+  @override
+  String get og_not_sold => 'Not for sale. First players only.';
+
+  @override
+  String get og_surprise => 'Surprise';
+
+  @override
+  String get og_someone => 'Someone’s in there!';
+
+  @override
+  String get og_card_hint => 'See who is in the ice!';
+
+  @override
+  String get og_ice_0 => 'Tap the ice to set them free!';
+
+  @override
+  String get og_ice_1 => 'It’s cracking! Two more!';
+
+  @override
+  String get og_ice_2 => 'Almost out!';
+
+  @override
+  String get og_won_title => 'You’re an OG Duck!';
+
+  @override
+  String get og_won_text => 'You’ve been here from the start. This shirt and badge are yours forever, and no one can ever buy them.';
+
+  @override
+  String get og_wear => 'Put the shirt on';
+
+  @override
+  String get og_later => 'Save it for later';
 }

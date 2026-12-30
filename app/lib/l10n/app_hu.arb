@@ -1799,5 +1799,18 @@
   "surprise_robot_secret": "{first}, {second} és {third} tanított focizni.",
   "@surprise_robot_secret": {"placeholders": {"first": {"type": "String"}, "second": {"type": "String"}, "third": {"type": "String"}}},
   "surprise_robot_again": "Mit vártál? Mindig nem lehet itt meglepetés!\nMa nincs titok. Csak robot.\nElfogytak a titkaim. Majd gyűjtök.\nMegint te? Na jó, örülök neked.",
-  "surprise_robot_kind": "A fejlesztőm örül, hogy itt vagy. Én is.\nEngem is ember álmodott meg. Szerinte jól sikerültem.\nMinden gombot szeretettel raktunk ide.\nKöszönjük, hogy itt játszol! Neked készül az egész.\nTetszik valami? Mondd el a fejlesztőmnek, örülni fog!"
+  "surprise_robot_kind": "A fejlesztőm örül, hogy itt vagy. Én is.\nEngem is ember álmodott meg. Szerinte jól sikerültem.\nMinden gombot szeretettel raktunk ide.\nKöszönjük, hogy itt játszol! Neked készül az egész.\nTetszik valami? Mondd el a fejlesztőmnek, örülni fog!",
+  "og_name": "Őskacsa",
+  "og_badge_hint": "Itt volt az elejétől.",
+  "og_not_sold": "Nem eladó. Csak az első játékosoké.",
+  "og_surprise": "Meglepetés",
+  "og_someone": "Van itt valaki!",
+  "og_card_hint": "Nézd meg, ki van a jégben!",
+  "og_ice_0": "Koppints a jégre, és szabadítsd ki!",
+  "og_ice_1": "Reped! Még kettő!",
+  "og_ice_2": "Mindjárt kint van!",
+  "og_won_title": "Őskacsa vagy!",
+  "og_won_text": "Itt voltál az elejétől. Ez a mez és ez a jelvény örökre a tiéd, később senki nem veheti meg.",
+  "og_wear": "Felveszem a mezt",
+  "og_later": "Elteszem későbbre"
 }

@@ -31,6 +31,7 @@ class ShirtPicture extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isBig = width > 70;
+    final isOg = shirt.pattern == ShirtPattern.og;
     final (:ink, :halo) = shirtInk(shirt);
 
     Widget print(Rect area, String text, double size, double stroke) =>
@@ -85,7 +86,8 @@ class ShirtPicture extends StatelessWidget {
                   22,
                   5,
                 ),
-              if (!isBlank)
+              // OG is a part of the drawing.
+              if (!isBlank && !isOg)
                 print(
                   isBig
                       ? const Rect.fromLTWH(52, 72, 96, 90)
@@ -102,7 +104,9 @@ class ShirtPicture extends StatelessWidget {
     return isBlank
         ? ExcludeSemantics(child: picture)
         : Semantics(
-            label: AppLocalizations.of(context)!.shirt_number(shirt.number),
+            label: isOg
+                ? AppLocalizations.of(context)!.og_name
+                : AppLocalizations.of(context)!.shirt_number(shirt.number),
             excludeSemantics: true,
             child: picture,
           );

@@ -9,6 +9,7 @@ import 'package:tipsterino/src/features/badges/presentation/state/badges_provide
 import 'package:tipsterino/src/features/badges/presentation/widgets/badges_card.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/cups/cups.dart';
+import 'package:tipsterino/src/features/first_players/first_players.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/friends_button.dart';
 import 'package:tipsterino/src/features/gifts/gifts.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
@@ -60,6 +61,7 @@ class ProfileScreen extends ConsumerWidget {
         ..invalidate(medalsProvider(null))
         ..invalidate(cupWinsProvider(null))
         ..invalidate(clubMonthsProvider)
+        ..invalidate(isFirstPlayerProvider)
         ..invalidate(levelRewardsProvider)
         ..invalidate(taskBoardProvider)
         ..invalidate(shopProvider)
@@ -109,6 +111,8 @@ class ProfileScreen extends ConsumerWidget {
               if (profile != null) StatsCard(profile: profile),
               const MedalsCard(),
               const CupWinsCard(),
+              if (profile != null)
+                FirstPlayerCard(userId: profile.profile.id, isOwn: true),
               const BadgesCard(),
               if (!hasHub)
                 Card(

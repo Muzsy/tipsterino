@@ -1804,5 +1804,18 @@
   "surprise_robot_secret": "{first}, {second} and {third} taught me football.",
   "@surprise_robot_secret": {"placeholders": {"first": {"type": "String"}, "second": {"type": "String"}, "third": {"type": "String"}}},
   "surprise_robot_again": "What did you expect? There can’t always be a surprise!\nNo secrets today. Just a robot.\nI’m out of secrets. I’ll collect some more.\nYou again? Fine, I’m glad to see you.",
-  "surprise_robot_kind": "My developer is glad you’re here. So am I.\nA human dreamt me up, and thinks I turned out well.\nEvery button here was made with love.\nThank you for playing! All of this is made for you.\nLike something? Tell my developer, it will be a happy day!"
+  "surprise_robot_kind": "My developer is glad you’re here. So am I.\nA human dreamt me up, and thinks I turned out well.\nEvery button here was made with love.\nThank you for playing! All of this is made for you.\nLike something? Tell my developer, it will be a happy day!",
+  "og_name": "OG Duck",
+  "og_badge_hint": "Here from the start.",
+  "og_not_sold": "Not for sale. First players only.",
+  "og_surprise": "Surprise",
+  "og_someone": "Someone’s in there!",
+  "og_card_hint": "See who is in the ice!",
+  "og_ice_0": "Tap the ice to set them free!",
+  "og_ice_1": "It’s cracking! Two more!",
+  "og_ice_2": "Almost out!",
+  "og_won_title": "You’re an OG Duck!",
+  "og_won_text": "You’ve been here from the start. This shirt and badge are yours forever, and no one can ever buy them.",
+  "og_wear": "Put the shirt on",
+  "og_later": "Save it for later"
 }
