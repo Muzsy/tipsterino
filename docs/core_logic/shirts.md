@@ -25,11 +25,11 @@ Mindenkinek, aki az avatart is látja a bejelentkezett felhasználók közül; l
 - a kupa győztesénél a kupa mellett, holtversenynél legfeljebb kettő
 
 ## Rajz
-A saját mezt az app rajzolja (`shirt_drawing.dart`), a színek minden kinézetben ugyanazok (`shirt_colors.dart`). A felirat fehér vagy sötétkék, amelyik jobban olvasható, a másik színnel körberajzolva.
+A saját mez egymásra tett fehér képekből áll (test, minta, ujjak), ezeket az app színezi, a tetején pedig az árnyék és a körvonal van. A képeket (`app/assets/shirts/parts/`) a `node scripts/shirt_parts.mjs` készíti (Playwright kell hozzá). A színek minden kinézetben ugyanazok (`shirt_colors.dart`). A felirat fehér vagy sötétkék, amelyik jobban olvasható, a másik színnel körberajzolva.
 
 **Kész mezek:** `scripts/ready_shirts/<minta>.svg`, kis méretben kevesebb részlettel `<minta>_small.svg`. Átrajzolás vagy új mez után futtasd: `node scripts/ready_shirts.mjs` (Playwright kell hozzá), ez készíti az `app/assets/shirts/` képeit. Azért képek és nem rajzok, mert a böngésző görgetéskor minden képkockán az egész oldalt újrarajzolja, és a részletes rajzoktól akadozott.
 
-**Új minta vagy szín:** a `shirts` tábla ellenőrzésébe és a `ShirtPattern` vagy `ShirtColor` értékei közé kell felvenni, névvel az ARB-fájlokban. Olyan mezt, amelyet egy régebbi app nem ismer, az app kihagy.
+**Új minta vagy szín:** a mintát előbb a `scripts/shirt_parts.mjs` fájlban kell megrajzolni; a `shirts` tábla ellenőrzésébe és a `ShirtPattern` vagy `ShirtColor` értékei közé kell felvenni, névvel az ARB-fájlokban. Olyan mezt, amelyet egy régebbi app nem ismer, az app kihagy.
 
 ## Szerver
 Migráció: `20261229190000_own_shirts.sql`, ellenőrzés: `supabase/sql_checks/shirts_checks.sql`. A táblához a kliens nem fér hozzá, csak a függvényekhez. A `get_shirts()` egy képernyő összes játékosát egy hívásban adja (`BatchLoader`). Fióktörléskor a mez is törlődik.

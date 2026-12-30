@@ -46,6 +46,18 @@ enum AppLook {
   /// that nothing of it is drawn again while something moves in front of it.
   String get roomAsset => '$_folder/room.webp';
 
+  /// White, for behind a scene. This and the next ones are images for the same reason,
+  /// made by scripts/scene_images.mjs.
+  String get patternAsset => '$_folder/pattern.webp';
+
+  /// The pitch at the bottom of the profile card, which goes on to the right, and the
+  /// goal on it.
+  String get pitchAsset => '$_folder/pitch.webp';
+  String get goalAsset => '$_folder/goal.webp';
+
+  /// White, 150 by 56.
+  String get signHangerAsset => '$_folder/sign_hanger.webp';
+
   /// To shuffle the outfit with.
   String get diceAsset =>
       this == arcade ? 'assets/play/dice_pixel.svg' : 'assets/play/dice.svg';
@@ -55,7 +67,7 @@ enum AppLook {
 
   /// `left`, `right` and `middle` are two players and what is between them;
   /// `robot` is the machine, `robot_scene` the same as part of a scene;
-  /// `pattern` is white, for behind a scene. `duck` is the TippDuck, `duck_small`
+  /// `duck` is the TippDuck, `duck_small`
   /// the same for an icon, `duck_front` in flight and `duck_flat` on the glass;
   /// `duckling` has neither legs nor the end of its scarf, `DucklingParade` adds them.
   /// `gift` is a closed box.
@@ -66,7 +78,6 @@ enum AppLook {
     'middle',
     'robot',
     'robot_scene',
-    'pattern',
     'duck',
     'duck_small',
     'duck_front',

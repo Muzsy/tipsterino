@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/shared/theme/app_look.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/theme/room_style.dart';
 
@@ -41,11 +40,16 @@ class ChangingRoomSign extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Hanger(
-                    color: room.signHanger,
-                    strokeWidth: room.hangerWidth * 1.3,
-                    isBoxy: AppSkin.of(context).look == AppLook.arcade,
+                  SizedBox(
                     width: _hangerWidth,
+                    height: Hanger.heightFor(_hangerWidth),
+                    child: Image.asset(
+                      AppSkin.of(context).look.signHangerAsset,
+                      color: room.signHanger,
+                      fit: BoxFit.fitWidth,
+                      alignment: Alignment.topCenter,
+                      filterQuality: FilterQuality.medium,
+                    ),
                   ),
                   Transform.rotate(
                     angle: room.plateTilt,

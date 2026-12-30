@@ -19,11 +19,13 @@ class SceneGround extends StatelessWidget {
     child: Stack(
       children: [
         Positioned.fill(
-          child: SvgPicture.asset(
-            AppSkin.of(context).look.playAsset('pattern'),
+          child: Image.asset(
+            AppSkin.of(context).look.patternAsset,
             fit: BoxFit.cover,
-            colorFilter: ColorFilter.mode(colors.text, BlendMode.srcIn),
+            color: colors.text,
+            filterQuality: FilterQuality.medium,
             excludeFromSemantics: true,
+            gaplessPlayback: true,
           ),
         ),
         ?child,
