@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:vector_graphics/vector_graphics_compat.dart'
-    show RenderingStrategy;
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 
@@ -17,7 +15,6 @@ class ShirtPicture extends StatelessWidget {
     this.name = '',
     this.width = 34,
     this.isBlank = false,
-    this.stillScale,
   });
 
   final Shirt shirt;
@@ -29,10 +26,6 @@ class ShirtPicture extends StatelessWidget {
   /// Without anything written on it. For choosing a pattern.
   final bool isBlank;
 
-  /// Draws the shirt only once, as an image this many times larger than [width]. For
-  /// where a browser would draw it again in each frame of a scroll or a move.
-  final double? stillScale;
-
   static const _font = 'Baloo 2';
 
   @override
@@ -40,7 +33,6 @@ class ShirtPicture extends StatelessWidget {
     final isBig = width > 70;
     final isOg = shirt.pattern == ShirtPattern.og;
     final (:ink, :halo) = shirtInk(shirt);
-    final stillScale = this.stillScale;
 
     Widget print(Rect area, String text, double size, double stroke) =>
         Positioned.fromRect(
@@ -74,9 +66,6 @@ class ShirtPicture extends StatelessWidget {
           ),
         );
 
-    final drawingSize = stillScale == null
-        ? shirtDrawingSize
-        : shirtDrawingSize * (width * stillScale / shirtDrawingSize.width);
     final picture = SizedBox(
       width: width,
       height: width * shirtDrawingSize.height / shirtDrawingSize.width,
@@ -86,16 +75,17 @@ class ShirtPicture extends StatelessWidget {
           child: Stack(
             children: [
               Positioned.fill(
-                child: FittedBox(
-                  child: SvgPicture.string(
-                    shirtSvg(shirt, isDetailed: isBig),
-                    width: drawingSize.width,
-                    height: drawingSize.height,
-                    renderingStrategy: stillScale == null
-                        ? RenderingStrategy.picture
-                        : RenderingStrategy.raster,
-                  ),
-                ),
+                // A browser draws the whole page again in each frame of a scroll,
+                // and the ready shirts have too many details for that.
+                child: shirt.pattern.isReadyMade
+                    ? Image.asset(
+                        'assets/shirts/${shirt.pattern.name}${isBig ? '' : '_small'}.webp',
+                        fit: BoxFit.fill,
+                        filterQuality: FilterQuality.medium,
+                        excludeFromSemantics: true,
+                        gaplessPlayback: true,
+                      )
+                    : SvgPicture.string(shirtSvg(shirt, isDetailed: isBig)),
               ),
               if (!isBlank && isBig && name.isNotEmpty)
                 print(

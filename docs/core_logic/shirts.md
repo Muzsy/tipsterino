@@ -25,7 +25,9 @@ Mindenkinek, aki az avatart is látja a bejelentkezett felhasználók közül; l
 - a kupa győztesénél a kupa mellett, holtversenynél legfeljebb kettő
 
 ## Rajz
-A mezt az app rajzolja (`shirt_drawing.dart`), a színek minden kinézetben ugyanazok (`shirt_colors.dart`). A felirat fehér vagy sötétkék, amelyik jobban olvasható, a másik színnel körberajzolva.
+A saját mezt az app rajzolja (`shirt_drawing.dart`), a színek minden kinézetben ugyanazok (`shirt_colors.dart`). A felirat fehér vagy sötétkék, amelyik jobban olvasható, a másik színnel körberajzolva.
+
+**Kész mezek:** `scripts/ready_shirts/<minta>.svg`, kis méretben kevesebb részlettel `<minta>_small.svg`. Átrajzolás vagy új mez után futtasd: `node scripts/ready_shirts.mjs` (Playwright kell hozzá), ez készíti az `app/assets/shirts/` képeit. Azért képek és nem rajzok, mert a böngésző görgetéskor minden képkockán az egész oldalt újrarajzolja, és a részletes rajzoktól akadozott.
 
 **Új minta vagy szín:** a `shirts` tábla ellenőrzésébe és a `ShirtPattern` vagy `ShirtColor` értékei közé kell felvenni, névvel az ARB-fájlokban. Olyan mezt, amelyet egy régebbi app nem ismer, az app kihagy.
 

@@ -20,47 +20,6 @@ extension ShirtColorValue on ShirtColor {
   };
 }
 
-/// Of the ready shirts, from the back to the front.
-List<Color> readyShirtColors(ShirtPattern pattern) => switch (pattern) {
-  ShirtPattern.tiger => const [
-    Color(0xFFFFB52E),
-    Color(0xFFEF5F14),
-    Color(0xFF1B1620),
-  ],
-  ShirtPattern.retro => const [
-    Color(0xFFFFF2D8),
-    Color(0xFFF7E0B4),
-    Color(0xFF8C2F39),
-    Color(0xFFE0562B),
-    Color(0xFFF5A623),
-    Color(0xFF2A8C82),
-  ],
-  ShirtPattern.flames => const [
-    Color(0xFF17141F),
-    Color(0xFF45101C),
-    Color(0xFFD3201F),
-    Color(0xFFFF7A14),
-    Color(0xFFFFD534),
-  ],
-  ShirtPattern.galaxy => const [
-    Color(0xFF120B3C),
-    Color(0xFF4A1D8F),
-    Color(0xFFB02E8E),
-    Color(0xFF36C5F0),
-    Color(0xFFFFB84D),
-    Color(0xFFFFFFFF),
-  ],
-  ShirtPattern.ice => const [Color(0xFFF2FCFF), Color(0xFF0F63B8)],
-  ShirtPattern.nineties => const [
-    Color(0xFF4A24A8),
-    Color(0xFF12C2B0),
-    Color(0xFFFF3D8B),
-    Color(0xFFFFE02E),
-    Color(0xFF1B1238),
-  ],
-  _ => const [],
-};
-
 const shirtOutline = Color(0xFF14204A);
 const _light = Color(0xFFFFFFFF);
 

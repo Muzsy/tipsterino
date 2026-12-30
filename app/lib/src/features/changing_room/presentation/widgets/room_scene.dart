@@ -127,8 +127,6 @@ class RoomScene extends StatelessWidget {
                                     shirt,
                                     name: nickname,
                                     width: _shirtWidth,
-                                    // The scene is larger in a wide window.
-                                    stillScale: 1.5,
                                   ),
                                 ),
                             ],

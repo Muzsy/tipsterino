@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -229,6 +230,17 @@ void main() {
       Shirt.tryParse({'product': 'shirt_tiger', 'number': 7}),
       tiger.copyWith(number: 7),
     );
+  });
+
+  testWidgets('every ready shirt has its pictures', (tester) async {
+    // Made by scripts/ready_shirts.mjs.
+    for (final ready in ReadyShirt.values) {
+      final name = ready.shirt.pattern.name;
+      for (final file in [name, '${name}_small']) {
+        final data = await rootBundle.load('assets/shirts/$file.webp');
+        expect(data.lengthInBytes, isPositive);
+      }
+    }
   });
 
   test('the number can be read on every pair of colours', () {

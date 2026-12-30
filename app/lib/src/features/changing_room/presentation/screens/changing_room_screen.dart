@@ -382,7 +382,7 @@ class _Tabs extends StatelessWidget {
         ),
       ),
       Shelf.shirt => switch (wardrobe.shirtOf(outfit.shirt)) {
-        final shirt? => ShirtPicture(shirt, width: 33, stillScale: 1),
+        final shirt? => ShirtPicture(shirt, width: 33),
         null => icon(Icons.checkroom),
       },
       Shelf.badge => switch (look?.badges.firstOrNull) {

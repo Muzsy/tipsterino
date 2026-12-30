@@ -24,7 +24,6 @@ dependencies:
   sentry_flutter: ^9.30.2
   flutter_svg: ^2.3.4
   # What flutter_svg draws with; for its drawings as images.
-  vector_graphics: ^1.3.1
   share_plus: ^13.3.1
   web: ^1.1.1
 
@@ -135,6 +134,7 @@ flutter:
     - assets/gifts/
     - assets/gifts/small/
     - assets/play/
+    - assets/shirts/
     - assets/tip_helper/
     - assets/reactions/
     - assets/trophies/

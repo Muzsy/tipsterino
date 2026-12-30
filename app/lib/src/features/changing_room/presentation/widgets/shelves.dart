@@ -33,10 +33,11 @@ import 'shelf_item.dart';
 typedef OnWear = ValueChanged<Outfit>;
 
 /// Rows of equally wide things, fewer in a row with large text.
-class _Row extends StatelessWidget {
+class _Row extends StatefulWidget {
   const _Row({
     required this.columns,
     this.spacing = 20,
+    this.inSteps = false,
     required this.children,
   });
 
@@ -44,15 +45,45 @@ class _Row extends StatelessWidget {
 
   /// Between the rows.
   final double spacing;
+
+  /// Whether a row comes in with each frame. All the pictures at once would hold up
+  /// the page while it opens.
+  final bool inSteps;
   final List<Widget> children;
+
+  @override
+  State<_Row> createState() => _RowState();
+}
+
+class _RowState extends State<_Row> {
+  /// Null when all of them are.
+  late int? _shownRows = widget.inSteps ? 0 : null;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.inSteps) _showMore();
+  }
+
+  void _showMore() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!mounted) return;
+    final rows = _shownRows! + 1;
+    final isLast = rows * widget.columns >= widget.children.length;
+    setState(() => _shownRows = isLast ? null : rows);
+    if (!isLast) _showMore();
+  });
 
   @override
   Widget build(BuildContext context) {
     final columns = MediaQuery.textScalerOf(context).scale(10) > 14
-        ? math.max(1, this.columns - 1)
-        : this.columns;
+        ? math.max(1, widget.columns - 1)
+        : widget.columns;
+    final children = switch (_shownRows) {
+      final rows? => widget.children.take(rows * columns).toList(),
+      null => widget.children,
+    };
     return Column(
-      spacing: spacing,
+      spacing: widget.spacing,
       children: [
         for (var i = 0; i < children.length; i += columns)
           IntrinsicHeight(
@@ -123,6 +154,7 @@ class AvatarShelf extends StatelessWidget {
     ];
     return _Row(
       columns: 4,
+      inSteps: true,
       children: [
         for (final (i, key) in keys.indexed)
           ShelfItem(
@@ -185,6 +217,7 @@ class ShirtShelf extends ConsumerWidget {
     );
     return _Row(
       columns: 3,
+      inSteps: true,
       children: [
         for (final (i, code) in wardrobe.shirtCodes.indexed)
           ShelfItem(
@@ -200,7 +233,6 @@ class ShirtShelf extends ConsumerWidget {
                 wardrobe.shirtOf(code)!,
                 name: wardrobe.profile.nickname,
                 width: _width,
-                stillScale: 1,
               ),
             ),
           ),
@@ -234,7 +266,6 @@ class ShirtShelf extends ConsumerWidget {
                       Shirt.initial,
                       width: _width,
                       isBlank: true,
-                      stillScale: 1,
                     ),
                   ),
           ),

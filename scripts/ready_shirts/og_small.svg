@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 214">
+<defs>
+<clipPath id="c">
+<path d="M68 20 34 34Q24 39 20 50L6 88 39 102 48 84V196Q100 210 152 196V84L161 102 194 88 180 50Q176 39 166 34L132 20Q100 40 68 20Z"/>
+</clipPath>
+<linearGradient id="g">
+<stop offset="0" stop-color="#000" stop-opacity=".26"/>
+<stop offset=".3" stop-color="#fff" stop-opacity=".12"/>
+<stop offset=".62" stop-color="#fff" stop-opacity="0"/>
+<stop offset="1" stop-color="#000" stop-opacity=".3"/>
+</linearGradient>
+</defs>
+<g clip-path="url(#c)">
+<defs>
+<linearGradient id="w" x2="0" y2="1">
+<stop offset="0" stop-color="#a4643a"/>
+<stop offset="1" stop-color="#6b3a20"/>
+</linearGradient>
+</defs>
+<rect width="200" height="214" fill="url(#w)"/>
+<path d="M-4 30L60 14 84 26 100 52 112 56 122 78 136 84 142 104 158 112V172L146 166 140 156 126 158 118 140 103 142 96 124 80 126 74 108 60 110 52 92 40 108-4 96Z" fill="#f2b24c" stroke="#4b2915" stroke-width="6" stroke-linejoin="round"/>
+<g fill="#4b2915">
+<path transform="translate(62 46) rotate(20) scale(10)" d="M-1-.3Q-.7-1 .1-.8T1-.1Q.9.8 0 .7T-1-.3Z"/>
+<path transform="translate(92 78) rotate(60) scale(11)" d="M-1-.3Q-.7-1 .1-.8T1-.1Q.9.8 0 .7T-1-.3Z"/>
+<path transform="translate(122 112) rotate(10) scale(11)" d="M-1-.3Q-.7-1 .1-.8T1-.1Q.9.8 0 .7T-1-.3Z"/>
+<path transform="translate(144 152) rotate(40) scale(10)" d="M-1-.3Q-.7-1 .1-.8T1-.1Q.9.8 0 .7T-1-.3Z"/>
+</g>
+<path d="M210 78L156 96 160 86 168 90 172 80 181 85 186 74 194 79 200 68Z" fill="#f2b24c" stroke="#4b2915" stroke-width="3" stroke-linejoin="round" transform="translate(0 4)"/>
+<rect x="48" width="104" height="214" fill="url(#g)"/>
+<path d="M0 60 50 84V20L20 40ZM200 60 150 84V20L180 40Z" fill="#000" fill-opacity=".1"/>
+</g>
+<path d="M60 23 48 84M140 23 152 84" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="3"/>
+<path d="M68 20Q100 40 132 20L126 15Q100 28 74 15Z" fill="#4b2915" stroke="#14204a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M68 20 34 34Q24 39 20 50L6 88 39 102 48 84V196Q100 210 152 196V84L161 102 194 88 180 50Q176 39 166 34L132 20Q100 40 68 20Z" fill="none" stroke="#14204a" stroke-width="7" stroke-linejoin="round"/>
+<g transform="translate(47.86 94.28) scale(1.32)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#14204a" stroke-width="28">
+<rect width="30" height="42" rx="14"/>
+<path d="M79 12Q77 0 64 0 50 0 50 15V27Q50 42 64 42 79 42 79 28V24H66"/>
+</g>
+<g stroke="#fff" stroke-width="14">
+<rect width="30" height="42" rx="14"/>
+<path d="M79 12Q77 0 64 0 50 0 50 15V27Q50 42 64 42 79 42 79 28V24H66"/>
+</g>
+</g>
+</svg>

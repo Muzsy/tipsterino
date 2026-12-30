@@ -21,7 +21,7 @@ A mez az `own_shirt_enabled` kapcsolóval látszik, de bolt nélkül is. Ha a me
 - `first_players` tábla: ki kapta meg, és mikor törte fel a jeget (`opened_at`). A fiókkal együtt törlődik.
 - A mez a `user_items` táblában a `shirt_og` tétel, a viselete a `shop_looks.shirt` mezőben. A `shop_items_og_not_sold` megszorítás miatt nem tehető eladóvá.
 - `get_my_first_player()` (odaadja, ha jár), `open_first_player(p_wear)`, `is_first_player(p_user_id)`.
-- App: `features/first_players`. A mez rajza a `shirt_drawing.dart`-ban minden kinézetben azonos, szám helyett OG áll rajta, és nem színezhető át. A kacsa és a jelvény kinézetenként más: `play/og_duck.svg`, `og_badge.svg`, kicsiben `og_badge_small.svg`.
+- App: `features/first_players`. A mez rajza (`scripts/ready_shirts/og.svg`, lásd `shirts.md`) minden kinézetben azonos, szám helyett OG áll rajta, és nem színezhető át. A kacsa és a jelvény kinézetenként más: `play/og_duck.svg`, `og_badge.svg`, kicsiben `og_badge_small.svg`.
 
 ## Ellenőrzés
 `supabase/sql_checks/first_players_checks.sql`, `app/test/widget/first_players_test.dart`
