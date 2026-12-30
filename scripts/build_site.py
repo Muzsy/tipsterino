@@ -39,7 +39,7 @@ LABELS_EN = {
     "EFFECTIVE_DATE": "effective date",
 }
 # English wording of a detail, where the Hungarian one does not do.
-ENGLISH = {"OPERATOR_REGISTRATION_EN", "HOSTING_PROVIDER_EN"}
+ENGLISH = {"OPERATOR_REGISTRATION_EN", "HOSTING_PROVIDER_EN", "EFFECTIVE_DATE_EN"}
 MONTHS = (
     "január február március április május június július augusztus szeptember október"
     " november december"
@@ -49,17 +49,24 @@ MONTHS_EN = (
 ).split()
 
 
-def english(values: dict[str, str]) -> dict[str, str]:
+def english(values: dict[str, str], preview: bool) -> dict[str, str]:
     """The details as the English pages show them."""
     result = dict(values)
     for key in ENGLISH:
         if values.get(key):
             result[key.removesuffix("_EN")] = values[key]
-    if date := values.get("EFFECTIVE_DATE"):
+    # Before the launch there is a sentence in place of the date.
+    date = values.get("EFFECTIVE_DATE")
+    if date and not values.get("EFFECTIVE_DATE_EN"):
         match = re.fullmatch(r"(\d{4})\. (\w+) (\d{1,2})\.", date)
-        if not match or match[2] not in MONTHS:
-            raise ValueError(f"EFFECTIVE_DATE is not like 2027. január 15.: {date}")
-        result["EFFECTIVE_DATE"] = f"{match[3]} {MONTHS_EN[MONTHS.index(match[2])]} {match[1]}"
+        if match and match[2] in MONTHS:
+            result["EFFECTIVE_DATE"] = f"{match[3]} {MONTHS_EN[MONTHS.index(match[2])]} {match[1]}"
+        elif preview:
+            result["EFFECTIVE_DATE"] = ""
+        else:
+            raise ValueError(
+                "EFFECTIVE_DATE is not a date like 2027. január 15., so EFFECTIVE_DATE_EN is needed"
+            )
     return result
 
 
@@ -112,7 +119,7 @@ def main() -> int:
         return 1
 
     try:
-        values_en = english(values)
+        values_en = english(values, args.preview)
     except ValueError as error:
         print(error, file=sys.stderr)
         return 1

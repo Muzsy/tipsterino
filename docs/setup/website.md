@@ -26,7 +26,8 @@ A repó nyilvános, ezért az üzemeltető neve, címe és e-mail-címe nincs be
 | `OPERATOR_REGISTRATION` | nyilvántartási szám, adószám; üresen a sor kimarad |
 | `EMAIL_PROVIDER` | a megerősítő leveleket küldő (SMTP) szolgáltató cégneve és országa |
 | `HOSTING_PROVIDER` | a szervert (VPS) adó szolgáltató neve, címe, elérhetősége és országa; ezen fut a weboldal és az adatbázis is |
-| `EFFECTIVE_DATE` | a hatálybalépés napja, pontosan ilyen alakban: `2027. január 15.`; az angol oldal ebből írja ki a magáét |
+| `EFFECTIVE_DATE` | a hatálybalépés napja, például `2027. január 15.`; ezt az angol oldal magától lefordítja |
+| `EFFECTIVE_DATE_EN` | csak akkor kell, ha az `EFFECTIVE_DATE` nem dátum, hanem szöveg (indulás előtt): ugyanaz angolul, az „Effective from: ” folytatásaként. Ha megvan a dátum, törölni kell |
 | `OPERATOR_REGISTRATION_EN`, `HOSTING_PROVIDER_EN` | ugyanaz angolul (például Germany); ha üres, az angol oldalon is a magyar szöveg áll |
 | `MEMBERSHIP` | `true`, ahol a klubtagság megvehető: a szövegek csak ekkor írnak róla, és a nyilvántartási adat is kötelező |
 
