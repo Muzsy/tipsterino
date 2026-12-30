@@ -62,6 +62,7 @@ const arcadeLook = LookStyle(
   ),
   displayFont: 'Jersey 15',
   displayScale: 1.15,
+  numberWeight: FontWeight.w400,
   bodyFont: 'Chakra Petch',
   displayHeight: 1.15,
   cardRadius: 0,

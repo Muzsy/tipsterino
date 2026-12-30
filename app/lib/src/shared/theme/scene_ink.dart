@@ -22,7 +22,8 @@ abstract final class SceneInk {
     white,
   ];
 
-  /// The steps of the podium, and what is written on them.
+  /// The steps of the podium, and what is written on them. [step] is also
+  /// around a white number on a drawing.
   static const gold = Color(0xFFF8B91C);
   static const silver = Color(0xFFD5DCEA);
   static const bronze = Color(0xFFE29A65);

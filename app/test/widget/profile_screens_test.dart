@@ -96,8 +96,15 @@ void main() {
     await open(tester, '/profile');
     expect(find.text('nick_me'), findsOneWidget);
     expect(find.text('1,204'), findsOneWidget);
-    expect(find.text('67%'), findsOneWidget);
-    expect(find.text('-1,500 TippCoins'), findsOneWidget);
+    // The number is on its drawing, and is read once with what it tells.
+    for (final (value, label) in [
+      ('67%', loc.profile_stat_hit_rate),
+      ('7', loc.profile_stat_streak),
+      ('-1,500', loc.profile_stat_net),
+      ('300', loc.profile_stat_biggest_win),
+    ]) {
+      expect(find.bySemanticsLabel('$value\n$label'), findsOneWidget);
+    }
 
     await tester.tap(find.text(loc.room_title));
     await tester.pumpAndSettle();

@@ -7,6 +7,8 @@ import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_look.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/theme/result_colors.dart';
+import 'package:tipsterino/src/shared/theme/scene_ink.dart';
+import 'package:tipsterino/src/shared/widgets/scene.dart';
 import 'package:tipsterino/src/shared/widgets/scene_card.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
@@ -58,16 +60,7 @@ class StatsCard extends StatelessWidget {
     final style = AppSkin.of(context).style;
     final hitRate = stats.hitRate;
     Widget tile(SceneColors colors, String art, String value, String label) =>
-        SceneTile(
-          colors: colors,
-          art: Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: SvgPicture.asset('assets/$art.svg', height: 72),
-          ),
-          title: value,
-          subtitle: label,
-          onTap: null,
-        );
+        _StatTile(colors: colors, art: art, value: value, label: label);
     final tiles = [
       if (hitRate != null)
         tile(
@@ -85,13 +78,13 @@ class StatsCard extends StatelessWidget {
       tile(
         style.friendScene,
         'play/growth',
-        '${stats.net > 0 ? '+' : ''}${loc.coins(stats.net)}',
+        '${stats.net > 0 ? '+' : ''}${loc.number(stats.net)}',
         loc.profile_stat_net,
       ),
       tile(
         style.cupScene,
         'trophies/classic',
-        loc.coins(stats.biggestWin),
+        loc.number(stats.biggestWin),
         loc.profile_stat_biggest_win,
       ),
     ];
@@ -100,6 +93,116 @@ class StatsCard extends StatelessWidget {
         columns: constraints.maxWidth >= _wideFrom ? tiles.length : 2,
         fillsLastRow: true,
         children: tiles,
+      ),
+    );
+  }
+}
+
+/// A number like a sticker on its drawing, with what it tells below.
+class _StatTile extends StatelessWidget {
+  const _StatTile({
+    required this.colors,
+    required this.art,
+    required this.value,
+    required this.label,
+  });
+
+  final SceneColors colors;
+  final String art;
+  final String value;
+  final String label;
+
+  static const _pictureHeight = 124.0;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    clipBehavior: Clip.antiAlias,
+    child: MergeSemantics(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            height: _pictureHeight,
+            child: SceneGround(
+              colors: colors,
+              child: Positioned.fill(
+                child: Stack(
+                  children: [
+                    Positioned(
+                      top: 7,
+                      left: 0,
+                      right: 0,
+                      height: 92,
+                      child: ExcludeSemantics(
+                        child: SvgPicture.asset('assets/$art.svg'),
+                      ),
+                    ),
+                    Positioned(
+                      left: 6,
+                      right: 6,
+                      bottom: 2,
+                      height: 62,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: _OutlinedNumber(value),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8, 9, 8, 11),
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// Can be read on every drawing and ground.
+class _OutlinedNumber extends StatelessWidget {
+  const _OutlinedNumber(this.value);
+
+  final String value;
+
+  static const _outline = 9.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final look = AppSkin.of(context).style;
+    final style = Theme.of(context).textTheme.displaySmall!.copyWith(
+      fontSize: 50 * look.displayScale,
+      fontWeight: look.numberWeight,
+      height: 1.1,
+    );
+    return Padding(
+      // The outline is wider than the text.
+      padding: const EdgeInsets.symmetric(horizontal: _outline / 2),
+      child: Stack(
+        children: [
+          ExcludeSemantics(
+            child: Text(
+              value,
+              style: style.copyWith(
+                foreground: Paint()
+                  ..style = PaintingStyle.stroke
+                  ..strokeWidth = _outline
+                  ..strokeJoin = StrokeJoin.round
+                  ..color = SceneInk.step,
+              ),
+            ),
+          ),
+          Text(value, style: style.copyWith(color: SceneInk.white)),
+        ],
       ),
     );
   }
