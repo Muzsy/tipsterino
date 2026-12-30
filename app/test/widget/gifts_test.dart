@@ -121,9 +121,7 @@ void main() {
     expect(find.text(loc.gifts_used), findsOneWidget);
 
     await open(tester, '/profile');
-    await tester.tap(find.text(loc.look_edit));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(loc.look_avatar));
+    await tester.tap(find.text(loc.room_title));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('avatar_gift_panda')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('avatar_gift_polar')));

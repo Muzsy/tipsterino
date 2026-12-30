@@ -98,14 +98,15 @@ void main() {
     expect(find.text(loc.shirt_save), findsNothing);
     await open(tester, '/profile', isEnabled: false);
     expect(find.byType(ShirtPicture), findsNothing);
-    expect(find.text(loc.shirt_change), findsNothing);
+    await open(tester, '/changing-room', isEnabled: false);
+    expect(find.text(loc.room_shirt), findsNothing);
     expect(shirts.requests, isEmpty);
   });
 
   testWidgets('a shirt is designed, then worn on the profile', (tester) async {
     await open(tester, '/profile');
     expect(find.byType(ShirtPicture), findsNothing);
-    await tester.tap(find.text(loc.look_edit));
+    await tester.tap(find.text(loc.room_title));
     await tester.pumpAndSettle();
     await tester.tap(find.text(loc.shirt_design));
     await tester.pumpAndSettle();
@@ -132,11 +133,9 @@ void main() {
     );
     expect(shirts.shirts, {'me': designed});
     expect(find.text(loc.shirt_saved), findsOneWidget);
-    expect(shown(tester), [designed]);
-    await tester.tap(find.text(loc.look_edit));
-    await tester.pumpAndSettle();
+    // Back in the changing room, where it is on.
+    expect(shown(tester).toSet(), {designed});
     expect(find.text(loc.shirt_change), findsOneWidget);
-    expect(find.text(loc.look_avatar), findsOneWidget);
   });
 
   testWidgets('a plain shirt has no second colour to choose', (tester) async {
@@ -152,7 +151,7 @@ void main() {
     expect(shown(tester).first.main, ShirtColor.pink);
   });
 
-  testWidgets('without the right to design it can only be taken off', (
+  testWidgets('without the right to design it can only be deleted', (
     tester,
   ) async {
     shirts
@@ -161,11 +160,24 @@ void main() {
     await open(tester, '/shirt');
     expect(find.text(loc.shirt_not_allowed), findsOneWidget);
     expect(find.text(loc.shirt_save), findsNothing);
-    await tester.tap(find.text(loc.shirt_remove));
+    await tester.tap(find.text(loc.shirt_delete));
     await tester.pumpAndSettle();
     expect(shirts.shirts, isEmpty);
     expect(find.byType(ShirtPicture), findsNothing);
-    expect(find.text(loc.shirt_design), findsNothing);
+  });
+
+  testWidgets('a ready shirt stays on when the own design is deleted', (
+    tester,
+  ) async {
+    shirts
+      ..shirts = {'me': _red}
+      ..ready = [ReadyShirt.tiger]
+      ..worn = ReadyShirt.tiger.code;
+    await open(tester, '/shirt');
+    await tester.tap(find.text(loc.shirt_delete));
+    await tester.pumpAndSettle();
+    expect(shirts.shirts, isEmpty);
+    expect(shirts.worn, ReadyShirt.tiger.code);
   });
 
   testWidgets('a challenge has the shirts, and a big avatar against one', (

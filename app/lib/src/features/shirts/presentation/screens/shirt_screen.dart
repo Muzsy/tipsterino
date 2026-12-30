@@ -15,7 +15,7 @@ import '../shirt_colors.dart';
 import '../state/shirts_providers.dart';
 import '../widgets/shirt_picture.dart';
 
-/// The user designs the own shirt here, or takes it off.
+/// The user designs the own shirt here, or deletes it.
 class ShirtScreen extends ConsumerStatefulWidget {
   const ShirtScreen({super.key});
 
@@ -120,13 +120,18 @@ class _ShirtScreenState extends ConsumerState<ShirtScreen> {
                       ? () => _run(
                           () async {
                             await repository.remove();
+                            // A ready shirt stays on.
+                            if (mine.worn case final worn?
+                                when worn != ownShirtCode) {
+                              await repository.wear(worn);
+                            }
                             return true;
                           },
-                          loc.shirt_removed,
+                          loc.shirt_deleted,
                           loc.settings_save_error,
                         )
                       : null,
-                  child: Text(loc.shirt_remove),
+                  child: Text(loc.shirt_delete),
                 ),
               const SizedBox(height: 8),
               Text(

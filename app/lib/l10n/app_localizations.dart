@@ -62,7 +62,8 @@ import 'app_localizations_hu.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,17 +84,18 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('hu')
+    Locale('hu'),
   ];
 
   /// No description provided for @appTitle.
@@ -634,12 +637,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Avatar'**
   String get auth_avatar_label;
-
-  /// No description provided for @auth_avatar_sheet_title.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose an avatar'**
-  String get auth_avatar_sheet_title;
 
   /// No description provided for @auth_consent_title.
   ///
@@ -1456,12 +1453,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The profile could not be loaded.'**
   String get profile_load_error;
-
-  /// No description provided for @profile_avatar_error.
-  ///
-  /// In en, this message translates to:
-  /// **'The avatar could not be saved.'**
-  String get profile_avatar_error;
 
   /// No description provided for @guestInfoTitle.
   ///
@@ -3203,18 +3194,6 @@ abstract class AppLocalizations {
   /// **'Avatar'**
   String get look_avatar;
 
-  /// No description provided for @look_edit.
-  ///
-  /// In en, this message translates to:
-  /// **'Change my look'**
-  String get look_edit;
-
-  /// No description provided for @look_change.
-  ///
-  /// In en, this message translates to:
-  /// **'Frame, title and badge'**
-  String get look_change;
-
   /// No description provided for @look_frame.
   ///
   /// In en, this message translates to:
@@ -3233,12 +3212,6 @@ abstract class AppLocalizations {
   /// **'Frame color'**
   String get look_color;
 
-  /// No description provided for @look_highest.
-  ///
-  /// In en, this message translates to:
-  /// **'Always the highest'**
-  String get look_highest;
-
   /// No description provided for @look_none.
   ///
   /// In en, this message translates to:
@@ -3250,24 +3223,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'color of the page'**
   String get look_color_page;
-
-  /// No description provided for @look_badges.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Pinned badge} other{Pinned badges (up to {count})}}'**
-  String look_badges(int count);
-
-  /// No description provided for @look_badges_empty.
-  ///
-  /// In en, this message translates to:
-  /// **'You have no badge yet. Once you earn one, you can pin it here.'**
-  String get look_badges_empty;
-
-  /// No description provided for @look_save.
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get look_save;
 
   /// No description provided for @event_level_up_title.
   ///
@@ -6879,7 +6834,12 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Counted this week: challenges {challenges}/{maxChallenges}, games against the machine {machine}/{maxMachine}'**
-  String shop_week(int challenges, int maxChallenges, int machine, int maxMachine);
+  String shop_week(
+    int challenges,
+    int maxChallenges,
+    int machine,
+    int maxMachine,
+  );
 
   /// No description provided for @shop_no_money.
   ///
@@ -8105,12 +8065,6 @@ abstract class AppLocalizations {
   /// **'Take the shirt off'**
   String get shirt_remove;
 
-  /// No description provided for @shirt_removed.
-  ///
-  /// In en, this message translates to:
-  /// **'You took the shirt off.'**
-  String get shirt_removed;
-
   /// No description provided for @shirt_not_allowed.
   ///
   /// In en, this message translates to:
@@ -8842,9 +8796,136 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save it for later'**
   String get og_later;
+
+  /// No description provided for @room_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing room'**
+  String get room_title;
+
+  /// No description provided for @room_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your avatar and shirt in the changing room'**
+  String get room_open;
+
+  /// No description provided for @room_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The changing room could not be loaded.'**
+  String get room_load_error;
+
+  /// No description provided for @room_shelves.
+  ///
+  /// In en, this message translates to:
+  /// **'Shelves'**
+  String get room_shelves;
+
+  /// No description provided for @room_shirt.
+  ///
+  /// In en, this message translates to:
+  /// **'Shirt'**
+  String get room_shirt;
+
+  /// No description provided for @room_badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Badge'**
+  String get room_badge;
+
+  /// No description provided for @room_mix.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix it!'**
+  String get room_mix;
+
+  /// No description provided for @room_undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back the previous one'**
+  String get room_undo;
+
+  /// No description provided for @room_shirt_own.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own shirt'**
+  String get room_shirt_own;
+
+  /// No description provided for @room_shirt_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No shirt'**
+  String get room_shirt_none;
+
+  /// No description provided for @room_title_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No title'**
+  String get room_title_none;
+
+  /// No description provided for @room_gift.
+  ///
+  /// In en, this message translates to:
+  /// **'gift'**
+  String get room_gift;
+
+  /// No description provided for @room_locked.
+  ///
+  /// In en, this message translates to:
+  /// **'You get this at level {level}.'**
+  String room_locked(int level);
+
+  /// No description provided for @room_badge_first.
+  ///
+  /// In en, this message translates to:
+  /// **'This one goes on your avatar. Pick a badge!'**
+  String get room_badge_first;
+
+  /// No description provided for @room_badge_other.
+  ///
+  /// In en, this message translates to:
+  /// **'This one goes under your name. Pick a badge!'**
+  String get room_badge_other;
+
+  /// No description provided for @room_badge_on_avatar.
+  ///
+  /// In en, this message translates to:
+  /// **'on avatar'**
+  String get room_badge_on_avatar;
+
+  /// No description provided for @room_badge_under_name.
+  ///
+  /// In en, this message translates to:
+  /// **'under name'**
+  String get room_badge_under_name;
+
+  /// No description provided for @room_badge_place.
+  ///
+  /// In en, this message translates to:
+  /// **'Place of badge {number}'**
+  String room_badge_place(int number);
+
+  /// No description provided for @room_badges_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no badge yet. Once you earn one, you can pin it here.'**
+  String get room_badges_empty;
+
+  /// No description provided for @shirt_delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the shirt'**
+  String get shirt_delete;
+
+  /// No description provided for @shirt_deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'You deleted the shirt.'**
+  String get shirt_deleted;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -8853,25 +8934,26 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AppLocalizationsEn();
-    case 'hu': return AppLocalizationsHu();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'hu':
+      return AppLocalizationsHu();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }

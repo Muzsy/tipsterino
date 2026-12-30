@@ -46,6 +46,7 @@ DECLARE
   v_bad text;
 BEGIN
   IF has_function_privilege('anon', 'public.get_shirts(uuid[])', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.wear_shirt(text)', 'EXECUTE')
      OR has_function_privilege('authenticated', 'public.can_design_shirt(uuid)', 'EXECUTE')
      OR has_table_privilege('authenticated', 'public.shirts', 'SELECT') THEN
     RAISE EXCEPTION 'too many privileges';
@@ -56,7 +57,7 @@ BEGIN
   PERFORM pg_temp.expect('no saving while off', pg_temp.act('a', v_save) #>> '{}', 'not_allowed');
 
   UPDATE public.app_settings SET value = 1 WHERE key = 'own_shirt_enabled';
-  PERFORM pg_temp.expect('nothing yet', pg_temp.act('a', 'public.get_my_shirt()')::text, '{"shirt": null, "can_design": true}');
+  PERFORM pg_temp.expect('nothing yet', pg_temp.act('a', 'public.get_my_shirt()')::text, '{"worn": null, "ready": [], "shirt": null, "can_design": true}');
   PERFORM pg_temp.expect('saved', pg_temp.act('a', v_save) #>> '{}', 'saved');
   PERFORM pg_temp.expect('own shirt', pg_temp.act('a', 'public.get_my_shirt()') ->> 'shirt',
     '{"main": "blue", "number": 10, "second": "yellow", "pattern": "sash", "sleeves": "white"}');
@@ -97,6 +98,44 @@ BEGIN
   PERFORM pg_temp.act('a', 'public.save_shirt(''rays'', ''red'', ''white'', ''red'', 7)');
   PERFORM pg_temp.expect('the new design is worn', pg_temp.shirt('b', 'a') ->> 'pattern', 'rays');
   PERFORM pg_temp.act('a', 'public.use_shop_item(''shirt'', ''shirt_tiger'')');
+  -- The changing room: the design can be left off without losing it.
+  PERFORM pg_temp.expect('the worn one', pg_temp.act('a', 'public.get_my_shirt()') ->> 'worn', 'shirt_tiger');
+  PERFORM pg_temp.expect('the ready ones', pg_temp.act('a', 'public.get_my_shirt()') ->> 'ready', '["shirt_tiger"]');
+  PERFORM pg_temp.act('a', 'public.wear_shirt(null)');
+  PERFORM pg_temp.expect('no shirt', pg_temp.shirt('b', 'a')::text, NULL);
+  PERFORM pg_temp.expect('none is worn', pg_temp.act('a', 'public.get_my_shirt()') ->> 'worn', NULL);
+  PERFORM pg_temp.expect('the design is kept', pg_temp.act('a', 'public.get_my_shirt()') -> 'shirt' ->> 'pattern', 'rays');
+  PERFORM pg_temp.act('a', 'public.wear_shirt(''own'')');
+  PERFORM pg_temp.expect('the design again', pg_temp.shirt('b', 'a') ->> 'pattern', 'rays');
+  PERFORM pg_temp.expect('own is worn', pg_temp.act('a', 'public.get_my_shirt()') ->> 'worn', 'own');
+  PERFORM pg_temp.act('a', 'public.wear_shirt(null)');
+  PERFORM pg_temp.act('a', 'public.wear_shirt(''shirt_tiger'')');
+  PERFORM pg_temp.expect('a ready one', pg_temp.shirt('b', 'a')::text, '{"number": 7, "product": "shirt_tiger"}');
+  -- An older app takes the ready one off like this, and expects the design.
+  PERFORM pg_temp.act('a', 'public.use_shop_item(''shirt'', null)');
+  PERFORM pg_temp.expect('back to the design', pg_temp.shirt('b', 'a') ->> 'pattern', 'rays');
+  PERFORM pg_temp.act('a', 'public.wear_shirt(null)');
+  PERFORM pg_temp.act('a', 'public.save_shirt(''rays'', ''red'', ''white'', ''red'', 7)');
+  PERFORM pg_temp.expect('a saved design is worn', pg_temp.shirt('b', 'a') ->> 'pattern', 'rays');
+  FOREACH v_bad IN ARRAY ARRAY['public.wear_shirt(''shirt_retro'')', 'public.wear_shirt(''nonsense'')'] LOOP
+    BEGIN
+      PERFORM pg_temp.act('a', v_bad);
+    EXCEPTION WHEN invalid_parameter_value THEN
+      CONTINUE;
+    END;
+    RAISE EXCEPTION 'accepted: %', v_bad;
+  END LOOP;
+  BEGIN
+    PERFORM pg_temp.act('c', 'public.wear_shirt(''own'')');
+    RAISE EXCEPTION 'wore a design that is not there';
+  EXCEPTION WHEN invalid_parameter_value THEN
+    NULL;
+  END;
+  PERFORM pg_temp.act('a', 'public.use_shop_item(''shirt'', ''shirt_tiger'')');
+  UPDATE public.app_settings SET value = 0 WHERE key = 'shop_enabled';
+  PERFORM pg_temp.expect('no ready one without a shop', pg_temp.act('a', 'public.get_my_shirt()') ->> 'ready', '[]');
+  PERFORM pg_temp.expect('the design without a shop', pg_temp.act('a', 'public.get_my_shirt()') ->> 'worn', 'own');
+  UPDATE public.app_settings SET value = 1 WHERE key = 'shop_enabled';
   UPDATE public.app_settings SET value = 0 WHERE key = 'own_shirt_enabled';
   IF pg_temp.act('a', 'public.get_shop()') -> 'items' @> '[{"kind": "shirt"}]' THEN
     RAISE EXCEPTION 'shirts are sold that nobody can see';

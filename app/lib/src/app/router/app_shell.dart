@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/changing_room/presentation/screens/changing_room_screen.dart';
 import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/play/play.dart';
@@ -46,7 +47,11 @@ class AppShell extends ConsumerWidget {
 
     final screen = ContentWidth(
       // The pages of the menu are beside each other, each with its own width.
-      maxWidth: MenuPages.screens.containsKey(location) ? double.infinity : 760,
+      maxWidth: MenuPages.screens.containsKey(location)
+          ? double.infinity
+          : location == '/changing-room'
+          ? ChangingRoomScreen.maxWidth
+          : 760,
       // Messages appear on the screen itself, so they do not cover the buttons
       // at its bottom.
       child: ScaffoldMessenger(child: child),
@@ -177,6 +182,7 @@ class AppShell extends ConsumerWidget {
         '/transactions',
         '/friends',
         '/shop',
+        '/changing-room',
         '/shirt',
         '/gifts',
         '/membership',

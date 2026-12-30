@@ -18,6 +18,7 @@ import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/theme/app_theme.dart';
 import 'package:tipsterino/src/shared/theme/look_labels.dart';
 import 'package:tipsterino/src/shared/theme/look_palette.dart';
+import 'package:tipsterino/src/shared/theme/room_style.dart';
 import 'package:tipsterino/src/shared/theme/team_colors.dart';
 import 'package:tipsterino/src/shared/widgets/challenge_card.dart';
 import 'package:tipsterino/src/shared/widgets/ranking_row.dart';
@@ -100,6 +101,8 @@ void main() {
         expect(File(look.playAsset(drawing)).existsSync(), isTrue);
       }
       expect(File(look.ballAsset).existsSync(), isTrue);
+      expect(File(look.roomAsset).existsSync(), isTrue);
+      expect(File(look.diceAsset).existsSync(), isTrue);
       expect(loc.lookName(look), isNotEmpty);
       for (final key in ProfileAvatar.drawnKeys) {
         expect(File(look.avatarAsset(key)).existsSync(), isTrue, reason: key);
@@ -125,6 +128,31 @@ void main() {
     });
 
     for (final palette in [look.style.light, look.style.dark]) {
+      test('${look.name} ${palette.brightness.name} text is readable in the '
+          'changing room', () {
+        final room = RoomStyle.forLook(look, palette);
+        List<Color> colors(BoxDecoration decoration) =>
+            decoration.gradient?.colors ?? [decoration.color!];
+        for (final (name, text, backgrounds) in [
+          ('plate', room.onPlate, colors(room.plate)),
+          ('sign', room.onSign, colors(room.sign)),
+          ('shelf', room.onShelf, [room.shelf]),
+          ('tile', room.onTile, colors(room.tile)),
+          ('chosen tile', room.onChosenTile, colors(room.chosenTile)),
+          ('plaque', room.onPlaque, colors(room.plaque)),
+          ('chosen plaque', room.onChosenPlaque, colors(room.chosenPlaque)),
+          ('tag', room.onTag, [room.tag]),
+        ]) {
+          for (final background in backgrounds) {
+            expect(
+              _contrast(text, background),
+              greaterThanOrEqualTo(4.5),
+              reason: '$name on $background',
+            );
+          }
+        }
+      });
+
       test('${look.name} ${palette.brightness.name} text is readable', () {
         final LookPalette(:ground, :card, :raised, :tint) = palette;
         for (final (name, text, backgrounds) in [

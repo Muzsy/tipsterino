@@ -18,7 +18,7 @@ A tagság hónapjai a `club_months` táblában vannak, hónaponként egy sor. Ez
 
 ## Hol látszik
 - **Kezdőlap:** kártya, amíg a játékos nem döntött az új ajándékról („Ez legyen az avatarom”, „Ezzel ünneplek” vagy „Elteszem későbbre”).
-- **Profil → Kinézetem átalakítása → Ajándékaim** (`/gifts`): ami megvan, és az idei többi.
+- **Profil → Öltöző → ajándékdoboz** (`/gifts`): ami megvan, és az idei többi.
 - **Avatar:** mindenhol, ahol a játékos avatarja, minden kinézetben ugyanaz a rajz. Az avatarválasztóban is ott van annak, akié.
 - **Gólöröm:** a megnyert kihívás eredménye fölött, mindkét félnek. A bolt nem kell hozzá. Egyszerre egy van használatban: a bolti gólöröm és az ajándék leváltja egymást.
 - **Jelvény:** csak a profilon, a név alatt, amíg tart a tagság. Bronz az első, ezüst a hatodik, arany a tizenkettedik hónaptól; a kihagyás előtti hónapok is számítanak. Elrejthető.

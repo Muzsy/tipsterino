@@ -42,6 +42,14 @@ enum AppLook {
   /// Tall picture beside a form in a wide window.
   String get panelAsset => '$_folder/panel.svg';
 
+  /// Behind the avatar and the shirt in the changing room, 390 by 330. An image, so
+  /// that nothing of it is drawn again while something moves in front of it.
+  String get roomAsset => '$_folder/room.webp';
+
+  /// To shuffle the outfit with.
+  String get diceAsset =>
+      this == arcade ? 'assets/play/dice_pixel.svg' : 'assets/play/dice.svg';
+
   /// A drawing of the Play tab, one of [playDrawings].
   String playAsset(String drawing) => '$_folder/play/$drawing.svg';
 
@@ -50,6 +58,7 @@ enum AppLook {
   /// `pattern` is white, for behind a scene. `duck` is the TippDuck, `duck_small`
   /// the same for an icon, `duck_front` in flight and `duck_flat` on the glass;
   /// `duckling` has neither legs nor the end of its scarf, `DucklingParade` adds them.
+  /// `gift` is a closed box.
   /// `og_duck`, `og_badge` and `og_badge_small` are those of the first players.
   static const playDrawings = [
     'left',
@@ -63,6 +72,7 @@ enum AppLook {
     'duck_front',
     'duck_flat',
     'duckling',
+    'gift',
   ];
 
   String get ballAsset =>

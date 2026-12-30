@@ -47,5 +47,15 @@ class FakeLevelLooksRepository implements LevelLooksRepository {
   Future<LevelRewards?> fetchRewards() async => rewards;
 
   @override
-  Future<void> save(LookChoice choice) async => saved.add(choice);
+  Future<void> save(LookChoice choice) async {
+    saved.add(choice);
+    if (rewards case final rewards?) {
+      this.rewards = LevelRewards(
+        level: rewards.level,
+        rewards: rewards.rewards,
+        badges: rewards.badges,
+        chosen: choice,
+      );
+    }
+  }
 }

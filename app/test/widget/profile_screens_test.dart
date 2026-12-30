@@ -100,7 +100,7 @@ void main() {
     expect(find.text('67%'), findsOneWidget);
     expect(find.text('-1,500 TippCoins'), findsOneWidget);
 
-    await tester.tap(find.text(loc.look_edit));
+    await tester.tap(find.text(loc.room_title));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('avatar_owl')));
     await tester.pumpAndSettle();
@@ -117,7 +117,7 @@ void main() {
 
       await open(tester, '/profile');
       final gate = repository.avatarGate = Completer<void>();
-      await tester.tap(find.text(loc.look_edit));
+      await tester.tap(find.text(loc.room_title));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('avatar_owl')));
       await tester.pumpAndSettle();
@@ -157,14 +157,14 @@ void main() {
       ..physicalSize = const Size(1400, 800)
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await open(tester, '/profile');
+    await open(tester, '/settings');
     for (final outside in const [Offset(100, 700), Offset(1390, 100)]) {
-      await tester.tap(find.text(loc.look_edit));
+      await tester.tap(find.text(loc.settings_look));
       await tester.pumpAndSettle();
-      expect(find.text(loc.auth_avatar_sheet_title), findsOneWidget);
+      expect(find.text(loc.look_stands), findsOneWidget);
       await tester.tapAt(outside);
       await tester.pumpAndSettle();
-      expect(find.text(loc.auth_avatar_sheet_title), findsNothing);
+      expect(find.text(loc.look_stands), findsNothing);
     }
   });
 
