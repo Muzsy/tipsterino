@@ -98,6 +98,7 @@ BEGIN
     'select public.staff_change_setting(''stake_max'', 400)',
     'select public.staff_list_setting_changes()',
     format('select public.staff_decide(%L, ''{adjust_balance}'', ''x'', p_amount => 5)', v_c),
+    format('select public.staff_decide(%L, ''{adjust_points}'', ''x'', p_amount => 5)', v_c),
     format('select public.staff_decide(%L, ''{suspend}'', ''x'')', v_c),
     format('select public.staff_decide(%L, ''{suspend}'', ''x'', p_days => 31)', v_c)];
   v_staff_calls := ARRAY[
@@ -136,7 +137,7 @@ BEGIN
     SELECT jsonb_array_length(r -> 'entries') = 2 AND r::text NOT LIKE '%staff_player_d%'
       FROM public.staff_list_reports() r WHERE r ->> 'target_type' = 'profile'));
   PERFORM pg_temp.expect('moderator sees no email or balance',
-    NOT public.staff_get_user(v_c) ?| ARRAY['email', 'balance', 'last_sign_in_at']);
+    NOT public.staff_get_user(v_c) ?| ARRAY['email', 'balance', 'points', 'last_sign_in_at']);
   PERFORM pg_temp.expect('moderator cannot search by email',
     NOT EXISTS (SELECT 1 FROM public.staff_list_users('player_c@example')));
   FOREACH v_call IN ARRAY ARRAY[v_admin, v_mod] LOOP
@@ -204,6 +205,20 @@ BEGIN
   PERFORM pg_temp.expect('balance is corrected: result', public.staff_get_user(v_c) ->> 'balance' = '50');
   PERFORM pg_temp.expect('balance stays above zero',
     public.staff_decide(v_c, '{adjust_balance}', 'x', p_amount => -51) ->> 'reason' = 'insufficient_balance');
+  PERFORM pg_temp.expect('points are corrected',
+    public.staff_decide(v_c, '{adjust_points}', 'gift', p_amount => 7) = '{"done": true}');
+  PERFORM pg_temp.expect('points are corrected: result',
+    public.staff_get_user(v_c) @> '{"points": 7, "balance": 50}');
+  PERFORM pg_temp.expect('the correction names the admin', EXISTS (
+    SELECT 1 FROM public.staff_list_decisions(v_c) d
+     WHERE d @> '{"actions": ["adjust_points"], "amount": 7, "reason": "gift", "staff": "staff_admin"}'));
+  PERFORM pg_temp.expect('points stay above zero',
+    public.staff_decide(v_c, '{adjust_points}', 'x', p_amount => -8) ->> 'reason' = 'insufficient_balance');
+  BEGIN
+    PERFORM public.staff_decide(v_c, '{adjust_balance,adjust_points}', 'x', p_amount => 1);
+    RAISE EXCEPTION 'one amount was used for two balances' USING ERRCODE = 'ZZ001';
+  EXCEPTION WHEN invalid_parameter_value THEN NULL;
+  END;
   PERFORM pg_temp.expect('admin finds a user by email',
     (SELECT u ->> 'id' FROM public.staff_list_users('PLAYER_C@example') u) = v_c::text);
   PERFORM public.staff_mark_notified((d ->> 'id')::uuid) FROM public.staff_list_decisions(v_c, true) d;

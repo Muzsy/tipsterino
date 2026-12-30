@@ -8,7 +8,8 @@ enum StaffAction {
   renameTeam('rename_team'),
   suspend('suspend'),
   liftSuspension('lift_suspension'),
-  adjustBalance('adjust_balance');
+  adjustBalance('adjust_balance'),
+  adjustPoints('adjust_points');
 
   const StaffAction(this.value);
 
@@ -43,7 +44,7 @@ class DecisionRequest {
   /// The new name of the user or of the team.
   final String? name;
 
-  /// Added to the balance, negative to take away.
+  /// Added to the TippCoins or to the points of the shop, negative to take away.
   final int? amount;
 }
 

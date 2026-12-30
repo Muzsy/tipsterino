@@ -4189,7 +4189,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get admin_lift_suspension => 'Lift suspension';
 
   @override
-  String get admin_adjust_balance => 'Correct balance';
+  String get admin_adjust_balance => 'Correct TippCoins';
 
   @override
   String get admin_adjust_balance_submit => 'Correct';
@@ -4208,6 +4208,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get admin_adjust_balance_invalid =>
       'Enter a whole number other than zero, at most one million.';
+
+  @override
+  String get admin_adjust_points => 'Correct TippDucks';
+
+  @override
+  String get admin_adjust_points_amount => 'TippDuck';
+
+  @override
+  String get admin_adjust_points_reason_info =>
+      'The user is not told about it in the app, only in the email if you send it.';
+
+  @override
+  String admin_adjust_points_invalid(int max) {
+    return 'Enter a whole number other than zero, at most $max.';
+  }
 
   @override
   String get admin_make_moderator => 'Make moderator';

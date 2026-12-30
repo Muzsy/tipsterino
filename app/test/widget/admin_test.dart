@@ -18,6 +18,7 @@ import 'package:tipsterino/src/features/admin/presentation/screens/admin_screen.
 import 'package:tipsterino/src/features/admin/presentation/state/admin_providers.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/auth/presentation/screens/login_screen.dart';
+import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/home/presentation/screens/home_screen.dart';
 
@@ -73,6 +74,7 @@ StaffUser _user({
   createdAt: DateTime.utc(2026, 12, 1),
   email: 'player@example.com',
   balance: 500,
+  points: 12,
   isSuspended: isSuspended,
   canAct: canAct,
   teamName: 'Eagles',
@@ -270,6 +272,28 @@ void main() {
       await tester.enterText(field(loc.admin_adjust_balance_amount), '-50');
       await tap(tester, loc.admin_adjust_balance_submit);
       expect(repository.requests.single.amount, -50);
+      expect(repository.requests.single.actions, {StaffAction.adjustBalance});
+    });
+
+    testWidgets('TippDucks are credited, with a reason', (tester) async {
+      repository.user = _user();
+      await open(tester, '/admin/users/u1');
+      expect(
+        find.text('${loc.coins(500)} · ${loc.shop_points(12)}'),
+        findsOneWidget,
+      );
+      await tap(tester, loc.admin_adjust_points);
+      await tester.enterText(field(loc.admin_reason), 'gift');
+      await tester.enterText(field(loc.admin_adjust_points_amount), '1001');
+      await tap(tester, loc.admin_adjust_balance_submit);
+      expect(find.text(loc.admin_adjust_points_invalid(1000)), findsOneWidget);
+
+      await tester.enterText(field(loc.admin_adjust_points_amount), '20');
+      await tap(tester, loc.admin_adjust_balance_submit);
+      final request = repository.requests.single;
+      expect(request.actions, {StaffAction.adjustPoints});
+      expect(request.amount, 20);
+      expect(request.reason, 'gift');
     });
 
     testWidgets('an account is deleted only after typing its name', (

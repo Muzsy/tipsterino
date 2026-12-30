@@ -6605,7 +6605,7 @@ abstract class AppLocalizations {
   /// No description provided for @admin_adjust_balance.
   ///
   /// In en, this message translates to:
-  /// **'Correct balance'**
+  /// **'Correct TippCoins'**
   String get admin_adjust_balance;
 
   /// No description provided for @admin_adjust_balance_submit.
@@ -6637,6 +6637,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a whole number other than zero, at most one million.'**
   String get admin_adjust_balance_invalid;
+
+  /// No description provided for @admin_adjust_points.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct TippDucks'**
+  String get admin_adjust_points;
+
+  /// No description provided for @admin_adjust_points_amount.
+  ///
+  /// In en, this message translates to:
+  /// **'TippDuck'**
+  String get admin_adjust_points_amount;
+
+  /// No description provided for @admin_adjust_points_reason_info.
+  ///
+  /// In en, this message translates to:
+  /// **'The user is not told about it in the app, only in the email if you send it.'**
+  String get admin_adjust_points_reason_info;
+
+  /// No description provided for @admin_adjust_points_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number other than zero, at most {max}.'**
+  String admin_adjust_points_invalid(int max);
 
   /// No description provided for @admin_make_moderator.
   ///
@@ -6866,7 +6890,7 @@ abstract class AppLocalizations {
   /// **'Shop'**
   String get shop_title;
 
-  /// The only text with the name of the points of the shop. Change it here to rename them.
+  /// The name of the points of the shop. To rename them, change it here and in the admin_adjust_points texts.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} TippDuck} other{{count} TippDucks}}'**

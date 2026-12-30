@@ -34,7 +34,7 @@ Az árak a `shop_items` táblában vannak, az `is_enabled` veszi ki a tételt a 
 - A `get_shop()` és a `get_shop_reward()` előbb a hívóét írja jóvá, ezért az azonnal látszik.
 
 ## Könyvelés
-A `shop_ledger` minden mozgást egy végleges sorban tárol. Az egyenleg a legújabb sor `balance_after` értéke. Csak a `post_shop_points()` ír bele, játékosonként egyszerre egyet, és ugyanazzal a hivatkozással kétszer nem. Kézi javítás SQL-ből: `select public.admin_adjust_shop_points('<user_id>', 5);`
+A `shop_ledger` minden mozgást egy végleges sorban tárol. Az egyenleg a legújabb sor `balance_after` értéke. Csak a `post_shop_points()` ír bele, játékosonként egyszerre egyet, és ugyanazzal a hivatkozással kétszer nem. Kézi jóváírás vagy levonás a kezelőfelületen, a felhasználó oldalán („TippDuck helyesbítése”, `docs/core_logic/admin.md`), vagy SQL-ből: `select public.admin_adjust_shop_points('<user_id>', 5);`
 
 ## Kínálat
 | Fajta | Mit csinál |
