@@ -49,7 +49,7 @@ class SupabaseTeamChatRepository implements TeamChatRepository {
   }) => watchUserRows(
     _client,
     table: 'team_messages',
-    userColumn: 'team_id',
+    userColumns: const ['team_id'],
     userId: teamId,
     fetch: fetch,
     refreshEvery: refreshEvery,

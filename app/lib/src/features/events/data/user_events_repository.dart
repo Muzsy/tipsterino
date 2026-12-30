@@ -33,7 +33,7 @@ class UserEventsRepository {
   Stream<List<UserEvent>> watchUnread(String userId) => watchUserRows(
     _client,
     table: 'user_events',
-    userColumn: 'user_id',
+    userColumns: const ['user_id'],
     userId: userId,
     fetch: () async {
       final rows = await _client

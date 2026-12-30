@@ -44,11 +44,17 @@ class FakeChatRepository implements ChatRepository {
     this.initialMessages = const [],
     this.sendError,
     this.sendGate,
+    this.loadError,
   });
 
   final _messagesController = StreamController<List<ChatMessage>>.broadcast();
   final List<ChatMessage> initialMessages;
   final Object? sendError;
+
+  /// When set, the conversation cannot be loaded.
+  Object? loadError;
+
+  void loseConnection() => _messagesController.addError(Exception('offline'));
 
   /// When set, [sendMessage] stays in flight until this future completes.
   final Future<void>? sendGate;
@@ -84,6 +90,7 @@ class FakeChatRepository implements ChatRepository {
     required String currentUserId,
     required String otherUserId,
   }) async* {
+    if (loadError case final error?) throw error;
     yield initialMessages;
     yield* _messagesController.stream;
   }
@@ -378,6 +385,47 @@ void main() {
 
       expect(fakeRepo.markConversationAsReadCalled, isTrue);
       expect(fakeRepo.lastFriendId, equals('friend-123'));
+    });
+  });
+
+  group('ChatScreen: loading', () {
+    final message = ChatMessage(
+      id: 'm',
+      senderId: 'current-user-123',
+      receiverId: 'friend-123',
+      content: 'Hello!',
+      createdAt: DateTime.utc(2026),
+    );
+
+    testWidgets('a lost connection leaves the messages there', (tester) async {
+      final repository = FakeChatRepository(initialMessages: [message]);
+      await tester.pumpWidget(
+        _buildChatScreen(friendId: 'friend-123', repository: repository),
+      );
+      await _openChat(tester);
+      repository.loseConnection();
+      await tester.pumpAndSettle();
+      expect(find.text('Hello!'), findsOneWidget);
+      expect(find.text(_loc.chat_error_generic), findsNothing);
+      expect(find.text(_loc.teams_chat_load_error), findsNothing);
+    });
+
+    testWidgets('a failed load is not called a failed message', (tester) async {
+      final repository = FakeChatRepository(
+        initialMessages: [message],
+        loadError: Exception('offline'),
+      );
+      await tester.pumpWidget(
+        _buildChatScreen(friendId: 'friend-123', repository: repository),
+      );
+      await _openChat(tester);
+      expect(find.text(_loc.teams_chat_load_error), findsOneWidget);
+      expect(find.text(_loc.chat_error_generic), findsNothing);
+
+      repository.loadError = null;
+      await tester.tap(find.text(_loc.common_retry));
+      await tester.pumpAndSettle();
+      expect(find.text('Hello!'), findsOneWidget);
     });
   });
 
