@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:tipsterino/src/features/bets/data/tickets_repository.dart';
 import 'package:tipsterino/src/features/bets/domain/bet_pick.dart';
 import 'package:tipsterino/src/features/bets/domain/bet_slip.dart';
@@ -65,6 +67,9 @@ class FakeTicketsRepository implements TicketsRepository {
   List<Ticket> settled = [];
   bool fails = false;
 
+  /// Holds back the pages that are asked for meanwhile, with the tickets of now.
+  Completer<void>? gate;
+
   @override
   Future<SubmitResult> submit(BetSlip slip) async {
     submitted.add(slip);
@@ -82,7 +87,9 @@ class FakeTicketsRepository implements TicketsRepository {
     if (fails) throw Exception('offline');
     final all = settled ? this.settled : open;
     final start = after == null ? 0 : all.indexOf(after) + 1;
-    return all.skip(start).take(limit).toList();
+    final page = all.skip(start).take(limit).toList();
+    await gate?.future;
+    return page;
   }
 
   @override

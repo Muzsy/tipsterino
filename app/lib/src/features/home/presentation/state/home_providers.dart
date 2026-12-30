@@ -1,28 +1,33 @@
 import 'package:flutter/material.dart' show DateUtils;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/features/bets/domain/ticket.dart';
 import 'package:tipsterino/src/features/bets/presentation/state/tickets_providers.dart';
 import 'package:tipsterino/src/features/matches/domain/match.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/leagues_providers.dart';
 
 /// Up to 3 open tickets, the one with the nearest kickoff first.
-final homeOpenTicketsProvider = FutureProvider.autoDispose<List<Ticket>>(
-  (ref) async =>
-      await ref
+final homeOpenTicketsProvider = FutureProvider.autoDispose<List<Ticket>>((
+  ref,
+) async {
+  ref.keepBetweenPages();
+  return await ref
           .watch(ticketsRepositoryProvider)
           ?.fetchPage(settled: false, limit: 3) ??
-      const [],
-);
+      const [];
+});
 
 /// The ticket that was settled last.
-final homeLastSettledProvider = FutureProvider.autoDispose<Ticket?>(
-  (ref) async =>
-      (await ref
-              .watch(ticketsRepositoryProvider)
-              ?.fetchPage(settled: true, limit: 1))
-          ?.firstOrNull,
-);
+final homeLastSettledProvider = FutureProvider.autoDispose<Ticket?>((
+  ref,
+) async {
+  ref.keepBetweenPages();
+  return (await ref
+          .watch(ticketsRepositoryProvider)
+          ?.fetchPage(settled: true, limit: 1))
+      ?.firstOrNull;
+});
 
 /// Whether the result is new enough for the home screen.
 bool isRecentResult(Ticket ticket, DateTime now) {

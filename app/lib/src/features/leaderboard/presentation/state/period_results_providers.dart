@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
@@ -30,15 +31,19 @@ final _activeRepositoryProvider =
       return isOn ? repository : null;
     });
 
-final periodResultsProvider = FutureProvider.autoDispose<List<PeriodResult>>(
-  (ref) async =>
-      await ref.watch(_activeRepositoryProvider)?.fetchResults() ?? const [],
-);
+final periodResultsProvider = FutureProvider.autoDispose<List<PeriodResult>>((
+  ref,
+) async {
+  ref.keepBetweenPages();
+  return await ref.watch(_activeRepositoryProvider)?.fetchResults() ?? const [];
+});
 
 /// The medals of a user, the own ones for null.
 final medalsProvider = FutureProvider.autoDispose.family<List<Medal>?, String?>(
-  (ref, userId) async =>
-      ref.watch(_activeRepositoryProvider)?.fetchMedals(userId),
+  (ref, userId) async {
+    if (userId == null) ref.keepBetweenPages();
+    return ref.watch(_activeRepositoryProvider)?.fetchMedals(userId);
+  },
 );
 
 /// Places by user id of the first three of the last month. Kept, because every

@@ -122,44 +122,47 @@ void main() {
     int isGameEnabled = 1,
     bool inMobileBrowser = false,
   }) async {
-    container = ProviderContainer(
-      overrides: [
-        authNotifierProvider.overrideWith(
-          (ref) => AuthNotifier(
-            ref,
-            initialState: const AuthViewState(status: AuthStatus.authenticated),
-            autoListen: false,
-          ),
-        ),
-        currentUserIdProvider.overrideWith(
-          (ref) =>
-              ref.watch(authNotifierProvider).status == AuthStatus.authenticated
-              ? 'me'
-              : null,
-        ),
-        supabaseConfigProvider.overrideWithValue(
-          const SupabaseConfiguration(isConfigured: true),
-        ),
-        appSettingsProvider.overrideWith(
-          (_) async => AppSettings({
-            'push_enabled': isEnabled,
-            'game_push_enabled': isGameEnabled,
-          }),
-        ),
-        profileRepositoryProvider.overrideWithValue(
-          FakeProfileRepository(testProfile()),
-        ),
-        isInMobileBrowserProvider.overrideWithValue(inMobileBrowser),
-        pushBrowserProvider.overrideWithValue(browser),
-        pushRepositoryProvider.overrideWithValue(pushes),
-      ],
-    );
-    addTearDown(container.dispose);
     await tester.pumpWidget(
-      UncontrolledProviderScope(
-        container: container,
+      // Ends with the widgets, and so do its timers.
+      ProviderScope(
+        overrides: [
+          authNotifierProvider.overrideWith(
+            (ref) => AuthNotifier(
+              ref,
+              initialState: const AuthViewState(
+                status: AuthStatus.authenticated,
+              ),
+              autoListen: false,
+            ),
+          ),
+          currentUserIdProvider.overrideWith(
+            (ref) =>
+                ref.watch(authNotifierProvider).status ==
+                    AuthStatus.authenticated
+                ? 'me'
+                : null,
+          ),
+          supabaseConfigProvider.overrideWithValue(
+            const SupabaseConfiguration(isConfigured: true),
+          ),
+          appSettingsProvider.overrideWith(
+            (_) async => AppSettings({
+              'push_enabled': isEnabled,
+              'game_push_enabled': isGameEnabled,
+            }),
+          ),
+          profileRepositoryProvider.overrideWithValue(
+            FakeProfileRepository(testProfile()),
+          ),
+          isInMobileBrowserProvider.overrideWithValue(inMobileBrowser),
+          pushBrowserProvider.overrideWithValue(browser),
+          pushRepositoryProvider.overrideWithValue(pushes),
+        ],
         child: const TipsterinoApp(),
       ),
+    );
+    container = ProviderScope.containerOf(
+      tester.element(find.byType(TipsterinoApp)),
     );
     await tester.pumpAndSettle();
     container.read(goRouterProvider).go('/settings');

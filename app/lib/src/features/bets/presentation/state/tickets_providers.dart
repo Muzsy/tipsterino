@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 
@@ -92,9 +93,11 @@ class TicketListNotifier extends StateNotifier<TicketListState> {
 
 /// The user's tickets: settled ones for true, open ones for false.
 final ticketListProvider = StateNotifierProvider.autoDispose
-    .family<TicketListNotifier, TicketListState, bool>(
-      (ref, settled) => TicketListNotifier(
+    .family<TicketListNotifier, TicketListState, bool>((ref, settled) {
+      final notifier = TicketListNotifier(
         ref.watch(ticketsRepositoryProvider),
         settled: settled,
-      ),
-    );
+      );
+      ref.keepBetweenPages(onReturn: notifier.refresh);
+      return notifier;
+    });

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
@@ -26,6 +27,7 @@ final shopEnabledProvider = Provider.autoDispose<bool>(
 
 /// Null while the shop is switched off.
 final shopProvider = FutureProvider.autoDispose<Shop?>((ref) async {
+  ref.keepBetweenPages();
   final repository = ref.watch(shopRepositoryProvider);
   if (repository == null || !ref.watch(shopEnabledProvider)) return null;
   return repository.fetch();

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
@@ -20,13 +21,13 @@ final challengesRepositoryProvider = Provider<ChallengesRepository?>((ref) {
 
 /// The user's challenges: closed ones for true, open ones for false.
 final challengesProvider = FutureProvider.autoDispose
-    .family<List<Challenge>, bool>(
-      (ref, closed) async =>
-          await ref
+    .family<List<Challenge>, bool>((ref, closed) async {
+      ref.keepBetweenPages();
+      return await ref
               .watch(challengesRepositoryProvider)
               ?.fetchAll(closed: closed) ??
-          const [],
-    );
+          const [];
+    });
 
 /// How many of the closed or open challenges have something new.
 final challengeNewsProvider = Provider.autoDispose.family<int, bool>((

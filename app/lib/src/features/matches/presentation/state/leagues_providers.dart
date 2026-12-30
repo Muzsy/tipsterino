@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 
 import '../../data/leagues_repository.dart';
@@ -16,6 +17,7 @@ final leaguesRepositoryProvider = Provider<LeaguesRepository?>((ref) {
 
 /// Empty when they could not be loaded: the matches are shown without them.
 final leaguesProvider = FutureProvider.autoDispose<List<League>>((ref) async {
+  ref.keepBetweenPages();
   try {
     return await ref.watch(leaguesRepositoryProvider)?.fetchAll() ?? const [];
   } catch (error) {

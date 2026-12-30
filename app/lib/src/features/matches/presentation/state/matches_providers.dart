@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' show DateUtils;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 
 import '../../data/matches_filter_store.dart';
@@ -16,6 +17,7 @@ final matchesRepositoryProvider = Provider<MatchesRepository?>((ref) {
 });
 
 final upcomingMatchesProvider = FutureProvider.autoDispose<List<Match>>((ref) {
+  ref.keepBetweenPages();
   final repository = ref.watch(matchesRepositoryProvider);
   if (repository == null) throw StateError('Supabase is not configured');
   return repository.fetchUpcoming();

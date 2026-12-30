@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/batch_loader.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
@@ -45,6 +46,7 @@ final shirtProvider = FutureProvider.family<Shirt?, String>(
 );
 
 /// Null while the feature is off.
-final myShirtProvider = FutureProvider.autoDispose<MyShirt?>(
-  (ref) async => ref.watch(_activeRepositoryProvider)?.fetchMine(),
-);
+final myShirtProvider = FutureProvider.autoDispose<MyShirt?>((ref) async {
+  ref.keepBetweenPages();
+  return ref.watch(_activeRepositoryProvider)?.fetchMine();
+});

@@ -1,7 +1,45 @@
 import 'package:flutter/material.dart';
 
+/// A page of the menu. Its drawings jump to their places only the first time it
+/// is opened, not at every return.
+class PopInOnce extends StatefulWidget {
+  const PopInOnce({
+    super.key,
+    required this.name,
+    required this.opened,
+    required this.child,
+  });
+
+  final String name;
+
+  /// The names of the pages that were opened before.
+  final Set<String> opened;
+  final Widget child;
+
+  @override
+  State<PopInOnce> createState() => _PopInOnceState();
+}
+
+class _PopInOnceState extends State<PopInOnce> {
+  late final bool _isFirst = widget.opened.add(widget.name);
+
+  @override
+  Widget build(BuildContext context) =>
+      _PopInScope(isFirst: _isFirst, child: widget.child);
+}
+
+class _PopInScope extends InheritedWidget {
+  const _PopInScope({required this.isFirst, required super.child});
+
+  final bool isFirst;
+
+  @override
+  bool updateShouldNotify(_PopInScope oldWidget) =>
+      isFirst != oldWidget.isFirst;
+}
+
 /// Lets a drawing jump to its place when it comes on screen, and again when the
-/// user comes back to its page. With animations switched off it is just there.
+/// user comes back to its page, except in a [PopInOnce]. With animations switched off it is just there.
 class PopIn extends StatefulWidget {
   const PopIn({
     super.key,
@@ -36,6 +74,7 @@ class _PopInState extends State<PopIn> with SingleTickerProviderStateMixin {
     ),
   );
   bool _isShown = false;
+  bool _hasPlayed = false;
 
   @override
   void didChangeDependencies() {
@@ -45,7 +84,10 @@ class _PopInState extends State<PopIn> with SingleTickerProviderStateMixin {
     if (isShown == _isShown) return;
     _isShown = isShown;
     if (!isShown) return;
-    if (MediaQuery.disableAnimationsOf(context)) {
+    final scope = context.dependOnInheritedWidgetOfExactType<_PopInScope>();
+    final isRepeated = scope != null && (_hasPlayed || !scope.isFirst);
+    _hasPlayed = true;
+    if (isRepeated || MediaQuery.disableAnimationsOf(context)) {
       _controller.value = 1;
     } else {
       _controller.forward(from: 0);

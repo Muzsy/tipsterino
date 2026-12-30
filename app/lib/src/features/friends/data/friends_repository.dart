@@ -58,20 +58,32 @@ class FriendsRepository {
     StreamSubscription<List<Map<String, dynamic>>>? friendSub;
     var isActive = false;
 
+    var isFetching = false;
+    var isStale = false;
+
+    // One at a time: both subscriptions report at the start too, while the
+    // first load is still running.
     Future<void> emitLatest() async {
-      try {
-        final data = await _fetchFriendships(
-          userId,
-          allowedStatuses: allowedStatuses,
-        );
-        if (!controller.isClosed) {
-          controller.add(data);
-        }
-      } catch (error, stackTrace) {
-        if (!controller.isClosed) {
-          controller.addError(error, stackTrace);
+      isStale = true;
+      if (isFetching) return;
+      isFetching = true;
+      while (isStale && !controller.isClosed) {
+        isStale = false;
+        try {
+          final data = await _fetchFriendships(
+            userId,
+            allowedStatuses: allowedStatuses,
+          );
+          if (!controller.isClosed) {
+            controller.add(data);
+          }
+        } catch (error, stackTrace) {
+          if (!controller.isClosed) {
+            controller.addError(error, stackTrace);
+          }
         }
       }
+      isFetching = false;
     }
 
     controller

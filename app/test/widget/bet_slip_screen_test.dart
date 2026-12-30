@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -139,6 +141,35 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.byType(BetsScreen), findsOneWidget);
+  });
+
+  testWidgets('a list that was loading before the submission is not used', (
+    tester,
+  ) async {
+    final container = await pumpApp(
+      tester,
+      location: '/home',
+      picks: [testPick(1)],
+      stake: 100,
+    );
+    final slowAnswer = tickets.gate = Completer();
+    container.read(goRouterProvider).go('/bets');
+    await tester.pump(const Duration(milliseconds: 500));
+    tickets.gate = null;
+    container.read(goRouterProvider).go('/matches/slip');
+    await tester.pumpAndSettle();
+
+    tickets
+      ..answers.add(const SubmitAccepted('t1'))
+      ..open = [testTicket('t1')];
+    await tester.tap(button(loc.bet_slip_submit));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(BackButton));
+    await tester.pump(const Duration(milliseconds: 500));
+    slowAnswer.complete();
+    await tester.pumpAndSettle();
+    expect(find.byType(BetsScreen), findsOneWidget);
+    expect(find.byKey(const ValueKey('t1')), findsOneWidget);
   });
 
   testWidgets('the stake is checked against the limits and the balance', (

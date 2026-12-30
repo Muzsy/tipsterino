@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
 
@@ -22,6 +23,14 @@ final friendsRepositoryProvider = Provider<FriendsRepository>((ref) {
 final acceptedFriendsProvider = StreamProvider.autoDispose<List<Friendship>>((
   ref,
 ) {
+  // The subscription goes on while the page is closed, so there is nothing to
+  // load again unless it broke.
+  var isBroken = false;
+  ref.keepBetweenPages(
+    onReturn: () {
+      if (isBroken) ref.invalidateSelf();
+    },
+  );
   final authState = ref.watch(authNotifierProvider);
   final currentUserId = authState.session?.user.id;
 
@@ -30,7 +39,13 @@ final acceptedFriendsProvider = StreamProvider.autoDispose<List<Friendship>>((
   }
 
   final repository = ref.watch(friendsRepositoryProvider);
-  return repository.watchAcceptedFriends(currentUserId);
+  return repository.watchAcceptedFriends(currentUserId).handleError((
+    Object error,
+    StackTrace stackTrace,
+  ) {
+    isBroken = true;
+    Error.throwWithStackTrace(error, stackTrace);
+  });
 });
 
 /// Stream of incoming pending friend [Friendship] requests.

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
@@ -31,6 +32,7 @@ Future<CupsRepository?> _enabledRepository(Ref ref) async {
 
 /// Open invitations, unfinished cups and the last finished ones.
 final cupsProvider = FutureProvider.autoDispose<List<Cup>>((ref) async {
+  ref.keepBetweenPages();
   final repository = await _enabledRepository(ref);
   return await repository?.fetchCups() ?? const [];
 });
@@ -52,6 +54,7 @@ final cupRoundProvider = FutureProvider.autoDispose
 /// The trophies on a profile. Null for the signed-in user.
 final cupWinsProvider = FutureProvider.autoDispose
     .family<List<CupTrophy>, String?>((ref, userId) async {
+      if (userId == null) ref.keepBetweenPages();
       final repository = await _enabledRepository(ref);
       return await repository?.fetchWins(userId) ?? const [];
     });

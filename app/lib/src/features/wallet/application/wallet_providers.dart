@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/rewards/rewards.dart';
@@ -19,6 +20,7 @@ final walletRepositoryProvider = Provider<WalletRepository?>((ref) {
 });
 
 final walletBalanceProvider = FutureProvider.autoDispose<int?>((ref) async {
+  ref.keepBetweenPages();
   // Every granted bonus is a new result object, so each one reloads the balance.
   ref.watch(
     postAuthInitProvider.select((state) {

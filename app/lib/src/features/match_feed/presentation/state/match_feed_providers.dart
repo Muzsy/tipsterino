@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
@@ -27,10 +28,12 @@ final isMatchFeedOnProvider = Provider.autoDispose<bool>(
 );
 
 /// Matches with the tips of friends, the most interesting first.
-final matchFeedProvider = FutureProvider.autoDispose<List<FeedCard>>(
-  (ref) async =>
-      await ref.watch(matchFeedRepositoryProvider)?.fetchAll() ?? const [],
-);
+final matchFeedProvider = FutureProvider.autoDispose<List<FeedCard>>((
+  ref,
+) async {
+  ref.keepBetweenPages();
+  return await ref.watch(matchFeedRepositoryProvider)?.fetchAll() ?? const [];
+});
 
 final tipsSharedProvider = FutureProvider.autoDispose<bool?>(
   (ref) async => ref.watch(matchFeedRepositoryProvider)?.fetchTipsShared(),
