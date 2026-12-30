@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
@@ -28,12 +29,16 @@ final _activeRepositoryProvider = Provider<GiftsRepository?>((ref) {
 });
 
 /// Null while the feature is off.
-final myGiftsProvider = FutureProvider.autoDispose<MyGifts?>(
-  (ref) async => ref.watch(_activeRepositoryProvider)?.fetchMine(),
-);
+final myGiftsProvider = FutureProvider.autoDispose<MyGifts?>((ref) async {
+  ref.keepBetweenPages();
+  return ref.watch(_activeRepositoryProvider)?.fetchMine();
+});
 
 /// The months of a member. Null for others, and for who hides the badge.
-final clubMonthsProvider = FutureProvider.autoDispose.family<int?, String>(
-  (ref, userId) async =>
-      ref.watch(_activeRepositoryProvider)?.fetchClubMonths(userId),
-);
+final clubMonthsProvider = FutureProvider.autoDispose.family<int?, String>((
+  ref,
+  userId,
+) async {
+  if (userId == ref.watch(currentUserIdProvider)) ref.keepBetweenPages();
+  return ref.watch(_activeRepositoryProvider)?.fetchClubMonths(userId);
+});

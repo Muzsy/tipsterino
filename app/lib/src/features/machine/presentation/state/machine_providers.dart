@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
@@ -19,6 +20,7 @@ final machineRepositoryProvider = Provider<MachineRepository?>((ref) {
 final machineRoundProvider = FutureProvider.autoDispose<MachineRound?>((
   ref,
 ) async {
+  ref.keepBetweenPages();
   final repository = ref.watch(machineRepositoryProvider);
   if (repository == null) return null;
   final settings = await ref.watch(appSettingsProvider.future);
@@ -36,6 +38,7 @@ final machineGamesEnabledProvider = Provider.autoDispose<bool>((ref) {
 final machineGamesProvider = FutureProvider.autoDispose<List<MachineRound>>((
   ref,
 ) async {
+  ref.keepBetweenPages();
   final repository = ref.watch(machineRepositoryProvider);
   if (repository == null) return const [];
   final settings = await ref.watch(appSettingsProvider.future);

@@ -133,47 +133,49 @@ void main() {
       ..physicalSize = const Size(800, 900)
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    container = ProviderContainer(
-      overrides: [
-        authNotifierProvider.overrideWith(
-          (ref) => AuthNotifier(
-            ref,
-            initialState: const AuthViewState(status: AuthStatus.authenticated),
-            autoListen: false,
-          ),
-        ),
-        supabaseConfigProvider.overrideWithValue(
-          const SupabaseConfiguration(isConfigured: false),
-        ),
-        clockProvider.overrideWith((_) => Stream.value(DateTime.utc(2030))),
-        appSettingsProvider.overrideWith(
-          (_) async => const AppSettings({'teams_enabled': 1}),
-        ),
-        currentUserIdProvider.overrideWith((ref) => ref.watch(_userId)),
-        chatRepositoryProvider.overrideWithValue(chat),
-        friendsRepositoryProvider.overrideWithValue(_FakeFriends()),
-        userEventsRepositoryProvider.overrideWithValue(eventsRepository),
-        challengesRepositoryProvider.overrideWithValue(
-          FakeChallengesRepository()..open = [testChallenge('c1')],
-        ),
-        unreadMessageCountsProvider.overrideWith((ref) {
-          ref.watch(currentUserIdProvider);
-          return messages.stream;
-        }),
-        incomingFriendRequestsProvider.overrideWith((_) => requests.stream),
-        unreadEventsProvider.overrideWith((_) => events.stream),
-        unreadTeamMessagesProvider.overrideWith((_) => teamMessages.stream),
-        teamChatRepositoryProvider.overrideWithValue(teamChat),
-        teamsRepositoryProvider.overrideWithValue(teams),
-        teamInvitationsProvider.overrideWith((_) => teamInvitations.stream),
-      ],
-    );
-    addTearDown(container.dispose);
     await tester.pumpWidget(
-      UncontrolledProviderScope(
-        container: container,
+      // Ends with the widgets, and so do its timers.
+      ProviderScope(
+        overrides: [
+          authNotifierProvider.overrideWith(
+            (ref) => AuthNotifier(
+              ref,
+              initialState: const AuthViewState(
+                status: AuthStatus.authenticated,
+              ),
+              autoListen: false,
+            ),
+          ),
+          supabaseConfigProvider.overrideWithValue(
+            const SupabaseConfiguration(isConfigured: false),
+          ),
+          clockProvider.overrideWith((_) => Stream.value(DateTime.utc(2030))),
+          appSettingsProvider.overrideWith(
+            (_) async => const AppSettings({'teams_enabled': 1}),
+          ),
+          currentUserIdProvider.overrideWith((ref) => ref.watch(_userId)),
+          chatRepositoryProvider.overrideWithValue(chat),
+          friendsRepositoryProvider.overrideWithValue(_FakeFriends()),
+          userEventsRepositoryProvider.overrideWithValue(eventsRepository),
+          challengesRepositoryProvider.overrideWithValue(
+            FakeChallengesRepository()..open = [testChallenge('c1')],
+          ),
+          unreadMessageCountsProvider.overrideWith((ref) {
+            ref.watch(currentUserIdProvider);
+            return messages.stream;
+          }),
+          incomingFriendRequestsProvider.overrideWith((_) => requests.stream),
+          unreadEventsProvider.overrideWith((_) => events.stream),
+          unreadTeamMessagesProvider.overrideWith((_) => teamMessages.stream),
+          teamChatRepositoryProvider.overrideWithValue(teamChat),
+          teamsRepositoryProvider.overrideWithValue(teams),
+          teamInvitationsProvider.overrideWith((_) => teamInvitations.stream),
+        ],
         child: const TipsterinoApp(),
       ),
+    );
+    container = ProviderScope.containerOf(
+      tester.element(find.byType(TipsterinoApp)),
     );
     await tester.pump();
     messages.add(unread);

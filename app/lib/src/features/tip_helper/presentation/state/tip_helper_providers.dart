@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
@@ -64,6 +65,7 @@ final tipHintsRepositoryProvider = Provider<TipHintsRepository?>((ref) {
 final tipHintsProvider = FutureProvider.autoDispose<Map<int, TipHint>>((
   ref,
 ) async {
+  ref.keepBetweenPages();
   final isOn =
       ref.watch(tipHelperEnabledProvider) &&
       (ref.watch(tipHelperWantedProvider).valueOrNull ?? false);

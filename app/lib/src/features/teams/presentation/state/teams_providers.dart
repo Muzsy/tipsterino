@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
@@ -44,6 +45,7 @@ final teamProvider = FutureProvider.autoDispose<Team?>((ref) async {
 
 /// The latest weekly match of the user's team.
 final teamMatchProvider = FutureProvider.autoDispose<TeamMatch?>((ref) async {
+  ref.keepBetweenPages();
   final repository = await _enabledRepository(ref);
   return repository?.fetchMatch();
 });
@@ -67,6 +69,7 @@ final teamChallengesEnabledProvider = Provider.autoDispose<bool>(
 final teamChallengesProvider = FutureProvider.autoDispose<TeamChallenges?>((
   ref,
 ) async {
+  ref.keepBetweenPages();
   if (!ref.watch(teamChallengesEnabledProvider)) return null;
   return ref.watch(teamsRepositoryProvider)?.fetchChallenges();
 });

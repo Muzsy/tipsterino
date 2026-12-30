@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
-import 'package:tipsterino/src/features/wallet/wallet.dart';
 
 import '../../data/home_highlights_repository.dart';
 import '../../domain/home_highlight.dart';
@@ -30,7 +30,6 @@ final homeCardEnabledProvider = Provider.autoDispose<bool>(
 final homeHighlightsProvider = FutureProvider.autoDispose<List<HomeHighlight>>((
   ref,
 ) async {
-  // A new balance means a new ticket, a payout or a bonus.
-  ref.watch(walletBalanceProvider.select((balance) => balance.valueOrNull));
+  ref.keepBetweenPages();
   return await ref.watch(homeHighlightsRepositoryProvider)?.fetch() ?? const [];
 });

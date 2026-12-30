@@ -57,6 +57,15 @@ class _ProfileCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // A new balance means a new ticket, a payout or a bonus.
+    ref.listen(walletBalanceProvider.select((it) => it.valueOrNull), (
+      previous,
+      next,
+    ) {
+      if (previous != null && next != null) {
+        ref.invalidate(homeHighlightsProvider);
+      }
+    });
     // Without the facts the rest of the card is still useful.
     final highlights =
         ref.watch(homeHighlightsProvider).valueOrNull ?? const [];

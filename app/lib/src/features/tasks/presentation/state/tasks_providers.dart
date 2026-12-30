@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 
@@ -15,6 +16,7 @@ final tasksRepositoryProvider = Provider<TasksRepository?>((ref) {
 });
 
 /// Null when Supabase is not configured or nobody is signed in.
-final taskBoardProvider = FutureProvider.autoDispose<TaskBoard?>(
-  (ref) async => ref.watch(tasksRepositoryProvider)?.fetch(),
-);
+final taskBoardProvider = FutureProvider.autoDispose<TaskBoard?>((ref) async {
+  ref.keepBetweenPages();
+  return ref.watch(tasksRepositoryProvider)?.fetch();
+});

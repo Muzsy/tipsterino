@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/batch_loader.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
@@ -47,6 +48,9 @@ final lookProvider = FutureProvider.family<LevelLook?, String>(
 );
 
 /// Null while the feature is off.
-final levelRewardsProvider = FutureProvider.autoDispose<LevelRewards?>(
-  (ref) async => ref.watch(_activeRepositoryProvider)?.fetchRewards(),
-);
+final levelRewardsProvider = FutureProvider.autoDispose<LevelRewards?>((
+  ref,
+) async {
+  ref.keepBetweenPages();
+  return ref.watch(_activeRepositoryProvider)?.fetchRewards();
+});

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
@@ -19,6 +20,7 @@ final badgesRepositoryProvider = Provider<BadgesRepository?>((ref) {
 /// server has the feature switched off, and when the owner hides them.
 final badgesProvider = FutureProvider.autoDispose
     .family<List<UserBadge>?, String?>((ref, userId) async {
+      if (userId == null) ref.keepBetweenPages();
       final repository = ref.watch(badgesRepositoryProvider);
       final isOn = ref.watch(
         appSettingsProvider.select(

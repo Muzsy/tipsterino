@@ -8,6 +8,8 @@
 ## 2. Routing, redirect és shell
 - `app/lib/src/router/app_router.dart`: `GoRouter` `redirect` logika (offline → `/auth/login`, konfigurált → `/home`), `ShellRoute` + `AppShell` 4 függő tabbal.
 - `app/lib/src/screens/app_shell.dart`: `BottomNavigationBar`, `SafeArea`, `GoRouter`-ral adott tab navigation.
+- A menü oldalai (`tabPage` az `app_router.dart`-ban) csúszás nélkül váltanak, és a rajzaik csak az első megnyitáskor ugranak be (`PopInOnce`).
+- Az oldalak adatait a `ref.keepBetweenPages()` (`app/lib/src/core/clients/keep_between_pages.dart`) az oldal bezárása után 5 percig megtartja: visszatéréskor a régi látszik, amíg a háttérben az új megérkezik. Ami egy művelettől megváltozik, arra `ref.invalidate` kell. Ilyen provider nem figyelhet másik ilyet, mert akkor az a másik sosem töltene újra.
 - `app/lib/src/screens/auth/`: login + register `ConsumerStatefulWidget`, `supabaseConfigProvider`-t használva letiltja a submit gombot offline állapotban, és a lokalizált `loc.offlineNotice`/`loc.offlineDescription` szövegek kapcsolódnak hozzá.
 
 ## 3. Lokalizáció és üzenetek

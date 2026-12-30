@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -58,6 +59,7 @@ import 'package:tipsterino/src/features/teams/presentation/screens/team_tips_scr
 import 'package:tipsterino/src/features/teams/presentation/widgets/teams_gate.dart';
 import 'package:tipsterino/src/features/wallet/presentation/screens/coin_transactions_screen.dart';
 import 'package:tipsterino/src/shared/widgets/feature_gate.dart';
+import 'package:tipsterino/src/shared/widgets/pop_in.dart';
 
 GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
   // Not watched: every event of the session, even a refreshed token, would make
@@ -91,6 +93,15 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
           !from.startsWith('/auth')
       ? from
       : '/home';
+
+  // A page of the menu is there at once: sliding in, it would look like a page
+  // on top of the last one, and the user would wait for it at every change.
+  final openedTabs = <String>{};
+  Page<void> tabPage(GoRouterState state, Widget screen) => NoTransitionPage(
+    key: state.pageKey,
+    name: state.name,
+    child: PopInOnce(name: state.name!, opened: openedTabs, child: screen),
+  );
 
   var wasSignedIn = false;
 
@@ -189,12 +200,13 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
           GoRoute(
             path: '/home',
             name: 'home',
-            builder: (context, state) => const HomeScreen(),
+            pageBuilder: (context, state) => tabPage(state, const HomeScreen()),
           ),
           GoRoute(
             path: '/matches',
             name: 'matches',
-            builder: (context, state) => const MatchesScreen(),
+            pageBuilder: (context, state) =>
+                tabPage(state, const MatchesScreen()),
             routes: [
               GoRoute(
                 path: 'slip',
@@ -236,7 +248,7 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
           GoRoute(
             path: '/bets',
             name: 'bets',
-            builder: (context, state) => const BetsScreen(),
+            pageBuilder: (context, state) => tabPage(state, const BetsScreen()),
             routes: [
               // Auth-gated: not in the guest allowlist.
               GoRoute(
@@ -401,7 +413,7 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
               ),
             ],
             name: 'play',
-            builder: (context, state) => const PlayScreen(),
+            pageBuilder: (context, state) => tabPage(state, const PlayScreen()),
           ),
           GoRoute(
             path: '/leaderboard',
@@ -421,7 +433,8 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
           GoRoute(
             path: '/profile',
             name: 'profile',
-            builder: (context, state) => const ProfileScreen(),
+            pageBuilder: (context, state) =>
+                tabPage(state, const ProfileScreen()),
           ),
           GoRoute(
             path: '/settings',

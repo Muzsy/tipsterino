@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
@@ -22,6 +23,7 @@ class DailyQuestionNotifier
   /// Null while the server has the feature switched off.
   @override
   Future<DailyQuestionBoard?> build() async {
+    ref.keepBetweenPages();
     final repository = ref.watch(dailyQuestionRepositoryProvider);
     final isOn = ref.watch(
       appSettingsProvider.select(
@@ -33,6 +35,8 @@ class DailyQuestionNotifier
 
   /// A failure is thrown and leaves the shown question alone.
   Future<void> answer(int questionId, QuestionAnswer answer) async {
+    // A load that is still running would bring back the open question.
+    await future.then((_) {}, onError: (_) {});
     final board = await ref
         .read(dailyQuestionRepositoryProvider)!
         .answer(questionId, answer);
