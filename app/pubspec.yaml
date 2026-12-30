@@ -131,6 +131,7 @@ flutter:
     - assets/crests/
     - assets/emoji/
     - assets/gifts/
+    - assets/gifts/small/
     - assets/play/
     - assets/tip_helper/
     - assets/reactions/

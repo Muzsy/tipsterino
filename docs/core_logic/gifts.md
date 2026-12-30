@@ -27,6 +27,7 @@ A tagság hónapjai a `club_months` táblában vannak, hónaponként egy sor. Ez
 Egy sor a `monthly_gifts` táblába migrációval (`gift_<név>`, a hónap első napja), és az appban a `Gift` értékei közé, névvel az ARB-fájlok `gift_name` kulcsában.
 - Avatar: `app/assets/gifts/<név>.svg`, négyzetes, körre vágva.
 - Gólöröm: `<név>_back.svg` a háttér, a mozgó részek külön fájlban, 320×190-es rajzon a végső helyükön; a mozgás a `GiftScene`-ben. Kikapcsolt animációknál csak a vége látszik.
+- Kis kép az Ajándékaim oldalra: `app/assets/gifts/small/<név>.webp`, a rajzokból készíti a `node scripts/gift_thumbnails.mjs` (Playwright kell hozzá). Új vagy átrajzolt ajándék után le kell futtatni. Az oldalon azért kép van és nem rajz, mert a böngésző görgetéskor minden képkockán az egész oldalt újrarajzolja, és a részletes rajzoktól akadozott.
 
 Amit egy régebbi app nem ismer, azt kihagyja, az avatar helyén a név kezdőbetűi látszanak. **A sor 2027 júliusáig tart**, addig kell folytatni.
 
