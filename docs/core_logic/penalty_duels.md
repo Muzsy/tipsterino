@@ -15,7 +15,7 @@ Gyors játék barát vagy a gép ellen, kb. egy perc. Öt lövés, öt vetődés
 | `penalty_refusals_per_friend` | 3 | ennyi elutasítás után aznap nem hívható |
 | `shop_penalties_per_week`, `shop_penalty_points` | 3, 1 | TippDuck, `docs/core_logic/shop.md` |
 
-**Bekapcsolás előtt** az adatkezelési tájékoztatóba kell, hogy a barátok látják, ki van éppen itt (`player_presence`). A szöveget előbb Ákos látja.
+**Bekapcsolás előtt** ki kell adni az adatkezelési tájékoztató új szövegét is, amely szerint a barátok látják, ki van éppen itt (`player_presence`). A szöveget Ákos 2026-12-31-én jóváhagyta.
 
 ## Három mód
 - **Gép ellen (`machine`):** nincs időkorlát. A gép lövését a szerver a kör elején eldönti, vetődésnél csak a súgást és a korábbi lövéseket ismeri.
