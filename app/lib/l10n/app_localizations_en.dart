@@ -1465,6 +1465,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get event_new_player_title => 'New player';
+
+  @override
+  String event_new_player_body(String nickname) {
+    return '$nickname signed up.';
+  }
+
+  @override
   String get notice_close => 'Close';
 
   @override

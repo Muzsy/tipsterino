@@ -519,6 +519,9 @@
   "@notice_friend_request": {
     "placeholders": {"nickname": {"type": "String"}}
   },
+  "event_new_player_title": "Új játékos",
+  "event_new_player_body": "{nickname} regisztrált.",
+  "@event_new_player_body": {"placeholders": {"nickname": {"type": "String"}}},
   "notice_close": "Bezárás",
   "update_available": "Frissült a pálya! Töltsd újra, és játssz tovább.",
   "update_reload": "Újratöltöm",

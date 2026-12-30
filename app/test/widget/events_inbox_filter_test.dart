@@ -251,6 +251,58 @@ void main() {
     expect(find.text('Get a match right (+20 XP)'), findsOneWidget);
   });
 
+  testWidgets('a new player opens on the admin page', (tester) async {
+    final repo = FakeUserEventsRepository([
+      UserEvent(
+        id: 'new-player',
+        type: 'new_player',
+        code: null,
+        amount: null,
+        payload: const {'user_id': 'p1', 'nickname': 'zsofi'},
+        createdAt: DateTime.now(),
+        readAt: null,
+      ),
+    ]);
+    final router = GoRouter(
+      initialLocation: '/events',
+      routes: [
+        GoRoute(
+          path: '/events',
+          builder: (context, state) => const EventsInboxScreen(),
+        ),
+        GoRoute(
+          path: '/admin/users/:userId',
+          name: 'adminUser',
+          builder: (context, state) =>
+              Text('opened ${state.pathParameters['userId']}'),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          userEventsRepositoryProvider.overrideWithValue(repo),
+          supabaseConfigProvider.overrideWithValue(
+            const SupabaseConfiguration(isConfigured: true),
+          ),
+        ],
+        child: MaterialApp.router(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('New player'), findsOneWidget);
+    await tester.tap(find.text('zsofi signed up.'));
+    await tester.pumpAndSettle();
+    expect(find.text('opened p1'), findsOneWidget);
+  });
+
   testWidgets('a new badge shows its name and XP', (tester) async {
     final repo = FakeUserEventsRepository([
       UserEvent(

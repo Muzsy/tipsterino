@@ -520,6 +520,9 @@
   "@notice_friend_request": {
     "placeholders": {"nickname": {"type": "String"}}
   },
+  "event_new_player_title": "New player",
+  "event_new_player_body": "{nickname} signed up.",
+  "@event_new_player_body": {"placeholders": {"nickname": {"type": "String"}}},
   "notice_close": "Close",
   "update_available": "Fresh pitch! Reload and play on.",
   "update_reload": "Reload",

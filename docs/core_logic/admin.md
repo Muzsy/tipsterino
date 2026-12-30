@@ -45,6 +45,14 @@ Hányan jöttek vissza a regisztráció után másnap, a 7–13. és a 28–34. 
 - Csak annyit tárolunk, hogy a játékos melyik napon nyitotta meg az oldalt (`visit_days`), 100 napig. Az admin játékosonként nem látja.
 - Aki a gyűjtés kezdete előtt regisztrált, a visszatérésbe nem számít bele. A törölt fiókok kimaradnak, ezért a valódi arány kicsit rosszabb lehet.
 
+## Értesítés új regisztrációról
+Minden admin jelzést kap, amikor egy új játékos megerősíti az e-mail-címét. A megerősítetlen regisztrációról nem szólunk, mert azzal még nem lehet belépni.
+
+- Az Értesítések oldalon regisztrációnként egy sor jelenik meg, koppintásra a játékos kezelői oldala nyílik meg. Nyitott oldalnál felugró jelzés is van.
+- Bezárt oldalnál is szól, ha az admin a Beállításokban bekapcsolta (`docs/core_logic/push.md`). Ha sokan jönnek, óránként legfeljebb egy ilyen megy, amíg az admin meg nem nézi a korábbiakat.
+- Moderátor nem kap jelzést. A sor a játékos nevét tartalmazza, az e-mail-címét nem, és a fiók törlésével eltűnik.
+- Kapcsoló: `new_player_notice_enabled`, alapból 1.
+
 ## Szabályok
 - A jogosultságot minden `staff_…` függvény elején a `require_staff()` ellenőrzi. A `staff` és a `staff_decisions` táblát a kliens nem éri el. Új kezelői függvénynél is ez legyen az első sor.
 - Ugyanarról az üzenetről, profilról vagy csapatnévről szóló jelentések egy kártyán vannak, és együtt zárulnak le.
@@ -56,4 +64,4 @@ Hányan jöttek vissza a regisztráció után másnap, a 7–13. és a 28–34. 
 - A beállítások leírása az adatbázisból jön, ezért csak magyarul van meg, viszont új beállításhoz nem kell új app.
 
 ## Ellenőrzés
-`supabase/sql_checks/staff_checks.sql`, `supabase/sql_checks/tester_mode_checks.sql`, `app/test/widget/admin_test.dart`, `app/test/integration/admin_integration_test.dart`
+`supabase/sql_checks/staff_checks.sql`, `supabase/sql_checks/new_player_notice_checks.sql`, `supabase/sql_checks/tester_mode_checks.sql`, `app/test/widget/admin_test.dart`, `app/test/integration/admin_integration_test.dart`

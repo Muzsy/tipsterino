@@ -1449,6 +1449,14 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get event_new_player_title => 'Új játékos';
+
+  @override
+  String event_new_player_body(String nickname) {
+    return '$nickname regisztrált.';
+  }
+
+  @override
   String get notice_close => 'Bezárás';
 
   @override
