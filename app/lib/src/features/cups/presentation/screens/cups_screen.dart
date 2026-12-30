@@ -5,12 +5,14 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
+import 'package:tipsterino/src/features/membership/membership.dart';
 
 import '../../domain/cup.dart';
 import '../cup_labels.dart';
 import '../state/cups_providers.dart';
 import '../widgets/cup_answer.dart';
 import '../widgets/cup_stage.dart';
+import '../widgets/start_cup_label.dart';
 import '../widgets/trophy_picture.dart';
 
 /// The user's cups and invitations, and the way to a new one.
@@ -49,9 +51,11 @@ class CupsScreen extends ConsumerWidget {
                   for (final cup in cups) CupTile(cup: cup, now: now),
                   const SizedBox(height: 16),
                   FilledButton.icon(
-                    onPressed: () => context.pushNamed('newCup'),
+                    onPressed: () => context.pushNamed(
+                      ref.watch(canJoinProvider) ? 'membership' : 'newCup',
+                    ),
                     icon: const Icon(Icons.add),
-                    label: Text(loc.cups_new),
+                    label: StartCupLabel(loc.cups_new),
                   ),
                 ],
               ),

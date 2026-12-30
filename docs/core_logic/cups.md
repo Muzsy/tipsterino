@@ -11,9 +11,14 @@ Beszállni mindig ingyenes. Indítani mindenki tud; ha a klubtagság be van kapc
 | `cup_min_players`, `cup_max_players` | 4, 16 | létszám a szervezővel együtt |
 | `cup_week_matches`, `cup_day_matches` | 5, 3 | meccsek száma egy fordulóban |
 | `cups_per_organiser` | 2 | ennyi be nem fejezett kupát szervezhet egy játékos |
+| `beta_perk_notice_enabled` | 0 | egyszeri jelzés a bétában: 0 = ki, 1 = be, 2 = csak a tesztelőknek |
 | `cup_waiting_days` | 14 | ennyi nap után marad el az a kupa, amelyhez nem jött össze a létszám |
 
 A kupa szövege az ÁSZF-ben, a tájékoztatóban és a fióktörlési oldalon benne van. Bekapcsolás előtt ezeket az oldalakat is ki kell adni.
+
+## Béta és klubtagság
+- **Béta** (`membership_enabled` = 0): mindenki ingyen indíthat. Az Új kupa oldal ezt fiókonként egyszer, egy rövid sorban jelzi (`take_beta_perk_notice()`, `beta_perk_notice_seen` tábla).
+- **Klubtagság mellett:** aki nem tag, az indítógombokon a „Klubtagoknak” feliratot látja, és koppintásra a Klubtagság oldalra jut (`StartCupLabel`). A bétajelzés ilyenkor nem jön elő.
 
 ## Menete
 - A szervező nevet, egy rajzot a négyből, ritmust és hosszt választ: 2, 4 vagy 6 hét, illetve 5, 7 vagy 14 játéknap.

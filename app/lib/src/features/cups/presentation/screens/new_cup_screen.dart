@@ -32,26 +32,57 @@ class _NewCupScreenState extends ConsumerState<NewCupScreen> {
 
   final _requestId = newRequestId();
   final _name = TextEditingController();
+  final _nameFocus = FocusNode();
+  final _scroll = ScrollController();
   CupTrophy _trophy = CupTrophy.classic;
   CupRhythm _rhythm = CupRhythm.week;
   int _length = _defaultLength(CupRhythm.week);
   final _friends = <String>{};
   bool _isTooShort = false;
+  bool _showsBetaPerk = false;
   bool _isSending = false;
 
   /// The middle one.
   static int _defaultLength(CupRhythm rhythm) => rhythm.lengths[1];
 
   @override
+  void initState() {
+    super.initState();
+    _takeBetaPerkNotice();
+  }
+
+  Future<void> _takeBetaPerkNotice() async {
+    try {
+      final isDue = await ref
+          .read(cupsRepositoryProvider)
+          ?.takeBetaPerkNotice();
+      if (mounted && isDue == true) setState(() => _showsBetaPerk = true);
+    } catch (error) {
+      debugPrint('Asking for the notice of the beta failed: $error');
+    }
+  }
+
+  @override
   void dispose() {
     _name.dispose();
+    _nameFocus.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
   Future<void> _create() async {
     final name = _name.text.trim();
     setState(() => _isTooShort = name.length < _minLength);
-    if (_isTooShort) return;
+    if (_isTooShort) {
+      // The field is far above the button, on a phone out of sight.
+      await _scroll.animateTo(
+        0,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+      if (mounted) _nameFocus.requestFocus();
+      return;
+    }
     final loc = AppLocalizations.of(context)!;
     final repository = ref.read(cupsRepositoryProvider)!;
     setState(() => _isSending = true);
@@ -108,14 +139,19 @@ class _NewCupScreenState extends ConsumerState<NewCupScreen> {
         settings?[_rhythm == CupRhythm.day
             ? 'cup_day_matches'
             : 'cup_week_matches'];
-    final friends = ref.watch(acceptedFriendsProvider).valueOrNull ?? const [];
+    final knownFriends = ref.watch(acceptedFriendsProvider).valueOrNull;
+    final friends = knownFriends ?? const [];
+    final hasNoFriends = knownFriends != null && knownFriends.isEmpty;
     return Scaffold(
       appBar: AppBar(title: Text(loc.cups_new)),
       body: ListView(
+        controller: _scroll,
         padding: const EdgeInsets.all(16),
         children: [
+          if (_showsBetaPerk) const _BetaPerkNotice(),
           TextField(
             controller: _name,
+            focusNode: _nameFocus,
             maxLength: _maxLength,
             textCapitalization: TextCapitalization.sentences,
             decoration: InputDecoration(
@@ -192,7 +228,7 @@ class _NewCupScreenState extends ConsumerState<NewCupScreen> {
               ],
             ),
           const SizedBox(height: 8),
-          Text(loc.cups_invite_later),
+          Text(hasNoFriends ? loc.cups_no_friends_yet : loc.cups_invite_later),
           const SizedBox(height: 24),
           FilledButton(
             onPressed: _isSending ? null : _create,
@@ -226,6 +262,40 @@ class _NewCupScreenState extends ConsumerState<NewCupScreen> {
             ),
           ),
           child: TrophyPicture(trophy, height: 80),
+        ),
+      ),
+    );
+  }
+}
+
+/// Seen once: what is free in the beta will belong to the membership.
+class _BetaPerkNotice extends StatelessWidget {
+  const _BetaPerkNotice();
+
+  @override
+  Widget build(BuildContext context) {
+    final skin = AppSkin.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: skin.palette.tint,
+          borderRadius: skin.controlRadius,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            spacing: 12,
+            children: [
+              const Icon(Icons.card_giftcard, size: 20),
+              Expanded(
+                child: Text(
+                  AppLocalizations.of(context)!.cups_beta_perk,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

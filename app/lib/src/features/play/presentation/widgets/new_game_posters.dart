@@ -10,10 +10,12 @@ import 'package:tipsterino/src/features/cups/presentation/widgets/cup_scene.dart
 import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/features/machine/presentation/state/machine_providers.dart';
 import 'package:tipsterino/src/features/machine/presentation/widgets/machine_scene.dart';
+import 'package:tipsterino/src/features/membership/membership.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/scene.dart';
 import 'package:tipsterino/src/shared/widgets/scene_card.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
+import 'package:tipsterino/src/shared/widgets/small_label.dart';
 
 /// The games that can be started, one poster for each.
 class NewGamePosters extends ConsumerWidget {
@@ -30,6 +32,7 @@ class NewGamePosters extends ConsumerWidget {
     final hasMachine = ref.watch(machineGamesEnabledProvider);
     final canStart = ref.watch(canStartMachineGameProvider);
     final hasCups = ref.watch(cupsEnabledProvider);
+    final cupNeedsMembership = ref.watch(canJoinProvider);
     final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
     final lines = [loc.play_robot_1, loc.play_robot_2, loc.play_robot_3];
     return LayoutBuilder(
@@ -72,7 +75,15 @@ class NewGamePosters extends ConsumerWidget {
               scene: const CupScene(),
               title: loc.cups_new,
               hint: loc.cups_new_hint,
-              onTap: () => context.pushNamed('newCup'),
+              footer: cupNeedsMembership
+                  ? SmallLabel(
+                      loc.membership_for_members,
+                      color: style.cupScene.text,
+                    )
+                  : null,
+              onTap: () => context.pushNamed(
+                cupNeedsMembership ? 'membership' : 'newCup',
+              ),
               isFlat: lastIsAlone,
             ),
         ];

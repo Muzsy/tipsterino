@@ -9,6 +9,7 @@ import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.d
 import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/invites/presentation/state/invites_providers.dart';
+import 'package:tipsterino/src/features/membership/membership.dart';
 import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/teams/presentation/widgets/ask_dialogs.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
@@ -19,6 +20,7 @@ import '../cup_labels.dart';
 import '../state/cups_providers.dart';
 import '../widgets/cup_answer.dart';
 import '../widgets/cup_stage.dart';
+import '../widgets/start_cup_label.dart';
 
 /// One cup from the invitation to the winner's name on the trophy.
 class CupScreen extends ConsumerStatefulWidget {
@@ -256,8 +258,12 @@ class _CupScreenState extends ConsumerState<CupScreen> {
               ),
       if (cup.isFinished && cup.isOrganiser && !cup.hasNext)
         FilledButton(
-          onPressed: _isBusy ? null : () => _repeat(cup),
-          child: Text(loc.cups_repeat),
+          onPressed: _isBusy
+              ? null
+              : ref.watch(canJoinProvider)
+              ? () => context.pushNamed('membership')
+              : () => _repeat(cup),
+          child: StartCupLabel(loc.cups_repeat),
         ),
       if (cup.winners.isNotEmpty) ...[
         const SizedBox(height: 8),

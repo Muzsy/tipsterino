@@ -45,6 +45,7 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 | `cups_enabled` | 0 (kikapcsolva) | 7 |
 | `cup_min_players`, `cup_max_players` | 4, 16 | 7 |
 | `cup_week_matches`, `cup_day_matches` | 5, 3 | 7 |
+| `beta_perk_notice_enabled` | 0 (kikapcsolva) | 7 |
 | `cups_per_organiser`, `cup_waiting_days` | 2, 14 | 7 |
 | `own_shirt_enabled` | 0 (kikapcsolva) | 7 |
 | `monthly_gifts_enabled` | 0 (kikapcsolva) | 7 |

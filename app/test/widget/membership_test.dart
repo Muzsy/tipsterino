@@ -53,6 +53,8 @@ void main() {
           appSettingsProvider.overrideWith(
             (_) async => AppSettings({
               'cups_enabled': 1,
+              'play_tab_enabled': 1,
+              'play_hub_enabled': 1,
               'challenges_per_day': challengesPerDay,
               'member_challenges_per_day': 10,
             }),
@@ -80,6 +82,8 @@ void main() {
     expect(find.text(loc.membership_unavailable), findsOneWidget);
     await open(tester, '/cups/new');
     expect(find.text(loc.cups_members_only), findsNothing);
+    await open(tester, '/cups');
+    expect(find.text(loc.membership_for_members), findsNothing);
   });
 
   testWidgets('it is paid only after agreeing to the terms', (tester) async {
@@ -260,5 +264,17 @@ void main() {
     await tester.tap(find.text(loc.membership_open));
     await tester.pumpAndSettle();
     expect(find.text(loc.membership_headline), findsOneWidget);
+  });
+
+  testWidgets('the buttons that start a cup tell it beforehand', (
+    tester,
+  ) async {
+    for (final location in ['/cups', '/play']) {
+      await open(tester, location);
+      expect(find.text(loc.membership_for_members), findsOneWidget);
+      await tester.tap(find.text(loc.cups_new));
+      await tester.pumpAndSettle();
+      expect(find.text(loc.membership_headline), findsOneWidget);
+    }
   });
 }
