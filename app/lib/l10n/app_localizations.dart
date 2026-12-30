@@ -9324,6 +9324,642 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You deleted the shirt.'**
   String get shirt_deleted;
+
+  /// No description provided for @play_tip_games.
+  ///
+  /// In en, this message translates to:
+  /// **'Prediction games'**
+  String get play_tip_games;
+
+  /// No description provided for @play_tip_games_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'They last until the matches end.'**
+  String get play_tip_games_hint;
+
+  /// No description provided for @play_quick_games.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick games'**
+  String get play_quick_games;
+
+  /// No description provided for @play_quick_games_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'A few minutes, and you have the result.'**
+  String get play_quick_games_hint;
+
+  /// No description provided for @penalty_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Penalty duel'**
+  String get penalty_title;
+
+  /// No description provided for @penalty_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Five shots, five dives. Can you fool the keeper?'**
+  String get penalty_hint;
+
+  /// No description provided for @penalty_tag_time.
+  ///
+  /// In en, this message translates to:
+  /// **'1 minute'**
+  String get penalty_tag_time;
+
+  /// No description provided for @penalty_tag_players.
+  ///
+  /// In en, this message translates to:
+  /// **'2 players'**
+  String get penalty_tag_players;
+
+  /// No description provided for @penalty_tag_bluff.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluff'**
+  String get penalty_tag_bluff;
+
+  /// No description provided for @penalty_opponents.
+  ///
+  /// In en, this message translates to:
+  /// **'Who do you play against?'**
+  String get penalty_opponents;
+
+  /// No description provided for @penalty_machine.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine'**
+  String get penalty_machine;
+
+  /// No description provided for @penalty_machine_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Always has time'**
+  String get penalty_machine_ready;
+
+  /// No description provided for @penalty_machine_used.
+  ///
+  /// In en, this message translates to:
+  /// **'No more duels against the machine today'**
+  String get penalty_machine_used;
+
+  /// No description provided for @penalty_play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get penalty_play;
+
+  /// No description provided for @penalty_is_here.
+  ///
+  /// In en, this message translates to:
+  /// **'Here now'**
+  String get penalty_is_here;
+
+  /// No description provided for @penalty_is_away.
+  ///
+  /// In en, this message translates to:
+  /// **'Not here now'**
+  String get penalty_is_away;
+
+  /// No description provided for @penalty_live.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get penalty_live;
+
+  /// No description provided for @penalty_send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get penalty_send;
+
+  /// No description provided for @penalty_away_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'If your friend is not here, you take your shots in advance and they answer later.'**
+  String get penalty_away_hint;
+
+  /// No description provided for @penalty_no_friends.
+  ///
+  /// In en, this message translates to:
+  /// **'You can play against friends too. Add someone!'**
+  String get penalty_no_friends;
+
+  /// No description provided for @penalty_add_friend.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a friend'**
+  String get penalty_add_friend;
+
+  /// No description provided for @penalty_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The duel could not be loaded.'**
+  String get penalty_load_error;
+
+  /// No description provided for @penalty_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'This duel is not available any more.'**
+  String get penalty_not_found;
+
+  /// No description provided for @penalty_error_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can play at most {limit} duels against the machine a day.'**
+  String penalty_error_limit(int limit);
+
+  /// No description provided for @penalty_error_open.
+  ///
+  /// In en, this message translates to:
+  /// **'You two already have an open duel. Finish that one first!'**
+  String get penalty_error_open;
+
+  /// No description provided for @penalty_error_declined.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot invite this friend again today. Try tomorrow!'**
+  String get penalty_error_declined;
+
+  /// No description provided for @penalty_error_away.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is not available live now. Send them your shots!'**
+  String penalty_error_away(String name);
+
+  /// No description provided for @penalty_direction.
+  ///
+  /// In en, this message translates to:
+  /// **'{direction, select, left{Left} right{Right} other{Middle}}'**
+  String penalty_direction(String direction);
+
+  /// No description provided for @penalty_shoot_to.
+  ///
+  /// In en, this message translates to:
+  /// **'{direction, select, left{Shoot left} right{Shoot right} other{Shoot to the middle}}'**
+  String penalty_shoot_to(String direction);
+
+  /// No description provided for @penalty_dive_to.
+  ///
+  /// In en, this message translates to:
+  /// **'{direction, select, left{Dive left} right{Dive right} other{Stay in the middle}}'**
+  String penalty_dive_to(String direction);
+
+  /// No description provided for @penalty_you_shoot.
+  ///
+  /// In en, this message translates to:
+  /// **'You shoot!'**
+  String get penalty_you_shoot;
+
+  /// No description provided for @penalty_you_dive.
+  ///
+  /// In en, this message translates to:
+  /// **'You are the keeper!'**
+  String get penalty_you_dive;
+
+  /// No description provided for @penalty_sudden.
+  ///
+  /// In en, this message translates to:
+  /// **'Every kick counts now'**
+  String get penalty_sudden;
+
+  /// No description provided for @penalty_they_shoot.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} shoots'**
+  String penalty_they_shoot(String name);
+
+  /// No description provided for @penalty_hint_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the keeper a hint!'**
+  String get penalty_hint_title;
+
+  /// No description provided for @penalty_hint_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Will you tell the truth or trick them? You do not have to say anything.'**
+  String get penalty_hint_text;
+
+  /// No description provided for @penalty_hint_say.
+  ///
+  /// In en, this message translates to:
+  /// **'“{direction, select, left{Left} right{Right} other{Middle}}!”'**
+  String penalty_hint_say(String direction);
+
+  /// No description provided for @penalty_shoot_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do you shoot?'**
+  String get penalty_shoot_title;
+
+  /// No description provided for @penalty_sent_text.
+  ///
+  /// In en, this message translates to:
+  /// **'You both take all five shots, so it can end in a draw.'**
+  String get penalty_sent_text;
+
+  /// No description provided for @penalty_dive_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Which way do you dive?'**
+  String get penalty_dive_title;
+
+  /// No description provided for @penalty_hinted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} says it goes {direction, select, left{left} right{right} other{to the middle}}. Do you believe it?'**
+  String penalty_hinted(String direction, String name);
+
+  /// No description provided for @penalty_hinted_machine.
+  ///
+  /// In en, this message translates to:
+  /// **'The machine says it goes {direction, select, left{left} right{right} other{to the middle}}. Do you believe it?'**
+  String penalty_hinted_machine(String direction);
+
+  /// No description provided for @penalty_not_hinted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} does not tell where it goes.'**
+  String penalty_not_hinted(String name);
+
+  /// No description provided for @penalty_not_hinted_machine.
+  ///
+  /// In en, this message translates to:
+  /// **'The machine does not tell where it goes.'**
+  String get penalty_not_hinted_machine;
+
+  /// No description provided for @penalty_say_shoot.
+  ///
+  /// In en, this message translates to:
+  /// **'I shoot {direction, select, left{left} right{right} other{to the middle}}!'**
+  String penalty_say_shoot(String direction);
+
+  /// No description provided for @penalty_say_nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Hm, where should I shoot?'**
+  String get penalty_say_nothing;
+
+  /// No description provided for @penalty_say_choosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Still choosing…'**
+  String get penalty_say_choosing;
+
+  /// No description provided for @penalty_say_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Come on, then!'**
+  String get penalty_say_1;
+
+  /// No description provided for @penalty_say_2.
+  ///
+  /// In en, this message translates to:
+  /// **'I know where you will shoot.'**
+  String get penalty_say_2;
+
+  /// No description provided for @penalty_say_3.
+  ///
+  /// In en, this message translates to:
+  /// **'This one is mine!'**
+  String get penalty_say_3;
+
+  /// No description provided for @penalty_say_4.
+  ///
+  /// In en, this message translates to:
+  /// **'I will save it, you will see.'**
+  String get penalty_say_4;
+
+  /// No description provided for @penalty_say_5.
+  ///
+  /// In en, this message translates to:
+  /// **'Nervous?'**
+  String get penalty_say_5;
+
+  /// No description provided for @penalty_robot_1.
+  ///
+  /// In en, this message translates to:
+  /// **'I can see it in your eyes!'**
+  String get penalty_robot_1;
+
+  /// No description provided for @penalty_robot_2.
+  ///
+  /// In en, this message translates to:
+  /// **'You will never score here!'**
+  String get penalty_robot_2;
+
+  /// No description provided for @penalty_robot_3.
+  ///
+  /// In en, this message translates to:
+  /// **'I have calculated everything.'**
+  String get penalty_robot_3;
+
+  /// No description provided for @penalty_robot_4.
+  ///
+  /// In en, this message translates to:
+  /// **'Beep-boop, bring it on!'**
+  String get penalty_robot_4;
+
+  /// No description provided for @penalty_robot_5.
+  ///
+  /// In en, this message translates to:
+  /// **'This is too hard for you.'**
+  String get penalty_robot_5;
+
+  /// No description provided for @penalty_goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal!'**
+  String get penalty_goal;
+
+  /// No description provided for @penalty_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved!'**
+  String get penalty_saved;
+
+  /// No description provided for @penalty_you_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'You saved it!'**
+  String get penalty_you_saved;
+
+  /// No description provided for @penalty_conceded.
+  ///
+  /// In en, this message translates to:
+  /// **'It went in!'**
+  String get penalty_conceded;
+
+  /// No description provided for @penalty_you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get penalty_you;
+
+  /// No description provided for @penalty_score.
+  ///
+  /// In en, this message translates to:
+  /// **'{mine}–{theirs}'**
+  String penalty_score(int mine, int theirs);
+
+  /// No description provided for @penalty_score_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Score: {mine}–{theirs}'**
+  String penalty_score_label(int mine, int theirs);
+
+  /// No description provided for @penalty_waiting_title.
+  ///
+  /// In en, this message translates to:
+  /// **'We told them'**
+  String get penalty_waiting_title;
+
+  /// No description provided for @penalty_waiting_text.
+  ///
+  /// In en, this message translates to:
+  /// **'The duel starts as soon as {name} accepts. Stay here!'**
+  String penalty_waiting_text(String name);
+
+  /// No description provided for @penalty_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop waiting'**
+  String get penalty_cancel;
+
+  /// No description provided for @penalty_declined.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cannot play now'**
+  String penalty_declined(String name);
+
+  /// No description provided for @penalty_no_answer.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} did not answer'**
+  String penalty_no_answer(String name);
+
+  /// No description provided for @penalty_send_instead.
+  ///
+  /// In en, this message translates to:
+  /// **'Send them your shots in advance, and they answer when they have time.'**
+  String get penalty_send_instead;
+
+  /// No description provided for @penalty_send_action.
+  ///
+  /// In en, this message translates to:
+  /// **'Take my shots'**
+  String get penalty_send_action;
+
+  /// No description provided for @penalty_interrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'The duel was interrupted'**
+  String get penalty_interrupted;
+
+  /// No description provided for @penalty_interrupted_text.
+  ///
+  /// In en, this message translates to:
+  /// **'You both left, so there is no result.'**
+  String get penalty_interrupted_text;
+
+  /// No description provided for @penalty_invited.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invited you to a duel!'**
+  String penalty_invited(String name);
+
+  /// No description provided for @penalty_invited_live.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is here now, waiting for you.'**
+  String penalty_invited_live(String name);
+
+  /// No description provided for @penalty_accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s go!'**
+  String get penalty_accept;
+
+  /// No description provided for @penalty_decline.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get penalty_decline;
+
+  /// No description provided for @penalty_status_waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Penalties, {time}'**
+  String penalty_status_waiting(String time);
+
+  /// No description provided for @penalty_status_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Penalties. It is {name}’s turn'**
+  String penalty_status_sent(String name);
+
+  /// No description provided for @penalty_status_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Penalties. You can go on!'**
+  String get penalty_status_open;
+
+  /// No description provided for @penalty_shoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoot!'**
+  String get penalty_shoot;
+
+  /// No description provided for @penalty_pre_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Against {name}'**
+  String penalty_pre_title(String name);
+
+  /// No description provided for @penalty_pre_shots.
+  ///
+  /// In en, this message translates to:
+  /// **'Take your 5 shots!'**
+  String get penalty_pre_shots;
+
+  /// No description provided for @penalty_pre_dives.
+  ///
+  /// In en, this message translates to:
+  /// **'Now dive 5 times!'**
+  String get penalty_pre_dives;
+
+  /// No description provided for @penalty_pre_shots_count.
+  ///
+  /// In en, this message translates to:
+  /// **'Shots: {count} / 5'**
+  String penalty_pre_shots_count(int count);
+
+  /// No description provided for @penalty_pre_dives_count.
+  ///
+  /// In en, this message translates to:
+  /// **'Dives: {count} / 5'**
+  String penalty_pre_dives_count(int count);
+
+  /// No description provided for @penalty_pre_shots_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} only sees where you shot after choosing too.'**
+  String penalty_pre_shots_hint(String name);
+
+  /// No description provided for @penalty_pre_dives_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} only sees which way you dived after choosing too.'**
+  String penalty_pre_dives_hint(String name);
+
+  /// No description provided for @penalty_pre_next.
+  ///
+  /// In en, this message translates to:
+  /// **'On to the dives'**
+  String get penalty_pre_next;
+
+  /// No description provided for @penalty_pre_redo.
+  ///
+  /// In en, this message translates to:
+  /// **'These five again'**
+  String get penalty_pre_redo;
+
+  /// No description provided for @penalty_sent_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent!'**
+  String get penalty_sent_title;
+
+  /// No description provided for @penalty_sent_wait.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has {hours} hours to answer. We will tell you the result, and you can watch it too.'**
+  String penalty_sent_wait(String name, int hours);
+
+  /// No description provided for @penalty_sent_open.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has not answered yet. We will tell you the result.'**
+  String penalty_sent_open(String name);
+
+  /// No description provided for @penalty_meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the machine until then'**
+  String get penalty_meanwhile;
+
+  /// No description provided for @penalty_back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the games'**
+  String get penalty_back;
+
+  /// No description provided for @penalty_replay.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch it'**
+  String get penalty_replay;
+
+  /// No description provided for @penalty_replay_text.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how your duel went. Just watch.'**
+  String get penalty_replay_text;
+
+  /// No description provided for @penalty_skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the result'**
+  String get penalty_skip;
+
+  /// No description provided for @penalty_robot_won.
+  ///
+  /// In en, this message translates to:
+  /// **'“That must have been a bug.”'**
+  String get penalty_robot_won;
+
+  /// No description provided for @penalty_robot_lost.
+  ///
+  /// In en, this message translates to:
+  /// **'“Beep-boop. Next time, mix up your shots!”'**
+  String get penalty_robot_lost;
+
+  /// No description provided for @penalty_xp_won.
+  ///
+  /// In en, this message translates to:
+  /// **'First win of the day'**
+  String get penalty_xp_won;
+
+  /// No description provided for @penalty_xp_next.
+  ///
+  /// In en, this message translates to:
+  /// **'For your first win today'**
+  String get penalty_xp_next;
+
+  /// No description provided for @penalty_rematch.
+  ///
+  /// In en, this message translates to:
+  /// **'Rematch'**
+  String get penalty_rematch;
+
+  /// No description provided for @penalty_other_opponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Another opponent'**
+  String get penalty_other_opponent;
+
+  /// No description provided for @event_penalty_body.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, invited{A friend invited you to a penalty duel.} invited_live{A friend is waiting for you to start a penalty duel!} won{You won the duel!} lost{You lost the duel.} draw{The duel ended in a draw.} expired{Your duel was not answered in time.} other{Penalty duel}}'**
+  String event_penalty_body(String code);
+
+  /// No description provided for @shop_week_penalties.
+  ///
+  /// In en, this message translates to:
+  /// **'Penalty duels: {count}/{max}'**
+  String shop_week_penalties(int count, int max);
 }
 
 class _AppLocalizationsDelegate

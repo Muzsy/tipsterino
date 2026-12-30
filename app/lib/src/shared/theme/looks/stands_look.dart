@@ -73,6 +73,7 @@ const standsLook = LookStyle(
   friendScene: (ground: Color(0xFF17606F), text: Color(0xFFFFFFFF)),
   machineScene: (ground: Color(0xFFFF7D5E), text: Color(0xFF0E2A33)),
   cupScene: (ground: Color(0xFFFFD98A), text: Color(0xFF0E2A33)),
+  penaltyScene: (ground: Color(0xFF1A6B50), text: Color(0xFFFFFFFF)),
   teamSvg: _hat,
   teamAspectRatio: 60 / 56,
   teamHeight: 54,

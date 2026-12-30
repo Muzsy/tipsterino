@@ -236,6 +236,10 @@ class Shop {
           (map['week'] as Map<String, dynamic>)['max_challenges'] as int,
       machine = (map['week'] as Map<String, dynamic>)['machine'] as int,
       maxMachine = (map['week'] as Map<String, dynamic>)['max_machine'] as int,
+      // An older server does not send them.
+      penalties = (map['week'] as Map<String, dynamic>)['penalties'] as int?,
+      maxPenalties =
+          (map['week'] as Map<String, dynamic>)['max_penalties'] as int?,
       season = _seasonDay(map['season'], 'ends_on'),
       nextSeason = _seasonDay(map['next_season'], 'starts_on'),
       items = [
@@ -265,6 +269,10 @@ class Shop {
   final int maxChallenges;
   final int machine;
   final int maxMachine;
+  final int? penalties;
+
+  /// Null for who cannot play them.
+  final int? maxPenalties;
 
   /// The one that is sold now, or null between two of them.
   final SeasonDay? season;
@@ -287,7 +295,8 @@ enum PurchaseResult { bought, priceChanged, notEnough, notAvailable }
 enum RewardedGame {
   challenge('challenge'),
   teamMatch('team_match'),
-  machine('machine');
+  machine('machine'),
+  penalty('penalty');
 
   const RewardedGame(this.code);
 

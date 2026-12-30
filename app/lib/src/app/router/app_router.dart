@@ -41,6 +41,7 @@ import 'package:tipsterino/src/features/match_feed/presentation/screens/match_fe
 import 'package:tipsterino/src/features/matches/presentation/screens/league_screen.dart';
 import 'package:tipsterino/src/features/matches/presentation/screens/match_screen.dart';
 import 'package:tipsterino/src/features/membership/presentation/screens/membership_screen.dart';
+import 'package:tipsterino/src/features/penalty/penalty.dart';
 import 'package:tipsterino/src/features/play/play.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/user_profile_screen.dart';
 import 'package:tipsterino/src/features/safety/presentation/blocked_users_screen.dart';
@@ -294,6 +295,41 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
                   setting: 'machine_games_enabled',
                   fallback: '/machine',
                   child: MachineScreen(gameId: state.pathParameters['gameId']),
+                ),
+              ),
+            ],
+          ),
+          // Auth-gated: not in the guest allowlist.
+          GoRoute(
+            path: '/penalty',
+            name: 'penalty',
+            builder: (context, state) => const FeatureGate(
+              setting: penaltySetting,
+              fallback: '/home',
+              child: PenaltyOpponentsScreen(),
+            ),
+            routes: [
+              GoRoute(
+                path: 'send/:friendId',
+                name: 'sendPenalty',
+                builder: (context, state) => FeatureGate(
+                  setting: penaltySetting,
+                  fallback: '/home',
+                  child: SendPenaltyScreen(
+                    friendId: state.pathParameters['friendId']!,
+                  ),
+                ),
+              ),
+              GoRoute(
+                path: ':duelId',
+                name: 'penaltyDuel',
+                builder: (context, state) => FeatureGate(
+                  setting: penaltySetting,
+                  fallback: '/home',
+                  child: PenaltyDuelScreen(
+                    key: ValueKey(state.pathParameters['duelId']),
+                    duelId: state.pathParameters['duelId']!,
+                  ),
                 ),
               ),
             ],

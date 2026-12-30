@@ -14,6 +14,7 @@ import 'package:tipsterino/src/features/events/domain/user_event.dart';
 import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
+import 'package:tipsterino/src/features/penalty/presentation/state/penalty_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/level_looks_providers.dart';
 import 'package:tipsterino/src/features/teams/domain/team_invitation.dart';
 import 'package:tipsterino/src/features/teams/presentation/team_labels.dart';
@@ -34,6 +35,9 @@ class NoticeHost extends ConsumerStatefulWidget {
   final Widget child;
 
   static const duration = Duration(seconds: 6);
+
+  /// Of an invitation that somebody is waiting behind.
+  static const longDuration = Duration(seconds: 20);
 
   @override
   ConsumerState<NoticeHost> createState() => _NoticeHostState();
@@ -64,6 +68,8 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
         ..invalidate(unreadTeamMessagesProvider)
         ..invalidate(teamInvitationsProvider)
         ..invalidate(visitProvider)
+        ..invalidate(presenceProvider)
+        ..invalidate(penaltyDuelsProvider)
         ..invalidate(lookLoaderProvider)
         ..invalidate(pushProvider),
     );
@@ -98,10 +104,14 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
   }
 
   /// Shows a notice that opens [path], unless the user is already there.
-  void _show(String path, String text) {
+  void _show(
+    String path,
+    String text, {
+    Duration duration = NoticeHost.duration,
+  }) {
     if (widget.router.state.uri.path == path) return;
     _timer?.cancel();
-    _timer = Timer(NoticeHost.duration, _close);
+    _timer = Timer(duration, _close);
     setState(() => _notice = _Notice(path, text));
   }
 
@@ -189,6 +199,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
         .where(
           (event) =>
               event.challengeId != null ||
+              event.penaltyId != null ||
               event.isTeam ||
               event.cupId != null ||
               event.newPlayerName != null,
@@ -203,6 +214,17 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
         ..invalidate(teamChallengesProvider)
         ..invalidate(challengeableTeamsProvider);
       _show('/team', loc.teamEvent(event));
+      return;
+    }
+    if (event.penaltyId case final penaltyId?) {
+      ref.invalidate(penaltyDuelsProvider);
+      _show(
+        '/penalty/$penaltyId',
+        loc.event_penalty_body(event.code ?? ''),
+        duration: event.code == 'invited_live'
+            ? NoticeHost.longDuration
+            : NoticeHost.duration,
+      );
       return;
     }
     if (event.cupId case final cupId?) {
@@ -247,6 +269,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
     _listen(teamInvitationsProvider, _onTeamInvitations);
     ref.listen(pushProvider, (_, _) {});
     ref.listen(visitProvider, (_, _) {});
+    ref.listen(presenceProvider, (_, _) {});
 
     final notice = _notice;
     return Stack(

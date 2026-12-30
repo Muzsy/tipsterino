@@ -12,7 +12,8 @@ export type Kind =
   | "team_message"
   | "ticket"
   | "reminder"
-  | "new_player";
+  | "new_player"
+  | "penalty";
 
 /** One row of public.claim_pushes(). */
 export interface Push {
@@ -43,6 +44,7 @@ interface Texts {
   team_invitation: (push: Push) => string;
   team_message: (push: Push) => string;
   challenge: Record<string, (push: Push) => string>;
+  penalty: Record<string, (push: Push) => string>;
   ticket: (push: Push) => string;
   reminder: (push: Push) => string;
   new_player: (push: Push) => string;
@@ -58,6 +60,7 @@ const hu: Texts = {
     ticket: "Szelvény",
     reminder: "Még tippelhetsz",
     new_player: "Új játékos",
+    penalty: "Tizenegyespárbaj",
   },
   message: ({ nickname }) => `${nickname} üzenetet küldött.`,
   friend_request: ({ nickname }) => `${nickname} barátnak jelölt.`,
@@ -85,6 +88,15 @@ const hu: Texts = {
     draw: () => "Döntetlen lett.",
     other: () => "Változás történt a kihívásodban.",
   },
+  penalty: {
+    invited: ({ nickname }) => `${nickname} párbajra hívott. Átvered?`,
+    invited_live: ({ nickname }) => `${nickname} most rád vár egy párbajra!`,
+    won: ({ nickname }) => `Nyertél ${nickname} ellen!`,
+    lost: ({ nickname }) => `Vesztettél ${nickname} ellen`,
+    draw: ({ nickname }) => `Döntetlen ${nickname} ellen`,
+    expired: ({ nickname }) => `${nickname} nem válaszolt időben.`,
+    other: () => "Változás történt a párbajodban.",
+  },
 };
 
 const en: Texts = {
@@ -97,6 +109,7 @@ const en: Texts = {
     ticket: "Ticket",
     reminder: "You can still tip",
     new_player: "New player",
+    penalty: "Penalty duel",
   },
   message: ({ nickname }) => `${nickname} sent you a message.`,
   friend_request: ({ nickname }) => `${nickname} sent you a friend request.`,
@@ -123,6 +136,17 @@ const en: Texts = {
     lost: () => "Your opponent won.",
     draw: () => "It ended in a draw.",
     other: () => "There is news about your challenge.",
+  },
+  penalty: {
+    invited: ({ nickname }) =>
+      `${nickname} invited you to a duel. Can you fool them?`,
+    invited_live: ({ nickname }) =>
+      `${nickname} is waiting for you to start a duel!`,
+    won: ({ nickname }) => `You won against ${nickname}!`,
+    lost: ({ nickname }) => `You lost against ${nickname}`,
+    draw: ({ nickname }) => `A draw against ${nickname}`,
+    expired: ({ nickname }) => `${nickname} did not answer in time.`,
+    other: () => "There is news about your duel.",
   },
 };
 
@@ -151,6 +175,8 @@ function pathOf(push: Push): string {
         : push.code === "machine"
         ? "/machine"
         : "/home";
+    case "penalty":
+      return push.id ? `/penalty/${push.id}` : "/play";
     case "new_player":
       return "/events";
   }
@@ -161,8 +187,8 @@ export function notificationOf(push: Push, locale: string): Notification {
   const path = pathOf(push);
   return {
     title: texts.titles[push.kind],
-    body: push.kind === "challenge"
-      ? (texts.challenge[push.code ?? ""] ?? texts.challenge.other)(push)
+    body: push.kind === "challenge" || push.kind === "penalty"
+      ? (texts[push.kind][push.code ?? ""] ?? texts[push.kind].other)(push)
       : texts[push.kind](push),
     path,
     tag: path,

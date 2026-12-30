@@ -75,6 +75,7 @@ const comicLook = LookStyle(
   friendScene: (ground: Color(0xFF8FD9FF), text: Color(0xFF111111)),
   machineScene: (ground: Color(0xFFFF6FA3), text: Color(0xFF111111)),
   cupScene: (ground: Color(0xFF6A2BC2), text: Color(0xFFFFFFFF)),
+  penaltyScene: (ground: Color(0xFF1D6F3C), text: Color(0xFFFFFFFF)),
   teamSvg: _pennant,
   teamAspectRatio: 60 / 62,
   teamHeight: 56,

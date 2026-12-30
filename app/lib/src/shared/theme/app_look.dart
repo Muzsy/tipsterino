@@ -86,6 +86,26 @@ enum AppLook {
     'gift',
   ];
 
+  /// A drawing of the penalty duel: `scene`, `goal`, or [penaltyFigures] with `_ready`,
+  /// `_up` or `_foot`. Made by scripts/penalty_images.mjs.
+  String penaltyAsset(String drawing) => '$_folder/penalty/$drawing.webp';
+
+  /// `robot` is the machine, `neutral` a player without a head, for an avatar that
+  /// has no drawing here.
+  static const penaltyFigures = [
+    'fox',
+    'bear',
+    'owl',
+    'frog',
+    'bunny',
+    'cat',
+    'robot',
+    'neutral',
+  ];
+
+  /// Whether a player is a round piece without a body, whose own avatar moves.
+  bool get playsWithPieces => this == buttons || this == calm;
+
   String get ballAsset =>
       this == arcade ? 'assets/play/ball_pixel.svg' : 'assets/play/ball.svg';
 
@@ -122,6 +142,7 @@ class LookStyle {
     required this.friendScene,
     required this.machineScene,
     required this.cupScene,
+    required this.penaltyScene,
     required this.teamSvg,
     required this.teamAspectRatio,
     required this.teamHeight,
@@ -164,6 +185,9 @@ class LookStyle {
   final SceneColors friendScene;
   final SceneColors machineScene;
   final SceneColors cupScene;
+
+  /// Of the poster of the penalty duel.
+  final SceneColors penaltyScene;
 
   /// Draws a team in its colours, as SVG source.
   final String Function(TeamColors colors) teamSvg;

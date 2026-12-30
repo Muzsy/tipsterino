@@ -682,6 +682,15 @@ class _HeaderState extends ConsumerState<_Header> {
                 textAlign: TextAlign.center,
                 style: textTheme.bodySmall,
               ),
+              if ((shop.penalties, shop.maxPenalties) case (
+                final count?,
+                final max?,
+              ))
+                Text(
+                  loc.shop_week_penalties(count, max),
+                  textAlign: TextAlign.center,
+                  style: textTheme.bodySmall,
+                ),
             ],
           );
         },

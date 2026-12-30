@@ -101,6 +101,21 @@ void main() {
         expect(File(look.playAsset(drawing)).existsSync(), isTrue);
       }
       expect(File(look.ballAsset).existsSync(), isTrue);
+      for (final drawing in [
+        'scene',
+        'goal',
+        for (final figure in AppLook.penaltyFigures) ...[
+          '${figure}_ready',
+          '${figure}_up',
+          if (figure != 'neutral' || !look.playsWithPieces) '${figure}_foot',
+        ],
+      ]) {
+        expect(
+          File(look.penaltyAsset(drawing)).existsSync(),
+          isTrue,
+          reason: drawing,
+        );
+      }
       for (final image in [
         look.roomAsset,
         look.patternAsset,
@@ -119,8 +134,9 @@ void main() {
     });
 
     test('${look.name} text on the scenes of the Play tab is readable', () {
-      final LookStyle(:friendScene, :machineScene, :cupScene) = look.style;
-      for (final scene in [friendScene, machineScene, cupScene]) {
+      final LookStyle(:friendScene, :machineScene, :cupScene, :penaltyScene) =
+          look.style;
+      for (final scene in [friendScene, machineScene, cupScene, penaltyScene]) {
         expect(_contrast(scene.text, scene.ground), greaterThanOrEqualTo(4.5));
         // And on a game, which has a little of the same colour.
         for (final palette in [look.style.light, look.style.dark]) {

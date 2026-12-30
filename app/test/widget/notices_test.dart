@@ -552,6 +552,31 @@ void main() {
     expect(eventsRepository.read, ['e2']);
   });
 
+  testWidgets('a live penalty invitation stays longer and opens the duel', (
+    tester,
+  ) async {
+    await pump(tester);
+    events.add([
+      testEvent(
+        'p1-live',
+        type: 'penalty',
+        code: 'invited_live',
+        payload: {'duel_id': 'p1'},
+      ),
+    ]);
+    await tester.pumpAndSettle();
+    final text = find.text(loc.event_penalty_body('invited_live'));
+    await tester.pump(NoticeHost.duration);
+    expect(text, findsOneWidget);
+    expect(menuHasDot(tester), isTrue);
+    await tester.tap(text);
+    await tester.pump();
+    // Switched off in this app, so the page itself sends the user home.
+    await tester.pumpAndSettle();
+    expect(text, findsNothing);
+    expect(path(), '/home');
+  });
+
   testWidgets('the bell is on every main screen', (tester) async {
     await pump(tester);
     for (final main in ['home', 'matches', 'bets', 'leaderboard', 'profile']) {

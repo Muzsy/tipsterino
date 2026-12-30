@@ -75,6 +75,7 @@ const arcadeLook = LookStyle(
   friendScene: (ground: Color(0xFF4A2BD6), text: Color(0xFFFFFFFF)),
   machineScene: (ground: Color(0xFF1C1440), text: Color(0xFFFFFFFF)),
   cupScene: (ground: Color(0xFF0B6B66), text: Color(0xFFFFFFFF)),
+  penaltyScene: (ground: Color(0xFF0B6B66), text: Color(0xFFFFFFFF)),
   teamSvg: _pixelShirt,
   teamAspectRatio: 13 / 12,
   teamHeight: 52,

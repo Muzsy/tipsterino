@@ -53,6 +53,12 @@ class UserEvent {
     return isMachine && id is String ? id : null;
   }
 
+  /// The penalty duel this event is about.
+  String? get penaltyId {
+    final id = payload?['duel_id'];
+    return type == 'penalty' && id is String ? id : null;
+  }
+
   /// The cup this event is about. Null for one that was called off, which cannot
   /// be opened any more.
   String? get cupId {
@@ -104,6 +110,16 @@ class UserEvent {
       'over',
       'called_off',
     }.contains(code),
+    'penalty' =>
+      penaltyId != null &&
+          const {
+            'invited',
+            'invited_live',
+            'won',
+            'lost',
+            'draw',
+            'expired',
+          }.contains(code),
     'challenge' || 'team' || 'machine' || 'tip_reactions' => true,
     _ => false,
   };

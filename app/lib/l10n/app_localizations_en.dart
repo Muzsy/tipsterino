@@ -5997,4 +5997,433 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shirt_deleted => 'You deleted the shirt.';
+
+  @override
+  String get play_tip_games => 'Prediction games';
+
+  @override
+  String get play_tip_games_hint => 'They last until the matches end.';
+
+  @override
+  String get play_quick_games => 'Quick games';
+
+  @override
+  String get play_quick_games_hint => 'A few minutes, and you have the result.';
+
+  @override
+  String get penalty_title => 'Penalty duel';
+
+  @override
+  String get penalty_hint => 'Five shots, five dives. Can you fool the keeper?';
+
+  @override
+  String get penalty_tag_time => '1 minute';
+
+  @override
+  String get penalty_tag_players => '2 players';
+
+  @override
+  String get penalty_tag_bluff => 'Bluff';
+
+  @override
+  String get penalty_opponents => 'Who do you play against?';
+
+  @override
+  String get penalty_machine => 'Machine';
+
+  @override
+  String get penalty_machine_ready => 'Always has time';
+
+  @override
+  String get penalty_machine_used => 'No more duels against the machine today';
+
+  @override
+  String get penalty_play => 'Play';
+
+  @override
+  String get penalty_is_here => 'Here now';
+
+  @override
+  String get penalty_is_away => 'Not here now';
+
+  @override
+  String get penalty_live => 'Live';
+
+  @override
+  String get penalty_send => 'Send';
+
+  @override
+  String get penalty_away_hint =>
+      'If your friend is not here, you take your shots in advance and they answer later.';
+
+  @override
+  String get penalty_no_friends =>
+      'You can play against friends too. Add someone!';
+
+  @override
+  String get penalty_add_friend => 'Find a friend';
+
+  @override
+  String get penalty_load_error => 'The duel could not be loaded.';
+
+  @override
+  String get penalty_not_found => 'This duel is not available any more.';
+
+  @override
+  String penalty_error_limit(int limit) {
+    return 'You can play at most $limit duels against the machine a day.';
+  }
+
+  @override
+  String get penalty_error_open =>
+      'You two already have an open duel. Finish that one first!';
+
+  @override
+  String get penalty_error_declined =>
+      'You cannot invite this friend again today. Try tomorrow!';
+
+  @override
+  String penalty_error_away(String name) {
+    return '$name is not available live now. Send them your shots!';
+  }
+
+  @override
+  String penalty_direction(String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'left': 'Left',
+      'right': 'Right',
+      'other': 'Middle',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String penalty_shoot_to(String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'left': 'Shoot left',
+      'right': 'Shoot right',
+      'other': 'Shoot to the middle',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String penalty_dive_to(String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'left': 'Dive left',
+      'right': 'Dive right',
+      'other': 'Stay in the middle',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get penalty_you_shoot => 'You shoot!';
+
+  @override
+  String get penalty_you_dive => 'You are the keeper!';
+
+  @override
+  String get penalty_sudden => 'Every kick counts now';
+
+  @override
+  String penalty_they_shoot(String name) {
+    return '$name shoots';
+  }
+
+  @override
+  String get penalty_hint_title => 'Give the keeper a hint!';
+
+  @override
+  String get penalty_hint_text =>
+      'Will you tell the truth or trick them? You do not have to say anything.';
+
+  @override
+  String penalty_hint_say(String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'left': 'Left',
+      'right': 'Right',
+      'other': 'Middle',
+    });
+    return '“$_temp0!”';
+  }
+
+  @override
+  String get penalty_shoot_title => 'Where do you shoot?';
+
+  @override
+  String get penalty_sent_text =>
+      'You both take all five shots, so it can end in a draw.';
+
+  @override
+  String get penalty_dive_title => 'Which way do you dive?';
+
+  @override
+  String penalty_hinted(String direction, String name) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'left': 'left',
+      'right': 'right',
+      'other': 'to the middle',
+    });
+    return '$name says it goes $_temp0. Do you believe it?';
+  }
+
+  @override
+  String penalty_hinted_machine(String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'left': 'left',
+      'right': 'right',
+      'other': 'to the middle',
+    });
+    return 'The machine says it goes $_temp0. Do you believe it?';
+  }
+
+  @override
+  String penalty_not_hinted(String name) {
+    return '$name does not tell where it goes.';
+  }
+
+  @override
+  String get penalty_not_hinted_machine =>
+      'The machine does not tell where it goes.';
+
+  @override
+  String penalty_say_shoot(String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'left': 'left',
+      'right': 'right',
+      'other': 'to the middle',
+    });
+    return 'I shoot $_temp0!';
+  }
+
+  @override
+  String get penalty_say_nothing => 'Hm, where should I shoot?';
+
+  @override
+  String get penalty_say_choosing => 'Still choosing…';
+
+  @override
+  String get penalty_say_1 => 'Come on, then!';
+
+  @override
+  String get penalty_say_2 => 'I know where you will shoot.';
+
+  @override
+  String get penalty_say_3 => 'This one is mine!';
+
+  @override
+  String get penalty_say_4 => 'I will save it, you will see.';
+
+  @override
+  String get penalty_say_5 => 'Nervous?';
+
+  @override
+  String get penalty_robot_1 => 'I can see it in your eyes!';
+
+  @override
+  String get penalty_robot_2 => 'You will never score here!';
+
+  @override
+  String get penalty_robot_3 => 'I have calculated everything.';
+
+  @override
+  String get penalty_robot_4 => 'Beep-boop, bring it on!';
+
+  @override
+  String get penalty_robot_5 => 'This is too hard for you.';
+
+  @override
+  String get penalty_goal => 'Goal!';
+
+  @override
+  String get penalty_saved => 'Saved!';
+
+  @override
+  String get penalty_you_saved => 'You saved it!';
+
+  @override
+  String get penalty_conceded => 'It went in!';
+
+  @override
+  String get penalty_you => 'You';
+
+  @override
+  String penalty_score(int mine, int theirs) {
+    return '$mine–$theirs';
+  }
+
+  @override
+  String penalty_score_label(int mine, int theirs) {
+    return 'Score: $mine–$theirs';
+  }
+
+  @override
+  String get penalty_waiting_title => 'We told them';
+
+  @override
+  String penalty_waiting_text(String name) {
+    return 'The duel starts as soon as $name accepts. Stay here!';
+  }
+
+  @override
+  String get penalty_cancel => 'Stop waiting';
+
+  @override
+  String penalty_declined(String name) {
+    return '$name cannot play now';
+  }
+
+  @override
+  String penalty_no_answer(String name) {
+    return '$name did not answer';
+  }
+
+  @override
+  String get penalty_send_instead =>
+      'Send them your shots in advance, and they answer when they have time.';
+
+  @override
+  String get penalty_send_action => 'Take my shots';
+
+  @override
+  String get penalty_interrupted => 'The duel was interrupted';
+
+  @override
+  String get penalty_interrupted_text =>
+      'You both left, so there is no result.';
+
+  @override
+  String penalty_invited(String name) {
+    return '$name invited you to a duel!';
+  }
+
+  @override
+  String penalty_invited_live(String name) {
+    return '$name is here now, waiting for you.';
+  }
+
+  @override
+  String get penalty_accept => 'Let’s go!';
+
+  @override
+  String get penalty_decline => 'Not now';
+
+  @override
+  String penalty_status_waiting(String time) {
+    return 'Penalties, $time';
+  }
+
+  @override
+  String penalty_status_sent(String name) {
+    return 'Penalties. It is $name’s turn';
+  }
+
+  @override
+  String get penalty_status_open => 'Penalties. You can go on!';
+
+  @override
+  String get penalty_shoot => 'Shoot!';
+
+  @override
+  String penalty_pre_title(String name) {
+    return 'Against $name';
+  }
+
+  @override
+  String get penalty_pre_shots => 'Take your 5 shots!';
+
+  @override
+  String get penalty_pre_dives => 'Now dive 5 times!';
+
+  @override
+  String penalty_pre_shots_count(int count) {
+    return 'Shots: $count / 5';
+  }
+
+  @override
+  String penalty_pre_dives_count(int count) {
+    return 'Dives: $count / 5';
+  }
+
+  @override
+  String penalty_pre_shots_hint(String name) {
+    return '$name only sees where you shot after choosing too.';
+  }
+
+  @override
+  String penalty_pre_dives_hint(String name) {
+    return '$name only sees which way you dived after choosing too.';
+  }
+
+  @override
+  String get penalty_pre_next => 'On to the dives';
+
+  @override
+  String get penalty_pre_redo => 'These five again';
+
+  @override
+  String get penalty_sent_title => 'Sent!';
+
+  @override
+  String penalty_sent_wait(String name, int hours) {
+    return '$name has $hours hours to answer. We will tell you the result, and you can watch it too.';
+  }
+
+  @override
+  String penalty_sent_open(String name) {
+    return '$name has not answered yet. We will tell you the result.';
+  }
+
+  @override
+  String get penalty_meanwhile => 'Play the machine until then';
+
+  @override
+  String get penalty_back => 'Back to the games';
+
+  @override
+  String get penalty_replay => 'Watch it';
+
+  @override
+  String get penalty_replay_text => 'This is how your duel went. Just watch.';
+
+  @override
+  String get penalty_skip => 'Show the result';
+
+  @override
+  String get penalty_robot_won => '“That must have been a bug.”';
+
+  @override
+  String get penalty_robot_lost => '“Beep-boop. Next time, mix up your shots!”';
+
+  @override
+  String get penalty_xp_won => 'First win of the day';
+
+  @override
+  String get penalty_xp_next => 'For your first win today';
+
+  @override
+  String get penalty_rematch => 'Rematch';
+
+  @override
+  String get penalty_other_opponent => 'Another opponent';
+
+  @override
+  String event_penalty_body(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'invited': 'A friend invited you to a penalty duel.',
+      'invited_live': 'A friend is waiting for you to start a penalty duel!',
+      'won': 'You won the duel!',
+      'lost': 'You lost the duel.',
+      'draw': 'The duel ended in a draw.',
+      'expired': 'Your duel was not answered in time.',
+      'other': 'Penalty duel',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String shop_week_penalties(int count, int max) {
+    return 'Penalty duels: $count/$max';
+  }
 }

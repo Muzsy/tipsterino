@@ -73,6 +73,7 @@ const stickersLook = LookStyle(
   friendScene: (ground: Color(0xFF1F3FD1), text: Color(0xFFFFFFFF)),
   machineScene: (ground: Color(0xFFD2301B), text: Color(0xFFFFFFFF)),
   cupScene: (ground: Color(0xFFFFD02E), text: Color(0xFF14204A)),
+  penaltyScene: (ground: Color(0xFF1D6F3C), text: Color(0xFFFFFFFF)),
   teamSvg: _shirt,
   teamAspectRatio: 64 / 62,
   teamHeight: 56,

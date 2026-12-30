@@ -1,9 +1,10 @@
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 import 'package:tipsterino/src/features/cups/domain/cup.dart';
 import 'package:tipsterino/src/features/machine/domain/machine_round.dart';
+import 'package:tipsterino/src/features/penalty/domain/penalty_duel.dart';
 import 'package:tipsterino/src/features/teams/domain/team_match.dart';
 
-enum GameKind { challenge, machine, team, cup }
+enum GameKind { challenge, machine, team, cup, penalty }
 
 /// A game of any kind as the Play tab and the home screen need it.
 sealed class PlayGame {
@@ -148,4 +149,32 @@ class CupGame extends PlayGame {
 
   @override
   bool get hasResult => cup.isFinished;
+}
+
+/// A penalty duel. The result of one that both saw at once is no news, only that
+/// of one that was sent.
+class PenaltyGame extends PlayGame {
+  const PenaltyGame(this.duel);
+
+  final PenaltyDuel duel;
+
+  @override
+  GameKind get kind => GameKind.penalty;
+
+  @override
+  DateTime get closesAt => duel.expiresAt;
+
+  @override
+  DateTime? get closedAt => duel.closedAt;
+
+  @override
+  bool isWaitingAt(DateTime now) => duel.isWaitingAt(now);
+
+  @override
+  bool isRunningAt(DateTime now) =>
+      duel.isOpen && now.isBefore(duel.expiresAt) && !duel.isWaitingAt(now);
+
+  @override
+  bool get hasResult =>
+      duel.mode == PenaltyMode.sent && duel.status == PenaltyStatus.finished;
 }

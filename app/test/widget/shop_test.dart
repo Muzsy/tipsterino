@@ -218,6 +218,17 @@ void main() {
     expect(find.byType(ShopScreen), findsOneWidget);
   });
 
+  testWidgets('penalty duels are counted only when they can be played', (
+    tester,
+  ) async {
+    await open(tester, '/shop');
+    expect(find.text(loc.shop_week_penalties(2, 3)), findsNothing);
+    shop.penalties = 2;
+    await tester.pumpWidget(const SizedBox());
+    await open(tester, '/shop');
+    expect(find.text(loc.shop_week_penalties(2, 3)), findsOneWidget);
+  });
+
   testWidgets('an unreachable shop can be loaded again', (tester) async {
     shop.fails = true;
     await open(tester, '/shop');
