@@ -12,7 +12,8 @@ A mez szövege a tájékoztatóban és a fióktörlési oldalon benne van. Bekap
 ## Ki tervezhet
 Mindenki; ha a klubtagság be van kapcsolva, csak a klubtagok (`docs/core_logic/membership.md`). Még eldőlhet úgy is, hogy a boltba kerül. Ezt egyetlen helyen kell átírni, a `can_design_shirt()` függvényben; az app a `get_my_shirt()` válaszából tudja meg, a `save_shirt()` pedig ugyanezt ellenőrzi.
 
-- Akinek megszűnik a joga, annak a meze **megmarad**, de átszínezni nem tudja. Levenni bárki leveheti a sajátját.
+- Akinek megszűnik a joga, annak a meze **megmarad**, de átszínezni nem tudja. Levenni és törölni bárki tudja a sajátját.
+- Felvenni, cserélni és levenni az Öltözőben lehet (`docs/core_logic/changing_room.md`). Levétel után a terv megmarad (`shirts.is_worn`), törölni a tervezőben lehet; egy viselt kész mez ilyenkor rajta marad.
 - A bolt kész mezei (`ReadyShirt`) nem ide kerülnek: a viselt mez kódja a `shop_looks.shirt`, a `get_shirts()` ilyenkor a tervezett mez helyett `product` és `number` értéket ad (`docs/core_logic/shop.md`). Ugyanígy működik az első játékosok meze, de az bolt nélkül is látszik (`docs/core_logic/first_players.md`).
 
 ## Hol látszik

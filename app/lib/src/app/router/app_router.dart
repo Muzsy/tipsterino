@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'app_shell.dart';
 import 'menu_pages.dart';
+import 'package:tipsterino/src/features/changing_room/presentation/screens/changing_room_screen.dart';
 import 'package:tipsterino/src/features/admin/presentation/screens/admin_screen.dart';
 import 'package:tipsterino/src/features/admin/presentation/screens/admin_user_screen.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
@@ -351,6 +352,12 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
                 ],
               ),
             ],
+          ),
+          // Auth-gated: not in the guest allowlist.
+          GoRoute(
+            path: '/changing-room',
+            name: 'changing-room',
+            builder: (context, state) => const ChangingRoomScreen(),
           ),
           // Auth-gated: not in the guest allowlist.
           GoRoute(

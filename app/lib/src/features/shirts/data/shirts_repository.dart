@@ -13,7 +13,12 @@ abstract class ShirtsRepository {
   /// False when the user may not design a shirt.
   Future<bool> save(Shirt shirt);
 
+  /// Deletes the own design, and takes off whatever is worn.
   Future<void> remove();
+
+  /// Puts on [ownShirtCode] or a [ReadyShirt] by its code. With null, nothing is
+  /// worn, but the own design is kept.
+  Future<void> wear(String? code);
 
   /// The most users in one [fetchShirts].
   static const maxUsers = 200;
@@ -44,6 +49,11 @@ class SupabaseShirtsRepository implements ShirtsRepository {
     return (
       shirt: shirt == null ? null : Shirt.tryParse(shirt),
       canDesign: map['can_design'] as bool,
+      ready: [
+        for (final code in map['ready'] as List<dynamic>? ?? const [])
+          ?ReadyShirt.tryParse(code),
+      ],
+      worn: map['worn'] as String?,
     );
   }
 
@@ -64,4 +74,8 @@ class SupabaseShirtsRepository implements ShirtsRepository {
 
   @override
   Future<void> remove() => _client.rpc<void>('remove_shirt');
+
+  @override
+  Future<void> wear(String? code) =>
+      _client.rpc<void>('wear_shirt', params: {'p_code': code});
 }

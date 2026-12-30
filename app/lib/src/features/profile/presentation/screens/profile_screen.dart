@@ -12,7 +12,6 @@ import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/first_players/first_players.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/friends_button.dart';
 import 'package:tipsterino/src/features/gifts/gifts.dart';
-import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/period_results_providers.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/medals_card.dart';
 import 'package:tipsterino/src/features/membership/membership.dart';
@@ -25,7 +24,6 @@ import 'package:tipsterino/src/features/tasks/presentation/widgets/level_progres
 import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
-import 'package:tipsterino/src/shared/widgets/app_sheet.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
 import 'package:tipsterino/src/shared/widgets/menu_page.dart';
 import 'package:tipsterino/src/shared/widgets/scene_card.dart';
@@ -33,8 +31,6 @@ import 'package:tipsterino/src/shared/widgets/scene_card.dart';
 import '../../domain/user_profile.dart';
 import '../state/level_looks_providers.dart';
 import '../state/profile_providers.dart';
-import '../widgets/avatar_picker.dart';
-import '../widgets/look_editor.dart';
 import '../widgets/profile_panel.dart';
 import '../widgets/stats_card.dart';
 
@@ -224,118 +220,26 @@ class _Header extends ConsumerWidget {
 
   final UserProfile profile;
 
-  Future<void> _changeAvatar(BuildContext context, WidgetRef ref) async {
-    final loc = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
-    final container = ProviderScope.containerOf(context);
-    final key = await showAvatarPicker(
-      context,
-      nickname: profile.profile.nickname,
-      selected: profile.profile.avatarKey,
-      gifts: [
-        for (final gift
-            in ref.read(myGiftsProvider).valueOrNull?.gifts ??
-                const <MonthlyGift>[])
-          if (gift.isOwned && gift.gift.kind == GiftKind.avatar) gift.gift.code,
-      ],
-    );
-    if (key == null || key == profile.profile.avatarKey || !context.mounted) {
-      return;
-    }
-    try {
-      await ref.read(profileRepositoryProvider)!.setAvatar(key);
-      // Through the container: the user may have opened another screen by now,
-      // which then shows the avatar from before.
-      container
-        ..invalidate(profileProvider)
-        ..invalidate(myGiftsProvider)
-        ..invalidate(leaderboardProvider);
-    } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(loc.profile_avatar_error)));
-    }
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     final email = ref.watch(
       authNotifierProvider.select((state) => state.session?.user.email),
     );
-    final rewards = ref.watch(levelRewardsProvider).valueOrNull;
-    final myShirt = ref.watch(myShirtProvider).valueOrNull;
-    final hasGifts = ref.watch(myGiftsProvider).valueOrNull != null;
-    // What of the look can be changed, in the order of the sheet.
-    final changes = <({IconData icon, String label, VoidCallback open})>[
-      (
-        icon: Icons.face,
-        label: loc.look_avatar,
-        open: () => _changeAvatar(context, ref),
-      ),
-      if (rewards != null && rewards.level > 1)
-        (
-          icon: Icons.workspace_premium_outlined,
-          label: loc.look_change,
-          open: () => showLookEditor(
-            context,
-            profile: profile.profile,
-            rewards: rewards,
-          ),
-        ),
-      // Without the right to design, only to take it off or to become a member.
-      if (myShirt != null &&
-          (myShirt.canDesign ||
-              myShirt.shirt != null ||
-              ref.watch(canJoinProvider)))
-        (
-          icon: Icons.checkroom,
-          label: myShirt.shirt == null ? loc.shirt_design : loc.shirt_change,
-          open: () => context.pushNamed('shirt'),
-        ),
-      if (hasGifts)
-        (
-          icon: Icons.card_giftcard,
-          label: loc.gifts_title,
-          open: () => context.pushNamed('gifts'),
-        ),
-    ];
-
-    Future<void> changeLook() async {
-      if (changes case [final only]) return only.open();
-      final open = await showAppSheet<VoidCallback>(
-        context,
-        title: loc.look_edit,
-        builder: (context) => ListView(
-          shrinkWrap: true,
-          children: [
-            for (final change in changes)
-              ListTile(
-                leading: Icon(change.icon),
-                title: Text(change.label),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.of(context).pop(change.open),
-              ),
-          ],
-        ),
-      );
-      if (context.mounted) open?.call();
-    }
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ProfilePanel(profile: profile, email: email),
+        ProfilePanel(
+          profile: profile,
+          email: email,
+          onChangeLook: () => context.pushNamed('changing-room'),
+        ),
         // Empty until the XP is known.
         if (ref.watch(taskBoardProvider).valueOrNull != null)
           const Card(
             margin: EdgeInsets.only(top: 8),
             child: Padding(padding: EdgeInsets.all(16), child: LevelProgress()),
           ),
-        const SizedBox(height: 12),
-        OutlinedButton.icon(
-          onPressed: changeLook,
-          icon: const Icon(Icons.brush),
-          label: Text(loc.look_edit),
-        ),
         if (profile.isPrivate)
           Center(
             child: Chip(

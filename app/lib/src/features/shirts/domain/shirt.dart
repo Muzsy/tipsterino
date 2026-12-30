@@ -88,11 +88,9 @@ class Shirt {
   /// Null when a newer server knows more than this app.
   static Shirt? tryParse(Map<String, dynamic> map) {
     if (map['product'] case final code?) {
-      return ReadyShirt.values
-          .where((ready) => ready.code == code)
-          .firstOrNull
-          ?.shirt
-          .copyWith(number: map['number'] as int?);
+      return ReadyShirt.tryParse(
+        code,
+      )?.shirt.copyWith(number: map['number'] as int?);
     }
     final pattern = ShirtPattern.values.asNameMap()[map['pattern']];
     final colors = ShirtColor.values.asNameMap();
@@ -228,7 +226,21 @@ enum ReadyShirt {
 
   /// With the number of somebody who has not chosen one.
   final Shirt shirt;
+
+  /// Null for one that this version cannot draw.
+  static ReadyShirt? tryParse(Object? code) =>
+      values.where((ready) => ready.code == code).firstOrNull;
 }
 
-/// The user's own shirt, null when there is none, and whether it may be designed.
-typedef MyShirt = ({Shirt? shirt, bool canDesign});
+/// The own design of the user, null when there is none, and whether it may be
+/// changed; the ready shirts that the user has; and what is worn: [ownShirtCode],
+/// the code of a [ReadyShirt], or null.
+typedef MyShirt = ({
+  Shirt? shirt,
+  bool canDesign,
+  List<ReadyShirt> ready,
+  String? worn,
+});
+
+/// Of the own design, where a [ReadyShirt] has the code of its product.
+const ownShirtCode = 'own';

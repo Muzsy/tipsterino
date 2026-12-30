@@ -15,7 +15,6 @@ import 'package:tipsterino/src/features/profile/presentation/level_reward_labels
 import 'package:tipsterino/src/features/profile/presentation/state/level_looks_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/widgets/level_chip.dart';
 import 'package:tipsterino/src/features/profile/presentation/widgets/level_frame.dart';
-import 'package:tipsterino/src/features/profile/presentation/widgets/look_editor.dart';
 import 'package:tipsterino/src/features/tasks/domain/task_board.dart';
 import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
 import 'package:tipsterino/src/shared/theme/frame_colors.dart';
@@ -206,47 +205,5 @@ void main() {
       expect(find.text(loc.level_rewards_title), findsNothing);
       await tester.pumpWidget(const SizedBox());
     }
-  });
-
-  testWidgets('choosing what to wear', (tester) async {
-    tester.view.physicalSize = const Size(1200, 3600);
-    addTearDown(tester.view.reset);
-    await pump(
-      tester,
-      Builder(
-        builder: (context) => TextButton(
-          onPressed: () => showLookEditor(
-            context,
-            profile: const FriendProfile(id: 'a', nickname: 'a'),
-            rewards: repository.rewards!,
-          ),
-          child: const Text('open'),
-        ),
-      ),
-    );
-    await tester.tap(find.text('open'));
-    await tester.pumpAndSettle();
-    final blue = find.widgetWithText(ChoiceChip, 'blue');
-    expect(
-      tester.getSize(
-        find.descendant(of: blue, matching: find.byType(DecoratedBox)),
-      ),
-      const Size.square(20),
-    );
-    await tester.tap(blue);
-    // The title, below the same names of the frames.
-    await tester.tap(find.widgetWithText(ChoiceChip, loc.look_none).last);
-    await tester.tap(find.widgetWithText(FilterChip, loc.badge_first_hit));
-    // There is only one place.
-    await tester.tap(find.widgetWithText(FilterChip, loc.badge_comeback));
-    await tester.tap(find.text(loc.look_save));
-    await tester.pumpAndSettle();
-
-    final choice = repository.saved.single;
-    expect(choice.frame, const FrameChoice.highest());
-    expect(choice.title, const FrameChoice.none());
-    expect(choice.color, FrameColor.blue);
-    expect(choice.badges, [BadgeCode.comeback]);
-    expect(find.text(loc.look_save), findsNothing);
   });
 }

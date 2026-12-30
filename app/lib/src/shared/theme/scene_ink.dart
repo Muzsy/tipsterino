@@ -4,6 +4,12 @@ import 'package:flutter/painting.dart';
 abstract final class SceneInk {
   static const white = Color(0xFFFFFFFF);
 
+  /// Under white on a drawing.
+  static const shadow = Color(0x88000000);
+
+  /// Around what is chosen in a drawing.
+  static const chosen = Color(0xFFFFE94A);
+
   /// The text of a speech bubble.
   static const speech = Color(0xFF111111);
 
