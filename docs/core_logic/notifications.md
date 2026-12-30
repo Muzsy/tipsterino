@@ -12,6 +12,7 @@
 | Kihívások oldal, Nyitott és Lezárt fül | hány ottani kihívásban történt új; ha nincs nyitott, de egy lezártban van új, az oldal a Lezárt fülön nyílik |
 | Kihívás a listában | pont az avataron, ha új történt benne |
 | Felugró jelzés minden képernyő tetején (`NoticeHost`) | az éppen megérkezett üzenet, barátkérés vagy kihíváshír, 6 másodpercig; koppintásra megnyílik |
+| Felugró jelzés élő párbajra hívásnál | ugyanez, de 20 másodpercig, mert valaki vár rá (`docs/core_logic/penalty_duels.md`) |
 
 Az Események egy sora egy koppintással a beszélgetést, a barátkéréseket, a kihívást vagy a szelvényt nyitja meg. A Barátok listában a sor a beszélgetést, az avatar a profilt nyitja meg.
 
@@ -21,6 +22,7 @@ Ami az app indításakor már ott volt, azt csak a számláló mutatja. A nyitva
 * Üzenet: a beszélgetés megnyitásakor.
 * Csapatchat: a chat megnyitásakor. Csapathír: a csapat oldalának megnyitásakor.
 * Kihívás és szelvény: a megnyitásakor, akárhonnan nyílt meg, a rá vonatkozó események olvasottak lesznek (`ReadsEvents`).
+* Tizenegyespárbaj: a megnyitásakor. A lejárt meghívás eseményét a szerver törli.
 * A „Mindet olvasottként jelöl” gomb a szűrőnek megfelelő összes eseményt és üzenetet olvasottá teszi, a be nem töltötteket is.
 * Barátkérés, csapatmeghívás: csak amikor a felhasználó válaszol rá.
 

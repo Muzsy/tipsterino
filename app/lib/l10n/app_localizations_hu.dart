@@ -5867,4 +5867,433 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get shirt_deleted => 'Törölted a mezt.';
+
+  @override
+  String get play_tip_games => 'Tippelős játékok';
+
+  @override
+  String get play_tip_games_hint => 'A meccsek végéig tartanak.';
+
+  @override
+  String get play_quick_games => 'Gyors játékok';
+
+  @override
+  String get play_quick_games_hint => 'Pár perc, és meg is van az eredmény.';
+
+  @override
+  String get penalty_title => 'Tizenegyespárbaj';
+
+  @override
+  String get penalty_hint => 'Öt lövés, öt vetődés. Átvered a kapust?';
+
+  @override
+  String get penalty_tag_time => '1 perc';
+
+  @override
+  String get penalty_tag_players => '2 játékos';
+
+  @override
+  String get penalty_tag_bluff => 'Blöff';
+
+  @override
+  String get penalty_opponents => 'Ki ellen játszol?';
+
+  @override
+  String get penalty_machine => 'Gép';
+
+  @override
+  String get penalty_machine_ready => 'Mindig ráér';
+
+  @override
+  String get penalty_machine_used => 'Mára elfogytak a párbajaid a gép ellen';
+
+  @override
+  String get penalty_play => 'Játék';
+
+  @override
+  String get penalty_is_here => 'Most itt van';
+
+  @override
+  String get penalty_is_away => 'Most nincs itt';
+
+  @override
+  String get penalty_live => 'Élőben';
+
+  @override
+  String get penalty_send => 'Elküldöm';
+
+  @override
+  String get penalty_away_hint =>
+      'Ha a barátod nincs itt, előre leadod a lövéseidet, ő pedig később válaszol.';
+
+  @override
+  String get penalty_no_friends =>
+      'Barátok ellen is játszhatsz. Vegyél fel valakit!';
+
+  @override
+  String get penalty_add_friend => 'Barátot keresek';
+
+  @override
+  String get penalty_load_error => 'A párbajt nem sikerült betölteni.';
+
+  @override
+  String get penalty_not_found => 'Ez a párbaj már nem elérhető.';
+
+  @override
+  String penalty_error_limit(int limit) {
+    return 'Egy nap legfeljebb $limit párbajt játszhatsz a gép ellen.';
+  }
+
+  @override
+  String get penalty_error_open =>
+      'Már van egy nyitott párbajotok. Előbb azt fejezzétek be!';
+
+  @override
+  String get penalty_error_declined =>
+      'Ma már nem hívhatod újra ezt a barátodat. Próbáld holnap!';
+
+  @override
+  String penalty_error_away(String name) {
+    return '$name most nem elérhető élőben. Küldd el neki a lövéseidet!';
+  }
+
+  @override
+  String penalty_direction(String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'left': 'Balra',
+      'right': 'Jobbra',
+      'other': 'Középre',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String penalty_shoot_to(String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'left': 'Balra lövök',
+      'right': 'Jobbra lövök',
+      'other': 'Középre lövök',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String penalty_dive_to(String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'left': 'Balra vetődöm',
+      'right': 'Jobbra vetődöm',
+      'other': 'Középen maradok',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get penalty_you_shoot => 'Te lősz!';
+
+  @override
+  String get penalty_you_dive => 'Te védesz!';
+
+  @override
+  String get penalty_sudden => 'Most minden számít';
+
+  @override
+  String penalty_they_shoot(String name) {
+    return '$name lő';
+  }
+
+  @override
+  String get penalty_hint_title => 'Súgj a kapusnak!';
+
+  @override
+  String get penalty_hint_text => 'Igazat mondasz, vagy átvered? Nem kötelező.';
+
+  @override
+  String penalty_hint_say(String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'left': 'Balra',
+      'right': 'Jobbra',
+      'other': 'Középre',
+    });
+    return '„$_temp0!”';
+  }
+
+  @override
+  String get penalty_shoot_title => 'Hova lősz?';
+
+  @override
+  String get penalty_sent_text =>
+      'Mindketten ötször lőtök, így döntetlen is lehet.';
+
+  @override
+  String get penalty_dive_title => 'Merre vetődsz?';
+
+  @override
+  String penalty_hinted(String direction, String name) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'left': 'balra',
+      'right': 'jobbra',
+      'other': 'középre',
+    });
+    return '$name azt mondja, $_temp0 lő. Elhiszed neki?';
+  }
+
+  @override
+  String penalty_hinted_machine(String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'left': 'balra',
+      'right': 'jobbra',
+      'other': 'középre',
+    });
+    return 'A gép azt mondja, $_temp0 lő. Elhiszed neki?';
+  }
+
+  @override
+  String penalty_not_hinted(String name) {
+    return '$name nem árulja el, hova lő.';
+  }
+
+  @override
+  String get penalty_not_hinted_machine => 'A gép nem árulja el, hova lő.';
+
+  @override
+  String penalty_say_shoot(String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'left': 'Balra',
+      'right': 'Jobbra',
+      'other': 'Középre',
+    });
+    return '$_temp0 lövök!';
+  }
+
+  @override
+  String get penalty_say_nothing => 'Hm, hova is lőjek?';
+
+  @override
+  String get penalty_say_choosing => 'Már választok…';
+
+  @override
+  String get penalty_say_1 => 'Na, gyere!';
+
+  @override
+  String get penalty_say_2 => 'Tudom, hova lősz.';
+
+  @override
+  String get penalty_say_3 => 'Ez az enyém!';
+
+  @override
+  String get penalty_say_4 => 'Kivédem, meglátod.';
+
+  @override
+  String get penalty_say_5 => 'Izgulsz?';
+
+  @override
+  String get penalty_robot_1 => 'Látom a szemeden!';
+
+  @override
+  String get penalty_robot_2 => 'Ide úgysem lősz jól!';
+
+  @override
+  String get penalty_robot_3 => 'Kiszámoltam mindent.';
+
+  @override
+  String get penalty_robot_4 => 'Bip-bop, jöhet!';
+
+  @override
+  String get penalty_robot_5 => 'Neked ez túl nehéz.';
+
+  @override
+  String get penalty_goal => 'Gól!';
+
+  @override
+  String get penalty_saved => 'Kivédte!';
+
+  @override
+  String get penalty_you_saved => 'Kivédted!';
+
+  @override
+  String get penalty_conceded => 'Bement!';
+
+  @override
+  String get penalty_you => 'Te';
+
+  @override
+  String penalty_score(int mine, int theirs) {
+    return '$mine–$theirs';
+  }
+
+  @override
+  String penalty_score_label(int mine, int theirs) {
+    return 'Állás: $mine–$theirs';
+  }
+
+  @override
+  String get penalty_waiting_title => 'Szóltunk neki';
+
+  @override
+  String penalty_waiting_text(String name) {
+    return 'Amint $name elfogadja, kezdődik a párbaj. Maradj itt!';
+  }
+
+  @override
+  String get penalty_cancel => 'Mégsem várok';
+
+  @override
+  String penalty_declined(String name) {
+    return '$name most nem tud játszani';
+  }
+
+  @override
+  String penalty_no_answer(String name) {
+    return '$name most nem válaszolt';
+  }
+
+  @override
+  String get penalty_send_instead =>
+      'Küldd el neki előre a lövéseidet, és válaszol, amikor ráér.';
+
+  @override
+  String get penalty_send_action => 'Leadom a lövéseimet';
+
+  @override
+  String get penalty_interrupted => 'Félbemaradt a párbaj';
+
+  @override
+  String get penalty_interrupted_text =>
+      'Mindketten elmentetek, ezért nincs eredmény.';
+
+  @override
+  String penalty_invited(String name) {
+    return '$name párbajra hívott!';
+  }
+
+  @override
+  String penalty_invited_live(String name) {
+    return '$name most itt van, és rád vár.';
+  }
+
+  @override
+  String get penalty_accept => 'Jöhet!';
+
+  @override
+  String get penalty_decline => 'Most nem';
+
+  @override
+  String penalty_status_waiting(String time) {
+    return 'Tizenegyesek, $time';
+  }
+
+  @override
+  String penalty_status_sent(String name) {
+    return 'Tizenegyesek. Most $name jön';
+  }
+
+  @override
+  String get penalty_status_open => 'Tizenegyesek. Folytathatod!';
+
+  @override
+  String get penalty_shoot => 'Lövök!';
+
+  @override
+  String penalty_pre_title(String name) {
+    return '$name ellen';
+  }
+
+  @override
+  String get penalty_pre_shots => 'Add le az 5 lövésed!';
+
+  @override
+  String get penalty_pre_dives => 'Most vetődj ötször!';
+
+  @override
+  String penalty_pre_shots_count(int count) {
+    return 'Lövések: $count / 5';
+  }
+
+  @override
+  String penalty_pre_dives_count(int count) {
+    return 'Vetődések: $count / 5';
+  }
+
+  @override
+  String penalty_pre_shots_hint(String name) {
+    return '$name csak akkor látja, hova lőttél, amikor már ő is választott.';
+  }
+
+  @override
+  String penalty_pre_dives_hint(String name) {
+    return '$name csak akkor látja, merre vetődtél, amikor már ő is választott.';
+  }
+
+  @override
+  String get penalty_pre_next => 'Jöhet a védés';
+
+  @override
+  String get penalty_pre_redo => 'Újra ezt az ötöt';
+
+  @override
+  String get penalty_sent_title => 'Elküldtük!';
+
+  @override
+  String penalty_sent_wait(String name, int hours) {
+    return '$name $hours óráig válaszolhat. Szólunk, ha megvan az eredmény, és vissza is nézheted.';
+  }
+
+  @override
+  String penalty_sent_open(String name) {
+    return '$name még nem válaszolt. Szólunk, ha megvan az eredmény.';
+  }
+
+  @override
+  String get penalty_meanwhile => 'Addig játszom a gép ellen';
+
+  @override
+  String get penalty_back => 'Vissza a játékokhoz';
+
+  @override
+  String get penalty_replay => 'Visszanézem';
+
+  @override
+  String get penalty_replay_text =>
+      'Így zajlott a párbajotok. Most csak nézned kell.';
+
+  @override
+  String get penalty_skip => 'Az eredményhez';
+
+  @override
+  String get penalty_robot_won => '„Ez biztos programhiba volt.”';
+
+  @override
+  String get penalty_robot_lost =>
+      '„Bip-bop. Legközelebb ne mindig ugyanoda lőj!”';
+
+  @override
+  String get penalty_xp_won => 'A nap első győzelme';
+
+  @override
+  String get penalty_xp_next => 'Az első mai győzelmedért jár majd';
+
+  @override
+  String get penalty_rematch => 'Visszavágó';
+
+  @override
+  String get penalty_other_opponent => 'Másik ellenfél';
+
+  @override
+  String event_penalty_body(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'invited': 'Egy barátod tizenegyespárbajra hívott.',
+      'invited_live': 'Egy barátod most rád vár egy tizenegyespárbajra!',
+      'won': 'Megnyerted a párbajt!',
+      'lost': 'Elvesztetted a párbajt.',
+      'draw': 'Döntetlen lett a párbaj.',
+      'expired': 'A párbajodra nem jött időben válasz.',
+      'other': 'Tizenegyespárbaj',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String shop_week_penalties(int count, int max) {
+    return 'Tizenegyespárbaj: $count/$max';
+  }
 }

@@ -160,6 +160,7 @@ class AppShell extends ConsumerWidget {
           ..._gamePaths,
           '/machine',
           '/cups',
+          '/penalty',
           '/leaderboard',
           if (hasHub) '/tasks',
         ],

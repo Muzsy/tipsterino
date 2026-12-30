@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
 import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/machine/presentation/state/machine_providers.dart';
+import 'package:tipsterino/src/features/penalty/presentation/state/penalty_providers.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 
 import '../../domain/play_game.dart';
@@ -45,6 +46,7 @@ final playGamesProvider = Provider.autoDispose<PlayGames>((ref) {
   final games = ref.watch(machineGamesProvider);
   final match = ref.watch(teamMatchProvider);
   final cups = ref.watch(cupsProvider);
+  final penalties = ref.watch(penaltyDuelsProvider);
   bool hasFailed(AsyncValue<Object?> state) =>
       state.hasError && !state.isLoading;
   return PlayGames(
@@ -58,12 +60,14 @@ final playGamesProvider = Provider.autoDispose<PlayGames>((ref) {
         ChallengeGame(challenge),
       for (final cup in cups.valueOrNull ?? const [])
         if (cup.hasJoined) CupGame(cup),
+      for (final duel in penalties.valueOrNull ?? const []) PenaltyGame(duel),
     ],
     failed: {
       if (hasFailed(match)) GameKind.team,
       if (hasFailed(round) || hasFailed(games)) GameKind.machine,
       if (hasFailed(open) || hasFailed(closed)) GameKind.challenge,
       if (hasFailed(cups)) GameKind.cup,
+      if (hasFailed(penalties)) GameKind.penalty,
     },
     isLoaded: [
       open,
@@ -72,6 +76,7 @@ final playGamesProvider = Provider.autoDispose<PlayGames>((ref) {
       games,
       match,
       cups,
+      penalties,
     ].every((state) => state.hasValue && !state.hasError),
   );
 });
@@ -91,5 +96,8 @@ void reloadGames(WidgetRef ref, [GameKind? kind]) {
   }
   if (kind == null || kind == GameKind.cup) {
     ref.invalidate(cupsProvider);
+  }
+  if (kind == null || kind == GameKind.penalty) {
+    ref.invalidate(penaltyDuelsProvider);
   }
 }

@@ -73,6 +73,7 @@ const buttonsLook = LookStyle(
   friendScene: (ground: Color(0xFF1B6B3A), text: Color(0xFFFFFFFF)),
   machineScene: (ground: Color(0xFFB3202C), text: Color(0xFFFFFFFF)),
   cupScene: (ground: Color(0xFF8A4B1F), text: Color(0xFFFFFFFF)),
+  penaltyScene: (ground: Color(0xFF1D6F3C), text: Color(0xFFFFFFFF)),
   teamSvg: _button,
   teamAspectRatio: 1,
   teamHeight: 54,

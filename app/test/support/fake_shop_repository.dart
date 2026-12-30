@@ -29,6 +29,9 @@ class FakeShopRepository implements ShopRepository {
   final emoji = <({String challengeId, ShopEmoji emoji})>[];
   bool fails = false;
 
+  /// Of this week; null while there are no penalty duels.
+  int? penalties;
+
   /// Whether the user is the captain of the team.
   bool isCaptain = true;
 
@@ -48,6 +51,8 @@ class FakeShopRepository implements ShopRepository {
         'max_same_friend': 2,
         'machine': 0,
         'max_machine': 3,
+        'penalties': penalties,
+        'max_penalties': penalties == null ? null : 3,
       },
       'season': season,
       'next_season': nextSeason,

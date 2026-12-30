@@ -73,6 +73,7 @@ const calmLook = LookStyle(
   friendScene: (ground: Color(0xFF7A1B3D), text: Color(0xFFFFFFFF)),
   machineScene: (ground: Color(0xFF2C3140), text: Color(0xFFFFFFFF)),
   cupScene: (ground: Color(0xFFE3C27E), text: Color(0xFF1B1C21)),
+  penaltyScene: (ground: Color(0xFF5A112B), text: Color(0xFFFFFFFF)),
   teamSvg: _flag,
   teamAspectRatio: 1.3,
   teamHeight: 34,

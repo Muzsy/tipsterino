@@ -70,6 +70,7 @@ class EventPicture extends StatelessWidget {
         style.machineScene,
         const RobotPicture(height: _drawingSize),
       ),
+      'penalty' => (style.penaltyScene, _asset(look.ballAsset)),
       'challenge' => (style.friendScene, _asset(look.versusAsset)),
       'team' => (
         style.cupScene,

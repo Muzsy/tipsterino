@@ -12,6 +12,8 @@ import 'package:tipsterino/src/features/cups/presentation/widgets/trophy_picture
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/machine/presentation/machine_labels.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
+import 'package:tipsterino/src/features/penalty/domain/penalty_duel.dart';
+import 'package:tipsterino/src/features/penalty/presentation/penalty_labels.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/features/shop/presentation/widgets/team_crest.dart';
 import 'package:tipsterino/src/features/tasks/presentation/widgets/task_card.dart';
@@ -79,6 +81,9 @@ class PlayGameTile extends ConsumerWidget {
     final skin = AppSkin.of(context);
     final textTheme = Theme.of(context).textTheme;
     final news = ref.watch(newsProvider.select((news) => news.challengeIds));
+    final penaltyNews = ref.watch(
+      newsProvider.select((news) => news.penaltyIds),
+    );
     final me = ref.watch(profileProvider(null)).valueOrNull?.profile;
     final isWaiting = game.isWaitingAt(now);
     final myAvatar = me == null
@@ -137,11 +142,37 @@ class PlayGameTile extends ConsumerWidget {
         null,
         false,
       ),
+      PenaltyGame(:final duel) => (
+        myAvatar,
+        switch (duel.opponent) {
+          null => const RobotPicture(height: _pictureSize),
+          final opponent => ProfileAvatar(
+            profile: opponent,
+            radius: _pictureSize / 2,
+          ),
+        },
+        duel.status == PenaltyStatus.finished
+            ? null
+            : duel.opponent == null
+            ? loc.machine_versus
+            : isWaiting && duel.status == PenaltyStatus.invited
+            ? loc.penalty_invited(duel.opponent!.nickname)
+            : loc.challenges_versus(duel.opponent!.nickname),
+        loc.penaltyStatus(duel, now),
+        duel.status == PenaltyStatus.finished
+            ? loc.penalty_score(
+                duel.kicks.where((kick) => kick.isMine && kick.isGoal).length,
+                duel.kicks.where((kick) => !kick.isMine && kick.isGoal).length,
+              )
+            : null,
+        penaltyNews.contains(duel.id),
+      ),
     };
     final colors = switch (game.kind) {
       GameKind.challenge => skin.style.friendScene,
       GameKind.machine => skin.style.machineScene,
       GameKind.team || GameKind.cup => skin.style.cupScene,
+      GameKind.penalty => skin.style.penaltyScene,
     };
     void open() => _open(context, isWaiting: isWaiting);
     final text = Column(
@@ -159,7 +190,7 @@ class PlayGameTile extends ConsumerWidget {
         ),
         if (title != null)
           Text(
-            isWaiting
+            isWaiting && game.kind != GameKind.penalty
                 ? _sentence(loc.timeLeft(game.closesAt.difference(now)))
                 : status,
             textAlign: TextAlign.center,
@@ -201,7 +232,14 @@ class PlayGameTile extends ConsumerWidget {
                   ],
                 ),
               if (isWaiting)
-                FilledButton(onPressed: open, child: Text(loc.play_tip)),
+                FilledButton(
+                  onPressed: open,
+                  child: Text(
+                    game.kind == GameKind.penalty
+                        ? loc.penalty_shoot
+                        : loc.play_tip,
+                  ),
+                ),
             ],
           ),
         ),
@@ -237,6 +275,8 @@ class PlayGameTile extends ConsumerWidget {
           round == null ? 'cup' : 'cupRound',
           pathParameters: {'cupId': cup.id, 'roundId': ?round?.id},
         );
+      case PenaltyGame(:final duel):
+        context.pushNamed('penaltyDuel', pathParameters: {'duelId': duel.id});
     }
   }
 }

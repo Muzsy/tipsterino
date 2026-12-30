@@ -17,6 +17,7 @@ TippCoin, XP, nyeremény vagy ranglistaelőny nem lehet benne: a Stripe ezzel a 
 ## Mit ad
 - több játék naponta: az `app_setting()` a két napi keretnél a tag számát adja vissza, ezért a játékoknak nem kell tudniuk a tagságról
 - kupa indítása (`cup_refusal()`), saját mez, havi ajándék, saját múlt a tippsegédben: mindegyik a `has_member_features()` függvényt kérdezi
+- tizenegyespárbaj a gép ellen: napi 10 a 3 helyett, ugyanígy az `app_setting()` adja; a Csatlakozás oldal még nem írja ki
 - jelvény: a kifizetett hónapok száma (`club_months`)
 
 A kapott kihívás és a meghívásos kupa mindenkinek ingyenes marad.

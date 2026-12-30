@@ -58,6 +58,10 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 | `shop_enabled` | 0 (kikapcsolva) | 7 |
 | `shop_game_points`, `shop_win_points` | 1, 1 | 7 |
 | `shop_challenges_per_week`, `shop_same_friend_per_week`, `shop_machine_per_week` | 3, 2, 3 | 7 |
+| `penalty_duels_enabled` | 0 (kikapcsolva) | 7 |
+| `penalty_machine_per_day`, `member_penalty_machine_per_day`, `penalty_first_win_xp` | 3, 10, 5 | 7 |
+| `penalty_answer_hours`, `penalty_invite_seconds`, `penalty_turn_seconds`, `penalty_refusals_per_friend` | 24, 120, 10, 3 | 7 |
+| `shop_penalties_per_week`, `shop_penalty_points` | 3, 1 | 7 |
 | `ticket_rescue_enabled` | 0 (kikapcsolva) | 7 |
 | `ticket_rescue_price`, `ticket_rescue_max_payout`, `ticket_rescues_per_month` | 30, 300, 1 | 7 |
 | `ticket_rescue_min_tips`, `ticket_rescue_days` | 3, 7 | 7 |
