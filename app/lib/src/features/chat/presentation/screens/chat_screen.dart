@@ -14,10 +14,11 @@ import 'package:tipsterino/src/features/friends/presentation/widgets/profile_ava
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/safety/data/safety_repository.dart';
 import 'package:tipsterino/src/features/safety/presentation/safety_actions.dart';
-import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
 
+import '../widgets/message_footer.dart';
 import '../widgets/message_input_bar.dart';
+import '../widgets/reads_messages.dart';
 
 /// 1:1 direct messaging screen.
 ///
@@ -33,7 +34,7 @@ class ChatScreen extends ConsumerStatefulWidget {
   ConsumerState<ChatScreen> createState() => _ChatScreenState();
 }
 
-class _ChatScreenState extends ConsumerState<ChatScreen> {
+class _ChatScreenState extends ConsumerState<ChatScreen> with ReadsMessages {
   final TextEditingController _textController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
   bool _isSending = false;
@@ -43,11 +44,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _markRead());
+    WidgetsBinding.instance.addPostFrameCallback((_) => readMessages());
   }
 
-  Future<void> _markRead() async {
-    if (!mounted) return;
+  @override
+  Future<void> readMessages() async {
+    if (!isSeen) return;
     final authState = ref.read(authNotifierProvider);
     final currentUserId = authState.session?.user.id;
     if (currentUserId == null || currentUserId.isEmpty) return;
@@ -182,7 +184,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           (message) =>
               message.senderId == widget.friendId && message.readAt == null,
         );
-        if (hasUnread ?? false) _markRead();
+        if (hasUnread ?? false) readMessages();
         if (previous?.valueOrNull != null &&
             next.hasValue &&
             next.value!.length > previous!.value!.length &&
@@ -353,7 +355,9 @@ class _MessageBubble extends StatelessWidget {
             ),
           ),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: isMine
+                ? CrossAxisAlignment.end
+                : CrossAxisAlignment.start,
             children: [
               if (ShopEmoji.ofMessage(message.content) case final emoji?)
                 EmojiPicture(emoji, size: 96)
@@ -367,16 +371,17 @@ class _MessageBubble extends StatelessWidget {
                   ),
                 ),
               const SizedBox(height: 4),
-              Text(
-                AppLocalizations.of(context)!.time(message.createdAt),
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color:
-                      (isMine
-                              ? colorScheme.onPrimaryContainer
-                              : colorScheme.onSurfaceVariant)
-                          .withValues(alpha: 0.7),
+              if (isMine)
+                MessageFooter.toFriend(
+                  sentAt: message.createdAt,
+                  color: colorScheme.onPrimaryContainer,
+                  isRead: message.readAt != null,
+                )
+              else
+                MessageFooter(
+                  sentAt: message.createdAt,
+                  color: colorScheme.onSurfaceVariant,
                 ),
-              ),
             ],
           ),
         ),

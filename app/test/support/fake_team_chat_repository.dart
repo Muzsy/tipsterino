@@ -9,6 +9,7 @@ TeamChatEntry testChatEntry(
   String kind = 'user',
   String? from = 'Zsófi',
   String? content,
+  int? readBy,
   Map<String, dynamic>? data,
 }) => TeamChatEntry.fromMap({
   'id': 'id$seq',
@@ -21,6 +22,7 @@ TeamChatEntry testChatEntry(
   'is_me': from == 'Me',
   'content': content,
   'is_deleted': kind == 'user' && content == null,
+  'read_by': readBy,
   'data': data,
 })!;
 

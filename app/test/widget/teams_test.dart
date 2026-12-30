@@ -632,6 +632,24 @@ void main() {
     expect(chat.read, [9, 10]);
   });
 
+  testWidgets('an own message tells how many have read it', (tester) async {
+    repository.team = testTeam();
+    chat.latest = [
+      testChatEntry(3, content: 'theirs'),
+      testChatEntry(2, from: 'Me', content: 'new', readBy: 0),
+      testChatEntry(1, from: 'Me', content: 'old', readBy: 2),
+    ];
+    await open(tester, '/team/chat');
+    expect(find.byTooltip(loc.chat_sent), findsOneWidget);
+    expect(find.byIcon(Icons.done), findsOneWidget);
+    expect(find.byIcon(Icons.done_all), findsOneWidget);
+    expect(find.text('2'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.done_all));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text(loc.teams_chat_read_by(2)), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+  });
+
   testWidgets('a message is sent, a refused one stays in the field', (
     tester,
   ) async {

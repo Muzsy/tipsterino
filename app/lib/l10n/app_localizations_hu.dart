@@ -1287,6 +1287,22 @@ class AppLocalizationsHu extends AppLocalizations {
   String get chat_empty_state => 'Még nincs üzenet';
 
   @override
+  String get chat_sent => 'Elküldve';
+
+  @override
+  String get chat_read => 'Elolvasva';
+
+  @override
+  String teams_chat_read_by(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count csapattárs olvasta',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get chat_error_empty => 'Üres üzenet nem küldhető.';
 
   @override

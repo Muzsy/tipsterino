@@ -21,6 +21,7 @@ sealed class TeamChatEntry {
           sender: teamProfileFromMap(map),
           isMine: map['is_me'] as bool,
           content: map['content'] as String?,
+          readBy: map['read_by'] as int?,
         );
       case 'joined' || 'left':
         return TeamMemberNews(
@@ -84,6 +85,7 @@ class TeamMessage extends TeamChatEntry {
     required this.sender,
     required this.isMine,
     required this.content,
+    this.readBy,
   });
 
   final String id;
@@ -92,6 +94,9 @@ class TeamMessage extends TeamChatEntry {
 
   /// Null after the captain deleted it.
   final String? content;
+
+  /// How many of the others have read it. Null unless [isMine].
+  final int? readBy;
 }
 
 class TeamMemberNews extends TeamChatEntry {

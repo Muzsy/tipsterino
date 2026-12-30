@@ -39,6 +39,12 @@ $$;
 CREATE FUNCTION pg_temp.unread(p_key text) RETURNS text LANGUAGE sql AS $$
   SELECT pg_temp.run(p_key, 'SELECT public.unread_team_message_count()') #>> '{}';
 $$;
+-- How many have read what the user wrote, oldest first; - where it is not told.
+CREATE FUNCTION pg_temp.read_by(p_key text) RETURNS text LANGUAGE sql AS $$
+  SELECT pg_temp.run(p_key, $q$
+    SELECT string_agg(coalesce(m ->> 'read_by', '-'), ' ' ORDER BY (m ->> 'seq')::bigint)
+      FROM public.get_team_messages() m WHERE m ->> 'kind' = 'user' $q$) #>> '{}';
+$$;
 CREATE FUNCTION pg_temp.message(p_content text) RETURNS uuid LANGUAGE sql AS $$
   SELECT id FROM public.team_messages WHERE content = p_content;
 $$;
@@ -126,6 +132,11 @@ BEGIN
   PERFORM pg_temp.expect('unread of b', pg_temp.unread('b'), '1');
   PERFORM pg_temp.run('a', format('SELECT public.mark_team_chat_read(%s)::text', v_seq + 1000));
   PERFORM pg_temp.expect('all read', pg_temp.unread('a'), '0');
+  PERFORM pg_temp.expect('read by a', pg_temp.read_by('b'), '- 1');
+  PERFORM pg_temp.expect('not told to others', pg_temp.read_by('a'), '0 -');
+  PERFORM pg_temp.run('c', format('SELECT public.mark_team_chat_read(%s)::text', v_seq));
+  PERFORM pg_temp.expect('read by a and c', pg_temp.read_by('b'), '- 2');
+  PERFORM pg_temp.expect('c joined after the first', pg_temp.read_by('a'), '0 -');
   PERFORM pg_temp.send('c', 'third');
   PERFORM pg_temp.expect('a new one after reading ahead', pg_temp.unread('a'), '1');
   PERFORM pg_temp.run('a', 'SELECT public.mark_team_chat_read(1)::text');
@@ -163,6 +174,7 @@ BEGIN
   PERFORM pg_temp.expect('chat of the blocked', pg_temp.chat('c'), 'joined c, c: -');
   PERFORM pg_temp.expect('chat of the blocker', pg_temp.chat('b'), 'joined b, a: first, b: second, b: fourth');
   PERFORM pg_temp.expect('unread of the blocked', pg_temp.unread('c'), '0');
+  PERFORM pg_temp.expect('reading of the blocked, a deleted one', pg_temp.read_by('b') || ', ' || pg_temp.read_by('c'), '- 1 0, -');
 
   -- Leaving: no more access, and coming back starts again from there.
   PERFORM pg_temp.run('b', 'SELECT public.leave_team()');
