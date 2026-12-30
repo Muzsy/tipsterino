@@ -65,10 +65,10 @@ void main() {
 
       test('only the date counts, and a fixed day is every year the same', () {
         expect(
-          calendar.on(DateTime(2027, 11, 25, 23, 59))!.pieces,
-          calendar.on(DateTime.utc(2031, 11, 25))!.pieces,
+          calendar.on(DateTime(2027, 7, 13, 23, 59))!.pieces,
+          calendar.on(DateTime.utc(2031, 7, 13))!.pieces,
         );
-        expect(calendar.on(DateTime(2027, 11, 25))!.pieces, contains('1953'));
+        expect(calendar.on(DateTime(2027, 7, 13))!.pieces, contains('1930'));
       });
     });
   }

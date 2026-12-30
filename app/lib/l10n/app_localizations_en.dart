@@ -5472,13 +5472,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get surprise_names => 'Frannie|Neil|Lily';
 
   @override
-  String get surprise_players => 'Owen Goal|Miss Kick|Cross Barr\nJustin Time|Phil Field|Nick Score\nThe Wall|The Cat|The Boss\nGaffer|Skipper|Kit Man\nLightning|Rocket|Snail\nPanther|Tiger|Kitten\nLeft Foot|Right Foot|No Foot\nDave|Dave|Other Dave\nCoach|Sub|Super Sub\nPie|Crisps|Tea\nNutmeg|Rabona|Toe Poke\nGrandma|Grandpa|The Dog\nAl Mostin|Miss Pass|Hugh Won\nMuddy|Sweaty|Happy';
+  String get surprise_players => 'Pelé|Maradona|Cruyff\nMessi|Ronaldo|Neymar\nBest|Charlton|Law\nMoore|Hurst|Banks\nZizou|CR7|Fenomeno\nKaiser|Bomber|The Flea\nFerguson|Mourinho|Klopp\nClough|Shankly|Busby\nBeckham|Scholes|Keane\nHenry|Bergkamp|Vieira\nGerrard|Lampard|Rooney\nYashin|Buffon|Neuer\nPuskás|Kocsis|Czibor\nShearer|Lineker|Kane';
 
   @override
   String get surprise_sentences => 'That was|not|offside!\nOne|more|game!\nRef!|Need|glasses?\nWho saw|the|ball?\nShh!|Keeper|asleep\nThe duck|was|here\nPost!|Post|again!\nNearly|a|goal!\nJust|five|minutes!\nNot|a bug,|a dummy!\nHi mum,|I’m on|telly!\nWe|nearly|won!\nBest|seat|here\nSnacks|before|tactics\n4-4-2|or|4-3-3?\nLook|behind|you!\nIs it|half-time|yet?\nFootball|is|fun!\nWarm up|your|thumbs\nStill|in|this!\nMore|tea,|anyone?\nCheer|with|me!';
 
   @override
-  String get surprise_days => '01-01=Happy|New|Year!\n02-14=I love|this|game\n04-01=This is|not|a joke\n05-25=0–3?|Never|give up!\n07-13=The first|World Cup|1930\n11-25=Wembley|1953|3 : 6\n12-25=Happy|holidays|to you!\n12-26=Boxing|Day|football\n12-31=Same|place|next year!';
+  String get surprise_days => '01-01=Happy|New|Year!\n02-14=I love|this|game\n04-01=This is|not|a joke\n05-25=Istanbul|2005|3 : 3\n05-26=Barcelona|1999|90+3\n06-21=Mexico City|1970|4 : 1\n06-22=The Hand|of God|1986\n07-08=Brazil|1 : 7|2014\n07-10=Rose Bowl|90,185|1999\n07-13=The first|World Cup|1930\n07-16=Maracanã|1950|1 : 2\n07-30=Wembley|1966|4 : 2\n11-30=The first|match ever|1872\n12-18=Lusail|2022|3 : 3\n12-25=Happy|holidays|to you!\n12-31=Same|place|next year!';
 
   @override
   String surprise_cheer(String first, String second, String third) {

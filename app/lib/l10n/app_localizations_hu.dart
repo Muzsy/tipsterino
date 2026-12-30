@@ -5343,7 +5343,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get surprise_names => 'Fanni|Kornél|Lili';
 
   @override
-  String get surprise_players => 'Fej Elek|Szer Elek|Cser Elek\nTipp Elek|Les Elek|Véd Elek\nRúg Ottó|Csel Géza|Passz Pál\nGól Ica|Kapus Éva|Csel Csilla\nÖcsi|Cucu|Csikar\nMister|Kapitány|Szerti\nFalábú|Vasfejű|Gumikezű\nVillám|Rakéta|Csiga\nPárduc|Tigris|Cica\nPisti|Józsi|Laci\nBéla bá|Feri bá|Lali bá\nSzotyi|Perec|Tea\nBalos|Jobbos|Ablakos\nNagyi|Nagypapi|Bodri';
+  String get surprise_players => 'Puskás|Kocsis|Czibor\nGrosics|Bozsik|Hidegkuti\nÖcsi|Cucu|Csikar\nAlbert|Bene|Farkas\nTörőcsik|Nyilasi|Détári\nSzoboszlai|Gulácsi|Sallai\nKirály|Gera|Dzsudzsák\nSebes|Baróti|Rossi\nPelé|Maradona|Cruyff\nMessi|Ronaldo|Neymar\nZizou|CR7|Fenomeno\nKaiser|Bomber|La Pulga\nFerguson|Mourinho|Klopp\nJasin|Buffon|Neuer';
 
   @override
   String get surprise_sentences => 'Nem|volt|les!\nMég|egy|meccs!\nBíró!|Hol a|szemed?\nCsak|még|öt perc!\nMa is|jó nap|lesz!\nKi látta|a|labdát?\nEz|bement|volna!\nKapufa!|Megint|kapufa!\nItt járt|a|kacsa\nKérek|egy|szotyit!\nA pálya|jó volt,|mi nem\nA labda|kerek,|sajnos\nPszt!|Alszik|a kapus\nEz nem|hiba,|ez csel!\nAnya,|benn|vagyok!\n4-4-2|vagy|4-3-3?\nNézd|csak,|ki van itt!\nInnen|még|megvan!\nMajdnem|gól|volt!\nHol|a|félidő?\nKi kér|még|teát?\nDrukkolj|velem|is!';

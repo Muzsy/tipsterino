@@ -329,7 +329,7 @@ class BannerWordsPainter extends CustomPainter {
       if (words.isPlayers) {
         for (final (part, x, width, side) in [
           ('1.', 12.0, 20.0, -1),
-          (text, 30.0, 80.0, -1),
+          (text, 30.0, 74.0, -1),
           ('999', 138.0, 28.0, 1),
         ]) {
           _write(

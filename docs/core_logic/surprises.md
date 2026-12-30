@@ -20,7 +20,7 @@ Az alkalmakat a `surprises_found` tábla számolja (`find_surprise(p_code)`), ez
 ## A kezdőlap naptára
 A `BannerCalendar` pusztán a dátumból számol, a készülék időzónája szerint. Ezért aki ugyanazt a nyelvet használja, ugyanazon a napon ugyanazt látja, és évekre előre tudható, mi mikor jön.
 
-- **Kötött napok:** `surprise_days`, például november 25. a 6 : 3. Ezek minden évben ismétlődnek.
+- **Kötött napok:** `surprise_days`, például november 25. a 6 : 3. Ezek minden évben ismétlődnek. A magyar listában magyar meccsek is vannak, az angolban világszerte ismert események.
 - **A három név:** havonta 2 vagy 3 véletlen napon, `surprise_names`.
 - **Poénok:** havonta 10 másik véletlen napon, a `surprise_players` és a `surprise_sentences` soraiból. Mindegyik sorra kerül egyszer, mielőtt ismétlődne, utána más sorrendben jönnek.
 - **A többi napon** a kép üres, hogy legyen mit észrevenni.
@@ -28,7 +28,7 @@ A `BannerCalendar` pusztán a dátumból számol, a készülék időzónája sze
 ## Szövegek
 A szövegek a fordítási fájlokban vannak, soronként egy, a három részt `|` választja el. A kötött nap elöl a `hónap-nap=` jelölést kapja. A nyelvek listáinak nem kell egyezniük, sem számra, sem tartalomra: ami az egyik nyelven szójáték, a másikon nem az. Egy rész legfeljebb 11 betű, de 8 fölött már kisebb betűt kap. Új sor hozzáadása átrendezi a poénok jövőbeli sorrendjét, a nevek napjait nem.
 
-**Valódi emberek teljes neve nem kerülhet bele** (játékos, edző, bíró), mert az oldalon fizetős szolgáltatás is van, és a név a viselőjéé. Kitalált név, általános becenév, régi meccs eredménye lehet.
+**Valódi játékosok és edzők neve, beceneve szerepelhet**, de csak szövegként és tisztelettel: fénykép, rajzolt arcmás, klubcímer nem kerül mellé, nem gúnyolódik senkin, és nem kapcsolódik fizetős részhez vagy reklámhoz. Új becenév előtt nézd meg forrásban, kié.
 
 ## Rajzok
 `BannerWordsPainter` a kinézet képére rajzol, a kép 1200 × 300-as vásznán, telefonra és széles ablakra külön helyekkel. Új kinézetnek itt is kell hely. A kiskacsa teste a `play/duckling.svg`, a sálat, a nevet és a lábakat a `DucklingParade` rajzolja hozzá.
