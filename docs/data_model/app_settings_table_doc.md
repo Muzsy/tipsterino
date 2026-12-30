@@ -53,6 +53,7 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 | `tip_helper_min_tips` | 5 | 7 |
 | `membership_enabled`, `membership_abroad_enabled` | 0, 0 (kikapcsolva) | 7 |
 | `member_machine_games_per_day`, `member_challenges_per_day` | 5, 10 | 7 |
+| `surprises_enabled` | 0 (kikapcsolva) | 7 |
 | `shop_enabled` | 0 (kikapcsolva) | 7 |
 | `shop_game_points`, `shop_win_points` | 1, 1 | 7 |
 | `shop_challenges_per_week`, `shop_same_friend_per_week`, `shop_machine_per_week` | 3, 2, 3 | 7 |

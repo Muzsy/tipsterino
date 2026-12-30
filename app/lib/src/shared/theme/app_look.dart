@@ -48,7 +48,8 @@ enum AppLook {
   /// `left`, `right` and `middle` are two players and what is between them;
   /// `robot` is the machine, `robot_scene` the same as part of a scene;
   /// `pattern` is white, for behind a scene. `duck` is the TippDuck, `duck_small`
-  /// the same for an icon, `duck_front` in flight and `duck_flat` on the glass.
+  /// the same for an icon, `duck_front` in flight and `duck_flat` on the glass;
+  /// `duckling` has neither legs nor the end of its scarf, `DucklingParade` adds them.
   static const playDrawings = [
     'left',
     'right',
@@ -60,6 +61,7 @@ enum AppLook {
     'duck_small',
     'duck_front',
     'duck_flat',
+    'duckling',
   ];
 
   String get ballAsset =>

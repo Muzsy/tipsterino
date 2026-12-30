@@ -5,15 +5,16 @@ import '../theme/scene_ink.dart';
 
 /// What somebody in a drawing says.
 class SpeechBubble extends StatelessWidget {
-  const SpeechBubble(this.text, {super.key});
+  const SpeechBubble(this.text, {super.key, this.maxWidth});
 
   final String text;
+  final double? maxWidth;
 
   @override
   Widget build(BuildContext context) {
     final style = AppSkin.of(context).style;
     return Container(
-      constraints: const BoxConstraints(maxWidth: 100),
+      constraints: BoxConstraints(maxWidth: maxWidth ?? 100),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: SceneInk.white,
