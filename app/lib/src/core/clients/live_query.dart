@@ -5,7 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 var _channelCount = 0;
 
 /// Emits what [fetch] gives: at the start, after every change of the rows of
-/// [table] whose [userColumn] is [userId], and after every reconnect, because
+/// [table] with [userId] in one of the [userColumns], and after every reconnect, because
 /// changes in between are not sent again.
 ///
 /// The Realtime client gives up for good when the server ends or refuses a
@@ -16,7 +16,7 @@ var _channelCount = 0;
 Stream<T> watchUserRows<T>(
   SupabaseClient client, {
   required String table,
-  required String userColumn,
+  required List<String> userColumns,
   required String userId,
   required Future<T> Function() fetch,
   Duration? refreshEvery,
@@ -51,24 +51,25 @@ Stream<T> watchUserRows<T>(
     // Its own name: a channel closes the earlier one with the same name.
     final current = client.channel('${table}_of_user_${_channelCount++}');
     channel = current;
-    current
-        .onPostgresChanges(
-          event: PostgresChangeEvent.all,
-          schema: 'public',
-          table: table,
-          filter: PostgresChangeFilter(
-            type: PostgresChangeFilterType.eq,
-            column: userColumn,
-            value: userId,
-          ),
-          callback: (_) => unawaited(emit()),
-        )
-        .subscribe((status, _) {
-          // A replaced one still tells that it was closed.
-          if (current != channel) return;
-          isSubscribed = status == RealtimeSubscribeStatus.subscribed;
-          if (isSubscribed) unawaited(emit());
-        });
+    for (final column in userColumns) {
+      current.onPostgresChanges(
+        event: PostgresChangeEvent.all,
+        schema: 'public',
+        table: table,
+        filter: PostgresChangeFilter(
+          type: PostgresChangeFilterType.eq,
+          column: column,
+          value: userId,
+        ),
+        callback: (_) => unawaited(emit()),
+      );
+    }
+    current.subscribe((status, _) {
+      // A replaced one still tells that it was closed.
+      if (current != channel) return;
+      isSubscribed = status == RealtimeSubscribeStatus.subscribed;
+      if (isSubscribed) unawaited(emit());
+    });
   }
 
   void check() {

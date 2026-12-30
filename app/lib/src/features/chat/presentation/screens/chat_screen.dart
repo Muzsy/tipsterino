@@ -241,6 +241,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           children: [
             Expanded(
               child: messagesAsync.when(
+                // What is loaded stays while the connection is lost.
+                skipError: true,
                 data: (messages) {
                   if (messages.isEmpty) {
                     return MessageView(
@@ -284,17 +286,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   );
                 },
                 loading: () => const Center(child: CircularProgressIndicator()),
-                error: (error, _) => Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Text(
-                      loc.chat_error_generic,
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        color: colorScheme.error,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
+                error: (_, _) => MessageView.error(
+                  text: loc.teams_chat_load_error,
+                  onRetry: () =>
+                      ref.invalidate(chatMessagesProvider(widget.friendId)),
                 ),
               ),
             ),

@@ -88,7 +88,7 @@ void main() {
   void watch({Duration? refreshEvery}) => subscription = watchUserRows(
     client,
     table: 'team_messages',
-    userColumn: 'team_id',
+    userColumns: const ['team_id'],
     userId: 'team',
     fetch: () async => ++fetches,
     refreshEvery: refreshEvery,

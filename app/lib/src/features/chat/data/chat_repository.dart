@@ -15,13 +15,15 @@ class ChatRepository {
 
   static const _latestReceivedLimit = 200;
 
+  /// The newest ones; the server gives no more at once.
+  static const _conversationLimit = 1000;
+
   final SupabaseConfiguration _config;
 
   /// Watches the 1:1 conversation between [currentUserId] and [otherUserId].
   ///
   /// Returns an empty stream if either ID is empty.
-  /// The stream emits the full conversation ordered by `created_at` ascending
-  /// (oldest first), matching the TippmixApp behaviour.
+  /// Oldest first. A lost connection is replaced, and what was missed is loaded.
   Stream<List<ChatMessage>> watchConversation({
     required String currentUserId,
     required String otherUserId,
@@ -35,26 +37,25 @@ class ChatRepository {
       return Stream.value(const <ChatMessage>[]);
     }
 
-    final participants = [currentUserId, otherUserId];
-
-    return client
-        .from('messages')
-        .stream(primaryKey: const ['id'])
-        .inFilter('sender_id', participants)
-        .order('created_at', ascending: true)
-        .map((rows) {
-          final list = rows.cast<Map<String, dynamic>>();
-          return list
-              .map(ChatMessage.fromMap)
-              .where(
-                (message) =>
-                    (message.senderId == currentUserId &&
-                        message.receiverId == otherUserId) ||
-                    (message.senderId == otherUserId &&
-                        message.receiverId == currentUserId),
-              )
-              .toList();
-        });
+    // Only the two of them can read these rows.
+    final between =
+        'and(sender_id.eq.$currentUserId,receiver_id.eq.$otherUserId),'
+        'and(sender_id.eq.$otherUserId,receiver_id.eq.$currentUserId)';
+    return watchUserRows(
+      client,
+      table: 'messages',
+      userColumns: const ['sender_id', 'receiver_id'],
+      userId: otherUserId,
+      fetch: () async {
+        final rows = await client
+            .from('messages')
+            .select()
+            .or(between)
+            .order('created_at', ascending: false)
+            .limit(_conversationLimit);
+        return [for (final row in rows.reversed) ChatMessage.fromMap(row)];
+      },
+    );
   }
 
   /// Watches the number of unread messages by sender.
@@ -65,7 +66,7 @@ class ChatRepository {
     return watchUserRows(
       client,
       table: 'messages',
-      userColumn: 'receiver_id',
+      userColumns: const ['receiver_id'],
       userId: currentUserId,
       fetch: () async {
         final rows = await client.rpc<List<dynamic>>('unread_message_counts');

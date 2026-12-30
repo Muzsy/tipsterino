@@ -135,7 +135,7 @@ class SupabaseTeamsRepository implements TeamsRepository {
   Stream<List<TeamInvitation>> watchInvitations() => watchUserRows(
     _client,
     table: 'team_invitations',
-    userColumn: 'invitee_id',
+    userColumns: const ['invitee_id'],
     userId: _userId,
     fetch: () async => [
       for (final row in await _call<List<dynamic>>('list_team_invitations'))
