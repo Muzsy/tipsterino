@@ -38,6 +38,6 @@ Az app a Sentryt használja. A Sentry-szervezet az EU-ban tárolja az adatokat; 
 
 ## Ellenőrzés kiadás után
 1. `https://tipsterino.hu/matches` közvetlenül megnyitva is a meccseket mutatja.
-2. `https://tipsterino.hu/aszf/`, `/adatkezeles/`, `/fioktorles/` és `/impresszum/` bejelentkezés nélkül megnyílik.
+2. `https://tipsterino.hu/aszf/`, `/en/terms/`, `/adatkezeles/`, `/fioktorles/` és `/impresszum/` bejelentkezés nélkül megnyílik.
 3. Regisztráció, megerősítő levél, belépés, jelszó-visszaállítás.
 4. Szelvény leadása, üzenet küldése két böngésző között.

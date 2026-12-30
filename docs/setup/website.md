@@ -4,8 +4,18 @@
 | --- | --- | --- |
 | Impresszum | `site/pages/impresszum.html` | `/impresszum/` |
 | ÁSZF | `site/pages/aszf.html` | `/aszf/` |
+| ÁSZF angolul | `site/pages/en/terms.html` | `/en/terms/` |
 | Adatkezelési tájékoztató | `site/pages/adatkezeles.html` | `/adatkezeles/` |
 | Fióktörlés | `site/pages/fioktorles.html` | `/fioktorles/` |
+
+Az angol oldalak a `site/pages/en/` mappában vannak, a keretük a `site/layout.en.html`. Az app az angol ÁSZF-et nyitja meg, ha nem magyar a nyelve (`AppLinks.termsFor`).
+
+**A két ÁSZF együtt változik:** ami az egyikben módosul, a másikban is módosítani kell. Szándékos eltérés az angolban:
+- 3. pont: ahol a nagykorúság 18 évnél később kezdődik, ott az a korhatár; és ne regisztráljon, akinek a helyi jog tiltja.
+- 14. pont: a kötelező helyi védelem bármely országra szól; a békéltető testületek táblázata helyett link a magyar oldalra, az EU többi országának az Európai Fogyasztói Központ.
+- 16. pont: a klubtagság egyelőre csak magyarországi számlázási címmel vehető. A külföldi eladás (`membership_abroad_enabled`) előtt ezt, az árat, a számlát és az eladót (Managed Payments) át kell írni.
+
+Angolul még nincs meg az adatkezelési tájékoztató, a fióktörlési oldal és az impresszum. A külföldi indulás előtt kellenek.
 
 ## Az üzemeltető adatai
 A repó nyilvános, ezért az üzemeltető neve, címe és e-mail-címe nincs benne. Másold le a `site/operator.example.json` fájlt `site/operator.json` néven (gitignore-ban van), és töltsd ki:
@@ -16,7 +26,8 @@ A repó nyilvános, ezért az üzemeltető neve, címe és e-mail-címe nincs be
 | `OPERATOR_REGISTRATION` | nyilvántartási szám, adószám; üresen a sor kimarad |
 | `EMAIL_PROVIDER` | a megerősítő leveleket küldő (SMTP) szolgáltató cégneve és országa |
 | `HOSTING_PROVIDER` | a szervert (VPS) adó szolgáltató neve, címe, elérhetősége és országa; ezen fut a weboldal és az adatbázis is |
-| `EFFECTIVE_DATE` | a hatálybalépés napja, például `2027. január 15.` |
+| `EFFECTIVE_DATE` | a hatálybalépés napja, pontosan ilyen alakban: `2027. január 15.`; az angol oldal ebből írja ki a magáét |
+| `OPERATOR_REGISTRATION_EN`, `HOSTING_PROVIDER_EN` | ugyanaz angolul (például Germany); ha üres, az angol oldalon is a magyar szöveg áll |
 | `MEMBERSHIP` | `true`, ahol a klubtagság megvehető: a szövegek csak ekkor írnak róla, és a nyilvántartási adat is kötelező |
 
 ## Elkészítés

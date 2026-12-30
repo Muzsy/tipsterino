@@ -18,7 +18,7 @@ class SignUpWizardStep3 extends StatelessWidget {
     required this.onAdultChanged,
     required this.onTermsChanged,
     required this.onPrivacyChanged,
-    this.termsUrl = AppLinks.terms,
+    this.termsUrl,
     this.privacyUrl = AppLinks.privacy,
   });
 
@@ -28,7 +28,9 @@ class SignUpWizardStep3 extends StatelessWidget {
   final ValueChanged<bool> onAdultChanged;
   final ValueChanged<bool> onTermsChanged;
   final ValueChanged<bool> onPrivacyChanged;
-  final String termsUrl;
+
+  /// Null for the terms in the language of the app.
+  final String? termsUrl;
   final String privacyUrl;
 
   @override
@@ -50,7 +52,10 @@ class SignUpWizardStep3 extends StatelessWidget {
           value: state.termsAccepted,
           onChanged: (value) => onTermsChanged(value ?? false),
           title: Text(loc.auth_consent_terms_label),
-          secondary: _openButton(loc.settings_terms, termsUrl),
+          secondary: _openButton(
+            loc.settings_terms,
+            termsUrl ?? AppLinks.termsFor(loc.localeName),
+          ),
           controlAffinity: ListTileControlAffinity.leading,
           contentPadding: EdgeInsets.zero,
         ),
