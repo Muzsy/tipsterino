@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'app_shell.dart';
+import 'menu_pages.dart';
 import 'package:tipsterino/src/features/admin/presentation/screens/admin_screen.dart';
 import 'package:tipsterino/src/features/admin/presentation/screens/admin_user_screen.dart';
 import 'package:tipsterino/src/features/auth/presentation/state/auth_provider.dart';
@@ -26,12 +27,10 @@ import 'package:tipsterino/src/features/events/presentation/screens/events_inbox
 import 'package:tipsterino/src/features/chat/presentation/screens/chat_screen.dart';
 import 'package:tipsterino/src/features/friends/presentation/screens/friends_screen.dart';
 import 'package:tipsterino/src/features/bets/presentation/screens/bet_slip_screen.dart';
-import 'package:tipsterino/src/features/bets/presentation/screens/bets_screen.dart';
 import 'package:tipsterino/src/features/bets/presentation/screens/ticket_screen.dart';
 import 'package:tipsterino/src/features/forum/presentation/screens/forum_screen.dart';
 import 'package:tipsterino/src/features/gifts/presentation/screens/gifts_screen.dart';
 import 'package:tipsterino/src/features/guest_info/presentation/screens/guest_info_screen.dart';
-import 'package:tipsterino/src/features/home/presentation/screens/home_screen.dart';
 import 'package:tipsterino/src/features/invites/presentation/screens/invite_friends_screen.dart';
 import 'package:tipsterino/src/features/invites/presentation/screens/invite_landing_screen.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/screens/leaderboard_screen.dart';
@@ -40,10 +39,8 @@ import 'package:tipsterino/src/features/machine/presentation/screens/new_machine
 import 'package:tipsterino/src/features/match_feed/presentation/screens/match_feed_screen.dart';
 import 'package:tipsterino/src/features/matches/presentation/screens/league_screen.dart';
 import 'package:tipsterino/src/features/matches/presentation/screens/match_screen.dart';
-import 'package:tipsterino/src/features/matches/presentation/screens/matches_screen.dart';
 import 'package:tipsterino/src/features/membership/presentation/screens/membership_screen.dart';
 import 'package:tipsterino/src/features/play/play.dart';
-import 'package:tipsterino/src/features/profile/presentation/screens/profile_screen.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/user_profile_screen.dart';
 import 'package:tipsterino/src/features/safety/presentation/blocked_users_screen.dart';
 import 'package:tipsterino/src/features/settings/presentation/screens/settings_screen.dart';
@@ -58,8 +55,8 @@ import 'package:tipsterino/src/features/teams/presentation/screens/team_screen.d
 import 'package:tipsterino/src/features/teams/presentation/screens/team_tips_screen.dart';
 import 'package:tipsterino/src/features/teams/presentation/widgets/teams_gate.dart';
 import 'package:tipsterino/src/features/wallet/presentation/screens/coin_transactions_screen.dart';
+import 'package:tipsterino/src/shared/widgets/content_width.dart';
 import 'package:tipsterino/src/shared/widgets/feature_gate.dart';
-import 'package:tipsterino/src/shared/widgets/pop_in.dart';
 
 GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
   // Not watched: every event of the session, even a refreshed token, would make
@@ -94,14 +91,24 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
       ? from
       : '/home';
 
-  // A page of the menu is there at once: sliding in, it would look like a page
-  // on top of the last one, and the user would wait for it at every change.
+  // The pages of the menu are one page here, which keeps all of them alive. It
+  // is there at once: sliding in, it would look like a page on top of the last
+  // one. Opened on top of another page, one of them stands alone.
   final openedTabs = <String>{};
-  Page<void> tabPage(GoRouterState state, Widget screen) => NoTransitionPage(
-    key: state.pageKey,
-    name: state.name,
-    child: PopInOnce(name: state.name!, opened: openedTabs, child: screen),
-  );
+  Page<void> menuPage(BuildContext _, GoRouterState state) {
+    final path = state.path!;
+    final isOnTop = state.pageKey.value != path;
+    return NoTransitionPage(
+      key: isOnTop ? state.pageKey : const ValueKey('menu'),
+      name: state.name,
+      child: isOnTop
+          ? ContentWidth(
+              maxWidth: MenuPages.maxWidth(path),
+              child: MenuPages.screens[path]!,
+            )
+          : MenuPages(path: path, opened: openedTabs),
+    );
+  }
 
   var wasSignedIn = false;
 
@@ -197,16 +204,11 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
       ShellRoute(
         builder: (context, state, child) => AppShell(child: child),
         routes: [
-          GoRoute(
-            path: '/home',
-            name: 'home',
-            pageBuilder: (context, state) => tabPage(state, const HomeScreen()),
-          ),
+          GoRoute(path: '/home', name: 'home', pageBuilder: menuPage),
           GoRoute(
             path: '/matches',
             name: 'matches',
-            pageBuilder: (context, state) =>
-                tabPage(state, const MatchesScreen()),
+            pageBuilder: menuPage,
             routes: [
               GoRoute(
                 path: 'slip',
@@ -248,7 +250,7 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
           GoRoute(
             path: '/bets',
             name: 'bets',
-            pageBuilder: (context, state) => tabPage(state, const BetsScreen()),
+            pageBuilder: menuPage,
             routes: [
               // Auth-gated: not in the guest allowlist.
               GoRoute(
@@ -413,7 +415,7 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
               ),
             ],
             name: 'play',
-            pageBuilder: (context, state) => tabPage(state, const PlayScreen()),
+            pageBuilder: menuPage,
           ),
           GoRoute(
             path: '/leaderboard',
@@ -430,12 +432,7 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
             name: 'guestInfo',
             builder: (context, state) => const GuestInfoScreen(),
           ),
-          GoRoute(
-            path: '/profile',
-            name: 'profile',
-            pageBuilder: (context, state) =>
-                tabPage(state, const ProfileScreen()),
-          ),
+          GoRoute(path: '/profile', name: 'profile', pageBuilder: menuPage),
           GoRoute(
             path: '/settings',
             name: 'settings',

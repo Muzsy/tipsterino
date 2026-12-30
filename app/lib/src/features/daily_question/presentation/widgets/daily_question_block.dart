@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
 import 'package:tipsterino/src/features/tasks/presentation/widgets/task_card.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
+import 'package:tipsterino/src/shared/widgets/menu_page.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../../data/daily_question_repository.dart';
@@ -35,7 +35,7 @@ class DailyQuestionBlock extends ConsumerWidget {
       return const SizedBox.shrink();
     }
     if (show != QuestionShow.always) {
-      final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+      final now = ref.watchNow();
       final isWaiting = board?.question?.isWaitingAt(now) ?? false;
       if (isWaiting != (show == QuestionShow.waiting)) {
         return const SizedBox.shrink();
@@ -147,7 +147,7 @@ class _QuestionState extends ConsumerState<_Question> {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
-    final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+    final now = ref.watchNow();
     final question = widget.question;
     final isOpen = question.isOpenAt(now);
     final selected = _sending ?? question.myAnswer;

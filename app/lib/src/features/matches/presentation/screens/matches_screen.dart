@@ -5,12 +5,13 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/friends_button.dart';
-import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
+import 'package:tipsterino/src/features/tip_helper/presentation/state/tip_helper_providers.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/widgets/menu_page.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../../domain/league.dart';
@@ -39,7 +40,7 @@ class MatchesScreen extends ConsumerWidget {
     final filter = ref.watch(matchesFilterProvider).valueOrNull;
     final split = ref.watch(leagueSplitProvider);
 
-    return LayoutBuilder(
+    final page = LayoutBuilder(
       builder: (context, constraints) {
         final hasSlipBeside = constraints.maxWidth >= _slipBesideWidth;
         return Scaffold(
@@ -93,6 +94,13 @@ class MatchesScreen extends ConsumerWidget {
           bottomNavigationBar: hasSlipBeside ? null : const BetSlipBar(),
         );
       },
+    );
+    return RefreshOnReturn(
+      onReturn: () => ref
+        ..invalidate(leaguesProvider)
+        ..invalidate(upcomingMatchesProvider)
+        ..invalidate(tipHintsProvider),
+      child: page,
     );
   }
 }
@@ -236,7 +244,7 @@ class _MatchListState extends ConsumerState<_MatchList> {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+    final now = ref.watchNow();
     final filter = widget.filter;
     final visible = widget.matches.where(filter.matches).toList()
       ..sort((a, b) {

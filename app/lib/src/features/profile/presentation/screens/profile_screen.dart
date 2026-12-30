@@ -12,6 +12,7 @@ import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/friends_button.dart';
 import 'package:tipsterino/src/features/gifts/gifts.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/leaderboard_providers.dart';
+import 'package:tipsterino/src/features/leaderboard/presentation/state/period_results_providers.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/medals_card.dart';
 import 'package:tipsterino/src/features/membership/membership.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
@@ -25,6 +26,7 @@ import 'package:tipsterino/src/features/wallet/wallet.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/app_sheet.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
+import 'package:tipsterino/src/shared/widgets/menu_page.dart';
 import 'package:tipsterino/src/shared/widgets/scene_card.dart';
 
 import '../../domain/user_profile.dart';
@@ -50,100 +52,115 @@ class ProfileScreen extends ConsumerWidget {
     // The tasks are on the Play tab and the friends on the title bar then.
     final hasHub = ref.watch(playHubEnabledProvider);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(loc.profileTab),
-        actions: [
-          const FriendsButton(),
-          const NotificationsBell(),
-          IconButton(
-            icon: const Icon(Icons.settings),
-            tooltip: loc.settingsTab,
-            onPressed: () => context.pushNamed('settings'),
-          ),
-        ],
-      ),
-      body: RefreshIndicator(
-        onRefresh: () => Future.wait([
-          ref.refresh(profileProvider(null).future),
-          ref.refresh(walletBalanceProvider.future),
-          ref.refresh(badgesProvider(null).future),
-          ref.refresh(taskBoardProvider.future),
-          ref.refresh(shopProvider.future),
-          ref.refresh(myShirtProvider.future),
-          ref.refresh(myGiftsProvider.future),
-        ]),
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            if (profile != null) ...[
-              _Header(profile: profile),
-              const SizedBox(height: 16),
-            ] else if (state.isLoading)
-              const Padding(
-                padding: EdgeInsets.all(24),
-                child: Center(child: CircularProgressIndicator()),
-              )
-            else if (state.hasError)
-              LoadErrorCard(
-                text: loc.profile_load_error,
-                onRetry: () => ref.invalidate(profileProvider(null)),
-              ),
-            const _CoinsAndShop(),
-            if (profile != null) StatsCard(profile: profile),
-            const MedalsCard(),
-            const CupWinsCard(),
-            const BadgesCard(),
-            if (!hasHub)
-              Card(
-                clipBehavior: Clip.antiAlias,
-                child: ListTile(
-                  leading: const Icon(Icons.task_alt),
-                  title: Text(loc.tasks_title),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.pushNamed('tasks'),
-                ),
-              ),
-            if (!hasPlayTab)
-              Card(
-                clipBehavior: Clip.antiAlias,
-                child: ListTile(
-                  leading: NewsBadge(
-                    count: news.challengeIds.length,
-                    child: const Icon(Icons.sports_score),
-                  ),
-                  title: Text(loc.challenges_title),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.pushNamed('challenges'),
-                ),
-              ),
-            if (!hasPlayTab && ref.watch(teamsEnabledProvider))
-              Card(
-                clipBehavior: Clip.antiAlias,
-                child: ListTile(
-                  leading: NewsBadge(
-                    count: news.team,
-                    child: const Icon(Icons.groups),
-                  ),
-                  title: Text(loc.teams_title),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.pushNamed('team'),
-                ),
-              ),
-            if (!hasHub)
-              Card(
-                clipBehavior: Clip.antiAlias,
-                child: ListTile(
-                  leading: NewsBadge(
-                    count: news.friends,
-                    child: const Icon(Icons.group_outlined),
-                  ),
-                  title: Text(loc.friends_title),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.pushNamed('friends'),
-                ),
-              ),
+    return RefreshOnReturn(
+      onReturn: () => ref
+        ..invalidate(profileProvider(null))
+        ..invalidate(walletBalanceProvider)
+        ..invalidate(badgesProvider(null))
+        ..invalidate(medalsProvider(null))
+        ..invalidate(cupWinsProvider(null))
+        ..invalidate(clubMonthsProvider)
+        ..invalidate(levelRewardsProvider)
+        ..invalidate(taskBoardProvider)
+        ..invalidate(shopProvider)
+        ..invalidate(myShirtProvider)
+        ..invalidate(myGiftsProvider)
+        ..invalidate(membershipProvider),
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(loc.profileTab),
+          actions: [
+            const FriendsButton(),
+            const NotificationsBell(),
+            IconButton(
+              icon: const Icon(Icons.settings),
+              tooltip: loc.settingsTab,
+              onPressed: () => context.pushNamed('settings'),
+            ),
           ],
+        ),
+        body: RefreshIndicator(
+          onRefresh: () => Future.wait([
+            ref.refresh(profileProvider(null).future),
+            ref.refresh(walletBalanceProvider.future),
+            ref.refresh(badgesProvider(null).future),
+            ref.refresh(taskBoardProvider.future),
+            ref.refresh(shopProvider.future),
+            ref.refresh(myShirtProvider.future),
+            ref.refresh(myGiftsProvider.future),
+          ]),
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              if (profile != null) ...[
+                _Header(profile: profile),
+                const SizedBox(height: 16),
+              ] else if (state.isLoading)
+                const Padding(
+                  padding: EdgeInsets.all(24),
+                  child: Center(child: CircularProgressIndicator()),
+                )
+              else if (state.hasError)
+                LoadErrorCard(
+                  text: loc.profile_load_error,
+                  onRetry: () => ref.invalidate(profileProvider(null)),
+                ),
+              const _CoinsAndShop(),
+              if (profile != null) StatsCard(profile: profile),
+              const MedalsCard(),
+              const CupWinsCard(),
+              const BadgesCard(),
+              if (!hasHub)
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    leading: const Icon(Icons.task_alt),
+                    title: Text(loc.tasks_title),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.pushNamed('tasks'),
+                  ),
+                ),
+              if (!hasPlayTab)
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    leading: NewsBadge(
+                      count: news.challengeIds.length,
+                      child: const Icon(Icons.sports_score),
+                    ),
+                    title: Text(loc.challenges_title),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.pushNamed('challenges'),
+                  ),
+                ),
+              if (!hasPlayTab && ref.watch(teamsEnabledProvider))
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    leading: NewsBadge(
+                      count: news.team,
+                      child: const Icon(Icons.groups),
+                    ),
+                    title: Text(loc.teams_title),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.pushNamed('team'),
+                  ),
+                ),
+              if (!hasHub)
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    leading: NewsBadge(
+                      count: news.friends,
+                      child: const Icon(Icons.group_outlined),
+                    ),
+                    title: Text(loc.friends_title),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.pushNamed('friends'),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );

@@ -4,9 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/friends_button.dart';
-import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
+import 'package:tipsterino/src/shared/widgets/menu_page.dart';
 
 import '../state/tickets_providers.dart';
 import '../widgets/message_view.dart';
@@ -49,12 +49,25 @@ class BetsScreen extends ConsumerWidget {
           ),
         ),
         body: const TabBarView(
-          children: [_TicketList(settled: false), _TicketList(settled: true)],
+          children: [
+            // At its outer side, the page of the menu beside this one comes.
+            MenuSwipeArea(
+              canStart: _isToRight,
+              child: _TicketList(settled: false),
+            ),
+            MenuSwipeArea(
+              canStart: _isToLeft,
+              child: _TicketList(settled: true),
+            ),
+          ],
         ),
       ),
     );
   }
 }
+
+bool _isToRight(double dx) => dx > 0;
+bool _isToLeft(double dx) => dx < 0;
 
 class _TicketList extends ConsumerWidget {
   const _TicketList({required this.settled});
@@ -65,21 +78,24 @@ class _TicketList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(ticketListProvider(settled));
     final notifier = ref.read(ticketListProvider(settled).notifier);
-    final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+    final now = ref.watchNow();
 
-    return RefreshIndicator(
-      onRefresh: notifier.refresh,
-      child: ListView.builder(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        itemCount: state.items.length + 1,
-        itemBuilder: (context, index) => index < state.items.length
-            ? TicketCard(
-                key: ValueKey(state.items[index].id),
-                ticket: state.items[index],
-                now: now,
-              )
-            : _Footer(settled: settled, state: state, notifier: notifier),
+    return RefreshOnReturn(
+      onReturn: notifier.refresh,
+      child: RefreshIndicator(
+        onRefresh: notifier.refresh,
+        child: ListView.builder(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          itemCount: state.items.length + 1,
+          itemBuilder: (context, index) => index < state.items.length
+              ? TicketCard(
+                  key: ValueKey(state.items[index].id),
+                  ticket: state.items[index],
+                  now: now,
+                )
+              : _Footer(settled: settled, state: state, notifier: notifier),
+        ),
       ),
     );
   }

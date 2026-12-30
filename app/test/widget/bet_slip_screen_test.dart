@@ -22,6 +22,7 @@ import 'package:tipsterino/src/features/bets/presentation/screens/ticket_screen.
 import 'package:tipsterino/src/features/bets/presentation/state/ticket_submission_provider.dart';
 import 'package:tipsterino/src/features/bets/presentation/state/tickets_providers.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/ticket_paper.dart';
+import 'package:tipsterino/src/features/home/presentation/state/home_providers.dart';
 import 'package:tipsterino/src/features/wallet/application/wallet_providers.dart';
 import 'package:tipsterino/src/features/wallet/domain/coin_transaction.dart';
 
@@ -170,6 +171,24 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(BetsScreen), findsOneWidget);
     expect(find.byKey(const ValueKey('t1')), findsOneWidget);
+  });
+
+  testWidgets('the home page has the new ticket at once', (tester) async {
+    final container = await pumpApp(
+      tester,
+      location: '/matches/slip',
+      picks: [testPick(1)],
+      stake: 100,
+    );
+    expect(container.read(homeOpenTicketsProvider).requireValue, isEmpty);
+    tickets
+      ..answers.add(const SubmitAccepted('t1'))
+      ..open = [testTicket('t1')];
+    await tester.tap(button(loc.bet_slip_submit));
+    await tester.pumpAndSettle();
+    container.read(goRouterProvider).go('/home');
+    await tester.pumpAndSettle();
+    expect(container.read(homeOpenTicketsProvider).requireValue, hasLength(1));
   });
 
   testWidgets('the stake is checked against the limits and the balance', (

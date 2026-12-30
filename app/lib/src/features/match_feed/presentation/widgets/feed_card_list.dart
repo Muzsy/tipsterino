@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/src/core/time/clock_provider.dart';
+import 'package:tipsterino/src/shared/widgets/menu_page.dart';
 
 import '../../domain/match_card.dart';
 import '../state/match_feed_providers.dart';
@@ -24,7 +25,7 @@ class FeedCardList extends ConsumerWidget {
         ref.invalidate(matchFeedProvider);
       }
     });
-    final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+    final now = ref.watchNow();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

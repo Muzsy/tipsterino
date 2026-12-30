@@ -38,7 +38,7 @@ Kapcsoló: `play_hub_enabled`, alapból 0, 2 = csak a tesztelőknek. Csak bekapc
 - **Feladatok:** `PitchProgress`, a labda a kapu felé gurul.
 - **Csapat és eredmények:** `TeamAndResults`, rajzos csempék.
 - A rajzok kinézetenként az `app/assets/looks/<név>/play/` mappában vannak, mind 164 × 136-os vásznon; a közösek az `app/assets/play/` mappában. Forrásuk a projektmappa `jatekkozpont/vidam/assets.js` fájlja.
-- A szereplők a fül minden megnyitásakor beugranak (`PopIn`). Kikapcsolt animációnál állnak.
+- A szereplők a fül első megnyitásakor beugranak (`PopIn`). Kikapcsolt animációnál állnak.
 
 ## Ellenőrzés
 `app/test/widget/play_screen_test.dart`, `app/test/widget/play_hub_test.dart`

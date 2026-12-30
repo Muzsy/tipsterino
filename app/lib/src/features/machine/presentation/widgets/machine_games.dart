@@ -4,10 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
-import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/membership/membership.dart';
 import 'package:tipsterino/src/shared/l10n/date_labels.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
+import 'package:tipsterino/src/shared/widgets/menu_page.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../machine_labels.dart';
@@ -25,7 +25,7 @@ class MachineGames extends ConsumerWidget {
     final limit = ref
         .watch(appSettingsProvider)
         .valueOrNull?['machine_games_per_day'];
-    final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+    final now = ref.watchNow();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

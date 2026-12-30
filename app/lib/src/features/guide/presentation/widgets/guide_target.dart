@@ -10,7 +10,10 @@ class GuideTargets {
   final _contexts = <GuideSpot, List<BuildContext>>{};
 
   /// The latest one, as the screen before may still be there during a change.
-  BuildContext? operator [](GuideSpot spot) => _contexts[spot]?.lastOrNull;
+  /// Pages of the menu stay alive out of sight, with their tickers off.
+  BuildContext? operator [](GuideSpot spot) => _contexts[spot]
+      ?.where((it) => TickerMode.getValuesNotifier(it).value.enabled)
+      .lastOrNull;
 
   void _add(GuideSpot spot, BuildContext context) =>
       _contexts.putIfAbsent(spot, () => []).add(context);

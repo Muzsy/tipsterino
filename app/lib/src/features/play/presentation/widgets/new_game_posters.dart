@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
 import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/cups/presentation/widgets/cup_scene.dart';
@@ -12,6 +11,7 @@ import 'package:tipsterino/src/features/machine/presentation/state/machine_provi
 import 'package:tipsterino/src/features/machine/presentation/widgets/machine_scene.dart';
 import 'package:tipsterino/src/features/membership/membership.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/widgets/menu_page.dart';
 import 'package:tipsterino/src/shared/widgets/scene.dart';
 import 'package:tipsterino/src/shared/widgets/scene_card.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
@@ -33,7 +33,7 @@ class NewGamePosters extends ConsumerWidget {
     final canStart = ref.watch(canStartMachineGameProvider);
     final hasCups = ref.watch(cupsEnabledProvider);
     final cupNeedsMembership = ref.watch(canJoinProvider);
-    final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+    final now = ref.watchNow();
     final lines = [loc.play_robot_1, loc.play_robot_2, loc.play_robot_3];
     return LayoutBuilder(
       builder: (context, constraints) {

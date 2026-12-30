@@ -3,10 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
 import 'package:tipsterino/src/features/machine/presentation/state/machine_providers.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
+import 'package:tipsterino/src/shared/widgets/menu_page.dart';
 import 'package:tipsterino/src/shared/widgets/robot_picture.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
@@ -26,7 +26,7 @@ class HomeWaitingGames extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     final games = ref.watch(playGamesProvider);
-    final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+    final now = ref.watchNow();
     final waiting = games.waitingAt(now);
     if (waiting.isEmpty && games.failed.isEmpty) return const SizedBox.shrink();
     final hidden = waiting
@@ -63,7 +63,7 @@ class HomeGameOffer extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final games = ref.watch(playGamesProvider);
-    final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+    final now = ref.watchNow();
     if (!games.isLoaded || games.waitingAt(now).isNotEmpty) {
       return const SizedBox.shrink();
     }

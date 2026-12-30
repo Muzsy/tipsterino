@@ -10,14 +10,12 @@ import 'package:tipsterino/src/shared/widgets/app_logo.dart';
 import 'package:tipsterino/src/shared/widgets/content_width.dart';
 
 import '../update/app_update_bar.dart';
+import 'menu_pages.dart';
 import 'one_line_labels.dart';
 
 class AppShell extends ConsumerWidget {
   final Widget child;
   const AppShell({super.key, required this.child});
-
-  /// From this window width the menu is at the side.
-  static const _sideMenuWidth = 840.0;
 
   /// From this window width the side menu has room for the name of the app.
   static const _wideMenuWidth = 1200.0;
@@ -46,10 +44,9 @@ class AppShell extends ConsumerWidget {
       }
     }
 
-    // These screens put blocks beside each other.
-    const roomyPaths = ['/home', '/matches'];
     final screen = ContentWidth(
-      maxWidth: roomyPaths.contains(location) ? 1240 : 760,
+      // The pages of the menu are beside each other, each with its own width.
+      maxWidth: MenuPages.screens.containsKey(location) ? double.infinity : 760,
       // Messages appear on the screen itself, so they do not cover the buttons
       // at its bottom.
       child: ScaffoldMessenger(child: child),
@@ -62,7 +59,7 @@ class AppShell extends ConsumerWidget {
     );
 
     final width = MediaQuery.sizeOf(context).width;
-    if (width >= _sideMenuWidth) {
+    if (width >= MenuPages.sideMenuWidth) {
       final isWide = width >= _wideMenuWidth;
       final palette = AppSkin.of(context).palette;
       return Scaffold(

@@ -4,13 +4,13 @@ import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/friends_button.dart';
-import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/bets/domain/ticket.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/ticket_card.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
 import 'package:tipsterino/src/features/challenges/presentation/widgets/challenges_block.dart';
+import 'package:tipsterino/src/features/cups/presentation/state/cups_providers.dart';
 import 'package:tipsterino/src/features/daily_question/presentation/state/daily_question_providers.dart';
 import 'package:tipsterino/src/features/daily_question/presentation/widgets/daily_question_block.dart';
 import 'package:tipsterino/src/features/events/application/user_events_provider.dart';
@@ -38,6 +38,7 @@ import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers
 import 'package:tipsterino/src/features/tasks/presentation/widgets/first_steps_block.dart';
 import 'package:tipsterino/src/features/tasks/presentation/widgets/tasks_block.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
+import 'package:tipsterino/src/features/tip_helper/presentation/state/tip_helper_providers.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/app_logo.dart';
@@ -45,6 +46,7 @@ import 'package:tipsterino/src/shared/widgets/gap_below.dart';
 import 'package:tipsterino/src/shared/widgets/legal_links.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
 import 'package:tipsterino/src/shared/widgets/look_picture.dart';
+import 'package:tipsterino/src/shared/widgets/menu_page.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../state/home_highlights_providers.dart';
@@ -62,6 +64,27 @@ class HomeScreen extends ConsumerWidget {
   /// From this window width the logo is in the side menu.
   static const _sideMenuWidth = 840.0;
 
+  static void _reload(WidgetRef ref) => ref
+    ..invalidate(profileProvider(null))
+    ..invalidate(homeHighlightsProvider)
+    ..invalidate(walletBalanceProvider)
+    ..invalidate(unreadEventsProvider)
+    ..invalidate(homeOpenTicketsProvider)
+    ..invalidate(homeLastSettledProvider)
+    ..invalidate(teamMatchProvider)
+    ..invalidate(matchFeedProvider)
+    ..invalidate(dailyQuestionProvider)
+    ..invalidate(machineRoundProvider)
+    ..invalidate(machineGamesProvider)
+    ..invalidate(challengesProvider)
+    ..invalidate(cupsProvider)
+    ..invalidate(taskBoardProvider)
+    ..invalidate(leaderboardProvider)
+    ..invalidate(periodResultsProvider)
+    ..invalidate(myGiftsProvider)
+    ..invalidate(tipHintsProvider)
+    ..invalidate(upcomingMatchesProvider);
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
@@ -70,12 +93,6 @@ class HomeScreen extends ConsumerWidget {
         status == AuthStatus.offline || status == AuthStatus.unauthenticated;
     final hasCard = !isGuest && ref.watch(homeCardEnabledProvider);
     final hasHub = ref.watch(playHubEnabledProvider);
-    // Only here, so it does not interrupt an invitation or a game.
-    ref.listen(guideDueProvider, (_, isDue) {
-      if (isDue.valueOrNull ?? false) {
-        ref.read(guideProvider.notifier).startIfNew();
-      }
-    });
     final top = [
       if (!hasCard) const BalanceCard(),
       if (!isGuest &&
@@ -117,7 +134,7 @@ class HomeScreen extends ConsumerWidget {
             if (hasMatches) const _TodayMatches(),
           ];
 
-    return Scaffold(
+    final page = Scaffold(
       appBar: AppBar(
         title: !isGuest && !hasCard
             ? const _Header()
@@ -129,23 +146,7 @@ class HomeScreen extends ConsumerWidget {
       bottomNavigationBar: const BetSlipBar(),
       body: RefreshIndicator(
         onRefresh: () async {
-          ref
-            ..invalidate(profileProvider(null))
-            ..invalidate(homeHighlightsProvider)
-            ..invalidate(walletBalanceProvider)
-            ..invalidate(unreadEventsProvider)
-            ..invalidate(homeOpenTicketsProvider)
-            ..invalidate(homeLastSettledProvider)
-            ..invalidate(teamMatchProvider)
-            ..invalidate(matchFeedProvider)
-            ..invalidate(dailyQuestionProvider)
-            ..invalidate(machineRoundProvider)
-            ..invalidate(machineGamesProvider)
-            ..invalidate(challengesProvider)
-            ..invalidate(taskBoardProvider)
-            ..invalidate(leaderboardProvider)
-            ..invalidate(periodResultsProvider)
-            ..invalidate(myGiftsProvider);
+          _reload(ref);
           // A failed block shows its own error.
           await ref
               .refresh(upcomingMatchesProvider.future)
@@ -194,6 +195,30 @@ class HomeScreen extends ConsumerWidget {
         ),
       ),
     );
+    return RefreshOnReturn(
+      onReturn: () => _reload(ref),
+      child: _GuideStarter(child: page),
+    );
+  }
+}
+
+/// Starts the guide for a new user. Only while this page is on the screen, so
+/// it does not interrupt an invitation or a game.
+class _GuideStarter extends ConsumerWidget {
+  const _GuideStarter({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (MenuPage.maybeOf(context)?.isCurrent ?? true) {
+      ref.listen(guideDueProvider, (_, isDue) {
+        if (isDue.valueOrNull ?? false) {
+          ref.read(guideProvider.notifier).startIfNew();
+        }
+      });
+    }
+    return child;
   }
 }
 
@@ -276,7 +301,7 @@ class _TicketBlock extends ConsumerWidget {
     final hasError = tickets.hasError && !tickets.isLoading;
     final items = tickets.valueOrNull ?? const [];
     if (!hasError && items.isEmpty) return const SizedBox.shrink();
-    final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+    final now = ref.watchNow();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -306,7 +331,7 @@ class _LastResult extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+    final now = ref.watchNow();
     return _TicketBlock(
       title: AppLocalizations.of(context)!.home_last_result,
       tickets: ref
@@ -328,7 +353,7 @@ class _TodayMatches extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     final matches = ref.watch(upcomingMatchesProvider);
-    final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+    final now = ref.watchNow();
     final split = ref.watch(leagueSplitProvider);
     final today = split == null
         ? const <Match>[]

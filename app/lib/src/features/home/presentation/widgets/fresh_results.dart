@@ -3,13 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/ticket_card.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/period_results_providers.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/period_results_block.dart';
 import 'package:tipsterino/src/features/play/presentation/state/play_games_provider.dart';
 import 'package:tipsterino/src/features/play/presentation/widgets/play_game_tile.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
+import 'package:tipsterino/src/shared/widgets/menu_page.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../state/home_providers.dart';
@@ -24,7 +24,7 @@ class FreshResults extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
-    final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+    final now = ref.watchNow();
     final games = ref.watch(playGamesProvider).freshAt(now);
     final lastSettled = ref.watch(homeLastSettledProvider);
     final hasError = lastSettled.hasError && !lastSettled.isLoading;
