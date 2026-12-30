@@ -4246,7 +4246,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String shop_points(int count) {
-    return '$count pacsi';
+    return '$count TippDuck';
   }
 
   @override
@@ -4980,13 +4980,15 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get guide_shop_items => 'A boltban például mezt, emojikat és gólörömöt vehetsz belőle.';
+  String get guide_shop_items =>
+      'A boltban például mezt, emojikat és gólörömöt vehetsz belőle.';
 
   @override
   String get guide_shop_place => 'A boltot a Profilodból nyithatod meg.';
 
   @override
-  String get guide_shop_no_money => 'Pénzért semmi sem kapható, és amit összegyűjtöttél, nem jár le.';
+  String get guide_shop_no_money =>
+      'Pénzért semmi sem kapható, és amit összegyűjtöttél, nem jár le.';
 
   @override
   String get guide_ticket => 'Szelvényt is összerakhatsz';

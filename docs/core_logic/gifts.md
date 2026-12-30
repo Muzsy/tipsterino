@@ -1,6 +1,6 @@
 # Havi ajándék és klubtag jelvény
 
-Minden hónapnak egy ajándéka van, felváltva egy avatar és egy gólöröm. Aki megkapta, azé marad. A klubtag jelvény a tagság hosszát mutatja a profilon. Egyik sem ad előnyt, pontot, XP-t, TippCoint vagy pacsit, és véletlen sincs benne: a következő hónapok ajándéka előre látszik.
+Minden hónapnak egy ajándéka van, felváltva egy avatar és egy gólöröm. Aki megkapta, azé marad. A klubtag jelvény a tagság hosszát mutatja a profilon. Egyik sem ad előnyt, pontot, XP-t, TippCoint vagy TippDuckot, és véletlen sincs benne: a következő hónapok ajándéka előre látszik.
 
 ## Be- és kikapcsolás
 | `app_settings` kulcs | Alapérték | Mit állít |
@@ -14,7 +14,7 @@ Aki abban a hónapban megnyitja az appot; ha a klubtagság be van kapcsolva, csa
 
 A tagság hónapjai a `club_months` táblában vannak, hónaponként egy sor. Ezt a fizetés írja, éves csomagnál előre is; a jövőbeli hónap még nem számít. A bétában üres, tehát jelvénye senkinek nincs. Aki tag volt egy hónapban, az akkor is megkapja annak az ajándékát, ha nem lépett be.
 
-**Még nincs megépítve:** a terv szerint a kimaradt ajándék egy év múlva a boltban pacsiért megszerezhető, legkorábban 2028 januárjában.
+**Még nincs megépítve:** a terv szerint a kimaradt ajándék egy év múlva a boltban TippDuckért megszerezhető, legkorábban 2028 januárjában.
 
 ## Hol látszik
 - **Kezdőlap:** kártya, amíg a játékos nem döntött az új ajándékról („Ez legyen az avatarom”, „Ezzel ünneplek” vagy „Elteszem későbbre”).

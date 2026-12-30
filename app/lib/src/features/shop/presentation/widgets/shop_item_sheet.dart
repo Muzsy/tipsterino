@@ -5,10 +5,12 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 
 import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/teams/presentation/state/teams_providers.dart';
+import 'package:tipsterino/src/shared/widgets/pop_in.dart';
 
 import '../../domain/shop.dart';
 import '../state/shop_providers.dart';
-import 'high_five_icon.dart';
+import 'duck_icon.dart';
+import 'duck_splash.dart';
 import 'shop_preview.dart';
 
 /// Shows one item the way others will see it, to buy it or to put it on.
@@ -26,6 +28,10 @@ class _ShopItemSheetState extends ConsumerState<ShopItemSheet> {
 
   /// In the sheet, because a message at the bottom of the screen is behind it.
   String? _error;
+
+  /// How it was before the purchase, while the ducks are flying.
+  Shop? _before;
+  bool _isJustBought = false;
 
   Future<void> _run(Future<String?> Function() action) async {
     final loc = AppLocalizations.of(context)!;
@@ -67,6 +73,7 @@ class _ShopItemSheetState extends ConsumerState<ShopItemSheet> {
     final result = await ref
         .read(shopRepositoryProvider)!
         .buy(item.product, price: item.price);
+    if (result == PurchaseResult.bought && mounted) await _celebrate();
     return switch (result) {
       PurchaseResult.bought => null,
       PurchaseResult.priceChanged => loc.shop_price_changed,
@@ -74,6 +81,18 @@ class _ShopItemSheetState extends ConsumerState<ShopItemSheet> {
       PurchaseResult.notAvailable => loc.shop_not_available,
     };
   });
+
+  /// The new state is loaded meanwhile, and shown once the ducks are gone.
+  Future<void> _celebrate() async {
+    setState(() => _before = ref.read(shopProvider).valueOrNull);
+    ref.invalidate(shopProvider);
+    await showDuckSplash(context);
+    if (!mounted) return;
+    setState(() {
+      _before = null;
+      _isJustBought = true;
+    });
+  }
 
   Future<void> _use(ShopItem item) => _run(() async {
     await ref
@@ -85,7 +104,8 @@ class _ShopItemSheetState extends ConsumerState<ShopItemSheet> {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final shop = ref.watch(shopProvider).valueOrNull;
+    final current = ref.watch(shopProvider).valueOrNull;
+    final shop = _before ?? current;
     final item = shop?.items
         .where((item) => item.product == widget.product)
         .firstOrNull;
@@ -96,17 +116,18 @@ class _ShopItemSheetState extends ConsumerState<ShopItemSheet> {
       );
     }
     final missing = item.price - shop.balance;
+    final preview = ShopPreview(item.product, isLarge: true);
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 16,
         children: [
-          ShopPreview(item.product, isLarge: true),
+          _isJustBought ? PopIn(child: preview) : preview,
           if (!item.isOwned) ...[
             FilledButton.icon(
               onPressed: _isSending || missing > 0 ? null : () => _buy(item),
-              icon: const HighFiveIcon(),
+              icon: const DuckIcon(),
               label: Text(loc.shop_buy(loc.shop_points(item.price))),
             ),
             if (missing > 0)

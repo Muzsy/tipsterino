@@ -70,6 +70,8 @@ const comicLook = LookStyle(
   outlineWidth: 2.5,
   coin: Color(0xFFFFE94A),
   onCoin: Color(0xFF111111),
+  duck: Color(0xFFFFE94A),
+  duckLine: Color(0xFF111111),
   friendScene: (ground: Color(0xFF8FD9FF), text: Color(0xFF111111)),
   machineScene: (ground: Color(0xFFFF6FA3), text: Color(0xFF111111)),
   cupScene: (ground: Color(0xFF6A2BC2), text: Color(0xFFFFFFFF)),

@@ -68,6 +68,8 @@ const buttonsLook = LookStyle(
   cardBorderWidth: 0,
   coin: Color(0xFFC98A3C),
   onCoin: Color(0xFF2A1505),
+  duck: Color(0xFFF9D050),
+  duckLine: Color(0xFF5A2C0C),
   friendScene: (ground: Color(0xFF1B6B3A), text: Color(0xFFFFFFFF)),
   machineScene: (ground: Color(0xFFB3202C), text: Color(0xFFFFFFFF)),
   cupScene: (ground: Color(0xFF8A4B1F), text: Color(0xFFFFFFFF)),

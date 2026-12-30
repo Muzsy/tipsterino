@@ -4337,8 +4337,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count high fives',
-      one: '$count high five',
+      other: '$count TippDucks',
+      one: '$count TippDuck',
     );
     return '$_temp0';
   }
@@ -5097,13 +5097,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get guide_shop_items => 'In the shop you can spend them on shirts, emoji and goal celebrations, for example.';
+  String get guide_shop_items =>
+      'In the shop you can spend them on shirts, emoji and goal celebrations, for example.';
 
   @override
   String get guide_shop_place => 'You can open the shop from your profile.';
 
   @override
-  String get guide_shop_no_money => 'Nothing can be bought with money, and what you have collected does not expire.';
+  String get guide_shop_no_money =>
+      'Nothing can be bought with money, and what you have collected does not expire.';
 
   @override
   String get guide_ticket => 'You can build tickets too';

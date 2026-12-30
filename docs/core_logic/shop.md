@@ -1,20 +1,20 @@
-# Bolt és pacsi
+# Bolt és TippDuck
 
-A **pacsi** a harmadik jutalom a TippCoin (tét) és az XP (szint) mellett: végigjátszott, tét nélküli közös játékért jár, és a boltban költhető el. A bolt dolgai mások előtt látszanak, de játékbeli előnyt nem adnak. Az egyetlen kivétel a VAR, amely TippCoint ad vissza; a ranglistát az sem érinti.
+A **TippDuck** a harmadik jutalom a TippCoin (tét) és az XP (szint) mellett: végigjátszott, tét nélküli közös játékért jár, és a boltban költhető el. A bolt dolgai mások előtt látszanak, de játékbeli előnyt nem adnak. Az egyetlen kivétel a VAR, amely TippCoint ad vissza; a ranglistát az sem érinti.
 
-Nem változtatható szabályok: pacsi és bolti tétel **pénzért és TippCoinért nem kapható**, nem küldhető, nem váltható be, nem jár le, és nincs véletlenszerű tartalom. Ezekre épül a fizetési szolgáltató hozzájárulása is.
+Nem változtatható szabályok: TippDuck és bolti tétel **pénzért és TippCoinért nem kapható**, nem küldhető, nem váltható be, nem jár le, és nincs véletlenszerű tartalom. Ezekre épül a fizetési szolgáltató hozzájárulása is.
 
 ## Be- és kikapcsolás
 | `app_settings` kulcs | Alapérték | Mit állít |
 | --- | --- | --- |
 | `shop_enabled` | 0 | 0 = ki, 1 = be, 2 = csak a tesztelőknek |
-| `shop_game_points` | 1 | pacsi egy végigjátszott játékért |
+| `shop_game_points` | 1 | TippDuck egy végigjátszott játékért |
 | `shop_win_points` | 1 | ezen felül a győzelemért |
 | `shop_challenges_per_week` | 3 | hetente ennyi kihívásért jár |
 | `shop_same_friend_per_week` | 2 | ebből ennyi lehet ugyanazzal a baráttal |
 | `shop_machine_per_week` | 3 | hetente ennyi gép elleni játékért jár |
 | `ticket_rescue_enabled` | 0 | VAR: 0 = ki, 1 = be, 2 = csak a tesztelőknek. A `shop_enabled` is kell hozzá |
-| `ticket_rescue_price` | 30 | a VAR ára pacsiban |
+| `ticket_rescue_price` | 30 | a VAR ára TippDuckban |
 | `ticket_rescue_max_payout` | 300 | legfeljebb ennyi TippCoin jár vissza |
 | `ticket_rescues_per_month` | 1 | havonta ennyiszer kérhető |
 | `ticket_rescue_min_tips` | 3 | legalább ennyi tippes szelvényre |
@@ -22,11 +22,11 @@ Nem változtatható szabályok: pacsi és bolti tétel **pénzért és TippCoin�
 
 Az árak a `shop_items` táblában vannak, az `is_enabled` veszi ki a tételt a boltból. Akinek már megvan, annál marad. Minden változás az `app_settings_log` táblába kerül.
 
-**A pontok neve** („pacsi”) még változhat. Az appban egyetlen szövegben van, az ARB-fájlok `shop_points` kulcsában; a többi szöveg ezt illeszti be, ezért új szövegbe se írd be a nevet. A jele a `HighFiveIcon`. A név még a `site/pages` jogi szövegeiben és az `app_settings` leírásaiban szerepel.
+**A pontok neve** TippDuck, a jele egy sálas gumikacsa (2026-12-30 előtt „pacsi”). Az appban a név egyetlen szövegben van, az ARB-fájlok `shop_points` kulcsában; a többi szöveg ezt illeszti be, ezért új szövegbe se írd be a nevet. A jele a `DuckIcon`. A név még a `site/pages` jogi szövegeiben és az `app_settings` leírásaiban szerepel.
 
 **Bekapcsolás előtt** az ÁSZF és az adatkezelési tájékoztató új szövegét ki kell adni.
 
-## Mikor jár pacsi
+## Mikor jár TippDuck
 - Lezárt kihívásért, a csapat heti meccséért (annak, aki tippelt) és a gép elleni játékért. Szelvényért, feladatért, belépésért, meghívásért nem.
 - Ha minden meccs érvénytelen lett, nem jár.
 - A heti határ magyar hétfőtől számít, a játék **vége** szerint. A határok miatt egy második fiók vagy egy megbeszélt eredmény nem ér többet, mint a sok játék.
@@ -52,7 +52,7 @@ Vétel után a kártya, a mez és a gólöröm rögtön használatba kerül. A k
 **Új tétel:** egy sor a `shop_items` táblába migrációval, és az appban a `ShopProduct` neve, felirata és rajza (`StyledHeroBox`, `TeamCrest`), illetve a `ShopEmoji` rajzai (`app/assets/emoji/<kód>.svg`). Amit az app nem ismer, kihagyja.
 
 ## VAR: vesztes szelvény mentése
-Ha egy szelvény **egyetlen tippen** bukott el, a szelvény oldalán pacsiért VAR kérhető. A rossz tipp úgy számít, mint az érvénytelen: a tét szorozva a nyertes tippek oddsaival jár vissza, legalább a tét, legfeljebb `ticket_rescue_max_payout`.
+Ha egy szelvény **egyetlen tippen** bukott el, a szelvény oldalán TippDuckért VAR kérhető. A rossz tipp úgy számít, mint az érvénytelen: a tét szorozva a nyertes tippek oddsaival jár vissza, legalább a tét, legfeljebb `ticket_rescue_max_payout`.
 
 - A szelvény **vesztes marad**: a ranglista, a statisztika, a feladatok és az érmek nem változnak. Csak egy `rescue` típusú sor kerül a `coins_ledger` és a `shop_ledger` táblába, és egy sor a `ticket_rescues` táblába.
 - Amíg van eldöntetlen tipp, az állapot `waiting`, mert még nem tudni, hogy egy tippen múlik-e.
@@ -64,12 +64,14 @@ Ha egy szelvény **egyetlen tippen** bukott el, a szelvény oldalán pacsiért V
 - `get_shop()`: `balance`, `game_points`, `win_points`, `week`, `items`; kikapcsolva `null`.
 - `buy_shop_item(p_code, p_price)`: `bought`, vagy elutasítás `not_found`, `price_changed`, `not_enough` okkal. A `p_price` a látott ár. Ami már megvan, az ingyen „megvehető”, ezért a kérés ismételhető.
 - `use_shop_item(p_kind, p_code)`: használatba veszi, `null` kóddal leveszi.
-- `get_shop_reward(p_type, p_game_id)`: a játékért kapott pacsi. `challenge`, `machine` vagy `team_match`; az utóbbinál a forduló azonosítója kell.
+- `get_shop_reward(p_type, p_game_id)`: a játékért kapott TippDuck. `challenge`, `machine` vagy `team_match`; az utóbbinál a forduló azonosítója kell.
 - `send_challenge_phrase(p_challenge_id, p_phrase)`: emojit küld (a név régi). `sent`, vagy elutasítás `not_found`, `not_owned`, `already_sent` okkal.
 - `get_challenge()`: a `style` mezőben `card`, `celebration`, `my_phrase`, `their_phrase` (a két emoji kódja); `null`, ha a hívónál nincs bolt.
 
 ## Az appban
-A bolt a Profilból és a játékok végén a „+2 pacsi” jelzésből nyílik (`/shop`), a kezdőlapon nincs.
+A bolt a Profilból és a játékok végén a „+2 TippDuck” jelzésből nyílik (`/shop`), a kezdőlapon nincs.
+
+**Beváltás:** sikeres vétel és VAR után három kacsa a képernyőnek csapódik, szétlapul, lecsúszik, és szállnak a tollak (`showDuckSplash`), utána jelenik meg a megvett dolog. 2,75 másodperc, egy koppintás átugorja, csökkentett mozgásnál elmarad. A kacsát minden kinézet maga rajzolja: `duck`, `duck_small`, `duck_front` és `duck_flat` a kinézet `play` mappájában, a tollak színe a `LookStyle.duck` és `duckLine`.
 
 ## Ellenőrzés
 `supabase/sql_checks/shop_checks.sql`, `supabase/sql_checks/ticket_rescue_checks.sql`, `supabase/sql_checks/team_crests_checks.sql`, `app/test/widget/shop_test.dart`

@@ -68,6 +68,8 @@ const stickersLook = LookStyle(
   cardBorderWidth: 2,
   coin: Color(0xFFFFC21A),
   onCoin: Color(0xFF14204A),
+  duck: Color(0xFFFFE14A),
+  duckLine: Color(0xFF14204A),
   friendScene: (ground: Color(0xFF1F3FD1), text: Color(0xFFFFFFFF)),
   machineScene: (ground: Color(0xFFD2301B), text: Color(0xFFFFFFFF)),
   cupScene: (ground: Color(0xFFFFD02E), text: Color(0xFF14204A)),

@@ -14,7 +14,7 @@ import 'package:tipsterino/src/shared/widgets/section_title.dart';
 import '../../domain/shop.dart';
 import '../shop_labels.dart';
 import '../state/shop_providers.dart';
-import '../widgets/high_five_icon.dart';
+import '../widgets/duck_icon.dart';
 import '../widgets/shop_item_sheet.dart';
 import '../widgets/shop_preview.dart';
 import '../widgets/ticket_rescue_picture.dart';
@@ -304,7 +304,7 @@ class _Price extends StatelessWidget {
             ),
             IconTheme.merge(
               data: IconThemeData(color: color),
-              child: const HighFiveIcon(size: 18),
+              child: const DuckIcon(size: 18),
             ),
           ],
         ),
@@ -336,7 +336,7 @@ class _Header extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   spacing: 8,
                   children: [
-                    const HighFiveIcon(size: 32),
+                    const DuckIcon(size: 46),
                     Flexible(
                       child: Text(
                         loc.shop_points(shop.balance),

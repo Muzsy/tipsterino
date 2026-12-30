@@ -6,7 +6,7 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 
 import '../../domain/shop.dart';
 import '../state/shop_providers.dart';
-import 'high_five_icon.dart';
+import 'duck_icon.dart';
 
 /// What a finished game brought for the shop, and the way there. Nothing for a
 /// game without points. Stands in a hero box.
@@ -27,7 +27,7 @@ class GameReward extends ConsumerWidget {
     return TextButton.icon(
       style: TextButton.styleFrom(foregroundColor: color, iconColor: color),
       onPressed: () => context.pushNamed('shop'),
-      icon: const HighFiveIcon(),
+      icon: const DuckIcon(),
       label: Text('+${AppLocalizations.of(context)!.shop_points(points)}'),
     );
   }
