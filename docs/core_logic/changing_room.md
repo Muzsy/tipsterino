@@ -29,4 +29,4 @@ Minden kinézetnek saját öltözője van. A színek és formák a `RoomStyle`-b
 - **Háttér:** `scripts/changing_rooms/<kinézet>.svg`, 390×330. Az avatar közepe 116, 126, a mez 208 és 348 között lóg. Átrajzolás után futtasd: `node scripts/changing_rooms.mjs` (Playwright kell hozzá), ez készíti az `app/assets/looks/<kinézet>/room.webp` képet.
 - **Ajándékdoboz:** `assets/looks/<kinézet>/play/gift.svg`. **Dobókocka:** `assets/play/dice.svg`, a Játékteremben `dice_pixel.svg`.
 
-A böngésző minden képkockán az egész oldalt újrarajzolja, ezért a háttér kép és nem rajz, a mezek pedig egyszer rajzolódnak képpé (`ShirtPicture.stillScale`). E nélkül a mezek polcának görgetése akadozott.
+A böngésző minden képkockán az egész oldalt újrarajzolja, ezért a háttér és a kész mezek képek, nem rajzok. Rajzot futás közben képpé alakítani (`toImageSync`, `RenderingStrategy.raster`) nem jó: mezenként kb. 0,2 másodpercre megakasztotta az oldal megnyitását. Az avatarok és a mezek polcának sorai képkockánként jönnek be, hogy a megnyitás ne egyetlen hosszú képkocka legyen.
