@@ -22,7 +22,6 @@ import 'package:tipsterino/src/features/settings/presentation/widgets/install_ti
 import 'package:tipsterino/src/features/safety/presentation/safety_providers.dart';
 import 'package:tipsterino/src/features/tasks/domain/task_board.dart';
 import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
-import 'package:tipsterino/src/features/tasks/presentation/widgets/level_progress.dart';
 import 'package:tipsterino/src/shared/widgets/not_configured_notice.dart';
 
 import '../support/fake_profile_repository.dart';
@@ -135,8 +134,7 @@ void main() {
     repository.profile = testProfile(level: 3);
     await open(tester, '/profile');
     expect(find.text(loc.tasks_level(3)), findsOneWidget);
-    expect(find.text(loc.tasks_xp('1,350')), findsOneWidget);
-    expect(find.text(loc.tasks_next_level('150')), findsOneWidget);
+    expect(find.text('150 XP to level 4'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
     repository.profile = testProfile(
@@ -147,7 +145,7 @@ void main() {
     await open(tester, '/users/other');
     expect(find.text(loc.tasks_level(4)), findsOneWidget);
     // Only the own XP is known.
-    expect(find.byType(LevelProgress), findsNothing);
+    expect(find.textContaining('XP to level'), findsNothing);
   });
 
   testWidgets('a click on the side menu closes a sheet in a wide window', (

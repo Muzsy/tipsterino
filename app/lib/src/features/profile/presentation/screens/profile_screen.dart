@@ -20,7 +20,6 @@ import 'package:tipsterino/src/features/play/play.dart';
 import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
-import 'package:tipsterino/src/features/tasks/presentation/widgets/level_progress.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
@@ -31,6 +30,7 @@ import 'package:tipsterino/src/shared/widgets/scene_card.dart';
 import '../../domain/user_profile.dart';
 import '../state/level_looks_providers.dart';
 import '../state/profile_providers.dart';
+import '../widgets/level_rewards_sheet.dart';
 import '../widgets/profile_panel.dart';
 import '../widgets/stats_card.dart';
 
@@ -226,20 +226,25 @@ class _Header extends ConsumerWidget {
     final email = ref.watch(
       authNotifierProvider.select((state) => state.session?.user.email),
     );
+    final rewards = ref.watch(levelRewardsProvider).valueOrNull;
+    final level = profile.level;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ProfilePanel(
+        ProfilePanel.own(
           profile: profile,
           email: email,
+          board: ref.watch(taskBoardProvider).valueOrNull,
           onChangeLook: () => context.pushNamed('changing-room'),
+          onOpenLevels: rewards == null || level == null
+              ? null
+              : () => showLevelRewards(
+                  context,
+                  rewards: rewards,
+                  level: level,
+                  isOwn: true,
+                ),
         ),
-        // Empty until the XP is known.
-        if (ref.watch(taskBoardProvider).valueOrNull != null)
-          const Card(
-            margin: EdgeInsets.only(top: 8),
-            child: Padding(padding: EdgeInsets.all(16), child: LevelProgress()),
-          ),
         if (profile.isPrivate)
           Center(
             child: Chip(

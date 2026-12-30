@@ -1,4 +1,5 @@
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/match_feed/presentation/widgets/reaction_icon.dart';
 import 'package:tipsterino/src/shared/theme/frame_colors.dart';
 
@@ -24,6 +25,17 @@ extension LevelRewardLabels on AppLocalizations {
     LevelLook(:final title?) => frameTitle(title),
     _ => null,
   };
+
+  /// How much XP is missing until [level].
+  String xpToLevel(int xp, int level) =>
+      profile_xp_to_level(number(xp), level, _article(level));
+
+  String levelReached(int level) =>
+      profile_level_reached(level, _article(level));
+
+  /// How the number starts in Hungarian, for its article: egy, öt, ezer.
+  static String _article(int level) =>
+      RegExp(r'^(1|5\d*|1\d{3})$').hasMatch('$level') ? 'vowel' : 'other';
 
   String frameColor(FrameColor color) => level_color(color.name);
 

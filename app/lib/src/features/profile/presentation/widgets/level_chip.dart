@@ -8,6 +8,7 @@ import 'package:tipsterino/src/features/badges/presentation/widgets/badges_card.
 
 import 'package:tipsterino/src/features/first_players/first_players.dart';
 import 'package:tipsterino/src/features/gifts/gifts.dart';
+import 'package:tipsterino/src/shared/theme/scene_ink.dart';
 
 import '../level_reward_labels.dart';
 import '../state/level_looks_providers.dart';
@@ -32,6 +33,7 @@ class LevelChip extends ConsumerWidget {
         ref.watch(isFirstPlayerProvider(userId)).valueOrNull ?? false;
     if (rewards == null) {
       return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 8,
         children: [
           Chip(avatar: icon, label: Text(label)),
@@ -44,6 +46,7 @@ class LevelChip extends ConsumerWidget {
     final title = loc.lookTitle(look);
     final badges = look?.badges ?? const [];
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 8,
       children: [
         ActionChip(
@@ -66,7 +69,15 @@ class LevelChip extends ConsumerWidget {
               for (final badge in badges)
                 Tooltip(
                   message: loc.badgeName(badge),
-                  child: BadgePicture(badge, radius: 16),
+                  child: Container(
+                    // Keeps it apart from a ground of the same colour.
+                    padding: const EdgeInsets.all(2),
+                    decoration: const BoxDecoration(
+                      color: SceneInk.white,
+                      shape: BoxShape.circle,
+                    ),
+                    child: BadgePicture(badge, radius: 16),
+                  ),
                 ),
             ],
           ),

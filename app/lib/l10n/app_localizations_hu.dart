@@ -1937,6 +1937,29 @@ class AppLocalizationsHu extends AppLocalizations {
   String get feed_reaction_unicorn => 'Ritka, mint az egyszarvú';
 
   @override
+  String profile_xp_to_level(String xp, int level, String article) {
+    String _temp0 = intl.Intl.selectLogic(article, {
+      'vowel': 'az',
+      'other': 'a',
+    });
+    return 'Még $xp XP $_temp0 $level. szintig';
+  }
+
+  @override
+  String profile_level_reached(int level, String article) {
+    String _temp0 = intl.Intl.selectLogic(article, {
+      'vowel': 'az',
+      'other': 'a',
+    });
+    return 'Megvan $_temp0 $level. szint!';
+  }
+
+  @override
+  String profile_goal(int level) {
+    return 'Gól! $level. szint';
+  }
+
+  @override
   String get level_rewards_title => 'Szintjutalmak';
 
   @override

@@ -54,7 +54,7 @@ class PlayerPicture extends ConsumerWidget {
   }
 }
 
-/// The big avatar of a profile, in front of the shirt when there is one.
+/// The big avatar of a profile, beside the shirt when there is one.
 class ProfilePicture extends ConsumerWidget {
   const ProfilePicture(this.profile, {super.key});
 
@@ -66,9 +66,9 @@ class ProfilePicture extends ConsumerWidget {
     final shirt = ref.watch(shirtProvider(profile.id)).valueOrNull;
     if (shirt == null) return avatar;
     return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.end,
-      spacing: 4,
+      spacing: 16,
       children: [
         avatar,
         ShirtPicture(shirt, name: profile.nickname, width: 128),
