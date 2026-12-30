@@ -10,6 +10,7 @@ import 'package:tipsterino/src/features/events/presentation/widgets/reads_events
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
 import 'package:tipsterino/src/features/gifts/gifts.dart';
+import 'package:tipsterino/src/features/hats/hats.dart';
 import 'package:tipsterino/src/features/match_questions/presentation/widgets/match_questions_section.dart';
 import 'package:tipsterino/src/features/matches/presentation/widgets/match_frame.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
@@ -337,26 +338,33 @@ class _Header extends ConsumerWidget {
       },
     );
     // What somebody bought in the shop takes the place of the usual scene.
-    final box = style?.card == null && style?.celebration == null
+    final bought = style?.celebration;
+    final hasScene = CelebrationScene.has(bought);
+    final box = style?.card == null && (bought == null || hasScene)
         ? ScoreboardPanel(
             colors: AppSkin.of(context).style.friendScene,
             isWon:
                 challenge.result == ChallengeResult.won &&
-                challenge.giftCelebration == null,
+                challenge.giftCelebration == null &&
+                !hasScene,
             picture: sides,
             children: [texts],
           )
         : StyledHeroBox(
             card: style?.card,
-            celebration: style?.celebration,
+            celebration: hasScene ? null : bought,
             child: Column(spacing: 12, children: [sides, texts]),
           );
-    final scene = challenge.giftCelebration;
+    final scene = switch (challenge.giftCelebration) {
+      final gift? => GiftScene(gift),
+      null when hasScene => CelebrationScene(bought!),
+      null => null,
+    };
     if (scene == null) return box;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 8,
-      children: [GiftScene(scene), box],
+      children: [scene, box],
     );
   }
 }
@@ -384,16 +392,30 @@ class _Side extends ConsumerWidget {
     final shirt = ref.watch(shirtProvider(profile.id)).valueOrNull;
     final isAgainstShirt =
         ref.watch(shirtProvider(otherId)).valueOrNull != null;
+    final hasHat = ref.watch(hatProvider(profile.id)).valueOrNull != null;
     // Becomes smaller, and not an oval, beside a score on a small phone.
     final avatar = FittedBox(
       fit: BoxFit.scaleDown,
-      child: RingedAvatar(profile: profile, radius: 44),
+      child: Padding(
+        padding: EdgeInsets.only(top: hasHat ? 36 : 0),
+        child: RingedAvatar(profile: profile, radius: 44),
+      ),
     );
     return Column(
       spacing: 4,
       children: [
         if (shirt != null)
-          ShirtPicture(shirt, name: profile.nickname, width: _shirtWidth)
+          Column(
+            children: [
+              // A hat needs a head.
+              if (hasHat)
+                Padding(
+                  padding: const EdgeInsets.only(top: 26),
+                  child: RingedAvatar(profile: profile, radius: 26),
+                ),
+              ShirtPicture(shirt, name: profile.nickname, width: _shirtWidth),
+            ],
+          )
         else if (isAgainstShirt)
           SizedBox(
             height: _shirtWidth * 1.07,

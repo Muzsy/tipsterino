@@ -11,7 +11,7 @@ class DuckIcon extends StatelessWidget {
   /// Its height; it is a little wider.
   final double size;
 
-  static const _aspectRatio = 1.12;
+  static const aspectRatio = 1.12;
 
   /// Below this the drawing without the small details is used.
   static const _detailedFrom = 40;
@@ -22,7 +22,7 @@ class DuckIcon extends StatelessWidget {
       context,
     ).look.playAsset(size < _detailedFrom ? 'duck_small' : 'duck'),
     height: size,
-    width: size * _aspectRatio,
+    width: size * aspectRatio,
     excludeFromSemantics: true,
   );
 }

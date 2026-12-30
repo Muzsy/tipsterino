@@ -7201,6 +7201,324 @@ abstract class AppLocalizations {
   /// **'Nineties'**
   String get shop_shirt_nineties;
 
+  /// No description provided for @shop_shelves.
+  ///
+  /// In en, this message translates to:
+  /// **'Shelves'**
+  String get shop_shelves;
+
+  /// No description provided for @shop_shelf_now.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get shop_shelf_now;
+
+  /// No description provided for @shop_shelf_challenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge'**
+  String get shop_shelf_challenge;
+
+  /// No description provided for @shop_shelf_team.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get shop_shelf_team;
+
+  /// No description provided for @shop_new.
+  ///
+  /// In en, this message translates to:
+  /// **'New in the shop'**
+  String get shop_new;
+
+  /// No description provided for @shop_hats.
+  ///
+  /// In en, this message translates to:
+  /// **'Hats'**
+  String get shop_hats;
+
+  /// No description provided for @shop_hats_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'They fit every avatar, and are seen wherever your avatar is.'**
+  String get shop_hats_hint;
+
+  /// No description provided for @shop_season_snow.
+  ///
+  /// In en, this message translates to:
+  /// **'Snow match'**
+  String get shop_season_snow;
+
+  /// No description provided for @shop_season_carnival.
+  ///
+  /// In en, this message translates to:
+  /// **'Carnival'**
+  String get shop_season_carnival;
+
+  /// No description provided for @shop_season_finals.
+  ///
+  /// In en, this message translates to:
+  /// **'Month of finals'**
+  String get shop_season_finals;
+
+  /// No description provided for @shop_season_halloween.
+  ///
+  /// In en, this message translates to:
+  /// **'Halloween'**
+  String get shop_season_halloween;
+
+  /// No description provided for @shop_season_until.
+  ///
+  /// In en, this message translates to:
+  /// **'Available until {day}'**
+  String shop_season_until(String day, String isFirst);
+
+  /// No description provided for @shop_season_again.
+  ///
+  /// In en, this message translates to:
+  /// **'It is back next year. What you buy stays yours.'**
+  String get shop_season_again;
+
+  /// No description provided for @shop_season_next.
+  ///
+  /// In en, this message translates to:
+  /// **'The next collection arrives on {day}.'**
+  String shop_season_next(String day);
+
+  /// No description provided for @shop_season_item.
+  ///
+  /// In en, this message translates to:
+  /// **'{until}, and again next year. If you buy it, it stays yours.'**
+  String shop_season_item(String until);
+
+  /// No description provided for @shop_season_kept.
+  ///
+  /// In en, this message translates to:
+  /// **'It is yours, and stays yours.'**
+  String get shop_season_kept;
+
+  /// No description provided for @shop_season_over.
+  ///
+  /// In en, this message translates to:
+  /// **'It is not sold now, but it is yours, and you can use it.'**
+  String get shop_season_over;
+
+  /// No description provided for @shop_celebration_snowballs.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowball storm'**
+  String get shop_celebration_snowballs;
+
+  /// No description provided for @shop_celebration_pinata.
+  ///
+  /// In en, this message translates to:
+  /// **'Piñata'**
+  String get shop_celebration_pinata;
+
+  /// No description provided for @shop_celebration_trophy.
+  ///
+  /// In en, this message translates to:
+  /// **'Trophy lift'**
+  String get shop_celebration_trophy;
+
+  /// No description provided for @shop_celebration_pumpkin.
+  ///
+  /// In en, this message translates to:
+  /// **'Pumpkin head'**
+  String get shop_celebration_pumpkin;
+
+  /// No description provided for @shop_celebration_ducks.
+  ///
+  /// In en, this message translates to:
+  /// **'Raining ducks'**
+  String get shop_celebration_ducks;
+
+  /// No description provided for @shop_celebration_wave.
+  ///
+  /// In en, this message translates to:
+  /// **'The wave'**
+  String get shop_celebration_wave;
+
+  /// No description provided for @shop_card_snow.
+  ///
+  /// In en, this message translates to:
+  /// **'Snow match'**
+  String get shop_card_snow;
+
+  /// No description provided for @shop_card_carnival.
+  ///
+  /// In en, this message translates to:
+  /// **'Carnival night'**
+  String get shop_card_carnival;
+
+  /// No description provided for @shop_card_podium.
+  ///
+  /// In en, this message translates to:
+  /// **'Trophy ceremony'**
+  String get shop_card_podium;
+
+  /// No description provided for @shop_card_spooky.
+  ///
+  /// In en, this message translates to:
+  /// **'Haunted pitch'**
+  String get shop_card_spooky;
+
+  /// No description provided for @shop_card_rain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rainy match'**
+  String get shop_card_rain;
+
+  /// No description provided for @shop_card_street.
+  ///
+  /// In en, this message translates to:
+  /// **'Street football'**
+  String get shop_card_street;
+
+  /// No description provided for @shop_shirt_knit.
+  ///
+  /// In en, this message translates to:
+  /// **'Knitted'**
+  String get shop_shirt_knit;
+
+  /// No description provided for @shop_shirt_harlequin.
+  ///
+  /// In en, this message translates to:
+  /// **'Harlequin'**
+  String get shop_shirt_harlequin;
+
+  /// No description provided for @shop_shirt_gold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get shop_shirt_gold;
+
+  /// No description provided for @shop_shirt_bones.
+  ///
+  /// In en, this message translates to:
+  /// **'Skeleton'**
+  String get shop_shirt_bones;
+
+  /// No description provided for @shop_shirt_ducky.
+  ///
+  /// In en, this message translates to:
+  /// **'Rubber ducks'**
+  String get shop_shirt_ducky;
+
+  /// No description provided for @shop_shirt_melon.
+  ///
+  /// In en, this message translates to:
+  /// **'Watermelon'**
+  String get shop_shirt_melon;
+
+  /// No description provided for @shop_shirt_neon.
+  ///
+  /// In en, this message translates to:
+  /// **'Neon'**
+  String get shop_shirt_neon;
+
+  /// No description provided for @shop_hat_cap.
+  ///
+  /// In en, this message translates to:
+  /// **'Baseball cap'**
+  String get shop_hat_cap;
+
+  /// No description provided for @shop_hat_viking.
+  ///
+  /// In en, this message translates to:
+  /// **'Viking helmet'**
+  String get shop_hat_viking;
+
+  /// No description provided for @shop_hat_propeller.
+  ///
+  /// In en, this message translates to:
+  /// **'Propeller hat'**
+  String get shop_hat_propeller;
+
+  /// No description provided for @shop_hat_crown.
+  ///
+  /// In en, this message translates to:
+  /// **'Crown'**
+  String get shop_hat_crown;
+
+  /// No description provided for @shop_hat_cowboy.
+  ///
+  /// In en, this message translates to:
+  /// **'Cowboy hat'**
+  String get shop_hat_cowboy;
+
+  /// No description provided for @shop_hat_chef.
+  ///
+  /// In en, this message translates to:
+  /// **'Chef’s hat'**
+  String get shop_hat_chef;
+
+  /// No description provided for @shop_hat_bobble.
+  ///
+  /// In en, this message translates to:
+  /// **'Bobble hat'**
+  String get shop_hat_bobble;
+
+  /// No description provided for @shop_hat_jester.
+  ///
+  /// In en, this message translates to:
+  /// **'Jester hat'**
+  String get shop_hat_jester;
+
+  /// No description provided for @shop_hat_laurel.
+  ///
+  /// In en, this message translates to:
+  /// **'Laurel wreath'**
+  String get shop_hat_laurel;
+
+  /// No description provided for @shop_hat_witch.
+  ///
+  /// In en, this message translates to:
+  /// **'Witch’s hat'**
+  String get shop_hat_witch;
+
+  /// No description provided for @shop_emoji_duck.
+  ///
+  /// In en, this message translates to:
+  /// **'TippDuck'**
+  String get shop_emoji_duck;
+
+  /// No description provided for @emoji_duck_laugh.
+  ///
+  /// In en, this message translates to:
+  /// **'Laughing duck'**
+  String get emoji_duck_laugh;
+
+  /// No description provided for @emoji_duck_cool.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool duck in sunglasses'**
+  String get emoji_duck_cool;
+
+  /// No description provided for @emoji_duck_love.
+  ///
+  /// In en, this message translates to:
+  /// **'Duck in love'**
+  String get emoji_duck_love;
+
+  /// No description provided for @emoji_duck_cry.
+  ///
+  /// In en, this message translates to:
+  /// **'Crying duck'**
+  String get emoji_duck_cry;
+
+  /// No description provided for @emoji_duck_angry.
+  ///
+  /// In en, this message translates to:
+  /// **'Angry duck'**
+  String get emoji_duck_angry;
+
+  /// No description provided for @emoji_duck_shock.
+  ///
+  /// In en, this message translates to:
+  /// **'Surprised duck'**
+  String get emoji_duck_shock;
+
   /// No description provided for @shop_cards.
   ///
   /// In en, this message translates to:
@@ -8826,6 +9144,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shirt'**
   String get room_shirt;
+
+  /// No description provided for @room_hats.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hats'**
+  String get room_hats;
+
+  /// No description provided for @room_hat_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No hat'**
+  String get room_hat_none;
 
   /// No description provided for @room_badge.
   ///

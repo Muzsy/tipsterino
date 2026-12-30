@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/hats/hats.dart';
 import 'package:tipsterino/src/features/profile/presentation/level_reward_labels.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/level_looks_providers.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
@@ -82,6 +83,8 @@ class _Step extends ConsumerWidget {
     final title = loc.lookTitle(
       ref.watch(lookProvider(entry.profile.id)).valueOrNull,
     );
+    // In the place of the crown.
+    final hasHat = ref.watch(hatProvider(entry.profile.id)).valueOrNull != null;
     Text line(String text, TextStyle? style) => Text(
       text,
       textAlign: TextAlign.center,
@@ -100,7 +103,9 @@ class _Step extends ConsumerWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (rank == 1)
+                  if (hasHat)
+                    const SizedBox(height: 34)
+                  else if (rank == 1)
                     SvgPicture.asset(
                       'assets/reactions/crown.svg',
                       height: 34,

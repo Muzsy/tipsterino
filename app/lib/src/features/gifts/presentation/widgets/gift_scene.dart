@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/shared/widgets/scene_player.dart';
 
 import '../../domain/gift.dart';
 
@@ -14,7 +14,7 @@ typedef _Actor = ({String asset, Offset Function(double seconds) at});
 /// The celebration of a gift: a short scene on the pitch. It plays once and ends as
 /// it is drawn; a tap plays it again. With animations switched off, or without
 /// [isPlaying], only its end is shown.
-class GiftScene extends StatefulWidget {
+class GiftScene extends StatelessWidget {
   const GiftScene(this.gift, {super.key, this.isPlaying = true, this.radius});
 
   final Gift gift;
@@ -23,50 +23,9 @@ class GiftScene extends StatefulWidget {
   /// Of the corners. Null: the same as the cards.
   final double? radius;
 
-  /// Of the drawings.
-  static const _size = Size(320, 190);
-
   static const _duration = Duration(seconds: 5);
 
-  @override
-  State<GiftScene> createState() => _GiftSceneState();
-}
-
-class _GiftSceneState extends State<GiftScene>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _progress = AnimationController(
-    vsync: this,
-    duration: GiftScene._duration,
-    value: 1,
-  );
-  bool _hasStarted = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_hasStarted) return;
-    _hasStarted = true;
-    _play();
-  }
-
-  void _play() {
-    if (!widget.isPlaying || MediaQuery.disableAnimationsOf(context)) return;
-    _progress.forward(from: 0);
-  }
-
-  @override
-  void didUpdateWidget(GiftScene oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.gift != widget.gift) _play();
-  }
-
-  @override
-  void dispose() {
-    _progress.dispose();
-    super.dispose();
-  }
-
-  List<_Actor> get _actors => switch (widget.gift) {
+  List<_Actor> get _actors => switch (gift) {
     // The scorer comes from the left on the knees.
     Gift.slide => [
       (
@@ -98,7 +57,7 @@ class _GiftSceneState extends State<GiftScene>
         at: (seconds) => Offset(
           0,
           -38 *
-              pow(1 - seconds / GiftScene._duration.inSeconds, 1.4) *
+              pow(1 - seconds / _duration.inSeconds, 1.4) *
               sin(seconds * pi / 0.9).abs(),
         ),
       ),
@@ -108,48 +67,30 @@ class _GiftSceneState extends State<GiftScene>
 
   Widget _drawing(String name) => SvgPicture.asset(
     'assets/gifts/$name.svg',
-    width: GiftScene._size.width,
-    height: GiftScene._size.height,
+    width: ScenePlayer.size.width,
+    height: ScenePlayer.size.height,
     excludeFromSemantics: true,
   );
 
   @override
-  Widget build(BuildContext context) {
-    final radius = widget.radius;
-    final scene = ClipRRect(
-      borderRadius: radius == null
-          ? AppSkin.of(context).cardRadius
-          : BorderRadius.circular(radius),
-      child: AspectRatio(
-        aspectRatio: GiftScene._size.aspectRatio,
-        child: FittedBox(
-          child: SizedBox.fromSize(
-            size: GiftScene._size,
-            child: Stack(
-              children: [
-                _drawing('${widget.gift.name}_back'),
-                for (final actor in _actors)
-                  AnimatedBuilder(
-                    animation: _progress,
-                    builder: (_, child) => Transform.translate(
-                      offset: actor.at(
-                        _progress.value * GiftScene._duration.inSeconds,
-                      ),
-                      child: child,
-                    ),
-                    child: _drawing(actor.asset),
-                  ),
-              ],
+  Widget build(BuildContext context) => ScenePlayer(
+    scene: gift,
+    duration: _duration,
+    isPlaying: isPlaying,
+    radius: radius,
+    builder: (_, progress) => Stack(
+      children: [
+        _drawing('${gift.name}_back'),
+        for (final actor in _actors)
+          AnimatedBuilder(
+            animation: progress,
+            builder: (_, child) => Transform.translate(
+              offset: actor.at(progress.value * _duration.inSeconds),
+              child: child,
             ),
+            child: _drawing(actor.asset),
           ),
-        ),
-      ),
-    );
-    if (!widget.isPlaying) return scene;
-    return GestureDetector(
-      excludeFromSemantics: true,
-      onTap: _play,
-      child: scene,
-    );
-  }
+      ],
+    ),
+  );
 }

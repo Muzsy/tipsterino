@@ -2,11 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/auth/auth.dart';
+import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
+import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/hats/hats.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 
 import '../../domain/shop.dart';
+import '../shop_colors.dart';
+import 'celebration_scene.dart';
 import 'emoji_picture.dart';
 import 'styled_hero_box.dart';
 import 'team_crest.dart';
@@ -40,14 +46,43 @@ class ShopPreview extends StatelessWidget {
           child: Center(child: TeamCrest(product, size: isLarge ? 120 : 64)),
         );
       case ShopItemKind.shirt:
+        final shirt = ReadyShirt.tryParse(product.code)!.shirt;
         return StyledHeroBox(
-          child: Center(child: _Shirt(product, isLarge: isLarge)),
+          child: Center(
+            child: isLarge
+                ? _OnUser(shirt: shirt)
+                : ShirtPicture(shirt, width: 116),
+          ),
+        );
+      case ShopItemKind.hat:
+        final hat = Hat.tryParse(product.code)!;
+        return StyledHeroBox(
+          child: Center(child: isLarge ? _OnUser(hat: hat) : _SmallHat(hat)),
         );
       case ShopItemKind.challengeCard:
         return StyledHeroBox(
           card: product,
-          child: _Score(height: height, isLarge: isLarge),
+          isPlain: !isLarge,
+          child: !isLarge && CardColors.of(product)!.picture != null
+              // The picture can be seen better without it.
+              ? SizedBox(height: height)
+              : _Score(height: height, isLarge: isLarge),
         );
+      case ShopItemKind.celebration when CelebrationScene.has(product):
+        final scene = CelebrationScene(product, isPlaying: isLarge);
+        // As high as the other small ones.
+        return isLarge
+            ? scene
+            : ClipRRect(
+                borderRadius: AppSkin.of(context).cardRadius,
+                child: SizedBox(
+                  height: height + 32,
+                  child: FittedBox(
+                    fit: BoxFit.cover,
+                    child: SizedBox(width: 320, child: scene),
+                  ),
+                ),
+              );
       case ShopItemKind.celebration:
         return StyledHeroBox(
           celebration: product,
@@ -73,32 +108,68 @@ class ShopPreview extends StatelessWidget {
   }
 }
 
-/// The big one has the name of the user.
-class _Shirt extends ConsumerWidget {
-  const _Shirt(this.product, {required this.isLarge});
+/// The user with something new on, and with everything else that is worn.
+class _OnUser extends ConsumerWidget {
+  const _OnUser({this.hat, this.shirt});
 
-  final ShopProduct product;
-  final bool isLarge;
+  /// Null for the one that is worn.
+  final Hat? hat;
+  final Shirt? shirt;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final shirt = ReadyShirt.values
-        .firstWhere((ready) => ready.code == product.code)
-        .shirt;
-    return isLarge
-        ? ShirtPicture(
-            shirt,
-            name:
-                ref
-                    .watch(profileProvider(null))
-                    .valueOrNull
-                    ?.profile
-                    .nickname ??
-                '',
-            width: 180,
-          )
-        : ShirtPicture(shirt, width: 116);
+    final userId = ref.watch(currentUserIdProvider) ?? '';
+    final profile =
+        ref.watch(profileProvider(null)).valueOrNull?.profile ??
+        FriendProfile(id: userId, nickname: '');
+    final hat = this.hat ?? ref.watch(hatProvider(userId)).valueOrNull;
+    final shirt = this.shirt ?? ref.watch(shirtProvider(userId)).valueOrNull;
+    return Padding(
+      // The place of a hat over the avatar.
+      padding: EdgeInsets.only(top: hat == null ? 0 : 40),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          spacing: 12,
+          children: [
+            ProfileAvatar.wearing(
+              profile: profile,
+              look: null,
+              hat: hat,
+              radius: 48,
+            ),
+            if (shirt != null)
+              ShirtPicture(shirt, name: profile.nickname, width: 150),
+          ],
+        ),
+      ),
+    );
   }
+}
+
+/// On the avatar of the user, as big as the picture of a shirt.
+class _SmallHat extends ConsumerWidget {
+  const _SmallHat(this.hat);
+
+  final Hat hat;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => SizedBox(
+    height: 116 * 1.07,
+    child: Align(
+      alignment: Alignment.bottomCenter,
+      child: ProfileAvatar.wearing(
+        profile:
+            ref.watch(profileProvider(null)).valueOrNull?.profile ??
+            const FriendProfile(id: '', nickname: ''),
+        look: null,
+        hat: hat,
+        radius: 37,
+      ),
+    ),
+  );
 }
 
 /// Stands for the score of a challenge.

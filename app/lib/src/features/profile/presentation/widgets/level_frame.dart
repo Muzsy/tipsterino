@@ -15,11 +15,15 @@ class FramedPicture extends StatelessWidget {
     super.key,
     required this.radius,
     required this.look,
+    this.hasHat = false,
     required this.picture,
   });
 
   final double radius;
   final LevelLook? look;
+
+  /// Whether the top is covered.
+  final bool hasHat;
 
   /// Builds the picture with the radius that is left for it.
   final Widget Function(double radius) picture;
@@ -50,6 +54,7 @@ class FramedPicture extends StatelessWidget {
                 frame: frame,
                 color: look?.color,
                 plate: look?.plate,
+                isUpsideDown: hasHat,
               ),
             ),
           ],
@@ -73,15 +78,24 @@ class FramedPicture extends StatelessWidget {
 }
 
 /// The ring of a frame: a thin one, then a thick one, then a star more on it for
-/// each further frame. Past the last one the level is on it.
+/// each further frame. Past the last one the level is on it. They are at the top.
 class LevelRing extends StatelessWidget {
-  const LevelRing({super.key, required this.frame, this.color, this.plate});
+  const LevelRing({
+    super.key,
+    required this.frame,
+    this.color,
+    this.plate,
+    this.isUpsideDown = false,
+  });
 
   final LevelFrameKind frame;
 
   /// Null for the colour of the page.
   final FrameColor? color;
   final int? plate;
+
+  /// The stars and the level are at the bottom then.
+  final bool isUpsideDown;
 
   @override
   Widget build(BuildContext context) {
@@ -92,6 +106,7 @@ class LevelRing extends StatelessWidget {
           isThin: frame == LevelFrameKind.substitute,
           stars: math.max(0, frame.index - 1),
           plate: plate,
+          isUpsideDown: isUpsideDown,
           colors: color?.colors ?? [colors.primary],
           background: colors.surface,
           plateStyle: TextStyle(
@@ -110,6 +125,7 @@ class _RingPainter extends CustomPainter {
     required this.isThin,
     required this.stars,
     required this.plate,
+    required this.isUpsideDown,
     required this.colors,
     required this.background,
     required this.plateStyle,
@@ -118,6 +134,7 @@ class _RingPainter extends CustomPainter {
   final bool isThin;
   final int stars;
   final int? plate;
+  final bool isUpsideDown;
   final List<Color> colors;
   final Color background;
   final TextStyle plateStyle;
@@ -145,14 +162,21 @@ class _RingPainter extends CustomPainter {
 
     final mark = Paint()..color = colors.first;
     if (plate case final plate?) {
-      _paintPlate(canvas, center.translate(0, -radius), outer, plate, mark);
+      _paintPlate(
+        canvas,
+        center.translate(0, isUpsideDown ? radius : -radius),
+        outer,
+        plate,
+        mark,
+      );
       return;
     }
     final starRadius = outer * 0.17;
-    // Side by side, centered at the top.
+    // Side by side, centered.
     final step = 2.2 * starRadius / radius;
     for (var i = 0; i < stars; i++) {
-      final angle = -math.pi / 2 + (i - (stars - 1) / 2) * step;
+      final middle = isUpsideDown ? math.pi / 2 : -math.pi / 2;
+      final angle = middle + (i - (stars - 1) / 2) * step;
       final star = _star(
         center + Offset.fromDirection(angle, radius),
         starRadius,
@@ -212,6 +236,7 @@ class _RingPainter extends CustomPainter {
       old.isThin != isThin ||
       old.stars != stars ||
       old.plate != plate ||
+      old.isUpsideDown != isUpsideDown ||
       old.colors != colors ||
       old.background != background ||
       old.plateStyle != plateStyle;

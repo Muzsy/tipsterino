@@ -4421,6 +4421,177 @@ class AppLocalizationsHu extends AppLocalizations {
   String get shop_shirt_nineties => '90-es évek';
 
   @override
+  String get shop_shelves => 'Polcok';
+
+  @override
+  String get shop_shelf_now => 'Most';
+
+  @override
+  String get shop_shelf_challenge => 'Kihívás';
+
+  @override
+  String get shop_shelf_team => 'Csapat';
+
+  @override
+  String get shop_new => 'Új a boltban';
+
+  @override
+  String get shop_hats => 'Sapkák';
+
+  @override
+  String get shop_hats_hint =>
+      'Bármelyik avatarra jó, és mindenhol látszik, ahol az avatarod.';
+
+  @override
+  String get shop_season_snow => 'Havas meccs';
+
+  @override
+  String get shop_season_carnival => 'Karnevál';
+
+  @override
+  String get shop_season_finals => 'A döntők hónapja';
+
+  @override
+  String get shop_season_halloween => 'Halloween';
+
+  @override
+  String shop_season_until(String day, String isFirst) {
+    String _temp0 = intl.Intl.selectLogic(isFirst, {
+      'yes': '$day-jéig kapható',
+      'other': '$day-ig kapható',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get shop_season_again =>
+      'Jövőre újra kapható. Amit megveszel, a tiéd marad.';
+
+  @override
+  String shop_season_next(String day) {
+    return 'A következő kollekció kezdete: $day';
+  }
+
+  @override
+  String shop_season_item(String until) {
+    return '$until, jövőre újra. Ha megveszed, a tiéd marad.';
+  }
+
+  @override
+  String get shop_season_kept => 'Már a tiéd, és az is marad.';
+
+  @override
+  String get shop_season_over => 'Most nem kapható, de a tiéd, és hordhatod.';
+
+  @override
+  String get shop_celebration_snowballs => 'Hógolyózápor';
+
+  @override
+  String get shop_celebration_pinata => 'Piñata';
+
+  @override
+  String get shop_celebration_trophy => 'Kupaemelés';
+
+  @override
+  String get shop_celebration_pumpkin => 'Tökfej';
+
+  @override
+  String get shop_celebration_ducks => 'Kacsaeső';
+
+  @override
+  String get shop_celebration_wave => 'Hullámzás';
+
+  @override
+  String get shop_card_snow => 'Havas meccs';
+
+  @override
+  String get shop_card_carnival => 'Karneváli este';
+
+  @override
+  String get shop_card_podium => 'Díjátadó';
+
+  @override
+  String get shop_card_spooky => 'Kísértetpálya';
+
+  @override
+  String get shop_card_rain => 'Esős meccs';
+
+  @override
+  String get shop_card_street => 'Grund';
+
+  @override
+  String get shop_shirt_knit => 'Kötött';
+
+  @override
+  String get shop_shirt_harlequin => 'Harlekin';
+
+  @override
+  String get shop_shirt_gold => 'Arany';
+
+  @override
+  String get shop_shirt_bones => 'Csontvázas';
+
+  @override
+  String get shop_shirt_ducky => 'Kacsás';
+
+  @override
+  String get shop_shirt_melon => 'Dinnyés';
+
+  @override
+  String get shop_shirt_neon => 'Neon';
+
+  @override
+  String get shop_hat_cap => 'Baseballsapka';
+
+  @override
+  String get shop_hat_viking => 'Vikingsisak';
+
+  @override
+  String get shop_hat_propeller => 'Propelleres sapka';
+
+  @override
+  String get shop_hat_crown => 'Korona';
+
+  @override
+  String get shop_hat_cowboy => 'Cowboykalap';
+
+  @override
+  String get shop_hat_chef => 'Séfsapka';
+
+  @override
+  String get shop_hat_bobble => 'Bojtos sapka';
+
+  @override
+  String get shop_hat_jester => 'Bolondsapka';
+
+  @override
+  String get shop_hat_laurel => 'Babérkoszorú';
+
+  @override
+  String get shop_hat_witch => 'Boszorkány­kalap';
+
+  @override
+  String get shop_emoji_duck => 'TippDuck';
+
+  @override
+  String get emoji_duck_laugh => 'Hápogva nevető kacsa';
+
+  @override
+  String get emoji_duck_cool => 'Laza kacsa napszemüvegben';
+
+  @override
+  String get emoji_duck_love => 'Szerelmes kacsa';
+
+  @override
+  String get emoji_duck_cry => 'Bőgő kacsa';
+
+  @override
+  String get emoji_duck_angry => 'Dühös kacsa';
+
+  @override
+  String get emoji_duck_shock => 'Meglepett kacsa';
+
+  @override
   String get shop_cards => 'Kihíváskártyák';
 
   @override
@@ -5576,6 +5747,12 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get room_shirt => 'Mez';
+
+  @override
+  String get room_hats => 'Sapkáid';
+
+  @override
+  String get room_hat_none => 'Sapka nélkül';
 
   @override
   String get room_badge => 'Jelvény';

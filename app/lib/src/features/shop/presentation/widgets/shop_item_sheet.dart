@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 
+import 'package:tipsterino/src/features/hats/hats.dart';
 import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/features/teams/presentation/state/teams_providers.dart';
 import 'package:tipsterino/src/shared/widgets/pop_in.dart';
 
 import '../../domain/shop.dart';
+import '../shop_labels.dart';
 import '../state/shop_providers.dart';
 import 'duck_icon.dart';
 import 'duck_splash.dart';
@@ -58,6 +60,11 @@ class _ShopItemSheetState extends ConsumerState<ShopItemSheet> {
         ..invalidate(shirtLoaderProvider)
         ..invalidate(myShirtProvider);
     }
+    if (widget.product.kind == ShopItemKind.hat) {
+      ref
+        ..invalidate(hatLoaderProvider)
+        ..invalidate(myHatsProvider);
+    }
     try {
       await ref.read(shopProvider.future);
     } catch (_) {
@@ -102,6 +109,17 @@ class _ShopItemSheetState extends ConsumerState<ShopItemSheet> {
         .use(item.product.kind, item.isUsed ? null : item.product);
     return null;
   });
+
+  /// About something of a collection. Null for what is sold all year.
+  String? _seasonNote(AppLocalizations loc, Shop shop, ShopItem item) {
+    if (item.season == null) return null;
+    if (!item.isSold) return loc.shop_season_over;
+    if (item.isOwned) return loc.shop_season_kept;
+    final current = shop.season;
+    return current == null
+        ? null
+        : loc.shop_season_item(loc.shopUntil(current.day));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -151,6 +169,8 @@ class _ShopItemSheetState extends ConsumerState<ShopItemSheet> {
               onPressed: _isSending ? null : () => _use(item),
               child: Text(loc.shop_use),
             ),
+          if (_seasonNote(loc, shop, item) case final note?)
+            Text(note, textAlign: TextAlign.center),
           if (_error case final error?)
             Semantics(
               liveRegion: true,

@@ -12,6 +12,17 @@ class FakeShopRepository implements ShopRepository {
     'card_night': 10,
     'new_thing': 1,
   };
+
+  /// The collection of a product.
+  final seasons = <String, String>{};
+  final fresh = <String>{};
+
+  /// Things that only their owner still sees.
+  final unsold = <String>{};
+
+  /// As in the answer of `get_shop`.
+  Map<String, dynamic>? season;
+  Map<String, dynamic>? nextSeason;
   final owned = <String>{};
   final used = <String>{};
   final rewards = <String, int>{};
@@ -38,12 +49,17 @@ class FakeShopRepository implements ShopRepository {
         'machine': 0,
         'max_machine': 3,
       },
+      'season': season,
+      'next_season': nextSeason,
       'items': [
         for (final MapEntry(key: code, value: price) in prices.entries)
           {
             'code': code,
             'kind': 'something',
             'price': price,
+            'season': seasons[code],
+            'is_new': fresh.contains(code),
+            'is_sold': !unsold.contains(code),
             'is_owned': owned.contains(code),
             'is_used': used.contains(code),
             'can_use': isCaptain || !code.startsWith('crest_'),

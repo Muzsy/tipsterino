@@ -18,6 +18,13 @@ enum ShirtPattern {
   galaxy(isReadyMade: true),
   ice(isReadyMade: true),
   nineties(isReadyMade: true),
+  ducky(isReadyMade: true),
+  melon(isReadyMade: true),
+  neon(isReadyMade: true),
+  knit(isReadyMade: true),
+  harlequin(isReadyMade: true),
+  gold(isReadyMade: true),
+  bones(isReadyMade: true),
 
   /// Of the first players. It has OG on it instead of a number.
   og(isReadyMade: true);
@@ -204,6 +211,77 @@ enum ReadyShirt {
       second: ShirtColor.teal,
       sleeves: ShirtColor.yellow,
       number: 1,
+    ),
+  ),
+
+  ducky(
+    'shirt_ducky',
+    Shirt(
+      pattern: ShirtPattern.ducky,
+      main: ShirtColor.sky,
+      second: ShirtColor.blue,
+      sleeves: ShirtColor.yellow,
+      number: 2,
+    ),
+  ),
+  melon(
+    'shirt_melon',
+    Shirt(
+      pattern: ShirtPattern.melon,
+      main: ShirtColor.red,
+      second: ShirtColor.green,
+      sleeves: ShirtColor.green,
+      number: 5,
+    ),
+  ),
+  neon(
+    'shirt_neon',
+    Shirt(
+      pattern: ShirtPattern.neon,
+      main: ShirtColor.purple,
+      second: ShirtColor.pink,
+      sleeves: ShirtColor.teal,
+      number: 84,
+    ),
+  ),
+  knit(
+    'shirt_knit',
+    Shirt(
+      pattern: ShirtPattern.knit,
+      main: ShirtColor.red,
+      second: ShirtColor.blue,
+      sleeves: ShirtColor.blue,
+      number: 24,
+    ),
+  ),
+  harlequin(
+    'shirt_harlequin',
+    Shirt(
+      pattern: ShirtPattern.harlequin,
+      main: ShirtColor.purple,
+      second: ShirtColor.yellow,
+      sleeves: ShirtColor.teal,
+      number: 8,
+    ),
+  ),
+  gold(
+    'shirt_gold',
+    Shirt(
+      pattern: ShirtPattern.gold,
+      main: ShirtColor.burgundy,
+      second: ShirtColor.orange,
+      sleeves: ShirtColor.yellow,
+      number: 1,
+    ),
+  ),
+  bones(
+    'shirt_bones',
+    Shirt(
+      pattern: ShirtPattern.bones,
+      main: ShirtColor.black,
+      second: ShirtColor.purple,
+      sleeves: ShirtColor.orange,
+      number: 13,
     ),
   ),
 

@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/gifts/domain/gift.dart';
+import 'package:tipsterino/src/features/hats/hats.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/state/period_results_providers.dart';
 import 'package:tipsterino/src/features/leaderboard/presentation/widgets/place_mark.dart';
 import 'package:tipsterino/src/features/profile/domain/level_look.dart';
@@ -14,11 +15,12 @@ import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import '../../domain/friend_profile.dart';
 
 /// Round avatar of a user, drawn by the current look. Without a drawing it shows
-/// the initials of the nickname. Around it is the frame that the user wears, and the
-/// first three of the last month have a mark.
+/// the initials of the nickname. Around it is the frame that the user wears, on it the hat, and
+/// the first three of the last month have a mark.
 class ProfileAvatar extends ConsumerWidget {
   const ProfileAvatar({super.key, required this.profile, this.radius = 20})
     : look = null,
+      hat = null,
       _isPreview = false;
 
   /// With this look, and without anything else of the user. For choosing.
@@ -26,6 +28,7 @@ class ProfileAvatar extends ConsumerWidget {
     super.key,
     required this.profile,
     required this.look,
+    this.hat,
     this.radius = 20,
   }) : _isPreview = true;
 
@@ -54,11 +57,12 @@ class ProfileAvatar extends ConsumerWidget {
   final FriendProfile profile;
   final double radius;
   final LevelLook? look;
+  final Hat? hat;
   final bool _isPreview;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (_isPreview) return _framed(context, look);
+    if (_isPreview) return _framed(context, look, hat);
     final place = ref.watch(
       monthWinnersProvider.select(
         (winners) => winners.valueOrNull?[profile.id],
@@ -67,6 +71,7 @@ class ProfileAvatar extends ConsumerWidget {
     final picture = _framed(
       context,
       ref.watch(lookProvider(profile.id)).valueOrNull,
+      ref.watch(hatProvider(profile.id)).valueOrNull,
     );
     if (place == null) return picture;
     return Stack(
@@ -86,10 +91,37 @@ class ProfileAvatar extends ConsumerWidget {
     );
   }
 
-  Widget _framed(BuildContext context, LevelLook? look) => FramedPicture(
-    radius: radius,
-    look: look,
-    picture: (radius) => _picture(context, radius),
+  /// Up to this there is a list around it, without a place for a hat over it.
+  static const _largestInList = 28.0;
+
+  Widget _framed(BuildContext context, LevelLook? look, Hat? hat) {
+    if (hat == null || radius > _largestInList) {
+      return _dressed(context, look, hat, radius);
+    }
+    return SizedBox.square(
+      dimension: radius * 2,
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        child: _dressed(context, look, hat, radius * 0.76),
+      ),
+    );
+  }
+
+  Widget _dressed(
+    BuildContext context,
+    LevelLook? look,
+    Hat? hat,
+    double radius,
+  ) => HatOn(
+    hat: hat,
+    diameter: radius * 2,
+    isFramed: look?.frame != null,
+    child: FramedPicture(
+      radius: radius,
+      look: look,
+      hasHat: hat != null,
+      picture: (radius) => _picture(context, radius),
+    ),
   );
 
   Widget _picture(BuildContext context, double radius) {

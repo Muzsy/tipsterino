@@ -21,6 +21,7 @@ class StyledHeroBox extends StatefulWidget {
     this.rounds = 1,
     this.restAt = 1,
     this.canReplay = true,
+    this.isPlain = false,
     required this.child,
   });
 
@@ -36,6 +37,9 @@ class StyledHeroBox extends StatefulWidget {
 
   /// Whether a tap plays the celebration again.
   final bool canReplay;
+
+  /// Without text over it: the picture of a card is as bright as it can be.
+  final bool isPlain;
   final Widget child;
 
   @override
@@ -101,14 +105,24 @@ class _StyledHeroBoxState extends State<StyledHeroBox>
   @override
   Widget build(BuildContext context) {
     final StyledHeroBox(:card, :celebration) = widget;
+    final colors = CardColors.of(card ?? celebration);
     Widget box = HeroBox(
       background: card == null && celebration == null
           ? null
           : CustomPaint(
-              painter: ChallengeCardPainter(card ?? celebration!),
+              painter: colors?.picture == null
+                  ? ChallengeCardPainter(card ?? celebration!)
+                  : null,
               foregroundPainter: celebration == null
                   ? null
                   : CelebrationPainter(celebration, _progress),
+              child: switch (colors?.picture) {
+                final picture? => _CardPicture(
+                  picture,
+                  shade: widget.isPlain ? null : colors!.back.first,
+                ),
+                null => null,
+              },
             ),
       child: widget.child,
     );
@@ -119,9 +133,19 @@ class _StyledHeroBoxState extends State<StyledHeroBox>
         child: box,
       );
     }
-    final colors = CardColors.of(card ?? celebration);
     if (colors == null) return box;
-    final theme = Theme.of(context);
+    var theme = Theme.of(context);
+    if (colors.picture != null) {
+      theme = theme.copyWith(
+        textTheme: _glowing(theme.textTheme, colors.back.first),
+      );
+    }
+    if (colors.picture != null) {
+      box = DefaultTextStyle.merge(
+        style: TextStyle(shadows: _glow(colors.back.first)),
+        child: box,
+      );
+    }
     final skin = AppSkin.of(context);
     return Theme(
       data: theme.copyWith(
@@ -139,4 +163,60 @@ class _StyledHeroBoxState extends State<StyledHeroBox>
       child: box,
     );
   }
+}
+
+class _CardPicture extends StatelessWidget {
+  const _CardPicture(this.name, {required this.shade});
+
+  final String name;
+
+  /// Over the picture, behind the text. Null for none.
+  final Color? shade;
+
+  @override
+  Widget build(BuildContext context) {
+    final picture = Image.asset(
+      'assets/shop/cards/$name${shade == null ? '_small' : ''}.webp',
+      width: double.infinity,
+      height: double.infinity,
+      fit: BoxFit.cover,
+      filterQuality: FilterQuality.medium,
+      excludeFromSemantics: true,
+      gaplessPlayback: true,
+    );
+    return shade == null
+        ? picture
+        : DecoratedBox(
+            position: DecorationPosition.foreground,
+            decoration: BoxDecoration(color: shade!.withValues(alpha: 0.35)),
+            child: picture,
+          );
+  }
+}
+
+List<Shadow> _glow(Color color) => [
+  for (final blur in const [2.0, 4.0, 8.0])
+    Shadow(color: color, blurRadius: blur),
+];
+
+/// Text that can be read on every part of a picture.
+TextTheme _glowing(TextTheme styles, Color color) {
+  TextStyle? glow(TextStyle? style) => style?.copyWith(shadows: _glow(color));
+  return TextTheme(
+    displayLarge: glow(styles.displayLarge),
+    displayMedium: glow(styles.displayMedium),
+    displaySmall: glow(styles.displaySmall),
+    headlineLarge: glow(styles.headlineLarge),
+    headlineMedium: glow(styles.headlineMedium),
+    headlineSmall: glow(styles.headlineSmall),
+    titleLarge: glow(styles.titleLarge),
+    titleMedium: glow(styles.titleMedium),
+    titleSmall: glow(styles.titleSmall),
+    bodyLarge: glow(styles.bodyLarge),
+    bodyMedium: glow(styles.bodyMedium),
+    bodySmall: glow(styles.bodySmall),
+    labelLarge: glow(styles.labelLarge),
+    labelMedium: glow(styles.labelMedium),
+    labelSmall: glow(styles.labelSmall),
+  );
 }

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+<linearGradient id="c5" x2="0" y2="1">
+<stop offset="0" stop-color="#22364a"/>
+<stop offset="0.5" stop-color="#476a80"/>
+<stop offset="1" stop-color="#6f98a4"/>
+</linearGradient>
+<rect width="320" height="200" fill="url(#c5)"/>
+<g fill="#1a2b3b" opacity=".85">
+<path d="M-10 34Q10 4 46 18 70-6 104 14 132-8 164 12 200-10 226 14 262-6 286 18 320 6 334 36L330-10H-10Z"/>
+</g>
+<path d="M0 124H320V200H0Z" fill="#256b46"/>
+<g fill="#fff" opacity=".07">
+<path d="M-20 200L30 124h24L14 200Z"/>
+<path d="M44 200L78 124h24L78 200Z"/>
+<path d="M108 200L126 124h24L142 200Z"/>
+<path d="M172 200L174 124h24L206 200Z"/>
+<path d="M236 200L222 124h24L270 200Z"/>
+<path d="M300 200L270 124h24L334 200Z"/>
+</g>
+<g fill="#a9d6e6" opacity=".75">
+<ellipse cx="72" cy="170" rx="46" ry="9"/>
+<ellipse cx="248" cy="156" rx="38" ry="7"/>
+<ellipse cx="190" cy="188" rx="40" ry="7"/>
+</g>
+<ellipse cx="76" cy="169.4" rx="12" ry="3" opacity=".25"/>
+<g transform="translate(64 146) scale(0.6)">
+<circle cx="20" cy="20" r="18" fill="#fff" stroke="#14204a" stroke-width="2.5"/>
+<path d="M20 12l7.6 5.5-2.9 9h-9.4l-2.9-9z" fill="#14204a"/>
+<path d="M20 12V3M27.6 17.5l8-3M24.7 26.5l5 7M15.3 26.5l-5 7M12.4 17.5l-8-3" stroke="#14204a" stroke-width="2.5"/>
+</g>
+<g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round">
+<path d="M58 158q-10-8-12-18M94 158q10-8 12-18M54 166q-12-3-18-10M98 166q12-3 18-10"/>
+</g>
+<path d="M258 0L244 34H258L238 74 280 26H264L276 0Z" fill="#ffe94a"/>
+<g stroke="#dff2ff" stroke-width="2" stroke-linecap="round" opacity=".75">
+<path d="M0 0l-5 15"/>
+<path d="M168 102l-5 15"/>
+<path d="M68 76l-5 15"/>
+<path d="M30 112l-5 15"/>
+<path d="M54 20l-5 15"/>
+<path d="M140 180l-5 15"/>
+<path d="M288 22l-5 15"/>
+<path d="M168 116l-5 15"/>
+<path d="M110 82l-5 15"/>
+<path d="M114 110l-5 15"/>
+<path d="M180 10l-5 15"/>
+<path d="M308 162l-5 15"/>
+<path d="M168 186l-5 15"/>
+<path d="M90 82l-5 15"/>
+<path d="M74 40l-5 15"/>
+<path d="M120 60l-5 15"/>
+<path d="M228 142l-5 15"/>
+<path d="M68 96l-5 15"/>
+<path d="M300 112l-5 15"/>
+<path d="M264 0l-5 15"/>
+<path d="M290 140l-5 15"/>
+<path d="M48 152l-5 15"/>
+<path d="M198 36l-5 15"/>
+<path d="M80 172l-5 15"/>
+<path d="M24 180l-5 15"/>
+<path d="M30 60l-5 15"/>
+<path d="M98 2l-5 15"/>
+<path d="M228 6l-5 15"/>
+<path d="M90 72l-5 15"/>
+<path d="M14 10l-5 15"/>
+<path d="M0 10l-5 15"/>
+<path d="M48 72l-5 15"/>
+<path d="M158 6l-5 15"/>
+<path d="M0 2l-5 15"/>
+<path d="M234 60l-5 15"/>
+<path d="M200 180l-5 15"/>
+<path d="M228 172l-5 15"/>
+<path d="M318 36l-5 15"/>
+<path d="M140 152l-5 15"/>
+<path d="M24 140l-5 15"/>
+<path d="M300 0l-5 15"/>
+<path d="M308 112l-5 15"/>
+<path d="M48 96l-5 15"/>
+<path d="M180 142l-5 15"/>
+<path d="M44 60l-5 15"/>
+<path d="M300 40l-5 15"/>
+<path d="M288 82l-5 15"/>
+<path d="M8 186l-5 15"/>
+<path d="M120 162l-5 15"/>
+<path d="M294 10l-5 15"/>
+<path d="M200 110l-5 15"/>
+<path d="M168 82l-5 15"/>
+<path d="M198 116l-5 15"/>
+<path d="M290 22l-5 15"/>
+<path d="M114 180l-5 15"/>
+<path d="M0 20l-5 15"/>
+</g>
+</svg>

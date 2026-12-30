@@ -7,6 +7,7 @@ import 'package:tipsterino/src/features/badges/presentation/widgets/badge_pictur
 import 'package:tipsterino/src/features/badges/presentation/widgets/badges_card.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/hats/hats.dart';
 import 'package:tipsterino/src/features/profile/domain/level_look.dart';
 import 'package:tipsterino/src/features/profile/presentation/level_reward_labels.dart';
 import 'package:tipsterino/src/features/shirts/shirts.dart';
@@ -149,6 +150,7 @@ class RoomScene extends StatelessWidget {
                     child: PutOn(
                       worn: (
                         outfit.avatarKey,
+                        outfit.hat,
                         look?.frame,
                         look?.color,
                         look?.badges.firstOrNull,
@@ -160,6 +162,7 @@ class RoomScene extends StatelessWidget {
                           avatarKey: outfit.avatarKey,
                         ),
                         look: look,
+                        hat: outfit.hat,
                       ),
                     ),
                   ),
@@ -301,10 +304,15 @@ class _Zone extends StatelessWidget {
 }
 
 class _RoomAvatar extends StatelessWidget {
-  const _RoomAvatar({required this.profile, required this.look});
+  const _RoomAvatar({
+    required this.profile,
+    required this.look,
+    required this.hat,
+  });
 
   final FriendProfile profile;
   final LevelLook? look;
+  final Hat? hat;
 
   static const _radius = 68.0;
 
@@ -320,6 +328,7 @@ class _RoomAvatar extends StatelessWidget {
       child: ProfileAvatar.wearing(
         profile: profile,
         look: look,
+        hat: hat,
         radius: _radius,
       ),
     ),

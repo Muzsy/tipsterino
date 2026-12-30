@@ -6,6 +6,7 @@ import 'package:tipsterino/src/features/badges/domain/badge.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/gifts/domain/gift.dart';
+import 'package:tipsterino/src/features/hats/domain/hat.dart';
 import 'package:tipsterino/src/features/profile/domain/level_look.dart';
 import 'package:tipsterino/src/features/shirts/domain/shirt.dart';
 import 'package:tipsterino/src/shared/theme/frame_colors.dart';
@@ -16,6 +17,7 @@ class Outfit {
   const Outfit({
     required this.avatarKey,
     required this.shirt,
+    this.hat,
     required this.look,
   });
 
@@ -25,15 +27,19 @@ class Outfit {
   /// [ownShirtCode], the code of a [ReadyShirt], or null for none.
   final String? shirt;
 
+  final Hat? hat;
+
   /// Null while the level rewards are off.
   final LookChoice? look;
 
   Outfit withAvatar(String key) =>
-      Outfit(avatarKey: key, shirt: shirt, look: look);
+      Outfit(avatarKey: key, shirt: shirt, hat: hat, look: look);
+  Outfit withHat(Hat? hat) =>
+      Outfit(avatarKey: avatarKey, shirt: shirt, hat: hat, look: look);
   Outfit withShirt(String? code) =>
-      Outfit(avatarKey: avatarKey, shirt: code, look: look);
+      Outfit(avatarKey: avatarKey, shirt: code, hat: hat, look: look);
   Outfit withLook(LookChoice look) =>
-      Outfit(avatarKey: avatarKey, shirt: shirt, look: look);
+      Outfit(avatarKey: avatarKey, shirt: shirt, hat: hat, look: look);
 
   bool hasSameLook(Outfit other) =>
       look?.frame == other.look?.frame &&
@@ -46,12 +52,14 @@ class Outfit {
       other is Outfit &&
       other.avatarKey == avatarKey &&
       other.shirt == shirt &&
+      other.hat == hat &&
       hasSameLook(other);
 
   @override
   int get hashCode => Object.hash(
     avatarKey,
     shirt,
+    hat,
     look?.frame,
     look?.title,
     look?.color,
@@ -65,6 +73,7 @@ class Wardrobe {
     required this.profile,
     required this.rewards,
     required this.shirts,
+    this.hats,
     required this.gifts,
   });
 
@@ -76,6 +85,9 @@ class Wardrobe {
   /// Null while the shirts are off.
   final MyShirt? shirts;
 
+  /// Null while the shop is off.
+  final MyHats? hats;
+
   /// The avatars that the user got as a gift.
   final List<Gift> gifts;
 
@@ -83,6 +95,7 @@ class Wardrobe {
   Outfit get worn => Outfit(
     avatarKey: profile.avatarKey,
     shirt: shirts?.worn,
+    hat: hats?.worn,
     look: switch (rewards) {
       final rewards? => (
         frame: rewards.chosen.frame,
@@ -143,6 +156,7 @@ class Wardrobe {
         for (final gift in gifts) gift.code,
       ], ProfileAvatar.shownKey(current.avatarKey)),
       shirt: other(shirtCodes, current.shirt),
+      hat: other(hats?.owned ?? const <Hat>[], current.hat),
       look: look == null || rewards == null
           ? look
           : (

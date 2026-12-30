@@ -13,6 +13,7 @@ import 'package:tipsterino/src/features/badges/presentation/widgets/badges_card.
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/gifts/gifts.dart';
+import 'package:tipsterino/src/features/hats/hats.dart';
 import 'package:tipsterino/src/features/membership/membership.dart';
 import 'package:tipsterino/src/features/profile/domain/level_look.dart';
 import 'package:tipsterino/src/features/profile/presentation/level_reward_labels.dart';
@@ -152,7 +153,8 @@ class AvatarShelf extends StatelessWidget {
       for (final gift in wardrobe.gifts) gift.code,
       ProfileAvatar.monogramKey,
     ];
-    return _Row(
+    final hats = wardrobe.hats?.owned ?? const <Hat>[];
+    final avatars = _Row(
       columns: 4,
       inSteps: true,
       children: [
@@ -180,6 +182,49 @@ class AvatarShelf extends StatelessWidget {
               },
             ),
           ),
+      ],
+    );
+    if (hats.isEmpty) return avatars;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 16,
+      children: [
+        avatars,
+        Text(
+          loc.room_hats,
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            color: RoomStyle.of(context).onShelf,
+          ),
+        ),
+        _Row(
+          columns: 3,
+          children: [
+            for (final (i, hat) in [...hats, null].indexed)
+              ShelfItem(
+                key: ValueKey(hat?.code ?? 'hat_none'),
+                label: hat == null
+                    ? loc.room_hat_none
+                    : loc.shopProduct(ShopProduct.tryParse(hat.code)!),
+                isChosen: hat == outfit.hat,
+                tilt: hat == null ? 0 : _tilt(context, i),
+                onTap: () => onWear(outfit.withHat(hat)),
+                picture: Padding(
+                  // The place of a hat over the avatar.
+                  padding: const EdgeInsets.only(top: 30),
+                  child: ProfileAvatar.wearing(
+                    look: null,
+                    hat: hat,
+                    radius: 29,
+                    profile: FriendProfile(
+                      id: '',
+                      nickname: wardrobe.profile.nickname,
+                      avatarKey: outfit.avatarKey,
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
       ],
     );
   }

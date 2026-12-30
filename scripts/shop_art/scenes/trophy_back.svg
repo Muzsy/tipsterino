@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190">
+<linearGradient id="e3" x2="0" y2="1">
+<stop offset="0" stop-color="#0b1547"/>
+<stop offset="1" stop-color="#27409c"/>
+</linearGradient>
+<rect width="320" height="190" fill="url(#e3)"/>
+<radialGradient id="gl">
+<stop stop-color="#fff6c0"/>
+<stop offset="1" stop-color="#ffd02e" stop-opacity="0"/>
+</radialGradient>
+<circle cx="160" cy="70" r="82" fill="url(#gl)" opacity=".8"/>
+</svg>

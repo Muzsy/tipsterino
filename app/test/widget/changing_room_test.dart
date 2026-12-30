@@ -17,6 +17,7 @@ import 'package:tipsterino/src/features/badges/domain/badge.dart';
 import 'package:tipsterino/src/features/changing_room/domain/outfit.dart';
 import 'package:tipsterino/src/features/changing_room/presentation/widgets/shelf_item.dart';
 import 'package:tipsterino/src/features/gifts/gifts.dart';
+import 'package:tipsterino/src/features/hats/hats.dart';
 import 'package:tipsterino/src/features/profile/domain/level_look.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/level_looks_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
@@ -24,6 +25,7 @@ import 'package:tipsterino/src/features/shirts/shirts.dart';
 import 'package:tipsterino/src/shared/theme/app_look.dart';
 import 'package:tipsterino/src/shared/theme/frame_colors.dart';
 
+import '../support/fake_hats_repository.dart';
 import '../support/fake_level_looks_repository.dart';
 import '../support/fake_profile_repository.dart';
 import '../support/fake_shirts_repository.dart';
@@ -33,6 +35,7 @@ void main() {
   late FakeProfileRepository profiles;
   late FakeShirtsRepository shirts;
   late FakeLevelLooksRepository looks;
+  late FakeHatsRepository hats;
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
@@ -41,6 +44,7 @@ void main() {
       ..shirts = {'me': Shirt.initial}
       ..ready = [ReadyShirt.og, ReadyShirt.tiger];
     looks = FakeLevelLooksRepository();
+    hats = FakeHatsRepository();
   });
 
   Future<void> open(
@@ -50,6 +54,7 @@ void main() {
     AppLook look = AppLook.stickers,
     double textScale = 1,
     bool hasLevels = true,
+    bool hasShop = false,
   }) async {
     tester.view
       ..physicalSize = size
@@ -80,12 +85,14 @@ void main() {
           appSettingsProvider.overrideWith(
             (_) async => AppSettings({
               'own_shirt_enabled': 1,
+              if (hasShop) 'shop_enabled': 1,
               'level_rewards_enabled': hasLevels ? 1 : 0,
             }),
           ),
           profileRepositoryProvider.overrideWithValue(profiles),
           shirtsRepositoryProvider.overrideWithValue(shirts),
           levelLooksRepositoryProvider.overrideWithValue(looks),
+          hatsRepositoryProvider.overrideWithValue(hats),
         ],
         child: const TipsterinoApp(),
       ),
@@ -104,6 +111,27 @@ void main() {
 
   bool isChosen(WidgetTester tester, String key) =>
       tester.widget<ShelfItem>(find.byKey(ValueKey(key))).isChosen;
+
+  testWidgets('a hat is put on and taken off', (tester) async {
+    hats
+      ..owned = [Hat.cap, Hat.crown]
+      ..worn = {'me': Hat.cap};
+    await open(tester, hasShop: true);
+    await tap(tester, 'tab_avatar');
+    expect(isChosen(tester, 'hat_cap'), isTrue);
+    await tap(tester, 'hat_crown');
+    expect(hats.worn['me'], Hat.crown);
+    expect(isChosen(tester, 'hat_crown'), isTrue);
+    await tap(tester, 'hat_none');
+    expect(hats.worn, isEmpty);
+    expect(isChosen(tester, 'hat_none'), isTrue);
+  });
+
+  testWidgets('without a hat there is no place for them', (tester) async {
+    await open(tester, hasShop: true);
+    await tap(tester, 'tab_avatar');
+    expect(find.text(loc.room_hats), findsNothing);
+  });
 
   testWidgets('the sign and the picture on the profile lead there', (
     tester,
