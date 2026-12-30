@@ -87,8 +87,10 @@ class _AdjustBalanceDialogState extends ConsumerState<AdjustBalanceDialog> {
     super.dispose();
   }
 
-  /// A typed minus sign may also be the typographic one.
-  int? get _value => int.tryParse(_amount.text.trim().replaceAll('−', '-'));
+  /// Chosen on a button, because the number keyboard of the iPhone has no minus.
+  bool _isCredit = true;
+
+  int? get _value => int.tryParse(_amount.text.trim());
 
   @override
   Widget build(BuildContext context) {
@@ -96,10 +98,10 @@ class _AdjustBalanceDialogState extends ConsumerState<AdjustBalanceDialog> {
     final isPoints = widget.isPoints;
     return StaffFormDialog(
       title: isPoints ? loc.admin_adjust_points : loc.admin_adjust_balance,
-      submitLabel: loc.admin_adjust_balance_submit,
+      submitLabel: _isCredit ? loc.admin_adjust_credit : loc.admin_adjust_debit,
       validate: () {
         final value = _value;
-        if (value == null || value == 0 || value.abs() > _maxAmount) {
+        if (value == null || value <= 0 || value > _maxAmount) {
           return isPoints
               ? loc.admin_adjust_points_invalid(_maxAmount)
               : loc.admin_adjust_balance_invalid;
@@ -115,19 +117,27 @@ class _AdjustBalanceDialogState extends ConsumerState<AdjustBalanceDialog> {
                 isPoints ? StaffAction.adjustPoints : StaffAction.adjustBalance,
               },
               reason: _reason.text.trim(),
-              amount: _value,
+              amount: _isCredit ? _value! : -_value!,
             ),
           ),
       children: [
+        SegmentedButton<bool>(
+          showSelectedIcon: false,
+          segments: [
+            ButtonSegment(value: true, label: Text(loc.admin_adjust_credit)),
+            ButtonSegment(value: false, label: Text(loc.admin_adjust_debit)),
+          ],
+          selected: {_isCredit},
+          onSelectionChanged: (selection) =>
+              setState(() => _isCredit = selection.single),
+        ),
         TextField(
           controller: _amount,
-          keyboardType: const TextInputType.numberWithOptions(signed: true),
+          keyboardType: TextInputType.number,
           decoration: InputDecoration(
             labelText: isPoints
                 ? loc.admin_adjust_points_amount
                 : loc.admin_adjust_balance_amount,
-            helperText: loc.admin_adjust_balance_info,
-            helperMaxLines: 10,
           ),
         ),
         TextField(

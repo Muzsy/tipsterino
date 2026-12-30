@@ -267,11 +267,17 @@ void main() {
       await tap(tester, loc.admin_adjust_balance);
       await tester.enterText(field(loc.admin_reason), 'bug');
       await tester.enterText(field(loc.admin_adjust_balance_amount), '0');
-      await tap(tester, loc.admin_adjust_balance_submit);
+      await tap(tester, loc.admin_adjust_credit);
       expect(find.text(loc.admin_adjust_balance_invalid), findsOneWidget);
 
+      // Taking away is a choice, because phones have no minus sign for numbers.
       await tester.enterText(field(loc.admin_adjust_balance_amount), '-50');
-      await tap(tester, loc.admin_adjust_balance_submit);
+      await tap(tester, loc.admin_adjust_credit);
+      expect(repository.requests, isEmpty);
+      await tester.enterText(field(loc.admin_adjust_balance_amount), '50');
+      await tester.tap(find.text(loc.admin_adjust_debit));
+      await tester.pumpAndSettle();
+      await tap(tester, loc.admin_adjust_debit);
       expect(repository.requests.single.amount, -50);
       expect(repository.requests.single.actions, {StaffAction.adjustBalance});
     });
@@ -286,11 +292,11 @@ void main() {
       await tap(tester, loc.admin_adjust_points);
       await tester.enterText(field(loc.admin_reason), 'gift');
       await tester.enterText(field(loc.admin_adjust_points_amount), '1001');
-      await tap(tester, loc.admin_adjust_balance_submit);
+      await tap(tester, loc.admin_adjust_credit);
       expect(find.text(loc.admin_adjust_points_invalid(1000)), findsOneWidget);
 
       await tester.enterText(field(loc.admin_adjust_points_amount), '20');
-      await tap(tester, loc.admin_adjust_balance_submit);
+      await tap(tester, loc.admin_adjust_credit);
       final request = repository.requests.single;
       expect(request.actions, {StaffAction.adjustPoints});
       expect(request.amount, 20);
@@ -499,13 +505,10 @@ void main() {
     await tester.ensureVisible(find.text(loc.admin_adjust_points));
     await tester.pumpAndSettle();
     await tap(tester, loc.admin_adjust_points);
-    for (final text in [
-      loc.admin_adjust_balance_info,
-      loc.admin_adjust_points_reason_info,
-    ]) {
-      final paragraph = tester.renderObject<RenderParagraph>(find.text(text));
-      expect(paragraph.didExceedMaxLines, isFalse, reason: text);
-    }
+    final info = tester.renderObject<RenderParagraph>(
+      find.text(loc.admin_adjust_points_reason_info),
+    );
+    expect(info.didExceedMaxLines, isFalse);
   });
 
   testWidgets('an admin sees how many players come back', (tester) async {
