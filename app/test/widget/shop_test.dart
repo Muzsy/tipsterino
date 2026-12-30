@@ -28,6 +28,7 @@ import 'package:tipsterino/src/features/shop/presentation/screens/shop_screen.da
 import 'package:tipsterino/src/features/shop/presentation/shop_colors.dart';
 import 'package:tipsterino/src/features/shop/presentation/shop_labels.dart';
 import 'package:tipsterino/src/features/shop/presentation/widgets/duck_splash.dart';
+import 'package:tipsterino/src/features/shop/presentation/widgets/shop_item_sheet.dart';
 import 'package:tipsterino/src/features/shop/presentation/widgets/shop_preview.dart';
 import 'package:tipsterino/src/features/shop/shop.dart';
 import 'package:tipsterino/src/features/teams/presentation/state/teams_providers.dart';
@@ -593,6 +594,27 @@ void main() {
         );
       }
     }
+  });
+
+  testWidgets('only what is sold is shown when it is bought', (tester) async {
+    shop.prices.addAll({'hat_cap': 10, 'shirt_melon': 20});
+    await open(tester, '/shop');
+    Finder shown(Type type) => find.descendant(
+      of: find.byType(ShopItemSheet),
+      matching: find.byType(type),
+    );
+    await openShelf(tester, 'hats');
+    await tester.tap(find.byType(ShopPreview));
+    await tester.pumpAndSettle();
+    expect(shown(HatPicture), findsOneWidget);
+    expect(shown(ShirtPicture), findsNothing);
+    await tester.tap(find.byType(CloseButton));
+    await tester.pumpAndSettle();
+    await openShelf(tester, 'shirts');
+    await tester.tap(find.byType(ShopPreview));
+    await tester.pumpAndSettle();
+    expect(shown(ShirtPicture), findsOneWidget);
+    expect(shown(ProfileAvatar), findsNothing);
   });
 
   testWidgets('large text fits in the shop', (tester) async {
