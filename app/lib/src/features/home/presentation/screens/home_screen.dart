@@ -35,6 +35,7 @@ import 'package:tipsterino/src/features/play/play.dart';
 import 'package:tipsterino/src/features/play/presentation/widgets/home_games.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
 import 'package:tipsterino/src/features/rewards/rewards.dart';
+import 'package:tipsterino/src/features/surprises/surprises.dart';
 import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
 import 'package:tipsterino/src/features/tasks/presentation/widgets/first_steps_block.dart';
 import 'package:tipsterino/src/features/tasks/presentation/widgets/tasks_block.dart';
@@ -163,6 +164,7 @@ class HomeScreen extends ConsumerWidget {
                   ProfileHeader(isWide: isWide)
                 else
                   LookBanner(height: isWide ? 220 : 128),
+                if (!isGuest) const DayNote(),
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: isWide

@@ -29,11 +29,18 @@ import '../support/fake_shop_repository.dart';
 class _FakeSurprises implements SurprisesRepository {
   final found = <Surprise, int>{};
   bool fails = false;
+  final notes = <String, String>{};
 
   @override
   Future<int> find(Surprise surprise) async {
     if (fails) throw Exception('offline');
     return found.update(surprise, (times) => times + 1, ifAbsent: () => 1);
+  }
+
+  @override
+  Future<String?> dayNote(DateTime day, String locale) async {
+    if (fails) throw Exception('offline');
+    return notes['${day.month}-${day.day} $locale'];
   }
 }
 
@@ -155,6 +162,20 @@ void main() {
       await tester.pump();
     }
   }
+
+  testWidgets('the line of the day is on the home page', (tester) async {
+    surprises.notes['11-25 hu'] = 'Szia, kedves nap!';
+    await open(tester, '/home');
+    expect(find.text('Szia, kedves nap!'), findsOneWidget);
+    await open(tester, '/home', now: DateTime(2027, 11, 26, 12));
+    expect(find.text('Szia, kedves nap!'), findsNothing);
+    await open(tester, '/home', isEnabled: false);
+    expect(find.text('Szia, kedves nap!'), findsNothing);
+    surprises.fails = true;
+    await open(tester, '/home');
+    expect(find.byType(DayNote), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('the ducklings come only once', (tester) async {
     final semantics = tester.ensureSemantics();

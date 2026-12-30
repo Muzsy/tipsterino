@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/shared/theme/app_look.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 
@@ -23,12 +22,7 @@ class BannerWordsLayer extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (!ref.watch(surprisesEnabledProvider)) return const SizedBox.shrink();
-    final today = ref.watch(
-      clockProvider.select((clock) {
-        final now = clock.valueOrNull?.toLocal();
-        return now == null ? null : DateTime(now.year, now.month, now.day);
-      }),
-    );
+    final today = ref.watch(todayProvider);
     if (today == null) return const SizedBox.shrink();
     final loc = AppLocalizations.of(context)!;
     final words = loc.bannerCalendar.on(today);

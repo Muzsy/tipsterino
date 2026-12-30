@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
+import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 
 import '../../data/surprises_repository.dart';
@@ -23,6 +24,37 @@ final surprisesEnabledProvider = Provider.autoDispose<bool>(
     ),
   ),
 );
+
+/// The date where the user is, null until the clock has started.
+final todayProvider = Provider.autoDispose<DateTime?>(
+  (ref) => ref.watch(
+    clockProvider.select((clock) {
+      final now = clock.valueOrNull?.toLocal();
+      return now == null ? null : DateTime(now.year, now.month, now.day);
+    }),
+  ),
+);
+
+/// The line of today in a language, null on most days. Nobody misses it, so an
+/// error is not shown.
+final dayNoteProvider = FutureProvider.autoDispose.family<String?, String>((
+  ref,
+  locale,
+) async {
+  final repository = ref.watch(surprisesRepositoryProvider);
+  final today = ref.watch(todayProvider);
+  if (repository == null ||
+      today == null ||
+      !ref.watch(surprisesEnabledProvider)) {
+    return null;
+  }
+  try {
+    return await repository.dayNote(today, locale);
+  } catch (error) {
+    debugPrint('Loading the line of the day failed: $error');
+    return null;
+  }
+});
 
 /// How many times the user has found [surprise], this one included. Without the
 /// server it is 0, and what comes only once is kept for later.
