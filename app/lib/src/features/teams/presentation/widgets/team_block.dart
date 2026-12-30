@@ -3,9 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
+import 'package:tipsterino/src/shared/widgets/menu_page.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../state/teams_providers.dart';
@@ -24,7 +24,7 @@ class TeamBlock extends ConsumerWidget {
     if (match == null && !hasError) return const SizedBox.shrink();
     final loc = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
-    final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+    final now = ref.watchNow();
     final needsTips = match != null && match.canTipAt(now) && !match.iTipped;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

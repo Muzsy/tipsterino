@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
+import 'package:tipsterino/src/shared/widgets/menu_page.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../state/tasks_providers.dart';
@@ -37,11 +37,7 @@ class TasksBlock extends ConsumerWidget {
         else if (next == null)
           Text(loc.tasks_all_done)
         else
-          TaskCard(
-            task: next,
-            now: ref.watch(clockProvider).valueOrNull ?? DateTime.now(),
-            isFeatured: true,
-          ),
+          TaskCard(task: next, now: ref.watchNow(), isFeatured: true),
       ],
     );
   }

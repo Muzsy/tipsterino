@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
-import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
+import 'package:tipsterino/src/shared/widgets/menu_page.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../state/challenges_providers.dart';
@@ -24,7 +24,7 @@ class ChallengesBlock extends ConsumerWidget {
     final hasError = state.hasError && !state.isLoading;
     final challenges = state.valueOrNull ?? const [];
     if (!hasError && challenges.isEmpty) return const SizedBox.shrink();
-    final now = ref.watch(clockProvider).valueOrNull ?? DateTime.now();
+    final now = ref.watchNow();
     final sorted = [
       ...challenges.where((challenge) => challenge.needsAnswerAt(now)),
       ...challenges.where((challenge) => !challenge.needsAnswerAt(now)),
