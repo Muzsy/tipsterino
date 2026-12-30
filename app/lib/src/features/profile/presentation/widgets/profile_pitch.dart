@@ -10,7 +10,7 @@ import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/theme/room_style.dart';
 
 import '../level_reward_labels.dart';
-import 'pitch_ground.dart';
+import 'pitch_track.dart';
 
 /// The bottom of the profile card, where the avatar and the shirt stand. On the
 /// own card a ball rolls to the goal as the XP comes, and a new level is a goal.
@@ -30,13 +30,15 @@ class ProfilePitch extends StatefulWidget {
   final bool isOwn;
 
   /// How far the feet of those who stand on it are below its top.
-  static const standing = PitchGroundPainter.edge + 13;
+  static const standing = _edge + 13;
 
+  /// Grass, boards or a line that stand out over the ground.
+  static const _edge = 12.0;
   static const _trackHeight = 26.0;
   static const _textSize = 14.0;
 
   static double heightOf(BuildContext context, {required bool isOwn}) =>
-      PitchGroundPainter.edge +
+      _edge +
       (isOwn
           ? 9 + _trackHeight + MediaQuery.textScalerOf(context).scale(20) + 7
           : 26);
@@ -49,6 +51,10 @@ class _ProfilePitchState extends State<ProfilePitch>
     with TickerProviderStateMixin {
   static const _ball = ProfilePitch._trackHeight;
   static const _goal = 58.0;
+
+  /// Around the goal in its image: 3 of 60.
+  static const _goalMargin = _goal / 20;
+  static const _imageScale = 3.0;
   static const _side = 14.0;
 
   /// Past 1, which is in front of the goal, the ball is in the net.
@@ -135,11 +141,17 @@ class _ProfilePitchState extends State<ProfilePitch>
   @override
   Widget build(BuildContext context) {
     final look = AppSkin.of(context).look;
-    final ground = RepaintBoundary(
-      child: CustomPaint(
-        painter: PitchGroundPainter(look),
-        child: const SizedBox.expand(),
-      ),
+    final ground = Image.asset(
+      look.pitchAsset,
+      scale: _imageScale,
+      width: double.infinity,
+      height: double.infinity,
+      fit: BoxFit.none,
+      alignment: Alignment.topLeft,
+      repeat: ImageRepeat.repeatX,
+      filterQuality: FilterQuality.medium,
+      excludeFromSemantics: true,
+      gaplessPlayback: true,
     );
     final height = ProfilePitch.heightOf(context, isOwn: widget.isOwn);
     if (!widget.isOwn) return SizedBox(height: height, child: ground);
@@ -163,13 +175,13 @@ class _ProfilePitchState extends State<ProfilePitch>
               Positioned(
                 left: _side,
                 right: _side + _goal + 8,
-                top: PitchGroundPainter.edge + 9,
+                top: ProfilePitch._edge + 9,
                 height: _ball,
                 child: _track(look),
               ),
               Positioned(
-                right: 12,
-                bottom: 12,
+                right: 12 - _goalMargin,
+                bottom: 12 - _goalMargin,
                 child: AnimatedBuilder(
                   animation: _cheer,
                   builder: (context, goal) => Transform.scale(
@@ -177,9 +189,12 @@ class _ProfilePitchState extends State<ProfilePitch>
                     alignment: Alignment.bottomCenter,
                     child: goal,
                   ),
-                  child: CustomPaint(
-                    size: const Size.square(_goal),
-                    painter: PitchGoalPainter(look),
+                  child: Image.asset(
+                    look.goalAsset,
+                    width: _goal + 2 * _goalMargin,
+                    filterQuality: FilterQuality.medium,
+                    excludeFromSemantics: true,
+                    gaplessPlayback: true,
                   ),
                 ),
               ),
@@ -205,7 +220,7 @@ class _ProfilePitchState extends State<ProfilePitch>
               if (scored != null)
                 Positioned(
                   right: _side + _goal + 6,
-                  top: PitchGroundPainter.edge,
+                  top: ProfilePitch._edge,
                   child: ScaleTransition(
                     scale: CurvedAnimation(
                       parent: _cheer,

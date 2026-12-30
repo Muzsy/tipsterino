@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -239,6 +241,21 @@ void main() {
       for (final file in [name, '${name}_small']) {
         final data = await rootBundle.load('assets/shirts/$file.webp');
         expect(data.lengthInBytes, isPositive);
+      }
+    }
+  });
+
+  test('everything that a designed shirt is made of is there', () {
+    for (final part in [
+      'body',
+      'sleeves',
+      'shade',
+      for (final pattern in ShirtPattern.designable)
+        if (pattern != ShirtPattern.plain) pattern.name,
+    ]) {
+      for (final size in ['', '_small']) {
+        final file = File('assets/shirts/parts/$part$size.webp');
+        expect(file.existsSync(), isTrue, reason: file.path);
       }
     }
   });

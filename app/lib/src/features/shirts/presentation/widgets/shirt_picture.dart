@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
 
 import '../../domain/shirt.dart';
 import '../shirt_colors.dart';
-import '../shirt_drawing.dart';
 
 /// A shirt from behind. A small one has the number only, a big one the name too.
 class ShirtPicture extends StatelessWidget {
@@ -27,6 +25,20 @@ class ShirtPicture extends StatelessWidget {
   final bool isBlank;
 
   static const _font = 'Baloo 2';
+
+  /// Of the drawing, which is stretched to [width].
+  static const _size = Size(200, 214);
+
+  /// The images it is made of, from below, and what each is coloured with.
+  List<(String, Color?)> get _parts => shirt.pattern.isReadyMade
+      ? [(shirt.pattern.name, null)]
+      : [
+          ('parts/body', shirt.main.value),
+          if (shirt.pattern != ShirtPattern.plain)
+            ('parts/${shirt.pattern.name}', shirt.second.value),
+          ('parts/sleeves', shirt.sleeves.value),
+          ('parts/shade', null),
+        ];
 
   @override
   Widget build(BuildContext context) {
@@ -68,25 +80,25 @@ class ShirtPicture extends StatelessWidget {
 
     final picture = SizedBox(
       width: width,
-      height: width * shirtDrawingSize.height / shirtDrawingSize.width,
+      height: width * _size.height / _size.width,
       child: FittedBox(
         child: SizedBox.fromSize(
-          size: shirtDrawingSize,
+          size: _size,
           child: Stack(
             children: [
-              Positioned.fill(
-                // A browser draws the whole page again in each frame of a scroll,
-                // and the ready shirts have too many details for that.
-                child: shirt.pattern.isReadyMade
-                    ? Image.asset(
-                        'assets/shirts/${shirt.pattern.name}${isBig ? '' : '_small'}.webp',
-                        fit: BoxFit.fill,
-                        filterQuality: FilterQuality.medium,
-                        excludeFromSemantics: true,
-                        gaplessPlayback: true,
-                      )
-                    : SvgPicture.string(shirtSvg(shirt, isDetailed: isBig)),
-              ),
+              for (final (name, color) in _parts)
+                Positioned.fill(
+                  // A browser draws the whole page again in each frame of a scroll,
+                  // and shapes are slow to draw.
+                  child: Image.asset(
+                    'assets/shirts/$name${isBig ? '' : '_small'}.webp',
+                    color: color,
+                    fit: BoxFit.fill,
+                    filterQuality: FilterQuality.medium,
+                    excludeFromSemantics: true,
+                    gaplessPlayback: true,
+                  ),
+                ),
               if (!isBlank && isBig && name.isNotEmpty)
                 print(
                   const Rect.fromLTWH(54, 42, 92, 28),

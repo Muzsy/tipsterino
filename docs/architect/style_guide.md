@@ -82,7 +82,7 @@ Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre
 | `Podium` | a Ranglista első három helye; azonos helyezés azonos magasságú fokon áll |
 | `TeamSquad` | a csapat minden tagja az avatarjával: ki tippelt már, és mennyit hozott |
 | `ProfilePanel` | a profil teteje: név, szint, jelvények, alattuk a pályán álló avatar és mez; a sajáton az Öltöző táblája és az XP (`ProfilePitch`) |
-| `ProfilePitch` | a profilkártya alja: kinézetenként más pálya (`PitchGroundPainter`), rajta a labda a következő szint kapuja felé; szintlépéskor gól |
+| `ProfilePitch` | a profilkártya alja: kinézetenként más pálya (`AppLook.pitchAsset`), rajta a labda a következő szint kapuja felé; szintlépéskor gól |
 | `MessageView` | üres oldal és hiba: rajz a kinézet szereplőivel, szöveg, és ha van következő lépés, gomb. A rajzot a `MessageScene` választja ki. Betöltési hibához mindig a `MessageView.error` kell |
 | `TicketPaper`, `TicketTeams`, `TipMark` | szelvény alakú kártya pecséttel, rajta a csapatok, és hogy bejött-e a tipp |
 | `EventPicture` | az Értesítések sorának rajza; új eseménytípushoz itt kell képet választani |
@@ -122,7 +122,7 @@ Klubok címerét nem használjuk, csak a színeiket. Új klub egy sor a `team_co
 
 1. `looks/<név>_look.dart`: egy `LookStyle` világos és sötét palettával, betűkkel, sarkokkal és a csapat rajzával.
 2. Egy sor az `AppLook` felsorolásban. A neve mentésre kerül, később ne nevezd át.
-3. A profilkártya pályája: egy ág a `PitchGroundPainter`-ben, és ha kell, a kapu és a pálya vonalának színe ugyanott (`pitch_ground.dart`).
+3. A jelenetek mintája (`scripts/scene_images/<név>.svg`, fehér, 100 × 100), a profilkártya pályája és kapuja, és az Öltöző táblájának vállfája: egy-egy sor a `scripts/scene_images.mjs` fájlban, amely a képeket készíti (`node scripts/scene_images.mjs`, Playwright kell hozzá). Azért képek és nem rajzok, mert a böngésző görgetéskor minden képkockán az egész oldalt újrarajzolja, és a rajzoktól egy régebbi telefon akadozik. A labda útjának színe, ha kell, a `PitchTrackPainter`-ben van.
 4. Rajzok: `app/assets/looks/<név>/` alatt `banner.svg` (1200 × 300), `panel.svg` (720 × 900) és `avatars/` minden `ProfileAvatar.drawnKeys` kulcshoz. A profilkártya telefonon a `banner.svg` felső 40%-át hagyja szabadon; ha ott nem látszik a lényeg, kell egy `header.svg` is (1200 × 300, feljebb tolt rajzzal), és egy sor az `AppLook.headerAsset` alatt. A mappák a `pubspec.yaml` fájlba is bekerülnek.
    A Játék fül rajzai a `play/` mappába kerülnek (`AppLook.playDrawings`), a jelenetek színei a `LookStyle`-ba. Az elrejtett szövegeknek is kell hely a képen: `BannerWordsPainter`.
    Az Öltözőhöz `room.webp`, `play/gift.svg` és egy ág a `RoomStyle`-ban kell: `docs/core_logic/changing_room.md`.

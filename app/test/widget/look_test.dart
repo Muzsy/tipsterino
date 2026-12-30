@@ -101,7 +101,15 @@ void main() {
         expect(File(look.playAsset(drawing)).existsSync(), isTrue);
       }
       expect(File(look.ballAsset).existsSync(), isTrue);
-      expect(File(look.roomAsset).existsSync(), isTrue);
+      for (final image in [
+        look.roomAsset,
+        look.patternAsset,
+        look.pitchAsset,
+        look.goalAsset,
+        look.signHangerAsset,
+      ]) {
+        expect(File(image).existsSync(), isTrue, reason: image);
+      }
       expect(File(look.diceAsset).existsSync(), isTrue);
       expect(loc.lookName(look), isNotEmpty);
       for (final key in ProfileAvatar.drawnKeys) {
