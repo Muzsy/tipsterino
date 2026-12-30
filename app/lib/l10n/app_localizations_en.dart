@@ -5467,4 +5467,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chat_empty_hint => 'Send the first one!';
+
+  @override
+  String get surprise_names => 'Frannie|Neil|Lily';
+
+  @override
+  String get surprise_players => 'Owen Goal|Miss Kick|Cross Barr\nJustin Time|Phil Field|Nick Score\nThe Wall|The Cat|The Boss\nGaffer|Skipper|Kit Man\nLightning|Rocket|Snail\nPanther|Tiger|Kitten\nLeft Foot|Right Foot|No Foot\nDave|Dave|Other Dave\nCoach|Sub|Super Sub\nPie|Crisps|Tea\nNutmeg|Rabona|Toe Poke\nGrandma|Grandpa|The Dog\nAl Mostin|Miss Pass|Hugh Won\nMuddy|Sweaty|Happy';
+
+  @override
+  String get surprise_sentences => 'That was|not|offside!\nOne|more|game!\nRef!|Need|glasses?\nWho saw|the|ball?\nShh!|Keeper|asleep\nThe duck|was|here\nPost!|Post|again!\nNearly|a|goal!\nJust|five|minutes!\nNot|a bug,|a dummy!\nHi mum,|I’m on|telly!\nWe|nearly|won!\nBest|seat|here\nSnacks|before|tactics\n4-4-2|or|4-3-3?\nLook|behind|you!\nIs it|half-time|yet?\nFootball|is|fun!\nWarm up|your|thumbs\nStill|in|this!\nMore|tea,|anyone?\nCheer|with|me!';
+
+  @override
+  String get surprise_days => '01-01=Happy|New|Year!\n02-14=I love|this|game\n04-01=This is|not|a joke\n05-25=0–3?|Never|give up!\n07-13=The first|World Cup|1930\n11-25=Wembley|1953|3 : 6\n12-25=Happy|holidays|to you!\n12-26=Boxing|Day|football\n12-31=Same|place|next year!';
+
+  @override
+  String surprise_cheer(String first, String second, String third) {
+    return 'Go $first,\n$second and $third!';
+  }
+
+  @override
+  String get surprise_records => 'HIGH SCORES';
+
+  @override
+  String get surprise_quack => 'Quack!';
+
+  @override
+  String get surprise_robot_poked => 'Hey!\nThat tickles!\nWill you stop it?\nOkay, I’ll tell you a secret…';
+
+  @override
+  String surprise_robot_secret(String first, String second, String third) {
+    return '$first, $second and $third taught me football.';
+  }
+
+  @override
+  String get surprise_robot_again => 'What did you expect? There can’t always be a surprise!\nNo secrets today. Just a robot.\nI’m out of secrets. I’ll collect some more.\nYou again? Fine, I’m glad to see you.';
+
+  @override
+  String get surprise_robot_kind => 'My developer is glad you’re here. So am I.\nA human dreamt me up, and thinks I turned out well.\nEvery button here was made with love.\nThank you for playing! All of this is made for you.\nLike something? Tell my developer, it will be a happy day!';
 }

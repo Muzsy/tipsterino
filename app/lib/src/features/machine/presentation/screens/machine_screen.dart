@@ -22,7 +22,7 @@ import '../../domain/machine_round.dart';
 import '../machine_labels.dart';
 import '../state/machine_providers.dart';
 import '../widgets/machine_games.dart';
-import '../widgets/machine_scene.dart';
+import '../widgets/talking_machine_scene.dart';
 
 /// Matches against the machine: tipping, then both sides. Those of the week with
 /// the user's other games below, or one game on chosen matches.
@@ -229,7 +229,7 @@ class _Header extends ConsumerWidget {
       isWon: round.result == ChallengeResult.won,
       picture: SizedBox(
         height: 144,
-        child: MachineScene(
+        child: TalkingMachineScene(
           line: switch (round.result) {
             ChallengeResult.won => loc.machine_says_lost,
             ChallengeResult.lost => loc.machine_says_won,

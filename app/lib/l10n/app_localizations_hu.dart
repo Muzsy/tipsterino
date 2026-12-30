@@ -5338,4 +5338,41 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get chat_empty_hint => 'Írd meg az első üzenetet!';
+
+  @override
+  String get surprise_names => 'Fanni|Kornél|Lili';
+
+  @override
+  String get surprise_players => 'Fej Elek|Szer Elek|Cser Elek\nTipp Elek|Les Elek|Véd Elek\nRúg Ottó|Csel Géza|Passz Pál\nGól Ica|Kapus Éva|Csel Csilla\nÖcsi|Cucu|Csikar\nMister|Kapitány|Szerti\nFalábú|Vasfejű|Gumikezű\nVillám|Rakéta|Csiga\nPárduc|Tigris|Cica\nPisti|Józsi|Laci\nBéla bá|Feri bá|Lali bá\nSzotyi|Perec|Tea\nBalos|Jobbos|Ablakos\nNagyi|Nagypapi|Bodri';
+
+  @override
+  String get surprise_sentences => 'Nem|volt|les!\nMég|egy|meccs!\nBíró!|Hol a|szemed?\nCsak|még|öt perc!\nMa is|jó nap|lesz!\nKi látta|a|labdát?\nEz|bement|volna!\nKapufa!|Megint|kapufa!\nItt járt|a|kacsa\nKérek|egy|szotyit!\nA pálya|jó volt,|mi nem\nA labda|kerek,|sajnos\nPszt!|Alszik|a kapus\nEz nem|hiba,|ez csel!\nAnya,|benn|vagyok!\n4-4-2|vagy|4-3-3?\nNézd|csak,|ki van itt!\nInnen|még|megvan!\nMajdnem|gól|volt!\nHol|a|félidő?\nKi kér|még|teát?\nDrukkolj|velem|is!';
+
+  @override
+  String get surprise_days => '01-01=Boldog|új|évet!\n02-14=Szeretem|a|focit\n04-01=Ez nem|áprilisi|tréfa\n05-23=7 : 1|Budapest|1954\n05-25=0–3-ról|is van|élet!\n06-22=3 : 3|Lyon|2016\n07-13=Az első|vb-meccs|1930\n08-02=Helsinki|1952|arany\n11-25=6 : 3|London|1953\n12-06=Jó|voltál|idén?\n12-24=Békés|boldog|ünnepet!\n12-25=Békés|boldog|ünnepet!\n12-31=Jövőre|veled|ugyanitt!';
+
+  @override
+  String surprise_cheer(String first, String second, String third) {
+    return 'Hajrá, $first,\n$second és $third!';
+  }
+
+  @override
+  String get surprise_records => 'REKORDOK';
+
+  @override
+  String get surprise_quack => 'Háp!';
+
+  @override
+  String get surprise_robot_poked => 'Hé!\nEz csikiz!\nHagyd már abba!\nJó, elárulok egy titkot…';
+
+  @override
+  String surprise_robot_secret(String first, String second, String third) {
+    return '$first, $second és $third tanított focizni.';
+  }
+
+  @override
+  String get surprise_robot_again => 'Mit vártál? Mindig nem lehet itt meglepetés!\nMa nincs titok. Csak robot.\nElfogytak a titkaim. Majd gyűjtök.\nMegint te? Na jó, örülök neked.';
+
+  @override
+  String get surprise_robot_kind => 'A fejlesztőm örül, hogy itt vagy. Én is.\nEngem is ember álmodott meg. Szerinte jól sikerültem.\nMinden gombot szeretettel raktunk ide.\nKöszönjük, hogy itt játszol! Neked készül az egész.\nTetszik valami? Mondd el a fejlesztőmnek, örülni fog!';
 }

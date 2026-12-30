@@ -6,6 +6,7 @@ import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/guide/guide.dart';
+import 'package:tipsterino/src/features/surprises/surprises.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/app_sheet.dart';
 import 'package:tipsterino/src/shared/widgets/hero_box.dart';
@@ -313,14 +314,51 @@ class _Price extends StatelessWidget {
   }
 }
 
-class _Header extends StatelessWidget {
+class _Header extends ConsumerStatefulWidget {
   const _Header(this.shop);
 
   final Shop shop;
 
   @override
+  ConsumerState<_Header> createState() => _HeaderState();
+}
+
+class _HeaderState extends ConsumerState<_Header> {
+  bool _hasDucklings = false;
+
+  Future<void> _poke(int count) async {
+    if (count < Pokeable.pokes || _hasDucklings) return;
+    // Once for a player, ever.
+    final found = await findSurprise(ref, Surprise.ducks);
+    if (mounted && found == 1) setState(() => _hasDucklings = true);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final box = _box(context);
+    if (!_hasDucklings) return box;
+    return Stack(
+      children: [
+        box,
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: DucklingParade.height,
+          child: ClipRRect(
+            borderRadius: AppSkin.of(context).cardRadius,
+            child: DucklingParade(
+              onDone: () => setState(() => _hasDucklings = false),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _box(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
+    final shop = widget.shop;
     return HeroBox(
       child: Builder(
         builder: (context) {
@@ -336,7 +374,12 @@ class _Header extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   spacing: 8,
                   children: [
-                    const DuckIcon(size: 46),
+                    Pokeable(
+                      onPoke: ref.watch(surprisesEnabledProvider)
+                          ? _poke
+                          : null,
+                      child: const DuckIcon(size: 46),
+                    ),
                     Flexible(
                       child: Text(
                         loc.shop_points(shop.balance),

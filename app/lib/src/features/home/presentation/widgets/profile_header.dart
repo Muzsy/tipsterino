@@ -9,6 +9,7 @@ import 'package:tipsterino/src/features/friends/presentation/widgets/profile_ava
 import 'package:tipsterino/src/features/profile/presentation/level_reward_labels.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/level_looks_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/profile_providers.dart';
+import 'package:tipsterino/src/features/surprises/surprises.dart';
 import 'package:tipsterino/src/features/tasks/presentation/state/tasks_providers.dart';
 import 'package:tipsterino/src/features/wallet/wallet.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
@@ -37,6 +38,7 @@ class ProfileHeader extends StatelessWidget {
             excludeFromSemantics: true,
           ),
         ),
+        Positioned.fill(child: BannerWordsLayer(isWide: isWide)),
         Padding(
           padding: EdgeInsets.fromLTRB(16, isWide ? 32 : 92, 16, 16),
           child: Align(
