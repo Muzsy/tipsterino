@@ -22,7 +22,7 @@ Nem változtatható szabályok: TippDuck és bolti tétel **pénzért és TippCo
 
 Az árak a `shop_items` táblában vannak, az `is_enabled` veszi ki a tételt a boltból. Akinek már megvan, annál marad. Minden változás az `app_settings_log` táblába kerül.
 
-**A pontok neve** TippDuck, a jele egy sálas gumikacsa (2026-12-30 előtt „pacsi”). Az appban a név egyetlen szövegben van, az ARB-fájlok `shop_points` kulcsában; a többi szöveg ezt illeszti be, ezért új szövegbe se írd be a nevet. A jele a `DuckIcon`. A név még a `site/pages` jogi szövegeiben és az `app_settings` leírásaiban szerepel.
+**A pontok neve** TippDuck, a jele egy sálas gumikacsa (2026-12-30 előtt „pacsi”). Az appban a név egyetlen szövegben van, az ARB-fájlok `shop_points` kulcsában; a többi szöveg ezt illeszti be, ezért új szövegbe se írd be a nevet. A jele a `DuckIcon`. A név a `site/pages` jogi szövegeiben és az `app_settings` leírásaiban szerepel.
 
 **Bekapcsolás előtt** az ÁSZF és az adatkezelési tájékoztató új szövegét ki kell adni.
 
