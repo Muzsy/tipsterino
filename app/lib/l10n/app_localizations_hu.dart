@@ -3897,8 +3897,7 @@ class AppLocalizationsHu extends AppLocalizations {
       'A felhasználó már nem kapitánya egyetlen csapatnak sem.';
 
   @override
-  String get admin_refusal_insufficient_balance =>
-      'Ennyi TippCoin nincs az egyenlegén.';
+  String get admin_refusal_insufficient_balance => 'Ennyi nincs az egyenlegén.';
 
   @override
   String get admin_refusal_wrong_name => 'Nem ez a felhasználóneve.';
@@ -4130,7 +4129,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get admin_adjust_points_reason_info =>
-      'A felhasználó az appban nem kap róla jelzést, csak a levélben, ha elküldöd.';
+      'A játékos az appban nem kap róla jelzést.';
 
   @override
   String admin_adjust_points_invalid(int max) {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -493,6 +494,18 @@ void main() {
     await tap(tester, loc.common_cancel);
     await open(tester, '/admin/users/u1', size: const Size(320, 568));
     expect(find.text('player'), findsWidgets);
+    await tester.drag(find.byType(ListView).last, const Offset(0, -400));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(loc.admin_adjust_points));
+    await tester.pumpAndSettle();
+    await tap(tester, loc.admin_adjust_points);
+    for (final text in [
+      loc.admin_adjust_balance_info,
+      loc.admin_adjust_points_reason_info,
+    ]) {
+      final paragraph = tester.renderObject<RenderParagraph>(find.text(text));
+      expect(paragraph.didExceedMaxLines, isFalse, reason: text);
+    }
   });
 
   testWidgets('an admin sees how many players come back', (tester) async {

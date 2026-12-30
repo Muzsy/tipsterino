@@ -4217,7 +4217,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get admin_adjust_points_reason_info =>
-      'The user is not told about it in the app, only in the email if you send it.';
+      'The player is not told about it in the app.';
 
   @override
   String admin_adjust_points_invalid(int max) {
