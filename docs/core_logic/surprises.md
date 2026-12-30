@@ -9,6 +9,7 @@ Apró poénok, amelyeket a játékos magától talál meg. Semmi nem árulja el,
 | Bolt, a pontok melletti kacsa | öt bökésre három kiskacsa sétál be, a sáljukon a három rejtett névvel | játékosonként egyszer, soha többet |
 | Gép elleni játék, a robot | öt bökésre labdázni kezd, és mond valamit | mindig, lásd lent |
 | Kezdőlap, a profilkártya mögötti kép | három rövid szöveg a képbe rajzolva, minden kinézetben máshol | a naptár szerint, lásd lent |
+| Kezdőlap, a profilkártya alatt | egy halvány sor | a szerveren megadott napokon |
 
 A bökések között legfeljebb 3 másodperc telhet el.
 
@@ -24,6 +25,11 @@ A `BannerCalendar` pusztán a dátumból számol, a készülék időzónája sze
 - **A három név:** havonta 2 vagy 3 véletlen napon, `surprise_names`.
 - **Poénok:** havonta 10 másik véletlen napon, a `surprise_players` és a `surprise_sentences` soraiból. Mindegyik sorra kerül egyszer, mielőtt ismétlődne, utána más sorrendben jönnek.
 - **A többi napon** a kép üres, hogy legyen mit észrevenni.
+
+## A nap sora
+A `day_notes` tábla soraiból a `get_day_note(p_day, p_locale)` az aznapit adja vissza, a játékos nyelvén, ennek híján angolul. Más napét nem adja ki, ezért előre nem listázható. A sorokat csak a szerveren kell felvinni, a nyilvános repóba nem kerülnek be:
+
+`insert into public.day_notes (day, locale, body) values ('hónap-nap', 'hu', '…'), ('hónap-nap', 'en', '…');`
 
 ## Szövegek
 A szövegek a fordítási fájlokban vannak, soronként egy, a három részt `|` választja el. A kötött nap elöl a `hónap-nap=` jelölést kapja. A nyelvek listáinak nem kell egyezniük, sem számra, sem tartalomra: ami az egyik nyelven szójáték, a másikon nem az. Egy rész legfeljebb 11 betű, de 8 fölött már kisebb betűt kap. Új sor hozzáadása átrendezi a poénok jövőbeli sorrendjét, a nevek napjait nem.
