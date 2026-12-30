@@ -9,12 +9,13 @@ import 'package:tipsterino/src/core/config/app_links.dart';
 class LegalLinks extends StatelessWidget {
   const LegalLinks({
     super.key,
-    this.terms = AppLinks.terms,
+    this.terms,
     this.privacy = AppLinks.privacy,
     this.imprint = AppLinks.imprint,
   });
 
-  final String terms;
+  /// Null for the terms in the language of the app.
+  final String? terms;
   final String privacy;
   final String imprint;
 
@@ -25,7 +26,7 @@ class LegalLinks extends StatelessWidget {
       alignment: WrapAlignment.center,
       children: [
         for (final (label, address) in [
-          (loc.settings_terms, terms),
+          (loc.settings_terms, terms ?? AppLinks.termsFor(loc.localeName)),
           (loc.settings_privacy, privacy),
           (loc.home_imprint, imprint),
         ])

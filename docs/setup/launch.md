@@ -48,4 +48,4 @@ Eldöntendő és megoldandó előtte:
 - **Időzóna:** a napi és heti határok (feladatok, ranglista, csapatmeccs) most a szerveren `Europe/Budapest` szerint vannak.
 - **Levelek:** a szövegük magyar. A `recovery.html` csak a `SITE_URL` címéről kért linket teszi bármelyik böngészőben használhatóvá, a második címet ott is fel kell venni.
 - **Linkek:** a meghívólink és a jogi oldalak címe a build `SITE_URL` értékéből jön, az előnézet szövege és képének címe viszont az `app/web/index.html` fájlban rögzített.
-- **Jogi oldalak:** csak magyarul vannak, magyar jogra írva. Az angol szöveg és a célországok szabályai (korhatár, tippjátékok megítélése) külön átnézést kérnek.
+- **Jogi oldalak:** az ÁSZF angolul is megvan (`/en/terms/`), a többi oldal csak magyarul. Mind magyar jogra van írva. A hiányzó angol szövegek és a célországok szabályai (korhatár, tippjátékok megítélése) külön átnézést kérnek.

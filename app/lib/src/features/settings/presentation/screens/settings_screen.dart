@@ -144,7 +144,11 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const Divider(),
           for (final (icon, label, address) in [
-            (Icons.description_outlined, loc.settings_terms, AppLinks.terms),
+            (
+              Icons.description_outlined,
+              loc.settings_terms,
+              AppLinks.termsFor(loc.localeName),
+            ),
             (
               Icons.privacy_tip_outlined,
               loc.settings_privacy,

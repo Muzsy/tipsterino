@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Builds the public legal pages of tipsterino.hu into build/site.
 
+The pages in site/pages/en are English and use site/layout.en.html.
+
 The details of the operator come from site/operator.json, which is not in git.
 See docs/setup/website.md.
 """
@@ -27,6 +29,38 @@ LABELS = {
     "HOSTING_PROVIDER": "a szervert (VPS) adó szolgáltató neve, címe, elérhetősége",
     "EFFECTIVE_DATE": "hatálybalépés napja",
 }
+LABELS_EN = {
+    "OPERATOR_NAME": "name of the operator",
+    "OPERATOR_ADDRESS": "address of the operator",
+    "OPERATOR_REGISTRATION": "registration number, tax number",
+    "CONTACT_EMAIL": "contact email address",
+    "EMAIL_PROVIDER": "email provider and its country",
+    "HOSTING_PROVIDER": "hosting provider (VPS), address, contact",
+    "EFFECTIVE_DATE": "effective date",
+}
+# English wording of a detail, where the Hungarian one does not do.
+ENGLISH = {"OPERATOR_REGISTRATION_EN", "HOSTING_PROVIDER_EN"}
+MONTHS = (
+    "január február március április május június július augusztus szeptember október"
+    " november december"
+).split()
+MONTHS_EN = (
+    "January February March April May June July August September October November December"
+).split()
+
+
+def english(values: dict[str, str]) -> dict[str, str]:
+    """The details as the English pages show them."""
+    result = dict(values)
+    for key in ENGLISH:
+        if values.get(key):
+            result[key.removesuffix("_EN")] = values[key]
+    if date := values.get("EFFECTIVE_DATE"):
+        match = re.fullmatch(r"(\d{4})\. (\w+) (\d{1,2})\.", date)
+        if not match or match[2] not in MONTHS:
+            raise ValueError(f"EFFECTIVE_DATE is not like 2027. január 15.: {date}")
+        result["EFFECTIVE_DATE"] = f"{match[3]} {MONTHS_EN[MONTHS.index(match[2])]} {match[1]}"
+    return result
 
 
 def choose(page: str, values: dict[str, str]) -> str:
@@ -43,8 +77,8 @@ def choose(page: str, values: dict[str, str]) -> str:
     return page
 
 
-def fill(page: str, values: dict[str, str], preview: bool) -> str:
-    for key, label in LABELS.items():
+def fill(page: str, values: dict[str, str], labels: dict[str, str], preview: bool) -> str:
+    for key, label in labels.items():
         token = "{{" + key + "}}"
         value = values.get(key, "")
         if value:
@@ -67,7 +101,7 @@ def main() -> int:
     source = SITE / "operator.json"
     values = json.loads(source.read_text("utf-8")) if source.exists() else {}
     values = {key: str(value).strip() for key, value in values.items()}
-    if unknown := values.keys() - LABELS.keys() - SWITCHES:
+    if unknown := values.keys() - LABELS.keys() - SWITCHES - ENGLISH:
         print(f"Unknown keys in site/operator.json: {', '.join(sorted(unknown))}", file=sys.stderr)
         return 1
     # A seller has to be identified in full.
@@ -77,24 +111,41 @@ def main() -> int:
         print(f"Missing from site/operator.json: {', '.join(missing)}", file=sys.stderr)
         return 1
 
-    layout = (SITE / "layout.html").read_text("utf-8")
+    try:
+        values_en = english(values)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 1
+
+    layouts = {
+        False: (SITE / "layout.html").read_text("utf-8"),
+        True: (SITE / "layout.en.html").read_text("utf-8"),
+    }
     style = (SITE / "style.css").read_text("utf-8").strip()
     # A preview must never be mistaken for the pages to upload.
     target = ROOT / "build" / ("site-preview" if args.preview else "site")
     shutil.rmtree(target, ignore_errors=True)
-    for path in sorted((SITE / "pages").glob("*.html")):
+    for path in sorted((SITE / "pages").rglob("*.html")):
+        name = path.relative_to(SITE / "pages").with_suffix("")
+        is_english = name.parts[0] == "en"
         first, content = path.read_text("utf-8").split("\n", 1)
         title = first.removeprefix("<!-- title: ").removesuffix(" -->")
         page = (
-            layout.replace("{{PAGE_TITLE}}", title)
+            layouts[is_english]
+            .replace("{{PAGE_TITLE}}", title)
             .replace("{{STYLE}}", style)
             .replace("{{CONTENT}}", choose(content, values).strip())
         )
-        page = fill(page, values, args.preview)
+        page = fill(
+            page,
+            values_en if is_english else values,
+            LABELS_EN if is_english else LABELS,
+            args.preview,
+        )
         if left := re.findall(r"\{\{[^}]+\}\}", page):
-            print(f"{path.name}: unknown placeholder {left[0]}", file=sys.stderr)
+            print(f"{name}: unknown placeholder {left[0]}", file=sys.stderr)
             return 1
-        folder = target / path.stem
+        folder = target / name
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(page, "utf-8")
     print(target.relative_to(ROOT))

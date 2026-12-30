@@ -49,6 +49,7 @@ RELEASE_ID="$(git -C "$ROOT" log -1 --format=%h -- app ':!app/test' scripts/buil
   --dart-define=RELEASE_ID="$RELEASE_ID" \
   --dart-define=SENTRY_DSN="${SENTRY_DSN:-}" \
   --dart-define=TERMS_URL="$SITE_URL/aszf/" \
+  --dart-define=TERMS_EN_URL="$SITE_URL/en/terms/" \
   --dart-define=PRIVACY_URL="$SITE_URL/adatkezeles/" \
   --dart-define=IMPRINT_URL="$SITE_URL/impresszum/" \
   --dart-define=CONTACT_EMAIL="$CONTACT_EMAIL"
