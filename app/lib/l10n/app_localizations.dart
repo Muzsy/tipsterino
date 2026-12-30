@@ -6653,7 +6653,7 @@ abstract class AppLocalizations {
   /// No description provided for @admin_adjust_points_reason_info.
   ///
   /// In en, this message translates to:
-  /// **'The user is not told about it in the app, only in the email if you send it.'**
+  /// **'The player is not told about it in the app.'**
   String get admin_adjust_points_reason_info;
 
   /// No description provided for @admin_adjust_points_invalid.

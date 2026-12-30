@@ -127,7 +127,7 @@ class _AdjustBalanceDialogState extends ConsumerState<AdjustBalanceDialog> {
                 ? loc.admin_adjust_points_amount
                 : loc.admin_adjust_balance_amount,
             helperText: loc.admin_adjust_balance_info,
-            helperMaxLines: 2,
+            helperMaxLines: 10,
           ),
         ),
         TextField(
@@ -138,7 +138,7 @@ class _AdjustBalanceDialogState extends ConsumerState<AdjustBalanceDialog> {
             helperText: isPoints
                 ? loc.admin_adjust_points_reason_info
                 : loc.admin_adjust_balance_reason_info,
-            helperMaxLines: 2,
+            helperMaxLines: 10,
           ),
         ),
       ],

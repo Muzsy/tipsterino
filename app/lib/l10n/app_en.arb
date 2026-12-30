@@ -1375,7 +1375,7 @@
   "admin_adjust_balance_invalid": "Enter a whole number other than zero, at most one million.",
   "admin_adjust_points": "Correct TippDucks",
   "admin_adjust_points_amount": "TippDuck",
-  "admin_adjust_points_reason_info": "The user is not told about it in the app, only in the email if you send it.",
+  "admin_adjust_points_reason_info": "The player is not told about it in the app.",
   "admin_adjust_points_invalid": "Enter a whole number other than zero, at most {max}.",
   "@admin_adjust_points_invalid": {"placeholders": {"max": {"type": "int"}}},
   "admin_make_moderator": "Make moderator",
