@@ -523,6 +523,7 @@ class _CardBattleSceneState extends State<CardBattleScene>
       ],
     );
     return Positioned(
+      key: const ValueKey('medal'),
       left: 128,
       width: 134,
       top: 8,
@@ -547,6 +548,7 @@ class _CardBattleSceneState extends State<CardBattleScene>
     final scale = flight < 0.35 ? 1 + 0.5 * flight / 0.35 : 1.5 - 1.1 * away;
     final direction = winner == CardRoundWinner.me ? -1 : 1;
     return Positioned(
+      key: const ValueKey('token'),
       left: 169 + 130 * away * direction,
       top: 174 - 215 * away,
       width: 52,
