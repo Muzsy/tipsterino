@@ -153,6 +153,9 @@ function createStore(): FixtureStore & MatchDataStore {
     async tablesDue() {
       return check(await client.rpc("claim_tables_due")) ?? [];
     },
+    async previousTablesDue() {
+      return check(await client.rpc("claim_previous_tables_due")) ?? [];
+    },
     async crestsDue() {
       return check(await client.rpc("claim_crests_due")) ?? [];
     },
@@ -174,6 +177,9 @@ function createStore(): FixtureStore & MatchDataStore {
     },
     async saveTable(row) {
       check(await client.from("league_tables").upsert(row));
+    },
+    async savePreviousTable(row) {
+      check(await client.from("previous_league_tables").upsert(row));
     },
     async saveCrest(clubId, image) {
       const hex = Array.from(
