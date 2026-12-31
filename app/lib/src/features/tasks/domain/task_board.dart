@@ -13,6 +13,7 @@ class GameTask {
     required this.endsAt,
     this.metric,
     this.isShared = false,
+    this.closesAt,
   });
 
   /// Null for a period that only a newer version of the app knows.
@@ -33,6 +34,7 @@ class GameTask {
       endsAt: DateTime.parse(map['ends_at'] as String),
       metric: map['metric'] as String?,
       isShared: map['is_shared'] as bool? ?? false,
+      closesAt: _closesAt(map),
     );
   }
 
@@ -54,6 +56,12 @@ class GameTask {
   /// Whether it is about the games with others.
   final bool isShared;
 
+  /// When it becomes impossible, if that is before [endsAt].
+  final DateTime? closesAt;
+
+  bool isClosedAt(DateTime now) =>
+      !isCompleted && closesAt != null && !now.isBefore(closesAt!);
+
   String title(String languageCode) => titles[languageCode] ?? titles['en']!;
 }
 
@@ -64,6 +72,7 @@ class FirstStep {
     required this.titles,
     required this.xp,
     required this.isCompleted,
+    this.closesAt,
   });
 
   factory FirstStep.fromMap(Map<String, dynamic> map) => FirstStep(
@@ -71,6 +80,7 @@ class FirstStep {
     titles: {'hu': map['title_hu'] as String, 'en': map['title_en'] as String},
     xp: map['xp'] as int,
     isCompleted: map['completed'] as bool,
+    closesAt: _closesAt(map),
   );
 
   final String code;
@@ -80,8 +90,19 @@ class FirstStep {
   final int xp;
   final bool isCompleted;
 
+  /// When it becomes impossible for today.
+  final DateTime? closesAt;
+
+  bool isClosedAt(DateTime now) =>
+      !isCompleted && closesAt != null && !now.isBefore(closesAt!);
+
   String title(String languageCode) => titles[languageCode] ?? titles['en']!;
 }
+
+DateTime? _closesAt(Map<String, dynamic> map) => switch (map['closes_at']) {
+  final String time => DateTime.parse(time),
+  _ => null,
+};
 
 /// Answer of the `get_tasks` database function. See
 /// docs/core_logic/xp_and_tasks.md.
@@ -127,15 +148,17 @@ class TaskBoard {
   double get levelProgress => (xp - levelXp) / (nextLevelXp - levelXp);
 
   /// The next one to do, today's before the week's.
-  GameTask? get next => _open.firstOrNull;
+  GameTask? nextAt(DateTime now) => _openAt(now).firstOrNull;
 
   /// The next one of the user alone, and the next one with others.
-  List<GameTask> get nextOfEachKind => [
-    ?_open.where((task) => !task.isShared).firstOrNull,
-    ?_open.where((task) => task.isShared).firstOrNull,
+  List<GameTask> nextOfEachKindAt(DateTime now) => [
+    ?_openAt(now).where((task) => !task.isShared).firstOrNull,
+    ?_openAt(now).where((task) => task.isShared).firstOrNull,
   ];
 
-  Iterable<GameTask> get _open => TaskPeriod.values
+  bool hasClosedAt(DateTime now) => tasks.any((task) => task.isClosedAt(now));
+
+  Iterable<GameTask> _openAt(DateTime now) => TaskPeriod.values
       .expand((period) => tasks.where((task) => task.period == period))
-      .where((task) => !task.isCompleted);
+      .where((task) => !task.isCompleted && !task.isClosedAt(now));
 }

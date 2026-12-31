@@ -9,7 +9,7 @@ Csak bejelentkezve hívható. Hívás előtt a saját haladást is frissíti, í
 | --- | --- |
 | `xp`, `level` | összes XP és a szint |
 | `level_xp`, `next_level_xp` | a mostani és a következő szint XP-határa |
-| `tasks` | a mai és e heti feladatok: `id`, `period` (`day`, `week`), `title_hu`, `title_en`, `progress`, `target`, `xp`, `completed`, `ends_at`, `metric`, `is_shared`. A `metric` alapján nyitja meg az app azt a helyet, ahol a feladat teljesíthető (`TaskCard`); új mércét ott is fel kell venni, addig a kártya nem kattintható |
+| `tasks` | a mai és e heti feladatok: `id`, `period` (`day`, `week`), `title_hu`, `title_en`, `progress`, `target`, `xp`, `completed`, `ends_at`, `closes_at`, `metric`, `is_shared`. A `closes_at` a napi kérdés napi feladatainál a kérdés lezárása: utána a feladat aznap már nem teljesíthető, az app ezt kiírja, és nem ajánlja. Egyébként `null`, akkor is, ha a leadott válasz még az eredményre vár. A `metric` alapján nyitja meg az app azt a helyet, ahol a feladat teljesíthető (`TaskCard`); új mércét ott is fel kell venni, addig a kártya nem kattintható |
 
 A szint a `get_profile()` válaszában is benne van (`level`), és ugyanaz látja, aki a statisztikát.
 

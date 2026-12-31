@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/bets/presentation/bet_labels.dart';
 import 'package:tipsterino/src/features/guide/guide.dart';
+import 'package:tipsterino/src/shared/widgets/menu_page.dart';
 
 import '../../domain/task_board.dart';
 import '../state/tasks_providers.dart';
@@ -53,6 +54,7 @@ class FirstStepsBlock extends ConsumerWidget {
         const <FirstStep>[];
     if (steps.isEmpty) return const SizedBox.shrink();
     final theme = Theme.of(context);
+    final now = ref.watchNow();
     final done = steps.where((step) => step.isCompleted).length;
     return GuideTarget(
       spot: GuideSpot.firstSteps,
@@ -93,6 +95,10 @@ class FirstStepsBlock extends ConsumerWidget {
                     step.title(loc.localeName),
                     style: theme.textTheme.bodyMedium,
                   ),
+                  // The only step that has a closing.
+                  subtitle: step.isClosedAt(now)
+                      ? Text(loc.question_over_today)
+                      : null,
                   trailing: Text(loc.tasks_xp('+${loc.number(step.xp)}')),
                   onTap: switch (_routes[step.code]) {
                     final route? => () => _open(context, ref, route),

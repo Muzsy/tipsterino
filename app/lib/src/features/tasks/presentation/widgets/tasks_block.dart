@@ -23,7 +23,8 @@ class TasksBlock extends ConsumerWidget {
     if (!hasError && (board == null || board.tasks.isEmpty)) {
       return const SizedBox.shrink();
     }
-    final next = board?.next;
+    final now = ref.watchNow();
+    final next = board?.nextAt(now);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -35,9 +36,9 @@ class TasksBlock extends ConsumerWidget {
         if (hasError)
           LoadErrorCard(onRetry: () => ref.invalidate(taskBoardProvider))
         else if (next == null)
-          Text(loc.tasks_all_done)
+          Text(loc.noTaskLeft(board!, now))
         else
-          TaskCard(task: next, now: ref.watchNow(), isFeatured: true),
+          TaskCard(task: next, now: now, isFeatured: true),
       ],
     );
   }

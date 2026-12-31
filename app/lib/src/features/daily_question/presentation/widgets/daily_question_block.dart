@@ -151,6 +151,8 @@ class _QuestionState extends ConsumerState<_Question> {
     final question = widget.question;
     final isOpen = question.isOpenAt(now);
     final selected = _sending ?? question.myAnswer;
+    // Buttons that do nothing would look like a question to answer.
+    final isMissed = !isOpen && selected == null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 8,
@@ -172,23 +174,27 @@ class _QuestionState extends ConsumerState<_Question> {
           ],
         ),
         Text(loc.questionText(question.kind), style: textTheme.titleLarge),
-        AnswerButtons(
-          options: question.options,
-          homeTeam: question.homeTeam,
-          awayTeam: question.awayTeam,
-          selected: selected,
-          correct: question.correctAnswer,
-          onSelected: isOpen && _sending == null ? _send : null,
-        ),
-        Text(
-          question.status != QuestionStatus.open
-              ? loc.questionResult(question, widget.xp)
-              : !isOpen
-              ? loc.question_waiting
-              : selected == null
-              ? loc.question_reward(widget.xp)
-              : loc.question_can_change,
-        ),
+        if (isMissed)
+          Text(loc.question_over_today, style: textTheme.titleSmall)
+        else
+          AnswerButtons(
+            options: question.options,
+            homeTeam: question.homeTeam,
+            awayTeam: question.awayTeam,
+            selected: selected,
+            correct: question.correctAnswer,
+            onSelected: isOpen && _sending == null ? _send : null,
+          ),
+        if (!isMissed || question.status != QuestionStatus.open)
+          Text(
+            question.status != QuestionStatus.open
+                ? loc.questionResult(question, widget.xp)
+                : !isOpen
+                ? loc.question_waiting
+                : selected == null
+                ? loc.question_reward(widget.xp)
+                : loc.question_can_change,
+          ),
       ],
     );
   }

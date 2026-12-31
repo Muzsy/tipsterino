@@ -24,8 +24,10 @@ Map<String, dynamic> _task(
   String period = 'day',
   int progress = 0,
   bool completed = false,
+  String? closesAt,
 }) => {
   'id': id,
+  'closes_at': closesAt,
   'period': period,
   'title_hu': 'Feladat $id',
   'title_en': 'Task $id',
@@ -141,6 +143,40 @@ void main() {
     repository.board = _board([_task(1, progress: 3, completed: true)]);
     await open(tester, '/home');
     expect(find.text(loc.tasks_all_done), findsOneWidget);
+  });
+
+  testWidgets('a closed task says so, and is not offered', (tester) async {
+    const past = '2026-12-26T08:00:00+00:00';
+    repository.board = _board(
+      [
+        _task(1, closesAt: past),
+        _task(2, closesAt: '2026-12-26T17:00:00+00:00'),
+      ],
+      firstSteps: [
+        {
+          'code': 'daily_question',
+          'title_hu': 'Lépés',
+          'title_en': 'Step',
+          'xp': 10,
+          'completed': false,
+          'closes_at': past,
+        },
+      ],
+    );
+    await open(tester, '/tasks');
+    expect(find.text(loc.tasks_closed_today), findsOneWidget);
+    expect(find.text(loc.tasks_hours_left(5)), findsOneWidget);
+    expect(find.text(loc.question_over_today), findsOneWidget);
+
+    await open(tester, '/home');
+    expect(find.text('Task 1'), findsNothing);
+    expect(find.text('Task 2'), findsOneWidget);
+
+    repository.board = _board([_task(1, closesAt: past)]);
+    await tester.pumpWidget(const SizedBox());
+    await open(tester, '/home');
+    expect(find.byType(TaskCard), findsNothing);
+    expect(find.text(loc.tasks_none_left_today), findsOneWidget);
   });
 
   testWidgets('a guest is asked to sign in', (tester) async {
