@@ -8,7 +8,7 @@ Gyors játék barát vagy a gép ellen, kb. egy perc. Öt lövés, öt vetődés
 | `penalty_duels_enabled` | 0 | 0 = ki, 1 = be, 2 = csak a tesztelőknek |
 | `penalty_machine_per_day` | 3 | naponta ennyi párbaj a gép ellen; barát ellen korlátlan |
 | `member_penalty_machine_per_day` | 10 | ugyanez klubtagnak |
-| `penalty_first_win_xp` | 5 | a nap első győzelme, bárki ellen |
+| `penalty_first_win_xp` | 5 | a nap első győzelme, bárki ellen; közös a „Több vagy kevesebb?” játékkal (`docs/core_logic/more_less.md`) |
 | `penalty_answer_hours` | 24 | az előre leadott lövésekre ennyi idő van válaszolni |
 | `penalty_invite_seconds` | 120 | élő meghívás ennyi ideig él |
 | `penalty_turn_seconds` | 10 | élőben ennyi idő van választani |
@@ -32,7 +32,7 @@ Migráció: `20261231000000_penalty_duels.sql`. Táblák: `penalty_duels`, `pena
 - Mindent a szerver dönt el. Az ellenfél választását az app csak a kör lezárása után kapja meg, így nem lehet előre megnézni.
 - `get_penalty_opponents()`, `start_penalty_duel()`, `answer_penalty_duel()`, `hint_penalty()`, `choose_penalty()`, `get_penalty_duel()`, `get_penalty_duels()`. Az ismételt hívás nem változtat semmin. Elutasítás okai: `not_found`, `too_many_games`, `not_friends`, `already_open`, `declined_today`, `not_here`, `closed`.
 - Élőben az app másodpercenként kérdez (`get_penalty_duel()`), és az idő múlását is ez a hívás dönti el. A magukra hagyott párbajokat a `close-penalty-duels` feladat zárja le percenként.
-- **Itt van:** a nyitott app fél percenként jelez (`report_presence()`, `presenceProvider`). Csak a barát látja, csak igen vagy nem formában; a sor perceken belül törlődik.
+- **Itt van:** a nyitott app fél percenként jelez (`report_presence()`, `presenceProvider`), ha bármelyik gyors játék be van kapcsolva. Csak a barát látja, csak igen vagy nem formában; a sor perceken belül törlődik.
 - Események: `user_events`, `penalty` típus, `invited`, `invited_live`, `won`, `lost`, `draw`, `expired` kóddal. Zárt oldalnál push is megy.
 
 ## Az appban

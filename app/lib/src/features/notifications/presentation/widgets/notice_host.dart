@@ -14,6 +14,7 @@ import 'package:tipsterino/src/features/events/domain/user_event.dart';
 import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
+import 'package:tipsterino/src/features/more_less/presentation/state/more_less_providers.dart';
 import 'package:tipsterino/src/features/penalty/presentation/state/penalty_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/level_looks_providers.dart';
 import 'package:tipsterino/src/features/teams/domain/team_invitation.dart';
@@ -70,6 +71,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
         ..invalidate(visitProvider)
         ..invalidate(presenceProvider)
         ..invalidate(penaltyDuelsProvider)
+        ..invalidate(moreLessGamesProvider)
         ..invalidate(lookLoaderProvider)
         ..invalidate(pushProvider),
     );
@@ -207,6 +209,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
           (event) =>
               event.challengeId != null ||
               event.penaltyId != null ||
+              event.moreLessId != null ||
               event.isTeam ||
               event.cupId != null ||
               event.newPlayerName != null,
@@ -228,6 +231,17 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
       _show(
         '/penalty/$penaltyId',
         loc.event_penalty_body(event.code ?? ''),
+        duration: event.code == 'invited_live'
+            ? NoticeHost.longDuration
+            : NoticeHost.duration,
+      );
+      return;
+    }
+    if (event.moreLessId case final gameId?) {
+      ref.invalidate(moreLessGamesProvider);
+      _show(
+        '/more-less/$gameId',
+        loc.event_more_less_body(event.code ?? ''),
         duration: event.code == 'invited_live'
             ? NoticeHost.longDuration
             : NoticeHost.duration,

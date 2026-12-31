@@ -9958,8 +9958,673 @@ abstract class AppLocalizations {
   /// No description provided for @shop_week_penalties.
   ///
   /// In en, this message translates to:
-  /// **'Penalty duels: {count}/{max}'**
+  /// **'Quick games: {count}/{max}'**
   String shop_week_penalties(int count, int max);
+
+  /// No description provided for @more_less_title.
+  ///
+  /// In en, this message translates to:
+  /// **'More or less?'**
+  String get more_less_title;
+
+  /// No description provided for @more_less_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Who has more goals? Ten questions, two halves.'**
+  String get more_less_hint;
+
+  /// No description provided for @more_less_tag_time.
+  ///
+  /// In en, this message translates to:
+  /// **'2 minutes'**
+  String get more_less_tag_time;
+
+  /// No description provided for @more_less_tag_players.
+  ///
+  /// In en, this message translates to:
+  /// **'2–8 players'**
+  String get more_less_tag_players;
+
+  /// No description provided for @more_less_tag_skill.
+  ///
+  /// In en, this message translates to:
+  /// **'Knowledge'**
+  String get more_less_tag_skill;
+
+  /// No description provided for @more_less_machine_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Always has time'**
+  String get more_less_machine_ready;
+
+  /// No description provided for @more_less_machine_used.
+  ///
+  /// In en, this message translates to:
+  /// **'No games left against the machine today'**
+  String get more_less_machine_used;
+
+  /// No description provided for @more_less_friends.
+  ///
+  /// In en, this message translates to:
+  /// **'Against friends'**
+  String get more_less_friends;
+
+  /// No description provided for @more_less_friends_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can choose more, seven at most. Those who are not here have {hours} hours to play.'**
+  String more_less_friends_hint(int hours);
+
+  /// No description provided for @more_less_here.
+  ///
+  /// In en, this message translates to:
+  /// **'Here now'**
+  String get more_less_here;
+
+  /// No description provided for @more_less_away.
+  ///
+  /// In en, this message translates to:
+  /// **'Not here'**
+  String get more_less_away;
+
+  /// No description provided for @more_less_league.
+  ///
+  /// In en, this message translates to:
+  /// **'About which league?'**
+  String get more_less_league;
+
+  /// No description provided for @more_less_any_league.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get more_less_any_league;
+
+  /// No description provided for @more_less_choose_friend.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one friend!'**
+  String get more_less_choose_friend;
+
+  /// No description provided for @more_less_play_friends.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Play with a friend} other{Play with {count} friends}}'**
+  String more_less_play_friends(int count);
+
+  /// No description provided for @more_less_no_data.
+  ///
+  /// In en, this message translates to:
+  /// **'There are not enough numbers for questions yet. Come back later!'**
+  String get more_less_no_data;
+
+  /// No description provided for @more_less_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The game could not be loaded.'**
+  String get more_less_load_error;
+
+  /// No description provided for @more_less_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'This game is not available any more.'**
+  String get more_less_not_found;
+
+  /// No description provided for @more_less_error_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can start at most {limit} games a day against the machine.'**
+  String more_less_error_limit(int limit);
+
+  /// No description provided for @more_less_error_open.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has not answered your last invitation yet.'**
+  String more_less_error_open(String name);
+
+  /// No description provided for @more_less_error_declined.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has no time today. Try again tomorrow!'**
+  String more_less_error_declined(String name);
+
+  /// No description provided for @more_less_half.
+  ///
+  /// In en, this message translates to:
+  /// **'{half, plural, =1{1st half} =2{2nd half} other{Extra time}}'**
+  String more_less_half(int half);
+
+  /// No description provided for @more_less_topic.
+  ///
+  /// In en, this message translates to:
+  /// **'{topic, select, goals_for{Goals scored} goals_against{Goals conceded} won{Wins} drawn{Draws} lost{Defeats} points{Points} home_goals{Goals at home} away_goals{Goals away} home_won{Home wins} away_won{Away wins} last5_goals{Goals in the last five matches} other{Top scorers}}'**
+  String more_less_topic(String topic);
+
+  /// No description provided for @more_less_season.
+  ///
+  /// In en, this message translates to:
+  /// **'{isPrevious, select, true{Last season} other{This season}}'**
+  String more_less_season(String isPrevious);
+
+  /// No description provided for @more_less_ask.
+  ///
+  /// In en, this message translates to:
+  /// **'{topic, select, goals_for{{season}, did {name} score more goals or fewer?} goals_against{{season}, did {name} concede more goals or fewer?} won{{season}, did {name} win more often or less often?} drawn{{season}, did {name} draw more often or less often?} lost{{season}, did {name} lose more often or less often?} points{{season}, did {name} get more points or fewer?} home_goals{{season}, did {name} score more goals at home or fewer?} away_goals{{season}, did {name} score more goals away or fewer?} home_won{{season}, did {name} win more often or less often at home?} away_won{{season}, did {name} win more often or less often away?} last5_goals{In their last five matches, did {name} score more goals or fewer?} other{{season}, did {name} score more goals or fewer?}}'**
+  String more_less_ask(String topic, String season, String name);
+
+  /// No description provided for @more_less_only_league.
+  ///
+  /// In en, this message translates to:
+  /// **'{league}, league matches only'**
+  String more_less_only_league(String league);
+
+  /// No description provided for @more_less_more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more_less_more;
+
+  /// No description provided for @more_less_less.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer'**
+  String get more_less_less;
+
+  /// No description provided for @more_less_captain.
+  ///
+  /// In en, this message translates to:
+  /// **'Captain\'s armband'**
+  String get more_less_captain;
+
+  /// No description provided for @more_less_captain_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'This answer is worth two goals.'**
+  String get more_less_captain_hint;
+
+  /// No description provided for @more_less_captain_used.
+  ///
+  /// In en, this message translates to:
+  /// **'Used in this half.'**
+  String get more_less_captain_used;
+
+  /// No description provided for @more_less_keys.
+  ///
+  /// In en, this message translates to:
+  /// **'On a keyboard you can answer with the up and down arrows too.'**
+  String get more_less_keys;
+
+  /// No description provided for @more_less_reveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s see!'**
+  String get more_less_reveal;
+
+  /// No description provided for @more_less_wait_others.
+  ///
+  /// In en, this message translates to:
+  /// **'The others are still thinking…'**
+  String get more_less_wait_others;
+
+  /// No description provided for @more_less_values.
+  ///
+  /// In en, this message translates to:
+  /// **'{second} {secondValue}, {first} {firstValue}'**
+  String more_less_values(
+    String second,
+    int secondValue,
+    String first,
+    int firstValue,
+  );
+
+  /// No description provided for @more_less_pile.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {value}'**
+  String more_less_pile(String name, int value);
+
+  /// No description provided for @more_less_pile_hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: ?'**
+  String more_less_pile_hidden(String name);
+
+  /// No description provided for @more_less_right.
+  ///
+  /// In en, this message translates to:
+  /// **'You got it!'**
+  String get more_less_right;
+
+  /// No description provided for @more_less_right_captain.
+  ///
+  /// In en, this message translates to:
+  /// **'Double goal!'**
+  String get more_less_right_captain;
+
+  /// No description provided for @more_less_wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this time!'**
+  String get more_less_wrong;
+
+  /// No description provided for @more_less_too_late.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is up!'**
+  String get more_less_too_late;
+
+  /// No description provided for @more_less_robot_right_1.
+  ///
+  /// In en, this message translates to:
+  /// **'I knew that too!'**
+  String get more_less_robot_right_1;
+
+  /// No description provided for @more_less_robot_right_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Beep-boop, got it.'**
+  String get more_less_robot_right_2;
+
+  /// No description provided for @more_less_robot_right_3.
+  ///
+  /// In en, this message translates to:
+  /// **'I calculated everything.'**
+  String get more_less_robot_right_3;
+
+  /// No description provided for @more_less_robot_wrong_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad data. Surely.'**
+  String get more_less_robot_wrong_1;
+
+  /// No description provided for @more_less_robot_wrong_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody taught me this.'**
+  String get more_less_robot_wrong_2;
+
+  /// No description provided for @more_less_robot_wrong_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Recalculating…'**
+  String get more_less_robot_wrong_3;
+
+  /// No description provided for @more_less_said.
+  ///
+  /// In en, this message translates to:
+  /// **'{choice, select, more{{name} said more} less{{name} said fewer} other{{name} did not answer}}{isRight, select, true{, and got it.} other{.}}'**
+  String more_less_said(String choice, String name, String isRight);
+
+  /// No description provided for @more_less_later.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will get the same question later.'**
+  String more_less_later(String name);
+
+  /// No description provided for @more_less_later_all.
+  ///
+  /// In en, this message translates to:
+  /// **'The others will get the same question later.'**
+  String get more_less_later_all;
+
+  /// No description provided for @more_less_all_right.
+  ///
+  /// In en, this message translates to:
+  /// **'Everybody else got it too.'**
+  String get more_less_all_right;
+
+  /// No description provided for @more_less_only_you.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you got it!'**
+  String get more_less_only_you;
+
+  /// No description provided for @more_less_nobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody got it!'**
+  String get more_less_nobody;
+
+  /// No description provided for @more_less_some_right.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One other player got it.} other{{count} other players got it.}}'**
+  String more_less_some_right(int count);
+
+  /// No description provided for @more_less_you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get more_less_you;
+
+  /// No description provided for @more_less_later_short.
+  ///
+  /// In en, this message translates to:
+  /// **'plays later'**
+  String get more_less_later_short;
+
+  /// No description provided for @more_less_somebody.
+  ///
+  /// In en, this message translates to:
+  /// **'A player'**
+  String get more_less_somebody;
+
+  /// No description provided for @more_less_score_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Score: {mine}–{theirs}'**
+  String more_less_score_label(int mine, int theirs);
+
+  /// No description provided for @more_less_goals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 goal} other{{count} goals}}'**
+  String more_less_goals(int count);
+
+  /// No description provided for @more_less_leading.
+  ///
+  /// In en, this message translates to:
+  /// **'You are in the lead!'**
+  String get more_less_leading;
+
+  /// No description provided for @more_less_level.
+  ///
+  /// In en, this message translates to:
+  /// **'Neck and neck!'**
+  String get more_less_level;
+
+  /// No description provided for @more_less_behind.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still turn it around!'**
+  String get more_less_behind;
+
+  /// No description provided for @more_less_have_goals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{You have 1 goal} other{You have {count} goals}}'**
+  String more_less_have_goals(int count);
+
+  /// No description provided for @more_less_next_half.
+  ///
+  /// In en, this message translates to:
+  /// **'In the second half'**
+  String get more_less_next_half;
+
+  /// No description provided for @more_less_next_extra.
+  ///
+  /// In en, this message translates to:
+  /// **'A draw! Extra time comes next'**
+  String get more_less_next_extra;
+
+  /// No description provided for @more_less_go_second.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the second half'**
+  String get more_less_go_second;
+
+  /// No description provided for @more_less_go_extra.
+  ///
+  /// In en, this message translates to:
+  /// **'Start extra time'**
+  String get more_less_go_extra;
+
+  /// No description provided for @more_less_starts_soon.
+  ///
+  /// In en, this message translates to:
+  /// **'It starts in a moment…'**
+  String get more_less_starts_soon;
+
+  /// No description provided for @more_less_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready?'**
+  String get more_less_ready;
+
+  /// No description provided for @more_less_ready_text.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {seconds} seconds for each question. The clock starts when you tap the button.'**
+  String more_less_ready_text(int seconds);
+
+  /// No description provided for @more_less_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s start!'**
+  String get more_less_start;
+
+  /// No description provided for @more_less_continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get more_less_continue;
+
+  /// No description provided for @more_less_lobby_title.
+  ///
+  /// In en, this message translates to:
+  /// **'We told your friends'**
+  String get more_less_lobby_title;
+
+  /// No description provided for @more_less_lobby_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Those who are here play together with you. The others play later.'**
+  String get more_less_lobby_text;
+
+  /// No description provided for @more_less_lobby_wait.
+  ///
+  /// In en, this message translates to:
+  /// **'We wait until everybody answers or the organiser starts the game.'**
+  String get more_less_lobby_wait;
+
+  /// No description provided for @more_less_lobby_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get more_less_lobby_ready;
+
+  /// No description provided for @more_less_lobby_waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting…'**
+  String get more_less_lobby_waiting;
+
+  /// No description provided for @more_less_lobby_later.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays later'**
+  String get more_less_lobby_later;
+
+  /// No description provided for @more_less_lobby_declined.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get more_less_lobby_declined;
+
+  /// No description provided for @more_less_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Never mind'**
+  String get more_less_cancel;
+
+  /// No description provided for @more_less_invited.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invites you to play!'**
+  String more_less_invited(String name);
+
+  /// No description provided for @more_less_invited_live.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is here and waiting for you. Ten questions, two halves.'**
+  String more_less_invited_live(String name);
+
+  /// No description provided for @more_less_invited_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten questions, two halves. Everybody gets the same questions.'**
+  String get more_less_invited_text;
+
+  /// No description provided for @more_less_accept.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m in!'**
+  String get more_less_accept;
+
+  /// No description provided for @more_less_decline.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get more_less_decline;
+
+  /// No description provided for @more_less_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'This game was called off'**
+  String get more_less_cancelled;
+
+  /// No description provided for @more_less_cancelled_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody could join, or the organiser called it off.'**
+  String get more_less_cancelled_text;
+
+  /// No description provided for @more_less_missed.
+  ///
+  /// In en, this message translates to:
+  /// **'You missed this one'**
+  String get more_less_missed;
+
+  /// No description provided for @more_less_missed_text.
+  ///
+  /// In en, this message translates to:
+  /// **'The time was up, or you said no. You can be there next time!'**
+  String get more_less_missed_text;
+
+  /// No description provided for @more_less_sent_title.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{You scored 1 goal!} other{You scored {count} goals!}}'**
+  String more_less_sent_title(int count);
+
+  /// No description provided for @more_less_sent_text.
+  ///
+  /// In en, this message translates to:
+  /// **'The others still have to play. There will be a result in {time} at the latest, and we will tell you.'**
+  String more_less_sent_text(String time);
+
+  /// No description provided for @more_less_sent_soon.
+  ///
+  /// In en, this message translates to:
+  /// **'The others still have to play. We will tell you the result.'**
+  String get more_less_sent_soon;
+
+  /// No description provided for @more_less_sent_hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, one{1 hour} other{{hours} hours}}'**
+  String more_less_sent_hours(int hours);
+
+  /// No description provided for @more_less_meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the machine meanwhile'**
+  String get more_less_meanwhile;
+
+  /// No description provided for @more_less_back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the games'**
+  String get more_less_back;
+
+  /// No description provided for @more_less_won_group.
+  ///
+  /// In en, this message translates to:
+  /// **'You won!'**
+  String get more_less_won_group;
+
+  /// No description provided for @more_less_won_shared.
+  ///
+  /// In en, this message translates to:
+  /// **'You share the first place!'**
+  String get more_less_won_shared;
+
+  /// No description provided for @more_less_place.
+  ///
+  /// In en, this message translates to:
+  /// **'You finished in place {place}, {name} won'**
+  String more_less_place(int place, String name);
+
+  /// No description provided for @more_less_robot_won.
+  ///
+  /// In en, this message translates to:
+  /// **'“Beep-boop. The table must be broken.”'**
+  String get more_less_robot_won;
+
+  /// No description provided for @more_less_robot_lost.
+  ///
+  /// In en, this message translates to:
+  /// **'“Maybe next time. Or not.”'**
+  String get more_less_robot_lost;
+
+  /// No description provided for @more_less_rematch.
+  ///
+  /// In en, this message translates to:
+  /// **'Rematch'**
+  String get more_less_rematch;
+
+  /// No description provided for @more_less_again.
+  ///
+  /// In en, this message translates to:
+  /// **'Again with the same players'**
+  String get more_less_again;
+
+  /// No description provided for @more_less_other_opponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Another opponent'**
+  String get more_less_other_opponent;
+
+  /// No description provided for @more_less_status_waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'More or less? {time}'**
+  String more_less_status_waiting(String time);
+
+  /// No description provided for @more_less_status_open.
+  ///
+  /// In en, this message translates to:
+  /// **'More or less? You can continue!'**
+  String get more_less_status_open;
+
+  /// No description provided for @more_less_status_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'More or less? The others are next'**
+  String get more_less_status_sent;
+
+  /// No description provided for @more_less_status_lobby.
+  ///
+  /// In en, this message translates to:
+  /// **'More or less? It starts soon'**
+  String get more_less_status_lobby;
+
+  /// No description provided for @more_less_versus_group.
+  ///
+  /// In en, this message translates to:
+  /// **'You and {count} friends'**
+  String more_less_versus_group(int count);
+
+  /// No description provided for @more_less_play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play!'**
+  String get more_less_play;
+
+  /// No description provided for @event_more_less_body.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, invited{A friend invites you to play: More or less?} invited_live{A friend is waiting for you: More or less?} won{You won the game!} lost{Your game is over. You did not win this time.} draw{Your game ended in a draw.} expired{Nobody had time for your game.} other{More or less?}}'**
+  String event_more_less_body(String code);
 }
 
 class _AppLocalizationsDelegate

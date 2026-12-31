@@ -41,6 +41,7 @@ import 'package:tipsterino/src/features/match_feed/presentation/screens/match_fe
 import 'package:tipsterino/src/features/matches/presentation/screens/league_screen.dart';
 import 'package:tipsterino/src/features/matches/presentation/screens/match_screen.dart';
 import 'package:tipsterino/src/features/membership/presentation/screens/membership_screen.dart';
+import 'package:tipsterino/src/features/more_less/more_less.dart';
 import 'package:tipsterino/src/features/penalty/penalty.dart';
 import 'package:tipsterino/src/features/play/play.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/user_profile_screen.dart';
@@ -329,6 +330,30 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
                   child: PenaltyDuelScreen(
                     key: ValueKey(state.pathParameters['duelId']),
                     duelId: state.pathParameters['duelId']!,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          // Auth-gated: not in the guest allowlist.
+          GoRoute(
+            path: '/more-less',
+            name: 'moreLess',
+            builder: (context, state) => const FeatureGate(
+              setting: moreLessSetting,
+              fallback: '/home',
+              child: MoreLessScreen(),
+            ),
+            routes: [
+              GoRoute(
+                path: ':gameId',
+                name: 'moreLessGame',
+                builder: (context, state) => FeatureGate(
+                  setting: moreLessSetting,
+                  fallback: '/home',
+                  child: MoreLessGameScreen(
+                    key: ValueKey(state.pathParameters['gameId']),
+                    gameId: state.pathParameters['gameId']!,
                   ),
                 ),
               ),

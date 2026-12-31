@@ -86,6 +86,9 @@ const pixelBall = Object.entries({ e: '#6f61c0', w: '#fff', g: '#a99fe0', k: '#1
   })
   .join('');
 
+/** The ball of a look. The pixels of the arcade do not turn. */
+export const ballOf = (look, turn) => (look === 'arcade' ? pixelBall : football(styles[look], turn));
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const save = (look, name, box, content) =>
     writeFileSync(
@@ -93,7 +96,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}">${content}</svg>\n`,
     );
   for (const look of [...Object.keys(styles), 'arcade']) {
-    const ball = look === 'arcade' ? pixelBall : football(styles[look]);
+    const ball = ballOf(look);
     save(look, 'ball', look === 'arcade' ? '0 0 36 36' : '0 0 40 40', ball);
     if (!middles[look]) continue;
     const [x, y] = middles[look];

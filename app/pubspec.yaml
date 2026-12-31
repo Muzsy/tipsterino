@@ -146,23 +146,29 @@ flutter:
     - assets/looks/stickers/avatars/
     - assets/looks/stickers/play/
     - assets/looks/stickers/penalty/
+    - assets/looks/stickers/more_less/
     - assets/looks/stands/
     - assets/looks/stands/avatars/
     - assets/looks/stands/play/
     - assets/looks/stands/penalty/
+    - assets/looks/stands/more_less/
     - assets/looks/buttons/
     - assets/looks/buttons/avatars/
     - assets/looks/buttons/play/
     - assets/looks/buttons/penalty/
+    - assets/looks/buttons/more_less/
     - assets/looks/comic/
     - assets/looks/comic/avatars/
     - assets/looks/comic/play/
     - assets/looks/comic/penalty/
+    - assets/looks/comic/more_less/
     - assets/looks/arcade/
     - assets/looks/arcade/avatars/
     - assets/looks/arcade/play/
     - assets/looks/arcade/penalty/
+    - assets/looks/arcade/more_less/
     - assets/looks/calm/
     - assets/looks/calm/avatars/
     - assets/looks/calm/play/
     - assets/looks/calm/penalty/
+    - assets/looks/calm/more_less/
