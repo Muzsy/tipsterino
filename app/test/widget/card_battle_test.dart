@@ -456,37 +456,54 @@ void main() {
     mode: 'friend',
     isLive: true,
     isPrevious: isPrevious,
-    rounds: const [],
     turn: testCardTurn(1, msLeft: 15000),
   );
 
-  for (final (look, height) in [
-    for (final look in AppLook.values) ...[(look, 844.0), (look, 664.0)],
+  for (final (look, language) in [
+    for (final look in AppLook.values) ...[(look, 'hu'), (look, 'en')],
   ]) {
-    testWidgets('${look.name}: nothing to scroll for at $height', (
+    testWidgets('${look.name}: nothing to scroll for in $language', (
       tester,
     ) async {
-      games.battle = full();
-      await pump(
-        tester,
-        '/card-battle/b',
-        look: look,
-        locale: const Locale('hu'),
-        size: Size(390, height),
-      );
-      await deal(tester);
-      expect(
-        tester
-            .state<ScrollableState>(
-              find.descendant(
-                of: find.byType(CustomScrollView),
-                matching: find.byType(Scrollable),
-              ),
-            )
-            .position
-            .maxScrollExtent,
-        0,
-      );
+      final states = [
+        full(),
+        for (final topic in CardTopic.values)
+          testCardBattle(
+            'b',
+            mode: 'friend',
+            isLive: true,
+            rounds: [testCardRound(1, topic: topic.name, isMine: false)],
+            turn: testCardTurn(1, msLeft: 15000),
+          ),
+        testCardBattle(
+          'b',
+          mode: 'friend',
+          isCreator: false,
+          hasJoined: false,
+          cards: const [],
+        ),
+      ];
+      for (final size in const [
+        Size(390, 844),
+        Size(390, 664),
+        Size(375, 600),
+      ]) {
+        for (final (index, state) in states.indexed) {
+          games.battle = state;
+          await pump(
+            tester,
+            '/card-battle/b',
+            look: look,
+            locale: Locale(language),
+            size: size,
+          );
+          await deal(tester);
+          final page = tester.state<ScrollableState>(
+            find.byType(Scrollable).last,
+          );
+          expect(page.position.maxScrollExtent, 0, reason: '$size, $index');
+        }
+      }
       await pump(tester, '/play');
     });
   }

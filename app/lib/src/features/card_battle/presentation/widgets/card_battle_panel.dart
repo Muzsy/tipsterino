@@ -98,13 +98,19 @@ class CardBattlePanel extends StatelessWidget {
       children: [
         Semantics(
           liveRegion: true,
-          child: Text(
-            title,
-            textAlign: TextAlign.center,
-            style: isLow
-                ? textTheme.titleLarge?.apply(fontSizeFactor: 0.85)
-                : textTheme.titleLarge,
-          ),
+          child: isLow
+              ? FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    title,
+                    style: textTheme.titleLarge?.apply(fontSizeFactor: 0.85),
+                  ),
+                )
+              : Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: textTheme.titleLarge,
+                ),
         ),
         // On a low screen the table and the button tell the same.
         if (text != null && !isLow)
