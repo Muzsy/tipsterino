@@ -16,7 +16,7 @@ Gyors játék a gép vagy legfeljebb hét barát ellen, kb. két perc. A kérdé
 
 A `match_data_enabled` is kell hozzá, mert a számok a tabellából jönnek (`docs/core_logic/match_data.md`).
 
-**Bekapcsolás előtt** az adatkezelési tájékoztatóban szerepelnie kell, hogy a válaszokat tároljuk, és a játék résztvevői látják egymásét. A szöveget előbb Ákos hagyja jóvá.
+**Bekapcsolás előtt** ki kell adni az adatkezelési tájékoztató új szövegét is, amely szerint a válaszokat tároljuk, és a játék résztvevői látják egymásét. A szöveget Ákos 2026-12-31-én jóváhagyta.
 
 ## Szabályok
 - Két félidő, félidőnként öt kérdés. A jó válasz egy gól; aki téved, az is tovább játszik.
