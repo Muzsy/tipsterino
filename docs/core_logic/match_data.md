@@ -37,8 +37,7 @@ A `sync-match-data` cron feladat ötpercenként megnézi, mi esedékes, és csak
 | --- | --- |
 | `details` | felállásért a kezdés előtti órában, 10 percenként; a végéért 110 perccel a kezdés után, egyre ritkábban, legfeljebb 3 napig; végül egyszer 6 óra múlva a javított statisztikáért |
 | `absences` | a következő két nap meccseire négyóránként |
-| `tables` | naponta egyszer, és a bajnokság meccsnapjain óránként |
-| `previous` | szezononként egyszer, futásonként öt bajnokság, ha a `more_less_enabled` nem 0; sikertelen letöltés után 7 nap szünet |
+| `tables` | naponta egyszer, és a bajnokság meccsnapjain óránként. Ha a `more_less_enabled` nem 0, az előző szezoné is, szezononként egyszer, futásonként öt bajnokságé; sikertelen letöltés után 7 nap szünet |
 | `crests` | amíg egy csapatnak nincs címere; sikertelen letöltés után 7 nap szünet |
 
 - Egy `details` vagy `absences` hívás 20 meccset ad vissza, a `details` az eredményükkel együtt. Egy tabella két hívás.
