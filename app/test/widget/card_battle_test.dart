@@ -191,18 +191,15 @@ void main() {
       turn: testCardTurn(2, value: 2),
     );
     await pump(tester, '/card-battle/b');
-    expect(
-      find.widgetWithText(FilledButton, loc.card_battle_choose),
-      findsOneWidget,
-    );
+    expect(find.text(loc.card_battle_pick_card), findsOneWidget);
     expect(find.text('+2'), findsOneWidget);
-    await tap(tester, handCard(2));
+    // One tap is enough: the round goes on by itself.
     games.replies.add(Exception('offline'));
-    await tap(tester, find.text(loc.card_battle_lay('Liverpool')));
+    await tap(tester, handCard(2));
     expect(find.text(loc.unknown_error_try_again), findsOneWidget);
     // It can be laid again.
     games.replies.add(games.battle!);
-    await tap(tester, find.text(loc.card_battle_lay('Liverpool')));
+    await tap(tester, handCard(2));
     expect(games.played, hasLength(2));
     expect(games.played.last, (round: 2, number: 2, topic: null));
   });
@@ -221,7 +218,6 @@ void main() {
     await pump(tester, '/card-battle/b');
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures();
-    await tap(tester, handCard(2));
     games.replies.add(
       testCardBattle(
         'b',
@@ -233,7 +229,7 @@ void main() {
         turn: testCardTurn(3),
       ),
     );
-    await tap(tester, find.text(loc.card_battle_lay('Liverpool')));
+    await tap(tester, handCard(2));
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pump(const Duration(milliseconds: 900));
     final card = find.widgetWithText(ClubCardView, 'Everton');
@@ -294,24 +290,29 @@ void main() {
     expect(games.played, isEmpty);
   });
 
-  testWidgets('the time lays the chosen card', (tester) async {
+  testWidgets('the time lays the chosen card with a free topic', (
+    tester,
+  ) async {
     games.battle = testCardBattle(
       'b',
       mode: 'friend',
       isLive: true,
-      cards: testHand(laid: {1: 1}),
+      cards: testHand(laid: {1: 1, 2: 2, 5: 3, 4: 4}),
       rounds: [
         testCardRound(1, winner: 'me'),
-        testCardRound(2, topic: 'form', isMine: false),
+        testCardRound(2, topic: 'form', isMine: false, winner: 'draw'),
+        testCardRound(3, topic: 'form', winner: 'draw'),
+        testCardRound(4, isMine: false, winner: 'draw'),
       ],
-      turn: testCardTurn(2, msLeft: 5000),
+      turn: testCardTurn(5, msLeft: 5000),
     );
     await pump(tester, '/card-battle/b');
     await tap(tester, handCard(3));
+    expect(games.played, isEmpty);
     games.replies.add(games.battle!);
     await tester.pump(const Duration(seconds: 4));
     await settle(tester);
-    expect(games.played.single, (round: 2, number: 3, topic: null));
+    expect(games.played.single, (round: 5, number: 3, topic: CardTopic.place));
     await pump(tester, '/play');
   });
 
@@ -339,10 +340,7 @@ void main() {
     await tap(tester, find.text(loc.more_less_accept));
     expect(games.answered, [true]);
     await deal(tester);
-    expect(
-      find.widgetWithText(FilledButton, loc.card_battle_choose),
-      findsOneWidget,
-    );
+    expect(find.text(loc.card_battle_pick_card), findsOneWidget);
   });
 
   testWidgets('whoever waits for a friend can begin alone', (tester) async {
@@ -395,10 +393,7 @@ void main() {
     expect(find.text(loc.penalty_score(0, 0)), findsOneWidget);
     await watch(tester);
     expect(find.text(loc.penalty_score(0, 1)), findsOneWidget);
-    expect(
-      find.widgetWithText(FilledButton, loc.card_battle_choose),
-      findsOneWidget,
-    );
+    expect(find.text(loc.card_battle_pick_card), findsOneWidget);
   });
 
   testWidgets('the last round turns itself, then comes the result', (
@@ -419,7 +414,6 @@ void main() {
       turn: testCardTurn(4),
     );
     await pump(tester, '/card-battle/b');
-    await tap(tester, handCard(4));
     games.replies.add(
       testCardBattle(
         'b',
@@ -434,7 +428,7 @@ void main() {
         ],
       ),
     );
-    await tap(tester, find.text(loc.card_battle_lay('Gladbach')));
+    await tap(tester, handCard(4));
     await watch(tester);
     expect(find.text(loc.card_battle_one_left), findsOneWidget);
     expect(find.byType(CardBattleEnd), findsNothing);

@@ -6761,14 +6761,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get card_battle_has_laid_machine => 'A gép választott, és már letette a lapját.';
 
   @override
-  String get card_battle_choose => 'Válassz egy lapot!';
-
-  @override
-  String card_battle_lay(String name) {
-    return '$name: leteszem!';
-  }
-
-  @override
   String card_battle_their_card(String name) {
     return '$name lapot választ…';
   }

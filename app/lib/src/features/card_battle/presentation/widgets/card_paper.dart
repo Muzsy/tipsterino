@@ -16,7 +16,7 @@ class CardPaper {
     required this.pictureShade,
     this.pictureStrength = 0.72,
     this.nameGround,
-    this.crest = 56,
+    this.crest = 64,
     this.win = const Color(0xFF17803F),
     this.loss = const Color(0xFFD2301B),
   });
@@ -65,7 +65,7 @@ class CardPaper {
       radius: 5,
       shadows: [BoxShadow(color: Color(0x44000000), offset: Offset(0, 5))],
       pictureShade: _shade,
-      crest: 31,
+      crest: 44,
     ),
     AppLook.buttons => const CardPaper(
       ground: Color(0xFFF6EAD0),
@@ -124,7 +124,7 @@ class CardPaper {
         ),
       ],
       pictureShade: _shade,
-      crest: 46,
+      crest: 54,
     ),
   };
 }
