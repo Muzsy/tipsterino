@@ -240,7 +240,7 @@ void main() {
     expect(find.text('Fulham 21, Liverpool 34'), findsOneWidget);
     expect(find.text(loc.more_less_right), findsWidgets);
     expect(find.text(loc.penalty_score(1, 0)), findsOneWidget);
-    expect(find.text(loc.more_less_more), findsNothing);
+    expect(find.text(loc.more_less_more).hitTestable(), findsNothing);
 
     await rest(tester);
     expect(
@@ -377,6 +377,58 @@ void main() {
     await tap(tester, find.text(loc.more_less_again));
     expect(games.started.single.friendIds, ['zsófi', 'lili']);
   });
+
+  for (final (look, height) in [
+    for (final look in AppLook.values) ...[(look, 844.0), (look, 664.0)],
+  ]) {
+    testWidgets('${look.name}: nothing to scroll for at $height', (
+      tester,
+    ) async {
+      // The longest question, of a company.
+      games.game = testMoreLess(
+        'g',
+        mode: 'friends',
+        isLive: true,
+        players: [
+          testMoreLessPlayer(1, isMe: true),
+          testMoreLessPlayer(2, name: 'Zsófi'),
+          testMoreLessPlayer(3, name: 'Bence'),
+        ],
+        rounds: [
+          testMoreLessRound(
+            topic: 'away_won',
+            items: [('Real Madrid', 9), ('Manchester City', 4)],
+          ),
+        ],
+        current: testMoreLessTurn(1, msLeft: 10000),
+      );
+      await pump(
+        tester,
+        '/more-less/g',
+        look: look,
+        locale: const Locale('hu'),
+        size: Size(390, height),
+      );
+      final page = tester.getRect(find.byType(CustomScrollView));
+      expect(
+        tester.getRect(find.byType(CheckboxListTile)).bottom,
+        lessThanOrEqualTo(page.bottom),
+      );
+      expect(
+        tester
+            .state<ScrollableState>(
+              find.descendant(
+                of: find.byType(CustomScrollView),
+                matching: find.byType(Scrollable),
+              ),
+            )
+            .position
+            .maxScrollExtent,
+        0,
+      );
+      await pump(tester, '/play');
+    });
+  }
 
   for (final look in AppLook.values) {
     testWidgets('${look.name}: fits on a small phone in Hungarian', (

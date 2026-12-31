@@ -56,6 +56,7 @@ Migráció: `20261231010000_more_less.sql`. Táblák: `more_less_games`, `more_l
 
 - A `MoreLessGameScreen` előbb megmutatja a választ, és csak utána a következő kérdést.
 - A számok halomként gyűlnek (`pile.dart`): kinézetenként labdák, szurkolók vagy gombok, a győzelmeknél kupák. A vonalhoz közeledve lassul. Kikapcsolt animációnál azonnal kész.
+- **Telefonon görgetés nélkül** elér minden gomb, mert közben megy az idő: a `MoreLessLayout` előbb a kérdésnek és a gomboknak ad helyet, a halmok a maradékot kapják. Alacsony képernyőn (böngészősávok mellett) kisebb a kérdés betűje és a karszalag sora.
 - Számítógépen a fel és a le nyíllal is lehet válaszolni.
 - A magyar névelőt a `withHungarianArticle()` választja ki.
 - A képeket a `scripts/more_less_images.mjs` készíti.

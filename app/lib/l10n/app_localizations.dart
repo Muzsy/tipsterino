@@ -10135,6 +10135,12 @@ abstract class AppLocalizations {
   /// **'Captain\'s armband'**
   String get more_less_captain;
 
+  /// No description provided for @more_less_captain_short.
+  ///
+  /// In en, this message translates to:
+  /// **'Captain’s armband: double goal'**
+  String get more_less_captain_short;
+
   /// No description provided for @more_less_captain_hint.
   ///
   /// In en, this message translates to:
