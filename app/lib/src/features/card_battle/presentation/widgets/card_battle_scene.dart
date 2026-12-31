@@ -620,16 +620,29 @@ class _CardBattleSceneState extends State<CardBattleScene>
     );
   }
 
+  static String _inLines(String text) {
+    if (text.length <= 18) return text;
+    // At the space that is nearest to the middle.
+    var best = -1;
+    for (var i = text.indexOf(' '); i >= 0; i = text.indexOf(' ', i + 1)) {
+      if (best < 0 ||
+          (i * 2 - text.length).abs() < (best * 2 - text.length).abs()) {
+        best = i;
+      }
+    }
+    return best < 0 ? text : text.replaceRange(best, best + 1, '\n');
+  }
+
   Widget _verdict(BuildContext context) {
     final style = AppSkin.of(context).style;
     final text = widget.verdict;
     if (text == null) return const SizedBox.shrink();
     return Positioned(
-      // Between the cards, so that every number can be read.
-      left: 106,
-      right: 106,
-      top: 116,
-      height: 50,
+      // Between the crests, so that they and every number can be seen.
+      left: 134,
+      right: 134,
+      top: 112,
+      height: 58,
       child: PopIn(
         delay: Duration(milliseconds: widget.winner == null ? 0 : 500),
         child: Transform.rotate(
@@ -639,7 +652,9 @@ class _CardBattleSceneState extends State<CardBattleScene>
             child: Semantics(
               liveRegion: true,
               child: OutlinedText(
-                text,
+                // A long one is larger in two lines.
+                _inLines(text),
+                maxLines: 2,
                 style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                   fontSize: 40 * style.displayScale,
                   fontWeight: style.numberWeight,
