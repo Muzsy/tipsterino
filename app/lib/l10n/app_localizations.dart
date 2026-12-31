@@ -10793,18 +10793,6 @@ abstract class AppLocalizations {
   /// **'The machine has chosen and played a card.'**
   String get card_battle_has_laid_machine;
 
-  /// No description provided for @card_battle_choose.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a card!'**
-  String get card_battle_choose;
-
-  /// No description provided for @card_battle_lay.
-  ///
-  /// In en, this message translates to:
-  /// **'Play {name}!'**
-  String card_battle_lay(String name);
-
   /// No description provided for @card_battle_their_card.
   ///
   /// In en, this message translates to:

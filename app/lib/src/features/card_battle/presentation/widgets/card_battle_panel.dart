@@ -24,6 +24,7 @@ class CardBattlePanel extends StatelessWidget {
     this.result,
     this.message,
     this.isLow = false,
+    this.pictureHeight = 52,
   });
 
   final CardBattle battle;
@@ -34,10 +35,12 @@ class CardBattlePanel extends StatelessWidget {
   /// What is still in the hand; [chosen] too, until it is laid.
   final List<ClubCard> hand;
   final ClubCard? chosen;
+
+  /// Lays it at once when it is the answer to a topic.
   final ValueChanged<ClubCard> onChosen;
 
-  /// Lays the chosen card, with a topic when the user says it.
-  final ValueChanged<CardTopic?> onLaid;
+  /// Lays the chosen card with the topic that the user says.
+  final ValueChanged<CardTopic> onLaid;
 
   /// Before the first round.
   final bool isDeal;
@@ -50,6 +53,9 @@ class CardBattlePanel extends StatelessWidget {
 
   /// On a low screen, such as a phone with the bars of the browser.
   final bool isLow;
+
+  /// The place of the crest on a card, when the hand has two rows.
+  final double pictureHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -132,7 +138,9 @@ class CardBattlePanel extends StatelessWidget {
             isPrevious: battle.isPrevious,
             topic: topic,
             isChosen: card.number == chosen?.number,
-            isLow: isLow,
+            pictureHeight: hand.length > 3
+                ? pictureHeight
+                : (pictureHeight * 1.5).clamp(0, 60),
             onTap: canChoose ? () => onChosen(card) : null,
           ),
         ),
@@ -184,7 +192,11 @@ class CardBattlePanel extends StatelessWidget {
         loc.card_battle_their_call(_name(loc, isFirst: true)),
         loc.card_battle_their_call_text,
       );
-      action = _button(loc.card_battle_wait, null);
+      action = FilledButton(
+        style: FilledButton.styleFrom(minimumSize: Size(0, isLow ? 50 : 60)),
+        onPressed: null,
+        child: Text(loc.card_battle_wait, textAlign: TextAlign.center),
+      );
     } else {
       topic = open.topic;
       title = _title(
@@ -194,11 +206,16 @@ class CardBattlePanel extends StatelessWidget {
             ? loc.card_battle_has_laid_machine
             : loc.card_battle_has_laid(_name(loc, isFirst: true)),
       );
-      action = _button(
-        chosen == null
-            ? loc.card_battle_choose
-            : loc.card_battle_lay(cardName(chosen)),
-        chosen == null ? null : () => onLaid(null),
+      // As tall as the buttons of the other steps.
+      action = SizedBox(
+        height: isLow ? 50 : 60,
+        child: Center(
+          child: Text(
+            loc.card_battle_pick_card,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        ),
       );
     }
     return _column([
@@ -224,12 +241,6 @@ class CardBattlePanel extends StatelessWidget {
 
   String _name(AppLocalizations loc, {required bool isFirst}) =>
       battle.isMachine ? loc.penalty_machine : loc.cardOpponent(battle);
-
-  Widget _button(String label, VoidCallback? onPressed) => FilledButton(
-    style: FilledButton.styleFrom(minimumSize: Size(0, isLow ? 50 : 60)),
-    onPressed: onPressed,
-    child: Text(label, textAlign: TextAlign.center),
-  );
 
   Widget _message(BuildContext context, AppLocalizations loc, String message) {
     final open = battle.round(round);

@@ -6912,14 +6912,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get card_battle_has_laid_machine => 'The machine has chosen and played a card.';
 
   @override
-  String get card_battle_choose => 'Choose a card!';
-
-  @override
-  String card_battle_lay(String name) {
-    return 'Play $name!';
-  }
-
-  @override
   String card_battle_their_card(String name) {
     return '$name is choosing a card…';
   }

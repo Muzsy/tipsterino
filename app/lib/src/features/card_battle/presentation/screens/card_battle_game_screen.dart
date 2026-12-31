@@ -554,7 +554,7 @@ class _CardBattleGameScreenState extends ConsumerState<CardBattleGameScreen> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isWide = constraints.maxWidth >= 700;
-        final isLow = !isWide && constraints.maxHeight < 640;
+        final isLow = !isWide && constraints.maxHeight < 700;
         final board = CardBattleBoard(
           me: me,
           battle: battle,
@@ -572,7 +572,9 @@ class _CardBattleGameScreenState extends ConsumerState<CardBattleGameScreen> {
                 ],
                 chosen: mine,
                 onChosen: (card) {
-                  if (_canLay) setState(() => _chosen = card.number);
+                  if (!_canLay) return;
+                  setState(() => _chosen = card.number);
+                  if (open != null) _lay(null);
                 },
                 onLaid: _lay,
                 isDeal: _isDeal,
@@ -589,6 +591,12 @@ class _CardBattleGameScreenState extends ConsumerState<CardBattleGameScreen> {
                           : loc.card_battle_their_card(name)
                     : null,
                 isLow: isLow,
+                pictureHeight: isWide
+                    ? 56
+                    : ((constraints.maxHeight - (isLow ? 474 : 590)) / 2).clamp(
+                        24,
+                        60,
+                      ),
               );
         if (isWide) {
           return ListView(
@@ -622,7 +630,7 @@ class _CardBattleGameScreenState extends ConsumerState<CardBattleGameScreen> {
               builder: (context, sliver) => SliverToBoxAdapter(
                 child: MoreLessLayout(
                   // The numbers are in the hand too.
-                  minScene: 140,
+                  minScene: 125,
                   height:
                       sliver.viewportMainAxisExtent -
                       sliver.precedingScrollExtent,

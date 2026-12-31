@@ -78,7 +78,7 @@ class CardBattleScene extends StatefulWidget {
   final String? verdict;
   final bool hasToken;
 
-  static const size = Size(390, 350);
+  static const size = Size(460, 290);
   static const maxWidth = 540.0;
 
   static const _slide = Duration(milliseconds: 380);
@@ -223,17 +223,17 @@ class _CardBattleSceneState extends State<CardBattleScene>
       key: ValueKey(isMe),
       left: isMe ? 14 : null,
       right: isMe ? null : 14,
-      top: 98,
+      top: 80,
       width: ClubCardView.size.width,
       height: ClubCardView.size.height,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
           Positioned(
-            left: 16,
-            top: look.playsWithPieces ? -117 : -86,
-            width: 118,
-            height: 147,
+            left: look.playsWithPieces ? 33 : 16,
+            top: look.playsWithPieces ? -84 : -78,
+            width: look.playsWithPieces ? 84 : 118,
+            height: look.playsWithPieces ? 105 : 147,
             child: MoreLessFigure(
               profile: profile,
               pose: hasWon
@@ -492,7 +492,7 @@ class _CardBattleSceneState extends State<CardBattleScene>
               : TopicIcon(topic, size: 31, color: SceneInk.step),
         ),
         ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 134),
+          constraints: const BoxConstraints(maxWidth: 128),
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Container(
@@ -524,9 +524,9 @@ class _CardBattleSceneState extends State<CardBattleScene>
     );
     return Positioned(
       key: const ValueKey('medal'),
-      left: 128,
-      width: 134,
-      top: 8,
+      left: 166,
+      width: 128,
+      top: 20,
       child: Center(
         child: PopIn(key: ValueKey(topic), child: medal),
       ),
@@ -549,8 +549,8 @@ class _CardBattleSceneState extends State<CardBattleScene>
     final direction = winner == CardRoundWinner.me ? -1 : 1;
     return Positioned(
       key: const ValueKey('token'),
-      left: 169 + 130 * away * direction,
-      top: 174 - 215 * away,
+      left: 204 + 150 * away * direction,
+      top: 150 - 190 * away,
       width: 52,
       height: 52,
       child: Opacity(
@@ -601,8 +601,8 @@ class _CardBattleSceneState extends State<CardBattleScene>
         ? 1.25 * Curves.easeOut.transform(t / 0.45)
         : 1.25 + 0.1 * (t - 0.45);
     return Positioned(
-      left: 130,
-      top: 120,
+      left: 165,
+      top: 105,
       width: 130,
       height: 130,
       child: IgnorePointer(
@@ -625,9 +625,10 @@ class _CardBattleSceneState extends State<CardBattleScene>
     final text = widget.verdict;
     if (text == null) return const SizedBox.shrink();
     return Positioned(
-      left: 8,
-      right: 8,
-      top: 298,
+      // Between the cards, so that every number can be read.
+      left: 106,
+      right: 106,
+      top: 116,
       height: 50,
       child: PopIn(
         delay: Duration(milliseconds: widget.winner == null ? 0 : 500),

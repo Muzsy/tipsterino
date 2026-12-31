@@ -42,7 +42,8 @@ Migráció: `20261231030000_card_battle.sql`. Táblák: `card_battles`, `card_ba
 
 - A `CardBattleGameScreen` minden kör végét megmutatja, és csak utána lép tovább. Aki később jön vissza, előbb azt látja, mit válaszolt a másik.
 - **Név a kártyán** (Ákos kérése): minden lapon a teljes csapatnév áll, rövidítés nincs. A hosszú név két sorba törik (`CardName`); ami így sem fér ki, annak a szokásos rövid alakja kell a `cardName()` függvénybe (Gladbach).
-- **Telefonon görgetés nélkül** elér minden gomb: a `MoreLessLayout` az asztalnak a maradék helyet adja. Alacsony képernyőn a lapok számai az ikonok mellé kerülnek.
+- **Telefonon görgetés nélkül** elér minden gomb: a `MoreLessLayout` az asztalnak a maradék helyet adja. A kézben lévő lapok a képernyő magasságához nőnek, hogy a csapatjel jól látsszon (Ákos kérése).
+- **Egy koppintás a válasz** (Ákos kérése): ha a másik már mondott témát, a lapra koppintva azonnal leteszi, és a kör magától megy tovább. Aki témát mond, előbb lapot választ, aztán témát.
 - A kinézetek különbségei (`CardPaper`, `CardBattleScene`): a kártya papírja, a jelkép, a kéz, és ahogyan a vesztes lap leválik, összecsuklik, elpattan, összelapul, villog vagy elhalványul. Kikapcsolt animációnál minden azonnal kész.
 - A játékosok és a pálya képei a „Több vagy kevesebb?” képei.
 

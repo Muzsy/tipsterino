@@ -230,6 +230,7 @@ class _Picture extends StatelessWidget {
     required this.card,
     required this.paper,
     this.hasPattern = false,
+    this.isPale = false,
     this.height,
   });
 
@@ -237,6 +238,9 @@ class _Picture extends StatelessWidget {
   final CardPaper paper;
   final bool hasPattern;
   final double? height;
+
+  /// A light ground, on which a small crest stands out.
+  final bool isPale;
 
   @override
   Widget build(BuildContext context) {
@@ -246,7 +250,9 @@ class _Picture extends StatelessWidget {
         ? colors.second
         : colors.main;
     return ColoredBox(
-      color: Color.lerp(paper.pictureShade, main, paper.pictureStrength)!,
+      color: isPale
+          ? Color.lerp(paper.ground, main, 0.22)!
+          : Color.lerp(paper.pictureShade, main, paper.pictureStrength)!,
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -392,8 +398,8 @@ class HandCard extends StatelessWidget {
     required this.isPrevious,
     required this.isChosen,
     required this.onTap,
+    required this.pictureHeight,
     this.topic,
-    this.isLow = false,
   });
 
   final ClubCard card;
@@ -404,8 +410,8 @@ class HandCard extends StatelessWidget {
   /// Null while no card can be laid.
   final VoidCallback? onTap;
 
-  /// On a low screen.
-  final bool isLow;
+  /// The place of the crest.
+  final double pictureHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -456,15 +462,17 @@ class HandCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   SizedBox(
-                    height: isLow ? 16 : 25,
+                    height: pictureHeight,
                     child: _Picture(
                       card: card,
                       paper: paper,
-                      height: (isLow ? 14 : 21) * (paper.crest < 40 ? 0.72 : 1),
+                      height:
+                          (pictureHeight - 5) * (paper.crest < 50 ? 0.85 : 1),
+                      isPale: true,
                     ),
                   ),
                   SizedBox(
-                    height: isLow ? 28 : 31,
+                    height: 28,
                     child: ColoredBox(
                       color: paper.nameGround ?? paper.ground,
                       child: Padding(
@@ -521,21 +529,20 @@ class HandCard extends StatelessWidget {
       child: Opacity(
         opacity: this.topic == null || isOn ? 1 : 0.6,
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: isLow ? 2 : 0, vertical: 2),
+          padding: EdgeInsets.symmetric(horizontal: 2, vertical: 2),
           child: FittedBox(
             fit: BoxFit.scaleDown,
-            child: Flex(
-              direction: isLow ? Axis.horizontal : Axis.vertical,
+            child: Row(
               mainAxisSize: MainAxisSize.min,
-              spacing: isLow ? 2 : 1,
+              spacing: 2,
               children: [
-                TopicIcon(topic, size: isLow ? 11 : 14, color: color),
+                TopicIcon(topic, size: 11, color: color),
                 Text(
                   loc.cardValue(card, topic),
                   maxLines: 1,
                   textScaler: TextScaler.noScaling,
                   style: display.copyWith(
-                    fontSize: (isLow ? 14 : 17) * style.displayScale,
+                    fontSize: 14 * style.displayScale,
                     fontWeight: FontWeight.w800,
                     height: 1.05,
                     color: color,
