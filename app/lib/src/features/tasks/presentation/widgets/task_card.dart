@@ -40,7 +40,9 @@ class TaskCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final route = task.isCompleted || !ref.watch(playHubEnabledProvider)
+    final isClosed = task.isClosedAt(now);
+    final route =
+        task.isCompleted || isClosed || !ref.watch(playHubEnabledProvider)
         ? null
         : _routes[task.metric];
     final loc = AppLocalizations.of(context)!;
@@ -59,7 +61,9 @@ class TaskCard extends ConsumerWidget {
       rewardText: loc.tasks_xp('+${loc.number(task.xp)}'),
       deadlineText: task.isCompleted
           ? null
-          : loc.timeLeft(task.endsAt.difference(now)),
+          : isClosed
+          ? loc.tasks_closed_today
+          : loc.timeLeft((task.closesAt ?? task.endsAt).difference(now)),
       isFeatured: isFeatured,
       isCompleted: task.isCompleted,
       onTap: route == null ? null : () => _open(context, ref, route),
@@ -73,6 +77,12 @@ class TaskCard extends ConsumerWidget {
     // It may have been done there.
     if (context.mounted) ref.invalidate(taskBoardProvider);
   }
+}
+
+extension TasksLabels on AppLocalizations {
+  /// When no task can be done now.
+  String noTaskLeft(TaskBoard board, DateTime now) =>
+      board.hasClosedAt(now) ? tasks_none_left_today : tasks_all_done;
 }
 
 extension TimeLeftLabel on AppLocalizations {

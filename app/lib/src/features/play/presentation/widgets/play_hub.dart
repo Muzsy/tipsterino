@@ -153,7 +153,7 @@ class _Tasks extends ConsumerWidget {
     final hasError = state.hasError && !state.isLoading;
     if (!hasError && board == null) return const SizedBox.shrink();
     final now = ref.watchNow();
-    final next = board?.nextOfEachKind ?? const [];
+    final next = board?.nextOfEachKindAt(now) ?? const [];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -167,7 +167,7 @@ class _Tasks extends ConsumerWidget {
         else if (board!.tasks.isEmpty)
           Text(loc.tasks_none)
         else if (next.isEmpty)
-          Text(loc.tasks_all_done)
+          Text(loc.noTaskLeft(board, now))
         else
           for (final task in next)
             TaskCard(key: ValueKey(task.id), task: task, now: now),

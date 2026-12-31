@@ -182,6 +182,26 @@ void main() {
     expect(find.byIcon(Icons.check_circle), findsOneWidget);
   });
 
+  testWidgets('a missed question has no buttons, only says that it is over', (
+    tester,
+  ) async {
+    questions.question = _question(closesAt: '2026-12-27T11:00:00+00:00');
+    await pump(tester);
+    expect(find.text(loc.question_over_today), findsOneWidget);
+    expect(find.text(loc.question_yes), findsNothing);
+    expect(find.text(loc.question_waiting), findsNothing);
+
+    questions.question = _question(status: 'settled', correct: 'yes');
+    await tester.pumpWidget(const SizedBox());
+    await pump(tester);
+    expect(find.text(loc.question_over_today), findsOneWidget);
+    expect(find.text(loc.question_yes), findsNothing);
+    expect(
+      find.text(loc.question_correct_answer(loc.question_yes)),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('a refused answer is taken back', (tester) async {
     questions
       ..question = _question()

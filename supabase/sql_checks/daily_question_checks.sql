@@ -36,6 +36,21 @@ EXCEPTION WHEN OTHERS THEN
   RETURN sqlerrm;
 END $$;
 
+-- When the daily task about the question and the first step close.
+CREATE FUNCTION pg_temp.closes_as(p_key text) RETURNS timestamptz[] LANGUAGE plpgsql AS $$
+DECLARE v_answer jsonb;
+BEGIN
+  PERFORM set_config('request.jwt.claim.sub', pg_temp.uid(p_key)::text, true);
+  SET LOCAL ROLE authenticated;
+  v_answer := public.get_tasks();
+  RESET ROLE;
+  RETURN ARRAY[
+    (jsonb_path_query_first(v_answer, '$.tasks[*] ? (@.metric == "question_hits" && @.period == "day")')
+       ->> 'closes_at')::timestamptz,
+    (jsonb_path_query_first(v_answer, '$.first_steps[*] ? (@.code == "daily_question")')
+       ->> 'closes_at')::timestamptz];
+END $$;
+
 UPDATE public.leagues SET is_enabled = false;
 INSERT INTO public.leagues (id, name, sort_order) VALUES (-1, 'First', 1), (-2, 'Second', 2);
 
@@ -59,7 +74,7 @@ BEGIN
     FOREACH v_object IN ARRAY ARRAY[
       'open_daily_question(timestamptz)', 'settle_daily_questions()',
       'daily_question_result(text, bigint)', 'daily_question_streak(uuid)',
-      'daily_question_to_json(public.daily_questions, uuid)'
+      'daily_question_to_json(public.daily_questions, uuid)', 'daily_question_closes_at(uuid)'
     ] LOOP
       IF has_function_privilege(v_role, 'public.' || v_object, 'EXECUTE') THEN
         RAISE EXCEPTION '% can call %', v_role, v_object;
@@ -124,6 +139,21 @@ BEGIN
   END IF;
   DELETE FROM public.daily_questions;
 
+  -- An evening match of another league comes before an earlier one of the first league.
+  UPDATE public.fixtures SET status = 'PST' WHERE id = -2;
+  PERFORM public.open_daily_question(v_now);
+  IF (SELECT fixture_id FROM public.daily_questions) <> -3 THEN
+    RAISE EXCEPTION 'the question is not about the evening match';
+  END IF;
+  DELETE FROM public.daily_questions;
+  -- Without an evening match the latest one.
+  UPDATE public.fixtures SET kickoff_at = '2031-01-06 14:00+00' WHERE id = -3;
+  PERFORM public.open_daily_question(v_now);
+  IF (SELECT fixture_id FROM public.daily_questions) <> -3 THEN
+    RAISE EXCEPTION 'the question is not about the latest match';
+  END IF;
+  DELETE FROM public.daily_questions;
+
   -- Too late for a match of the day.
   PERFORM public.open_daily_question('2031-01-06 21:00+00');
   IF EXISTS (SELECT 1 FROM public.daily_questions) THEN
@@ -185,10 +215,19 @@ DECLARE
   v_old bigint;
   v_answer jsonb;
 BEGIN
+  UPDATE public.app_settings SET value = 1 WHERE key = 'first_steps_enabled';
+  DELETE FROM public.task_rounds;
+  INSERT INTO public.task_rounds (task_code, starts_at, ends_at)
+    SELECT 'daily_question_hit', b.starts_at, b.ends_at FROM public.period_bounds('day', now()) b;
   INSERT INTO public.fixtures (id, league_id, season, kickoff_at, status, home_team, away_team)
     VALUES (-20, -1, 2026, now() + interval '2 hours', 'NS', 'Home', 'Away');
   INSERT INTO public.daily_questions (day, fixture_id, kind, closes_at)
     VALUES (v_today, -20, 'both_score', now() + interval '2 hours') RETURNING id INTO v_id;
+
+  -- The tasks and the first step know when it closes.
+  IF pg_temp.closes_as('a') IS DISTINCT FROM ARRAY[now() + interval '2 hours', now() + interval '2 hours'] THEN
+    RAISE EXCEPTION 'wrong closing of an open question: %', pg_temp.closes_as('a');
+  END IF;
 
   IF pg_temp.answer_as('a', v_id, 'home') <> 'invalid_answer'
      OR pg_temp.answer_as('a', v_id, NULL) <> 'invalid_answer'
@@ -209,6 +248,10 @@ BEGIN
   UPDATE public.fixtures SET kickoff_at = now() - interval '1 minute' WHERE id = -20;
   IF pg_temp.answer_as('b', v_id, 'yes') <> 'question_closed' OR public.settle_daily_questions() <> 0 THEN
     RAISE EXCEPTION 'answered after the kickoff, or settled without a result';
+  END IF;
+  IF public.daily_question_closes_at(pg_temp.uid('a')) IS NOT NULL
+     OR pg_temp.closes_as('c') IS DISTINCT FROM ARRAY[now() - interval '1 minute', now() - interval '1 minute'] THEN
+    RAISE EXCEPTION 'wrong closing after the kickoff';
   END IF;
 
   UPDATE public.daily_questions SET closes_at = now() - interval '2 hours' WHERE id = v_id;
