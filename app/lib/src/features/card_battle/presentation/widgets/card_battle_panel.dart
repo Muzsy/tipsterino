@@ -92,6 +92,7 @@ class CardBattlePanel extends StatelessWidget {
   Widget _title(BuildContext context, String title, String? text) {
     final textTheme = Theme.of(context).textTheme;
     return Column(
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 2,
       children: [
@@ -313,7 +314,8 @@ class _Hand extends StatelessWidget {
             spacing: _gap,
             runSpacing: isLow ? 7 : 9,
             children: [
-              for (final child in children) SizedBox(width: wide, child: child),
+              for (final child in children)
+                SizedBox(key: child.key, width: wide, child: child),
             ],
           ),
         ),

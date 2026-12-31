@@ -205,6 +205,44 @@ void main() {
     expect(games.played.last, (round: 2, number: 2, topic: null));
   });
 
+  testWidgets('a card that loses stays on the table', (tester) async {
+    final first = testCardRound(1, winner: 'me');
+    games.battle = testCardBattle(
+      'b',
+      cards: testHand(laid: {1: 1}),
+      rounds: [
+        first,
+        testCardRound(2, topic: 'form', isMine: false),
+      ],
+      turn: testCardTurn(2),
+    );
+    await pump(tester, '/card-battle/b');
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures();
+    await tap(tester, handCard(2));
+    games.replies.add(
+      testCardBattle(
+        'b',
+        cards: testHand(laid: {1: 1, 2: 2}),
+        rounds: [
+          first,
+          testCardRound(2, topic: 'form', isMine: false, winner: 'me'),
+        ],
+        turn: testCardTurn(3),
+      ),
+    );
+    await tap(tester, find.text(loc.card_battle_lay('Liverpool')));
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 900));
+    final card = find.widgetWithText(ClubCardView, 'Everton');
+    final place = tester.getCenter(card);
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(find.text(loc.card_battle_yours), findsWidgets);
+    expect((tester.getCenter(card) - place).distance, lessThan(5));
+    await tester.pump(const Duration(seconds: 4));
+    await settle(tester);
+  });
+
   testWidgets('a topic can be said only once', (tester) async {
     games.battle = testCardBattle(
       'b',

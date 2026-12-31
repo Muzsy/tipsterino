@@ -96,6 +96,10 @@ class _CardBattleSceneState extends State<CardBattleScene>
     duration: const Duration(milliseconds: 1500),
   );
 
+  /// A card that has been laid does not slide in again when it wins or loses.
+  final _myKey = GlobalKey();
+  final _otherKey = GlobalKey();
+
   bool get _isStill => MediaQuery.disableAnimationsOf(context);
 
   @override
@@ -207,12 +211,16 @@ class _CardBattleSceneState extends State<CardBattleScene>
     final card = Stack(
       clipBehavior: Clip.none,
       children: [
-        _card(isMe: isMe),
+        KeyedSubtree(
+          key: isMe ? _myKey : _otherKey,
+          child: _card(isMe: isMe),
+        ),
         if (hasCard && !look.playsWithPieces && !hasLost)
           ..._hands(look, profile),
       ],
     );
     return Positioned(
+      key: ValueKey(isMe),
       left: isMe ? 14 : null,
       right: isMe ? null : 14,
       top: 98,
