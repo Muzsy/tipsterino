@@ -13,7 +13,8 @@ export type Kind =
   | "ticket"
   | "reminder"
   | "new_player"
-  | "penalty";
+  | "penalty"
+  | "more_less";
 
 /** One row of public.claim_pushes(). */
 export interface Push {
@@ -45,6 +46,7 @@ interface Texts {
   team_message: (push: Push) => string;
   challenge: Record<string, (push: Push) => string>;
   penalty: Record<string, (push: Push) => string>;
+  more_less: Record<string, (push: Push) => string>;
   ticket: (push: Push) => string;
   reminder: (push: Push) => string;
   new_player: (push: Push) => string;
@@ -61,6 +63,7 @@ const hu: Texts = {
     reminder: "Még tippelhetsz",
     new_player: "Új játékos",
     penalty: "Tizenegyespárbaj",
+    more_less: "Több vagy kevesebb?",
   },
   message: ({ nickname }) => `${nickname} üzenetet küldött.`,
   friend_request: ({ nickname }) => `${nickname} barátnak jelölt.`,
@@ -97,6 +100,21 @@ const hu: Texts = {
     expired: ({ nickname }) => `${nickname} nem válaszolt időben.`,
     other: () => "Változás történt a párbajodban.",
   },
+  // Without a name when more than two played.
+  more_less: {
+    invited: ({ nickname }) =>
+      `${nickname} játszani hív. Ki tud többet a fociról?`,
+    invited_live: ({ nickname }) => `${nickname} most rád vár a kezdéssel!`,
+    won: ({ nickname }) =>
+      nickname ? `Nyertél ${nickname} ellen!` : "Nyertél a barátaid ellen!",
+    lost: ({ nickname }) =>
+      nickname
+        ? `Vesztettél ${nickname} ellen`
+        : "Megvan a végeredmény, ezúttal más nyert.",
+    draw: ({ nickname }) => `Döntetlen ${nickname} ellen`,
+    expired: () => "Senki nem játszott veled időben.",
+    other: () => "Változás történt a játékodban.",
+  },
 };
 
 const en: Texts = {
@@ -110,6 +128,7 @@ const en: Texts = {
     reminder: "You can still tip",
     new_player: "New player",
     penalty: "Penalty duel",
+    more_less: "More or less?",
   },
   message: ({ nickname }) => `${nickname} sent you a message.`,
   friend_request: ({ nickname }) => `${nickname} sent you a friend request.`,
@@ -148,6 +167,22 @@ const en: Texts = {
     expired: ({ nickname }) => `${nickname} did not answer in time.`,
     other: () => "There is news about your duel.",
   },
+  more_less: {
+    invited: ({ nickname }) =>
+      `${nickname} invited you to play. Who knows more about football?`,
+    invited_live: ({ nickname }) => `${nickname} is waiting for you to start!`,
+    won: ({ nickname }) =>
+      nickname
+        ? `You won against ${nickname}!`
+        : "You won against your friends!",
+    lost: ({ nickname }) =>
+      nickname
+        ? `You lost against ${nickname}`
+        : "The result is in, somebody else won this time.",
+    draw: ({ nickname }) => `A draw against ${nickname}`,
+    expired: () => "Nobody played with you in time.",
+    other: () => "There is news about your game.",
+  },
 };
 
 /** The languages of the app. Any other one gets English. */
@@ -177,6 +212,8 @@ function pathOf(push: Push): string {
         : "/home";
     case "penalty":
       return push.id ? `/penalty/${push.id}` : "/play";
+    case "more_less":
+      return push.id ? `/more-less/${push.id}` : "/play";
     case "new_player":
       return "/events";
   }
@@ -187,7 +224,8 @@ export function notificationOf(push: Push, locale: string): Notification {
   const path = pathOf(push);
   return {
     title: texts.titles[push.kind],
-    body: push.kind === "challenge" || push.kind === "penalty"
+    body: push.kind === "challenge" || push.kind === "penalty" ||
+        push.kind === "more_less"
       ? (texts[push.kind][push.code ?? ""] ?? texts[push.kind].other)(push)
       : texts[push.kind](push),
     path,

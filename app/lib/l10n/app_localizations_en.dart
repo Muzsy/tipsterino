@@ -6423,6 +6423,503 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String shop_week_penalties(int count, int max) {
-    return 'Penalty duels: $count/$max';
+    return 'Quick games: $count/$max';
+  }
+
+  @override
+  String get more_less_title => 'More or less?';
+
+  @override
+  String get more_less_hint => 'Who has more goals? Ten questions, two halves.';
+
+  @override
+  String get more_less_tag_time => '2 minutes';
+
+  @override
+  String get more_less_tag_players => '2–8 players';
+
+  @override
+  String get more_less_tag_skill => 'Knowledge';
+
+  @override
+  String get more_less_machine_ready => 'Always has time';
+
+  @override
+  String get more_less_machine_used =>
+      'No games left against the machine today';
+
+  @override
+  String get more_less_friends => 'Against friends';
+
+  @override
+  String more_less_friends_hint(int hours) {
+    return 'You can choose more, seven at most. Those who are not here have $hours hours to play.';
+  }
+
+  @override
+  String get more_less_here => 'Here now';
+
+  @override
+  String get more_less_away => 'Not here';
+
+  @override
+  String get more_less_league => 'About which league?';
+
+  @override
+  String get more_less_any_league => 'Any';
+
+  @override
+  String get more_less_choose_friend => 'Choose at least one friend!';
+
+  @override
+  String more_less_play_friends(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Play with $count friends',
+      one: 'Play with a friend',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get more_less_no_data =>
+      'There are not enough numbers for questions yet. Come back later!';
+
+  @override
+  String get more_less_load_error => 'The game could not be loaded.';
+
+  @override
+  String get more_less_not_found => 'This game is not available any more.';
+
+  @override
+  String more_less_error_limit(int limit) {
+    return 'You can start at most $limit games a day against the machine.';
+  }
+
+  @override
+  String more_less_error_open(String name) {
+    return '$name has not answered your last invitation yet.';
+  }
+
+  @override
+  String more_less_error_declined(String name) {
+    return '$name has no time today. Try again tomorrow!';
+  }
+
+  @override
+  String more_less_half(int half) {
+    String _temp0 = intl.Intl.pluralLogic(
+      half,
+      locale: localeName,
+      other: 'Extra time',
+      two: '2nd half',
+      one: '1st half',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String more_less_topic(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'goals_for': 'Goals scored',
+      'goals_against': 'Goals conceded',
+      'won': 'Wins',
+      'drawn': 'Draws',
+      'lost': 'Defeats',
+      'points': 'Points',
+      'home_goals': 'Goals at home',
+      'away_goals': 'Goals away',
+      'home_won': 'Home wins',
+      'away_won': 'Away wins',
+      'last5_goals': 'Goals in the last five matches',
+      'other': 'Top scorers',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String more_less_season(String isPrevious) {
+    String _temp0 = intl.Intl.selectLogic(isPrevious, {
+      'true': 'Last season',
+      'other': 'This season',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String more_less_ask(String topic, String season, String name) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'goals_for': '$season, did $name score more goals or fewer?',
+      'goals_against': '$season, did $name concede more goals or fewer?',
+      'won': '$season, did $name win more often or less often?',
+      'drawn': '$season, did $name draw more often or less often?',
+      'lost': '$season, did $name lose more often or less often?',
+      'points': '$season, did $name get more points or fewer?',
+      'home_goals': '$season, did $name score more goals at home or fewer?',
+      'away_goals': '$season, did $name score more goals away or fewer?',
+      'home_won': '$season, did $name win more often or less often at home?',
+      'away_won': '$season, did $name win more often or less often away?',
+      'last5_goals':
+          'In their last five matches, did $name score more goals or fewer?',
+      'other': '$season, did $name score more goals or fewer?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String more_less_only_league(String league) {
+    return '$league, league matches only';
+  }
+
+  @override
+  String get more_less_more => 'More';
+
+  @override
+  String get more_less_less => 'Fewer';
+
+  @override
+  String get more_less_captain => 'Captain\'s armband';
+
+  @override
+  String get more_less_captain_hint => 'This answer is worth two goals.';
+
+  @override
+  String get more_less_captain_used => 'Used in this half.';
+
+  @override
+  String get more_less_keys =>
+      'On a keyboard you can answer with the up and down arrows too.';
+
+  @override
+  String get more_less_reveal => 'Let\'s see!';
+
+  @override
+  String get more_less_wait_others => 'The others are still thinking…';
+
+  @override
+  String more_less_values(
+    String second,
+    int secondValue,
+    String first,
+    int firstValue,
+  ) {
+    return '$second $secondValue, $first $firstValue';
+  }
+
+  @override
+  String more_less_pile(String name, int value) {
+    return '$name: $value';
+  }
+
+  @override
+  String more_less_pile_hidden(String name) {
+    return '$name: ?';
+  }
+
+  @override
+  String get more_less_right => 'You got it!';
+
+  @override
+  String get more_less_right_captain => 'Double goal!';
+
+  @override
+  String get more_less_wrong => 'Not this time!';
+
+  @override
+  String get more_less_too_late => 'Time is up!';
+
+  @override
+  String get more_less_robot_right_1 => 'I knew that too!';
+
+  @override
+  String get more_less_robot_right_2 => 'Beep-boop, got it.';
+
+  @override
+  String get more_less_robot_right_3 => 'I calculated everything.';
+
+  @override
+  String get more_less_robot_wrong_1 => 'Bad data. Surely.';
+
+  @override
+  String get more_less_robot_wrong_2 => 'Nobody taught me this.';
+
+  @override
+  String get more_less_robot_wrong_3 => 'Recalculating…';
+
+  @override
+  String more_less_said(String choice, String name, String isRight) {
+    String _temp0 = intl.Intl.selectLogic(choice, {
+      'more': '$name said more',
+      'less': '$name said fewer',
+      'other': '$name did not answer',
+    });
+    String _temp1 = intl.Intl.selectLogic(isRight, {
+      'true': ', and got it.',
+      'other': '.',
+    });
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String more_less_later(String name) {
+    return '$name will get the same question later.';
+  }
+
+  @override
+  String get more_less_later_all =>
+      'The others will get the same question later.';
+
+  @override
+  String get more_less_all_right => 'Everybody else got it too.';
+
+  @override
+  String get more_less_only_you => 'Only you got it!';
+
+  @override
+  String get more_less_nobody => 'Nobody got it!';
+
+  @override
+  String more_less_some_right(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count other players got it.',
+      one: 'One other player got it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get more_less_you => 'You';
+
+  @override
+  String get more_less_later_short => 'plays later';
+
+  @override
+  String get more_less_somebody => 'A player';
+
+  @override
+  String more_less_score_label(int mine, int theirs) {
+    return 'Score: $mine–$theirs';
+  }
+
+  @override
+  String more_less_goals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count goals',
+      one: '1 goal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get more_less_leading => 'You are in the lead!';
+
+  @override
+  String get more_less_level => 'Neck and neck!';
+
+  @override
+  String get more_less_behind => 'You can still turn it around!';
+
+  @override
+  String more_less_have_goals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You have $count goals',
+      one: 'You have 1 goal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get more_less_next_half => 'In the second half';
+
+  @override
+  String get more_less_next_extra => 'A draw! Extra time comes next';
+
+  @override
+  String get more_less_go_second => 'Start the second half';
+
+  @override
+  String get more_less_go_extra => 'Start extra time';
+
+  @override
+  String get more_less_starts_soon => 'It starts in a moment…';
+
+  @override
+  String get more_less_ready => 'Ready?';
+
+  @override
+  String more_less_ready_text(int seconds) {
+    return 'You have $seconds seconds for each question. The clock starts when you tap the button.';
+  }
+
+  @override
+  String get more_less_start => 'Let\'s start!';
+
+  @override
+  String get more_less_continue => 'Continue';
+
+  @override
+  String get more_less_lobby_title => 'We told your friends';
+
+  @override
+  String get more_less_lobby_text =>
+      'Those who are here play together with you. The others play later.';
+
+  @override
+  String get more_less_lobby_wait =>
+      'We wait until everybody answers or the organiser starts the game.';
+
+  @override
+  String get more_less_lobby_ready => 'Ready';
+
+  @override
+  String get more_less_lobby_waiting => 'Waiting…';
+
+  @override
+  String get more_less_lobby_later => 'Plays later';
+
+  @override
+  String get more_less_lobby_declined => 'Not now';
+
+  @override
+  String get more_less_cancel => 'Never mind';
+
+  @override
+  String more_less_invited(String name) {
+    return '$name invites you to play!';
+  }
+
+  @override
+  String more_less_invited_live(String name) {
+    return '$name is here and waiting for you. Ten questions, two halves.';
+  }
+
+  @override
+  String get more_less_invited_text =>
+      'Ten questions, two halves. Everybody gets the same questions.';
+
+  @override
+  String get more_less_accept => 'I\'m in!';
+
+  @override
+  String get more_less_decline => 'Not now';
+
+  @override
+  String get more_less_cancelled => 'This game was called off';
+
+  @override
+  String get more_less_cancelled_text =>
+      'Nobody could join, or the organiser called it off.';
+
+  @override
+  String get more_less_missed => 'You missed this one';
+
+  @override
+  String get more_less_missed_text =>
+      'The time was up, or you said no. You can be there next time!';
+
+  @override
+  String more_less_sent_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You scored $count goals!',
+      one: 'You scored 1 goal!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String more_less_sent_text(String time) {
+    return 'The others still have to play. There will be a result in $time at the latest, and we will tell you.';
+  }
+
+  @override
+  String get more_less_sent_soon =>
+      'The others still have to play. We will tell you the result.';
+
+  @override
+  String more_less_sent_hours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get more_less_meanwhile => 'Play the machine meanwhile';
+
+  @override
+  String get more_less_back => 'Back to the games';
+
+  @override
+  String get more_less_won_group => 'You won!';
+
+  @override
+  String get more_less_won_shared => 'You share the first place!';
+
+  @override
+  String more_less_place(int place, String name) {
+    return 'You finished in place $place, $name won';
+  }
+
+  @override
+  String get more_less_robot_won => '“Beep-boop. The table must be broken.”';
+
+  @override
+  String get more_less_robot_lost => '“Maybe next time. Or not.”';
+
+  @override
+  String get more_less_rematch => 'Rematch';
+
+  @override
+  String get more_less_again => 'Again with the same players';
+
+  @override
+  String get more_less_other_opponent => 'Another opponent';
+
+  @override
+  String more_less_status_waiting(String time) {
+    return 'More or less? $time';
+  }
+
+  @override
+  String get more_less_status_open => 'More or less? You can continue!';
+
+  @override
+  String get more_less_status_sent => 'More or less? The others are next';
+
+  @override
+  String get more_less_status_lobby => 'More or less? It starts soon';
+
+  @override
+  String more_less_versus_group(int count) {
+    return 'You and $count friends';
+  }
+
+  @override
+  String get more_less_play => 'Play!';
+
+  @override
+  String event_more_less_body(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'invited': 'A friend invites you to play: More or less?',
+      'invited_live': 'A friend is waiting for you: More or less?',
+      'won': 'You won the game!',
+      'lost': 'Your game is over. You did not win this time.',
+      'draw': 'Your game ended in a draw.',
+      'expired': 'Nobody had time for your game.',
+      'other': 'More or less?',
+    });
+    return '$_temp0';
   }
 }

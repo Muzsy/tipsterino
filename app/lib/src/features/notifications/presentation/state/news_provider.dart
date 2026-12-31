@@ -14,6 +14,7 @@ class News {
     required this.friendRequests,
     required this.challengeIds,
     required this.penaltyIds,
+    required this.moreLessIds,
     required this.hasTeamNews,
     required this.teamMessages,
     required this.teamInvitations,
@@ -35,6 +36,9 @@ class News {
   /// Penalty duels with something new.
   final Set<String> penaltyIds;
 
+  /// Quizzes of piles with something new.
+  final Set<String> moreLessIds;
+
   /// Whether something happened to the user's team.
   final bool hasTeamNews;
 
@@ -55,7 +59,10 @@ class News {
 
   /// Whether something waits in a game or in the team.
   bool get hasGames =>
-      challengeIds.isNotEmpty || penaltyIds.isNotEmpty || team > 0;
+      challengeIds.isNotEmpty ||
+      penaltyIds.isNotEmpty ||
+      moreLessIds.isNotEmpty ||
+      team > 0;
 
   /// The unread rows of the notifications: one for each conversation.
   int get notifications =>
@@ -81,6 +88,7 @@ final newsProvider = Provider.autoDispose<News>((ref) {
     friendRequests: receivedRequests(requests ?? const []).length,
     challengeIds: {for (final event in events ?? const []) ?event.challengeId},
     penaltyIds: {for (final event in events ?? const []) ?event.penaltyId},
+    moreLessIds: {for (final event in events ?? const []) ?event.moreLessId},
     hasTeamNews: (events ?? const []).any((event) => event.isTeam),
     events: (events ?? const []).where((event) => event.isKnown).length,
   );

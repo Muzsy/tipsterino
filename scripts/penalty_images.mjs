@@ -14,36 +14,36 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const path = (relative) => fileURLToPath(new URL(relative, import.meta.url));
-const looks = ['stickers', 'stands', 'buttons', 'comic', 'arcade', 'calm'];
-const avatars = ['fox', 'bear', 'owl', 'frog', 'bunny', 'cat'];
+export const path = (relative) => fileURLToPath(new URL(relative, import.meta.url));
+export const looks = ['stickers', 'stands', 'buttons', 'comic', 'arcade', 'calm'];
+export const avatars = ['fox', 'bear', 'owl', 'frog', 'bunny', 'cat'];
 const read = (relative) => readFileSync(path(relative), 'utf8').trim();
 
 /** The shirts, close to the colours of the avatar. */
-const shirts = {
+export const shirts = {
   stickers: { fox: '#ffd02e', owl: '#d2301b', bear: '#17a06a', cat: '#fff', frog: '#8a4fd0', bunny: '#2aa7c9', neutral: '#8c97a8' },
   stands: { fox: '#ff7d5e', owl: '#ffd98a', bear: '#8fd6ea', cat: '#cdb8ff', frog: '#7fd0a0', bunny: '#e79ac4', neutral: '#c9d3d6' },
   comic: { fox: '#ff6a2b', owl: '#ffe94a', bear: '#8c97a8', cat: '#3d3354', frog: '#4fc46a', bunny: '#ff4b8b', neutral: '#8fd9ff' },
   arcade: { fox: '#4a2bd6', owl: '#ff5c7a', bear: '#0b9b8f', cat: '#ffc23d', frog: '#b3205a', bunny: '#8d6bff', neutral: '#b9b0e8' },
 };
-const robotColors = { stickers: ['#8fb0ff', '#1f3fd1'], stands: ['#8fd6ea', '#17606f'], comic: ['#4fe0c0', '#6a2bc2'], arcade: ['#6fe3f5', '#ff7ac0'] };
+export const robotColors = { stickers: ['#8fb0ff', '#1f3fd1'], stands: ['#8fd6ea', '#17606f'], comic: ['#4fe0c0', '#6a2bc2'], arcade: ['#6fe3f5', '#ff7ac0'] };
 
-const inn = (source) => source.replace(/<metadata[^]*?<\/metadata>/g, '').replace(/^[^]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
-const wrap = (box, content) => {
+export const inn = (source) => source.replace(/<metadata[^]*?<\/metadata>/g, '').replace(/^[^]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+export const wrap = (box, content) => {
   const [, , width, height] = box.split(' ');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" width="${width * 3}" height="${height * 3}">${content}</svg>`;
 };
 const steps = (from, to) => Array.from({ length: to - from }, (_, i) => from + i);
 const pattern = (look) => inn(read(`scene_images/${look}.svg`));
-const robot = (look) => read(`../app/assets/looks/${look}/play/robot.svg`);
+export const robot = (look) => read(`../app/assets/looks/${look}/play/robot.svg`);
 const avatar = (look, key) => read(`../app/assets/looks/${look}/avatars/${key}.svg`);
 /** An avatar without its ground, in the comic book the dots too. */
-const cut = (look, key) => {
+export const cut = (look, key) => {
   const figure = avatar(look, key).replace(/<rect width="64" height="64"[^>]*\/>/, '');
   return look === 'comic' ? figure.replace(/<path [^>]*\/>/, '') : figure;
 };
 /** The button or the medal that plays itself. */
-const coin = (look, key) =>
+export const coin = (look, key) =>
   key === 'robot' ? robot(look) : look === 'buttons' ? cut(look, key) : avatar(look, key);
 
 const keeper=(l,k,up)=>{
@@ -115,7 +115,7 @@ const boot=(l,k)=>{
 
 // Sky, grass, stripes of the grass, posts.
 const grounds={stickers:['#1f3fd1','#2f9a52','#2a8d4a','#fff'],stands:['#17606f','#1f7a5c','#1a6b50','#fff3cf'],buttons:['#7d421a','#1b6b3a','#186034','#f0c64a'],comic:['#8fd9ff','#3fae4a','#369c41','#fff'],arcade:['#120c2c','#1c1440','#1c1440','#5cf2a0'],calm:['#7a1b3d','#5a112b','#5a112b','#e3c27e']};
-const ground=l=>{const [sky,g1,g2,po]=grounds[l],o=l==='comic',w=l==='calm'?5:11;let s='';
+export const ground=l=>{const [sky,g1,g2,po]=grounds[l],o=l==='comic',w=l==='calm'?5:11;let s='';
  // seats and people behind the goal
  if(l==='stickers')s+=`<path d="M0 236V150q24-10 48 0t48 0 48 0 48 0 48 0 48 0 48 0 48 0 48 0v86z" fill="#1733ad"/>`+['#ffd02e','#ff7a63','#fff','#7fd6ff','#ffd02e','#ff7a63','#fff','#7fd6ff','#ffd02e'].map((c,i)=>`<g transform="translate(${i*48+6} ${168+i%2*14})"><circle r="13" fill="${c}"/><path d="M-20 70V32q0-15 20-15t20 15v38z" fill="${c}" opacity=".75"/></g>`).join('');
  if(l==='stands')s+=[0,1,2].map(r=>Array.from({length:14},(_,i)=>`<g transform="translate(${i*31+(r%2)*15-8} ${134+r*30})" opacity="${.45+r*.2}"><circle r="10" fill="${['#ff7d5e','#ffd98a','#8fd6ea','#cdb8ff'][(i*3+r)%4]}"/><path d="M-14 40V20q0-9 14-9t14 9v20z" fill="${['#0e4350','#134f5d'][i%2]}"/></g>`).join('')).join('')+'<path d="M0 214h390v24H0z" fill="#ff7d5e"/><path d="M0 214h390v5H0z" fill="#ffe6a8"/>';
@@ -148,31 +148,39 @@ const poster = (look) => {
   );
 };
 
-const browser = await chromium.launch();
-const page = await browser.newPage();
-const draw = async (file, source, quality) => {
-  const picture = await page.evaluate(async ({ source, quality }) => {
-    const image = new Image();
-    image.src = `data:image/svg+xml;base64,${source}`;
-    await image.decode();
-    const canvas = Object.assign(document.createElement('canvas'), { width: image.width, height: image.height });
-    canvas.getContext('2d').drawImage(image, 0, 0);
-    return canvas.toDataURL('image/webp', quality).split(',')[1];
-  }, { source: Buffer.from(source).toString('base64'), quality });
-  writeFileSync(path(`../app/assets/looks/${file}.webp`), Buffer.from(picture, 'base64'));
+/** Opens a browser that draws SVG sources as images in app/assets/looks/. */
+export const openPainter = async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  const draw = async (file, source, quality) => {
+    const picture = await page.evaluate(async ({ source, quality }) => {
+      const image = new Image();
+      image.src = `data:image/svg+xml;base64,${source}`;
+      await image.decode();
+      const canvas = Object.assign(document.createElement('canvas'), { width: image.width, height: image.height });
+      canvas.getContext('2d').drawImage(image, 0, 0);
+      return canvas.toDataURL('image/webp', quality).split(',')[1];
+    }, { source: Buffer.from(source).toString('base64'), quality });
+    writeFileSync(path(`../app/assets/looks/${file}.webp`), Buffer.from(picture, 'base64'));
+  };
+  return { draw, close: () => browser.close() };
 };
-for (const look of looks) {
-  mkdirSync(path(`../app/assets/looks/${look}/penalty`), { recursive: true });
-  await draw(`${look}/penalty/scene`, ground(look), 0.85);
-  await draw(`${look}/penalty/goal`, poster(look), 0.88);
-  for (const key of [...avatars, 'robot', 'neutral']) {
-    await draw(`${look}/penalty/${key}_ready`, keeper(look, key, false), 0.88);
-    await draw(`${look}/penalty/${key}_up`, keeper(look, key, true), 0.88);
-    await draw(`${look}/penalty/${key}_dive`, diver(look, key), 0.88);
-    // A button or a medal without a head is the avatar itself.
-    if (key === 'neutral' && (look === 'buttons' || look === 'calm')) continue;
-    await draw(`${look}/penalty/${key}_foot`, boot(look, key), 0.88);
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const { draw, close } = await openPainter();
+  for (const look of looks) {
+    mkdirSync(path(`../app/assets/looks/${look}/penalty`), { recursive: true });
+    await draw(`${look}/penalty/scene`, ground(look), 0.85);
+    await draw(`${look}/penalty/goal`, poster(look), 0.88);
+    for (const key of [...avatars, 'robot', 'neutral']) {
+      await draw(`${look}/penalty/${key}_ready`, keeper(look, key, false), 0.88);
+      await draw(`${look}/penalty/${key}_up`, keeper(look, key, true), 0.88);
+      await draw(`${look}/penalty/${key}_dive`, diver(look, key), 0.88);
+      // A button or a medal without a head is the avatar itself.
+      if (key === 'neutral' && (look === 'buttons' || look === 'calm')) continue;
+      await draw(`${look}/penalty/${key}_foot`, boot(look, key), 0.88);
+    }
+    console.log(look);
   }
-  console.log(look);
+  await close();
 }
-await browser.close();

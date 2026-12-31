@@ -25,12 +25,15 @@ export interface MatchDataStore {
   absencesDue(): Promise<number[]>;
   predictionsDue(): Promise<number[]>;
   tablesDue(): Promise<{ league_id: number; season: number }[]>;
+  /** The final tables of the season before, each only once. */
+  previousTablesDue(): Promise<{ league_id: number; season: number }[]>;
   crestsDue(): Promise<number[]>;
   saveFixtures(rows: FixtureRow[]): Promise<void>;
   saveDetails(rows: FixtureDetailsRow[]): Promise<void>;
   saveAbsences(rows: FixtureAbsencesRow[]): Promise<void>;
   savePrediction(fixtureId: number, prediction: Prediction): Promise<void>;
   saveTable(row: LeagueTableRow): Promise<void>;
+  savePreviousTable(row: LeagueTableRow): Promise<void>;
   saveCrest(clubId: number, image: Uint8Array): Promise<void>;
 }
 
@@ -114,12 +117,22 @@ export async function syncTables(
   store: MatchDataStore,
   now: Date,
 ): Promise<MatchDataResult> {
-  return forEach(await store.tablesDue(), async ({ league_id, season }) => {
+  const due = [
+    ...(await store.tablesDue()).map((table) => ({
+      ...table,
+      save: (row: LeagueTableRow) => store.saveTable(row),
+    })),
+    ...(await store.previousTablesDue()).map((table) => ({
+      ...table,
+      save: (row: LeagueTableRow) => store.savePreviousTable(row),
+    })),
+  ];
+  return forEach(due, async ({ league_id, season, save }) => {
     const standings = toStandingRows(await source.standings(league_id, season));
     const scorers = toScorerRows(await source.scorers(league_id, season));
     // An empty answer must not wipe a table that was there before.
     if (standings.length === 0 && scorers.length === 0) return 0;
-    await store.saveTable({
+    await save({
       league_id,
       season,
       standings,

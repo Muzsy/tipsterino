@@ -6293,6 +6293,472 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String shop_week_penalties(int count, int max) {
-    return 'Tizenegyespárbaj: $count/$max';
+    return 'Gyors játék: $count/$max';
+  }
+
+  @override
+  String get more_less_title => 'Több vagy kevesebb?';
+
+  @override
+  String get more_less_hint => 'Kinek van több gólja? Tíz kérdés, két félidő.';
+
+  @override
+  String get more_less_tag_time => '2 perc';
+
+  @override
+  String get more_less_tag_players => '2–8 játékos';
+
+  @override
+  String get more_less_tag_skill => 'Tudás';
+
+  @override
+  String get more_less_machine_ready => 'Mindig ráér';
+
+  @override
+  String get more_less_machine_used => 'Mára elfogytak a játékaid a gép ellen';
+
+  @override
+  String get more_less_friends => 'Barátok ellen';
+
+  @override
+  String more_less_friends_hint(int hours) {
+    return 'Többet is választhatsz, legfeljebb hetet. Aki most nincs itt, $hours óráig pótolhatja.';
+  }
+
+  @override
+  String get more_less_here => 'Itt van';
+
+  @override
+  String get more_less_away => 'Nincs itt';
+
+  @override
+  String get more_less_league => 'Melyik bajnokságból?';
+
+  @override
+  String get more_less_any_league => 'Bármelyik';
+
+  @override
+  String get more_less_choose_friend => 'Válassz legalább egy barátot!';
+
+  @override
+  String more_less_play_friends(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Játék $count baráttal',
+      one: 'Játék egy baráttal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get more_less_no_data =>
+      'Most még nincs elég adat a kérdésekhez. Nézz vissza később!';
+
+  @override
+  String get more_less_load_error => 'A játékot nem sikerült betölteni.';
+
+  @override
+  String get more_less_not_found => 'Ez a játék már nem elérhető.';
+
+  @override
+  String more_less_error_limit(int limit) {
+    return 'Egy nap legfeljebb $limit játékot kezdhetsz a gép ellen.';
+  }
+
+  @override
+  String more_less_error_open(String name) {
+    return '$name még nem válaszolt az előző meghívásodra.';
+  }
+
+  @override
+  String more_less_error_declined(String name) {
+    return '$name ma már nem ér rá. Próbáld holnap!';
+  }
+
+  @override
+  String more_less_half(int half) {
+    String _temp0 = intl.Intl.pluralLogic(
+      half,
+      locale: localeName,
+      other: 'Ráadás',
+      two: '2. félidő',
+      one: '1. félidő',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String more_less_topic(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'goals_for': 'Lőtt gólok',
+      'goals_against': 'Kapott gólok',
+      'won': 'Győzelmek',
+      'drawn': 'Döntetlenek',
+      'lost': 'Vereségek',
+      'points': 'Pontok',
+      'home_goals': 'Otthon lőtt gólok',
+      'away_goals': 'Idegenben lőtt gólok',
+      'home_won': 'Otthoni győzelmek',
+      'away_won': 'Idegenbeli győzelmek',
+      'last5_goals': 'Gólok az utolsó öt meccsen',
+      'other': 'Góllövők',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String more_less_season(String isPrevious) {
+    String _temp0 = intl.Intl.selectLogic(isPrevious, {
+      'true': 'Az előző szezonban',
+      'other': 'Ebben a szezonban',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String more_less_ask(String topic, String season, String name) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'goals_for': '$season több gólt lőtt $name, vagy kevesebbet?',
+      'goals_against': '$season több gólt kapott $name, vagy kevesebbet?',
+      'won': '$season többször nyert $name, vagy kevesebbszer?',
+      'drawn': '$season többször játszott döntetlent $name, vagy kevesebbszer?',
+      'lost': '$season többször kapott ki $name, vagy kevesebbszer?',
+      'points': '$season több pontot szerzett $name, vagy kevesebbet?',
+      'home_goals': '$season otthon több gólt lőtt $name, vagy kevesebbet?',
+      'away_goals': '$season idegenben több gólt lőtt $name, vagy kevesebbet?',
+      'home_won': '$season otthon többször nyert $name, vagy kevesebbszer?',
+      'away_won': '$season idegenben többször nyert $name, vagy kevesebbszer?',
+      'last5_goals':
+          'Az utolsó öt meccsén több gólt lőtt $name, vagy kevesebbet?',
+      'other': '$season több gólt lőtt $name, vagy kevesebbet?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String more_less_only_league(String league) {
+    return '$league, csak a bajnoki meccsek';
+  }
+
+  @override
+  String get more_less_more => 'Több';
+
+  @override
+  String get more_less_less => 'Kevesebb';
+
+  @override
+  String get more_less_captain => 'Kapitányi karszalag';
+
+  @override
+  String get more_less_captain_hint => 'Ez a válaszod két gólt ér.';
+
+  @override
+  String get more_less_captain_used => 'Erre a félidőre elhasználtad.';
+
+  @override
+  String get more_less_keys =>
+      'Billentyűzeten a fel és a le nyíllal is válaszolhatsz.';
+
+  @override
+  String get more_less_reveal => 'Lássuk!';
+
+  @override
+  String get more_less_wait_others => 'A többiek még gondolkodnak…';
+
+  @override
+  String more_less_values(
+    String second,
+    int secondValue,
+    String first,
+    int firstValue,
+  ) {
+    return '$second $secondValue, $first $firstValue';
+  }
+
+  @override
+  String more_less_pile(String name, int value) {
+    return '$name: $value';
+  }
+
+  @override
+  String more_less_pile_hidden(String name) {
+    return '$name: ?';
+  }
+
+  @override
+  String get more_less_right => 'Eltaláltad!';
+
+  @override
+  String get more_less_right_captain => 'Dupla gól!';
+
+  @override
+  String get more_less_wrong => 'Nem talált!';
+
+  @override
+  String get more_less_too_late => 'Lejárt az idő!';
+
+  @override
+  String get more_less_robot_right_1 => 'Ezt én is tudtam!';
+
+  @override
+  String get more_less_robot_right_2 => 'Bip-bop, megvan.';
+
+  @override
+  String get more_less_robot_right_3 => 'Kiszámoltam mindent.';
+
+  @override
+  String get more_less_robot_wrong_1 => 'Hibás adat. Biztosan.';
+
+  @override
+  String get more_less_robot_wrong_2 => 'Ezt nem tanították nekem.';
+
+  @override
+  String get more_less_robot_wrong_3 => 'Újraszámolom…';
+
+  @override
+  String more_less_said(String choice, String name, String isRight) {
+    String _temp0 = intl.Intl.selectLogic(choice, {
+      'more': '$name többet mondott',
+      'less': '$name kevesebbet mondott',
+      'other': '$name nem válaszolt',
+    });
+    String _temp1 = intl.Intl.selectLogic(isRight, {
+      'true': ', és eltalálta.',
+      'other': '.',
+    });
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String more_less_later(String name) {
+    return '$name később ugyanezt a kérdést kapja.';
+  }
+
+  @override
+  String get more_less_later_all =>
+      'A többiek később ugyanezt a kérdést kapják.';
+
+  @override
+  String get more_less_all_right => 'Mindenki más is eltalálta.';
+
+  @override
+  String get more_less_only_you => 'Csak te találtad el!';
+
+  @override
+  String get more_less_nobody => 'Senki nem találta el!';
+
+  @override
+  String more_less_some_right(int count) {
+    return '$count játékos eltalálta rajtad kívül.';
+  }
+
+  @override
+  String get more_less_you => 'Te';
+
+  @override
+  String get more_less_later_short => 'később jön';
+
+  @override
+  String get more_less_somebody => 'Egy játékos';
+
+  @override
+  String more_less_score_label(int mine, int theirs) {
+    return 'Állás: $mine–$theirs';
+  }
+
+  @override
+  String more_less_goals(int count) {
+    return '$count gól';
+  }
+
+  @override
+  String get more_less_leading => 'Te vezetsz!';
+
+  @override
+  String get more_less_level => 'Fej fej mellett!';
+
+  @override
+  String get more_less_behind => 'Még fordíthatsz!';
+
+  @override
+  String more_less_have_goals(int count) {
+    return '$count gólod van';
+  }
+
+  @override
+  String get more_less_next_half => 'A második félidőben';
+
+  @override
+  String get more_less_next_extra => 'Döntetlen! Jön a ráadás';
+
+  @override
+  String get more_less_go_second => 'Mehet a második félidő';
+
+  @override
+  String get more_less_go_extra => 'Mehet a ráadás';
+
+  @override
+  String get more_less_starts_soon => 'Mindjárt kezdődik…';
+
+  @override
+  String get more_less_ready => 'Kezdhetjük?';
+
+  @override
+  String more_less_ready_text(int seconds) {
+    return 'Minden kérdésre $seconds másodperced van. Az óra akkor indul, amikor a gombra koppintasz.';
+  }
+
+  @override
+  String get more_less_start => 'Kezdjük!';
+
+  @override
+  String get more_less_continue => 'Folytatom';
+
+  @override
+  String get more_less_lobby_title => 'Szóltunk a barátaidnak';
+
+  @override
+  String get more_less_lobby_text =>
+      'Akik itt vannak, veled együtt játszanak. A többiek később pótolják.';
+
+  @override
+  String get more_less_lobby_wait =>
+      'Megvárjuk, amíg mindenki válaszol, vagy a szervező elindítja.';
+
+  @override
+  String get more_less_lobby_ready => 'Kész';
+
+  @override
+  String get more_less_lobby_waiting => 'Rá várunk…';
+
+  @override
+  String get more_less_lobby_later => 'Később pótolja';
+
+  @override
+  String get more_less_lobby_declined => 'Most nem ér rá';
+
+  @override
+  String get more_less_cancel => 'Mégsem játszom';
+
+  @override
+  String more_less_invited(String name) {
+    return '$name játszani hív!';
+  }
+
+  @override
+  String more_less_invited_live(String name) {
+    return '$name most itt van, és rád vár. Tíz kérdés, két félidő.';
+  }
+
+  @override
+  String get more_less_invited_text =>
+      'Tíz kérdés, két félidő. Mindenki ugyanazokat a kérdéseket kapja.';
+
+  @override
+  String get more_less_accept => 'Jöhet!';
+
+  @override
+  String get more_less_decline => 'Most nem';
+
+  @override
+  String get more_less_cancelled => 'Ez a játék elmaradt';
+
+  @override
+  String get more_less_cancelled_text =>
+      'Senki nem tudott csatlakozni, vagy a szervező lemondta.';
+
+  @override
+  String get more_less_missed => 'Erről most lemaradtál';
+
+  @override
+  String get more_less_missed_text =>
+      'Lejárt az idő, vagy nemet mondtál. A következőn ott lehetsz!';
+
+  @override
+  String more_less_sent_title(int count) {
+    return '$count gólt szereztél!';
+  }
+
+  @override
+  String more_less_sent_text(String time) {
+    return 'A többiek még játszanak, erre legkésőbb $time múlva jön eredmény. Szólunk, ha megvan.';
+  }
+
+  @override
+  String get more_less_sent_soon =>
+      'A többiek még játszanak. Szólunk, ha megvan az eredmény.';
+
+  @override
+  String more_less_sent_hours(int hours) {
+    return '$hours óra';
+  }
+
+  @override
+  String get more_less_meanwhile => 'Addig játszom a gép ellen';
+
+  @override
+  String get more_less_back => 'Vissza a játékokhoz';
+
+  @override
+  String get more_less_won_group => 'Te nyertél!';
+
+  @override
+  String get more_less_won_shared => 'Holtversenyben az élen!';
+
+  @override
+  String more_less_place(int place, String name) {
+    return '$place. lettél, $name nyert';
+  }
+
+  @override
+  String get more_less_robot_won => '„Bip-bop. A tabella biztosan elromlott.”';
+
+  @override
+  String get more_less_robot_lost => '„Majd legközelebb. Vagy nem.”';
+
+  @override
+  String get more_less_rematch => 'Visszavágó';
+
+  @override
+  String get more_less_again => 'Újra ugyanezekkel';
+
+  @override
+  String get more_less_other_opponent => 'Másik ellenfél';
+
+  @override
+  String more_less_status_waiting(String time) {
+    return 'Több vagy kevesebb? $time';
+  }
+
+  @override
+  String get more_less_status_open => 'Több vagy kevesebb? Folytathatod!';
+
+  @override
+  String get more_less_status_sent => 'Több vagy kevesebb? A többiek jönnek';
+
+  @override
+  String get more_less_status_lobby => 'Több vagy kevesebb? Mindjárt kezdődik';
+
+  @override
+  String more_less_versus_group(int count) {
+    return 'Te és $count barátod';
+  }
+
+  @override
+  String get more_less_play => 'Játszom!';
+
+  @override
+  String event_more_less_body(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'invited': 'Egy barátod játszani hív: Több vagy kevesebb?',
+      'invited_live': 'Egy barátod most rád vár: Több vagy kevesebb?',
+      'won': 'Megnyerted a játékot!',
+      'lost': 'Megvan a játékotok eredménye. Most nem te nyertél.',
+      'draw': 'Döntetlen lett a játékotok.',
+      'expired': 'Senki nem ért rá a játékodra.',
+      'other': 'Több vagy kevesebb?',
+    });
+    return '$_temp0';
   }
 }

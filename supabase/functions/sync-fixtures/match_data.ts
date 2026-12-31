@@ -65,6 +65,8 @@ export interface ApiStandings {
       form?: string | null;
       description?: string | null;
       all: ApiRecord;
+      home?: ApiRecord;
+      away?: ApiRecord;
     }[][];
   };
 }
@@ -193,6 +195,11 @@ export interface StandingRow {
   goals_for: number;
   goals_against: number;
   points: number;
+  /** Null when the source does not split the table. */
+  home_goals: number | null;
+  away_goals: number | null;
+  home_won: number | null;
+  away_won: number | null;
   /** Last results, the newest last, for example "WWDLW". */
   form: string | null;
   zone: "promotion" | "relegation" | null;
@@ -465,6 +472,10 @@ export function toStandingRows(response: ApiStandings[]): StandingRow[] {
       goals_for: count(item.all?.goals?.for),
       goals_against: count(item.all?.goals?.against),
       points: count(item.points),
+      home_goals: item.home?.goals?.for ?? null,
+      away_goals: item.away?.goals?.for ?? null,
+      home_won: item.home?.win ?? null,
+      away_won: item.away?.win ?? null,
       form: text(item.form),
       zone: zone(text(item.description)),
     }];

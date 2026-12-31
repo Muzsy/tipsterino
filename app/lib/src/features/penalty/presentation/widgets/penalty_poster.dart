@@ -13,40 +13,47 @@ import 'penalty_figure.dart';
 
 /// The poster of the penalty duel.
 class PenaltyPoster extends StatelessWidget {
-  const PenaltyPoster({super.key, this.onTap});
+  const PenaltyPoster({super.key, this.onTap, this.isFlat});
 
   /// Null on its own page.
   final VoidCallback? onTap;
+
+  /// Whether the drawing is beside the text. Without a value, where there is room.
+  final bool? isFlat;
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final colors = AppSkin.of(context).style.penaltyScene;
-    return LayoutBuilder(
-      builder: (context, constraints) => ScenePoster(
-        colors: colors,
-        scene: const _GoalScene(),
-        title: loc.penalty_title,
-        hint: loc.penalty_hint,
-        isPale: false,
-        isFlat: constraints.maxWidth >= 600,
-        footer: Padding(
-          padding: const EdgeInsets.only(top: 4),
-          child: Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              for (final tag in [
-                loc.penalty_tag_time,
-                loc.penalty_tag_players,
-                loc.penalty_tag_bluff,
-              ])
-                SmallLabel(tag, color: colors.text),
-            ],
-          ),
+    Widget poster({required bool isFlat}) => ScenePoster(
+      colors: colors,
+      scene: const _GoalScene(),
+      title: loc.penalty_title,
+      hint: loc.penalty_hint,
+      isPale: false,
+      isFlat: isFlat,
+      footer: Padding(
+        padding: const EdgeInsets.only(top: 4),
+        child: Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final tag in [
+              loc.penalty_tag_time,
+              loc.penalty_tag_players,
+              loc.penalty_tag_bluff,
+            ])
+              SmallLabel(tag, color: colors.text),
+          ],
         ),
-        onTap: onTap,
       ),
+      onTap: onTap,
+    );
+    final isFlat = this.isFlat;
+    if (isFlat != null) return poster(isFlat: isFlat);
+    return LayoutBuilder(
+      builder: (context, constraints) =>
+          poster(isFlat: constraints.maxWidth >= 600),
     );
   }
 }

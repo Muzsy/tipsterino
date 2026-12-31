@@ -207,6 +207,20 @@ export class SampleSource implements FixtureSource, MatchDataSource {
             lose: 2 + i,
             goals: { for: 35 - i * 3, against: 15 + i * 2 },
           },
+          home: {
+            played: 9,
+            win: 7 - i,
+            draw: 1,
+            lose: 1 + i,
+            goals: { for: 20 - i * 2, against: 7 + i },
+          },
+          away: {
+            played: 9,
+            win: 5,
+            draw: 3,
+            lose: 1,
+            goals: { for: 15 - i, against: 8 + i },
+          },
         }))],
       },
     }]);

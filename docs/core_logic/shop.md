@@ -13,7 +13,7 @@ Nem változtatható szabályok: TippDuck és bolti tétel **pénzért és TippCo
 | `shop_challenges_per_week` | 3 | hetente ennyi kihívásért jár |
 | `shop_same_friend_per_week` | 2 | ebből ennyi lehet ugyanazzal a baráttal |
 | `shop_machine_per_week` | 3 | hetente ennyi gép elleni játékért jár |
-| `shop_penalties_per_week`, `shop_penalty_points` | 3, 1 | hetente ennyi végigjátszott tizenegyespárbajért ennyi jár, győzelemért sem több |
+| `shop_penalties_per_week`, `shop_penalty_points` | 3, 1 | hetente összesen ennyi végigjátszott gyors játékért (tizenegyespárbaj, Több vagy kevesebb?) ennyi jár, győzelemért sem több |
 | `ticket_rescue_enabled` | 0 | VAR: 0 = ki, 1 = be, 2 = csak a tesztelőknek. A `shop_enabled` is kell hozzá |
 | `ticket_rescue_price` | 30 | a VAR ára TippDuckban |
 | `ticket_rescue_max_payout` | 300 | legfeljebb ennyi TippCoin jár vissza |
@@ -91,7 +91,7 @@ Ha egy szelvény **egyetlen tippen** bukott el, a szelvény oldalán TippDuckér
 - `get_hats(p_user_ids)`: a játékosok sapkái; `get_my_hats()`: a sajátok (`owned`) és a viselt (`worn`).
 - `buy_shop_item(p_code, p_price)`: `bought`, vagy elutasítás `not_found`, `price_changed`, `not_enough` okkal. A `p_price` a látott ár. Ami már megvan, az ingyen „megvehető”, ezért a kérés ismételhető.
 - `use_shop_item(p_kind, p_code)`: használatba veszi, `null` kóddal leveszi.
-- `get_shop_reward(p_type, p_game_id)`: a játékért kapott TippDuck. `challenge`, `machine`, `penalty` vagy `team_match`; az utóbbinál a forduló azonosítója kell.
+- `get_shop_reward(p_type, p_game_id)`: a játékért kapott TippDuck. `challenge`, `machine`, `penalty`, `more_less` vagy `team_match`; az utóbbinál a forduló azonosítója kell.
 - `send_challenge_phrase(p_challenge_id, p_phrase)`: emojit küld (a név régi). `sent`, vagy elutasítás `not_found`, `not_owned`, `already_sent` okkal.
 - `get_challenge()`: a `style` mezőben `card`, `celebration`, `my_phrase`, `their_phrase` (a két emoji kódja); `null`, ha a hívónál nincs bolt.
 

@@ -12,6 +12,7 @@ import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/display_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
+import 'package:tipsterino/src/features/more_less/presentation/widgets/more_less_figure.dart';
 import 'package:tipsterino/src/features/play/presentation/widgets/play_game_tile.dart';
 import 'package:tipsterino/src/shared/theme/app_look.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
@@ -117,6 +118,30 @@ void main() {
           reason: drawing,
         );
       }
+      for (final file in [
+        'scene.webp',
+        'back.svg',
+        'front.svg',
+        'band.svg',
+        // The buttons of the clubs are the pieces themselves.
+        if (look != AppLook.buttons)
+          for (var i = 0; i < 4; i++) 'goal_$i.svg',
+        // Fans stand for anything.
+        if (look != AppLook.buttons && look != AppLook.stands)
+          for (final piece in ['won', 'drawn', 'lost', 'points']) '$piece.svg',
+        for (final figure in AppLook.penaltyFigures)
+          if (!look.playsWithPieces)
+            for (final pose in MoreLessPose.values)
+              '${figure}_${pose.name}.webp'
+          else if (figure != 'neutral')
+            '${figure}_idle.webp',
+      ]) {
+        expect(
+          File(look.moreLessAsset(file)).existsSync(),
+          isTrue,
+          reason: file,
+        );
+      }
       for (final image in [
         look.roomAsset,
         look.patternAsset,
@@ -135,9 +160,20 @@ void main() {
     });
 
     test('${look.name} text on the scenes of the Play tab is readable', () {
-      final LookStyle(:friendScene, :machineScene, :cupScene, :penaltyScene) =
-          look.style;
-      for (final scene in [friendScene, machineScene, cupScene, penaltyScene]) {
+      final style = look.style;
+      for (final colors in [style.lessScene, style.pileSign]) {
+        expect(
+          _contrast(colors.text, colors.ground),
+          greaterThanOrEqualTo(4.5),
+        );
+      }
+      for (final scene in [
+        style.friendScene,
+        style.machineScene,
+        style.cupScene,
+        style.penaltyScene,
+        style.moreScene,
+      ]) {
         expect(_contrast(scene.text, scene.ground), greaterThanOrEqualTo(4.5));
         // And on a game, which has a little of the same colour.
         for (final palette in [look.style.light, look.style.dark]) {

@@ -8,6 +8,9 @@ import 'package:tipsterino/src/shared/theme/app_look.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/theme/team_colors.dart';
 import 'package:tipsterino/src/shared/widgets/robot_picture.dart';
+import 'package:tipsterino/src/features/more_less/domain/more_less_game.dart';
+import 'package:tipsterino/src/features/more_less/presentation/widgets/more_less_scene.dart';
+import 'package:tipsterino/src/shared/theme/scene_ink.dart';
 import 'package:tipsterino/src/shared/widgets/scene.dart';
 
 import '../../domain/user_event.dart';
@@ -71,6 +74,13 @@ class EventPicture extends StatelessWidget {
         const RobotPicture(height: _drawingSize),
       ),
       'penalty' => (style.penaltyScene, _asset(look.ballAsset)),
+      'more_less' => (
+        style.moreScene,
+        const Padding(
+          padding: EdgeInsets.all(3),
+          child: ChoiceArrow(MoreLessChoice.more, color: SceneInk.chosen),
+        ),
+      ),
       'challenge' => (style.friendScene, _asset(look.versusAsset)),
       'team' => (
         style.cupScene,

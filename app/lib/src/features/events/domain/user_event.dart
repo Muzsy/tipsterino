@@ -59,6 +59,12 @@ class UserEvent {
     return type == 'penalty' && id is String ? id : null;
   }
 
+  /// The quiz of piles this event is about.
+  String? get moreLessId {
+    final id = payload?['game_id'];
+    return type == 'more_less' && id is String ? id : null;
+  }
+
   /// The cup this event is about. Null for one that was called off, which cannot
   /// be opened any more.
   String? get cupId {
@@ -110,8 +116,8 @@ class UserEvent {
       'over',
       'called_off',
     }.contains(code),
-    'penalty' =>
-      penaltyId != null &&
+    'penalty' || 'more_less' =>
+      (penaltyId ?? moreLessId) != null &&
           const {
             'invited',
             'invited_live',

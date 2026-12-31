@@ -93,18 +93,21 @@ class FakeStore implements MatchDataStore {
   fixtures: FixtureRow[] = [];
   absences: FixtureAbsencesRow[] = [];
   tables: LeagueTableRow[] = [];
+  previousTables: LeagueTableRow[] = [];
   crests = new Map<number, Uint8Array>();
   dueDetails: number[] = [];
   dueAbsences: number[] = [];
   duePredictions: number[] = [];
   predictions = new Map<number, Prediction>();
   dueTables: { league_id: number; season: number }[] = [];
+  duePreviousTables: { league_id: number; season: number }[] = [];
   dueCrests: number[] = [];
 
   detailsDue = () => Promise.resolve(this.dueDetails);
   absencesDue = () => Promise.resolve(this.dueAbsences);
   predictionsDue = () => Promise.resolve(this.duePredictions);
   tablesDue = () => Promise.resolve(this.dueTables);
+  previousTablesDue = () => Promise.resolve(this.duePreviousTables);
   crestsDue = () => Promise.resolve(this.dueCrests);
   saveFixtures(rows: FixtureRow[]) {
     this.fixtures.push(...rows);
@@ -120,6 +123,10 @@ class FakeStore implements MatchDataStore {
   }
   savePrediction(fixtureId: number, prediction: Prediction) {
     this.predictions.set(fixtureId, prediction);
+    return Promise.resolve();
+  }
+  savePreviousTable(row: LeagueTableRow) {
+    this.previousTables.push(row);
     return Promise.resolve();
   }
   saveTable(row: LeagueTableRow) {
@@ -257,6 +264,7 @@ Deno.test("reads the table and what a place is worth", () => {
     form: "WWDLW",
     description,
     all,
+    home: { ...all, win: 7, goals: { for: 21, against: 4 } },
   });
 
   const rows = toStandingRows([{
@@ -275,6 +283,8 @@ Deno.test("reads the table and what a place is worth", () => {
     ["promotion", "promotion", null, "relegation"],
   );
   assertEquals([rows[0].won, rows[0].goals_against], [10, 12]);
+  assertEquals([rows[0].home_won, rows[0].home_goals], [7, 21]);
+  assertEquals(rows[0].away_goals, null, "not split");
   assertEquals(toStandingRows([]), []);
 });
 
@@ -392,7 +402,9 @@ Deno.test("sample data fills every part", async () => {
   assertEquals((await syncAbsences(source, store, NOW)).saved, 1);
   assertEquals(store.absences[0].players.length, 3);
   assertEquals((await syncDetails(source, store, NOW)).errors, []);
-  assertEquals(await syncTables(source, store, NOW), { saved: 1, errors: [] });
+  store.duePreviousTables = [{ league_id: 271, season: 2025 }];
+  assertEquals(await syncTables(source, store, NOW), { saved: 2, errors: [] });
+  assertEquals(store.previousTables.map((row) => row.season), [2025]);
   store.duePredictions = store.dueAbsences;
   assertEquals((await syncPredictions(source, store)).saved, 1);
 

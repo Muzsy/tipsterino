@@ -11,6 +11,8 @@ import 'package:tipsterino/src/features/cups/presentation/cup_labels.dart';
 import 'package:tipsterino/src/features/cups/presentation/widgets/trophy_picture.dart';
 import 'package:tipsterino/src/features/friends/presentation/widgets/profile_avatar.dart';
 import 'package:tipsterino/src/features/machine/presentation/machine_labels.dart';
+import 'package:tipsterino/src/features/more_less/domain/more_less_game.dart';
+import 'package:tipsterino/src/features/more_less/presentation/more_less_labels.dart';
 import 'package:tipsterino/src/features/notifications/notifications.dart';
 import 'package:tipsterino/src/features/penalty/domain/penalty_duel.dart';
 import 'package:tipsterino/src/features/penalty/presentation/penalty_labels.dart';
@@ -83,6 +85,9 @@ class PlayGameTile extends ConsumerWidget {
     final news = ref.watch(newsProvider.select((news) => news.challengeIds));
     final penaltyNews = ref.watch(
       newsProvider.select((news) => news.penaltyIds),
+    );
+    final moreLessNews = ref.watch(
+      newsProvider.select((news) => news.moreLessIds),
     );
     final me = ref.watch(profileProvider(null)).valueOrNull?.profile;
     final isWaiting = game.isWaitingAt(now);
@@ -167,12 +172,48 @@ class PlayGameTile extends ConsumerWidget {
             : null,
         penaltyNews.contains(duel.id),
       ),
+      MoreLessPlayGame(:final game) => (
+        myAvatar,
+        game.others.length > 1
+            ? _More(game: game, size: _pictureSize)
+            : switch (game.others.firstOrNull?.profile) {
+                null => const RobotPicture(height: _pictureSize),
+                final opponent => ProfileAvatar(
+                  profile: opponent,
+                  radius: _pictureSize / 2,
+                ),
+              },
+        game.status == MoreLessStatus.finished
+            ? null
+            : game.isMachine
+            ? loc.machine_versus
+            : isWaiting && game.me.status == MoreLessPlayerStatus.invited
+            ? loc.more_less_invited(
+                game.others.firstOrNull?.profile?.nickname ??
+                    loc.more_less_somebody,
+              )
+            : game.others.length > 1
+            ? loc.more_less_versus_group(game.others.length)
+            : loc.challenges_versus(
+                game.others.firstOrNull?.profile?.nickname ??
+                    loc.more_less_somebody,
+              ),
+        loc.moreLessStatus(game, now),
+        game.status == MoreLessStatus.finished && game.others.length == 1
+            ? loc.penalty_score(
+                game.goalsOf(game.me.seat, game.answered) ?? 0,
+                game.goalsOf(game.others.single.seat, game.answered) ?? 0,
+              )
+            : null,
+        moreLessNews.contains(game.id),
+      ),
     };
     final colors = switch (game.kind) {
       GameKind.challenge => skin.style.friendScene,
       GameKind.machine => skin.style.machineScene,
       GameKind.team || GameKind.cup => skin.style.cupScene,
       GameKind.penalty => skin.style.penaltyScene,
+      GameKind.moreLess => skin.style.moreScene,
     };
     void open() => _open(context, isWaiting: isWaiting);
     final text = Column(
@@ -190,7 +231,9 @@ class PlayGameTile extends ConsumerWidget {
         ),
         if (title != null)
           Text(
-            isWaiting && game.kind != GameKind.penalty
+            isWaiting &&
+                    game.kind != GameKind.penalty &&
+                    game.kind != GameKind.moreLess
                 ? _sentence(loc.timeLeft(game.closesAt.difference(now)))
                 : status,
             textAlign: TextAlign.center,
@@ -234,11 +277,11 @@ class PlayGameTile extends ConsumerWidget {
               if (isWaiting)
                 FilledButton(
                   onPressed: open,
-                  child: Text(
-                    game.kind == GameKind.penalty
-                        ? loc.penalty_shoot
-                        : loc.play_tip,
-                  ),
+                  child: Text(switch (game.kind) {
+                    GameKind.penalty => loc.penalty_shoot,
+                    GameKind.moreLess => loc.more_less_play,
+                    _ => loc.play_tip,
+                  }),
                 ),
             ],
           ),
@@ -277,6 +320,33 @@ class PlayGameTile extends ConsumerWidget {
         );
       case PenaltyGame(:final duel):
         context.pushNamed('penaltyDuel', pathParameters: {'duelId': duel.id});
+      case MoreLessPlayGame(:final game):
+        context.pushNamed('moreLessGame', pathParameters: {'gameId': game.id});
     }
+  }
+}
+
+/// Two of several opponents.
+class _More extends StatelessWidget {
+  const _More({required this.game, required this.size});
+
+  final MoreLessGame game;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final friends = [for (final other in game.others) ?other.profile];
+    return SizedBox.square(
+      dimension: size,
+      child: Stack(
+        children: [
+          for (final (index, friend) in friends.take(2).indexed)
+            Align(
+              alignment: index == 0 ? Alignment.topLeft : Alignment.bottomRight,
+              child: ProfileAvatar(profile: friend, radius: size * 0.32),
+            ),
+        ],
+      ),
+    );
   }
 }

@@ -10,6 +10,8 @@ import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/features/machine/presentation/state/machine_providers.dart';
 import 'package:tipsterino/src/features/machine/presentation/widgets/machine_scene.dart';
 import 'package:tipsterino/src/features/membership/membership.dart';
+import 'package:tipsterino/src/features/more_less/presentation/state/more_less_providers.dart';
+import 'package:tipsterino/src/features/more_less/presentation/widgets/more_less_poster.dart';
 import 'package:tipsterino/src/features/penalty/presentation/state/penalty_providers.dart';
 import 'package:tipsterino/src/features/penalty/presentation/widgets/penalty_poster.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
@@ -36,7 +38,9 @@ class NewGamePosters extends ConsumerWidget {
     final canStart = ref.watch(canStartMachineGameProvider);
     final hasCups = ref.watch(cupsEnabledProvider);
     final cupNeedsMembership = ref.watch(canJoinProvider);
-    final hasQuickGames = ref.watch(penaltyEnabledProvider);
+    final hasPenalty = ref.watch(penaltyEnabledProvider);
+    final hasMoreLess = ref.watch(moreLessEnabledProvider);
+    final hasQuickGames = hasPenalty || hasMoreLess;
     final hintStyle = Theme.of(context).textTheme.bodySmall;
     final now = ref.watchNow();
     final lines = [loc.play_robot_1, loc.play_robot_2, loc.play_robot_3];
@@ -115,11 +119,63 @@ class NewGamePosters extends ConsumerWidget {
                 padding: const EdgeInsets.only(bottom: 4),
                 child: Text(loc.play_quick_games_hint, style: hintStyle),
               ),
-              PenaltyPoster(onTap: () => context.pushNamed('penalty')),
+              QuickGameRow(
+                children: [
+                  if (hasMoreLess)
+                    MoreLessPoster(
+                      isFlat: hasPenalty ? false : null,
+                      onTap: () => context.pushNamed('moreLess'),
+                    ),
+                  if (hasPenalty)
+                    PenaltyPoster(
+                      isFlat: hasMoreLess ? false : null,
+                      onTap: () => context.pushNamed('penalty'),
+                    ),
+                ],
+              ),
             ],
           ],
         );
       },
     );
   }
+}
+
+/// The posters of the quick games. A single one is as wide as there is room; on a phone
+/// several can be swiped, and the edge of the next one shows that there is more.
+class QuickGameRow extends StatelessWidget {
+  const QuickGameRow({super.key, required this.children});
+
+  final List<Widget> children;
+
+  static const _posterWidth = 270.0;
+  static const _gap = 8.0;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final count = children.length;
+      if (count == 1) return children.single;
+      final fits = constraints.maxWidth >= count * (_posterWidth + _gap) - _gap;
+      final row = IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: _gap,
+          children: [
+            for (final child in children)
+              fits
+                  ? Expanded(child: child)
+                  : SizedBox(width: _posterWidth, child: child),
+          ],
+        ),
+      );
+      return fits
+          ? row
+          : SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              clipBehavior: Clip.none,
+              child: row,
+            );
+    },
+  );
 }

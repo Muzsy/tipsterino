@@ -296,7 +296,8 @@ enum RewardedGame {
   challenge('challenge'),
   teamMatch('team_match'),
   machine('machine'),
-  penalty('penalty');
+  penalty('penalty'),
+  moreLess('more_less');
 
   const RewardedGame(this.code);
 

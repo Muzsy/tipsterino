@@ -103,6 +103,11 @@ enum AppLook {
     'neutral',
   ];
 
+  /// A drawing of the quiz of piles: `scene.webp`, `back.svg`, `front.svg`, `band.svg`,
+  /// the pieces of a pile, or [penaltyFigures] with `_idle`, `_think`, `_win` or `_lose`.
+  /// Made by scripts/more_less_images.mjs.
+  String moreLessAsset(String file) => '$_folder/more_less/$file';
+
   /// Whether a player is a round piece without a body, whose own avatar moves.
   bool get playsWithPieces => this == buttons || this == calm;
 
@@ -142,6 +147,9 @@ class LookStyle {
     required this.machineScene,
     required this.cupScene,
     required this.penaltyScene,
+    required this.moreScene,
+    required this.lessScene,
+    required this.pileSign,
     required this.teamSvg,
     required this.teamAspectRatio,
     required this.teamHeight,
@@ -187,6 +195,13 @@ class LookStyle {
 
   /// Of the poster of the penalty duel.
   final SceneColors penaltyScene;
+
+  /// The two answers of the quiz of piles, and its poster in the first one.
+  final SceneColors moreScene;
+  final SceneColors lessScene;
+
+  /// The number under a pile; its frame has the colour of the number.
+  final SceneColors pileSign;
 
   /// Draws a team in its colours, as SVG source.
   final String Function(TeamColors colors) teamSvg;

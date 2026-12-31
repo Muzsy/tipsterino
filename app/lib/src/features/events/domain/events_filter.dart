@@ -20,6 +20,7 @@ extension EventsFilterMatch on EventsFilter {
       case EventsFilter.social:
         return event.type == 'challenge' ||
             event.type == 'penalty' ||
+            event.type == 'more_less' ||
             event.isTeam;
       case EventsFilter.system:
         return event.type == 'new_player';
