@@ -106,8 +106,7 @@ enum AppLook {
   /// Whether a player is a round piece without a body, whose own avatar moves.
   bool get playsWithPieces => this == buttons || this == calm;
 
-  String get ballAsset =>
-      this == arcade ? 'assets/play/ball_pixel.svg' : 'assets/play/ball.svg';
+  String get ballAsset => playAsset('ball');
 
   /// Between two sides that have not played yet.
   String get versusAsset =>
