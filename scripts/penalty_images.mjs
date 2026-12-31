@@ -3,7 +3,8 @@
 //   scene.webp            the goal and the pitch, 390 by 400
 //   goal.webp             the goal alone, for the poster, 200 by 104
 //   <avatar>_ready.webp   the player as a goalkeeper, 120 by 144
-//   <avatar>_up.webp      the same with both hands over the head, for a dive
+//   <avatar>_up.webp      the same with both hands over the head
+//   <avatar>_dive.webp   stretched out to the left, 170 by 120
 //   <avatar>_foot.webp    what kicks the ball, 130 by 150
 // The avatars are those with a drawing, `robot`, and `neutral`: a player without a head,
 // on which the app puts any other avatar. Run it after a change here or in an avatar; it
@@ -63,6 +64,45 @@ const keeper=(l,k,up)=>{
   const h=k==='neutral'?'':l==='stickers'?`<g transform="translate(15 -5) scale(1.400)">${inn(cut(l, k))}</g>`:sq?`<g transform="translate(18 0) scale(1.310)">${inn(cut(l, k))}</g>`:`<g transform="translate(22 14) scale(1.190)">${inn(cut(l, k))}</g>`;
   top=torso+(l==='stickers'?`<path d="M60 80l3 6 6.500.8-4.800 4.500 1.300 6.500-6-3.300-6 3.300 1.300-6.500-4.800-4.500 6.500-.8z" fill="${k==='cat'?'#1f3fd1':'#fff'}"/>`:'')+h}
  return wrap('0 0 120 144',legs+(up?arm+gloves+top:top+arm+gloves));
+};
+
+// Stretched out to the left. The body lies, the head stays nearly upright. In the arcade
+// everything turns by right angles, so that the pixels stay on their grid.
+const diver = (l, k) => {
+  const bot = k === 'robot', sq = l === 'arcade', o = l === 'comic' ? '#111' : 0;
+  if (l === 'buttons') {
+    const gloves = [[34, 46], [46, 21]].map(([x, y]) => `<circle cx="${x + 1}" cy="${y + 3}" r="12" opacity=".3"/><circle cx="${x}" cy="${y}" r="12" fill="#fff" stroke="#c9b68a" stroke-width="2"/><circle cx="${x}" cy="${y}" r="5.5" fill="#d9a92f"/>`).join('');
+    return wrap('0 0 170 120', (k === 'neutral' ? '' : `<g transform="translate(108 66) rotate(-24) scale(1.55) translate(-32 -32)">${inn(coin(l, k))}</g>`) + gloves);
+  }
+  const lean = sq ? -90 : -68;
+  const body = (content) => wrap('0 0 170 120', `<g transform="translate(106 ${sq ? 62 : 70}) rotate(${lean}) translate(-60 -90)">${content}</g>`);
+  const upright = (y, content) => `<g transform="rotate(${sq ? 90 : 46} 60 ${y})">${content}</g>`;
+  if (l === 'calm') {
+    return body(`<g fill="none" stroke="#e3c27e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M34 74Q34 34 48 8M86 74Q86 34 72 8M48 104L42 138H34M72 104L92 118 86 136"/></g>` +
+      [[47, 2], [73, 2]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#7a1b3d" stroke="#e3c27e" stroke-width="3.5"/>`).join('') +
+      (k === 'neutral' ? '' : `<clipPath id="c"><circle cx="32" cy="32" r="32"/></clipPath>${upright(71, `<g transform="translate(22 33) scale(1.19)"><g clip-path="url(#c)">${inn(coin(l, k))}</g><circle cx="32" cy="32" r="31" fill="none" stroke="#e3c27e" stroke-width="2.5"/></g>`)}`));
+  }
+  const c = bot ? robotColors[l][0] : shirts[l][k];
+  const d = bot ? robotColors[l][1] : { stickers: '#14204a', stands: '#0e2a33', comic: '#6a2bc2', arcade: '#1c1440' }[l];
+  const line = (path, color, width) => (o ? `<path d="${path}" stroke="${o}" stroke-width="${width + 7}"/>` : '') + `<path d="${path}" stroke="${color}" stroke-width="${width}"/>`;
+  const strokes = (content) => `<g fill="none" stroke-linecap="${sq ? 'butt' : 'round'}" stroke-linejoin="round">${content}</g>`;
+  const outline = o ? `stroke="${o}" stroke-width="3"` : '';
+  const leg = strokes(line('M49 110V130', bot ? d : '#f3c9a0', sq ? 12 : 11)) + `<path d="M36 128h20v12H32q-2-9 4-12z" fill="${bot ? c : '#e8453c'}" ${outline}/>`;
+  const other = `<g transform="${sq ? 'translate(120 -6) scale(-1 1)' : 'rotate(-30 71 108) translate(120 0) scale(-1 1)'}">${leg}</g>`;
+  const arms = strokes((sq ? ['M37 84V6', 'M83 84V6'] : ['M38 82Q30 40 46 8', 'M82 82Q90 40 74 8']).map((path) => line(path, c, sq ? 13 : 14)).join(''));
+  const gloves = (sq ? [[37, 2], [83, 2]] : [[46, 0], [74, 0]]).map(([x, y]) => sq
+    ? `<path d="M${x - 11} ${y - 10}h22v20h-22z" fill="#fff"/><path d="M${x - 11} ${y + 5}h22v5h-22z" fill="#5cf2a0"/>`
+    : `<circle cx="${x}" cy="${y}" r="12.5" fill="#fff" stroke="${o || '#14204a'}" stroke-width="${o ? 3 : 2}"/><circle cx="${x}" cy="${y}" r="5" fill="${bot ? d : '#2fb36a'}"/>`).join('');
+  if (bot) return body(leg + other + arms + gloves + `<g transform="${sq ? 'translate(18 8) scale(1.6)' : 'translate(13 8) scale(.94)'}">${inn(robot(l))}</g>`);
+  const torso = sq
+    ? `<path d="M32 74h56v32H32z" fill="${c}"/><path d="M32 104h56v14H64v-6h-8v6H32z" fill="${d}"/><path d="M54 82h12v14H54z" fill="#fff"/>`
+    : `<path d="M34 72q26-10 52 0l2 34H32z" fill="${c}" ${outline}/><path d="M32 103h56l2 17H65l-5-8-5 8H30z" fill="${d}" ${outline}/>`;
+  const star = l === 'stickers' ? `<path d="M60 80l3 6 6.5.8-4.8 4.5 1.3 6.5-6-3.3-6 3.3 1.3-6.5-4.8-4.5 6.5-.8z" fill="${k === 'cat' ? '#1f3fd1' : '#fff'}"/>` : '';
+  const place = { stickers: 'translate(15 -5) scale(1.4)', arcade: 'translate(18 0) scale(1.31)' }[l] ?? 'translate(22 14) scale(1.19)';
+  // Without the shoulders that some avatars have: they belong to the body here.
+  const face = k === 'neutral' ? '' : l === 'stands' || l === 'comic' ? `<clipPath id="f"><path d="M0-20h64V46H0z"/></clipPath><g clip-path="url(#f)">${inn(cut(l, k))}</g>` : inn(cut(l, k));
+  const head = face && upright(44, `<g transform="${place}">${face}</g>`);
+  return body(leg + other + arms + gloves + torso + star + head);
 };
 
 // What kicks the ball: a boot, or the button itself.
@@ -128,6 +168,7 @@ for (const look of looks) {
   for (const key of [...avatars, 'robot', 'neutral']) {
     await draw(`${look}/penalty/${key}_ready`, keeper(look, key, false), 0.88);
     await draw(`${look}/penalty/${key}_up`, keeper(look, key, true), 0.88);
+    await draw(`${look}/penalty/${key}_dive`, diver(look, key), 0.88);
     // A button or a medal without a head is the avatar itself.
     if (key === 'neutral' && (look === 'buttons' || look === 'calm')) continue;
     await draw(`${look}/penalty/${key}_foot`, boot(look, key), 0.88);

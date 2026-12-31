@@ -12,6 +12,9 @@ enum PenaltyPose {
   /// Both hands over the head.
   up(Size(120, 144)),
 
+  /// Stretched out to the left.
+  dive(Size(170, 120)),
+
   /// Only what kicks the ball.
   foot(Size(130, 150));
 
@@ -23,11 +26,19 @@ enum PenaltyPose {
 
 /// A player of the penalty duel, the way the current look draws them.
 class PenaltyFigure extends StatelessWidget {
-  const PenaltyFigure({super.key, required this.profile, required this.pose});
+  const PenaltyFigure({
+    super.key,
+    required this.profile,
+    required this.pose,
+    this.isMirrored = false,
+  });
 
   /// Null for the machine.
   final FriendProfile? profile;
   final PenaltyPose pose;
+
+  /// Turned to the other side. A picture on it stays readable.
+  final bool isMirrored;
 
   /// The name of the drawings of a player.
   static String nameOf(FriendProfile? profile) {
@@ -44,6 +55,22 @@ class PenaltyFigure extends StatelessWidget {
     _ when pose == PenaltyPose.foot => (
       center: const Offset(62, 88),
       radius: 46,
+    ),
+    AppLook.buttons when pose == PenaltyPose.dive => (
+      center: const Offset(108, 66),
+      radius: 44,
+    ),
+    AppLook.calm when pose == PenaltyPose.dive => (
+      center: const Offset(88, 63),
+      radius: 38,
+    ),
+    AppLook.arcade when pose == PenaltyPose.dive => (
+      center: const Offset(60, 62),
+      radius: 30,
+    ),
+    _ when pose == PenaltyPose.dive => (
+      center: const Offset(63, 53),
+      radius: 30,
     ),
     AppLook.buttons => (center: const Offset(60, 84), radius: 48),
     AppLook.calm => (center: const Offset(60, 71), radius: 38),
@@ -70,16 +97,24 @@ class PenaltyFigure extends StatelessWidget {
             children: [
               if (hasDrawing)
                 Positioned.fill(
-                  child: Image.asset(
-                    look.penaltyAsset('${name}_${pose.name}'),
-                    filterQuality: FilterQuality.medium,
-                    gaplessPlayback: true,
+                  child: Transform.flip(
+                    flipX: isMirrored,
+                    child: Image.asset(
+                      look.penaltyAsset('${name}_${pose.name}'),
+                      filterQuality: FilterQuality.medium,
+                      gaplessPlayback: true,
+                    ),
                   ),
                 ),
               if (head != null && profile != null)
                 Positioned.fromRect(
                   rect: Rect.fromCircle(
-                    center: head.center,
+                    center: isMirrored
+                        ? Offset(
+                            pose.size.width - head.center.dx,
+                            head.center.dy,
+                          )
+                        : head.center,
                     radius: head.radius,
                   ),
                   child: ProfileAvatar.wearing(
