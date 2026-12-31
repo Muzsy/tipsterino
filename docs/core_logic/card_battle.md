@@ -14,7 +14,7 @@ Gyors játék a gép vagy egy barát ellen, kb. három perc. Öt-öt csapatkárt
 
 A `match_data_enabled` is kell hozzá, mert a számok a tabellából jönnek (`docs/core_logic/match_data.md`). A `more_less_min_matches` itt is érvényes: ennyi meccs alatt az előző szezon számaival megy.
 
-**Bekapcsolás előtt** nézd meg, hogy az adatkezelési tájékoztató szövege kiterjed-e a letett lapokra, amelyeket tárolunk, és az ellenfél is lát.
+**Bekapcsolás előtt** ki kell adni az adatkezelési tájékoztató új szövegét is, amely szerint a lapokat és a témákat tároljuk, és az ellenfél a letett lapokat látja. A szöveget Ákos 2026-12-31-én jóváhagyta.
 
 ## Szabályok
 - **Osztás:** tíz csapat egyetlen bajnokságból. A tabellán szomszédos párokból mindenki egyet-egyet kap, így a két kéz nagyjából egyforma erős. Mindenki csak a saját lapjait látja.
