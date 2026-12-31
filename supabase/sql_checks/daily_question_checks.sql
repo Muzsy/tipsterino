@@ -224,9 +224,10 @@ BEGIN
   INSERT INTO public.daily_questions (day, fixture_id, kind, closes_at)
     VALUES (v_today, -20, 'both_score', now() + interval '2 hours') RETURNING id INTO v_id;
 
-  -- The tasks and the first step know when it closes.
-  IF pg_temp.closes_as('a') IS DISTINCT FROM ARRAY[now() + interval '2 hours', now() + interval '2 hours'] THEN
-    RAISE EXCEPTION 'wrong closing of an open question: %', pg_temp.closes_as('a');
+  -- The tasks and the first step know when it closes. Reading them credits steps, so not
+  -- by the ones whose XP is checked below.
+  IF pg_temp.closes_as('c') IS DISTINCT FROM ARRAY[now() + interval '2 hours', now() + interval '2 hours'] THEN
+    RAISE EXCEPTION 'wrong closing of an open question: %', pg_temp.closes_as('c');
   END IF;
 
   IF pg_temp.answer_as('a', v_id, 'home') <> 'invalid_answer'
