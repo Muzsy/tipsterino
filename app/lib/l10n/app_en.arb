@@ -2195,7 +2195,6 @@
   "card_battle_error_open": "You already have an open game. Finish that one first!",
   "card_battle_round": "Round {round}",
   "@card_battle_round": {"placeholders": {"round": {"type": "int"}}},
-  "card_battle_last_round": "Last round",
   "card_battle_topic": "{topic, select, goals{Goals scored} form{Form} won{Wins} other{Position}}",
   "@card_battle_topic": {"placeholders": {"topic": {"type": "String"}}},
   "card_battle_topic_short": "{topic, select, goals{Goals} form{Form} won{Wins} other{Position}}",

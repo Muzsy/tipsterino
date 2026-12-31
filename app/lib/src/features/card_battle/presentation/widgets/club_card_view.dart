@@ -521,7 +521,7 @@ class HandCard extends StatelessWidget {
       child: Opacity(
         opacity: this.topic == null || isOn ? 1 : 0.6,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 2),
+          padding: EdgeInsets.symmetric(horizontal: isLow ? 2 : 0, vertical: 2),
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Flex(
@@ -529,13 +529,13 @@ class HandCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               spacing: isLow ? 2 : 1,
               children: [
-                TopicIcon(topic, size: isLow ? 12 : 14, color: color),
+                TopicIcon(topic, size: isLow ? 11 : 14, color: color),
                 Text(
                   loc.cardValue(card, topic),
                   maxLines: 1,
                   textScaler: TextScaler.noScaling,
                   style: display.copyWith(
-                    fontSize: 17 * style.displayScale,
+                    fontSize: (isLow ? 14 : 17) * style.displayScale,
                     fontWeight: FontWeight.w800,
                     height: 1.05,
                     color: color,

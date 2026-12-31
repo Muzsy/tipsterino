@@ -10685,12 +10685,6 @@ abstract class AppLocalizations {
   /// **'Round {round}'**
   String card_battle_round(int round);
 
-  /// No description provided for @card_battle_last_round.
-  ///
-  /// In en, this message translates to:
-  /// **'Last round'**
-  String get card_battle_last_round;
-
   /// No description provided for @card_battle_topic.
   ///
   /// In en, this message translates to:

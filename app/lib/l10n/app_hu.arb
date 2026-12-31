@@ -2190,7 +2190,6 @@
   "card_battle_error_open": "Már van egy nyitott játékotok. Előbb azt fejezzétek be!",
   "card_battle_round": "{round}. kör",
   "@card_battle_round": {"placeholders": {"round": {"type": "int"}}},
-  "card_battle_last_round": "Utolsó kör",
   "card_battle_topic": "{topic, select, goals{Lőtt gólok} form{Forma} won{Győzelmek} other{Helyezés}}",
   "@card_battle_topic": {"placeholders": {"topic": {"type": "String"}}},
   "card_battle_topic_short": "{topic, select, goals{Gólok} form{Forma} won{Győzelem} other{Helyezés}}",

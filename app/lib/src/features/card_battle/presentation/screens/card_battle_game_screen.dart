@@ -377,18 +377,16 @@ class _CardBattleGameScreenState extends ConsumerState<CardBattleGameScreen> {
       isShown: (event) => event.cardBattleId == widget.battleId,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(loc.card_battle_title),
+          // Some looks have wide letters.
+          title: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(loc.card_battle_title),
+          ),
           actions: [
             if (_isOnTable)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Center(
-                  child: Text(
-                    _shown + 1 == CardBattle.lastRound
-                        ? loc.card_battle_last_round
-                        : loc.card_battle_round(_shown + 1),
-                  ),
-                ),
+                child: Center(child: Text(loc.card_battle_round(_shown + 1))),
               ),
           ],
         ),
