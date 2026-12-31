@@ -73,6 +73,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
         ..invalidate(lookLoaderProvider)
         ..invalidate(pushProvider),
     );
+    widget.router.routerDelegate.addListener(_onPage);
     // Taps on the notifications of the browser.
     _openedPaths = ref.read(pushBrowserProvider).openedPaths.listen((path) {
       if (widget.router.state.uri.path == path) return;
@@ -83,6 +84,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
 
   @override
   void dispose() {
+    widget.router.routerDelegate.removeListener(_onPage);
     _lifecycle.dispose();
     _openedPaths.cancel();
     _timer?.cancel();
@@ -102,6 +104,11 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
     _timer?.cancel();
     if (_notice != null) setState(() => _notice = null);
   }
+
+  /// What the notice is about may be opened in another way too.
+  void _onPage() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (mounted && widget.router.state.uri.path == _notice?.path) _close();
+  });
 
   /// Shows a notice that opens [path], unless the user is already there.
   void _show(

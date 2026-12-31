@@ -372,6 +372,28 @@ void main() {
     expect(find.text(loc.penalty_not_found), findsOneWidget);
   });
 
+  testWidgets('the result shows every kick of a sudden death', (tester) async {
+    penalties.duel = testPenalty(
+      'l1',
+      mode: 'live',
+      status: 'finished',
+      result: 'won',
+      kicks: [
+        for (var turn = 1; turn <= 14; turn++)
+          testKick(
+            turn,
+            isMine: turn.isOdd,
+            dive: turn == 14 || turn <= 4 ? 'left' : 'right',
+          ),
+      ],
+    );
+    await pump(tester, '/penalty/l1');
+    expect(find.text(loc.penalty_score(5, 4)), findsOneWidget);
+    expect(find.byIcon(Icons.check_circle), findsNWidgets(9));
+    expect(find.byIcon(Icons.cancel_outlined), findsNWidgets(5));
+    expect(find.byIcon(Icons.radio_button_unchecked), findsNothing);
+  });
+
   testWidgets('fits a small phone with large letters', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 1.5;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
