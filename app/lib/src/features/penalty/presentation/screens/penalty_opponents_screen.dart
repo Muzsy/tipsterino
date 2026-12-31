@@ -6,6 +6,7 @@ import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
+import 'package:tipsterino/src/shared/widgets/player_name.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
 import '../../domain/penalty_duel.dart';
@@ -160,7 +161,7 @@ class _Opponent extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(name, style: textTheme.titleMedium),
+                    PlayerName(name, style: textTheme.titleMedium),
                     Row(
                       spacing: 6,
                       children: [
