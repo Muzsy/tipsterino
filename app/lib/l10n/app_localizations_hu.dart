@@ -6646,9 +6646,6 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get card_battle_last_round => 'Utolsó kör';
-
-  @override
   String card_battle_topic(String topic) {
     String _temp0 = intl.Intl.selectLogic(
       topic,

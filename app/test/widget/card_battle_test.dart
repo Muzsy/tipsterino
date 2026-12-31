@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:tipsterino/l10n/app_localizations_en.dart';
+import 'package:tipsterino/l10n/app_localizations_hu.dart';
 import 'package:tipsterino/src/app/app.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
@@ -241,6 +243,37 @@ void main() {
     expect((tester.getCenter(card) - place).distance, lessThan(5));
     await tester.pump(const Duration(seconds: 4));
     await settle(tester);
+  });
+
+  testWidgets('the name of the game fits beside the last round', (
+    tester,
+  ) async {
+    final hu = AppLocalizationsHu();
+    for (final look in AppLook.values) {
+      games.battle = testCardBattle(
+        'b',
+        cards: testHand(laid: {1: 1, 2: 2, 3: 3, 4: 4}),
+        rounds: [
+          for (var i = 1; i <= 4; i++) testCardRound(i, winner: 'draw'),
+          testCardRound(5, topic: 'place'),
+        ],
+      );
+      await pump(
+        tester,
+        '/card-battle/b',
+        look: look,
+        locale: const Locale('hu'),
+        size: const Size(360, 600),
+      );
+      expect(find.text(hu.card_battle_round(5)), findsOneWidget);
+      final title = tester.renderObject<RenderParagraph>(
+        find.descendant(
+          of: find.text(hu.card_battle_title),
+          matching: find.byType(RichText),
+        ),
+      );
+      expect(title.didExceedMaxLines, isFalse, reason: look.name);
+    }
   });
 
   testWidgets('a topic can be said only once', (tester) async {
