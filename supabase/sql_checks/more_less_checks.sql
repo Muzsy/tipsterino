@@ -225,7 +225,7 @@ BEGIN
   PERFORM pg_temp.expect('an answer before the question', (pg_temp.say('a', v_id, 1, true) -> 'game' -> 'answers')::text, '[]');
   PERFORM pg_temp.expect('invited', pg_temp.events('b', v_id), 'invited');
   PERFORM pg_temp.expect('push', (SELECT concat_ws(' ', p ->> 'kind', p ->> 'code', p ->> 'nickname', p ->> 'id' = v_id)
-                                    FROM public.claim_pushes() p WHERE p ->> 'kind' = 'more_less'), 'more_less invited moreless_a true');
+                                    FROM public.claim_pushes() p WHERE p ->> 'kind' = 'more_less'), 'more_less invited moreless_a t');
   PERFORM pg_temp.expect('one at a time', pg_temp.start('a', 'b') ->> 'reason', 'already_open');
   PERFORM pg_temp.expect('nothing before accepting', (pg_temp.get('b', v_id) -> 'rounds')::text, '[]');
   PERFORM pg_temp.expect('in the list', jsonb_array_length(pg_temp.act('b', 'public.get_more_less_games()') )::text, '2');
