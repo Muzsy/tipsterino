@@ -621,6 +621,8 @@ class _CardBattleGameScreenState extends ConsumerState<CardBattleGameScreen> {
             SliverLayoutBuilder(
               builder: (context, sliver) => SliverToBoxAdapter(
                 child: MoreLessLayout(
+                  // The numbers are in the hand too.
+                  minScene: 140,
                   height:
                       sliver.viewportMainAxisExtent -
                       sliver.precedingScrollExtent,

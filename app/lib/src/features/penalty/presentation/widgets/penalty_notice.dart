@@ -113,47 +113,55 @@ class PenaltyFigures extends StatelessWidget {
   /// Over all of it.
   final Widget? overlay;
 
-  static const _height = 210.0;
-
   @override
-  Widget build(BuildContext context) => SizedBox(
-    height: _height,
-    child: SceneGround(
-      colors: colors,
-      child: Positioned.fill(
-        child: Stack(
-          children: [
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Expanded(
-                      child: SizedBox(
-                        height: 150,
-                        child: PopIn(from: const Offset(-0.6, 0), child: left),
+  Widget build(BuildContext context) {
+    // On a low screen the buttons below need the place.
+    final height = MediaQuery.heightOf(context) < 680 ? 160.0 : 210.0;
+    return SizedBox(
+      height: height,
+      child: SceneGround(
+        colors: colors,
+        child: Positioned.fill(
+          child: Stack(
+            children: [
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 420),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Expanded(
+                        child: SizedBox(
+                          height: 150,
+                          child: PopIn(
+                            from: const Offset(-0.6, 0),
+                            child: left,
+                          ),
+                        ),
                       ),
-                    ),
-                    SizedBox(
-                      width: 72,
-                      height: _height,
-                      child: Center(child: middle),
-                    ),
-                    Expanded(
-                      child: SizedBox(
-                        height: 150,
-                        child: PopIn(from: const Offset(0.6, 0), child: right),
+                      SizedBox(
+                        width: 72,
+                        height: height,
+                        child: Center(child: middle),
                       ),
-                    ),
-                  ],
+                      Expanded(
+                        child: SizedBox(
+                          height: 150,
+                          child: PopIn(
+                            from: const Offset(0.6, 0),
+                            child: right,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            if (overlay case final overlay?) Positioned.fill(child: overlay),
-          ],
+              if (overlay case final overlay?) Positioned.fill(child: overlay),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

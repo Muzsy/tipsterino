@@ -9,6 +9,7 @@ class MoreLessLayout extends MultiChildRenderObjectWidget {
   MoreLessLayout({
     super.key,
     required this.height,
+    this.minScene = 185,
     required Widget scene,
     required Widget panel,
   }) : super(children: [scene, panel]);
@@ -16,17 +17,19 @@ class MoreLessLayout extends MultiChildRenderObjectWidget {
   final double height;
 
   /// Below this the piles could not be read; the page scrolls instead.
-  static const minScene = 185.0;
+  final double minScene;
 
   @override
   RenderObject createRenderObject(BuildContext context) =>
-      _RenderMoreLessLayout(height);
+      _RenderMoreLessLayout(height, minScene);
 
   @override
   void updateRenderObject(
     BuildContext context,
     covariant RenderObject renderObject,
-  ) => (renderObject as _RenderMoreLessLayout).height = height;
+  ) => (renderObject as _RenderMoreLessLayout)
+    ..height = height
+    ..minScene = minScene;
 }
 
 class _ParentData extends ContainerBoxParentData<RenderBox> {}
@@ -35,7 +38,14 @@ class _RenderMoreLessLayout extends RenderBox
     with
         ContainerRenderObjectMixin<RenderBox, _ParentData>,
         RenderBoxContainerDefaultsMixin<RenderBox, _ParentData> {
-  _RenderMoreLessLayout(this._height);
+  _RenderMoreLessLayout(this._height, this._minScene);
+
+  double _minScene;
+  set minScene(double value) {
+    if (value == _minScene) return;
+    _minScene = value;
+    markNeedsLayout();
+  }
 
   double _height;
   set height(double value) {
@@ -59,7 +69,7 @@ class _RenderMoreLessLayout extends RenderBox
       BoxConstraints(
         minWidth: width,
         maxWidth: width,
-        maxHeight: max(MoreLessLayout.minScene, _height - panel.size.height),
+        maxHeight: max(_minScene, _height - panel.size.height),
       ),
       parentUsesSize: true,
     );
