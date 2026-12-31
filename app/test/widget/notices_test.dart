@@ -577,6 +577,22 @@ void main() {
     expect(path(), '/home');
   });
 
+  testWidgets('a notice goes away when its page is opened in another way', (
+    tester,
+  ) async {
+    await pump(tester);
+    events.add([_challengeEvent('c1', 'invited', 1)]);
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.close), findsOneWidget);
+    container.read(goRouterProvider).go('/profile');
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.close), findsOneWidget);
+    unawaited(container.read(goRouterProvider).push('/challenges/c1'));
+    await tester.pumpAndSettle();
+    expect(path(), '/challenges/c1');
+    expect(find.byIcon(Icons.close), findsNothing);
+  });
+
   testWidgets('the bell is on every main screen', (tester) async {
     await pump(tester);
     for (final main in ['home', 'matches', 'bets', 'leaderboard', 'profile']) {

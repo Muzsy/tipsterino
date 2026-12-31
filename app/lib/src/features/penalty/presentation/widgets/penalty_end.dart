@@ -79,7 +79,7 @@ class PenaltyEnd extends ConsumerWidget {
           ),
           overlay: isWon ? const PaperRain() : null,
         ),
-        PenaltyBoard(me: me, duel: duel, kicks: duel.kicks, hasScore: false),
+        PenaltyBoard(me: me, duel: duel, kicks: duel.kicks, isEnd: true),
         Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: PenaltyScene.maxWidth),
