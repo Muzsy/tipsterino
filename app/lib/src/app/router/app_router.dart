@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'app_shell.dart';
 import 'menu_pages.dart';
+import 'package:tipsterino/src/features/card_battle/card_battle.dart';
 import 'package:tipsterino/src/features/changing_room/presentation/screens/changing_room_screen.dart';
 import 'package:tipsterino/src/features/admin/presentation/screens/admin_screen.dart';
 import 'package:tipsterino/src/features/admin/presentation/screens/admin_user_screen.dart';
@@ -354,6 +355,30 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
                   child: MoreLessGameScreen(
                     key: ValueKey(state.pathParameters['gameId']),
                     gameId: state.pathParameters['gameId']!,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          // Auth-gated: not in the guest allowlist.
+          GoRoute(
+            path: '/card-battle',
+            name: 'cardBattle',
+            builder: (context, state) => const FeatureGate(
+              setting: cardBattleSetting,
+              fallback: '/home',
+              child: CardBattleScreen(),
+            ),
+            routes: [
+              GoRoute(
+                path: ':battleId',
+                name: 'cardBattleGame',
+                builder: (context, state) => FeatureGate(
+                  setting: cardBattleSetting,
+                  fallback: '/home',
+                  child: CardBattleGameScreen(
+                    key: ValueKey(state.pathParameters['battleId']),
+                    battleId: state.pathParameters['battleId']!,
                   ),
                 ),
               ),

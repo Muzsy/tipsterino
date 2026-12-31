@@ -34,7 +34,7 @@ Kapcsoló: `play_hub_enabled`, alapból 0, 2 = csak a tesztelőknek. Csak bekapc
 Ákos döntése, 2026-12-29: vidám, rajzos oldal, nem szürke ikonok.
 
 - **Új játék:** `NewGamePosters`, három plakát. A robot naponta mást mond (`play_robot_1`–`3`). Ha aznap már nem indítható játék, a rajz halványabb.
-- **Gyors játékok** (Ákos döntése, 2026-12-30): ha van bekapcsolt gyors játék, az Új játék helyén két rész áll, a Tippelős játékok a régi plakátokkal, és a Gyors játékok. Egy gyors játéknál egy széles plakát van (`docs/core_logic/penalty_duels.md`), többnél `QuickGameRow`: telefonon oldalra húzható sor, széles ablakban egymás mellett. A másik gyors játék a „Több vagy kevesebb?” (`docs/core_logic/more_less.md`).
+- **Gyors játékok** (Ákos döntése, 2026-12-30): ha van bekapcsolt gyors játék, az Új játék helyén két rész áll, a Tippelős játékok a régi plakátokkal, és a Gyors játékok. Egy gyors játéknál egy széles plakát van (`docs/core_logic/penalty_duels.md`), többnél `QuickGameRow`: telefonon oldalra húzható sor, széles ablakban egymás mellett. A többi gyors játék a „Több vagy kevesebb?” (`docs/core_logic/more_less.md`) és a Focikártya-csata (`docs/core_logic/card_battle.md`).
 - **Játékok:** `PlayGameTile` eredményjelző: bal oldalt a játékos, jobb oldalt az ellenfél. A kezdőlapon és a Lezárt játékoknál is ez van.
 - **Feladatok:** `PitchProgress`, a labda a kapu felé gurul.
 - **Csapat és eredmények:** `TeamAndResults`, rajzos csempék.

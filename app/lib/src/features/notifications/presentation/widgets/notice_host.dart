@@ -14,6 +14,7 @@ import 'package:tipsterino/src/features/events/domain/user_event.dart';
 import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/friends/domain/friendship.dart';
 import 'package:tipsterino/src/features/friends/providers/friends_providers.dart';
+import 'package:tipsterino/src/features/card_battle/presentation/state/card_battle_providers.dart';
 import 'package:tipsterino/src/features/more_less/presentation/state/more_less_providers.dart';
 import 'package:tipsterino/src/features/penalty/presentation/state/penalty_providers.dart';
 import 'package:tipsterino/src/features/profile/presentation/state/level_looks_providers.dart';
@@ -72,6 +73,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
         ..invalidate(presenceProvider)
         ..invalidate(penaltyDuelsProvider)
         ..invalidate(moreLessGamesProvider)
+        ..invalidate(cardBattlesProvider)
         ..invalidate(lookLoaderProvider)
         ..invalidate(pushProvider),
     );
@@ -210,6 +212,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
               event.challengeId != null ||
               event.penaltyId != null ||
               event.moreLessId != null ||
+              event.cardBattleId != null ||
               event.isTeam ||
               event.cupId != null ||
               event.newPlayerName != null,
@@ -242,6 +245,17 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
       _show(
         '/more-less/$gameId',
         loc.event_more_less_body(event.code ?? ''),
+        duration: event.code == 'invited_live'
+            ? NoticeHost.longDuration
+            : NoticeHost.duration,
+      );
+      return;
+    }
+    if (event.cardBattleId case final battleId?) {
+      ref.invalidate(cardBattlesProvider);
+      _show(
+        '/card-battle/$battleId',
+        loc.event_card_battle_body(event.code ?? ''),
         duration: event.code == 'invited_live'
             ? NoticeHost.longDuration
             : NoticeHost.duration,

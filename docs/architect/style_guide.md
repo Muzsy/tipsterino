@@ -80,6 +80,7 @@ Szöveg és háttere között legalább 4,5:1 a kontraszt. Ezt minden kinézetre
 | `ScoreboardPanel`, `ScoreboardSides` | eredményjelző egy játék oldalán: a két oldal képe, köztük az állás vagy a kinézet `versusAsset` rajza. Győzelemnél `PaperRain` hullik rá; ez egyszerűbb, mint a boltban vehető gólörömök, hogy azoknak legyen értelme |
 | `PenaltyScene`, `PenaltyFigure`, `PenaltyFigures` | a kapu a labda mögül nézve, és az avatarból rajzolt játékosok (`features/penalty`) |
 | `MoreLessScene`, `MoreLessFigure` | két halom egymás mellett, köztük a játékos (`features/more_less`); a gombok és a táblák színe a kinézet `moreScene`, `lessScene` és `pileSign` színe |
+| `CardBattleScene`, `ClubCardView`, `HandCard` | két kártya az asztalon, mögöttük a játékosok, és a lapok a kézben (`features/card_battle`); a papír és a színek a `CardPaper` osztályban vannak |
 | `MachineScene`, `SpeechBubble` | a játékos és a robot, amelyik mond is valamit |
 | `Podium` | a Ranglista első három helye; azonos helyezés azonos magasságú fokon áll |
 | `TeamSquad` | a csapat minden tagja az avatarjával: ki tippelt már, és mennyit hozott |

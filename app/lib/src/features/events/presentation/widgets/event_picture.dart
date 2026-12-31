@@ -8,6 +8,8 @@ import 'package:tipsterino/src/shared/theme/app_look.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/theme/team_colors.dart';
 import 'package:tipsterino/src/shared/widgets/robot_picture.dart';
+import 'package:tipsterino/src/features/card_battle/domain/card_battle.dart';
+import 'package:tipsterino/src/features/card_battle/presentation/widgets/topic_icon.dart';
 import 'package:tipsterino/src/features/more_less/domain/more_less_game.dart';
 import 'package:tipsterino/src/features/more_less/presentation/widgets/more_less_scene.dart';
 import 'package:tipsterino/src/shared/theme/scene_ink.dart';
@@ -79,6 +81,14 @@ class EventPicture extends StatelessWidget {
         const Padding(
           padding: EdgeInsets.all(3),
           child: ChoiceArrow(MoreLessChoice.more, color: SceneInk.chosen),
+        ),
+      ),
+      'card_battle' => (
+        style.lessScene,
+        TopicIcon(
+          CardTopic.place,
+          size: _drawingSize,
+          color: style.lessScene.text,
         ),
       ),
       'challenge' => (style.friendScene, _asset(look.versusAsset)),

@@ -8,7 +8,7 @@ Gyors játék barát vagy a gép ellen, kb. egy perc. Öt lövés, öt vetődés
 | `penalty_duels_enabled` | 0 | 0 = ki, 1 = be, 2 = csak a tesztelőknek |
 | `penalty_machine_per_day` | 3 | naponta ennyi párbaj a gép ellen; barát ellen korlátlan |
 | `member_penalty_machine_per_day` | 10 | ugyanez klubtagnak |
-| `penalty_first_win_xp` | 5 | a nap első győzelme, bárki ellen; közös a „Több vagy kevesebb?” játékkal (`docs/core_logic/more_less.md`) |
+| `penalty_first_win_xp` | 5 | a nap első győzelme, bárki ellen; közös a többi gyors játékkal (`docs/core_logic/more_less.md`, `docs/core_logic/card_battle.md`) |
 | `penalty_answer_hours` | 24 | az előre leadott lövésekre ennyi idő van válaszolni |
 | `penalty_invite_seconds` | 120 | élő meghívás ennyi ideig él |
 | `penalty_turn_seconds` | 10 | élőben ennyi idő van választani |
