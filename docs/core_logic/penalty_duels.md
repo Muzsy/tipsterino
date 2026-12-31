@@ -36,7 +36,7 @@ Migráció: `20261231000000_penalty_duels.sql`. Táblák: `penalty_duels`, `pena
 - Események: `user_events`, `penalty` típus, `invited`, `invited_live`, `won`, `lost`, `draw`, `expired` kóddal. Zárt oldalnál push is megy.
 
 ## Az appban
-`app/lib/src/features/penalty/`. Útvonalak: `/penalty` (ellenfél választása), `/penalty/send/:friendId`, `/penalty/:duelId`. A `PenaltyDuelScreen` az új rúgásokat egyenként játssza le, és csak utána kérdezi a következőt.
+`app/lib/src/features/penalty/`. Útvonalak: `/penalty` (ellenfél választása), `/penalty/send/:friendId`, `/penalty/:duelId`. A `PenaltyDuelScreen` az új rúgásokat egyenként játssza le, és csak utána kérdezi a következőt. A rúgás mozgása a `PenaltyScene` része: a kapus vetődéskor teljesen elhagyja a kapu közepét, különben egy középre lőtt gól átmenne rajta (Ákos észrevétele, 2026-12-31).
 
 ## Ellenőrzés
 `supabase/sql_checks/penalty_duels_checks.sql`, `app/test/widget/penalty_test.dart`, `app/test/widget/notices_test.dart`, `supabase/functions/send-push/send_test.ts`

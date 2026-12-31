@@ -50,9 +50,10 @@ class PenaltyScene extends StatefulWidget {
   static const size = Size(390, 400);
   static const maxWidth = 620.0;
 
-  /// How long a kick is on screen: the ball flies, then the result stays.
-  static const _flight = Duration(milliseconds: 700);
-  static const _result = Duration(milliseconds: 1000);
+  /// How long a kick is on screen: the run-up, the ball in the air and what comes of
+  /// it, then the result stays.
+  static const _flight = Duration(milliseconds: 1250);
+  static const _result = Duration(milliseconds: 750);
 
   @override
   State<PenaltyScene> createState() => _PenaltySceneState();
@@ -136,17 +137,17 @@ class _PenaltySceneState extends State<PenaltyScene>
     super.dispose();
   }
 
-  static const _ends = {
-    PenaltyDirection.left: Offset(-122, -168),
-    PenaltyDirection.middle: Offset(0, -172),
-    PenaltyDirection.right: Offset(122, -168),
-  };
+  /// The moments of a kick, as parts of its time.
+  static const _hit = 0.24;
+  static const _arrival = 0.56;
+  static const _verdict = 0.62;
 
-  /// In the hands of the keeper.
-  static const _holds = {
-    PenaltyDirection.left: Offset(-108, -158),
-    PenaltyDirection.middle: Offset(0, -196),
-    PenaltyDirection.right: Offset(108, -158),
+  /// Where the ball lies, and where it hits the net.
+  static const _spot = Offset(195, 335);
+  static const _ends = {
+    PenaltyDirection.left: Offset(84, 138),
+    PenaltyDirection.middle: Offset(195, 130),
+    PenaltyDirection.right: Offset(306, 138),
   };
 
   static double _part(double value, double from, double to, Curve curve) =>
@@ -156,7 +157,6 @@ class _PenaltySceneState extends State<PenaltyScene>
   Widget build(BuildContext context) {
     final look = AppSkin.of(context).look;
     final kick = widget.kick;
-    final isOver = kick != null && _flight.isCompleted;
     final talk = widget.talk;
     final role = widget.role;
     final onChosen = kick == null ? widget.onChosen : null;
@@ -219,12 +219,19 @@ class _PenaltySceneState extends State<PenaltyScene>
                             onTap: () => onChosen(direction),
                           ),
                         ),
-                    if (isOver)
+                    if (kick != null)
                       Positioned(
                         left: 0,
                         right: 0,
                         top: 280,
-                        child: _Verdict(isMine: widget.isMine, kick: kick),
+                        child: AnimatedBuilder(
+                          animation: _flight,
+                          builder: (context, verdict) =>
+                              _flight.value < _verdict
+                              ? const SizedBox.shrink()
+                              : verdict!,
+                          child: _Verdict(isMine: widget.isMine, kick: kick),
+                        ),
                       ),
                   ],
                 ),
@@ -236,64 +243,161 @@ class _PenaltySceneState extends State<PenaltyScene>
     );
   }
 
+  /// The keeper at a moment of the kick. [gloves] is where the ball stays when it is
+  /// saved.
+  ({
+    Offset center,
+    double angle,
+    PenaltyPose pose,
+    double squash,
+    Offset gloves,
+  })
+  _keeper(PenaltyDirection? dive, double time) {
+    const stand = Offset(195, 184);
+    if (dive == null) {
+      final idle = Curves.easeInOut.transform(_idle.value);
+      return (
+        center: stand + Offset(-7 + 14 * idle, 0),
+        angle: 0,
+        pose: PenaltyPose.ready,
+        squash: 0.03 * (1 - (2 * idle - 1).abs()),
+        gloves: stand,
+      );
+    }
+    // Goes down a little, then jumps just after the shot.
+    final crouch = _part(time, 0.1, 0.28, Curves.easeOut);
+    final jump = _part(time, 0.28, _arrival, Curves.easeOutCubic);
+    final fall = _part(time, _arrival, 0.84, Curves.easeInQuad);
+    if (jump == 0) {
+      return (
+        center: stand,
+        angle: 0,
+        pose: PenaltyPose.ready,
+        squash: 0.1 * crouch,
+        gloves: stand,
+      );
+    }
+    if (dive == PenaltyDirection.middle) {
+      final center = stand + Offset(0, -22 * jump + 20 * fall);
+      return (
+        center: center,
+        angle: 0,
+        pose: PenaltyPose.up,
+        squash: 0.1 * (1 - jump),
+        gloves: center + const Offset(0, -66),
+      );
+    }
+    final side = dive == PenaltyDirection.left ? -1.0 : 1.0;
+    // All of him has to leave the middle, or a shot there would go through him.
+    final center = stand + Offset(side * 90 * jump, -30 * jump + 58 * fall);
+    final angle = side * (-46 * (1 - jump) - 10 * fall) * pi / 180;
+    final reach = Offset(side * 51, -20);
+    return (
+      center: center,
+      angle: angle,
+      pose: PenaltyPose.dive,
+      squash: 0,
+      gloves:
+          center +
+          Offset(
+            reach.dx * cos(angle) - reach.dy * sin(angle),
+            reach.dx * sin(angle) + reach.dy * cos(angle),
+          ),
+    );
+  }
+
+  /// The ball flies in an arc, then stays with the keeper or drops from the net.
+  Offset _ballAt(PenaltyKick kick, double time) {
+    final flight = _part(time, _hit, _arrival, Curves.easeOut);
+    final end = kick.isGoal
+        ? _ends[kick.shot]!
+        : _keeper(kick.dive, max(time, _arrival)).gloves;
+    final ball =
+        Offset.lerp(_spot, end, flight)! +
+        Offset(0, -46 * 4 * flight * (1 - flight) * 0.5);
+    if (!kick.isGoal || time <= _arrival) return ball;
+    final drop = _part(time, _arrival + 0.06, 1, Curves.bounceOut);
+    return Offset(ball.dx, ball.dy + (232 - ball.dy) * drop);
+  }
+
   Widget _players(AppLook look, PenaltyKick? kick) {
     final keeper = widget.isMine ? widget.opponent : widget.me;
     final shooter = widget.isMine ? widget.me : widget.opponent;
     final time = kick == null ? 0.0 : _flight.value;
-    final dive = kick == null
-        ? 0.0
-        : _part(time, 0.43, 0.86, const Cubic(0.2, 0.8, 0.4, 1));
-    final flight = kick == null
-        ? 0.0
-        : _part(time, 0.43, 0.97, const Cubic(0.2, 0.5, 0.6, 1));
-    final idle = Curves.easeInOut.transform(_idle.value);
-    final side = kick == null || kick.dive == PenaltyDirection.middle
-        ? 0
-        : kick.dive == PenaltyDirection.left
-        ? -1
-        : 1;
-    final end = kick == null
-        ? Offset.zero
-        : (kick.isGoal ? _ends : _holds)[kick.shot]!;
-    // Higher than on a straight line in the first part.
-    final ball = Offset(
-      end.dx * flight,
-      end.dy * (flight + 0.24 * flight * (1 - flight)),
+    final player = _keeper(kick?.dive, time);
+    final size = player.pose.size;
+    // As large on the pitch as he stands there.
+    final scale = player.pose == PenaltyPose.dive ? 0.9 : 1.13;
+    final flight = _part(time, _hit, _arrival, Curves.easeOut);
+    final ball = kick == null ? _spot : _ballAt(kick, time);
+    final ballSize = 60 * (1 - 0.42 * flight);
+    final height = (player.center.dy - 184).clamp(-30.0, 0.0) / -30;
+    final isBehind = kick != null && kick.isGoal && time > _hit + 0.16;
+    final ballPicture = Positioned.fromRect(
+      rect: Rect.fromCenter(center: ball, width: ballSize, height: ballSize),
+      child: Transform.rotate(
+        angle: _part(time, _hit, 1, Curves.easeOut) * 560 * pi / 180,
+        child: SvgPicture.asset(look.ballAsset, excludeFromSemantics: true),
+      ),
     );
     return Stack(
       children: [
-        Positioned(
-          left: 125,
-          top: 100,
-          width: 140,
-          height: 168,
-          child: Transform.translate(
-            offset: kick == null
-                ? Offset(-5 + 10 * idle, -3 * idle)
-                : Offset(26.6 * side * dive, (side == 0 ? -15 : -13) * dive),
-            child: Transform.rotate(
-              alignment: const Alignment(0, 0.1),
-              angle: side * dive * 64 * pi / 180,
+        if (kick != null)
+          Positioned.fill(
+            child: CustomPaint(
+              painter: _KickPainter(
+                trail: [
+                  if (flight > 0 && time < _arrival + 0.08)
+                    for (var i = 1; i <= 5; i++)
+                      if (time - i * 0.025 > _hit)
+                        _ballAt(kick, min(time, _arrival) - i * 0.025),
+                ],
+                end: _ballAt(kick, _arrival),
+                impact: _part(time, _arrival, 0.92, Curves.easeOut),
+                isGoal: kick.isGoal,
+              ),
+            ),
+          ),
+        Positioned.fromRect(
+          rect: Rect.fromCenter(
+            center: Offset(player.center.dx, 264),
+            width: (player.pose == PenaltyPose.dive ? 120 : 92) - 24 * height,
+            height: 13,
+          ),
+          child: const _Shadow(),
+        ),
+        // In the net it is behind the keeper.
+        if (isBehind) ballPicture,
+        Positioned.fromRect(
+          rect: Rect.fromCenter(
+            center: player.center,
+            width: size.width * scale,
+            height: size.height * scale,
+          ),
+          child: Transform.rotate(
+            angle: player.angle,
+            child: Transform.scale(
+              alignment: Alignment.bottomCenter,
+              scaleX: 1 + player.squash * 0.5,
+              scaleY: 1 - player.squash,
               child: PenaltyFigure(
                 profile: keeper,
-                pose: dive > 0 ? PenaltyPose.up : PenaltyPose.ready,
+                pose: player.pose,
+                isMirrored:
+                    player.pose == PenaltyPose.dive &&
+                    kick?.dive == PenaltyDirection.right,
               ),
             ),
           ),
         ),
         Positioned(
-          left: 163,
-          top: 352,
+          left: 163 + (ball.dx - _spot.dx) * 0.6,
+          top: 352 - 60 * flight,
           width: 64,
           height: 16,
           child: Opacity(
-            opacity: 1 - (flight * 2).clamp(0, 1),
-            child: const DecoratedBox(
-              decoration: ShapeDecoration(
-                shape: OvalBorder(),
-                color: SceneInk.shadow,
-              ),
-            ),
+            opacity: 1 - (flight * 1.6).clamp(0, 1),
+            child: const _Shadow(),
           ),
         ),
         Positioned(
@@ -303,30 +407,15 @@ class _PenaltySceneState extends State<PenaltyScene>
           height: 150,
           child: _foot(look, time, shooter),
         ),
-        Positioned(
-          left: 165 + ball.dx,
-          top: 305 + ball.dy,
-          width: 60,
-          height: 60,
-          child: Transform.rotate(
-            angle: flight * 420 * pi / 180,
-            child: Transform.scale(
-              scale: 1 - 0.38 * flight,
-              child: SvgPicture.asset(
-                look.ballAsset,
-                excludeFromSemantics: true,
-              ),
-            ),
-          ),
-        ),
+        if (!isBehind) ballPicture,
       ],
     );
   }
 
   /// A leg swings; a round piece takes a run-up and hits the ball.
   Widget _foot(AppLook look, double time, FriendProfile? shooter) {
-    final back = _part(time, 0, 0.25, Curves.easeIn);
-    final forward = _part(time, 0.25, 0.46, Curves.easeIn);
+    final back = _part(time, 0, 0.14, Curves.easeOut);
+    final forward = _part(time, 0.14, 0.27, Curves.easeIn);
     final figure = PenaltyFigure(profile: shooter, pose: PenaltyPose.foot);
     if (look.playsWithPieces) {
       return Transform.translate(
@@ -340,6 +429,75 @@ class _PenaltySceneState extends State<PenaltyScene>
       child: figure,
     );
   }
+}
+
+class _Shadow extends StatelessWidget {
+  const _Shadow();
+
+  @override
+  Widget build(BuildContext context) => const DecoratedBox(
+    decoration: ShapeDecoration(shape: OvalBorder(), color: SceneInk.shadow),
+  );
+}
+
+/// The trail of the ball, and what it does where it arrives: the net bulges, or it
+/// bangs on the gloves.
+class _KickPainter extends CustomPainter {
+  const _KickPainter({
+    required this.trail,
+    required this.end,
+    required this.impact,
+    required this.isGoal,
+  });
+
+  /// The nearest one first.
+  final List<Offset> trail;
+  final Offset end;
+
+  /// From 0 to 1, how far it is over.
+  final double impact;
+  final bool isGoal;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    for (final (index, point) in trail.indexed) {
+      canvas.drawCircle(
+        point,
+        17.0 - 2.6 * index,
+        Paint()..color = SceneInk.white.withValues(alpha: 0.34 - 0.06 * index),
+      );
+    }
+    if (impact == 0 || impact == 1) return;
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3 * (1 - impact) + 0.5
+      ..strokeCap = StrokeCap.round
+      ..color = SceneInk.white.withValues(alpha: 1 - impact);
+    if (isGoal) {
+      canvas
+        ..save()
+        ..clipRect(const Rect.fromLTRB(50, 100, 340, 244));
+      for (var ring = 1; ring <= 3; ring++) {
+        canvas.drawCircle(end, 22.0 * ring * (0.4 + impact), paint);
+      }
+      canvas.restore();
+      return;
+    }
+    for (var i = 0; i < 10; i++) {
+      final way = Offset.fromDirection(i * pi / 5 + 0.3);
+      canvas.drawLine(
+        end + way * (24 + 14 * impact),
+        end + way * (32 + 30 * impact),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_KickPainter oldDelegate) =>
+      impact != oldDelegate.impact ||
+      trail.length != oldDelegate.trail.length ||
+      trail.firstOrNull != oldDelegate.trail.firstOrNull;
 }
 
 class _Role extends StatelessWidget {

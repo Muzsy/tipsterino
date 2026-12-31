@@ -107,6 +107,7 @@ void main() {
         for (final figure in AppLook.penaltyFigures) ...[
           '${figure}_ready',
           '${figure}_up',
+          '${figure}_dive',
           if (figure != 'neutral' || !look.playsWithPieces) '${figure}_foot',
         ],
       ]) {

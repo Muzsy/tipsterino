@@ -15,6 +15,7 @@ import 'package:tipsterino/src/features/challenges/presentation/state/challenges
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/penalty/domain/penalty_duel.dart';
 import 'package:tipsterino/src/features/penalty/presentation/state/penalty_providers.dart';
+import 'package:tipsterino/src/features/penalty/presentation/widgets/penalty_figure.dart';
 import 'package:tipsterino/src/features/penalty/presentation/widgets/penalty_poster.dart';
 import 'package:tipsterino/src/features/penalty/presentation/widgets/penalty_scene.dart';
 import 'package:tipsterino/src/features/play/presentation/widgets/play_game_tile.dart';
@@ -392,6 +393,33 @@ void main() {
     expect(find.byIcon(Icons.check_circle), findsNWidgets(9));
     expect(find.byIcon(Icons.cancel_outlined), findsNWidgets(5));
     expect(find.byIcon(Icons.radio_button_unchecked), findsNothing);
+  });
+
+  testWidgets('a diving keeper leaves the middle of the goal', (tester) async {
+    penalties.duel = testPenalty(
+      's1',
+      mode: 'sent',
+      status: 'finished',
+      result: 'won',
+      kicks: [
+        testKick(1, isMine: true, shot: 'middle', dive: 'left'),
+        testKick(2, isMine: false, shot: 'middle', dive: 'right'),
+      ],
+    );
+    await pump(tester, '/penalty/s1');
+    await tap(tester, find.text(loc.penalty_replay));
+    Rect keeper() => tester.getRect(
+      find.byWidgetPredicate(
+        (widget) => widget is PenaltyFigure && widget.pose == PenaltyPose.dive,
+      ),
+    );
+    final middle = tester.getCenter(find.byType(PenaltyScene)).dx;
+    expect(keeper().right, lessThan(middle));
+    await tester.pump(const Duration(seconds: 1));
+    await settle(tester);
+    expect(keeper().left, greaterThan(middle));
+    await tester.pump(const Duration(seconds: 1));
+    await settle(tester);
   });
 
   testWidgets('fits a small phone with large letters', (tester) async {
