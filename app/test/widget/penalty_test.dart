@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -19,6 +20,7 @@ import 'package:tipsterino/src/features/penalty/presentation/widgets/penalty_fig
 import 'package:tipsterino/src/features/penalty/presentation/widgets/penalty_poster.dart';
 import 'package:tipsterino/src/features/penalty/presentation/widgets/penalty_scene.dart';
 import 'package:tipsterino/src/features/play/presentation/widgets/play_game_tile.dart';
+import 'package:tipsterino/src/shared/theme/app_look.dart';
 
 import '../support/app_fonts.dart';
 import '../support/fake_challenges_repository.dart';
@@ -420,6 +422,39 @@ void main() {
     expect(keeper().left, greaterThan(middle));
     await tester.pump(const Duration(seconds: 1));
     await settle(tester);
+  });
+
+  testWidgets('a long name is not broken in the middle in any look', (
+    tester,
+  ) async {
+    const names = ['claude_teszt', 'teszt_bagoly', 'a_name_of_20_letters'];
+    penalties.opponents = PenaltyOpponents(
+      machineLeft: 3,
+      friends: [
+        for (final name in names)
+          (profile: FriendProfile(id: name, nickname: name), isHere: false),
+      ],
+    );
+    for (final look in AppLook.values) {
+      await pump(
+        tester,
+        '/penalty',
+        size: const Size(360, 1400),
+        display: DisplaySettings(locale: const Locale('hu'), look: look),
+      );
+      for (final name in names) {
+        final text = tester.renderObject<RenderParagraph>(
+          find.descendant(of: find.text(name), matching: find.byType(RichText)),
+        );
+        final lines = text
+            .getBoxesForSelection(
+              TextSelection(baseOffset: 0, extentOffset: name.length),
+            )
+            .map((box) => box.top.round())
+            .toSet();
+        expect(lines, hasLength(1), reason: '$look $name');
+      }
+    }
   });
 
   testWidgets('fits a small phone with large letters', (tester) async {
