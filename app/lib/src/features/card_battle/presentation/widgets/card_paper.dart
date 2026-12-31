@@ -15,6 +15,8 @@ class CardPaper {
     required this.shadows,
     required this.pictureShade,
     this.pictureStrength = 0.72,
+    this.hasPalePicture = false,
+    this.darkClubGround,
     this.nameGround,
     this.crest = 64,
     this.win = const Color(0xFF17803F),
@@ -33,6 +35,13 @@ class CardPaper {
   /// What the colour of the club is mixed with behind its picture.
   final Color pictureShade;
   final double pictureStrength;
+
+  /// Whether the picture has a light ground on a large card too, because it has no
+  /// outline that would set it off from the colour of the club.
+  final bool hasPalePicture;
+
+  /// Behind a club in black or navy, where the usual ground is too dark for it.
+  final Color? darkClubGround;
   final Color? nameGround;
 
   /// The height of the picture of the club.
@@ -65,6 +74,7 @@ class CardPaper {
       radius: 5,
       shadows: [BoxShadow(color: Color(0x44000000), offset: Offset(0, 5))],
       pictureShade: _shade,
+      hasPalePicture: true,
       crest: 44,
     ),
     AppLook.buttons => const CardPaper(
@@ -83,6 +93,7 @@ class CardPaper {
       ],
       pictureShade: Color(0xFF135A30),
       pictureStrength: 0.3,
+      darkClubGround: Color(0xFF6DAE6B),
     ),
     AppLook.comic => const CardPaper(
       ground: SceneInk.white,
@@ -107,6 +118,7 @@ class CardPaper {
       ],
       pictureShade: Color(0xFF120C2C),
       pictureStrength: 0.45,
+      darkClubGround: Color(0xFFA79DDC),
       win: Color(0xFF5CF2A0),
       loss: Color(0xFFFF5C7A),
     ),
@@ -124,6 +136,7 @@ class CardPaper {
         ),
       ],
       pictureShade: _shade,
+      hasPalePicture: true,
       crest: 54,
     ),
   };

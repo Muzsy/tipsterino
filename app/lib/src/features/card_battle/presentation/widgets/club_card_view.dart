@@ -249,20 +249,32 @@ class _Picture extends StatelessWidget {
     final main = colors.main.computeLuminance() > 0.9
         ? colors.second
         : colors.main;
+    final isLight = isPale || paper.hasPalePicture;
+    final isDarkClub =
+        _isDark(colors.main) ||
+        colors.pattern != TeamPattern.plain && _isDark(colors.second);
+    final darkClubGround = isDarkClub ? paper.darkClubGround : null;
+    // On a pale card a dark club is already easy to see.
+    final hasDarkCard = paper.ground.computeLuminance() < 0.5;
     return ColoredBox(
-      color: isPale
-          ? Color.lerp(paper.ground, main, 0.22)!
+      color: darkClubGround != null && (!isPale || hasDarkCard)
+          ? darkClubGround
+          : isLight
+          ? Color.lerp(paper.ground, main, isPale ? 0.22 : 0.3)!
           : Color.lerp(paper.pictureShade, main, paper.pictureStrength)!,
       child: Stack(
         fit: StackFit.expand,
         children: [
-          if (hasPattern) const _Pattern(color: SceneInk.white),
+          if (hasPattern) _Pattern(color: isLight ? main : SceneInk.white),
           Center(child: TeamPicture(card.club, height: height ?? paper.crest)),
         ],
       ),
     );
   }
 }
+
+/// Black, navy and the like.
+bool _isDark(Color color) => color.computeLuminance() < 0.05;
 
 class _Pattern extends StatelessWidget {
   const _Pattern({required this.color});

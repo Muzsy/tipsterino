@@ -542,10 +542,12 @@ class OutlinedText extends StatelessWidget {
     super.key,
     required this.style,
     this.outline = 8,
+    this.maxLines = 1,
   });
 
   final String text;
   final TextStyle style;
+  final int maxLines;
 
   /// 0 for none.
   final double outline;
@@ -557,7 +559,8 @@ class OutlinedText extends StatelessWidget {
         ExcludeSemantics(
           child: Text(
             text,
-            maxLines: 1,
+            maxLines: maxLines,
+            textAlign: TextAlign.center,
             textScaler: TextScaler.noScaling,
             // A paint and a colour exclude each other.
             style: TextStyle(
@@ -574,7 +577,13 @@ class OutlinedText extends StatelessWidget {
             ),
           ),
         ),
-      Text(text, maxLines: 1, textScaler: TextScaler.noScaling, style: style),
+      Text(
+        text,
+        maxLines: maxLines,
+        textAlign: TextAlign.center,
+        textScaler: TextScaler.noScaling,
+        style: style,
+      ),
     ],
   );
 }
