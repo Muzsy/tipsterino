@@ -87,7 +87,8 @@ BEGIN
     END IF;
   END LOOP;
   FOREACH v_name IN ARRAY ARRAY['more_less_right_answer(uuid, integer)', 'more_less_values(integer, boolean, text)',
-    'draw_more_less_round(uuid, integer)', 'finish_more_less(uuid, integer)', 'claim_previous_tables_due()'] LOOP
+    'draw_more_less_round(uuid, integer)', 'finish_more_less(uuid, integer)', 'claim_previous_tables_due()',
+    'leagues_due_for_previous_table()'] LOOP
     IF has_function_privilege('authenticated', 'public.' || v_name, 'EXECUTE') THEN
       RAISE EXCEPTION 'too many privileges on %', v_name;
     END IF;
@@ -106,10 +107,19 @@ BEGIN
 
   INSERT INTO public.league_tables (league_id, season, standings, synced_at)
   VALUES (990001, 2026, pg_temp.standings(20), now()), (990002, 2026, pg_temp.standings(2), now());
-  -- What is missing is asked for once a week.
+  -- What is missing is asked for once a week, also when no table of this season is due.
+  UPDATE public.leagues SET table_requested_at = now();
+  CREATE TEMP TABLE sync_calls (body jsonb) ON COMMIT DROP;
+  GRANT ALL ON sync_calls TO PUBLIC;
+  CREATE OR REPLACE FUNCTION public.call_sync_function(p_body jsonb) RETURNS bigint LANGUAGE sql
+    AS 'INSERT INTO pg_temp.sync_calls VALUES (p_body) RETURNING 1::bigint';
+  PERFORM public.trigger_match_data_sync();
+  PERFORM pg_temp.expect('tables are asked for', (SELECT count(*) FROM sync_calls WHERE body ->> 'task' = 'tables')::text, '1');
   PERFORM pg_temp.expect('the seasons before', (SELECT string_agg(league_id || ' ' || season, ', ' ORDER BY league_id)
     FROM public.claim_previous_tables_due()), '990001 2025, 990002 2025');
   PERFORM pg_temp.expect('asked for', (SELECT count(*) FROM public.claim_previous_tables_due())::text, '0');
+  PERFORM public.trigger_match_data_sync();
+  PERFORM pg_temp.expect('not again', (SELECT count(*) FROM sync_calls WHERE body ->> 'task' = 'tables')::text, '1');
   PERFORM pg_temp.expect('only with enough matches', (pg_temp.act('a', 'public.get_more_less_options()') -> 'leagues')::text,
                          '[{"id": 990001, "name": "Check League"}]');
   PERFORM pg_temp.expect('too few numbers', public.more_less_values(990001, false, 'last5_goals')::text, NULL);

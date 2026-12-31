@@ -30,13 +30,10 @@ class MoreLessScene extends StatefulWidget {
     this.isCaptain = false,
     this.isRevealing = false,
     this.isRight = false,
-    this.maxHeight = double.infinity,
     this.onGrown,
     this.onRevealed,
   });
 
-  /// On a low screen the piles get smaller, so that the answers fit below them.
-  final double maxHeight;
   final FriendProfile me;
   final int turn;
 
@@ -174,11 +171,9 @@ class _MoreLessSceneState extends State<MoreLessScene>
     final mark = _markTop + layout.topOf(known);
     final choice = widget.choice;
     return Center(
+      heightFactor: 1,
       child: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxWidth: MoreLessScene.maxWidth,
-          maxHeight: widget.maxHeight,
-        ),
+        constraints: const BoxConstraints(maxWidth: MoreLessScene.maxWidth),
         child: LayoutBuilder(
           builder: (context, constraints) => SizedBox(
             width: constraints.maxWidth,

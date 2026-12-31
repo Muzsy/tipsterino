@@ -24,6 +24,7 @@ import '../widgets/more_less_board.dart';
 import '../widgets/more_less_break.dart';
 import '../widgets/more_less_end.dart';
 import '../widgets/more_less_figure.dart';
+import '../widgets/more_less_layout.dart';
 import '../widgets/more_less_notice.dart';
 import '../widgets/more_less_panel.dart';
 import '../widgets/more_less_scene.dart';
@@ -531,24 +532,26 @@ class _MoreLessGameScreenState extends ConsumerState<MoreLessGameScreen> {
       turn: turn,
       isRevealed: _isGrown && isRevealing,
     );
-    Widget sceneOf(double maxHeight) => Column(
+    final scene = Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         if (!game.isMachine)
           PenaltyTimer(
             key: ValueKey(_timedTurn),
             end: canChoose ? _turnEnd : null,
           ),
-        MoreLessScene(
-          me: me,
-          turn: turn,
-          question: question,
-          choice: choice,
-          isCaptain: isCaptain,
-          isRevealing: isRevealing,
-          isRight: mine?.isRight ?? false,
-          maxHeight: max(270, maxHeight),
-          onGrown: () => setState(() => _isGrown = true),
-          onRevealed: _onRevealed,
+        Flexible(
+          child: MoreLessScene(
+            me: me,
+            turn: turn,
+            question: question,
+            choice: choice,
+            isCaptain: isCaptain,
+            isRevealing: isRevealing,
+            isRight: mine?.isRight ?? false,
+            onGrown: () => setState(() => _isGrown = true),
+            onRevealed: _onRevealed,
+          ),
         ),
       ],
     );
@@ -574,32 +577,50 @@ class _MoreLessGameScreenState extends ConsumerState<MoreLessGameScreen> {
               onChosen: choose,
               onCaptain: (isOn) => setState(() => _isCaptain = isOn),
               isWide: isWide,
+              isLow: !isWide && constraints.maxHeight < 680,
             );
-            return ListView(
-              children: [
-                board,
-                if (isWide)
+            if (isWide) {
+              return ListView(
+                children: [
+                  board,
                   Row(
                     children: [
-                      Expanded(child: sceneOf(constraints.maxHeight - 84)),
+                      Expanded(
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxHeight: max(270, constraints.maxHeight - 84),
+                          ),
+                          child: scene,
+                        ),
+                      ),
                       SizedBox(width: 310, child: panel),
                     ],
-                  )
-                else ...[
-                  // What is left beside the board, the question and the answers.
-                  sceneOf(
-                    constraints.maxHeight -
-                        (game.others.length > 1 ? 350 : 312),
-                  ),
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        maxWidth: MoreLessScene.maxWidth,
-                      ),
-                      child: panel,
-                    ),
                   ),
                 ],
+              );
+            }
+            return CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(child: board),
+                SliverLayoutBuilder(
+                  builder: (context, sliver) => SliverToBoxAdapter(
+                    child: MoreLessLayout(
+                      height:
+                          sliver.viewportMainAxisExtent -
+                          sliver.precedingScrollExtent,
+                      scene: scene,
+                      panel: Center(
+                        heightFactor: 1,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            maxWidth: MoreLessScene.maxWidth,
+                          ),
+                          child: panel,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ],
             );
           },

@@ -6451,6 +6451,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get more_less_captain => 'Kapitányi karszalag';
 
   @override
+  String get more_less_captain_short => 'Kapitányi karszalag: dupla gól';
+
+  @override
   String get more_less_captain_hint => 'Ez a válaszod két gólt ér.';
 
   @override

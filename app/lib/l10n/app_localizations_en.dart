@@ -6582,6 +6582,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get more_less_captain => 'Captain\'s armband';
 
   @override
+  String get more_less_captain_short => 'Captain’s armband: double goal';
+
+  @override
   String get more_less_captain_hint => 'This answer is worth two goals.';
 
   @override

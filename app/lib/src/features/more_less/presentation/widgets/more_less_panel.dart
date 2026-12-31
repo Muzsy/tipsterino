@@ -24,6 +24,7 @@ class MoreLessPanel extends StatelessWidget {
     required this.onChosen,
     required this.onCaptain,
     this.isWide = false,
+    this.isLow = false,
   });
 
   final MoreLessGame game;
@@ -44,17 +45,27 @@ class MoreLessPanel extends StatelessWidget {
   /// Beside the piles and not below them.
   final bool isWide;
 
+  /// On a low screen, such as a phone with the bars of the browser.
+  final bool isLow;
+
   @override
-  Widget build(BuildContext context) => ConstrainedBox(
-    // The page does not jump between a question and its answer.
-    constraints: BoxConstraints(minHeight: isWide ? 0 : 252),
-    child: Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-      child: isGrown
-          ? _result(context)
-          : isAnswered
-          ? _waiting(context)
-          : _question(context),
+  Widget build(BuildContext context) => Padding(
+    padding: isLow
+        ? const EdgeInsets.fromLTRB(16, 8, 16, 8)
+        : const EdgeInsets.fromLTRB(16, 12, 16, 16),
+    child: Stack(
+      fit: StackFit.passthrough,
+      children: [
+        // Keeps its place: the page does not jump between a question and its answer.
+        Visibility(
+          visible: !isGrown && !isAnswered,
+          maintainState: true,
+          maintainAnimation: true,
+          maintainSize: true,
+          child: _question(context),
+        ),
+        if (isGrown) _result(context) else if (isAnswered) _waiting(context),
+      ],
     ),
   );
 
@@ -70,20 +81,23 @@ class MoreLessPanel extends StatelessWidget {
           colors: choice == MoreLessChoice.more
               ? style.moreScene
               : style.lessScene,
+          height: isLow ? 52 : 64,
           onTap: () => onChosen(choice),
         ),
     ];
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 10,
+      spacing: isLow ? 6 : 10,
       children: [
         Semantics(
           liveRegion: true,
           child: Text(
             loc.moreLessQuestion(game, question),
             textAlign: TextAlign.center,
-            style: textTheme.titleLarge,
+            style: isLow
+                ? textTheme.titleLarge?.apply(fontSizeFactor: 0.85)
+                : textTheme.titleLarge,
           ),
         ),
         Text(
@@ -105,6 +119,7 @@ class MoreLessPanel extends StatelessWidget {
         if (turn <= MoreLessGame.turns)
           _Captain(
             isOn: isCaptain,
+            isLow: isLow,
             onChanged: game.isCaptainUsed(turn) ? null : onCaptain,
           ),
         if (isWide)
@@ -123,7 +138,7 @@ class MoreLessPanel extends StatelessWidget {
     return Center(
       heightFactor: 1,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 48),
+        padding: const EdgeInsets.symmetric(vertical: 24),
         child: Text(
           isWaiting ? loc.more_less_wait_others : loc.more_less_reveal,
           textAlign: TextAlign.center,
@@ -147,7 +162,7 @@ class MoreLessPanel extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 18,
       children: [
-        const SizedBox(height: 6),
+        const SizedBox.shrink(),
         Semantics(
           liveRegion: true,
           child: Text(
@@ -187,11 +202,13 @@ class _Answer extends StatelessWidget {
   const _Answer({
     required this.choice,
     required this.colors,
+    required this.height,
     required this.onTap,
   });
 
   final MoreLessChoice choice;
   final SceneColors colors;
+  final double height;
   final VoidCallback onTap;
 
   @override
@@ -200,7 +217,7 @@ class _Answer extends StatelessWidget {
     final skin = AppSkin.of(context);
     return FilledButton(
       style: FilledButton.styleFrom(
-        minimumSize: const Size(0, 64),
+        minimumSize: Size(0, height),
         padding: const EdgeInsets.symmetric(horizontal: 8),
         backgroundColor: colors.ground,
         foregroundColor: colors.text,
@@ -233,9 +250,14 @@ class _Answer extends StatelessWidget {
 }
 
 class _Captain extends StatelessWidget {
-  const _Captain({required this.isOn, required this.onChanged});
+  const _Captain({
+    required this.isOn,
+    required this.isLow,
+    required this.onChanged,
+  });
 
   final bool isOn;
+  final bool isLow;
 
   /// Null when it was used in this half.
   final ValueChanged<bool>? onChanged;
@@ -256,20 +278,35 @@ class _Captain extends StatelessWidget {
           opacity: onChanged == null ? 0.5 : 1,
           child: SvgPicture.asset(
             skin.look.moreLessAsset('band.svg'),
-            width: 48,
+            width: isLow ? 36 : 48,
             excludeFromSemantics: true,
           ),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-        title: Text(
-          loc.more_less_captain,
-          style: Theme.of(context).textTheme.titleSmall,
-        ),
-        subtitle: Text(
-          onChanged == null
-              ? loc.more_less_captain_used
-              : loc.more_less_captain_hint,
-        ),
+        dense: isLow,
+        visualDensity: isLow
+            ? const VisualDensity(vertical: VisualDensity.minimumDensity)
+            : null,
+        title: isLow
+            ? FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  loc.more_less_captain_short,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+              )
+            : Text(
+                loc.more_less_captain,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+        subtitle: isLow
+            ? null
+            : Text(
+                onChanged == null
+                    ? loc.more_less_captain_used
+                    : loc.more_less_captain_hint,
+              ),
       ),
     );
   }
