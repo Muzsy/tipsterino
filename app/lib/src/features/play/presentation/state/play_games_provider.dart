@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/features/card_battle/presentation/state/card_battle_providers.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
 import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/machine/presentation/state/machine_providers.dart';
@@ -49,6 +50,7 @@ final playGamesProvider = Provider.autoDispose<PlayGames>((ref) {
   final cups = ref.watch(cupsProvider);
   final penalties = ref.watch(penaltyDuelsProvider);
   final quizzes = ref.watch(moreLessGamesProvider);
+  final battles = ref.watch(cardBattlesProvider);
   bool hasFailed(AsyncValue<Object?> state) =>
       state.hasError && !state.isLoading;
   return PlayGames(
@@ -65,6 +67,8 @@ final playGamesProvider = Provider.autoDispose<PlayGames>((ref) {
       for (final duel in penalties.valueOrNull ?? const []) PenaltyGame(duel),
       for (final game in quizzes.valueOrNull ?? const [])
         MoreLessPlayGame(game),
+      for (final battle in battles.valueOrNull ?? const [])
+        CardPlayGame(battle),
     ],
     failed: {
       if (hasFailed(match)) GameKind.team,
@@ -73,6 +77,7 @@ final playGamesProvider = Provider.autoDispose<PlayGames>((ref) {
       if (hasFailed(cups)) GameKind.cup,
       if (hasFailed(penalties)) GameKind.penalty,
       if (hasFailed(quizzes)) GameKind.moreLess,
+      if (hasFailed(battles)) GameKind.cardBattle,
     },
     isLoaded: [
       open,
@@ -83,6 +88,7 @@ final playGamesProvider = Provider.autoDispose<PlayGames>((ref) {
       cups,
       penalties,
       quizzes,
+      battles,
     ].every((state) => state.hasValue && !state.hasError),
   );
 });
@@ -108,5 +114,8 @@ void reloadGames(WidgetRef ref, [GameKind? kind]) {
   }
   if (kind == null || kind == GameKind.moreLess) {
     ref.invalidate(moreLessGamesProvider);
+  }
+  if (kind == null || kind == GameKind.cardBattle) {
+    ref.invalidate(cardBattlesProvider);
   }
 }

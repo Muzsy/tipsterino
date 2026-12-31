@@ -23,7 +23,7 @@ A `match_data_enabled` is kell hozzá, mert a számok a tabellából jönnek (`d
 - **Kapitányi karszalag:** félidőnként egyszer. A jó válasz két gólt ér, a rosszért nem jár levonás.
 - Mindenki ugyanazokat a kérdéseket kapja. Egy szám és a többiek válasza csak a saját válasz után jut el az appba.
 - **Döntetlen:** a gép ellen és két élő játékosnál újabb kérdések jönnek (a harmadik kör), legfeljebb öt. Társaságban, vagy ha valaki később játszik, marad a holtverseny.
-- **Jutalom:** közös a tizenegyespárbajjal. A nap első győzelme gyors játékban `penalty_first_win_xp` XP, és hetente összesen `shop_penalties_per_week` gyors játékért jár TippDuck.
+- **Jutalom:** közös a többi gyors játékkal. A nap első győzelme gyors játékban `penalty_first_win_xp` XP, és hetente összesen `shop_penalties_per_week` gyors játékért jár TippDuck.
 
 ## Miről kérdez
 Kézzel írt kérdés nincs, a szerver sorsol (`draw_more_less_round()`).

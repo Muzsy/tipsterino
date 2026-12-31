@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/card_battle/presentation/state/card_battle_providers.dart';
+import 'package:tipsterino/src/features/card_battle/presentation/widgets/card_battle_poster.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
 import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/cups/presentation/widgets/cup_scene.dart';
@@ -40,7 +42,15 @@ class NewGamePosters extends ConsumerWidget {
     final cupNeedsMembership = ref.watch(canJoinProvider);
     final hasPenalty = ref.watch(penaltyEnabledProvider);
     final hasMoreLess = ref.watch(moreLessEnabledProvider);
-    final hasQuickGames = hasPenalty || hasMoreLess;
+    final hasCards = ref.watch(cardBattleEnabledProvider);
+    final quickGames = [
+      hasCards,
+      hasMoreLess,
+      hasPenalty,
+    ].where((isOn) => isOn);
+    final hasQuickGames = quickGames.isNotEmpty;
+    // A single one is as wide as there is room.
+    final isFlat = quickGames.length > 1 ? false : null;
     final hintStyle = Theme.of(context).textTheme.bodySmall;
     final now = ref.watchNow();
     final lines = [loc.play_robot_1, loc.play_robot_2, loc.play_robot_3];
@@ -121,14 +131,19 @@ class NewGamePosters extends ConsumerWidget {
               ),
               QuickGameRow(
                 children: [
+                  if (hasCards)
+                    CardBattlePoster(
+                      isFlat: isFlat,
+                      onTap: () => context.pushNamed('cardBattle'),
+                    ),
                   if (hasMoreLess)
                     MoreLessPoster(
-                      isFlat: hasPenalty ? false : null,
+                      isFlat: isFlat,
                       onTap: () => context.pushNamed('moreLess'),
                     ),
                   if (hasPenalty)
                     PenaltyPoster(
-                      isFlat: hasMoreLess ? false : null,
+                      isFlat: isFlat,
                       onTap: () => context.pushNamed('penalty'),
                     ),
                 ],

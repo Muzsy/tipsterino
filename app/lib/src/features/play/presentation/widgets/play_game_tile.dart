@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:tipsterino/l10n/app_localizations.dart';
+import 'package:tipsterino/src/features/card_battle/domain/card_battle.dart';
+import 'package:tipsterino/src/features/card_battle/presentation/card_battle_labels.dart';
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 import 'package:tipsterino/src/features/challenges/presentation/challenge_labels.dart';
 import 'package:tipsterino/src/features/cups/presentation/cup_labels.dart';
@@ -88,6 +90,9 @@ class PlayGameTile extends ConsumerWidget {
     );
     final moreLessNews = ref.watch(
       newsProvider.select((news) => news.moreLessIds),
+    );
+    final cardNews = ref.watch(
+      newsProvider.select((news) => news.cardBattleIds),
     );
     final me = ref.watch(profileProvider(null)).valueOrNull?.profile;
     final isWaiting = game.isWaitingAt(now);
@@ -207,6 +212,31 @@ class PlayGameTile extends ConsumerWidget {
             : null,
         moreLessNews.contains(game.id),
       ),
+      CardPlayGame(:final battle) => (
+        myAvatar,
+        switch (battle.opponent) {
+          null => const RobotPicture(height: _pictureSize),
+          final opponent => ProfileAvatar(
+            profile: opponent,
+            radius: _pictureSize / 2,
+          ),
+        },
+        battle.status == CardBattleStatus.finished
+            ? null
+            : battle.opponent == null
+            ? loc.machine_versus
+            : battle.isInvitation
+            ? loc.card_battle_invited(battle.opponent!.nickname)
+            : loc.challenges_versus(battle.opponent!.nickname),
+        loc.cardStatus(battle, now),
+        battle.roundsOver > 0
+            ? loc.penalty_score(
+                battle.pointsOf(CardRoundWinner.me, battle.roundsOver),
+                battle.pointsOf(CardRoundWinner.other, battle.roundsOver),
+              )
+            : null,
+        cardNews.contains(battle.id),
+      ),
     };
     final colors = switch (game.kind) {
       GameKind.challenge => skin.style.friendScene,
@@ -214,6 +244,7 @@ class PlayGameTile extends ConsumerWidget {
       GameKind.team || GameKind.cup => skin.style.cupScene,
       GameKind.penalty => skin.style.penaltyScene,
       GameKind.moreLess => skin.style.moreScene,
+      GameKind.cardBattle => skin.style.lessScene,
     };
     void open() => _open(context, isWaiting: isWaiting);
     final text = Column(
@@ -233,7 +264,8 @@ class PlayGameTile extends ConsumerWidget {
           Text(
             isWaiting &&
                     game.kind != GameKind.penalty &&
-                    game.kind != GameKind.moreLess
+                    game.kind != GameKind.moreLess &&
+                    game.kind != GameKind.cardBattle
                 ? _sentence(loc.timeLeft(game.closesAt.difference(now)))
                 : status,
             textAlign: TextAlign.center,
@@ -280,6 +312,7 @@ class PlayGameTile extends ConsumerWidget {
                   child: Text(switch (game.kind) {
                     GameKind.penalty => loc.penalty_shoot,
                     GameKind.moreLess => loc.more_less_play,
+                    GameKind.cardBattle => loc.card_battle_play,
                     _ => loc.play_tip,
                   }),
                 ),
@@ -322,6 +355,11 @@ class PlayGameTile extends ConsumerWidget {
         context.pushNamed('penaltyDuel', pathParameters: {'duelId': duel.id});
       case MoreLessPlayGame(:final game):
         context.pushNamed('moreLessGame', pathParameters: {'gameId': game.id});
+      case CardPlayGame(:final battle):
+        context.pushNamed(
+          'cardBattleGame',
+          pathParameters: {'battleId': battle.id},
+        );
     }
   }
 }

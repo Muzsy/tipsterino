@@ -22,7 +22,7 @@ Ami az app indításakor már ott volt, azt csak a számláló mutatja. A nyitva
 * Üzenet: a beszélgetés megnyitásakor.
 * Csapatchat: a chat megnyitásakor. Csapathír: a csapat oldalának megnyitásakor.
 * Kihívás és szelvény: a megnyitásakor, akárhonnan nyílt meg, a rá vonatkozó események olvasottak lesznek (`ReadsEvents`).
-* Tizenegyespárbaj, Több vagy kevesebb?: a megnyitásakor. A lejárt meghívás eseményét a szerver törli.
+* Tizenegyespárbaj, Több vagy kevesebb?, Focikártya-csata: a megnyitásakor. A lejárt meghívás eseményét a szerver törli.
 * A „Mindet olvasottként jelöl” gomb a szűrőnek megfelelő összes eseményt és üzenetet olvasottá teszi, a be nem töltötteket is.
 * Barátkérés, csapatmeghívás: csak amikor a felhasználó válaszol rá.
 

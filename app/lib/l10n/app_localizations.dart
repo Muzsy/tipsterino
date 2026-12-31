@@ -62,8 +62,7 @@ import 'app_localizations_hu.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,18 +82,17 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('hu'),
+    Locale('hu')
   ];
 
   /// No description provided for @appTitle.
@@ -6906,12 +6903,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Counted this week: challenges {challenges}/{maxChallenges}, games against the machine {machine}/{maxMachine}'**
-  String shop_week(
-    int challenges,
-    int maxChallenges,
-    int machine,
-    int maxMachine,
-  );
+  String shop_week(int challenges, int maxChallenges, int machine, int maxMachine);
 
   /// No description provided for @shop_no_money.
   ///
@@ -10175,12 +10167,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{second} {secondValue}, {first} {firstValue}'**
-  String more_less_values(
-    String second,
-    int secondValue,
-    String first,
-    int firstValue,
-  );
+  String more_less_values(String second, int secondValue, String first, int firstValue);
 
   /// No description provided for @more_less_pile.
   ///
@@ -10631,10 +10618,477 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{code, select, invited{A friend invites you to play: More or less?} invited_live{A friend is waiting for you: More or less?} won{You won the game!} lost{Your game is over. You did not win this time.} draw{Your game ended in a draw.} expired{Nobody had time for your game.} other{More or less?}}'**
   String event_more_less_body(String code);
+
+  /// No description provided for @card_battle_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Football cards'**
+  String get card_battle_title;
+
+  /// No description provided for @card_battle_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Five cards, three topics. Who plays them better?'**
+  String get card_battle_hint;
+
+  /// No description provided for @card_battle_tag_time.
+  ///
+  /// In en, this message translates to:
+  /// **'3 minutes'**
+  String get card_battle_tag_time;
+
+  /// No description provided for @card_battle_tag_players.
+  ///
+  /// In en, this message translates to:
+  /// **'2 players'**
+  String get card_battle_tag_players;
+
+  /// No description provided for @card_battle_tag_skill.
+  ///
+  /// In en, this message translates to:
+  /// **'Tactics'**
+  String get card_battle_tag_skill;
+
+  /// No description provided for @card_battle_league_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards of which league?'**
+  String get card_battle_league_title;
+
+  /// No description provided for @card_battle_send.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge'**
+  String get card_battle_send;
+
+  /// No description provided for @card_battle_away_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'If your friend is not here, you take turns, with {hours} hours for each step.'**
+  String card_battle_away_hint(int hours);
+
+  /// No description provided for @card_battle_no_data.
+  ///
+  /// In en, this message translates to:
+  /// **'There is not enough data for the cards now. Come back later!'**
+  String get card_battle_no_data;
+
+  /// No description provided for @card_battle_error_open.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have an open game. Finish that one first!'**
+  String get card_battle_error_open;
+
+  /// No description provided for @card_battle_round.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round}'**
+  String card_battle_round(int round);
+
+  /// No description provided for @card_battle_last_round.
+  ///
+  /// In en, this message translates to:
+  /// **'Last round'**
+  String get card_battle_last_round;
+
+  /// No description provided for @card_battle_topic.
+  ///
+  /// In en, this message translates to:
+  /// **'{topic, select, goals{Goals scored} form{Form} won{Wins} other{Position}}'**
+  String card_battle_topic(String topic);
+
+  /// No description provided for @card_battle_topic_short.
+  ///
+  /// In en, this message translates to:
+  /// **'{topic, select, goals{Goals} form{Form} won{Wins} other{Position}}'**
+  String card_battle_topic_short(String topic);
+
+  /// No description provided for @card_battle_place.
+  ///
+  /// In en, this message translates to:
+  /// **'#{place}'**
+  String card_battle_place(int place);
+
+  /// No description provided for @card_battle_rule.
+  ///
+  /// In en, this message translates to:
+  /// **'{topic, select, goals{Who has scored more goals this season?} form{Who got more points in the last 5 league matches?} other{Who is higher in the table?}}'**
+  String card_battle_rule(String topic);
+
+  /// No description provided for @card_battle_rule_previous.
+  ///
+  /// In en, this message translates to:
+  /// **'{topic, select, goals{Who scored more goals last season?} won{Who won more matches last season?} other{Who finished higher last season?}}'**
+  String card_battle_rule_previous(String topic);
+
+  /// No description provided for @card_battle_league.
+  ///
+  /// In en, this message translates to:
+  /// **'{league}, {isPrevious, select, true{last season} other{this season}}, league matches only'**
+  String card_battle_league(String league, String isPrevious);
+
+  /// No description provided for @card_battle_deal_title.
+  ///
+  /// In en, this message translates to:
+  /// **'The topic of the last round: {topic}'**
+  String card_battle_deal_title(String topic);
+
+  /// No description provided for @card_battle_deal_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a good card for it!'**
+  String get card_battle_deal_text;
+
+  /// No description provided for @card_battle_last_topic.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic of the last round:'**
+  String get card_battle_last_topic;
+
+  /// No description provided for @card_battle_your_call.
+  ///
+  /// In en, this message translates to:
+  /// **'You choose the topic!'**
+  String get card_battle_your_call;
+
+  /// No description provided for @card_battle_pick_card.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the card you want to play!'**
+  String get card_battle_pick_card;
+
+  /// No description provided for @card_battle_what_for.
+  ///
+  /// In en, this message translates to:
+  /// **'What should {name} compete in?'**
+  String card_battle_what_for(String name);
+
+  /// No description provided for @card_battle_used.
+  ///
+  /// In en, this message translates to:
+  /// **'used'**
+  String get card_battle_used;
+
+  /// No description provided for @card_battle_their_call.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is choosing a topic…'**
+  String card_battle_their_call(String name);
+
+  /// No description provided for @card_battle_their_call_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Then you play a card too.'**
+  String get card_battle_their_call_text;
+
+  /// No description provided for @card_battle_wait.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait a moment!'**
+  String get card_battle_wait;
+
+  /// No description provided for @card_battle_has_laid.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has chosen and played a card.'**
+  String card_battle_has_laid(String name);
+
+  /// No description provided for @card_battle_has_laid_machine.
+  ///
+  /// In en, this message translates to:
+  /// **'The machine has chosen and played a card.'**
+  String get card_battle_has_laid_machine;
+
+  /// No description provided for @card_battle_choose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a card!'**
+  String get card_battle_choose;
+
+  /// No description provided for @card_battle_lay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play {name}!'**
+  String card_battle_lay(String name);
+
+  /// No description provided for @card_battle_their_card.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is choosing a card…'**
+  String card_battle_their_card(String name);
+
+  /// No description provided for @card_battle_their_card_machine.
+  ///
+  /// In en, this message translates to:
+  /// **'The machine is choosing a card…'**
+  String get card_battle_their_card_machine;
+
+  /// No description provided for @card_battle_reveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s see the cards!'**
+  String get card_battle_reveal;
+
+  /// No description provided for @card_battle_one_left.
+  ///
+  /// In en, this message translates to:
+  /// **'You both have one card left!'**
+  String get card_battle_one_left;
+
+  /// No description provided for @card_battle_slot.
+  ///
+  /// In en, this message translates to:
+  /// **'Your card goes here'**
+  String get card_battle_slot;
+
+  /// No description provided for @card_battle_you_next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn!'**
+  String get card_battle_you_next;
+
+  /// No description provided for @card_battle_they_next.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s turn'**
+  String card_battle_they_next(String name);
+
+  /// No description provided for @card_battle_worth.
+  ///
+  /// In en, this message translates to:
+  /// **'This round is worth {points, plural, one{1 point} other{{points} points}}'**
+  String card_battle_worth(int points);
+
+  /// No description provided for @card_battle_score.
+  ///
+  /// In en, this message translates to:
+  /// **'{first}–{second}'**
+  String card_battle_score(int first, int second);
+
+  /// No description provided for @card_battle_draw.
+  ///
+  /// In en, this message translates to:
+  /// **'{values}, a draw! The next round is worth {points} points.'**
+  String card_battle_draw(String values, int points);
+
+  /// No description provided for @card_battle_draw_last.
+  ///
+  /// In en, this message translates to:
+  /// **'{values}, a draw. The table decides: {name} is higher.'**
+  String card_battle_draw_last(String values, String name);
+
+  /// No description provided for @card_battle_places.
+  ///
+  /// In en, this message translates to:
+  /// **'{isPrevious, select, true{{first} finished #{firstPlace}, {second} #{secondPlace}} other{{first} is #{firstPlace}, {second} is #{secondPlace}}}'**
+  String card_battle_places(String isPrevious, String first, int firstPlace, String second, int secondPlace);
+
+  /// No description provided for @card_battle_better.
+  ///
+  /// In en, this message translates to:
+  /// **'{topic, select, goals{{values}: {name} scored more goals} won{{values}: {name} won more often} other{{values}: {name} is in better form}}'**
+  String card_battle_better(String topic, String values, String name);
+
+  /// No description provided for @card_battle_yours.
+  ///
+  /// In en, this message translates to:
+  /// **'You win the round!'**
+  String get card_battle_yours;
+
+  /// No description provided for @card_battle_robots.
+  ///
+  /// In en, this message translates to:
+  /// **'The machine wins it!'**
+  String get card_battle_robots;
+
+  /// No description provided for @card_battle_theirs.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wins the round!'**
+  String card_battle_theirs(String name);
+
+  /// No description provided for @card_battle_even.
+  ///
+  /// In en, this message translates to:
+  /// **'A draw!'**
+  String get card_battle_even;
+
+  /// No description provided for @card_battle_robot_won_1.
+  ///
+  /// In en, this message translates to:
+  /// **'I calculated that.'**
+  String get card_battle_robot_won_1;
+
+  /// No description provided for @card_battle_robot_won_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Beep boop, mine!'**
+  String get card_battle_robot_won_2;
+
+  /// No description provided for @card_battle_robot_won_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Just as I planned.'**
+  String get card_battle_robot_won_3;
+
+  /// No description provided for @card_battle_robot_lost_1.
+  ///
+  /// In en, this message translates to:
+  /// **'I got a faulty card. Surely.'**
+  String get card_battle_robot_lost_1;
+
+  /// No description provided for @card_battle_robot_lost_2.
+  ///
+  /// In en, this message translates to:
+  /// **'I want a reshuffle!'**
+  String get card_battle_robot_lost_2;
+
+  /// No description provided for @card_battle_robot_lost_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody taught me that.'**
+  String get card_battle_robot_lost_3;
+
+  /// No description provided for @card_battle_robot_even.
+  ///
+  /// In en, this message translates to:
+  /// **'Even a machine did not see that coming.'**
+  String get card_battle_robot_even;
+
+  /// No description provided for @card_battle_card.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {goals} goals, {formKind, select, won{{form} wins} other{form {form} points}}, position {place}'**
+  String card_battle_card(String name, int goals, String formKind, int form, int place);
+
+  /// No description provided for @card_battle_card_back.
+  ///
+  /// In en, this message translates to:
+  /// **'A card face down'**
+  String get card_battle_card_back;
+
+  /// No description provided for @card_battle_invited.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} challenged you!'**
+  String card_battle_invited(String name);
+
+  /// No description provided for @card_battle_invited_live.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is here and waits for you. Five cards, three topics, first to three points.'**
+  String card_battle_invited_live(String name);
+
+  /// No description provided for @card_battle_invited_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Five cards, three topics, first to three points. You take turns, with {hours} hours for each step. Whoever does not step in time loses.'**
+  String card_battle_invited_text(int hours);
+
+  /// No description provided for @card_battle_waiting_title.
+  ///
+  /// In en, this message translates to:
+  /// **'We told them'**
+  String get card_battle_waiting_title;
+
+  /// No description provided for @card_battle_waiting_text.
+  ///
+  /// In en, this message translates to:
+  /// **'The game starts as soon as {name} accepts. Stay here!'**
+  String card_battle_waiting_text(String name);
+
+  /// No description provided for @card_battle_begin.
+  ///
+  /// In en, this message translates to:
+  /// **'Start without them'**
+  String get card_battle_begin;
+
+  /// No description provided for @card_battle_sent_title.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is next'**
+  String card_battle_sent_title(String name);
+
+  /// No description provided for @card_battle_sent_text.
+  ///
+  /// In en, this message translates to:
+  /// **'There is {time} left for the step. We will tell you when it is your turn.'**
+  String card_battle_sent_text(String time);
+
+  /// No description provided for @card_battle_sent_hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, one{1 hour} other{{hours} hours}}'**
+  String card_battle_sent_hours(int hours);
+
+  /// No description provided for @card_battle_sent_soon.
+  ///
+  /// In en, this message translates to:
+  /// **'We will tell you when it is your turn.'**
+  String get card_battle_sent_soon;
+
+  /// No description provided for @card_battle_over.
+  ///
+  /// In en, this message translates to:
+  /// **'This game did not happen'**
+  String get card_battle_over;
+
+  /// No description provided for @card_battle_over_text.
+  ///
+  /// In en, this message translates to:
+  /// **'The time ran out, or somebody could not play.'**
+  String get card_battle_over_text;
+
+  /// No description provided for @card_battle_last_card.
+  ///
+  /// In en, this message translates to:
+  /// **'The card that decided it: {name}'**
+  String card_battle_last_card(String name);
+
+  /// No description provided for @card_battle_timeout_won.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} did not step in time.'**
+  String card_battle_timeout_won(String name);
+
+  /// No description provided for @card_battle_timeout_lost.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time ran out before you made a step.'**
+  String get card_battle_timeout_lost;
+
+  /// No description provided for @card_battle_status_waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Football cards, {time}'**
+  String card_battle_status_waiting(String time);
+
+  /// No description provided for @card_battle_status_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Football cards. You can go on!'**
+  String get card_battle_status_open;
+
+  /// No description provided for @card_battle_status_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Football cards. Your friend is next'**
+  String get card_battle_status_sent;
+
+  /// No description provided for @card_battle_play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a card!'**
+  String get card_battle_play;
+
+  /// No description provided for @event_card_battle_body.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, invited{A friend challenged you to Football cards.} invited_live{A friend is waiting for you to play Football cards!} your_turn{Your friend has moved, it is your turn!} won{You won the game of Football cards!} lost{The game of Football cards is over. You did not win this time.} declined{Your friend cannot play now.} expired{Your challenge was not answered in time.} other{Football cards}}'**
+  String event_card_battle_body(String code);
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -10643,26 +11097,25 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
-    case 'hu':
-      return AppLocalizationsHu();
+    case 'en': return AppLocalizationsEn();
+    case 'hu': return AppLocalizationsHu();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }

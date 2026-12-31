@@ -1,11 +1,12 @@
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 import 'package:tipsterino/src/features/cups/domain/cup.dart';
 import 'package:tipsterino/src/features/machine/domain/machine_round.dart';
+import 'package:tipsterino/src/features/card_battle/domain/card_battle.dart';
 import 'package:tipsterino/src/features/more_less/domain/more_less_game.dart';
 import 'package:tipsterino/src/features/penalty/domain/penalty_duel.dart';
 import 'package:tipsterino/src/features/teams/domain/team_match.dart';
 
-enum GameKind { challenge, machine, team, cup, penalty, moreLess }
+enum GameKind { challenge, machine, team, cup, penalty, moreLess, cardBattle }
 
 /// A game of any kind as the Play tab and the home screen need it.
 sealed class PlayGame {
@@ -209,4 +210,34 @@ class MoreLessPlayGame extends PlayGame {
       game.status == MoreLessStatus.finished &&
       // Somebody played alone.
       (!game.isLive || game.others.any((other) => !other.isHere));
+}
+
+/// A game of football cards. The result of one that both saw at once is no news.
+class CardPlayGame extends PlayGame {
+  const CardPlayGame(this.battle);
+
+  final CardBattle battle;
+
+  @override
+  GameKind get kind => GameKind.cardBattle;
+
+  @override
+  DateTime get closesAt =>
+      battle.expiresAt ?? battle.closedAt ?? battle.createdAt;
+
+  @override
+  DateTime? get closedAt => battle.closedAt;
+
+  @override
+  bool isWaitingAt(DateTime now) => battle.isWaitingAt(now);
+
+  @override
+  bool isRunningAt(DateTime now) =>
+      battle.isOpen && now.isBefore(closesAt) && !battle.isWaitingAt(now);
+
+  @override
+  bool get hasResult =>
+      !battle.isMachine &&
+      !battle.isLive &&
+      battle.status == CardBattleStatus.finished;
 }

@@ -531,6 +531,10 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
       ),
       UserEvent(:final penaltyId?) => ('penaltyDuel', {'duelId': penaltyId}),
       UserEvent(:final moreLessId?) => ('moreLessGame', {'gameId': moreLessId}),
+      UserEvent(:final cardBattleId?) => (
+        'cardBattleGame',
+        {'battleId': cardBattleId},
+      ),
       UserEvent(:final cupId?) => ('cup', {'cupId': cupId}),
       UserEvent(isTeam: true) => ('team', const <String, String>{}),
       UserEvent(machineGameId: final gameId?) => (
@@ -578,6 +582,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     if (event.isMachine) return loc.machine_title;
     if (event.penaltyId != null) return loc.penalty_title;
     if (event.moreLessId != null) return loc.more_less_title;
+    if (event.cardBattleId != null) return loc.card_battle_title;
     if (event.type == 'cup') {
       return event.payload?['cup_name']?.toString() ?? loc.cups_one;
     }
@@ -629,6 +634,9 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     }
     if (event.moreLessId != null) {
       return loc.event_more_less_body(event.code ?? '');
+    }
+    if (event.cardBattleId != null) {
+      return loc.event_card_battle_body(event.code ?? '');
     }
     if (event.isMachine) {
       // Not every win against the machine is worth XP.

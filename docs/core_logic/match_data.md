@@ -20,7 +20,7 @@ Alapból minden ki van kapcsolva. Kikapcsolva nincs letöltés, és az appban se
 | `fixture_details` | félidei eredmény, forduló, stadion, játékvezető, események, felállás, statisztika |
 | `fixture_absences` | a meccsről hiányzó, kérdéses vagy eltiltott játékosok |
 | `league_tables` | bajnokságonként a mostani szezon tabellája és góllövőlistája, a hazai és az idegenbeli gólokkal és győzelmekkel |
-| `previous_league_tables` | ugyanez az előző szezonról, a „Több vagy kevesebb?” játékhoz (`docs/core_logic/more_less.md`) |
+| `previous_league_tables` | ugyanez az előző szezonról, a „Több vagy kevesebb?” és a Focikártya-csata játékhoz (`docs/core_logic/more_less.md`, `docs/core_logic/card_battle.md`) |
 
 - A JSON-mezők alakját a `supabase/functions/sync-fixtures/match_data.ts` típusai írják le.
 - Csak kódok, nevek és számok tárolódnak, megjeleníthető mondat nem, így minden felirat fordítható. Kivétel a forduló (`round`) és a tabella csoportneve: ezek az API angol szövegei.
@@ -37,7 +37,7 @@ A `sync-match-data` cron feladat ötpercenként megnézi, mi esedékes, és csak
 | --- | --- |
 | `details` | felállásért a kezdés előtti órában, 10 percenként; a végéért 110 perccel a kezdés után, egyre ritkábban, legfeljebb 3 napig; végül egyszer 6 óra múlva a javított statisztikáért |
 | `absences` | a következő két nap meccseire négyóránként |
-| `tables` | naponta egyszer, és a bajnokság meccsnapjain óránként. Ha a `more_less_enabled` nem 0, az előző szezoné is, szezononként egyszer, ötpercenként öt bajnokságé, akkor is, ha a mostani nem esedékes; sikertelen letöltés után 7 nap szünet |
+| `tables` | naponta egyszer, és a bajnokság meccsnapjain óránként. Ha a `more_less_enabled` vagy a `card_battle_enabled` nem 0, az előző szezoné is, szezononként egyszer, ötpercenként öt bajnokságé, akkor is, ha a mostani nem esedékes; sikertelen letöltés után 7 nap szünet |
 | `crests` | amíg egy csapatnak nincs címere; sikertelen letöltés után 7 nap szünet |
 
 - Egy `details` vagy `absences` hívás 20 meccset ad vissza, a `details` az eredményükkel együtt. Egy tabella két hívás.

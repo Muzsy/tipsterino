@@ -8,6 +8,7 @@ import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 
+import 'package:tipsterino/src/features/card_battle/presentation/state/card_battle_providers.dart';
 import 'package:tipsterino/src/features/more_less/presentation/state/more_less_providers.dart';
 
 import '../../data/penalty_repository.dart';
@@ -56,9 +57,10 @@ final penaltyOpponentsProvider = FutureProvider.autoDispose<PenaltyOpponents>((
 
 /// Lets friends see that the user is here, as long as the app is on the screen.
 final presenceProvider = Provider.autoDispose<void>((ref) {
-  // The quiz of piles shows who is here too.
+  // The other quick games show who is here too.
   if (!ref.watch(penaltyEnabledProvider) &&
-      !ref.watch(moreLessEnabledProvider)) {
+      !ref.watch(moreLessEnabledProvider) &&
+      !ref.watch(cardBattleEnabledProvider)) {
     return;
   }
   final repository = ref.watch(penaltyRepositoryProvider);

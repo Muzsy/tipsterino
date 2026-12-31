@@ -148,10 +148,17 @@ class _Hint extends StatelessWidget {
 
 /// The time left to choose in a live duel.
 class PenaltyTimer extends StatefulWidget {
-  const PenaltyTimer({super.key, required this.end});
+  const PenaltyTimer({
+    super.key,
+    required this.end,
+    this.full = const Duration(seconds: 10),
+  });
 
   /// Null while there is nothing to choose.
   final DateTime? end;
+
+  /// How long a whole bar lasts.
+  final Duration full;
 
   @override
   State<PenaltyTimer> createState() => _PenaltyTimerState();
@@ -159,12 +166,10 @@ class PenaltyTimer extends StatefulWidget {
 
 class _PenaltyTimerState extends State<PenaltyTimer>
     with SingleTickerProviderStateMixin {
-  static const _full = Duration(seconds: 10);
-
   // It tells the time, so it runs with animations switched off too.
   late final _left = AnimationController(
     vsync: this,
-    duration: _full,
+    duration: widget.full,
     animationBehavior: AnimationBehavior.preserve,
   );
 
@@ -187,7 +192,10 @@ class _PenaltyTimerState extends State<PenaltyTimer>
       return;
     }
     final left = end.difference(DateTime.now());
-    _left.value = (left.inMilliseconds / _full.inMilliseconds).clamp(0, 1);
+    _left.value = (left.inMilliseconds / widget.full.inMilliseconds).clamp(
+      0,
+      1,
+    );
     if (left > Duration.zero) _left.animateTo(0, duration: left);
   }
 

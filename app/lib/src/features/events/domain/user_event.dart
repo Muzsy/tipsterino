@@ -65,6 +65,12 @@ class UserEvent {
     return type == 'more_less' && id is String ? id : null;
   }
 
+  /// The game of football cards this event is about.
+  String? get cardBattleId {
+    final id = payload?['battle_id'];
+    return type == 'card_battle' && id is String ? id : null;
+  }
+
   /// The cup this event is about. Null for one that was called off, which cannot
   /// be opened any more.
   String? get cupId {
@@ -124,6 +130,17 @@ class UserEvent {
             'won',
             'lost',
             'draw',
+            'expired',
+          }.contains(code),
+    'card_battle' =>
+      cardBattleId != null &&
+          const {
+            'invited',
+            'invited_live',
+            'your_turn',
+            'won',
+            'lost',
+            'declined',
             'expired',
           }.contains(code),
     'challenge' || 'team' || 'machine' || 'tip_reactions' => true,
