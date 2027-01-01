@@ -163,6 +163,7 @@ class AppShell extends ConsumerWidget {
           '/penalty',
           '/more-less',
           '/card-battle',
+          '/football-quiz',
           '/leaderboard',
           if (hasHub) '/tasks',
         ],

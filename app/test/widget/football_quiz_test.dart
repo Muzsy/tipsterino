@@ -92,6 +92,12 @@ void main() {
         await tester.tap(find.text(correct ? 'Argentina' : 'France'));
         await tester.pumpAndSettle();
         expect(find.text('$language explanation'), findsOneWidget);
+        if (!correct) {
+          final selected = find.text('France');
+          final text = tester.widget<Text>(selected);
+          final colors = Theme.of(tester.element(selected)).colorScheme;
+          expect(text.style?.color, colors.onErrorContainer);
+        }
         expect(
           find.text(
             correct ? loc.football_quiz_correct : loc.football_quiz_incorrect,

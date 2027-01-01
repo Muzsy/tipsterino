@@ -221,7 +221,14 @@ class _FootballQuizScreenState extends ConsumerState<FootballQuizScreen> {
                   ? colors.primaryContainer
                   : colors.errorContainer,
               child: ListTile(
-                title: Text(option),
+                title: Text(
+                  option,
+                  style: TextStyle(
+                    color: index == answer.correct
+                        ? colors.onPrimaryContainer
+                        : colors.onErrorContainer,
+                  ),
+                ),
                 trailing: index == answer.correct
                     ? Icon(
                         Icons.check_circle_outline,

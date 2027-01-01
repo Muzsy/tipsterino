@@ -22,6 +22,7 @@ steps:
       - "app/lib/src/features/admin/presentation/screens/admin_screen.dart"
       - "app/lib/src/features/play/presentation/widgets/new_game_posters.dart"
       - "app/lib/src/app/router/app_router.dart"
+      - "app/lib/src/app/router/app_shell.dart"
       - "app/lib/l10n/app_en.arb"
       - "app/lib/l10n/app_hu.arb"
       - "app/lib/l10n/app_localizations.dart"
