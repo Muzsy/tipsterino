@@ -13,6 +13,7 @@ Az **Admin → Focikvíz** fülön egy 1–250 elemes JSON-tömböt lehet beille
   {
     "id": "world_cup-2022",
     "category": "world_cup",
+    "team_edition": 2022,
     "difficulty": 1,
     "source": "https://www.fifa.com/en/tournaments/mens/worldcup/articles/world-cup-champions-1982-2026-italy-argentina-germany-brazil-france-spain",
     "active": true,
@@ -20,12 +21,12 @@ Az **Admin → Focikvíz** fülön egy 1–250 elemes JSON-tömböt lehet beille
     "translations": {
       "hu": {
         "prompt": "Ki nyerte a 2022-es férfi-vb döntőjét?",
-        "options": ["Argentína", "Franciaország", "Brazília", "Németország"],
+        "options": ["Argentína", "Franciaország", "Horvátország", "Marokkó"],
         "explanation": "Argentína 3–3 után tizenegyesekkel győzte le Franciaországot."
       },
       "en": {
         "prompt": "Who won the 2022 men’s World Cup?",
-        "options": ["Argentina", "France", "Brazil", "Germany"],
+        "options": ["Argentina", "France", "Croatia", "Morocco"],
         "explanation": "Argentina beat France on penalties after a 3–3 draw."
       }
     }
@@ -34,6 +35,14 @@ Az **Admin → Focikvíz** fülön egy 1–250 elemes JSON-tömböt lehet beille
 ```
 
 Új azonosító új kérdést hoz létre. Meglévő azonosító cseréjéhez küldd be a teljes új változatot. A kérdést `active: false` állapottal lehet kivonni a következő körökből. A már kiosztott kérdések a saját körükben megtartják az eredeti szöveget, sorrendet és helyes választ. A HU és EN ugyanazt a kérdésazonosítót használja, ezért a nyelvváltás nem nullázza az előzményeket.
+
+### Odaillő csapatválaszok
+
+A csapatneves döntős kérdéseknél a válaszlehetőségek az adott torna négy legjobb csapatából jönnek. Ahol a torna akkori rendszere nem rendezett elődöntőt, a döntősök és a korabeli lebonyolítás alapján utánuk következő két csapat szerepel. Az 1992/93-as BL-ben ez a két csoportmásodik. A 2022-es vb esetében a lista Argentína, Franciaország, Horvátország és Marokkó.
+
+Új csapatneves kérdéshez add meg a `team_edition` számot a `category` mellett. A BL-nél a döntő évét add meg. Az import ellenőrzi a négy csapatot mindkét nyelven, és azt is, hogy azonos sorszámnál ugyanaz a csapat szerepeljen. A mentett évjárathoz kapcsolt kérdések későbbi javításai is ellenőrzöttek. Az ismeretlen, megadott évjáratot visszautasítja. A megoldást továbbra is a szerkesztő ellenőrzi a forrás alapján.
+
+Az évjárattábla a kezdőcsomag tornáit fedi le. A régi, évjárathoz nem kapcsolt kérdések továbbra is feltölthetők. Az eredményt vagy egyéb tényt kérő feladványhoz nem kell `team_edition`. A forrásból ellenőrzött új évjárat az adatbázisban bővíthető. [2022-es vb](https://www.fifa.com/en/articles/knockout-phase-possible-opponents-road-to-the-final-fifa-world-cup-qatar-2022) · [Eb-eredmények](https://en.wikipedia.org/wiki/UEFA_European_Championship#Results) · [BL-évadok](https://www.rsssf.org/tablese/ec1.html)
 
 A kezdőcsomag 58 kérdése a FIFA és az UEFA döntőkről közölt adataiból készült. [FIFA 1930–1978](https://www.fifa.com/en/articles/world-cup-champions-1930-1978-uruguay-italy-germany-brazil-england-argentina) · [FIFA 1982-től](https://www.fifa.com/en/tournaments/mens/worldcup/articles/world-cup-champions-1982-2026-italy-argentina-germany-brazil-france-spain) · [Eb-döntők](https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000/) · [BL-döntők](https://editorial.uefa.com/resources/0282-18407a7a3056-fed61d05639b-1000/ucl_202223_finals_md13.pdf)
 

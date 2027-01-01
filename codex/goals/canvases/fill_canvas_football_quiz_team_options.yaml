@@ -1,0 +1,18 @@
+steps:
+  - name: "Feladatkeret"
+    description: "Az ellenőrzött csapatnévsorok és az adatkiadás kerete."
+    outputs:
+      - "canvases/football_quiz_team_options.md"
+      - "codex/goals/canvases/fill_canvas_football_quiz_team_options.yaml"
+  - name: "Torna szerinti ellenőrzés"
+    description: "Csapatválaszok javítása és összevetése a forrásolt évjáratlistákkal."
+    outputs:
+      - "supabase/migrations/20270101224000_football_quiz_team_options.sql"
+      - "supabase/sql_checks/football_quiz_team_options_checks.sql"
+      - "docs/core_logic/football_quiz.md"
+  - name: "Repo gate (automatikus verify)"
+    description: "./scripts/verify.sh --report codex/reports/football_quiz_team_options.md"
+    outputs:
+      - "codex/codex_checklist/football_quiz_team_options.md"
+      - "codex/reports/football_quiz_team_options.md"
+      - "codex/reports/football_quiz_team_options.verify.log"
