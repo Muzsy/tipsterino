@@ -44,6 +44,13 @@ A csapatneves döntős kérdéseknél a válaszlehetőségek az adott torna nég
 
 Az évjárattábla a kezdőcsomag tornáit fedi le. A régi, évjárathoz nem kapcsolt kérdések továbbra is feltölthetők. Az eredményt vagy egyéb tényt kérő feladványhoz nem kell `team_edition`. A forrásból ellenőrzött új évjárat az adatbázisban bővíthető. [2022-es vb](https://www.fifa.com/en/articles/knockout-phase-possible-opponents-road-to-the-final-fifa-world-cup-qatar-2022) · [Eb-eredmények](https://en.wikipedia.org/wiki/UEFA_European_Championship#Results) · [BL-évadok](https://www.rsssf.org/tablese/ec1.html)
 
+### Hihető rossz válaszok
+
+- Az eredménykérdés nevezze meg a két csapatot a számpár sorrendjében. A lefújáskori eredménybe a hosszabbítás góljai beleszámítanak. A tizenegyespárbaj góljai külön eredményt alkotnak. Megismételt döntőnél a kérdés nevezze meg, melyik meccsre vonatkozik.
+- A rossz eredmények a helyeshez közeli, az adott mérkőzésen elképzelhető számpárok legyenek. A kezdőcsomagban legfeljebb két gól a két csapat eltérésének összege. Kerüld a feltűnően különböző gólmennyiséget és az ugyanarra a kérdésre más értelemben helyes válaszokat.
+- Olvasd végig a kérdést a négy válasszal mindkét nyelven. A kérdésben név szerint szereplő csapat ne legyen mechanikusan kizárható válasz.
+- Az eredmények ellenőrzéséhez használható a [vb-döntők archívuma](https://www.rsssf.org/tablesw/worldcup.html), az [UEFA Eb-döntőinek összesítése](https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000/) és a [BL-döntők archívuma](https://www.rsssf.org/tablese/ec1.html).
+
 A kezdőcsomag 58 kérdése a FIFA és az UEFA döntőkről közölt adataiból készült. [FIFA 1930–1978](https://www.fifa.com/en/articles/world-cup-champions-1930-1978-uruguay-italy-germany-brazil-england-argentina) · [FIFA 1982-től](https://www.fifa.com/en/tournaments/mens/worldcup/articles/world-cup-champions-1982-2026-italy-argentina-germany-brazil-france-spain) · [Eb-döntők](https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000/) · [BL-döntők](https://editorial.uefa.com/resources/0282-18407a7a3056-fed61d05639b-1000/ucl_202223_finals_md13.pdf)
 
 ## Adatkezelés

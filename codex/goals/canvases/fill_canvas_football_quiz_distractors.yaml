@@ -1,0 +1,18 @@
+steps:
+  - name: "Feladatkeret"
+    description: "Az eredménykérdések és a csapatneves kérdések szövegének szerkesztési felülvizsgálata."
+    outputs:
+      - "canvases/football_quiz_distractors.md"
+      - "codex/goals/canvases/fill_canvas_football_quiz_distractors.yaml"
+  - name: "Kérdésbank és ellenőrzés"
+    description: "Faktikusan helyes eredmények, hihető alternatívák és nyomok nélküli kérdések."
+    outputs:
+      - "supabase/migrations/20270101232000_football_quiz_distractors.sql"
+      - "supabase/sql_checks/football_quiz_distractors_checks.sql"
+      - "docs/core_logic/football_quiz.md"
+  - name: "Repo gate (automatikus verify)"
+    description: "./scripts/verify.sh --report codex/reports/football_quiz_distractors.md"
+    outputs:
+      - "codex/codex_checklist/football_quiz_distractors.md"
+      - "codex/reports/football_quiz_distractors.md"
+      - "codex/reports/football_quiz_distractors.verify.log"
