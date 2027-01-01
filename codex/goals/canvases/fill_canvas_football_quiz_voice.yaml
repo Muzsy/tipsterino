@@ -1,0 +1,17 @@
+steps:
+  - name: "Feladatkeret"
+    description: "A magyar és angol kérdésszöveg hangvételének módosítása."
+    outputs:
+      - "canvases/football_quiz_voice.md"
+      - "codex/goals/canvases/fill_canvas_football_quiz_voice.yaml"
+  - name: "Kérdésszövegek"
+    description: "Az 58 kérdés új megfogalmazása ugyanazzal a jelentéssel és válaszokkal."
+    outputs:
+      - "supabase/migrations/20270101235000_football_quiz_voice.sql"
+      - "supabase/sql_checks/football_quiz_voice_checks.sql"
+  - name: "Repo gate (automatikus verify)"
+    description: "./scripts/verify.sh --report codex/reports/football_quiz_voice.md"
+    outputs:
+      - "codex/codex_checklist/football_quiz_voice.md"
+      - "codex/reports/football_quiz_voice.md"
+      - "codex/reports/football_quiz_voice.verify.log"
