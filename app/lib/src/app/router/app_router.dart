@@ -28,6 +28,8 @@ import 'package:tipsterino/src/features/cups/presentation/screens/new_cup_screen
 import 'package:tipsterino/src/features/events/presentation/screens/events_inbox_screen.dart';
 import 'package:tipsterino/src/features/chat/presentation/screens/chat_screen.dart';
 import 'package:tipsterino/src/features/friends/presentation/screens/friends_screen.dart';
+import 'package:tipsterino/src/features/football_quiz/presentation/football_quiz_providers.dart';
+import 'package:tipsterino/src/features/football_quiz/presentation/football_quiz_screen.dart';
 import 'package:tipsterino/src/features/bets/presentation/screens/bet_slip_screen.dart';
 import 'package:tipsterino/src/features/bets/presentation/screens/ticket_screen.dart';
 import 'package:tipsterino/src/features/forum/presentation/screens/forum_screen.dart';
@@ -361,6 +363,15 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
             ],
           ),
           // Auth-gated: not in the guest allowlist.
+          GoRoute(
+            path: '/football-quiz',
+            name: 'footballQuiz',
+            builder: (context, state) => const FeatureGate(
+              setting: footballQuizSetting,
+              fallback: '/home',
+              child: FootballQuizScreen(),
+            ),
+          ),
           GoRoute(
             path: '/card-battle',
             name: 'cardBattle',

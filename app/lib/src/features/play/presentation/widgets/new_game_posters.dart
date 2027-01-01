@@ -8,6 +8,8 @@ import 'package:tipsterino/src/features/card_battle/presentation/widgets/card_ba
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
 import 'package:tipsterino/src/features/cups/cups.dart';
 import 'package:tipsterino/src/features/cups/presentation/widgets/cup_scene.dart';
+import 'package:tipsterino/src/features/football_quiz/presentation/football_quiz_poster.dart';
+import 'package:tipsterino/src/features/football_quiz/presentation/football_quiz_providers.dart';
 import 'package:tipsterino/src/features/guide/guide.dart';
 import 'package:tipsterino/src/features/machine/presentation/state/machine_providers.dart';
 import 'package:tipsterino/src/features/machine/presentation/widgets/machine_scene.dart';
@@ -43,7 +45,9 @@ class NewGamePosters extends ConsumerWidget {
     final hasPenalty = ref.watch(penaltyEnabledProvider);
     final hasMoreLess = ref.watch(moreLessEnabledProvider);
     final hasCards = ref.watch(cardBattleEnabledProvider);
+    final hasQuiz = ref.watch(footballQuizEnabledProvider);
     final quickGames = [
+      hasQuiz,
       hasCards,
       hasMoreLess,
       hasPenalty,
@@ -145,6 +149,11 @@ class NewGamePosters extends ConsumerWidget {
                     PenaltyPoster(
                       isFlat: isFlat,
                       onTap: () => context.pushNamed('penalty'),
+                    ),
+                  if (hasQuiz)
+                    FootballQuizPoster(
+                      isFlat: isFlat ?? true,
+                      onTap: () => context.pushNamed('footballQuiz'),
                     ),
                 ],
               ),

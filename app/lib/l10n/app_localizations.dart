@@ -11111,6 +11111,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{code, select, invited{A friend challenged you to Football cards.} invited_live{A friend is waiting for you to play Football cards!} your_turn{Your friend has moved, it is your turn!} won{You won the game of Football cards!} lost{The game of Football cards is over. You did not win this time.} declined{Your friend cannot play now.} expired{Your challenge was not answered in time.} other{Football cards}}'**
   String event_card_battle_body(String code);
+
+  /// No description provided for @football_quiz_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Football Quiz'**
+  String get football_quiz_title;
+
+  /// No description provided for @football_quiz_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Five questions from football history.'**
+  String get football_quiz_hint;
+
+  /// No description provided for @football_quiz_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'There aren’t enough questions for a round yet.'**
+  String get football_quiz_empty;
+
+  /// No description provided for @football_quiz_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {position} of {total}'**
+  String football_quiz_progress(int position, int total);
+
+  /// No description provided for @football_quiz_score.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answers: {score}/{total}'**
+  String football_quiz_score(int score, int total);
+
+  /// No description provided for @football_quiz_again.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get football_quiz_again;
+
+  /// No description provided for @football_quiz_correct.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct!'**
+  String get football_quiz_correct;
+
+  /// No description provided for @football_quiz_incorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect'**
+  String get football_quiz_incorrect;
+
+  /// No description provided for @football_quiz_next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next question'**
+  String get football_quiz_next;
+
+  /// No description provided for @football_quiz_result.
+  ///
+  /// In en, this message translates to:
+  /// **'See result'**
+  String get football_quiz_result;
+
+  /// No description provided for @football_quiz_answer_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your answer. Tap an answer to retry.'**
+  String get football_quiz_answer_error;
+
+  /// No description provided for @football_quiz_import_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste 1–250 bilingual questions as a JSON array. Existing IDs are updated. Set active to false to remove a question from future rounds.'**
+  String get football_quiz_import_hint;
+
+  /// No description provided for @football_quiz_import_json.
+  ///
+  /// In en, this message translates to:
+  /// **'Question batch (JSON)'**
+  String get football_quiz_import_json;
+
+  /// No description provided for @football_quiz_import_submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Import questions'**
+  String get football_quiz_import_submit;
+
+  /// No description provided for @football_quiz_import_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions saved: {count}'**
+  String football_quiz_import_done(int count);
+
+  /// No description provided for @football_quiz_import_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid JSON array of 1–250 questions.'**
+  String get football_quiz_import_invalid;
+
+  /// No description provided for @football_quiz_import_row.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {row} has invalid or duplicate data. The batch was not saved.'**
+  String football_quiz_import_row(int row);
+
+  /// No description provided for @football_quiz_import_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t import the questions. Try again.'**
+  String get football_quiz_import_failed;
 }
 
 class _AppLocalizationsDelegate

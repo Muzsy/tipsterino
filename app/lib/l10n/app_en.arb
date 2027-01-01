@@ -2292,5 +2292,57 @@
   "card_battle_status_sent": "Football cards. Your friend is next",
   "card_battle_play": "Play a card!",
   "event_card_battle_body": "{code, select, invited{A friend challenged you to Football cards.} invited_live{A friend is waiting for you to play Football cards!} your_turn{Your friend has moved, it is your turn!} won{You won the game of Football cards!} lost{The game of Football cards is over. You did not win this time.} declined{Your friend cannot play now.} expired{Your challenge was not answered in time.} other{Football cards}}",
-  "@event_card_battle_body": {"placeholders": {"code": {"type": "String"}}}
+  "@event_card_battle_body": {"placeholders": {"code": {"type": "String"}}},
+  "football_quiz_title": "Football Quiz",
+  "football_quiz_hint": "Five questions from football history.",
+  "football_quiz_empty": "There aren’t enough questions for a round yet.",
+  "football_quiz_progress": "Question {position} of {total}",
+  "@football_quiz_progress": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "football_quiz_score": "Correct answers: {score}/{total}",
+  "@football_quiz_score": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "football_quiz_again": "Play again",
+  "football_quiz_correct": "Correct!",
+  "football_quiz_incorrect": "Incorrect",
+  "football_quiz_next": "Next question",
+  "football_quiz_result": "See result",
+  "football_quiz_answer_error": "Couldn’t save your answer. Tap an answer to retry.",
+  "football_quiz_import_hint": "Paste 1–250 bilingual questions as a JSON array. Existing IDs are updated. Set active to false to remove a question from future rounds.",
+  "football_quiz_import_json": "Question batch (JSON)",
+  "football_quiz_import_submit": "Import questions",
+  "football_quiz_import_done": "Questions saved: {count}",
+  "@football_quiz_import_done": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "football_quiz_import_invalid": "Enter a valid JSON array of 1–250 questions.",
+  "football_quiz_import_row": "Question {row} has invalid or duplicate data. The batch was not saved.",
+  "@football_quiz_import_row": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    }
+  },
+  "football_quiz_import_failed": "Couldn’t import the questions. Try again."
 }

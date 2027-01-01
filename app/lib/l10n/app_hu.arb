@@ -2287,5 +2287,57 @@
   "card_battle_status_sent": "Focikártya-csata. A barátod jön",
   "card_battle_play": "Lapot teszek!",
   "event_card_battle_body": "{code, select, invited{Egy barátod kihívott Focikártya-csatára.} invited_live{Egy barátod most rád vár egy Focikártya-csatára!} your_turn{Lépett a barátod, te jössz!} won{Megnyerted a Focikártya-csatát!} lost{Vége a Focikártya-csatának. Most nem te nyertél.} declined{A barátod most nem ér rá.} expired{A kihívásodra nem jött időben válasz.} other{Focikártya-csata}}",
-  "@event_card_battle_body": {"placeholders": {"code": {"type": "String"}}}
+  "@event_card_battle_body": {"placeholders": {"code": {"type": "String"}}},
+  "football_quiz_title": "Focikvíz",
+  "football_quiz_hint": "Öt kérdés a futball történetéből.",
+  "football_quiz_empty": "Még nincs elég kérdés egy körhöz.",
+  "football_quiz_progress": "{position}. kérdés / {total}",
+  "@football_quiz_progress": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "football_quiz_score": "Helyes válaszok: {score}/{total}",
+  "@football_quiz_score": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "football_quiz_again": "Új kör",
+  "football_quiz_correct": "Helyes!",
+  "football_quiz_incorrect": "Ez most nem talált",
+  "football_quiz_next": "Következő kérdés",
+  "football_quiz_result": "Eredmény",
+  "football_quiz_answer_error": "Nem sikerült menteni a választ. Koppints egy válaszra az újrapróbálkozáshoz.",
+  "football_quiz_import_hint": "Illessz be 1–250 kétnyelvű kérdést JSON-tömbként. A meglévő azonosítók frissülnek. Az active: false állapot kiveszi a kérdést a következő körökből.",
+  "football_quiz_import_json": "Kérdéscsomag (JSON)",
+  "football_quiz_import_submit": "Kérdések feltöltése",
+  "football_quiz_import_done": "Mentett kérdések: {count}",
+  "@football_quiz_import_done": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "football_quiz_import_invalid": "Adj meg egy érvényes, 1–250 kérdést tartalmazó JSON-tömböt.",
+  "football_quiz_import_row": "A(z) {row}. kérdésben hibás vagy ismétlődő adat van. A csomag mentése elmaradt.",
+  "@football_quiz_import_row": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    }
+  },
+  "football_quiz_import_failed": "Nem sikerült feltölteni a kérdéseket. Próbáld újra."
 }

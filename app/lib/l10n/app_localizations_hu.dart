@@ -7131,4 +7131,70 @@ class AppLocalizationsHu extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get football_quiz_title => 'Focikvíz';
+
+  @override
+  String get football_quiz_hint => 'Öt kérdés a futball történetéből.';
+
+  @override
+  String get football_quiz_empty => 'Még nincs elég kérdés egy körhöz.';
+
+  @override
+  String football_quiz_progress(int position, int total) {
+    return '$position. kérdés / $total';
+  }
+
+  @override
+  String football_quiz_score(int score, int total) {
+    return 'Helyes válaszok: $score/$total';
+  }
+
+  @override
+  String get football_quiz_again => 'Új kör';
+
+  @override
+  String get football_quiz_correct => 'Helyes!';
+
+  @override
+  String get football_quiz_incorrect => 'Ez most nem talált';
+
+  @override
+  String get football_quiz_next => 'Következő kérdés';
+
+  @override
+  String get football_quiz_result => 'Eredmény';
+
+  @override
+  String get football_quiz_answer_error =>
+      'Nem sikerült menteni a választ. Koppints egy válaszra az újrapróbálkozáshoz.';
+
+  @override
+  String get football_quiz_import_hint =>
+      'Illessz be 1–250 kétnyelvű kérdést JSON-tömbként. A meglévő azonosítók frissülnek. Az active: false állapot kiveszi a kérdést a következő körökből.';
+
+  @override
+  String get football_quiz_import_json => 'Kérdéscsomag (JSON)';
+
+  @override
+  String get football_quiz_import_submit => 'Kérdések feltöltése';
+
+  @override
+  String football_quiz_import_done(int count) {
+    return 'Mentett kérdések: $count';
+  }
+
+  @override
+  String get football_quiz_import_invalid =>
+      'Adj meg egy érvényes, 1–250 kérdést tartalmazó JSON-tömböt.';
+
+  @override
+  String football_quiz_import_row(int row) {
+    return 'A(z) $row. kérdésben hibás vagy ismétlődő adat van. A csomag mentése elmaradt.';
+  }
+
+  @override
+  String get football_quiz_import_failed =>
+      'Nem sikerült feltölteni a kérdéseket. Próbáld újra.';
 }

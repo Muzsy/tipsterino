@@ -7308,4 +7308,71 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get football_quiz_title => 'Football Quiz';
+
+  @override
+  String get football_quiz_hint => 'Five questions from football history.';
+
+  @override
+  String get football_quiz_empty =>
+      'There aren’t enough questions for a round yet.';
+
+  @override
+  String football_quiz_progress(int position, int total) {
+    return 'Question $position of $total';
+  }
+
+  @override
+  String football_quiz_score(int score, int total) {
+    return 'Correct answers: $score/$total';
+  }
+
+  @override
+  String get football_quiz_again => 'Play again';
+
+  @override
+  String get football_quiz_correct => 'Correct!';
+
+  @override
+  String get football_quiz_incorrect => 'Incorrect';
+
+  @override
+  String get football_quiz_next => 'Next question';
+
+  @override
+  String get football_quiz_result => 'See result';
+
+  @override
+  String get football_quiz_answer_error =>
+      'Couldn’t save your answer. Tap an answer to retry.';
+
+  @override
+  String get football_quiz_import_hint =>
+      'Paste 1–250 bilingual questions as a JSON array. Existing IDs are updated. Set active to false to remove a question from future rounds.';
+
+  @override
+  String get football_quiz_import_json => 'Question batch (JSON)';
+
+  @override
+  String get football_quiz_import_submit => 'Import questions';
+
+  @override
+  String football_quiz_import_done(int count) {
+    return 'Questions saved: $count';
+  }
+
+  @override
+  String get football_quiz_import_invalid =>
+      'Enter a valid JSON array of 1–250 questions.';
+
+  @override
+  String football_quiz_import_row(int row) {
+    return 'Question $row has invalid or duplicate data. The batch was not saved.';
+  }
+
+  @override
+  String get football_quiz_import_failed =>
+      'Couldn’t import the questions. Try again.';
 }
