@@ -1,0 +1,16 @@
+steps:
+  - name: "Automatikus 4 mp-es visszajelzés és tiszta eredményképernyő"
+    description: "Görgetésmentes kérdés/megoldás elrendezés, 4 másodperces automatikus léptetés, visszanézés eltávolítása."
+    outputs:
+      - "canvases/football_quiz_auto_reveal.md"
+      - "codex/goals/canvases/fill_canvas_football_quiz_auto_reveal.yaml"
+      - "app/lib/src/features/football_quiz/presentation/football_quiz_game_screen.dart"
+      - "app/lib/src/features/football_quiz/presentation/widgets/football_quiz_end.dart"
+      - "app/test/widget/football_quiz_test.dart"
+      - "docs/core_logic/football_quiz.md"
+  - name: "Ellenőrzés és tesztoldal"
+    description: "Repo gate, CI, tesztoldali kiadás és mobilos ellenőrzés."
+    outputs:
+      - "codex/codex_checklist/football_quiz_auto_reveal.md"
+      - "codex/reports/football_quiz_auto_reveal.md"
+      - "codex/reports/football_quiz_auto_reveal.verify.log"

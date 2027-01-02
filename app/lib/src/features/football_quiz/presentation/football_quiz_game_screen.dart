@@ -10,6 +10,7 @@ import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.d
 import 'package:tipsterino/src/features/events/presentation/widgets/reads_events.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
 import 'package:tipsterino/src/features/more_less/presentation/widgets/more_less_figure.dart';
+import 'package:tipsterino/src/features/more_less/presentation/widgets/more_less_layout.dart';
 import 'package:tipsterino/src/features/more_less/presentation/widgets/more_less_notice.dart';
 import 'package:tipsterino/src/features/penalty/presentation/widgets/penalty_figure.dart';
 import 'package:tipsterino/src/features/penalty/presentation/widgets/penalty_notice.dart';
@@ -28,6 +29,9 @@ class FootballQuizGameScreen extends ConsumerStatefulWidget {
 
   final String gameId;
 
+  /// How long the solution card stays above the options before advancing.
+  static const revealDuration = Duration(seconds: 4);
+
   @override
   ConsumerState<FootballQuizGameScreen> createState() =>
       _FootballQuizGameScreenState();
@@ -37,6 +41,7 @@ class _FootballQuizGameScreenState
     extends ConsumerState<FootballQuizGameScreen> {
   FootballQuizGame? _game;
   Timer? _timer;
+  Timer? _revealTimer;
   String? _language;
   bool _loading = false;
   bool _submitting = false;
@@ -72,6 +77,7 @@ class _FootballQuizGameScreenState
   @override
   void dispose() {
     _timer?.cancel();
+    _revealTimer?.cancel();
     super.dispose();
   }
 
@@ -108,6 +114,7 @@ class _FootballQuizGameScreenState
           ref.invalidate(footballQuizOptionsProvider);
         }
       }
+      var startRevealTimer = false;
       setState(() {
         _game = next;
         _loaded = true;
@@ -121,11 +128,19 @@ class _FootballQuizGameScreenState
               next.revealedTurns.length > answeredIndex) {
             _revealing = answeredIndex;
             _shown = answeredIndex + 1;
+            startRevealTimer = true;
           } else if (_revealing == null) {
             _shown = next.answered;
           }
         }
       });
+      if (startRevealTimer) {
+        _revealTimer?.cancel();
+        _revealTimer = Timer(
+          FootballQuizGameScreen.revealDuration,
+          _advanceAfterReveal,
+        );
+      }
     } catch (_) {
       if (mounted && !background) setState(() => _failed = true);
     } finally {
@@ -135,9 +150,10 @@ class _FootballQuizGameScreenState
   }
 
   void _advanceAfterReveal() {
+    _revealTimer?.cancel();
     final game = _game;
     final revealed = _revealing;
-    if (game == null || revealed == null) return;
+    if (!mounted || game == null || revealed == null) return;
     final enteringSudden =
         revealed == FootballQuizGame.questionCount - 1 &&
         game.isOpen &&
@@ -257,9 +273,8 @@ class _FootballQuizGameScreenState
         ref.watch(profileProvider(null)).valueOrNull?.profile ??
         game.me.profile;
 
-    // 1. Just-answered reveal step (machine mode)
-    if (_revealing case final index?
-        when index < game.revealedTurns.length) {
+    // 1. Just-answered 4-second reveal step (machine mode)
+    if (_revealing case final index? when index < game.revealedTurns.length) {
       return _questionView(
         context,
         loc,
@@ -423,9 +438,7 @@ class _FootballQuizGameScreenState
               ),
       ),
       title: loc.footballQuizStatus(game),
-      actions: [
-        (label: loc.more_less_other_opponent, onTap: _toOptions),
-      ],
+      actions: [(label: loc.more_less_other_opponent, onTap: _toOptions)],
     );
   }
 
@@ -439,8 +452,6 @@ class _FootballQuizGameScreenState
     required bool isRevealed,
   }) {
     final skin = AppSkin.of(context);
-    final palette = skin.palette;
-    final textTheme = Theme.of(context).textTheme;
     final isSudden = index >= FootballQuizGame.questionCount;
     final progress = isSudden
         ? loc.football_quiz_sudden_question(
@@ -465,142 +476,197 @@ class _FootballQuizGameScreenState
         ),
         if (_submitting) const LinearProgressIndicator(),
         Expanded(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 620),
-              child: ListView(
-                key: ValueKey((index, isRevealed)),
-                padding: const EdgeInsets.all(16),
-                children: [
-                  if (_failed)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: MessageView.error(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final isLow = constraints.maxHeight < 480;
+              final topCard = Padding(
+                padding: EdgeInsets.fromLTRB(
+                  14,
+                  isLow ? 8 : 12,
+                  14,
+                  isLow ? 6 : 10,
+                ),
+                child: isRevealed
+                    ? _solutionCard(
+                        context,
+                        loc,
+                        question: question,
+                        isRight: isRight,
+                        isLow: isLow,
+                        index: index,
+                      )
+                    : ScenePanel(
+                        colors: isSudden
+                            ? skin.style.penaltyScene
+                            : skin.style.cupScene,
+                        child: Center(
+                          child: SingleChildScrollView(
+                            padding: EdgeInsets.all(isLow ? 12 : 16),
+                            child: Builder(
+                              builder: (context) => Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                spacing: isLow ? 4 : 8,
+                                children: [
+                                  Text(
+                                    isSudden
+                                        ? loc.football_quiz_sudden_death(
+                                            game.tiedScore ??
+                                                game.myScoreUpTo(_shown),
+                                          )
+                                        : progress,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelLarge,
+                                  ),
+                                  Text(
+                                    question.prompt,
+                                    style: isLow
+                                        ? Theme.of(
+                                            context,
+                                          ).textTheme.titleMedium
+                                        : Theme.of(
+                                            context,
+                                          ).textTheme.titleLarge,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+              );
+
+              final optionsPanel = Padding(
+                padding: EdgeInsets.fromLTRB(14, 0, 14, isLow ? 8 : 14),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: isLow ? 6 : 8,
+                  children: [
+                    if (_failed)
+                      MessageView.error(
                         text: loc.unknown_error_try_again,
                         onRetry: _load,
                       ),
-                    ),
-                  if (isSudden)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: Card(
-                        margin: EdgeInsets.zero,
-                        color: palette.tint,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 8,
-                          ),
-                          child: Row(
-                            spacing: 8,
-                            children: [
-                              const Icon(Icons.bolt, size: 20),
-                              Expanded(
-                                child: Text(
-                                  loc.football_quiz_sudden_death(
-                                    game.tiedScore ?? game.myScoreUpTo(_shown),
-                                  ),
-                                  style: textTheme.titleSmall,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ScenePanel(
-                    colors: isSudden
-                        ? skin.style.penaltyScene
-                        : skin.style.cupScene,
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Builder(
-                        builder: (context) => Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          spacing: 8,
-                          children: [
-                            Text(progress),
-                            Text(
-                              question.prompt,
-                              style: Theme.of(context).textTheme.titleLarge,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  for (final (optionIndex, option) in question.options.indexed)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: _optionButton(
+                    for (final (optionIndex, option)
+                        in question.options.indexed)
+                      _optionButton(
                         context,
                         loc,
                         question: question,
                         optionIndex: optionIndex,
                         option: option,
                         isRevealed: isRevealed,
+                        isLow: isLow,
                       ),
-                    ),
-                  if (isRevealed) ...[
-                    const SizedBox(height: 4),
-                    Card(
-                      margin: EdgeInsets.zero,
-                      color: palette.tint,
-                      child: Padding(
-                        padding: const EdgeInsets.all(14),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          spacing: 6,
-                          children: [
-                            Row(
-                              spacing: 8,
-                              children: [
-                                Icon(
-                                  isRight
-                                      ? Icons.check_circle
-                                      : Icons.cancel_outlined,
-                                  color: isRight
-                                      ? palette.success
-                                      : palette.error,
-                                ),
-                                Text(
-                                  isRight
-                                      ? loc.football_quiz_right
-                                      : loc.football_quiz_wrong,
-                                  style: textTheme.titleMedium?.copyWith(
-                                    color: isRight
-                                        ? palette.success
-                                        : palette.error,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            if (question.explanation case final explanation?)
-                              Text(explanation, style: textTheme.bodyMedium),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    FilledButton(
-                      onPressed: _advanceAfterReveal,
-                      child: Text(
-                        game.isFinished
-                            ? loc.football_quiz_see_result
-                            : index == FootballQuizGame.questionCount - 1 &&
-                                  game.isSuddenDeath
-                            ? loc.more_less_go_extra
-                            : loc.football_quiz_next_question,
-                      ),
-                    ),
                   ],
-                ],
-              ),
-            ),
+                ),
+              );
+
+              return Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 620),
+                  child: SingleChildScrollView(
+                    child: MoreLessLayout(
+                      height: constraints.maxHeight,
+                      minScene: isLow ? 120 : 160,
+                      scene: topCard,
+                      panel: optionsPanel,
+                    ),
+                  ),
+                ),
+              );
+            },
           ),
         ),
       ],
+    );
+  }
+
+  Widget _solutionCard(
+    BuildContext context,
+    AppLocalizations loc, {
+    required FootballQuizQuestion question,
+    required bool isRight,
+    required bool isLow,
+    required int index,
+  }) {
+    final palette = AppSkin.of(context).palette;
+    final textTheme = Theme.of(context).textTheme;
+    final accent = isRight ? palette.success : palette.error;
+    final noAnim = MediaQuery.disableAnimationsOf(context);
+    return Card(
+      key: ValueKey(('solution', index)),
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      color: palette.tint,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(
+          AppSkin.of(context).style.cardRadius,
+        ),
+        side: BorderSide(color: accent, width: 2),
+      ),
+      child: Column(
+        children: [
+          TweenAnimationBuilder<double>(
+            key: ValueKey(('progress', index)),
+            tween: Tween(begin: 1, end: 0),
+            duration: noAnim
+                ? Duration.zero
+                : FootballQuizGameScreen.revealDuration,
+            builder: (_, value, _) => LinearProgressIndicator(
+              value: value,
+              minHeight: 4,
+              color: accent,
+              backgroundColor: Colors.transparent,
+            ),
+          ),
+          Expanded(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(
+                  horizontal: isLow ? 12 : 16,
+                  vertical: isLow ? 8 : 12,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: isLow ? 4 : 8,
+                  children: [
+                    Row(
+                      spacing: 8,
+                      children: [
+                        Icon(
+                          isRight ? Icons.check_circle : Icons.cancel_outlined,
+                          color: accent,
+                        ),
+                        Expanded(
+                          child: Text(
+                            isRight
+                                ? loc.football_quiz_right
+                                : loc.football_quiz_wrong,
+                            style: textTheme.titleMedium?.copyWith(
+                              color: accent,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (question.explanation case final explanation?)
+                      Text(
+                        explanation,
+                        style: isLow
+                            ? textTheme.bodyMedium
+                            : textTheme.bodyLarge,
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -611,6 +677,7 @@ class _FootballQuizGameScreenState
     required int optionIndex,
     required String option,
     required bool isRevealed,
+    required bool isLow,
   }) {
     final palette = AppSkin.of(context).palette;
     final isCorrect = isRevealed && question.correct == optionIndex;
@@ -632,8 +699,11 @@ class _FootballQuizGameScreenState
     return OutlinedButton(
       style: OutlinedButton.styleFrom(
         alignment: AlignmentDirectional.centerStart,
-        minimumSize: const Size.fromHeight(48),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        minimumSize: Size.fromHeight(isLow ? 44 : 48),
+        padding: EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: isLow ? 8 : 11,
+        ),
         backgroundColor: bgColor,
         side: borderColor != null
             ? BorderSide(color: borderColor, width: 2)
@@ -667,9 +737,9 @@ class _FootballQuizGameScreenState
                 const PenaltyFace(profile: null, size: 22),
                 Text(
                   loc.penalty_machine,
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: palette.muted,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelSmall?.copyWith(color: palette.muted),
                 ),
               ],
             ),

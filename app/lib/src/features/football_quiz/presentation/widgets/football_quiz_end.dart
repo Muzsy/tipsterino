@@ -108,7 +108,8 @@ class FootballQuizEnd extends StatelessWidget {
                   RankingRow(
                     place: game.placeOf(player),
                     avatar: PenaltyFace(
-                      profile: !player.isMachine && player.profile.id == game.viewerId
+                      profile:
+                          !player.isMachine && player.profile.id == game.viewerId
                           ? me
                           : player.isMachine
                           ? null
@@ -125,7 +126,8 @@ class FootballQuizEnd extends StatelessWidget {
                     score: player.score == null
                         ? '–'
                         : '${player.score}/${game.totalQuestions}',
-                    isMe: !player.isMachine && player.profile.id == game.viewerId,
+                    isMe:
+                        !player.isMachine && player.profile.id == game.viewerId,
                     fillsWidth: true,
                   ),
               ],
@@ -140,10 +142,7 @@ class FootballQuizEnd extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 spacing: 10,
                 children: [
-                  Text(
-                    loc.badges_xp(game.me.xp),
-                    style: textTheme.titleLarge,
-                  ),
+                  Text(loc.badges_xp(game.me.xp), style: textTheme.titleLarge),
                   Flexible(child: Text(loc.penalty_xp_won)),
                 ],
               ),
@@ -152,7 +151,6 @@ class FootballQuizEnd extends StatelessWidget {
         Center(
           child: GameReward(game: RewardedGame.footballQuiz, id: game.id),
         ),
-        if (game.review.isNotEmpty) _ReviewSection(game: game),
       ],
       actions: [
         (
@@ -163,107 +161,6 @@ class FootballQuizEnd extends StatelessWidget {
         ),
         (label: loc.more_less_other_opponent, onTap: onOther),
       ],
-    );
-  }
-}
-
-class _ReviewSection extends StatelessWidget {
-  const _ReviewSection({required this.game});
-
-  final FootballQuizGame game;
-
-  @override
-  Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
-    final palette = AppSkin.of(context).palette;
-    final textTheme = Theme.of(context).textTheme;
-    return Card(
-      margin: EdgeInsets.zero,
-      clipBehavior: Clip.antiAlias,
-      child: ExpansionTile(
-        title: Text(
-          loc.football_quiz_review_toggle(game.review.length),
-          style: textTheme.titleSmall,
-        ),
-        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-        expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final (index, question) in game.review.indexed) ...[
-            if (index > 0) const Divider(height: 20),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 10,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(top: 2),
-                  child: Icon(
-                    question.choice == question.correct
-                        ? Icons.check_circle
-                        : Icons.cancel_outlined,
-                    size: 20,
-                    color: question.choice == question.correct
-                        ? palette.success
-                        : palette.error,
-                  ),
-                ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 4,
-                    children: [
-                      Text(
-                        index < FootballQuizGame.questionCount
-                            ? loc.football_quiz_progress(
-                                index + 1,
-                                FootballQuizGame.questionCount,
-                              )
-                            : loc.football_quiz_sudden_question(
-                                index - FootballQuizGame.questionCount + 1,
-                              ),
-                        style: textTheme.labelMedium?.copyWith(
-                          color: palette.muted,
-                        ),
-                      ),
-                      Text(question.prompt, style: textTheme.titleSmall),
-                      if (question.correct case final correct?)
-                        Text(
-                          loc.football_quiz_correct_option(
-                            question.options[correct],
-                          ),
-                          style: textTheme.bodySmall?.copyWith(
-                            color: palette.success,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      if (question.choice case final choice?
-                          when choice != question.correct)
-                        Text(
-                          loc.football_quiz_your_option(
-                            question.options[choice],
-                          ),
-                          style: textTheme.bodySmall?.copyWith(
-                            color: palette.error,
-                          ),
-                        ),
-                      if (question.machineChoice case final machineChoice?
-                          when machineChoice >= 0 &&
-                              machineChoice < question.options.length)
-                        Text(
-                          loc.football_quiz_machine_option(
-                            question.options[machineChoice],
-                          ),
-                          style: textTheme.bodySmall,
-                        ),
-                      if (question.explanation case final explanation?)
-                        Text(explanation, style: textTheme.bodySmall),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ],
-      ),
     );
   }
 }
