@@ -1,0 +1,16 @@
+steps:
+  - name: "Feladatkeret"
+    description: "A 2000-es BL-döntő kérdésének rövid nyelvi javítása."
+    outputs:
+      - "canvases/football_quiz_2000_wording.md"
+      - "codex/goals/canvases/fill_canvas_football_quiz_2000_wording.yaml"
+  - name: "Kérdésszöveg"
+    description: "A két nyelv kérdésszövegének célzott javítása."
+    outputs:
+      - "supabase/migrations/20270102000500_football_quiz_2000_wording.sql"
+  - name: "Repo gate (automatikus verify)"
+    description: "./scripts/verify.sh --report codex/reports/football_quiz_2000_wording.md"
+    outputs:
+      - "codex/codex_checklist/football_quiz_2000_wording.md"
+      - "codex/reports/football_quiz_2000_wording.md"
+      - "codex/reports/football_quiz_2000_wording.verify.log"
