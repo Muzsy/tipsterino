@@ -12,7 +12,6 @@ import 'package:tipsterino/src/core/time/clock_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
 import 'package:tipsterino/src/features/bets/domain/ticket.dart';
-import 'package:tipsterino/src/features/bets/presentation/screens/bet_slip_screen.dart';
 import 'package:tipsterino/src/features/bets/presentation/state/tickets_providers.dart';
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 import 'package:tipsterino/src/features/challenges/presentation/state/challenges_providers.dart';
@@ -22,6 +21,7 @@ import 'package:tipsterino/src/features/machine/data/machine_repository.dart';
 import 'package:tipsterino/src/features/machine/domain/machine_round.dart';
 import 'package:tipsterino/src/features/machine/presentation/state/machine_providers.dart';
 import 'package:tipsterino/src/features/matches/domain/match.dart';
+import 'package:tipsterino/src/features/matches/presentation/screens/matches_screen.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
 
 import '../support/fake_challenges_repository.dart';
@@ -305,42 +305,50 @@ void main() {
     expect(find.text(loc.machine_games_used), findsOneWidget);
   });
 
-  testWidgets('open ticket reloads still-open tips back to the bet slip', (
-    tester,
-  ) async {
-    tickets.open = [
-      Ticket(
-        id: 't-slip',
-        status: TicketStatus.open,
-        stake: 50,
-        totalOdds: 4.0,
-        potentialPayout: 200,
-        createdAt: _now.subtract(const Duration(minutes: 30)),
-        nextKickoffAt: _now.add(const Duration(hours: 5)),
-        tips: [
-          _tip(1, outcome: BetOutcome.draw),
-          _tip(3, outcome: BetOutcome.away),
-          _tip(
-            99,
-            outcome: BetOutcome.home,
-            kickoffIn: const Duration(minutes: -5),
-          ),
-        ],
-      ),
-    ];
+  testWidgets(
+    'open ticket merges still-open tips into slip and opens matches screen',
+    (tester) async {
+      tickets.open = [
+        Ticket(
+          id: 't-slip',
+          status: TicketStatus.open,
+          stake: 50,
+          totalOdds: 4.0,
+          potentialPayout: 200,
+          createdAt: _now.subtract(const Duration(minutes: 30)),
+          nextKickoffAt: _now.add(const Duration(hours: 5)),
+          tips: [
+            _tip(1, outcome: BetOutcome.draw),
+            _tip(3, outcome: BetOutcome.away),
+            _tip(
+              99,
+              outcome: BetOutcome.home,
+              kickoffIn: const Duration(minutes: -5),
+            ),
+          ],
+        ),
+      ];
 
-    final container = await open(tester, '/bets/t-slip');
-    await tester.tap(find.text(loc.ticket_reuse_to_slip));
-    await tester.pumpAndSettle();
+      final container = await open(tester, '/bets/t-slip');
+      // Keep an already-selected pick on the slip when reusing a ticket.
+      await container
+          .read(betSlipProvider.notifier)
+          .toggle(testPick(4, outcome: BetOutcome.home));
+      await tester.pumpAndSettle();
 
-    expect(find.byType(BetSlipScreen), findsOneWidget);
-    final picks = container.read(betSlipProvider).picks;
-    expect(picks.keys, unorderedEquals([1, 3]));
-    expect(picks[1]!.outcome, BetOutcome.draw);
-    expect(picks[1]!.odds, 1.2);
-    expect(picks[3]!.outcome, BetOutcome.away);
-    expect(picks[3]!.odds, 3.3);
-  });
+      await tester.tap(find.text(loc.ticket_reuse_to_slip));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(MatchesScreen), findsOneWidget);
+      final picks = container.read(betSlipProvider).picks;
+      expect(picks.keys, unorderedEquals([1, 3, 4]));
+      expect(picks[1]!.outcome, BetOutcome.draw);
+      expect(picks[1]!.odds, 1.2);
+      expect(picks[3]!.outcome, BetOutcome.away);
+      expect(picks[3]!.odds, 3.3);
+      expect(picks[4]!.outcome, BetOutcome.home);
+    },
+  );
 
   testWidgets('reuse card is hidden on settled or already-closed tickets', (
     tester,

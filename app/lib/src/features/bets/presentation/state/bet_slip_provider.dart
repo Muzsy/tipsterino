@@ -67,16 +67,25 @@ class BetSlipNotifier extends Notifier<BetSlip> {
     return BetSlipChange.done;
   }
 
-  /// Replaces the picks on the slip with the given ones and clears any stake.
-  Future<BetSlipChange> replacePicks(List<BetPick> picks) async {
+  /// Merges [picks] into the slip, keeping any already-selected picks and
+  /// respecting [maxPicks]. Returns [BetSlipChange.full] if at least one new
+  /// pick did not fit.
+  Future<BetSlipChange> addPicks(List<BetPick> picks, {int? maxPicks}) async {
     await _restored;
     if (state.isLocked) return BetSlipChange.locked;
-    _set(
-      BetSlip(
-        picks: {for (final pick in picks) pick.fixtureId: pick},
-      ),
-    );
-    return BetSlipChange.done;
+    final next = {...state.picks};
+    var overflowed = false;
+    for (final pick in picks) {
+      if (!next.containsKey(pick.fixtureId) &&
+          maxPicks != null &&
+          next.length >= maxPicks) {
+        overflowed = true;
+        continue;
+      }
+      next[pick.fixtureId] = pick;
+    }
+    _set(state.withPicks(next));
+    return overflowed ? BetSlipChange.full : BetSlipChange.done;
   }
 
   Future<void> setStake(int? stake) async {

@@ -232,7 +232,6 @@ class _TicketReuseCardState extends ConsumerState<_TicketReuseCard> {
             bettingClosesAt: match.bettingClosesAt,
           ),
         );
-        if (maxTips != null && picks.length >= maxTips) break;
       }
       final loc = AppLocalizations.of(context)!;
       if (picks.isEmpty) {
@@ -241,13 +240,16 @@ class _TicketReuseCardState extends ConsumerState<_TicketReuseCard> {
       }
       final change = await ref
           .read(betSlipProvider.notifier)
-          .replacePicks(picks);
+          .addPicks(picks, maxPicks: maxTips);
       if (!mounted) return;
       if (change == BetSlipChange.locked) {
         _show(loc.bet_slip_locked);
         return;
       }
-      context.pushNamed('betSlip');
+      if (change == BetSlipChange.full && maxTips != null) {
+        _show(loc.bet_slip_full(maxTips));
+      }
+      context.goNamed('matches');
     } catch (error) {
       debugPrint('Reloading ticket tips to slip failed: $error');
       if (mounted) _show(AppLocalizations.of(context)!.ticket_reuse_load_error);
