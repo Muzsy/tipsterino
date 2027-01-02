@@ -2348,6 +2348,30 @@
       }
     }
   },
+  "football_quiz_machine_option": "A gép válasza: {option}",
+  "@football_quiz_machine_option": {
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "football_quiz_sudden_death": "Hirtelen halál ({score}–{score}) · A következő különbség dönt!",
+  "@football_quiz_sudden_death": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "football_quiz_sudden_question": "Hirtelen halál · {round}. ráadáskérdés",
+  "@football_quiz_sudden_question": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
   "event_football_quiz_body": "{code, select, invited{Focikvízre hívtak. Öt kérdés, benne vagy?} won{Megnyerted a Focikvízt!} lost{Megvan a Focikvíz eredménye.} draw{Holtverseny lett a Focikvízben.} expired{Lejárt a Focikvíz-kihívás.} other{Hír érkezett a Focikvízről.}}",
   "@event_football_quiz_body": {
     "placeholders": {

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:tipsterino/src/features/football_quiz/domain/football_quiz.dart';
 import 'package:tipsterino/src/features/football_quiz/presentation/football_quiz_screen.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/card_battle/domain/card_battle.dart';
@@ -219,15 +218,18 @@ class PlayGameTile extends ConsumerWidget {
       ),
       FootballQuizPlayGame(:final game) => (
         myAvatar,
-        const Icon(Icons.question_mark_rounded, size: _pictureSize),
-        loc.football_quiz_title,
+        game.isMachine
+            ? const RobotPicture(height: _pictureSize)
+            : const Icon(Icons.question_mark_rounded, size: _pictureSize),
+        game.isMachine
+            ? (game.isFinished ? null : loc.machine_versus)
+            : loc.football_quiz_title,
         loc.footballQuizStatus(game),
         game.me.score == null
             ? null
-            : loc.football_quiz_score(
-                game.me.score!,
-                FootballQuizGame.questionCount,
-              ),
+            : game.isMachine && game.machinePlayer?.score != null
+            ? loc.penalty_score(game.me.score!, game.machinePlayer!.score!)
+            : loc.football_quiz_score(game.me.score!, game.totalQuestions),
         footballQuizNews.contains(game.id),
       ),
       CardPlayGame(:final battle) => (

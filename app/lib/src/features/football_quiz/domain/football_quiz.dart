@@ -5,12 +5,14 @@ class FootballQuizQuestion {
     : prompt = json['prompt'] as String,
       options = List<String>.from(json['options'] as List),
       choice = json['choice'] as int?,
+      machineChoice = json['machine_choice'] as int?,
       correct = json['correct'] as int?,
       explanation = json['explanation'] as String?;
 
   final String prompt;
   final List<String> options;
   final int? choice;
+  final int? machineChoice;
   final int? correct;
   final String? explanation;
 }
@@ -18,11 +20,13 @@ class FootballQuizQuestion {
 class FootballQuizPlayer {
   FootballQuizPlayer.fromJson(Map<String, dynamic> json)
     : profile = FriendProfile.fromMap(json),
+      isMachine = json['is_machine'] == true,
       status = json['status'] as String,
       score = json['score'] as int?,
       xp = json['xp'] as int? ?? 0;
 
   final FriendProfile profile;
+  final bool isMachine;
   final String status;
   final int? score;
   final int xp;
@@ -34,6 +38,10 @@ class FootballQuizGame {
       hostId = json['created_by'] as String,
       viewerId = json['me'] as String,
       status = json['status'] as String,
+      isMachine = json['is_machine'] == true,
+      totalQuestions = json['total_questions'] as int? ?? questionCount,
+      isSuddenDeath = json['sudden_death'] == true,
+      tiedScore = json['tied_score'] as int?,
       createdAt = DateTime.parse(json['created_at'] as String),
       expiresAt = DateTime.parse(json['expires_at'] as String),
       closedAt = DateTime.tryParse(json['closed_at'] as String? ?? ''),
@@ -60,6 +68,10 @@ class FootballQuizGame {
   final String hostId;
   final String viewerId;
   final String status;
+  final bool isMachine;
+  final int totalQuestions;
+  final bool isSuddenDeath;
+  final int? tiedScore;
   final DateTime createdAt;
   final DateTime expiresAt;
   final DateTime? closedAt;
@@ -69,9 +81,11 @@ class FootballQuizGame {
   final List<FootballQuizQuestion> review;
 
   FootballQuizPlayer get me =>
-      players.firstWhere((player) => player.profile.id == viewerId);
+      players.firstWhere((player) => !player.isMachine && player.profile.id == viewerId);
+  FootballQuizPlayer? get machinePlayer =>
+      players.where((player) => player.isMachine).firstOrNull;
   FootballQuizPlayer? get host =>
-      players.where((player) => player.profile.id == hostId).firstOrNull;
+      players.where((player) => !player.isMachine && player.profile.id == hostId).firstOrNull;
   bool get isOpen => status == 'open';
   bool get isFinished => status == 'finished';
   bool get needsAction =>
@@ -100,11 +114,13 @@ class FootballQuizFriend {
 class FootballQuizOptions {
   FootballQuizOptions.fromJson(Map<String, dynamic> json)
     : hours = json['hours'] as int,
+      machineLeft = json['machine_left'] as int?,
       friends = [
         for (final item in json['friends'] as List)
           FootballQuizFriend.fromJson(item as Map<String, dynamic>),
       ];
 
   final int hours;
+  final int? machineLeft;
   final List<FootballQuizFriend> friends;
 }

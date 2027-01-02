@@ -12,14 +12,20 @@ import 'package:tipsterino/src/shared/theme/app_look.dart';
 import 'package:tipsterino/src/shared/theme/app_theme.dart';
 
 class _Repository implements FootballQuizRepository {
+  _Repository({this.machineLeft, this.isMachine = false});
+
+  int? machineLeft;
+  final bool isMachine;
   String? language;
   bool accepted = false;
   bool otherFinished = false;
+  bool machineStarted = false;
   final picks = <int>[];
 
   @override
   Future<FootballQuizOptions> options() async => FootballQuizOptions.fromJson({
     'hours': 24,
+    if (machineLeft != null) 'machine_left': machineLeft,
     'friends': [
       {'id': 'friend', 'nickname': 'Kati', 'is_here': true},
     ],
@@ -33,6 +39,12 @@ class _Repository implements FootballQuizRepository {
     String requestId,
     List<String> friends,
   ) async => (id: 'quiz', reason: null);
+
+  @override
+  Future<({String? id, String? reason})> startMachine(String requestId) async {
+    machineStarted = true;
+    return (id: 'machine-quiz', reason: null);
+  }
 
   @override
   Future<FootballQuizGame> play({
@@ -49,6 +61,58 @@ class _Repository implements FootballQuizRepository {
       picks.add(choice!);
     }
     const options = ['Argentina', 'France', 'Spain', 'Germany'];
+    if (isMachine) {
+      final isSudden = picks.length == 5;
+      final finished = picks.length >= 6;
+      final total = picks.length >= 5 ? 6 : 5;
+      return FootballQuizGame.fromJson({
+        'id': gameId,
+        'created_by': 'me',
+        'me': 'me',
+        'is_machine': true,
+        'total_questions': total,
+        'sudden_death': isSudden,
+        if (isSudden) 'tied_score': 3,
+        'created_at': '2030-01-08T12:00:00Z',
+        'expires_at': '2030-01-09T12:00:00Z',
+        'status': finished ? 'finished' : 'open',
+        'players': [
+          {
+            'id': 'me',
+            'is_machine': false,
+            'nickname': 'Alex',
+            'status': finished ? 'done' : 'playing',
+            'score': finished ? 4 : null,
+            'xp': finished ? 5 : 0,
+          },
+          {
+            'id': null,
+            'is_machine': true,
+            'nickname': '',
+            'status': finished ? 'done' : 'playing',
+            'score': finished ? 3 : null,
+          },
+        ],
+        'answered': picks.length,
+        if (!finished)
+          'question': {
+            'prompt': '$language question ${picks.length + 1}',
+            'options': options,
+          },
+        if (finished)
+          'review': [
+            for (var index = 0; index < 6; index++)
+              {
+                'prompt': '$language question ${index + 1}',
+                'options': options,
+                'correct': 0,
+                'choice': picks[index],
+                'machine_choice': index < 3 ? 0 : 1,
+                'explanation': '$language explanation',
+              },
+          ],
+      });
+    }
     final done = picks.length == 5;
     final finished = done && otherFinished;
     return FootballQuizGame.fromJson({
@@ -207,4 +271,77 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('machine card shows when enabled and respects daily limit', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      _Repository(machineLeft: 2),
+      const FootballQuizScreen(),
+    );
+    final loc = AppLocalizations.of(
+      tester.element(find.byType(FootballQuizScreen)),
+    )!;
+    final playButton = find.widgetWithText(FilledButton, loc.penalty_play);
+    await tester.scrollUntilVisible(playButton, 120);
+    expect(tester.widget<FilledButton>(playButton).onPressed, isNotNull);
+
+    await _pump(
+      tester,
+      _Repository(machineLeft: 0),
+      const FootballQuizScreen(),
+    );
+    expect(find.text(loc.more_less_machine_used), findsOneWidget);
+    final disabledPlay = find.widgetWithText(FilledButton, loc.penalty_play);
+    expect(tester.widget<FilledButton>(disabledPlay).onPressed, isNull);
+  });
+
+  testWidgets('machine game enters sudden death on tie and shows review', (
+    tester,
+  ) async {
+    final repository = _Repository(isMachine: true);
+    await _pump(
+      tester,
+      repository,
+      const FootballQuizGameScreen(gameId: 'machine-quiz'),
+      language: 'hu',
+    );
+    final loc = AppLocalizations.of(
+      tester.element(find.byType(FootballQuizGameScreen)),
+    )!;
+    for (var index = 0; index < 5; index++) {
+      expect(find.text('hu question ${index + 1}'), findsOneWidget);
+      await tester.tap(find.text('Argentina'));
+      await tester.pump();
+      await tester.pump();
+    }
+    expect(find.text(loc.football_quiz_sudden_death(3)), findsOneWidget);
+    expect(find.text(loc.football_quiz_sudden_question(1)), findsOneWidget);
+    expect(find.text('hu question 6'), findsOneWidget);
+    await tester.tap(find.text('Argentina'));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text(loc.machine_status_won), findsOneWidget);
+    expect(find.text(loc.penalty_machine), findsOneWidget);
+    expect(find.text('4/6'), findsOneWidget);
+    expect(find.text('3/6'), findsOneWidget);
+    final extraReview = find.text(loc.football_quiz_sudden_question(1));
+    await tester.scrollUntilVisible(extraReview, 120);
+    await tester.ensureVisible(extraReview);
+    await tester.pump();
+    await tester.tap(extraReview);
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.scrollUntilVisible(
+      find.text(loc.football_quiz_machine_option('France')),
+      80,
+    );
+    expect(
+      find.text(loc.football_quiz_machine_option('France')),
+      findsOneWidget,
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
+    expect(tester.takeException(), isNull);
+  });
 }

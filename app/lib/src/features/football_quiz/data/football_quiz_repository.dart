@@ -12,6 +12,8 @@ abstract class FootballQuizRepository {
     List<String> friends,
   );
 
+  Future<({String? id, String? reason})> startMachine(String requestId);
+
   Future<FootballQuizGame?> play({
     required String gameId,
     required String language,
@@ -60,6 +62,15 @@ class SupabaseFootballQuizRepository implements FootballQuizRepository {
     final json = await _client.rpc<Map<String, dynamic>>(
       'start_football_quiz_challenge',
       params: {'p_request_id': requestId, 'p_friends': friends},
+    );
+    return (id: json['id'] as String?, reason: json['reason'] as String?);
+  }
+
+  @override
+  Future<({String? id, String? reason})> startMachine(String requestId) async {
+    final json = await _client.rpc<Map<String, dynamic>>(
+      'start_football_quiz_machine',
+      params: {'p_request_id': requestId},
     );
     return (id: json['id'] as String?, reason: json['reason'] as String?);
   }

@@ -62,8 +62,7 @@ import 'app_localizations_hu.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,18 +82,17 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('hu'),
+    Locale('hu')
   ];
 
   /// No description provided for @appTitle.
@@ -6924,12 +6921,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Counted this week: challenges {challenges}/{maxChallenges}, games against the machine {machine}/{maxMachine}'**
-  String shop_week(
-    int challenges,
-    int maxChallenges,
-    int machine,
-    int maxMachine,
-  );
+  String shop_week(int challenges, int maxChallenges, int machine, int maxMachine);
 
   /// No description provided for @shop_no_money.
   ///
@@ -10193,12 +10185,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{second} {secondValue}, {first} {firstValue}'**
-  String more_less_values(
-    String second,
-    int secondValue,
-    String first,
-    int firstValue,
-  );
+  String more_less_values(String second, int secondValue, String first, int firstValue);
 
   /// No description provided for @more_less_pile.
   ///
@@ -10894,13 +10881,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{isPrevious, select, true{{first} finished #{firstPlace}, {second} #{secondPlace}} other{{first} is #{firstPlace}, {second} is #{secondPlace}}}'**
-  String card_battle_places(
-    String isPrevious,
-    String first,
-    int firstPlace,
-    String second,
-    int secondPlace,
-  );
+  String card_battle_places(String isPrevious, String first, int firstPlace, String second, int secondPlace);
 
   /// No description provided for @card_battle_better.
   ///
@@ -10978,13 +10959,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{name}: {goals} goals, {formKind, select, won{{form} wins} other{form {form} points}}, position {place}'**
-  String card_battle_card(
-    String name,
-    int goals,
-    String formKind,
-    int form,
-    int place,
-  );
+  String card_battle_card(String name, int goals, String formKind, int form, int place);
 
   /// No description provided for @card_battle_card_back.
   ///
@@ -11244,6 +11219,24 @@ abstract class AppLocalizations {
   /// **'Your answer: {option}'**
   String football_quiz_your_option(String option);
 
+  /// No description provided for @football_quiz_machine_option.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine’s answer: {option}'**
+  String football_quiz_machine_option(String option);
+
+  /// No description provided for @football_quiz_sudden_death.
+  ///
+  /// In en, this message translates to:
+  /// **'Sudden death ({score}–{score}) · The next difference decides!'**
+  String football_quiz_sudden_death(int score);
+
+  /// No description provided for @football_quiz_sudden_question.
+  ///
+  /// In en, this message translates to:
+  /// **'Sudden death · Extra question {round}'**
+  String football_quiz_sudden_question(int round);
+
   /// No description provided for @event_football_quiz_body.
   ///
   /// In en, this message translates to:
@@ -11335,8 +11328,7 @@ abstract class AppLocalizations {
   String get play_quick_games_empty;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -11345,26 +11337,25 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hu'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
-    case 'hu':
-      return AppLocalizationsHu();
+    case 'en': return AppLocalizationsEn();
+    case 'hu': return AppLocalizationsHu();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }

@@ -86,6 +86,9 @@ class _FootballQuizGameScreenState
       if (_game?.status != next?.status ||
           _game?.me.status != next?.me.status) {
         ref.invalidate(footballQuizGamesProvider);
+        if (next?.isMachine == true) {
+          ref.invalidate(footballQuizOptionsProvider);
+        }
       }
       setState(() {
         _game = next;
@@ -140,20 +143,45 @@ class _FootballQuizGameScreenState
     FootballQuizGame game,
     FootballQuizQuestion question,
   ) {
-    final progress = loc.football_quiz_progress(
-      game.answered + 1,
-      FootballQuizGame.questionCount,
-    );
+    final isSudden = game.isSuddenDeath;
+    final progress = isSudden
+        ? loc.football_quiz_sudden_question(
+            game.answered - FootballQuizGame.questionCount + 1,
+          )
+        : loc.football_quiz_progress(
+            game.answered + 1,
+            FootballQuizGame.questionCount,
+          );
+    final skin = AppSkin.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 10,
       children: [
         LinearProgressIndicator(
-          value: game.answered / FootballQuizGame.questionCount,
+          value: isSudden ? 1 : game.answered / FootballQuizGame.questionCount,
           semanticsLabel: progress,
         ),
+        if (isSudden)
+          Card(
+            color: skin.palette.tint,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              child: Row(
+                spacing: 8,
+                children: [
+                  const Icon(Icons.bolt),
+                  Expanded(
+                    child: Text(
+                      loc.football_quiz_sudden_death(game.tiedScore ?? 0),
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ScenePanel(
-          colors: AppSkin.of(context).style.cupScene,
+          colors: isSudden ? skin.style.penaltyScene : skin.style.cupScene,
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Builder(
@@ -226,15 +254,20 @@ class _FootballQuizGameScreenState
       for (final player in game.players)
         ListTile(
           contentPadding: EdgeInsets.zero,
-          leading: PenaltyFace(profile: player.profile, size: 40),
+          leading: PenaltyFace(
+            profile: player.isMachine ? null : player.profile,
+            size: 40,
+          ),
           title: Text(
-            player.profile.nickname.isEmpty
+            player.isMachine
+                ? loc.penalty_machine
+                : player.profile.nickname.isEmpty
                 ? loc.more_less_somebody
                 : player.profile.nickname,
           ),
           trailing: player.score != null
               ? Text(
-                  '${player.score}/${FootballQuizGame.questionCount}',
+                  '${player.score}/${game.totalQuestions}',
                   style: theme.textTheme.titleMedium,
                 )
               : Text(switch (player.status) {
@@ -256,10 +289,14 @@ class _FootballQuizGameScreenState
         Card(
           child: ExpansionTile(
             title: Text(
-              loc.football_quiz_progress(
-                index + 1,
-                FootballQuizGame.questionCount,
-              ),
+              index < FootballQuizGame.questionCount
+                  ? loc.football_quiz_progress(
+                      index + 1,
+                      FootballQuizGame.questionCount,
+                    )
+                  : loc.football_quiz_sudden_question(
+                      index - FootballQuizGame.questionCount + 1,
+                    ),
             ),
             subtitle: Text(question.prompt),
             leading: Icon(
@@ -277,6 +314,14 @@ class _FootballQuizGameScreenState
               if (question.choice case final choice?
                   when choice != question.correct)
                 Text(loc.football_quiz_your_option(question.options[choice])),
+              if (question.machineChoice case final machineChoice?
+                  when machineChoice >= 0 &&
+                      machineChoice < question.options.length)
+                Text(
+                  loc.football_quiz_machine_option(
+                    question.options[machineChoice],
+                  ),
+                ),
               if (question.explanation case final explanation?)
                 Text(explanation),
             ],

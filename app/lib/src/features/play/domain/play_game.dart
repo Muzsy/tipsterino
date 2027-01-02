@@ -274,5 +274,6 @@ class FootballQuizPlayGame extends PlayGame {
       game.isOpen && game.me.status == 'done' && now.isBefore(closesAt);
 
   @override
-  bool get hasResult => game.isFinished && game.me.score != null;
+  bool get hasResult =>
+      !game.isMachine && game.isFinished && game.me.score != null;
 }

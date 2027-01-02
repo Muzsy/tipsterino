@@ -2353,6 +2353,30 @@
       }
     }
   },
+  "football_quiz_machine_option": "Machine’s answer: {option}",
+  "@football_quiz_machine_option": {
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "football_quiz_sudden_death": "Sudden death ({score}–{score}) · The next difference decides!",
+  "@football_quiz_sudden_death": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "football_quiz_sudden_question": "Sudden death · Extra question {round}",
+  "@football_quiz_sudden_question": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
   "event_football_quiz_body": "{code, select, invited{You’ve been invited to a Football Quiz. Five questions. Are you in?} won{You won the Football Quiz!} lost{Your Football Quiz result is in.} draw{The Football Quiz ended in a tie.} expired{Your Football Quiz challenge has expired.} other{There is news about your Football Quiz.}}",
   "@event_football_quiz_body": {
     "placeholders": {

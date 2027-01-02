@@ -69,6 +69,8 @@ A két bónusz összege a `reward_definitions` táblában marad; a `get_app_sett
 | `card_battle_enabled` | 0 (kikapcsolva) | 7 |
 | `card_battle_machine_per_day`, `member_card_battle_machine_per_day` | 3, 10 | 7 |
 | `card_battle_answer_hours`, `card_battle_invite_seconds`, `card_battle_turn_seconds` | 24, 120, 15 | 7 |
+| `football_quiz_enabled`, `football_quiz_challenges_enabled`, `football_quiz_machine_enabled` | 0, 0, 0 (kikapcsolva) | 7 |
+| `football_quiz_answer_hours`, `football_quiz_machine_per_day`, `member_football_quiz_machine_per_day` | 24, 3, 10 | 7 |
 | `ticket_rescue_enabled` | 0 (kikapcsolva) | 7 |
 | `ticket_rescue_price`, `ticket_rescue_max_payout`, `ticket_rescues_per_month` | 30, 300, 1 | 7 |
 | `ticket_rescue_min_tips`, `ticket_rescue_days` | 3, 7 | 7 |
