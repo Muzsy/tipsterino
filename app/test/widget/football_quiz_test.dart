@@ -139,14 +139,24 @@ void main() {
     final loc = AppLocalizations.of(
       tester.element(find.byType(FootballQuizScreen)),
     )!;
-    final invite = find.widgetWithText(FilledButton, loc.football_quiz_invite);
-    await tester.scrollUntilVisible(invite, 120);
-    expect(tester.widget<FilledButton>(invite).onPressed, isNull);
+    final choose = find.widgetWithText(
+      FilledButton,
+      loc.more_less_choose_friend,
+    );
+    await tester.scrollUntilVisible(choose, 120);
+    expect(tester.widget<FilledButton>(choose).onPressed, isNull);
+    expect(find.text(loc.penalty_play), findsNothing);
     final friend = find.text('Kati');
     await tester.ensureVisible(friend);
+    await tester.pump();
     await tester.tap(friend);
     await tester.pump();
+    final invite = find.widgetWithText(
+      FilledButton,
+      loc.more_less_play_friends(1),
+    );
     expect(tester.widget<FilledButton>(invite).onPressed, isNotNull);
+    expect(find.byIcon(Icons.check_circle), findsOneWidget);
   });
 
   for (final (language, look, brightness) in const [

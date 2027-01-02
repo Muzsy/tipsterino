@@ -5,8 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/friends/domain/friend_profile.dart';
-import 'package:tipsterino/src/features/penalty/presentation/widgets/penalty_figure.dart';
-import 'package:tipsterino/src/shared/theme/app_skin.dart';
+import 'package:tipsterino/src/features/play/presentation/widgets/quick_game_opponents.dart';
 import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
@@ -54,43 +53,38 @@ class _CardBattleScreenState extends ConsumerState<CardBattleScreen> {
     final options = state.valueOrNull;
     return Scaffold(
       appBar: AppBar(title: Text(loc.card_battle_title)),
-      body: RefreshIndicator(
+      body: QuickGameSetup(
         onRefresh: () => ref
             .refresh(cardBattleOptionsProvider.future)
             .then((_) {}, onError: (_) {}),
-        child: ListView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.all(16),
-          children: [
-            const CardBattlePoster(),
-            if (options == null)
-              state.hasError && !state.isLoading
-                  ? LoadErrorCard(
-                      onRetry: () => ref.invalidate(cardBattleOptionsProvider),
-                    )
-                  : const Center(
-                      child: Padding(
-                        padding: EdgeInsets.all(16),
-                        child: CircularProgressIndicator(),
-                      ),
-                    )
-            else if (options.leagues.isEmpty)
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Text(loc.card_battle_no_data),
-                ),
-              )
-            else
-              ..._options(loc, options),
-          ],
-        ),
+        children: [
+          const CardBattlePoster(),
+          if (options == null)
+            state.hasError && !state.isLoading
+                ? LoadErrorCard(
+                    onRetry: () => ref.invalidate(cardBattleOptionsProvider),
+                  )
+                : const Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(16),
+                      child: CircularProgressIndicator(),
+                    ),
+                  )
+          else if (options.leagues.isEmpty)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(loc.card_battle_no_data),
+              ),
+            )
+          else
+            ..._options(loc, options),
+        ],
       ),
     );
   }
 
   List<Widget> _options(AppLocalizations loc, CardBattleOptions options) {
-    final textTheme = Theme.of(context).textTheme;
     final hours = ref.watch(
       appSettingsProvider.select(
         (settings) => settings.valueOrNull?['card_battle_answer_hours'],
@@ -114,107 +108,18 @@ class _CardBattleScreenState extends ConsumerState<CardBattleScreen> {
             ),
         ],
       ),
-      SectionTitle(loc.penalty_opponents),
-      _Opponent(
-        profile: null,
-        name: loc.penalty_machine,
-        hint: hasGames ? loc.penalty_machine_ready : loc.more_less_machine_used,
-        action: loc.penalty_play,
-        onTap: _isStarting || !hasGames ? null : () => _start(null),
+      QuickGameOpponents(
+        friends: options.friends,
+        hint: loc.card_battle_away_hint(hours ?? 24),
+        machineHint: hasGames
+            ? loc.penalty_machine_ready
+            : loc.more_less_machine_used,
+        onPlayMachine: hasGames ? () => _start(null) : null,
+        isStarting: _isStarting,
+        friendAction: (friend) =>
+            friend.isHere ? loc.penalty_live : loc.card_battle_send,
+        onPlayFriends: (friends) => _start(friends.single.profile),
       ),
-      for (final friend in options.friends)
-        _Opponent(
-          key: ValueKey(friend.profile.id),
-          profile: friend.profile,
-          name: friend.profile.nickname,
-          hint: friend.isHere ? loc.penalty_is_here : loc.penalty_is_away,
-          isHere: friend.isHere,
-          action: friend.isHere ? loc.penalty_live : loc.card_battle_send,
-          onTap: _isStarting ? null : () => _start(friend.profile),
-        ),
-      const SizedBox(height: 8),
-      if (options.friends.isEmpty) ...[
-        Text(loc.penalty_no_friends, style: textTheme.bodySmall),
-        const SizedBox(height: 8),
-        OutlinedButton(
-          onPressed: () => context.pushNamed('friends'),
-          child: Text(loc.penalty_add_friend),
-        ),
-      ] else
-        Text(
-          loc.card_battle_away_hint(hours ?? 24),
-          style: textTheme.bodySmall,
-        ),
     ];
-  }
-}
-
-class _Opponent extends StatelessWidget {
-  const _Opponent({
-    super.key,
-    required this.profile,
-    required this.name,
-    required this.hint,
-    required this.action,
-    required this.onTap,
-    this.isHere,
-  });
-
-  /// Null for the machine.
-  final FriendProfile? profile;
-  final String name;
-  final String hint;
-  final String action;
-  final VoidCallback? onTap;
-
-  /// Null for the machine.
-  final bool? isHere;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = AppSkin.of(context).palette;
-    final textTheme = Theme.of(context).textTheme;
-    final isHere = this.isHere;
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          child: Row(
-            spacing: 12,
-            children: [
-              PenaltyFace(profile: profile, size: 52),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: textTheme.titleMedium,
-                    ),
-                    Row(
-                      spacing: 5,
-                      children: [
-                        if (isHere != null)
-                          Icon(
-                            isHere ? Icons.circle : Icons.circle_outlined,
-                            size: 10,
-                            color: isHere ? palette.success : palette.muted,
-                          ),
-                        Flexible(child: Text(hint, style: textTheme.bodySmall)),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              FilledButton(onPressed: onTap, child: Text(action)),
-            ],
-          ),
-        ),
-      ),
-    );
   }
 }

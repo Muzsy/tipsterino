@@ -1,0 +1,20 @@
+steps:
+  - name: "Közös Flutter felület"
+    description: "Az ellenfélválasztó és az indítás a meglévő játékok belépési pontjain."
+    outputs:
+      - "canvases/quick_game_opponents.md"
+      - "codex/goals/canvases/fill_canvas_quick_game_opponents.yaml"
+      - "app/lib/src/features/play/presentation/widgets/quick_game_opponents.dart"
+      - "app/lib/src/features/more_less/presentation/screens/more_less_screen.dart"
+      - "app/lib/src/features/football_quiz/presentation/football_quiz_screen.dart"
+      - "app/lib/src/features/card_battle/presentation/screens/card_battle_screen.dart"
+      - "app/lib/src/features/penalty/presentation/screens/penalty_opponents_screen.dart"
+  - name: "Ellenőrzés és tesztoldal"
+    description: "A közös felület és az eltérő indítási módok ellenőrzése."
+    outputs:
+      - "app/test/widget/football_quiz_test.dart"
+      - "app/test/widget/penalty_test.dart"
+      - "docs/core_logic/play_tab.md"
+      - "codex/codex_checklist/quick_game_opponents.md"
+      - "codex/reports/quick_game_opponents.md"
+      - "codex/reports/quick_game_opponents.verify.log"

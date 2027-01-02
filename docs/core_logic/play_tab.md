@@ -38,6 +38,7 @@ Kapcsoló: `play_hub_enabled`, alapból 0, 2 = csak a tesztelőknek. Csak bekapc
 - **Gyors játékok:** ha van bekapcsolt gyors játék, a Tippelős játékok és a Gyors játékok külön blokkban látszanak. A játékok a Tizenegyespárbaj, a Több vagy kevesebb?, a Focikártya-csata és a Focikvíz.
 - A `quick_games_catalog_enabled` kapcsoló 0 értéknél kikapcsolt, 1-nél bekapcsolt, 2-nél csak tesztelőknek elérhető. Bekapcsolt játékközpontban egy teljes szélességű, sorsolt játék és alatta legfeljebb három különböző kompakt kártya látszik. A fül új megnyitásakor új sorrend készül, a teljes listáról visszalépve a kártyák és a görgetési pozíció megmaradnak.
 - Az **Összes játék** gomb a `/play/quick-games` oldalra visz. Ott az összes engedélyezett gyors játék függőlegesen görgethető rácsban van, mobilon két oszlopban.
+- A négy gyors játék kezdőképernyőjén a `QuickGameOpponents` jeleníti meg a barátokat, a jelenlétüket és az indítás gombját. A többszereplős játékokban legfeljebb hét barát jelölhető ki. A párbajokban egy ellenfél választható, az indítógomb az elérhető élő vagy későbbi módot jelzi. A gép csak az ezt támogató játékokban választható.
 - **Játékok:** `PlayGameTile` eredményjelző: bal oldalt a játékos, jobb oldalt az ellenfél. A kezdőlapon és a Lezárt játékoknál is ez van.
 - **Feladatok:** `PitchProgress`, a labda a kapu felé gurul.
 - **Csapat és eredmények:** `TeamAndResults`, rajzos csempék.

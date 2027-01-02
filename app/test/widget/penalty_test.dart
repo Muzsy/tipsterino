@@ -248,6 +248,7 @@ void main() {
           .onPressed,
       isNull,
     );
+    await tap(tester, find.text(_friend.nickname));
     await tap(tester, find.widgetWithText(FilledButton, loc.penalty_send));
     for (var i = 0; i < 5; i++) {
       await tap(tester, shoot('left'));
@@ -286,6 +287,7 @@ void main() {
       )
       ..answers.add(testPenalty('l1', mode: 'live', status: 'invited'));
     await pump(tester, '/penalty');
+    await tap(tester, find.text(_friend.nickname));
     await tap(tester, find.widgetWithText(FilledButton, loc.penalty_live));
     expect(penalties.started.single.shots, isNull);
     expect(find.text(loc.penalty_waiting_title), findsOneWidget);
