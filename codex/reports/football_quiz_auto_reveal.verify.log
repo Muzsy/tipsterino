@@ -1,0 +1,1293 @@
+Resolving dependencies...
+Downloading packages...
+  app_links 6.4.1 (7.2.2 available)
+  app_links_linux 1.0.3 (1.0.5 available)
+  app_links_platform_interface 2.0.2 (2.0.4 available)
+  app_links_web 1.0.4 (1.0.5 available)
+  async 2.13.0 (2.13.1 available)
+  clock 1.1.2 (1.1.3 available)
+  code_assets 1.0.0 (2.2.0 available)
+  cross_file 0.3.5+5 (0.4.1 available)
+  crypto 3.0.7 (3.0.8 available)
+  cupertino_icons 1.0.8 (2.0.0 available)
+  dart_jsonwebtoken 3.3.1 (3.4.2 available)
+  ed25519_edwards 0.3.1 (0.3.2 available)
+  flutter_riverpod 2.6.1 (3.5.0 available)
+  flutter_svg 2.3.4 (2.6.0 available)
+  functions_client 2.5.0 (2.7.2 available)
+  glob 2.1.3 (2.2.0 available)
+  go_router 17.0.1 (18.2.1 available)
+  gotrue 2.18.0 (2.27.4 available)
+  gtk 2.1.0 (2.2.0 available)
+  hooks 1.0.0 (2.2.0 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+  intl 0.20.2 (0.20.3 available)
+  jni 0.14.2 (1.3.0 available)
+  lints 6.0.0 (6.1.0 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.17.0 (1.19.0 available)
+  native_toolchain_c 0.17.4 (0.19.7 available)
+  objective_c 9.2.3 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  path_provider 2.1.5 (2.1.7 available)
+  path_provider_android 2.2.22 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.1 (2.2.3 available)
+  path_provider_platform_interface 2.1.2 (2.1.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  petitparser 7.0.2 (7.4.0 available)
+  platform 3.1.6 (3.2.0 available)
+  postgrest 2.6.0 (2.9.2 available)
+  process 5.0.5 (5.0.6 available)
+  pub_semver 2.2.0 (2.2.1 available)
+  realtime_client 2.7.0 (2.13.2 available)
+  riverpod 2.6.1 (3.5.0 available)
+  rxdart 0.27.7 (0.28.0 available)
+  sentry 9.30.2 (10.10.0 available)
+  sentry_flutter 9.30.2 (10.10.0 available)
+  shared_preferences 2.5.4 (2.5.6 available)
+  shared_preferences_android 2.4.18 (2.5.5 available)
+  shared_preferences_foundation 2.5.6 (2.6.2 available)
+  shared_preferences_platform_interface 2.4.1 (2.4.2 available)
+  sign_in_with_apple 7.0.1 (8.2.0 available)
+  source_span 1.10.1 (1.10.2 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  storage_client 2.4.1 (2.8.1 available)
+  supabase 2.10.2 (2.16.7 available)
+  supabase_flutter 2.12.0 (2.18.6 available)
+  sync_http 0.3.1 (0.3.2 available)
+  test_api 0.7.10 (0.7.16 available)
+  url_launcher 6.3.2 (6.3.3 available)
+  url_launcher_android 6.3.28 (6.3.36 available)
+  url_launcher_ios 6.3.6 (6.4.2 available)
+  url_launcher_linux 3.2.2 (3.2.3 available)
+  url_launcher_macos 3.2.5 (3.2.6 available)
+  url_launcher_web 2.4.2 (2.4.3 available)
+  url_launcher_windows 3.1.5 (3.1.7 available)
+  vector_graphics 1.3.1 (1.3.2 available)
+  vector_graphics_compiler 1.3.4 (1.3.10 available)
+  vector_math 2.2.0 (2.4.4 available)
+  vm_service 15.0.2 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+  webdriver 3.1.0 (3.2.0 available)
+  xml 7.0.1 (7.4.0 available)
+  yaml 3.1.3 (3.1.4 available)
+  yet_another_json_isolate 2.1.0 (2.1.2 available)
+Got dependencies!
+75 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Resolving dependencies...
+Downloading packages...
+  app_links 6.4.1 (7.2.2 available)
+  app_links_linux 1.0.3 (1.0.5 available)
+  app_links_platform_interface 2.0.2 (2.0.4 available)
+  app_links_web 1.0.4 (1.0.5 available)
+  async 2.13.0 (2.13.1 available)
+  clock 1.1.2 (1.1.3 available)
+  code_assets 1.0.0 (2.2.0 available)
+  cross_file 0.3.5+5 (0.4.1 available)
+  crypto 3.0.7 (3.0.8 available)
+  cupertino_icons 1.0.8 (2.0.0 available)
+  dart_jsonwebtoken 3.3.1 (3.4.2 available)
+  ed25519_edwards 0.3.1 (0.3.2 available)
+  flutter_riverpod 2.6.1 (3.5.0 available)
+  flutter_svg 2.3.4 (2.6.0 available)
+  functions_client 2.5.0 (2.7.2 available)
+  glob 2.1.3 (2.2.0 available)
+  go_router 17.0.1 (18.2.1 available)
+  gotrue 2.18.0 (2.27.4 available)
+  gtk 2.1.0 (2.2.0 available)
+  hooks 1.0.0 (2.2.0 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+  intl 0.20.2 (0.20.3 available)
+  jni 0.14.2 (1.3.0 available)
+  lints 6.0.0 (6.1.0 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.17.0 (1.19.0 available)
+  native_toolchain_c 0.17.4 (0.19.7 available)
+  objective_c 9.2.3 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  path_provider 2.1.5 (2.1.7 available)
+  path_provider_android 2.2.22 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.1 (2.2.3 available)
+  path_provider_platform_interface 2.1.2 (2.1.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  petitparser 7.0.2 (7.4.0 available)
+  platform 3.1.6 (3.2.0 available)
+  postgrest 2.6.0 (2.9.2 available)
+  process 5.0.5 (5.0.6 available)
+  pub_semver 2.2.0 (2.2.1 available)
+  realtime_client 2.7.0 (2.13.2 available)
+  riverpod 2.6.1 (3.5.0 available)
+  rxdart 0.27.7 (0.28.0 available)
+  sentry 9.30.2 (10.10.0 available)
+  sentry_flutter 9.30.2 (10.10.0 available)
+  shared_preferences 2.5.4 (2.5.6 available)
+  shared_preferences_android 2.4.18 (2.5.5 available)
+  shared_preferences_foundation 2.5.6 (2.6.2 available)
+  shared_preferences_platform_interface 2.4.1 (2.4.2 available)
+  sign_in_with_apple 7.0.1 (8.2.0 available)
+  source_span 1.10.1 (1.10.2 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  storage_client 2.4.1 (2.8.1 available)
+  supabase 2.10.2 (2.16.7 available)
+  supabase_flutter 2.12.0 (2.18.6 available)
+  sync_http 0.3.1 (0.3.2 available)
+  test_api 0.7.10 (0.7.16 available)
+  url_launcher 6.3.2 (6.3.3 available)
+  url_launcher_android 6.3.28 (6.3.36 available)
+  url_launcher_ios 6.3.6 (6.4.2 available)
+  url_launcher_linux 3.2.2 (3.2.3 available)
+  url_launcher_macos 3.2.5 (3.2.6 available)
+  url_launcher_web 2.4.2 (2.4.3 available)
+  url_launcher_windows 3.1.5 (3.1.7 available)
+  vector_graphics 1.3.1 (1.3.2 available)
+  vector_graphics_compiler 1.3.4 (1.3.10 available)
+  vector_math 2.2.0 (2.4.4 available)
+  vm_service 15.0.2 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+  webdriver 3.1.0 (3.2.0 available)
+  xml 7.0.1 (7.4.0 available)
+  yaml 3.1.3 (3.1.4 available)
+  yet_another_json_isolate 2.1.0 (2.1.2 available)
+Got dependencies!
+75 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing app...                                                
+No issues found! (ran in 4.3s)
+Resolving dependencies...
+Downloading packages...
+  app_links 6.4.1 (7.2.2 available)
+  app_links_linux 1.0.3 (1.0.5 available)
+  app_links_platform_interface 2.0.2 (2.0.4 available)
+  app_links_web 1.0.4 (1.0.5 available)
+  async 2.13.0 (2.13.1 available)
+  clock 1.1.2 (1.1.3 available)
+  code_assets 1.0.0 (2.2.0 available)
+  cross_file 0.3.5+5 (0.4.1 available)
+  crypto 3.0.7 (3.0.8 available)
+  cupertino_icons 1.0.8 (2.0.0 available)
+  dart_jsonwebtoken 3.3.1 (3.4.2 available)
+  ed25519_edwards 0.3.1 (0.3.2 available)
+  flutter_riverpod 2.6.1 (3.5.0 available)
+  flutter_svg 2.3.4 (2.6.0 available)
+  functions_client 2.5.0 (2.7.2 available)
+  glob 2.1.3 (2.2.0 available)
+  go_router 17.0.1 (18.2.1 available)
+  gotrue 2.18.0 (2.27.4 available)
+  gtk 2.1.0 (2.2.0 available)
+  hooks 1.0.0 (2.2.0 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+  intl 0.20.2 (0.20.3 available)
+  jni 0.14.2 (1.3.0 available)
+  lints 6.0.0 (6.1.0 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.17.0 (1.19.0 available)
+  native_toolchain_c 0.17.4 (0.19.7 available)
+  objective_c 9.2.3 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  path_provider 2.1.5 (2.1.7 available)
+  path_provider_android 2.2.22 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.1 (2.2.3 available)
+  path_provider_platform_interface 2.1.2 (2.1.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  petitparser 7.0.2 (7.4.0 available)
+  platform 3.1.6 (3.2.0 available)
+  postgrest 2.6.0 (2.9.2 available)
+  process 5.0.5 (5.0.6 available)
+  pub_semver 2.2.0 (2.2.1 available)
+  realtime_client 2.7.0 (2.13.2 available)
+  riverpod 2.6.1 (3.5.0 available)
+  rxdart 0.27.7 (0.28.0 available)
+  sentry 9.30.2 (10.10.0 available)
+  sentry_flutter 9.30.2 (10.10.0 available)
+  shared_preferences 2.5.4 (2.5.6 available)
+  shared_preferences_android 2.4.18 (2.5.5 available)
+  shared_preferences_foundation 2.5.6 (2.6.2 available)
+  shared_preferences_platform_interface 2.4.1 (2.4.2 available)
+  sign_in_with_apple 7.0.1 (8.2.0 available)
+  source_span 1.10.1 (1.10.2 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  storage_client 2.4.1 (2.8.1 available)
+  supabase 2.10.2 (2.16.7 available)
+  supabase_flutter 2.12.0 (2.18.6 available)
+  sync_http 0.3.1 (0.3.2 available)
+  test_api 0.7.10 (0.7.16 available)
+  url_launcher 6.3.2 (6.3.3 available)
+  url_launcher_android 6.3.28 (6.3.36 available)
+  url_launcher_ios 6.3.6 (6.4.2 available)
+  url_launcher_linux 3.2.2 (3.2.3 available)
+  url_launcher_macos 3.2.5 (3.2.6 available)
+  url_launcher_web 2.4.2 (2.4.3 available)
+  url_launcher_windows 3.1.5 (3.1.7 available)
+  vector_graphics 1.3.1 (1.3.2 available)
+  vector_graphics_compiler 1.3.4 (1.3.10 available)
+  vector_math 2.2.0 (2.4.4 available)
+  vm_service 15.0.2 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+  webdriver 3.1.0 (3.2.0 available)
+  xml 7.0.1 (7.4.0 available)
+  yaml 3.1.3 (3.1.4 available)
+  yet_another_json_isolate 2.1.0 (2.1.2 available)
+Got dependencies!
+75 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /home/muszy/projects/tipsterino-vps/app/test/widget/one_line_labels_test.dart
+00:00 +0: /home/muszy/projects/tipsterino-vps/app/test/widget/one_line_labels_test.dart: a long label stays in one line in the look stickers
+00:01 +1: /home/muszy/projects/tipsterino-vps/app/test/widget/one_line_labels_test.dart: a long label stays in one line in the look stickers
+00:01 +2: /home/muszy/projects/tipsterino-vps/app/test/widget/one_line_labels_test.dart: a long label stays in one line in the look stickers
+00:01 +2: /home/muszy/projects/tipsterino-vps/app/test/widget/own_leagues_test.dart: what could not be saved goes up at the next start
+Saving the own leagues to the account failed: Bad state: offline
+Refreshing the own leagues failed: Bad state: offline
+00:01 +3: /home/muszy/projects/tipsterino-vps/app/test/widget/one_line_labels_test.dart: a long label stays in one line in the look stickers
+00:01 +4: /home/muszy/projects/tipsterino-vps/app/test/widget/one_line_labels_test.dart: a long label stays in one line in the look stickers
+00:01 +5: /home/muszy/projects/tipsterino-vps/app/test/widget/one_line_labels_test.dart: a long label stays in one line in the look stickers
+00:01 +6: /home/muszy/projects/tipsterino-vps/app/test/widget/one_line_labels_test.dart: a long label stays in one line in the look stickers
+00:01 +7: /home/muszy/projects/tipsterino-vps/app/test/widget/one_line_labels_test.dart: a long label stays in one line in the look stickers
+00:01 +8: /home/muszy/projects/tipsterino-vps/app/test/widget/one_line_labels_test.dart: a long label stays in one line in the look stickers
+00:01 +9: /home/muszy/projects/tipsterino-vps/app/test/widget/one_line_labels_test.dart: a long label stays in one line in the look stands
+00:02 +10: /home/muszy/projects/tipsterino-vps/app/test/widget/one_line_labels_test.dart: a long label stays in one line in the look buttons
+00:02 +11: /home/muszy/projects/tipsterino-vps/app/test/widget/one_line_labels_test.dart: a long label stays in one line in the look comic
+00:02 +12: /home/muszy/projects/tipsterino-vps/app/test/widget/one_line_labels_test.dart: a long label stays in one line in the look arcade
+00:02 +13: /home/muszy/projects/tipsterino-vps/app/test/widget/one_line_labels_test.dart: a long label stays in one line in the look calm
+00:03 +14: /home/muszy/projects/tipsterino-vps/app/test/widget/one_line_labels_test.dart: short labels keep their size
+00:08 +15: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: submits the slip, opens the ticket and empties the slip
+00:09 +16: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: submits the slip, opens the ticket and empties the slip
+00:12 +17: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: submits the slip, opens the ticket and empties the slip
+00:13 +18: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: submits the slip, opens the ticket and empties the slip
+00:13 +19: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: submits the slip, opens the ticket and empties the slip
+00:14 +20: /home/muszy/projects/tipsterino-vps/app/test/widget/match_page_test.dart: a guest opens a coming match and can still tip on it
+00:14 +21: /home/muszy/projects/tipsterino-vps/app/test/widget/match_page_test.dart: a guest opens a coming match and can still tip on it
+00:15 +22: /home/muszy/projects/tipsterino-vps/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:15 +23: /home/muszy/projects/tipsterino-vps/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:15 +24: /home/muszy/projects/tipsterino-vps/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:15 +25: /home/muszy/projects/tipsterino-vps/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:16 +26: /home/muszy/projects/tipsterino-vps/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:16 +27: /home/muszy/projects/tipsterino-vps/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:16 +28: /home/muszy/projects/tipsterino-vps/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:16 +29: /home/muszy/projects/tipsterino-vps/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:17 +30: /home/muszy/projects/tipsterino-vps/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:17 +31: /home/muszy/projects/tipsterino-vps/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:17 +32: /home/muszy/projects/tipsterino-vps/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:17 +33: /home/muszy/projects/tipsterino-vps/app/test/widget/look_test.dart: the chosen look is applied and kept after a restart
+00:17 +34: /home/muszy/projects/tipsterino-vps/app/test/widget/football_quiz_test.dart: five shared questions and a delayed result in hu
+00:18 +35: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: the stake is checked against the limits and the balance
+00:18 +36: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: the stake is checked against the limits and the balance
+00:18 +37: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: the stake is checked against the limits and the balance
+00:18 +38: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: the stake is checked against the limits and the balance
+00:19 +39: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: the stake is checked against the limits and the balance
+00:19 +40: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: the stake is checked against the limits and the balance
+00:19 +41: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: the stake is checked against the limits and the balance
+00:19 +42: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: the stake is checked against the limits and the balance
+00:19 +43: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: the stake is checked against the limits and the balance
+00:19 +44: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: the stake is checked against the limits and the balance
+00:19 +45: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: the stake is checked against the limits and the balance
+00:19 +46: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: the stake is checked against the limits and the balance
+00:19 +47: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:19 +48: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:19 +49: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:19 +50: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:19 +51: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:19 +52: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:19 +53: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:19 +54: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:19 +55: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:19 +56: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +57: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +58: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +59: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +60: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +61: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +62: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +63: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +64: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +65: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +66: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +67: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +68: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +69: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +70: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +71: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +72: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +73: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +74: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +75: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +76: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +77: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +78: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +79: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +80: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +81: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +82: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +83: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +84: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +85: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +86: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +87: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +88: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +89: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +90: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +91: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:20 +92: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:21 +93: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:22 +94: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: coming back to an old page offers the new release
+00:23 +95: /home/muszy/projects/tipsterino-vps/app/test/widget/tasks_test.dart: shows the level, and the tasks with progress and time left
+00:24 +96: /home/muszy/projects/tipsterino-vps/app/test/widget/tasks_test.dart: shows the level, and the tasks with progress and time left
+00:25 +97: /home/muszy/projects/tipsterino-vps/app/test/widget/leaderboard_test.dart: shows places, results and what the user still needs
+00:25 +98: /home/muszy/projects/tipsterino-vps/app/test/widget/leaderboard_test.dart: shows places, results and what the user still needs
+00:26 +99: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_filter_test.dart: filter bar toggles events
+00:26 +100: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_filter_test.dart: filter bar toggles events
+00:26 +101: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_filter_test.dart: filter bar toggles events
+00:26 +102: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_filter_test.dart: filter bar toggles events
+00:26 +103: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_filter_test.dart: filter bar toggles events
+00:26 +103: /home/muszy/projects/tipsterino-vps/app/test/widget/app_update_test.dart: no answer changes nothing
+Checking for a new release failed: offline
+00:26 +104: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_filter_test.dart: filter bar toggles events
+00:26 +105: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: something is bought, used and taken off
+00:27 +106: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: something is bought, used and taken off
+00:27 +107: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: something is bought, used and taken off
+00:27 +108: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: something is bought, used and taken off
+00:27 +109: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: something is bought, used and taken off
+00:27 +110: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: something is bought, used and taken off
+00:28 +111: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: something is bought, used and taken off
+00:28 +112: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: something is bought, used and taken off
+00:28 +112: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: a lost answer is asked again with the same request
+Submitting the ticket got no answer: Exception: offline
+Submitting the ticket got no answer: Exception: offline
+00:29 +113: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: something is bought, used and taken off
+00:29 +114: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: something is bought, used and taken off
+00:29 +115: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: something is bought, used and taken off
+00:29 +116: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: something is bought, used and taken off
+00:29 +117: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: something is bought, used and taken off
+00:30 +118: /home/muszy/projects/tipsterino-vps/app/test/widget/leaderboard_test.dart: the first three stand on a podium, in every look
+00:30 +119: /home/muszy/projects/tipsterino-vps/app/test/widget/leaderboard_test.dart: the first three stand on a podium, in every look
+00:30 +120: /home/muszy/projects/tipsterino-vps/app/test/widget/leaderboard_test.dart: the first three stand on a podium, in every look
+00:30 +121: /home/muszy/projects/tipsterino-vps/app/test/widget/leaderboard_test.dart: the first three stand on a podium, in every look
+00:30 +122: /home/muszy/projects/tipsterino-vps/app/test/widget/leaderboard_test.dart: the first three stand on a podium, in every look
+00:30 +123: /home/muszy/projects/tipsterino-vps/app/test/widget/leaderboard_test.dart: the first three stand on a podium, in every look
+00:30 +124: /home/muszy/projects/tipsterino-vps/app/test/widget/leaderboard_test.dart: the first three stand on a podium, in every look
+00:30 +125: /home/muszy/projects/tipsterino-vps/app/test/widget/leaderboard_test.dart: the first three stand on a podium, in every look
+00:31 +126: /home/muszy/projects/tipsterino-vps/app/test/widget/leaderboard_test.dart: the first three stand on a podium, in every look
+00:31 +127: /home/muszy/projects/tipsterino-vps/app/test/widget/leaderboard_test.dart: the first three stand on a podium, in every look
+00:31 +128: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: ducks fly when something is bought, and a tap skips them
+00:31 +129: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: ducks fly when something is bought, and a tap skips them
+00:31 +130: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: ducks fly when something is bought, and a tap skips them
+00:31 +131: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: ducks fly when something is bought, and a tap skips them
+00:32 +132: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: the ticket list: both tabs, details, paging
+00:32 +133: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: the ticket list: both tabs, details, paging
+00:32 +134: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: the ticket list: both tabs, details, paging
+00:32 +135: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: the ticket list: both tabs, details, paging
+00:33 +136: /home/muszy/projects/tipsterino-vps/app/test/widget/bet_slip_screen_test.dart: the ticket list: both tabs, details, paging
+00:33 +137: /home/muszy/projects/tipsterino-vps/app/test/widget/leaderboard_test.dart: a guest is asked to sign in, on the home screen too
+00:33 +138: /home/muszy/projects/tipsterino-vps/app/test/widget/leaderboard_test.dart: a guest is asked to sign in, on the home screen too
+00:34 +139: /home/muszy/projects/tipsterino-vps/app/test/widget/leaderboard_test.dart: a guest is asked to sign in, on the home screen too
+00:34 +140: /home/muszy/projects/tipsterino-vps/app/test/widget/leaderboard_test.dart: a guest is asked to sign in, on the home screen too
+00:34 +141: /home/muszy/projects/tipsterino-vps/app/test/widget/tip_helper_test.dart: nothing of it shows while it is switched off
+00:35 +142: /home/muszy/projects/tipsterino-vps/app/test/widget/tip_helper_test.dart: nothing of it shows while it is switched off
+00:35 +143: /home/muszy/projects/tipsterino-vps/app/test/widget/tip_helper_test.dart: nothing of it shows while it is switched off
+00:35 +144: /home/muszy/projects/tipsterino-vps/app/test/widget/tip_helper_test.dart: nothing of it shows while it is switched off
+00:35 +145: /home/muszy/projects/tipsterino-vps/app/test/widget/tip_helper_test.dart: nothing of it shows while it is switched off
+00:35 +146: /home/muszy/projects/tipsterino-vps/app/test/widget/tip_helper_test.dart: nothing of it shows while it is switched off
+00:36 +147: /home/muszy/projects/tipsterino-vps/app/test/widget/tip_helper_test.dart: nothing of it shows while it is switched off
+00:36 +148: /home/muszy/projects/tipsterino-vps/app/test/widget/tip_helper_test.dart: nothing of it shows while it is switched off
+00:36 +149: /home/muszy/projects/tipsterino-vps/app/test/widget/tip_helper_test.dart: nothing of it shows while it is switched off
+00:36 +150: /home/muszy/projects/tipsterino-vps/app/test/widget/tip_helper_test.dart: nothing of it shows while it is switched off
+00:37 +151: /home/muszy/projects/tipsterino-vps/app/test/widget/tip_helper_test.dart: nothing of it shows while it is switched off
+00:38 +152: /home/muszy/projects/tipsterino-vps/app/test/widget/tip_helper_test.dart: nothing of it shows while it is switched off
+00:38 +153: /home/muszy/projects/tipsterino-vps/app/test/widget/auth_signup_wizard_step1_test.dart: Step 1 Next button enables after email+password rules
+00:38 +154: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: a finished challenge shows the points and what was bought
+00:38 +155: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: a finished challenge shows the points and what was bought
+00:38 +156: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: a finished challenge shows the points and what was bought
+00:39 +157: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: a finished challenge shows the points and what was bought
+00:39 +158: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: a finished challenge shows the points and what was bought
+00:39 +158: /home/muszy/projects/tipsterino-vps/app/test/widget/account_display_test.dart: a choice made offline is saved later
+Keeping the look for the account failed: Bad state: offline
+00:39 +159: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: a finished challenge shows the points and what was bought
+00:39 +160: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: a finished challenge shows the points and what was bought
+00:39 +161: /home/muszy/projects/tipsterino-vps/app/test/widget/shop_test.dart: a finished challenge shows the points and what was bought
+00:39 +162: /home/muszy/projects/tipsterino-vps/app/test/widget/delete_account_test.dart: a refusal or an error keeps the user signed in
+00:39 +163: /home/muszy/projects/tipsterino-vps/app/test/widget/tip_helper_test.dart: the facts fold to a line, only on the match with facts
+00:40 +164: /home/muszy/projects/tipsterino-vps/app/test/widget/tip_helper_test.dart: the facts fold to a line, only on the match with facts
+00:40 +165: /home/muszy/projects/tipsterino-vps/app/test/widget/wallet_screens_test.dart: the balance on the home screen opens the transactions
+00:40 +166: /home/muszy/projects/tipsterino-vps/app/test/widget/wallet_screens_test.dart: the balance on the home screen opens the transactions
+00:41 +167: /home/muszy/projects/tipsterino-vps/app/test/widget/wallet_screens_test.dart: the balance on the home screen opens the transactions
+00:41 +168: /home/muszy/projects/tipsterino-vps/app/test/widget/wallet_screens_test.dart: the balance on the home screen opens the transactions
+00:42 +169: /home/muszy/projects/tipsterino-vps/app/test/widget/wallet_screens_test.dart: the balance on the home screen opens the transactions
+00:42 +170: /home/muszy/projects/tipsterino-vps/app/test/widget/wallet_screens_test.dart: the balance on the home screen opens the transactions
+00:42 +171: /home/muszy/projects/tipsterino-vps/app/test/widget/wallet_screens_test.dart: the balance on the home screen opens the transactions
+00:42 +172: /home/muszy/projects/tipsterino-vps/app/test/widget/wallet_screens_test.dart: the balance on the home screen opens the transactions
+00:42 +173: /home/muszy/projects/tipsterino-vps/app/test/widget/wallet_screens_test.dart: the balance on the home screen opens the transactions
+00:43 +174: /home/muszy/projects/tipsterino-vps/app/test/widget/wallet_screens_test.dart: the balance on the home screen opens the transactions
+00:43 +175: /home/muszy/projects/tipsterino-vps/app/test/widget/wallet_screens_test.dart: the balance on the home screen opens the transactions
+00:43 +176: /home/muszy/projects/tipsterino-vps/app/test/widget/wallet_screens_test.dart: the balance on the home screen opens the transactions
+00:43 +177: /home/muszy/projects/tipsterino-vps/app/test/widget/menu_pages_test.dart: A finger pulls in the page beside
+00:43 +178: /home/muszy/projects/tipsterino-vps/app/test/widget/menu_pages_test.dart: A finger pulls in the page beside
+00:43 +179: /home/muszy/projects/tipsterino-vps/app/test/widget/menu_pages_test.dart: A finger pulls in the page beside
+00:43 +180: /home/muszy/projects/tipsterino-vps/app/test/widget/menu_pages_test.dart: A finger pulls in the page beside
+00:43 +181: /home/muszy/projects/tipsterino-vps/app/test/widget/menu_pages_test.dart: A finger pulls in the page beside
+00:43 +182: /home/muszy/projects/tipsterino-vps/app/test/widget/menu_pages_test.dart: A finger pulls in the page beside
+00:44 +183: /home/muszy/projects/tipsterino-vps/app/test/widget/menu_pages_test.dart: A finger pulls in the page beside
+00:44 +184: /home/muszy/projects/tipsterino-vps/app/test/widget/menu_pages_test.dart: A finger pulls in the page beside
+00:45 +185: /home/muszy/projects/tipsterino-vps/app/test/widget/menu_pages_test.dart: A finger pulls in the page beside
+00:45 +186: /home/muszy/projects/tipsterino-vps/app/test/widget/menu_pages_test.dart: A finger pulls in the page beside
+00:45 +187: /home/muszy/projects/tipsterino-vps/app/test/widget/menu_pages_test.dart: A finger pulls in the page beside
+00:45 +188: /home/muszy/projects/tipsterino-vps/app/test/widget/menu_pages_test.dart: A finger pulls in the page beside
+00:45 +189: /home/muszy/projects/tipsterino-vps/app/test/widget/machine_test.dart: tips on every match can be saved from the home screen
+00:45 +190: /home/muszy/projects/tipsterino-vps/app/test/widget/machine_test.dart: tips on every match can be saved from the home screen
+00:46 +191: /home/muszy/projects/tipsterino-vps/app/test/widget/machine_test.dart: tips on every match can be saved from the home screen
+00:46 +192: /home/muszy/projects/tipsterino-vps/app/test/widget/machine_test.dart: tips on every match can be saved from the home screen
+00:46 +193: /home/muszy/projects/tipsterino-vps/app/test/widget/machine_test.dart: tips on every match can be saved from the home screen
+00:46 +194: /home/muszy/projects/tipsterino-vps/app/test/widget/machine_test.dart: tips on every match can be saved from the home screen
+00:46 +195: /home/muszy/projects/tipsterino-vps/app/test/widget/machine_test.dart: tips on every match can be saved from the home screen
+00:46 +196: /home/muszy/projects/tipsterino-vps/app/test/widget/machine_test.dart: tips on every match can be saved from the home screen
+00:47 +197: /home/muszy/projects/tipsterino-vps/app/test/widget/machine_test.dart: tips on every match can be saved from the home screen
+00:47 +198: /home/muszy/projects/tipsterino-vps/app/test/widget/machine_test.dart: tips on every match can be saved from the home screen
+00:47 +199: /home/muszy/projects/tipsterino-vps/app/test/widget/machine_test.dart: tips on every match can be saved from the home screen
+00:47 +200: /home/muszy/projects/tipsterino-vps/app/test/widget/machine_test.dart: tips on every match can be saved from the home screen
+00:48 +201: /home/muszy/projects/tipsterino-vps/app/test/widget/machine_test.dart: tips on every match can be saved from the home screen
+00:48 +202: /home/muszy/projects/tipsterino-vps/app/test/widget/machine_test.dart: tips on every match can be saved from the home screen
+00:48 +203: /home/muszy/projects/tipsterino-vps/app/test/widget/machine_test.dart: tips on every match can be saved from the home screen
+00:48 +204: /home/muszy/projects/tipsterino-vps/app/test/widget/machine_test.dart: tips on every match can be saved from the home screen
+00:48 +205: /home/muszy/projects/tipsterino-vps/app/test/widget/machine_test.dart: tips on every match can be saved from the home screen
+00:48 +206: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_mark_all_read_test.dart: mark all read honors current filter and shows snackbar
+00:48 +207: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_mark_all_read_test.dart: mark all read honors current filter and shows snackbar
+00:49 +208: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_mark_all_read_test.dart: mark all read honors current filter and shows snackbar
+00:50 +209: /home/muszy/projects/tipsterino-vps/app/test/widget/menu_pages_test.dart: The tickets change their two lists first
+00:50 +210: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:50 +211: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:50 +212: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:51 +213: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:51 +214: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:51 +215: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:51 +216: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:52 +217: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:52 +218: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:52 +219: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:53 +220: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:53 +221: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:53 +222: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:53 +223: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:53 +224: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:53 +225: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:53 +226: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:53 +227: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:54 +228: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:54 +229: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:54 +230: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:54 +231: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:54 +231: /home/muszy/projects/tipsterino-vps/app/test/widget/matches_screen_test.dart: own leagues without the leagues every match is open
+Loading the leagues failed: Exception: offline
+00:54 +232: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_route_visibility_guard_test.dart: polling refresh stops when route hidden behind dialog
+00:54 +233: /home/muszy/projects/tipsterino-vps/app/test/widget/league_test.dart: a guest opens the table from the match list
+00:55 +234: /home/muszy/projects/tipsterino-vps/app/test/widget/league_test.dart: a guest opens the table from the match list
+00:55 +235: /home/muszy/projects/tipsterino-vps/app/test/widget/league_test.dart: a guest opens the table from the match list
+00:55 +236: /home/muszy/projects/tipsterino-vps/app/test/widget/league_test.dart: a guest opens the table from the match list
+00:55 +237: /home/muszy/projects/tipsterino-vps/app/test/widget/league_test.dart: a guest opens the table from the match list
+00:56 +238: /home/muszy/projects/tipsterino-vps/app/test/widget/league_test.dart: a guest opens the table from the match list
+00:57 +239: /home/muszy/projects/tipsterino-vps/app/test/widget/machine_test.dart: without a round of the week a game can be started on chosen matches
+00:57 +240: /home/muszy/projects/tipsterino-vps/app/test/widget/auth_callback_screen_test.dart: success state surfaces continue CTA
+00:58 +241: /home/muszy/projects/tipsterino-vps/app/test/widget/cups_test.dart: nothing opens while cups are switched off
+00:58 +242: /home/muszy/projects/tipsterino-vps/app/test/widget/cups_test.dart: nothing opens while cups are switched off
+00:58 +243: /home/muszy/projects/tipsterino-vps/app/test/widget/cups_test.dart: nothing opens while cups are switched off
+00:59 +244: /home/muszy/projects/tipsterino-vps/app/test/widget/cups_test.dart: nothing opens while cups are switched off
+00:59 +245: /home/muszy/projects/tipsterino-vps/app/test/widget/cups_test.dart: nothing opens while cups are switched off
+00:59 +246: /home/muszy/projects/tipsterino-vps/app/test/widget/cups_test.dart: nothing opens while cups are switched off
+00:59 +247: /home/muszy/projects/tipsterino-vps/app/test/widget/cups_test.dart: nothing opens while cups are switched off
+01:00 +248: /home/muszy/projects/tipsterino-vps/app/test/widget/cups_test.dart: nothing opens while cups are switched off
+01:01 +249: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: nothing of it shows while it is switched off
+01:01 +250: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: nothing of it shows while it is switched off
+01:02 +251: /home/muszy/projects/tipsterino-vps/app/test/widget/profile_screens_test.dart: own profile: statistics and a new avatar
+01:02 +252: /home/muszy/projects/tipsterino-vps/app/test/widget/profile_screens_test.dart: own profile: statistics and a new avatar
+01:03 +253: /home/muszy/projects/tipsterino-vps/app/test/widget/profile_screens_test.dart: own profile: statistics and a new avatar
+01:04 +254: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+01:04 +255: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+01:05 +256: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+01:05 +257: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+01:06 +258: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+01:06 +259: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+01:06 +260: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+01:06 +261: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+01:07 +262: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+01:08 +263: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+01:08 +264: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+01:08 +265: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+01:09 +266: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+01:09 +267: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+01:10 +268: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+01:10 +269: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+01:11 +270: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+01:11 +271: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: nothing of teams is shown while they are off
+01:11 +272: /home/muszy/projects/tipsterino-vps/app/test/widget/challenges_test.dart: the tips of the slip go into a new challenge
+01:11 +273: /home/muszy/projects/tipsterino-vps/app/test/widget/challenges_test.dart: the tips of the slip go into a new challenge
+01:11 +274: /home/muszy/projects/tipsterino-vps/app/test/widget/challenges_test.dart: the tips of the slip go into a new challenge
+01:12 +275: /home/muszy/projects/tipsterino-vps/app/test/widget/challenges_test.dart: the tips of the slip go into a new challenge
+01:12 +276: /home/muszy/projects/tipsterino-vps/app/test/widget/challenges_test.dart: the tips of the slip go into a new challenge
+01:12 +277: /home/muszy/projects/tipsterino-vps/app/test/widget/profile_screens_test.dart: the button follows the relation
+01:13 +278: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: a team is created from the profile
+01:13 +279: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: a team is created from the profile
+01:14 +280: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: no name of a gift breaks inside a word
+01:14 +281: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: no name of a gift breaks inside a word
+01:14 +282: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: no name of a gift breaks inside a word
+01:14 +283: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: no name of a gift breaks inside a word
+01:14 +284: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: no name of a gift breaks inside a word
+01:15 +285: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: no name of a gift breaks inside a word
+01:15 +286: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: no name of a gift breaks inside a word
+01:15 +286: /home/muszy/projects/tipsterino-vps/app/test/widget/challenges_test.dart: a friend is challenged on the chosen matches
+Creating the challenge failed: Exception: offline
+01:16 +287: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: no name of a gift breaks inside a word
+01:16 +288: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: no name of a gift breaks inside a word
+01:16 +289: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: no name of a gift breaks inside a word
+01:17 +290: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: no name of a gift breaks inside a word
+01:17 +291: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: no name of a gift breaks inside a word
+01:17 +292: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: no name of a gift breaks inside a word
+01:17 +293: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: no name of a gift breaks inside a word
+01:17 +294: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: no name of a gift breaks inside a word
+01:17 +295: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: no name of a gift breaks inside a word
+01:17 +296: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: no name of a gift breaks inside a word
+01:17 +297: /home/muszy/projects/tipsterino-vps/app/test/widget/gifts_test.dart: no name of a gift breaks inside a word
+01:17 +298: /home/muszy/projects/tipsterino-vps/app/test/widget/challenges_test.dart: something new on a closed challenge opens the closed ones when none is open
+01:17 +299: /home/muszy/projects/tipsterino-vps/app/test/widget/challenges_test.dart: something new on a closed challenge opens the closed ones when none is open
+01:17 +300: /home/muszy/projects/tipsterino-vps/app/test/widget/level_rewards_test.dart: one call for the avatars of a screen, with their frames
+01:18 +301: /home/muszy/projects/tipsterino-vps/app/test/widget/level_rewards_test.dart: one call for the avatars of a screen, with their frames
+01:18 +302: /home/muszy/projects/tipsterino-vps/app/test/widget/level_rewards_test.dart: one call for the avatars of a screen, with their frames
+01:18 +303: /home/muszy/projects/tipsterino-vps/app/test/widget/level_rewards_test.dart: one call for the avatars of a screen, with their frames
+01:18 +304: /home/muszy/projects/tipsterino-vps/app/test/widget/level_rewards_test.dart: one call for the avatars of a screen, with their frames
+01:18 +305: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: who changed team waits for the next week
+01:19 +306: /home/muszy/projects/tipsterino-vps/app/test/widget/cups_test.dart: the link leads into the cup
+01:19 +307: /home/muszy/projects/tipsterino-vps/app/test/widget/cups_test.dart: the link leads into the cup
+01:19 +308: /home/muszy/projects/tipsterino-vps/app/test/widget/cups_test.dart: the link leads into the cup
+01:19 +309: /home/muszy/projects/tipsterino-vps/app/test/widget/profile_screens_test.dart: a page inside another app has to be opened in the browser
+01:19 +310: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: after the kickoff the points and the tips are shown
+01:20 +311: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: after the kickoff the points and the tips are shown
+01:20 +312: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: after the kickoff the points and the tips are shown
+01:20 +313: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: after the kickoff the points and the tips are shown
+01:20 +314: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_daily_bonus_test.dart: daily bonus events render localized copy and mark read flows
+01:21 +315: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_daily_bonus_test.dart: daily bonus events render localized copy and mark read flows
+01:21 +316: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_daily_bonus_test.dart: daily bonus events render localized copy and mark read flows
+01:21 +317: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_daily_bonus_test.dart: daily bonus events render localized copy and mark read flows
+01:21 +318: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_daily_bonus_test.dart: daily bonus events render localized copy and mark read flows
+01:22 +319: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_daily_bonus_test.dart: daily bonus events render localized copy and mark read flows
+01:22 +320: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_daily_bonus_test.dart: daily bonus events render localized copy and mark read flows
+01:22 +321: /home/muszy/projects/tipsterino-vps/app/test/widget/notices_test.dart: what was there at the start is only counted
+01:23 +322: /home/muszy/projects/tipsterino-vps/app/test/widget/notices_test.dart: what was there at the start is only counted
+01:23 +323: /home/muszy/projects/tipsterino-vps/app/test/widget/notices_test.dart: what was there at the start is only counted
+01:24 +324: /home/muszy/projects/tipsterino-vps/app/test/widget/notices_test.dart: what was there at the start is only counted
+01:24 +325: /home/muszy/projects/tipsterino-vps/app/test/widget/notices_test.dart: what was there at the start is only counted
+01:25 +326: /home/muszy/projects/tipsterino-vps/app/test/widget/notices_test.dart: what was there at the start is only counted
+01:25 +327: /home/muszy/projects/tipsterino-vps/app/test/widget/wide_window_test.dart: a narrow window has the menu at the bottom
+01:26 +328: /home/muszy/projects/tipsterino-vps/app/test/widget/wide_window_test.dart: a narrow window has the menu at the bottom
+01:26 +329: /home/muszy/projects/tipsterino-vps/app/test/widget/wide_window_test.dart: a narrow window has the menu at the bottom
+01:26 +330: /home/muszy/projects/tipsterino-vps/app/test/widget/wide_window_test.dart: a narrow window has the menu at the bottom
+01:26 +330: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: after signing up a team link leads into the team or tells why not
+Loading the invite of the registration failed: Exception: offline
+01:26 +331: /home/muszy/projects/tipsterino-vps/app/test/widget/wide_window_test.dart: a narrow window has the menu at the bottom
+01:26 +332: /home/muszy/projects/tipsterino-vps/app/test/widget/wide_window_test.dart: a narrow window has the menu at the bottom
+01:26 +333: /home/muszy/projects/tipsterino-vps/app/test/widget/wide_window_test.dart: a narrow window has the menu at the bottom
+01:26 +334: /home/muszy/projects/tipsterino-vps/app/test/widget/notices_test.dart: a new message shows its sender and opens the chat
+01:26 +335: /home/muszy/projects/tipsterino-vps/app/test/widget/notices_test.dart: a new message shows its sender and opens the chat
+01:26 +336: /home/muszy/projects/tipsterino-vps/app/test/widget/notices_test.dart: a new message shows its sender and opens the chat
+01:26 +337: /home/muszy/projects/tipsterino-vps/app/test/widget/notices_test.dart: a new message shows its sender and opens the chat
+01:26 +338: /home/muszy/projects/tipsterino-vps/app/test/widget/notices_test.dart: a new message shows its sender and opens the chat
+01:27 +339: /home/muszy/projects/tipsterino-vps/app/test/widget/notices_test.dart: a new message shows its sender and opens the chat
+01:27 +340: /home/muszy/projects/tipsterino-vps/app/test/widget/notices_test.dart: a new message shows its sender and opens the chat
+01:27 +341: /home/muszy/projects/tipsterino-vps/app/test/widget/wide_window_test.dart: a 900.0 wide window has a side menu that works
+01:27 +342: /home/muszy/projects/tipsterino-vps/app/test/widget/challenges_test.dart: no rematch with someone who is not a friend any more
+01:28 +343: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: a team invite leads into the team
+01:28 +344: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: a team invite leads into the team
+01:28 +345: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: a team invite leads into the team
+01:28 +346: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: a team invite leads into the team
+01:29 +347: /home/muszy/projects/tipsterino-vps/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+01:29 +348: /home/muszy/projects/tipsterino-vps/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+01:29 +349: /home/muszy/projects/tipsterino-vps/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+01:30 +349: /home/muszy/projects/tipsterino-vps/app/test/widget/challenges_test.dart: questions are answered one by one, next to the tips
+Answering a match question failed: Exception: offline
+01:30 +350: /home/muszy/projects/tipsterino-vps/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+01:30 +351: /home/muszy/projects/tipsterino-vps/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+01:30 +352: /home/muszy/projects/tipsterino-vps/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+01:31 +353: /home/muszy/projects/tipsterino-vps/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+01:31 +354: /home/muszy/projects/tipsterino-vps/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+01:31 +355: /home/muszy/projects/tipsterino-vps/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+01:31 +356: /home/muszy/projects/tipsterino-vps/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+01:32 +357: /home/muszy/projects/tipsterino-vps/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+01:32 +358: /home/muszy/projects/tipsterino-vps/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+01:32 +359: /home/muszy/projects/tipsterino-vps/app/test/widget/match_feed_test.dart: nothing is seen while the feature is off
+01:33 +360: /home/muszy/projects/tipsterino-vps/app/test/widget/changing_room_test.dart: a hat is put on and taken off
+01:33 +361: /home/muszy/projects/tipsterino-vps/app/test/widget/changing_room_test.dart: a hat is put on and taken off
+01:33 +362: /home/muszy/projects/tipsterino-vps/app/test/widget/changing_room_test.dart: a hat is put on and taken off
+01:34 +363: /home/muszy/projects/tipsterino-vps/app/test/widget/changing_room_test.dart: a hat is put on and taken off
+01:34 +364: /home/muszy/projects/tipsterino-vps/app/test/widget/changing_room_test.dart: a hat is put on and taken off
+01:35 +365: /home/muszy/projects/tipsterino-vps/app/test/widget/changing_room_test.dart: a hat is put on and taken off
+01:35 +366: /home/muszy/projects/tipsterino-vps/app/test/widget/changing_room_test.dart: a hat is put on and taken off
+01:35 +367: /home/muszy/projects/tipsterino-vps/app/test/widget/changing_room_test.dart: a hat is put on and taken off
+01:35 +368: /home/muszy/projects/tipsterino-vps/app/test/widget/changing_room_test.dart: a hat is put on and taken off
+01:35 +369: /home/muszy/projects/tipsterino-vps/app/test/widget/changing_room_test.dart: a hat is put on and taken off
+01:36 +370: /home/muszy/projects/tipsterino-vps/app/test/widget/changing_room_test.dart: a hat is put on and taken off
+01:36 +371: /home/muszy/projects/tipsterino-vps/app/test/widget/notices_test.dart: a new invitation into a team opens the page of the team
+01:36 +372: /home/muszy/projects/tipsterino-vps/app/test/widget/notices_test.dart: a new invitation into a team opens the page of the team
+01:36 +373: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+01:37 +374: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+01:37 +375: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+01:37 +376: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+01:38 +377: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+01:39 +378: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+01:39 +379: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+01:40 +380: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+01:40 +381: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+01:40 +382: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+01:40 +383: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+01:41 +384: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_mark_all_read_partial_failure_test.dart: mark all read partial failure keeps failed items unread
+01:41 +385: /home/muszy/projects/tipsterino-vps/app/test/widget/badges_test.dart: own profile: earned and missing badges, details on a tap
+01:41 +386: /home/muszy/projects/tipsterino-vps/app/test/widget/badges_test.dart: own profile: earned and missing badges, details on a tap
+01:41 +387: /home/muszy/projects/tipsterino-vps/app/test/widget/badges_test.dart: own profile: earned and missing badges, details on a tap
+01:41 +388: /home/muszy/projects/tipsterino-vps/app/test/widget/badges_test.dart: own profile: earned and missing badges, details on a tap
+01:42 +389: /home/muszy/projects/tipsterino-vps/app/test/widget/badges_test.dart: own profile: earned and missing badges, details on a tap
+01:42 +390: /home/muszy/projects/tipsterino-vps/app/test/widget/badges_test.dart: own profile: earned and missing badges, details on a tap
+01:42 +391: /home/muszy/projects/tipsterino-vps/app/test/widget/changing_room_test.dart: an avatar, a frame, a colour and a title
+01:42 +392: /home/muszy/projects/tipsterino-vps/app/test/widget/changing_room_test.dart: an avatar, a frame, a colour and a title
+01:44 +393: /home/muszy/projects/tipsterino-vps/app/test/widget/changing_room_test.dart: an avatar, a frame, a colour and a title
+01:44 +394: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: no look breaks the name of a team inside a word
+01:44 +395: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: no look breaks the name of a team inside a word
+01:45 +396: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: no look breaks the name of a team inside a word
+01:45 +397: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: no look breaks the name of a team inside a word
+01:45 +398: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: no look breaks the name of a team inside a word
+01:46 +399: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: no look breaks the name of a team inside a word
+01:46 +400: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: no look breaks the name of a team inside a word
+01:46 +401: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: no look breaks the name of a team inside a word
+01:47 +402: /home/muszy/projects/tipsterino-vps/app/test/widget/teams_test.dart: no look breaks the name of a team inside a word
+01:47 +403: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: the home screen has the team match until the user tips, and its result for two days
+01:47 +404: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: the home screen has the team match until the user tips, and its result for two days
+01:47 +405: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: the home screen has the team match until the user tips, and its result for two days
+01:48 +406: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: the home screen has the team match until the user tips, and its result for two days
+01:48 +407: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: the home screen has the team match until the user tips, and its result for two days
+01:49 +408: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: the home screen has the team match until the user tips, and its result for two days
+01:49 +408: /home/muszy/projects/tipsterino-vps/app/test/widget/changing_room_test.dart: what could not be saved comes off again
+Saving the outfit failed: Exception: offline
+01:49 +409: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: the home screen has the team match until the user tips, and its result for two days
+01:50 +410: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: the home screen has the team match until the user tips, and its result for two days
+01:50 +411: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: the home screen has the team match until the user tips, and its result for two days
+01:50 +412: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: the home screen has the team match until the user tips, and its result for two days
+01:51 +413: /home/muszy/projects/tipsterino-vps/app/test/widget/play_screen_test.dart: the games are on the tab, and no longer on the profile
+01:52 +414: /home/muszy/projects/tipsterino-vps/app/test/widget/play_screen_test.dart: the games are on the tab, and no longer on the profile
+01:52 +415: /home/muszy/projects/tipsterino-vps/app/test/widget/play_screen_test.dart: the games are on the tab, and no longer on the profile
+01:52 +416: /home/muszy/projects/tipsterino-vps/app/test/widget/play_screen_test.dart: the games are on the tab, and no longer on the profile
+01:53 +417: /home/muszy/projects/tipsterino-vps/app/test/widget/play_screen_test.dart: the games are on the tab, and no longer on the profile
+01:53 +418: /home/muszy/projects/tipsterino-vps/app/test/widget/play_screen_test.dart: the games are on the tab, and no longer on the profile
+01:53 +419: /home/muszy/projects/tipsterino-vps/app/test/widget/play_screen_test.dart: the games are on the tab, and no longer on the profile
+01:53 +420: /home/muszy/projects/tipsterino-vps/app/test/widget/play_screen_test.dart: the games are on the tab, and no longer on the profile
+01:54 +421: /home/muszy/projects/tipsterino-vps/app/test/widget/play_screen_test.dart: the games are on the tab, and no longer on the profile
+01:55 +422: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_data_flow_test.dart: Initial load shows signup bonus and fetches page 0
+01:55 +423: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_data_flow_test.dart: Initial load shows signup bonus and fetches page 0
+01:56 +424: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_data_flow_test.dart: Initial load shows signup bonus and fetches page 0
+01:56 +425: /home/muszy/projects/tipsterino-vps/app/test/widget/shirts_test.dart: nothing of it shows while it is switched off
+01:57 +426: /home/muszy/projects/tipsterino-vps/app/test/widget/shirts_test.dart: nothing of it shows while it is switched off
+01:57 +427: /home/muszy/projects/tipsterino-vps/app/test/widget/shirts_test.dart: nothing of it shows while it is switched off
+01:57 +428: /home/muszy/projects/tipsterino-vps/app/test/widget/shirts_test.dart: nothing of it shows while it is switched off
+01:58 +429: /home/muszy/projects/tipsterino-vps/app/test/widget/shirts_test.dart: nothing of it shows while it is switched off
+01:58 +430: /home/muszy/projects/tipsterino-vps/app/test/widget/shirts_test.dart: nothing of it shows while it is switched off
+01:58 +431: /home/muszy/projects/tipsterino-vps/app/test/widget/shirts_test.dart: nothing of it shows while it is switched off
+01:59 +432: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: the Play tab has two blocks only with quick games
+01:59 +432: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: the hub says when no challenge is left for today
+
+Warning: A call to tap() with finder "Found 1 widget with text "Against a friend": [
+  Text("Against a friend", debugLabel: ((englishLike titleLarge 2021).merge((((blackMountainView titleLarge).apply).apply).merge(unknown))).copyWith, inherit: false, color: Color(alpha: 1.0000, red: 1.0000, green: 1.0000, blue: 1.0000, colorSpace: ColorSpace.sRGB), family: Baloo 2, size: 24.0, weight: 800, letterSpacing: 0.0, baseline: alphabetic, height: 1.1x, leadingDistribution: even, decoration: Color(alpha: 1.0000, red: 0.0784, green: 0.1255, blue: 0.2902, colorSpace: ColorSpace.sRGB) TextDecoration.none, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(103.5, 300.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#40db5 relayoutBoundary=up4
+The hit test result at that offset is: HitTestResult(RenderPointerListener#a4509@Offset(87.5, 176.0), RenderSemanticsAnnotations#7500a@Offset(87.5, 176.0), RenderMouseRegion#e0a81@Offset(87.5, 176.0), RenderSemanticsAnnotations#a04d7@Offset(87.5, 176.0), _RenderInkFeatures#1df13@Offset(87.5, 176.0), RenderCustomPaint#2ad9c@Offset(87.5, 176.0), RenderClipPath#07b90@Offset(87.5, 176.0), RenderStack#a083e@Offset(87.5, 176.0), RenderSemanticsAnnotations#44882@Offset(87.5, 176.0), _RenderInkFeatures#6337c@Offset(87.5, 176.0), RenderCustomPaint#9537b@Offset(87.5, 176.0), RenderPhysicalShape#a852c@Offset(87.5, 176.0), RenderPadding#1381c@Offset(87.5, 180.0), RenderSemanticsAnnotations#638ed@Offset(87.5, 180.0), RenderFlex#c946a@Offset(87.5, 180.0), RenderIntrinsicHeight#db400@Offset(87.5, 180.0), RenderFlex#5abd2@Offset(87.5, 180.0), RenderFlex#27e60@Offset(87.5, 228.0), _RenderLayoutBuilder#53970@Offset(87.5, 228.0), RenderRepaintBoundary#69c33@Offset(87.5, 228.0), RenderIndexedSemantics#db368@Offset(87.5, 228.0), RenderSliverList@(mainAxis: 228.0, crossAxis: 87.5), RenderSliverPadding@(mainAxis: 244.0, crossAxis: 103.5), RenderViewport#6c2d4@Offset(103.5, 244.0), RenderIgnorePointer#af5c1@Offset(103.5, 244.0), RenderSemanticsAnnotations#33929@Offset(103.5, 244.0), RenderPointerListener#774ba@Offset(103.5, 244.0), RenderSemanticsGestureHandler#2c592@Offset(103.5, 244.0), RenderPointerListener#0a4ef@Offset(103.5, 244.0), _RenderScrollSemantics#9f85c@Offset(103.5, 244.0), RenderClipRect#5c3c7@Offset(103.5, 244.0), RenderStack#33c2d@Offset(103.5, 244.0), RenderCustomMultiChildLayoutBox#029ee@Offset(103.5, 300.0), _RenderInkFeatures#c307a@Offset(103.5, 300.0), RenderPhysicalModel#c66f3@Offset(103.5, 300.0), RenderConstrainedBox#70667@Offset(103.5, 300.0), RenderPositionedBox#2775a@Offset(103.5, 300.0), _RenderColoredBox#ec749@Offset(103.5, 300.0), _RenderLayoutBuilder#71c03@Offset(103.5, 300.0), RenderRepaintBoundary#7e3c6@Offset(103.5, 300.0), RenderOffstage#5048d@Offset(103.5, 300.0), RenderStack#191c4@Offset(103.5, 300.0), RenderPointerListener#a1e30@Offset(103.5, 300.0), RenderClipRect#bc179@Offset(103.5, 300.0), RenderSemanticsAnnotations#5848f@Offset(103.5, 300.0), RenderRepaintBoundary#65a4f@Offset(103.5, 300.0), RenderIgnorePointer#c212a@Offset(103.5, 300.0), RenderRepaintBoundary#29c91@Offset(103.5, 300.0), RenderSemanticsAnnotations#be136@Offset(103.5, 300.0), RenderOffstage#4cf6a@Offset(103.5, 300.0), RenderSemanticsAnnotations#4bbd1@Offset(103.5, 300.0), _RenderTheater#ece67@Offset(103.5, 300.0), RenderAbsorbPointer#d9538@Offset(103.5, 300.0), RenderPointerListener#e045c@Offset(103.5, 300.0), RenderConstrainedBox#77c4a@Offset(103.5, 300.0), RenderPositionedBox#10b8f@Offset(103.5, 300.0), _RenderColoredBox#5860a@Offset(103.5, 300.0), _RenderLayoutBuilder#33a21@Offset(103.5, 300.0), RenderFlex#d93d3@Offset(103.5, 300.0), RenderPadding#9920f@Offset(103.5, 300.0), RenderCustomMultiChildLayoutBox#6e9e7@Offset(103.5, 300.0), _RenderInkFeatures#3e84b@Offset(103.5, 300.0), RenderPhysicalModel#6b249@Offset(103.5, 300.0), RenderSemanticsAnnotations#8cab6@Offset(103.5, 300.0), RenderRepaintBoundary#690d1@Offset(103.5, 300.0), RenderIgnorePointer#48604@Offset(103.5, 300.0), RenderAnimatedOpacity#980ff@Offset(103.5, 300.0), RenderAnimatedOpacity#26d5b@Offset(103.5, 300.0), _RenderColoredBox#8a4ac@Offset(103.5, 300.0), RenderAnimatedOpacity#cea7c@Offset(103.5, 300.0), RenderIgnorePointer#9559f@Offset(103.5, 300.0), RenderAnimatedOpacity#309fb@Offset(103.5, 300.0), RenderRepaintBoundary#c7567@Offset(103.5, 300.0), RenderSemanticsAnnotations#4876e@Offset(103.5, 300.0), RenderOffstage#956f3@Offset(103.5, 300.0), RenderSemanticsAnnotations#64bfa@Offset(103.5, 300.0), _RenderTheater#4fede@Offset(103.5, 300.0), RenderAbsorbPointer#5ddd4@Offset(103.5, 300.0), RenderPointerListener#08bf4@Offset(103.5, 300.0), RenderStack#49c00@Offset(103.5, 300.0), RenderExcludeSemantics#7941f@Offset(103.5, 300.0), RenderStack#7008a@Offset(103.5, 300.0), RenderSemanticsAnnotations#a2d0b@Offset(103.5, 300.0), RenderSemanticsAnnotations#26f14@Offset(103.5, 300.0), RenderSemanticsAnnotations#92930@Offset(103.5, 300.0), RenderTapRegionSurface#dccec@Offset(103.5, 300.0), RenderSemanticsAnnotations#8c306@Offset(103.5, 300.0), RenderSemanticsAnnotations#cbe68@Offset(103.5, 300.0), HitTestEntry<HitTestTarget>#96588(_ReusableRenderView#7a587), HitTestEntry<HitTestTarget>#9f540(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2158:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1942:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1075:7)
+#3      main.tap (file:///home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart:192:18)
+#4      main.<anonymous closure> (file:///home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart:369:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1682:5)
+<asynchronous suspension>
+#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+
+Warning: A call to tap() with finder "Found 1 widget with text "Against a friend": [
+  Text("Against a friend", debugLabel: ((englishLike titleLarge 2021).merge((((blackMountainView titleLarge).apply).apply).merge(unknown))).copyWith, inherit: false, color: Color(alpha: 1.0000, red: 1.0000, green: 1.0000, blue: 1.0000, colorSpace: ColorSpace.sRGB), family: Baloo 2, size: 24.0, weight: 800, letterSpacing: 0.0, baseline: alphabetic, height: 1.1x, leadingDistribution: even, decoration: Color(alpha: 1.0000, red: 0.0784, green: 0.1255, blue: 0.2902, colorSpace: ColorSpace.sRGB) TextDecoration.none, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(103.5, 300.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#40db5 relayoutBoundary=up4
+The hit test result at that offset is: HitTestResult(RenderPointerListener#a4509@Offset(87.5, 176.0), RenderSemanticsAnnotations#7500a@Offset(87.5, 176.0), RenderMouseRegion#e0a81@Offset(87.5, 176.0), RenderSemanticsAnnotations#a04d7@Offset(87.5, 176.0), _RenderInkFeatures#1df13@Offset(87.5, 176.0), RenderCustomPaint#2ad9c@Offset(87.5, 176.0), RenderClipPath#07b90@Offset(87.5, 176.0), RenderStack#a083e@Offset(87.5, 176.0), RenderSemanticsAnnotations#44882@Offset(87.5, 176.0), _RenderInkFeatures#6337c@Offset(87.5, 176.0), RenderCustomPaint#9537b@Offset(87.5, 176.0), RenderPhysicalShape#a852c@Offset(87.5, 176.0), RenderPadding#1381c@Offset(87.5, 180.0), RenderSemanticsAnnotations#638ed@Offset(87.5, 180.0), RenderFlex#c946a@Offset(87.5, 180.0), RenderIntrinsicHeight#db400@Offset(87.5, 180.0), RenderFlex#5abd2@Offset(87.5, 180.0), RenderFlex#27e60@Offset(87.5, 228.0), _RenderLayoutBuilder#53970@Offset(87.5, 228.0), RenderRepaintBoundary#69c33@Offset(87.5, 228.0), RenderIndexedSemantics#db368@Offset(87.5, 228.0), RenderSliverList@(mainAxis: 228.0, crossAxis: 87.5), RenderSliverPadding@(mainAxis: 244.0, crossAxis: 103.5), RenderViewport#6c2d4@Offset(103.5, 244.0), RenderIgnorePointer#af5c1@Offset(103.5, 244.0), RenderSemanticsAnnotations#33929@Offset(103.5, 244.0), RenderPointerListener#774ba@Offset(103.5, 244.0), RenderSemanticsGestureHandler#2c592@Offset(103.5, 244.0), RenderPointerListener#0a4ef@Offset(103.5, 244.0), _RenderScrollSemantics#9f85c@Offset(103.5, 244.0), RenderClipRect#5c3c7@Offset(103.5, 244.0), RenderStack#33c2d@Offset(103.5, 244.0), RenderCustomMultiChildLayoutBox#029ee@Offset(103.5, 300.0), _RenderInkFeatures#c307a@Offset(103.5, 300.0), RenderPhysicalModel#c66f3@Offset(103.5, 300.0), RenderConstrainedBox#70667@Offset(103.5, 300.0), RenderPositionedBox#2775a@Offset(103.5, 300.0), _RenderColoredBox#ec749@Offset(103.5, 300.0), _RenderLayoutBuilder#71c03@Offset(103.5, 300.0), RenderRepaintBoundary#7e3c6@Offset(103.5, 300.0), RenderOffstage#5048d@Offset(103.5, 300.0), RenderStack#191c4@Offset(103.5, 300.0), RenderPointerListener#a1e30@Offset(103.5, 300.0), RenderClipRect#bc179@Offset(103.5, 300.0), RenderSemanticsAnnotations#5848f@Offset(103.5, 300.0), RenderRepaintBoundary#65a4f@Offset(103.5, 300.0), RenderIgnorePointer#c212a@Offset(103.5, 300.0), RenderRepaintBoundary#29c91@Offset(103.5, 300.0), RenderSemanticsAnnotations#be136@Offset(103.5, 300.0), RenderOffstage#4cf6a@Offset(103.5, 300.0), RenderSemanticsAnnotations#4bbd1@Offset(103.5, 300.0), _RenderTheater#ece67@Offset(103.5, 300.0), RenderAbsorbPointer#d9538@Offset(103.5, 300.0), RenderPointerListener#e045c@Offset(103.5, 300.0), RenderConstrainedBox#77c4a@Offset(103.5, 300.0), RenderPositionedBox#10b8f@Offset(103.5, 300.0), _RenderColoredBox#5860a@Offset(103.5, 300.0), _RenderLayoutBuilder#33a21@Offset(103.5, 300.0), RenderFlex#d93d3@Offset(103.5, 300.0), RenderPadding#9920f@Offset(103.5, 300.0), RenderCustomMultiChildLayoutBox#6e9e7@Offset(103.5, 300.0), _RenderInkFeatures#3e84b@Offset(103.5, 300.0), RenderPhysicalModel#6b249@Offset(103.5, 300.0), RenderSemanticsAnnotations#8cab6@Offset(103.5, 300.0), RenderRepaintBoundary#690d1@Offset(103.5, 300.0), RenderIgnorePointer#48604@Offset(103.5, 300.0), RenderAnimatedOpacity#980ff@Offset(103.5, 300.0), RenderAnimatedOpacity#26d5b@Offset(103.5, 300.0), _RenderColoredBox#8a4ac@Offset(103.5, 300.0), RenderAnimatedOpacity#cea7c@Offset(103.5, 300.0), RenderIgnorePointer#9559f@Offset(103.5, 300.0), RenderAnimatedOpacity#309fb@Offset(103.5, 300.0), RenderRepaintBoundary#c7567@Offset(103.5, 300.0), RenderSemanticsAnnotations#4876e@Offset(103.5, 300.0), RenderOffstage#956f3@Offset(103.5, 300.0), RenderSemanticsAnnotations#64bfa@Offset(103.5, 300.0), _RenderTheater#4fede@Offset(103.5, 300.0), RenderAbsorbPointer#5ddd4@Offset(103.5, 300.0), RenderPointerListener#08bf4@Offset(103.5, 300.0), RenderStack#49c00@Offset(103.5, 300.0), RenderExcludeSemantics#7941f@Offset(103.5, 300.0), RenderStack#7008a@Offset(103.5, 300.0), RenderSemanticsAnnotations#a2d0b@Offset(103.5, 300.0), RenderSemanticsAnnotations#26f14@Offset(103.5, 300.0), RenderSemanticsAnnotations#92930@Offset(103.5, 300.0), RenderTapRegionSurface#dccec@Offset(103.5, 300.0), RenderSemanticsAnnotations#8c306@Offset(103.5, 300.0), RenderSemanticsAnnotations#cbe68@Offset(103.5, 300.0), HitTestEntry<HitTestTarget>#798ea(_ReusableRenderView#7a587), HitTestEntry<HitTestTarget>#be578(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2158:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1942:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1075:7)
+#3      main.tap (file:///home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart:192:18)
+#4      main.<anonymous closure> (file:///home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart:378:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1682:5)
+<asynchronous suspension>
+#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+02:00 +433: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: the Play tab has two blocks only with quick games
+02:00 +434: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: the Play tab has two blocks only with quick games
+02:01 +435: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: the Play tab has two blocks only with quick games
+02:01 +435: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: the tab starts with the new games while nothing waits
+
+Warning: A call to tap() with finder "Found 1 widget with text "Against the machine": [
+  Text("Against the machine", debugLabel: ((englishLike titleLarge 2021).merge((((blackMountainView titleLarge).apply).apply).merge(unknown))).copyWith, inherit: false, color: Color(alpha: 1.0000, red: 1.0000, green: 1.0000, blue: 1.0000, colorSpace: ColorSpace.sRGB), family: Baloo 2, size: 24.0, weight: 800, letterSpacing: 0.0, baseline: alphabetic, height: 1.1x, leadingDistribution: even, decoration: Color(alpha: 1.0000, red: 0.0784, green: 0.1255, blue: 0.2902, colorSpace: ColorSpace.sRGB) TextDecoration.none, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(286.5, 300.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#5c01e relayoutBoundary=up4
+The hit test result at that offset is: HitTestResult(RenderPointerListener#1f271@Offset(87.5, 176.0), RenderSemanticsAnnotations#d420b@Offset(87.5, 176.0), RenderMouseRegion#a412e@Offset(87.5, 176.0), RenderSemanticsAnnotations#2ffc7@Offset(87.5, 176.0), _RenderInkFeatures#59714@Offset(87.5, 176.0), RenderCustomPaint#42810@Offset(87.5, 176.0), RenderClipPath#65df9@Offset(87.5, 176.0), RenderStack#aa977@Offset(87.5, 176.0), RenderSemanticsAnnotations#8c94c@Offset(87.5, 176.0), _RenderInkFeatures#d86a4@Offset(87.5, 176.0), RenderCustomPaint#c5860@Offset(87.5, 176.0), RenderPhysicalShape#cc2d8@Offset(87.5, 176.0), RenderPadding#60ade@Offset(87.5, 180.0), RenderSemanticsAnnotations#7a1ac@Offset(87.5, 180.0), RenderFlex#9cb0d@Offset(270.5, 180.0), RenderIntrinsicHeight#7ec13@Offset(270.5, 180.0), RenderFlex#f5507@Offset(270.5, 180.0), RenderFlex#80e87@Offset(270.5, 228.0), _RenderLayoutBuilder#4c4ce@Offset(270.5, 228.0), RenderRepaintBoundary#001c6@Offset(270.5, 228.0), RenderIndexedSemantics#23503@Offset(270.5, 228.0), RenderSliverList@(mainAxis: 228.0, crossAxis: 270.5), RenderSliverPadding@(mainAxis: 244.0, crossAxis: 286.5), RenderViewport#1ec69@Offset(286.5, 244.0), RenderIgnorePointer#2e211@Offset(286.5, 244.0), RenderSemanticsAnnotations#af19b@Offset(286.5, 244.0), RenderPointerListener#b49ce@Offset(286.5, 244.0), RenderSemanticsGestureHandler#d4ffb@Offset(286.5, 244.0), RenderPointerListener#74411@Offset(286.5, 244.0), _RenderScrollSemantics#6e479@Offset(286.5, 244.0), RenderClipRect#38cb3@Offset(286.5, 244.0), RenderStack#65e7c@Offset(286.5, 244.0), RenderCustomMultiChildLayoutBox#cf272@Offset(286.5, 300.0), _RenderInkFeatures#e6866@Offset(286.5, 300.0), RenderPhysicalModel#33eda@Offset(286.5, 300.0), RenderConstrainedBox#4d829@Offset(286.5, 300.0), RenderPositionedBox#2eec9@Offset(286.5, 300.0), _RenderColoredBox#f686a@Offset(286.5, 300.0), _RenderLayoutBuilder#9a20f@Offset(286.5, 300.0), RenderRepaintBoundary#79514@Offset(286.5, 300.0), RenderOffstage#80255@Offset(286.5, 300.0), RenderStack#7d1b7@Offset(286.5, 300.0), RenderPointerListener#d40f6@Offset(286.5, 300.0), RenderClipRect#8caac@Offset(286.5, 300.0), RenderSemanticsAnnotations#f4da5@Offset(286.5, 300.0), RenderRepaintBoundary#c686d@Offset(286.5, 300.0), RenderIgnorePointer#c216e@Offset(286.5, 300.0), RenderRepaintBoundary#e9d6f@Offset(286.5, 300.0), RenderSemanticsAnnotations#72b92@Offset(286.5, 300.0), RenderOffstage#e577f@Offset(286.5, 300.0), RenderSemanticsAnnotations#973fc@Offset(286.5, 300.0), _RenderTheater#bc309@Offset(286.5, 300.0), RenderAbsorbPointer#ae728@Offset(286.5, 300.0), RenderPointerListener#d6229@Offset(286.5, 300.0), RenderConstrainedBox#af7c6@Offset(286.5, 300.0), RenderPositionedBox#dd7f7@Offset(286.5, 300.0), _RenderColoredBox#b1927@Offset(286.5, 300.0), _RenderLayoutBuilder#67fb5@Offset(286.5, 300.0), RenderFlex#c828f@Offset(286.5, 300.0), RenderPadding#7efae@Offset(286.5, 300.0), RenderCustomMultiChildLayoutBox#2ac8a@Offset(286.5, 300.0), _RenderInkFeatures#36112@Offset(286.5, 300.0), RenderPhysicalModel#1a2ee@Offset(286.5, 300.0), RenderSemanticsAnnotations#08680@Offset(286.5, 300.0), RenderRepaintBoundary#2c40d@Offset(286.5, 300.0), RenderIgnorePointer#3e552@Offset(286.5, 300.0), RenderAnimatedOpacity#0bacc@Offset(286.5, 300.0), RenderAnimatedOpacity#92da8@Offset(286.5, 300.0), _RenderColoredBox#26851@Offset(286.5, 300.0), RenderAnimatedOpacity#40035@Offset(286.5, 300.0), RenderIgnorePointer#147cb@Offset(286.5, 300.0), RenderAnimatedOpacity#fa60c@Offset(286.5, 300.0), RenderRepaintBoundary#675da@Offset(286.5, 300.0), RenderSemanticsAnnotations#572a4@Offset(286.5, 300.0), RenderOffstage#28937@Offset(286.5, 300.0), RenderSemanticsAnnotations#d3d9d@Offset(286.5, 300.0), _RenderTheater#18842@Offset(286.5, 300.0), RenderAbsorbPointer#80e18@Offset(286.5, 300.0), RenderPointerListener#73c2c@Offset(286.5, 300.0), RenderStack#745e2@Offset(286.5, 300.0), RenderExcludeSemantics#90d8c@Offset(286.5, 300.0), RenderStack#29382@Offset(286.5, 300.0), RenderSemanticsAnnotations#d8a79@Offset(286.5, 300.0), RenderSemanticsAnnotations#5f638@Offset(286.5, 300.0), RenderSemanticsAnnotations#37773@Offset(286.5, 300.0), RenderTapRegionSurface#b1bb9@Offset(286.5, 300.0), RenderSemanticsAnnotations#b7c62@Offset(286.5, 300.0), RenderSemanticsAnnotations#eaef7@Offset(286.5, 300.0), HitTestEntry<HitTestTarget>#30abe(_ReusableRenderView#7a587), HitTestEntry<HitTestTarget>#d8af7(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2158:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1942:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1075:7)
+#3      main.tap (file:///home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart:192:18)
+#4      main.<anonymous closure> (file:///home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart:393:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1682:5)
+<asynchronous suspension>
+#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+02:01 +436: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: the Play tab has two blocks only with quick games
+02:02 +437: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: the Play tab has two blocks only with quick games
+02:02 +438: /home/muszy/projects/tipsterino-vps/app/test/widget/shirts_test.dart: a shirt is designed, then worn on the profile
+02:02 +439: /home/muszy/projects/tipsterino-vps/app/test/widget/shirts_test.dart: a shirt is designed, then worn on the profile
+02:03 +440: /home/muszy/projects/tipsterino-vps/app/test/widget/friend_search_test.dart: a new user finds a player and sends a request on /friends
+02:03 +441: /home/muszy/projects/tipsterino-vps/app/test/widget/friend_search_test.dart: a new user finds a player and sends a request on /friends
+02:04 +442: /home/muszy/projects/tipsterino-vps/app/test/widget/friend_search_test.dart: a new user finds a player and sends a request on /friends
+02:04 +443: /home/muszy/projects/tipsterino-vps/app/test/widget/friend_search_test.dart: a new user finds a player and sends a request on /friends
+02:05 +444: /home/muszy/projects/tipsterino-vps/app/test/widget/friend_search_test.dart: a new user finds a player and sends a request on /friends
+02:05 +445: /home/muszy/projects/tipsterino-vps/app/test/widget/changing_room_test.dart: arcade fits on every screen
+02:05 +446: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: a duel against the machine
+02:06 +447: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: a duel against the machine
+A penalty was not sent: Exception: offline
+02:06 +448: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: a duel against the machine
+02:07 +449: /home/muszy/projects/tipsterino-vps/app/test/widget/admin_test.dart: who can open it a guest signs in first
+02:07 +450: /home/muszy/projects/tipsterino-vps/app/test/widget/admin_test.dart: who can open it a guest signs in first
+02:07 +451: /home/muszy/projects/tipsterino-vps/app/test/widget/admin_test.dart: who can open it a guest signs in first
+02:08 +452: /home/muszy/projects/tipsterino-vps/app/test/widget/admin_test.dart: who can open it a guest signs in first
+02:08 +453: /home/muszy/projects/tipsterino-vps/app/test/widget/admin_test.dart: who can open it a guest signs in first
+02:08 +454: /home/muszy/projects/tipsterino-vps/app/test/widget/admin_test.dart: who can open it a guest signs in first
+02:08 +455: /home/muszy/projects/tipsterino-vps/app/test/widget/admin_test.dart: who can open it a guest signs in first
+02:08 +456: /home/muszy/projects/tipsterino-vps/app/test/widget/admin_test.dart: who can open it a guest signs in first
+02:08 +457: /home/muszy/projects/tipsterino-vps/app/test/widget/admin_test.dart: who can open it a guest signs in first
+02:09 +458: /home/muszy/projects/tipsterino-vps/app/test/widget/admin_test.dart: who can open it a guest signs in first
+02:09 +459: /home/muszy/projects/tipsterino-vps/app/test/widget/admin_test.dart: who can open it a guest signs in first
+02:09 +460: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: shots and dives in advance for a friend who is away
+Starting a penalty duel failed: Exception: offline
+02:09 +461: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: shots and dives in advance for a friend who is away
+02:09 +462: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: shots and dives in advance for a friend who is away
+02:09 +463: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: shots and dives in advance for a friend who is away
+02:09 +464: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: quick games fit in one preview row and keep their order on back
+02:09 +465: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: quick games fit in one preview row and keep their order on back
+02:09 +466: /home/muszy/projects/tipsterino-vps/app/test/widget/admin_test.dart: who can open it a player is led to the front page
+02:10 +467: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: a live duel starts by itself when the friend accepts
+02:10 +468: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: the quick games catalogue follows its own switch
+02:10 +469: /home/muszy/projects/tipsterino-vps/app/test/widget/admin_test.dart: who can open it a moderator has no settings
+02:11 +470: /home/muszy/projects/tipsterino-vps/app/test/widget/admin_test.dart: who can open it a moderator has no settings
+02:11 +471: /home/muszy/projects/tipsterino-vps/app/test/widget/auth_signup_wizard_step2_test.dart: Step 2 enables Next only when nickname is available
+02:12 +472: /home/muszy/projects/tipsterino-vps/app/test/widget/auth_signup_wizard_step2_test.dart: Step 2 enables Next only when nickname is available
+02:12 +473: /home/muszy/projects/tipsterino-vps/app/test/widget/auth_signup_wizard_step2_test.dart: Step 2 enables Next only when nickname is available
+02:13 +474: /home/muszy/projects/tipsterino-vps/app/test/widget/auth_signup_wizard_step2_test.dart: Step 2 enables Next only when nickname is available
+02:13 +475: /home/muszy/projects/tipsterino-vps/app/test/widget/auth_signup_wizard_step2_test.dart: Step 2 enables Next only when nickname is available
+02:14 +476: /home/muszy/projects/tipsterino-vps/app/test/widget/auth_signup_wizard_step2_test.dart: Step 2 enables Next only when nickname is available
+02:14 +477: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: fits in every look on a small phone
+02:15 +478: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: fits in every look on a small phone
+02:15 +479: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: fits in every look on a small phone
+02:15 +479: /home/muszy/projects/tipsterino-vps/app/test/widget/invites_test.dart: the own link can be shared, copied and replaced
+Sharing the invite failed: Exception: not supported
+02:16 +480: /home/muszy/projects/tipsterino-vps/app/test/widget/play_hub_test.dart: fits in every look on a small phone
+02:17 +481: /home/muszy/projects/tipsterino-vps/app/test/widget/membership_test.dart: while it is off, nothing leads to it
+02:17 +482: /home/muszy/projects/tipsterino-vps/app/test/widget/membership_test.dart: while it is off, nothing leads to it
+02:17 +483: /home/muszy/projects/tipsterino-vps/app/test/widget/membership_test.dart: while it is off, nothing leads to it
+02:18 +484: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: a long name is not broken in the middle in any look
+02:18 +485: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: a long name is not broken in the middle in any look
+02:18 +486: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: a long name is not broken in the middle in any look
+02:19 +487: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: a long name is not broken in the middle in any look
+02:19 +488: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: leads a new player through the screens to the first game
+02:20 +489: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: leads a new player through the screens to the first game
+02:21 +490: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: leads a new player through the screens to the first game
+02:21 +491: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: leads a new player through the screens to the first game
+02:22 +492: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: leads a new player through the screens to the first game
+02:22 +493: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: leads a new player through the screens to the first game
+02:23 +494: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: leads a new player through the screens to the first game
+02:23 +494: /home/muszy/projects/tipsterino-vps/app/test/widget/membership_test.dart: says why it cannot be bought
+Opening the payment page failed: Instance of 'MembershipRefused'
+02:23 +495: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: leads a new player through the screens to the first game
+02:24 +496: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: leads a new player through the screens to the first game
+02:25 +497: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: leads a new player through the screens to the first game
+02:26 +498: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: leads a new player through the screens to the first game
+02:26 +498: /home/muszy/projects/tipsterino-vps/app/test/widget/surprises_test.dart: the line of the day is on the home page
+Loading the line of the day failed: Exception: offline
+02:26 +499: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: leads a new player through the screens to the first game
+02:26 +500: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: leads a new player through the screens to the first game
+02:26 +501: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: fits a small phone with large letters
+02:26 +502: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: fits a small phone with large letters
+02:27 +503: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: fits a small phone with large letters
+02:27 +503: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: can be skipped, and does not come back even if saving fails
+Saving that the guide was seen failed: Exception: offline
+02:28 +504: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: fits a small phone with large letters
+02:28 +505: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: fits a small phone with large letters
+02:28 +506: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: fits a small phone with large letters
+02:28 +507: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: fits a small phone with large letters
+02:28 +508: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: fits a small phone with large letters
+02:28 +509: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: fits a small phone with large letters
+02:28 +509: /home/muszy/projects/tipsterino-vps/app/test/widget/membership_test.dart: a member gets to what the membership gives
+
+Warning: A call to tap() with finder "Found 1 widget with text "Organise your own cups": [
+  Text("Organise your own cups", debugLabel: ((englishLike titleLarge 2021).merge((((blackMountainView titleLarge).apply).apply).merge(unknown))).copyWith, inherit: false, color: Color(alpha: 1.0000, red: 0.0784, green: 0.1255, blue: 0.2902, colorSpace: ColorSpace.sRGB), family: Baloo 2, size: 24.0, weight: 800, letterSpacing: 0.0, baseline: alphabetic, height: 1.1x, leadingDistribution: even, decoration: Color(alpha: 1.0000, red: 0.0784, green: 0.1255, blue: 0.2902, colorSpace: ColorSpace.sRGB) TextDecoration.none, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(294.0, 781.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#d560b relayoutBoundary=up4
+The hit test result at that offset is: HitTestResult(RenderPointerListener#545ef@Offset(90.0, 218.0), RenderSemanticsAnnotations#73a31@Offset(90.0, 218.0), RenderMouseRegion#ef658@Offset(90.0, 218.0), RenderSemanticsAnnotations#175a1@Offset(90.0, 218.0), _RenderInkFeatures#69a23@Offset(90.0, 218.0), RenderCustomPaint#09c34@Offset(90.0, 218.0), RenderClipPath#20898@Offset(90.0, 218.0), RenderStack#f2867@Offset(90.0, 218.0), RenderSemanticsAnnotations#0ea4c@Offset(90.0, 218.0), _RenderInkFeatures#09377@Offset(90.0, 218.0), RenderCustomPaint#51d64@Offset(90.0, 218.0), RenderPhysicalShape#3bdfc@Offset(90.0, 218.0), RenderPadding#c8e2c@Offset(90.0, 222.0), RenderSemanticsAnnotations#b008f@Offset(90.0, 222.0), RenderFlex#26f79@Offset(278.0, 222.0), RenderIntrinsicHeight#b2be2@Offset(278.0, 222.0), RenderFlex#a6f7f@Offset(278.0, 222.0), RenderFlex#2906e@Offset(278.0, 222.0), _RenderLayoutBuilder#2d07e@Offset(278.0, 222.0), RenderRepaintBoundary#0c351@Offset(278.0, 222.0), RenderIndexedSemantics#a5ac6@Offset(278.0, 222.0), RenderSliverList@(mainAxis: 709.0, crossAxis: 278.0), RenderSliverPadding@(mainAxis: 725.0, crossAxis: 294.0), RenderViewport#ec92c@Offset(294.0, 725.0), RenderIgnorePointer#e746f@Offset(294.0, 725.0), RenderSemanticsAnnotations#04bca@Offset(294.0, 725.0), RenderPointerListener#b2e5c@Offset(294.0, 725.0), RenderSemanticsGestureHandler#b29f7@Offset(294.0, 725.0), RenderPointerListener#b5b4a@Offset(294.0, 725.0), _RenderScrollSemantics#b0923@Offset(294.0, 725.0), RenderClipRect#d4545@Offset(294.0, 725.0), RenderCustomMultiChildLayoutBox#b9f99@Offset(294.0, 781.0), _RenderInkFeatures#21678@Offset(294.0, 781.0), RenderPhysicalModel#043bd@Offset(294.0, 781.0), RenderSemanticsAnnotations#da045@Offset(294.0, 781.0), RenderRepaintBoundary#fa94a@Offset(294.0, 781.0), RenderIgnorePointer#bc11c@Offset(294.0, 781.0), RenderAnimatedOpacity#65a5e@Offset(294.0, 781.0), RenderAnimatedOpacity#38cec@Offset(294.0, 781.0), _RenderColoredBox#9a48a@Offset(294.0, 781.0), RenderAnimatedOpacity#fffc0@Offset(294.0, 781.0), RenderIgnorePointer#68807@Offset(294.0, 781.0), RenderAnimatedOpacity#b7515@Offset(294.0, 781.0), RenderRepaintBoundary#218d7@Offset(294.0, 781.0), RenderSemanticsAnnotations#1e2a8@Offset(294.0, 781.0), RenderOffstage#3f49c@Offset(294.0, 781.0), RenderSemanticsAnnotations#69c09@Offset(294.0, 781.0), _RenderTheater#257bc@Offset(294.0, 781.0), RenderAbsorbPointer#131c2@Offset(294.0, 781.0), RenderPointerListener#35568@Offset(294.0, 781.0), RenderConstrainedBox#710c6@Offset(294.0, 781.0), RenderPositionedBox#34a8e@Offset(294.0, 781.0), _RenderColoredBox#53529@Offset(294.0, 781.0), _RenderLayoutBuilder#8465e@Offset(294.0, 781.0), RenderFlex#5cf71@Offset(294.0, 781.0), RenderPadding#9b7c1@Offset(294.0, 781.0), RenderCustomMultiChildLayoutBox#11254@Offset(294.0, 781.0), _RenderInkFeatures#54440@Offset(294.0, 781.0), RenderPhysicalModel#e5a71@Offset(294.0, 781.0), RenderSemanticsAnnotations#ab9c7@Offset(294.0, 781.0), RenderRepaintBoundary#8a1bb@Offset(294.0, 781.0), RenderIgnorePointer#1c131@Offset(294.0, 781.0), RenderAnimatedOpacity#84406@Offset(294.0, 781.0), RenderAnimatedOpacity#31326@Offset(294.0, 781.0), _RenderColoredBox#5874b@Offset(294.0, 781.0), RenderAnimatedOpacity#d52fa@Offset(294.0, 781.0), RenderIgnorePointer#4cd8a@Offset(294.0, 781.0), RenderAnimatedOpacity#56ec7@Offset(294.0, 781.0), RenderRepaintBoundary#4eb6e@Offset(294.0, 781.0), RenderSemanticsAnnotations#f8ee2@Offset(294.0, 781.0), RenderOffstage#45e47@Offset(294.0, 781.0), RenderSemanticsAnnotations#8bac9@Offset(294.0, 781.0), _RenderTheater#9485a@Offset(294.0, 781.0), RenderAbsorbPointer#fa857@Offset(294.0, 781.0), RenderPointerListener#b2161@Offset(294.0, 781.0), RenderStack#2d36d@Offset(294.0, 781.0), RenderExcludeSemantics#af3c5@Offset(294.0, 781.0), RenderStack#9dc2e@Offset(294.0, 781.0), RenderSemanticsAnnotations#86d8d@Offset(294.0, 781.0), RenderSemanticsAnnotations#85600@Offset(294.0, 781.0), RenderSemanticsAnnotations#cdee6@Offset(294.0, 781.0), RenderTapRegionSurface#28c80@Offset(294.0, 781.0), RenderSemanticsAnnotations#905c8@Offset(294.0, 781.0), RenderSemanticsAnnotations#20715@Offset(294.0, 781.0), HitTestEntry<HitTestTarget>#09479(_ReusableRenderView#0c790), HitTestEntry<HitTestTarget>#04355(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2158:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1942:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1075:7)
+#3      main.<anonymous closure> (file:///home/muszy/projects/tipsterino-vps/app/test/widget/membership_test.dart:240:18)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1682:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+02:29 +510: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: fits a small phone with large letters
+02:29 +511: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: fits a small phone with large letters
+02:29 +512: /home/muszy/projects/tipsterino-vps/app/test/widget/penalty_test.dart: fits a small phone with large letters
+02:29 +513: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: nothing below can be tapped, and Escape closes it
+02:29 +514: /home/muszy/projects/tipsterino-vps/app/test/widget/admin_test.dart: an admin makes a tester
+02:29 +515: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: without the facts the rest of the card stays
+02:29 +516: /home/muszy/projects/tipsterino-vps/app/test/widget/surprises_test.dart: the ducklings are not used up without the server
+Loading the line of the day failed: Exception: offline
+02:29 +517: /home/muszy/projects/tipsterino-vps/app/test/widget/surprises_test.dart: the ducklings are not used up without the server
+Counting a surprise failed: Exception: offline
+02:30 +518: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: an old player starts it from the settings
+02:30 +519: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: an old player starts it from the settings
+02:30 +520: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: an old player starts it from the settings
+02:31 +521: /home/muszy/projects/tipsterino-vps/app/test/widget/guide_test.dart: an old player starts it from the settings
+02:31 +522: /home/muszy/projects/tipsterino-vps/app/test/widget/surprises_test.dart: the robot has one secret, then excuses, then kind words
+02:31 +523: /home/muszy/projects/tipsterino-vps/app/test/widget/surprises_test.dart: the robot has one secret, then excuses, then kind words
+02:31 +524: /home/muszy/projects/tipsterino-vps/app/test/widget/surprises_test.dart: the robot has one secret, then excuses, then kind words
+02:32 +524: /home/muszy/projects/tipsterino-vps/app/test/widget/membership_test.dart: the buttons that start a cup tell it beforehand
+
+Warning: A call to tap() with finder "Found 1 widget with text "New cup": [
+  Text("New cup", debugLabel: ((englishLike titleLarge 2021).merge((((blackMountainView titleLarge).apply).apply).merge(unknown))).copyWith, inherit: false, color: Color(alpha: 1.0000, red: 0.0784, green: 0.1255, blue: 0.2902, colorSpace: ColorSpace.sRGB), family: Baloo 2, size: 24.0, weight: 800, letterSpacing: 0.0, baseline: alphabetic, height: 1.1x, leadingDistribution: even, decoration: Color(alpha: 1.0000, red: 0.0784, green: 0.1255, blue: 0.2902, colorSpace: ColorSpace.sRGB) TextDecoration.none, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(294.0, 300.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#552b5 relayoutBoundary=up4
+The hit test result at that offset is: HitTestResult(RenderPointerListener#a066e@Offset(90.0, 176.0), RenderSemanticsAnnotations#8f3fb@Offset(90.0, 176.0), RenderMouseRegion#72f6e@Offset(90.0, 176.0), RenderSemanticsAnnotations#78937@Offset(90.0, 176.0), _RenderInkFeatures#3f7b8@Offset(90.0, 176.0), RenderCustomPaint#2f9d0@Offset(90.0, 176.0), RenderClipPath#fa0e8@Offset(90.0, 176.0), RenderStack#c6108@Offset(90.0, 176.0), RenderSemanticsAnnotations#933a3@Offset(90.0, 176.0), _RenderInkFeatures#ebe6d@Offset(90.0, 176.0), RenderCustomPaint#b24a5@Offset(90.0, 176.0), RenderPhysicalShape#7050a@Offset(90.0, 176.0), RenderPadding#47e29@Offset(90.0, 180.0), RenderSemanticsAnnotations#c3a17@Offset(90.0, 180.0), RenderFlex#0b923@Offset(278.0, 180.0), RenderIntrinsicHeight#f6f1f@Offset(278.0, 180.0), RenderFlex#b2e4c@Offset(278.0, 180.0), RenderFlex#c8d77@Offset(278.0, 228.0), _RenderLayoutBuilder#d1e12@Offset(278.0, 228.0), RenderRepaintBoundary#e37f3@Offset(278.0, 228.0), RenderIndexedSemantics#11bc8@Offset(278.0, 228.0), RenderSliverList@(mainAxis: 228.0, crossAxis: 278.0), RenderSliverPadding@(mainAxis: 244.0, crossAxis: 294.0), RenderViewport#23b1d@Offset(294.0, 244.0), RenderIgnorePointer#03a45@Offset(294.0, 244.0), RenderSemanticsAnnotations#1fa5a@Offset(294.0, 244.0), RenderPointerListener#6b81d@Offset(294.0, 244.0), RenderSemanticsGestureHandler#969a7@Offset(294.0, 244.0), RenderPointerListener#8eafa@Offset(294.0, 244.0), _RenderScrollSemantics#d6022@Offset(294.0, 244.0), RenderClipRect#9374b@Offset(294.0, 244.0), RenderStack#d5bf4@Offset(294.0, 244.0), RenderCustomMultiChildLayoutBox#1ba30@Offset(294.0, 300.0), _RenderInkFeatures#d9bfb@Offset(294.0, 300.0), RenderPhysicalModel#29137@Offset(294.0, 300.0), RenderConstrainedBox#8582b@Offset(294.0, 300.0), RenderPositionedBox#57bca@Offset(294.0, 300.0), _RenderColoredBox#c3cbe@Offset(294.0, 300.0), _RenderLayoutBuilder#443d5@Offset(294.0, 300.0), RenderRepaintBoundary#8400e@Offset(294.0, 300.0), RenderOffstage#2725f@Offset(294.0, 300.0), RenderStack#b77b6@Offset(294.0, 300.0), RenderPointerListener#5c8de@Offset(294.0, 300.0), RenderClipRect#b7e1d@Offset(294.0, 300.0), RenderSemanticsAnnotations#84349@Offset(294.0, 300.0), RenderRepaintBoundary#01cd4@Offset(294.0, 300.0), RenderIgnorePointer#bb018@Offset(294.0, 300.0), RenderRepaintBoundary#a2ca7@Offset(294.0, 300.0), RenderSemanticsAnnotations#5b6cb@Offset(294.0, 300.0), RenderOffstage#23760@Offset(294.0, 300.0), RenderSemanticsAnnotations#46223@Offset(294.0, 300.0), _RenderTheater#a1a50@Offset(294.0, 300.0), RenderAbsorbPointer#07219@Offset(294.0, 300.0), RenderPointerListener#5852e@Offset(294.0, 300.0), RenderConstrainedBox#30884@Offset(294.0, 300.0), RenderPositionedBox#822c8@Offset(294.0, 300.0), _RenderColoredBox#e655e@Offset(294.0, 300.0), _RenderLayoutBuilder#0900e@Offset(294.0, 300.0), RenderFlex#2c1f1@Offset(294.0, 300.0), RenderPadding#f8ca9@Offset(294.0, 300.0), RenderCustomMultiChildLayoutBox#2333b@Offset(294.0, 300.0), _RenderInkFeatures#d4d3a@Offset(294.0, 300.0), RenderPhysicalModel#5c85a@Offset(294.0, 300.0), RenderSemanticsAnnotations#7d133@Offset(294.0, 300.0), RenderRepaintBoundary#0ca06@Offset(294.0, 300.0), RenderIgnorePointer#54b7a@Offset(294.0, 300.0), RenderAnimatedOpacity#fe931@Offset(294.0, 300.0), RenderAnimatedOpacity#792c5@Offset(294.0, 300.0), _RenderColoredBox#e2632@Offset(294.0, 300.0), RenderAnimatedOpacity#071df@Offset(294.0, 300.0), RenderIgnorePointer#6467e@Offset(294.0, 300.0), RenderAnimatedOpacity#ce026@Offset(294.0, 300.0), RenderRepaintBoundary#81ba1@Offset(294.0, 300.0), RenderSemanticsAnnotations#eb38d@Offset(294.0, 300.0), RenderOffstage#326ea@Offset(294.0, 300.0), RenderSemanticsAnnotations#99772@Offset(294.0, 300.0), _RenderTheater#a83a6@Offset(294.0, 300.0), RenderAbsorbPointer#ac287@Offset(294.0, 300.0), RenderPointerListener#e11f0@Offset(294.0, 300.0), RenderStack#5ea3a@Offset(294.0, 300.0), RenderExcludeSemantics#72d53@Offset(294.0, 300.0), RenderStack#3a24d@Offset(294.0, 300.0), RenderSemanticsAnnotations#02333@Offset(294.0, 300.0), RenderSemanticsAnnotations#74ac2@Offset(294.0, 300.0), RenderSemanticsAnnotations#a9fbb@Offset(294.0, 300.0), RenderTapRegionSurface#7ecf0@Offset(294.0, 300.0), RenderSemanticsAnnotations#fbbdf@Offset(294.0, 300.0), RenderSemanticsAnnotations#aee50@Offset(294.0, 300.0), HitTestEntry<HitTestTarget>#40c87(_ReusableRenderView#0c790), HitTestEntry<HitTestTarget>#78716(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2158:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1942:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1075:7)
+#3      main.<anonymous closure> (file:///home/muszy/projects/tipsterino-vps/app/test/widget/membership_test.dart:275:20)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1682:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+02:32 +525: /home/muszy/projects/tipsterino-vps/app/test/widget/surprises_test.dart: the robot has one secret, then excuses, then kind words
+02:33 +526: /home/muszy/projects/tipsterino-vps/app/test/widget/surprises_test.dart: the robot has one secret, then excuses, then kind words
+02:34 +527: /home/muszy/projects/tipsterino-vps/app/test/widget/surprises_test.dart: the robot has one secret, then excuses, then kind words
+02:34 +528: /home/muszy/projects/tipsterino-vps/app/test/widget/surprises_test.dart: the robot has one secret, then excuses, then kind words
+02:35 +529: /home/muszy/projects/tipsterino-vps/app/test/widget/surprises_test.dart: the robot has one secret, then excuses, then kind words
+02:36 +530: /home/muszy/projects/tipsterino-vps/app/test/widget/surprises_test.dart: the robot has one secret, then excuses, then kind words
+02:36 +531: /home/muszy/projects/tipsterino-vps/app/test/widget/surprises_test.dart: the robot has one secret, then excuses, then kind words
+02:37 +532: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:37 +533: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:37 +534: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:37 +535: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:38 +536: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:38 +537: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:39 +538: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:39 +539: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:39 +540: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:40 +541: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:41 +542: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:41 +543: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:42 +544: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:42 +545: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:43 +546: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:43 +547: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:44 +548: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:44 +549: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:44 +550: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:44 +551: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:45 +552: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:46 +553: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:46 +554: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:46 +555: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:47 +556: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:47 +557: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:48 +558: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:49 +559: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:49 +560: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:49 +561: /home/muszy/projects/tipsterino-vps/app/test/widget/home_card_test.dart: every kind opens a page
+02:49 +562: /home/muszy/projects/tipsterino-vps/app/test/widget/guest_routing_shells_test.dart: Auth bottom nav shows the same tabs, settings open from the profile
+02:49 +563: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:49 +564: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:49 +565: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:50 +566: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:50 +567: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:50 +568: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:50 +569: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:50 +570: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:50 +571: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:50 +572: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:51 +573: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:51 +574: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:51 +575: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:51 +576: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:51 +577: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:51 +578: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:51 +579: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:52 +580: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:52 +581: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:53 +582: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:53 +583: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:53 +584: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:53 +584: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: an answer that was not sent can be given again
+An answer was not sent: Exception: offline
+02:53 +585: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:53 +586: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:54 +587: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:54 +588: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:54 +589: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the poster is there only when it is switched on
+02:55 +590: /home/muszy/projects/tipsterino-vps/app/test/widget/first_players_test.dart: nothing shows without it
+02:55 +591: /home/muszy/projects/tipsterino-vps/app/test/widget/first_players_test.dart: nothing shows without it
+02:55 +592: /home/muszy/projects/tipsterino-vps/app/test/widget/first_players_test.dart: nothing shows without it
+02:56 +593: /home/muszy/projects/tipsterino-vps/app/test/widget/first_players_test.dart: nothing shows without it
+02:56 +594: /home/muszy/projects/tipsterino-vps/app/test/widget/first_players_test.dart: nothing shows without it
+02:58 +595: /home/muszy/projects/tipsterino-vps/app/test/widget/first_players_test.dart: nothing shows without it
+02:58 +596: /home/muszy/projects/tipsterino-vps/app/test/widget/first_players_test.dart: nothing shows without it
+02:58 +597: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_refresh_test.dart: polling refresh triggers while visible and cancels on navigate away
+02:59 +597: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the topic of the other one is answered with a card
+A card was not sent: Exception: offline
+02:59 +598: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_refresh_test.dart: polling refresh triggers while visible and cancels on navigate away
+02:59 +599: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_polling_refresh_test.dart: polling refresh triggers while visible and cancels on navigate away
+03:00 +600: /home/muszy/projects/tipsterino-vps/app/test/widget/daily_question_test.dart: one tap answers, and the answer can be changed
+03:01 +601: /home/muszy/projects/tipsterino-vps/app/test/widget/daily_question_test.dart: one tap answers, and the answer can be changed
+03:01 +602: /home/muszy/projects/tipsterino-vps/app/test/widget/daily_question_test.dart: one tap answers, and the answer can be changed
+03:01 +603: /home/muszy/projects/tipsterino-vps/app/test/widget/daily_question_test.dart: one tap answers, and the answer can be changed
+03:02 +604: /home/muszy/projects/tipsterino-vps/app/test/widget/daily_question_test.dart: one tap answers, and the answer can be changed
+03:02 +605: /home/muszy/projects/tipsterino-vps/app/test/widget/home_screen_test.dart: shows who is signed in, the tickets and the next matches
+03:03 +606: /home/muszy/projects/tipsterino-vps/app/test/widget/home_screen_test.dart: shows who is signed in, the tickets and the next matches
+03:03 +607: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the name of the game fits beside the last round
+03:03 +608: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the name of the game fits beside the last round
+03:03 +609: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the name of the game fits beside the last round
+03:03 +610: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the name of the game fits beside the last round
+03:04 +611: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the name of the game fits beside the last round
+03:04 +612: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the name of the game fits beside the last round
+03:05 +613: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the name of the game fits beside the last round
+03:05 +614: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the name of the game fits beside the last round
+03:05 +615: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the name of the game fits beside the last round
+03:05 +616: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the name of the game fits beside the last round
+03:05 +617: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_route_test.dart: /events renders offline inbox content
+03:06 +618: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_route_test.dart: /events renders offline inbox content
+03:06 +619: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_route_test.dart: /events renders offline inbox content
+03:06 +620: /home/muszy/projects/tipsterino-vps/app/test/widget/events_inbox_route_test.dart: /events renders offline inbox content
+03:06 +621: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: a topic can be said only once
+03:06 +622: /home/muszy/projects/tipsterino-vps/app/test/widget/daily_question_test.dart: hidden while switched off, without a question and with an unknown one
+03:06 +623: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: buttons: nothing to scroll for at 664.0
+03:07 +624: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: buttons: nothing to scroll for at 664.0
+03:07 +625: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: buttons: nothing to scroll for at 664.0
+03:07 +626: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: buttons: nothing to scroll for at 664.0
+03:07 +627: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: buttons: nothing to scroll for at 664.0
+03:07 +628: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: buttons: nothing to scroll for at 664.0
+03:07 +629: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: buttons: nothing to scroll for at 664.0
+03:07 +630: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: buttons: nothing to scroll for at 664.0
+03:07 +631: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: buttons: nothing to scroll for at 664.0
+03:07 +632: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: buttons: nothing to scroll for at 664.0
+03:07 +633: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: buttons: nothing to scroll for at 664.0
+03:07 +634: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: buttons: nothing to scroll for at 664.0
+03:07 +635: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: buttons: nothing to scroll for at 664.0
+03:07 +636: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the time lays the chosen card with a free topic
+03:07 +637: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the time lays the chosen card with a free topic
+03:08 +638: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the time lays the chosen card with a free topic
+03:08 +639: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the time lays the chosen card with a free topic
+03:08 +640: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: the time lays the chosen card with a free topic
+03:08 +641: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: comic: nothing to scroll for at 844.0
+03:08 +642: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: an invitation is accepted, then the cards come
+03:09 +643: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: an invitation is accepted, then the cards come
+03:09 +644: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: an invitation is accepted, then the cards come
+03:09 +645: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: an invitation is accepted, then the cards come
+03:09 +646: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: an invitation is accepted, then the cards come
+03:09 +647: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: an invitation is accepted, then the cards come
+03:09 +648: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: an invitation is accepted, then the cards come
+03:10 +649: /home/muszy/projects/tipsterino-vps/app/test/unit/live_query_test.dart: a working subscription is left alone
+03:10 +650: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: arcade: nothing to scroll for at 844.0
+03:10 +651: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: arcade: nothing to scroll for at 844.0
+03:10 +652: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: arcade: nothing to scroll for at 844.0
+03:10 +653: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: arcade: nothing to scroll for at 844.0
+03:10 +653: /home/muszy/projects/tipsterino-vps/app/test/unit/realtime_token_test.dart: the live connection follows a sign-in with a reset link
+Post-auth signup bonus failed: Null check operator used on a null value
+03:10 +654: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: arcade: nothing to scroll for at 844.0
+03:11 +655: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: whoever waits for a friend can begin alone
+03:11 +656: /home/muszy/projects/tipsterino-vps/app/test/unit/live_query_test.dart: subscribes again when the server ends the subscription
+03:11 +657: /home/muszy/projects/tipsterino-vps/app/test/widget/more_less_test.dart: arcade: nothing to scroll for at 664.0
+03:11 +658: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: what the friend has answered is shown first
+03:12 +659: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: what the friend has answered is shown first
+03:12 +660: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: what the friend has answered is shown first
+03:12 +661: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: what the friend has answered is shown first
+03:12 +662: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: what the friend has answered is shown first
+03:12 +663: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: what the friend has answered is shown first
+03:12 +664: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: what the friend has answered is shown first
+03:12 +665: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: what the friend has answered is shown first
+03:12 +666: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: what the friend has answered is shown first
+03:12 +667: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: what the friend has answered is shown first
+03:12 +668: /home/muszy/projects/tipsterino-vps/app/test/unit/live_query_test.dart: keeps loading and trying while it is refused
+03:12 +669: /home/muszy/projects/tipsterino-vps/app/test/unit/live_query_test.dart: keeps loading and trying while it is refused
+03:13 +670: /home/muszy/projects/tipsterino-vps/app/test/unit/live_query_test.dart: keeps loading and trying while it is refused
+03:13 +671: /home/muszy/projects/tipsterino-vps/app/test/unit/live_query_test.dart: keeps loading and trying while it is refused
+03:13 +672: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:13 +673: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:13 +674: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:13 +675: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:13 +676: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:13 +677: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:13 +678: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:13 +679: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:13 +680: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:13 +681: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:13 +682: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:13 +683: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:13 +684: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:14 +685: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:14 +686: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:14 +687: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:14 +688: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:14 +689: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:14 +690: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:14 +691: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:14 +692: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:14 +693: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:14 +694: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:14 +695: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:14 +695: /home/muszy/projects/tipsterino-vps/app/test/unit/bet_slip_test.dart: saved slip unreadable data gives an empty slip
+Loading the bet slip failed: type 'int' is not a subtype of type 'List<dynamic>' in type cast
+03:14 +696: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:15 +697: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:15 +698: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:16 +699: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:17 +700: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:17 +701: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:17 +702: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:17 +703: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:17 +704: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:17 +705: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:17 +706: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:17 +707: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:17 +708: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:17 +709: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:17 +710: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:18 +711: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:18 +712: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:18 +713: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +714: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +715: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +716: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +717: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +718: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +719: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +720: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +721: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +722: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +723: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +724: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +725: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +726: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +727: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +728: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +729: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +730: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +731: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +732: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +733: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +734: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +735: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +736: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +737: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +738: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +739: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +740: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +741: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +742: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +743: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +744: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +745: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +746: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +747: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:19 +748: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:20 +748: /home/muszy/projects/tipsterino-vps/app/test/unit/auth_callback_handler_test.dart: the link of the website needs nothing stored in the browser
+Confirming the address failed: otp_expired 403
+03:20 +749: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:20 +749: /home/muszy/projects/tipsterino-vps/app/test/unit/auth_callback_handler_test.dart: a busy server can be asked again
+Confirming the address failed: over_request_rate_limit 429
+Confirming the address failed: null null
+03:20 +750: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:20 +750: /home/muszy/projects/tipsterino-vps/app/test/unit/auth_callback_handler_test.dart: a code of another registration in this browser asks for signing in
+Confirming the address failed: bad_code_verifier 400
+03:20 +751: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:20 +751: /home/muszy/projects/tipsterino-vps/app/test/unit/auth_callback_handler_test.dart: a link from another browser asks for signing in
+Confirming the address failed: null null
+03:20 +752: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:20 +752: /home/muszy/projects/tipsterino-vps/app/test/unit/auth_callback_handler_test.dart: the link of a repeated email asks for signing in
+Confirming the address failed: null null
+03:20 +753: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:20 +753: /home/muszy/projects/tipsterino-vps/app/test/unit/auth_callback_handler_test.dart: an error after the # counts as expired
+Confirming the address failed: access_denied otp_expired
+03:20 +754: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:20 +754: /home/muszy/projects/tipsterino-vps/app/test/unit/auth_callback_handler_test.dart: an address without anything in it is an error
+Confirming the address failed: null null
+03:20 +755: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:20 +756: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:20 +757: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:20 +758: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:20 +759: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in hu
+03:20 +760: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:21 +761: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:21 +762: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:21 +763: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:21 +764: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:21 +765: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:21 +766: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:21 +767: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:21 +768: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:22 +769: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:22 +770: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:22 +771: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:22 +772: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:22 +773: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:22 +774: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:22 +775: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:22 +776: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:22 +777: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:22 +778: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:23 +779: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:23 +780: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:23 +781: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:23 +782: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:23 +783: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:23 +784: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:23 +785: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:23 +786: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:23 +787: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:23 +788: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:23 +789: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:24 +790: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:24 +791: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:24 +792: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:24 +793: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:24 +794: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:24 +795: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:24 +796: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:24 +797: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:24 +798: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:24 +799: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:24 +800: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:24 +801: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:24 +802: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:24 +803: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:24 +804: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:24 +805: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: nothing to scroll for in en
+03:26 +806: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:29 +807: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:29 +808: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:29 +809: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:30 +810: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:30 +811: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:31 +812: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:31 +813: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:31 +814: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:31 +815: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:31 +816: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:31 +817: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:31 +818: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:31 +819: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:31 +820: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:31 +821: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:31 +822: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:31 +823: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:31 +824: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:31 +825: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:31 +826: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:31 +827: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:32 +828: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:32 +829: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in hu
+03:32 +830: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in en
+03:32 +831: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in en
+03:32 +832: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in en
+03:32 +832: /home/muszy/projects/tipsterino-vps/app/test/unit/bonus_system_post_auth_init_test.dart: captures errors thrown by RPC and keeps running flag false
+Post-auth signup bonus failed: Bad state: rpc failure
+03:32 +833: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in en
+03:32 +834: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in en
+03:36 +835: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in en
+03:36 +836: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in en
+03:37 +837: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in en
+03:38 +838: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in en
+03:38 +839: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: nothing to scroll for in en
+03:39 +840: /home/muszy/projects/tipsterino-vps/app/test/widgets/chat_screen_test.dart: ChatScreen: emoji an own one is sent, the text stays
+03:39 +841: /home/muszy/projects/tipsterino-vps/app/test/widgets/friends_screen_test.dart: FriendsScreen incoming requests take place only when there are any
+03:39 +842: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in hu
+03:39 +843: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in hu
+03:40 +844: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in hu
+03:40 +845: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in hu
+03:41 +846: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in hu
+03:42 +847: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in hu
+03:42 +848: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in hu
+03:43 +849: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in hu
+03:43 +850: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in hu
+03:43 +851: /home/muszy/projects/tipsterino-vps/app/test/widgets/chat_screen_test.dart: ChatScreen — rendering input field is present
+03:44 +852: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in en
+03:44 +853: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in en
+03:44 +854: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in en
+03:45 +855: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in en
+03:45 +856: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in en
+03:46 +857: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in en
+03:46 +858: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in en
+03:47 +859: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in en
+03:47 +860: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in en
+03:47 +861: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in en
+03:48 +862: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: nothing to scroll for in en
+03:48 +863: /home/muszy/projects/tipsterino-vps/app/test/widgets/chat_screen_test.dart: ChatScreen — send interaction shows error snackbar when sendMessage throws ChatException
+03:48 +864: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: comic: nothing to scroll for in hu
+03:49 +865: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: comic: nothing to scroll for in hu
+03:49 +866: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: comic: nothing to scroll for in hu
+03:50 +867: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: comic: nothing to scroll for in hu
+03:52 +868: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: comic: nothing to scroll for in en
+03:56 +869: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: arcade: nothing to scroll for in hu
+03:59 +870: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: arcade: nothing to scroll for in en
+04:02 +871: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: calm: nothing to scroll for in hu
+04:06 +872: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: calm: nothing to scroll for in en
+04:09 +873: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stickers: fits on a small phone in Hungarian
+04:10 +874: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: stands: fits on a small phone in Hungarian
+04:10 +875: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: buttons: fits on a small phone in Hungarian
+04:10 +876: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: comic: fits on a small phone in Hungarian
+04:11 +877: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: arcade: fits on a small phone in Hungarian
+04:11 +878: /home/muszy/projects/tipsterino-vps/app/test/widget/card_battle_test.dart: calm: fits on a small phone in Hungarian
+04:12 +879: All tests passed!
+[DONE] app/ analyze + test OK
