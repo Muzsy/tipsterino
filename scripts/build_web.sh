@@ -43,11 +43,8 @@ rm -rf "$ROOT/app/.dart_tool/flutter_build"
 RELEASE_ID="$(git -C "$ROOT" log -1 --format=%h -- app ':!app/test' scripts/build_web.sh)"
 
 # Without the CDN, so that no visitor's browser contacts Google.
-# Disable browser ImageDecoder so CPU-only Chrome (webGLVersion == -1) decodes
-# WebP assets via full CanvasKit instead of drawing blank boxes.
 "$ROOT/scripts/flutter.sh" build web --release \
   --no-web-resources-cdn --no-wasm-dry-run \
-  --dart-define=BROWSER_IMAGE_DECODING_ENABLED=false \
   --dart-define=APP_ENV="$APP_ENV" \
   --dart-define=RELEASE_ID="$RELEASE_ID" \
   --dart-define=SENTRY_DSN="${SENTRY_DSN:-}" \

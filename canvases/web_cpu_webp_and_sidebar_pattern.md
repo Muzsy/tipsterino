@@ -8,8 +8,7 @@
 
 ## Követelmények
 
-- `app/web/flutter_bootstrap.js`: `canvasKitVariant: 'full'`.
-- `scripts/build_web.sh`: `--dart-define=BROWSER_IMAGE_DECODING_ENABLED=false`.
+- `app/web/flutter_bootstrap.js`: ha a böngészőben nincs WebGL (`webGLVersion == -1`, CPU-only CanvasKit), a `MakeLazyImageFromTextureSource` 2D `<canvas>` + `ck.MakeImage(...)` segítségével olvassa be a pixeleket (a gyári GPU-only `makeTexture()` helyett, amely CPU-only surface-en üresen hagyta az összes `.webp`/`.png` képet). WebGL-es böngészőkben változatlan marad a működés.
 - `app/lib/src/shared/widgets/scene.dart`: `SceneGround` `ClipRect`-tel vágja le a `BoxFit.cover` mintát.
 - `app/lib/src/app/router/app_shell.dart`: a `NavigationRail` `SceneGround(colors: (ground: palette.bar, text: palette.onBar))` hátteret kap `backgroundColor: Colors.transparent` beállítással, így mind a 6 kinézetben (világos és sötét módban is) megjelenik az adott kinézet mintája.
 - `football_quiz_game_screen.dart` & `football_quiz_poster.dart`: kétoszlopos elrendezés és a kérdéskártyára tett extra grafika visszavonva; marad az egyoszlopos `MoreLessLayout` teljes szélességű eredményjelzővel.
