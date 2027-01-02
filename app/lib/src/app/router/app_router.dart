@@ -47,6 +47,8 @@ import 'package:tipsterino/src/features/membership/presentation/screens/membersh
 import 'package:tipsterino/src/features/more_less/more_less.dart';
 import 'package:tipsterino/src/features/penalty/penalty.dart';
 import 'package:tipsterino/src/features/play/play.dart';
+import 'package:tipsterino/src/features/play/presentation/quick_games.dart';
+import 'package:tipsterino/src/features/play/presentation/screens/quick_games_screen.dart';
 import 'package:tipsterino/src/features/profile/presentation/screens/user_profile_screen.dart';
 import 'package:tipsterino/src/features/safety/presentation/blocked_users_screen.dart';
 import 'package:tipsterino/src/features/settings/presentation/screens/settings_screen.dart';
@@ -508,6 +510,19 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
           GoRoute(
             path: '/play',
             routes: [
+              GoRoute(
+                path: 'quick-games',
+                name: 'quickGames',
+                builder: (_, _) => const FeatureGate(
+                  setting: 'play_hub_enabled',
+                  fallback: '/play',
+                  child: FeatureGate(
+                    setting: quickGamesCatalogSetting,
+                    fallback: '/play',
+                    child: QuickGamesScreen(),
+                  ),
+                ),
+              ),
               GoRoute(
                 path: 'closed',
                 name: 'closedGames',

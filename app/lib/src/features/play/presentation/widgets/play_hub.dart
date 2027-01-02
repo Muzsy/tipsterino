@@ -16,6 +16,7 @@ import 'package:tipsterino/src/shared/widgets/load_error_card.dart';
 import 'package:tipsterino/src/shared/widgets/menu_page.dart';
 import 'package:tipsterino/src/shared/widgets/section_title.dart';
 
+import '../quick_games.dart';
 import '../state/play_games_provider.dart';
 import 'new_game_posters.dart';
 import 'play_game_tile.dart';
@@ -23,10 +24,43 @@ import 'team_and_results.dart';
 
 /// Everything about the games in one place: what waits for the user, what is
 /// running, new games, tasks, the team and the results.
-class PlayHub extends ConsumerWidget {
+class PlayHub extends ConsumerStatefulWidget {
   const PlayHub({super.key});
 
-  static void _reload(WidgetRef ref) {
+  @override
+  ConsumerState<PlayHub> createState() => _PlayHubState();
+}
+
+class _PlayHubState extends ConsumerState<PlayHub> {
+  // The page keeps this order even when its ListView recycles the posters.
+  final _quickGameOrder = QuickGame.values.toList()..shuffle();
+  bool? _wasCurrent;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final isCurrent = MenuPage.maybeOf(context)?.isCurrent ?? true;
+    if (isCurrent && _wasCurrent == false) {
+      final enabled = ref.read(quickGamesProvider);
+      final previous = _quickGameOrder.where(enabled.contains).firstOrNull;
+      _quickGameOrder.shuffle();
+
+      // A returning player gets a different featured game when possible.
+      if (enabled.length > 1) {
+        final first = _quickGameOrder.indexWhere(enabled.contains);
+        if (_quickGameOrder[first] == previous) {
+          final next = _quickGameOrder.indexWhere(
+            (game) => game != previous && enabled.contains(game),
+          );
+          _quickGameOrder[first] = _quickGameOrder[next];
+          _quickGameOrder[next] = previous!;
+        }
+      }
+    }
+    _wasCurrent = isCurrent;
+  }
+
+  void _reload() {
     reloadGames(ref);
     ref
       ..invalidate(teamProvider)
@@ -36,11 +70,11 @@ class PlayHub extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => RefreshOnReturn(
-    onReturn: () => _reload(ref),
+  Widget build(BuildContext context) => RefreshOnReturn(
+    onReturn: _reload,
     child: RefreshIndicator(
       onRefresh: () async {
-        _reload(ref);
+        _reload();
         // What failed shows its own error.
         await ref
             .read(challengesProvider(false).future)
@@ -49,12 +83,12 @@ class PlayHub extends ConsumerWidget {
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(16),
-        children: const [
-          _Waiting(),
-          NewGamePosters(),
-          _Going(),
-          _Tasks(),
-          TeamAndResults(),
+        children: [
+          const _Waiting(),
+          NewGamePosters(quickGameOrder: _quickGameOrder),
+          const _Going(),
+          const _Tasks(),
+          const TeamAndResults(),
         ],
       ),
     ),

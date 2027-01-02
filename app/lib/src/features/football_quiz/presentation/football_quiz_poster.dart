@@ -7,9 +7,15 @@ import 'package:tipsterino/src/shared/widgets/pop_in.dart';
 import 'package:tipsterino/src/shared/widgets/scene_card.dart';
 
 class FootballQuizPoster extends StatelessWidget {
-  const FootballQuizPoster({super.key, required this.isFlat, this.onTap});
+  const FootballQuizPoster({
+    super.key,
+    required this.isFlat,
+    this.onTap,
+    this.compact = false,
+  });
 
   final bool isFlat;
+  final bool compact;
   final VoidCallback? onTap;
 
   @override
@@ -22,6 +28,7 @@ class FootballQuizPoster extends StatelessWidget {
       title: loc.football_quiz_title,
       hint: loc.football_quiz_hint,
       isFlat: isFlat,
+      compact: compact,
       isPale: false,
       onTap: onTap,
       scene: ExcludeSemantics(

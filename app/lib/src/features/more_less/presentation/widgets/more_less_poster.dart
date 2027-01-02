@@ -14,13 +14,19 @@ import 'pile.dart';
 
 /// The poster of the quiz of piles.
 class MoreLessPoster extends StatelessWidget {
-  const MoreLessPoster({super.key, this.onTap, this.isFlat});
+  const MoreLessPoster({
+    super.key,
+    this.onTap,
+    this.isFlat,
+    this.compact = false,
+  });
 
   /// Null on its own page.
   final VoidCallback? onTap;
 
   /// Whether the drawing is beside the text. Without a value, where there is room.
   final bool? isFlat;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +39,7 @@ class MoreLessPoster extends StatelessWidget {
       hint: loc.more_less_hint,
       isPale: false,
       isFlat: isFlat,
+      compact: compact,
       footer: Padding(
         padding: const EdgeInsets.only(top: 4),
         child: Wrap(

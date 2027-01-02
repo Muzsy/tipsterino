@@ -11231,6 +11231,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t download the question bank. Try again.'**
   String get football_quiz_export_failed;
+
+  /// No description provided for @play_all_quick_games.
+  ///
+  /// In en, this message translates to:
+  /// **'All games'**
+  String get play_all_quick_games;
+
+  /// No description provided for @play_quick_games_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no quick games available yet.'**
+  String get play_quick_games_empty;
 }
 
 class _AppLocalizationsDelegate

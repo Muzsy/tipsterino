@@ -11,13 +11,19 @@ import 'club_card_view.dart';
 
 /// The poster of the football cards.
 class CardBattlePoster extends StatelessWidget {
-  const CardBattlePoster({super.key, this.onTap, this.isFlat});
+  const CardBattlePoster({
+    super.key,
+    this.onTap,
+    this.isFlat,
+    this.compact = false,
+  });
 
   /// Null on its own page.
   final VoidCallback? onTap;
 
   /// Whether the drawing is beside the text. Without a value, where there is room.
   final bool? isFlat;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +36,7 @@ class CardBattlePoster extends StatelessWidget {
       hint: loc.card_battle_hint,
       isPale: false,
       isFlat: isFlat,
+      compact: compact,
       footer: Padding(
         padding: const EdgeInsets.only(top: 4),
         child: Wrap(

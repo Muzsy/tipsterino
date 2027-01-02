@@ -82,6 +82,7 @@ class ScenePoster extends StatelessWidget {
     required this.onTap,
     this.isPale,
     this.isFlat = false,
+    this.compact = false,
     this.footer,
   });
 
@@ -102,6 +103,9 @@ class ScenePoster extends StatelessWidget {
   /// Whether the scene is beside the text and not above it.
   final bool isFlat;
 
+  /// A small launcher with artwork and a wrapping title.
+  final bool compact;
+
   /// Below the hint.
   final Widget? footer;
 
@@ -110,29 +114,43 @@ class ScenePoster extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final text = Padding(
-      padding: EdgeInsets.all(isFlat ? 16 : 12),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 4,
-        children: [
-          Text(
-            title,
-            semanticsLabel: semanticsLabel,
-            style: textTheme.titleLarge?.copyWith(color: colors.text),
-          ),
-          Text(
-            hint,
-            style: textTheme.bodySmall?.copyWith(
-              color: colors.text,
-              fontWeight: FontWeight.w700,
+    final text = compact
+        ? Padding(
+            padding: const EdgeInsets.fromLTRB(5, 6, 5, 8),
+            child: Text(
+              title,
+              semanticsLabel: semanticsLabel,
+              textAlign: TextAlign.center,
+              style: textTheme.bodySmall?.copyWith(
+                color: colors.text,
+                fontWeight: FontWeight.w700,
+                height: 1.15,
+              ),
             ),
-          ),
-          ?footer,
-        ],
-      ),
-    );
+          )
+        : Padding(
+            padding: EdgeInsets.all(isFlat ? 16 : 12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 4,
+              children: [
+                Text(
+                  title,
+                  semanticsLabel: semanticsLabel,
+                  style: textTheme.titleLarge?.copyWith(color: colors.text),
+                ),
+                Text(
+                  hint,
+                  style: textTheme.bodySmall?.copyWith(
+                    color: colors.text,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                ?footer,
+              ],
+            ),
+          );
     final scene = Opacity(
       opacity: isPale ?? onTap == null ? 0.6 : 1,
       child: this.scene,
@@ -143,7 +161,7 @@ class ScenePoster extends StatelessWidget {
       shape: _sceneShape(AppSkin.of(context)),
       child: Stack(
         children: [
-          if (isFlat)
+          if (isFlat && !compact)
             SceneGround(
               colors: colors,
               child: DecoratedBox(
@@ -181,7 +199,7 @@ class ScenePoster extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SizedBox(
-                  height: _sceneHeight,
+                  height: compact ? 62 : _sceneHeight,
                   child: SceneGround(
                     colors: colors,
                     child: Positioned.fill(child: scene),

@@ -7382,4 +7382,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get football_quiz_export_failed =>
       'Couldn’t download the question bank. Try again.';
+
+  @override
+  String get play_all_quick_games => 'All games';
+
+  @override
+  String get play_quick_games_empty =>
+      'There are no quick games available yet.';
 }

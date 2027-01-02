@@ -27,6 +27,7 @@ import 'package:tipsterino/src/features/tasks/presentation/widgets/task_card.dar
 import 'package:tipsterino/src/features/teams/domain/team_match.dart';
 import 'package:tipsterino/src/features/teams/teams.dart';
 import 'package:tipsterino/src/shared/theme/app_look.dart';
+import 'package:tipsterino/src/shared/widgets/scene_card.dart';
 
 import '../support/app_fonts.dart';
 import '../support/fake_challenges_repository.dart';
@@ -126,6 +127,8 @@ void main() {
     WidgetTester tester, {
     DateTime? now,
     int hub = 1,
+    bool quickGames = false,
+    bool catalogue = false,
     Size size = const Size(390, 4000),
     DisplaySettings display = const DisplaySettings(locale: Locale('en')),
   }) async {
@@ -160,6 +163,13 @@ void main() {
               'machine_games_enabled': 1,
               'teams_enabled': 1,
               'daily_question_enabled': 1,
+              'quick_games_catalog_enabled': catalogue ? 1 : 0,
+              if (quickGames) ...{
+                'card_battle_enabled': 1,
+                'more_less_enabled': 1,
+                'penalty_duels_enabled': 1,
+                'football_quiz_enabled': 1,
+              },
             }),
           ),
           clockProvider.overrideWith((_) => Stream.value(now ?? _before)),
@@ -445,6 +455,90 @@ void main() {
     await tap(tester, find.text(loc.profileTab));
     expect(find.text(loc.friends_title), findsOneWidget);
     expect(find.text(loc.tasks_title), findsOneWidget);
+  });
+
+  Future<void> settleQuickGames(WidgetTester tester) async {
+    for (var index = 0; index < 6; index++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  testWidgets(
+    'quick games fit in one preview row and keep their order on back',
+    (tester) async {
+      await pump(
+        tester,
+        quickGames: true,
+        catalogue: true,
+        size: const Size(320, 675),
+      );
+      final router = GoRouter.of(tester.element(find.byType(Scaffold).last));
+      router.go('/play');
+      await settleQuickGames(tester);
+
+      final titles = {
+        loc.card_battle_title,
+        loc.more_less_title,
+        loc.penalty_title,
+        loc.football_quiz_title,
+      };
+      List<ScenePoster> posters() => tester
+          .widgetList<ScenePoster>(find.byType(ScenePoster))
+          .where((poster) => titles.contains(poster.title))
+          .toList();
+      String featured() =>
+          posters().singleWhere((poster) => !poster.compact).title;
+
+      final allGames = find.text(loc.play_all_quick_games);
+      await tester.ensureVisible(allGames);
+      await settleQuickGames(tester);
+      final ordering = posters().map((poster) => poster.title).toList();
+      expect(ordering.toSet(), titles);
+      expect(ordering, hasLength(4));
+      final firstFeatured = featured();
+      final small = find.byWidgetPredicate(
+        (widget) => widget is ScenePoster && widget.compact,
+      );
+      expect(small, findsNWidgets(3));
+      final smallTops = [
+        for (var index = 0; index < 3; index++)
+          tester.getTopLeft(small.at(index)).dy,
+      ];
+      expect(smallTops.toSet(), hasLength(1));
+      expect(tester.getRect(small.last).right, lessThanOrEqualTo(320));
+      final buttonPosition = tester.getCenter(allGames);
+
+      await tester.tap(allGames);
+      await settleQuickGames(tester);
+      expect(location(tester), '/play/quick-games');
+      expect(posters().map((poster) => poster.title).toSet(), titles);
+      expect(posters().every((poster) => poster.compact), isTrue);
+      await tester.tap(find.byType(BackButton));
+      await settleQuickGames(tester);
+      expect(location(tester), '/play');
+      expect(posters().map((poster) => poster.title), ordering);
+      expect(tester.getCenter(allGames).dy, closeTo(buttonPosition.dy, 1));
+
+      router.go('/home');
+      await settleQuickGames(tester);
+      router.go('/play');
+      await settleQuickGames(tester);
+      expect(featured(), isNot(firstFeatured));
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('the quick games catalogue follows its own switch', (
+    tester,
+  ) async {
+    await pump(tester, quickGames: true);
+    GoRouter.of(
+      tester.element(find.byType(Scaffold).last),
+    ).go('/play/quick-games');
+    await settleQuickGames(tester);
+    expect(location(tester), '/play');
+    expect(find.text(loc.play_all_quick_games), findsNothing);
+    expect(find.text(loc.play_quick_games), findsOneWidget);
   });
 
   testWidgets('fits in every look on a small phone', (tester) async {

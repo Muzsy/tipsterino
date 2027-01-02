@@ -13,13 +13,19 @@ import 'penalty_figure.dart';
 
 /// The poster of the penalty duel.
 class PenaltyPoster extends StatelessWidget {
-  const PenaltyPoster({super.key, this.onTap, this.isFlat});
+  const PenaltyPoster({
+    super.key,
+    this.onTap,
+    this.isFlat,
+    this.compact = false,
+  });
 
   /// Null on its own page.
   final VoidCallback? onTap;
 
   /// Whether the drawing is beside the text. Without a value, where there is room.
   final bool? isFlat;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +38,7 @@ class PenaltyPoster extends StatelessWidget {
       hint: loc.penalty_hint,
       isPale: false,
       isFlat: isFlat,
+      compact: compact,
       footer: Padding(
         padding: const EdgeInsets.only(top: 4),
         child: Wrap(

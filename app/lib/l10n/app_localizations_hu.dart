@@ -7204,4 +7204,10 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get football_quiz_export_failed =>
       'Nem sikerült letölteni a kérdésbankot. Próbáld újra.';
+
+  @override
+  String get play_all_quick_games => 'Összes játék';
+
+  @override
+  String get play_quick_games_empty => 'Most nincs elérhető gyors játék.';
 }
