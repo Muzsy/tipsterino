@@ -7076,7 +7076,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get football_quiz_next_question => 'Következő kérdés';
+  String get football_quiz_next_question => 'Következő';
 
   @override
   String get football_quiz_see_result => 'Eredmény';

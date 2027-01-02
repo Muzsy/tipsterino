@@ -306,7 +306,7 @@ void main() {
   });
 
   testWidgets(
-    'machine game reveals solution above options for 4s, auto-advances into sudden death, and shows clean end screen',
+    'machine game shows solution card with corner Next button, stays until tapped, enters sudden death, and shows clean end screen',
     (tester) async {
       final repository = _Repository(isMachine: true);
       await _pump(
@@ -323,11 +323,22 @@ void main() {
         await tester.tap(find.text('Argentina'));
         await tester.pump();
         await tester.pump();
-        // Solution card replaces question above options; no Next button.
+        // Solution card replaces question above options and does NOT auto-advance.
         expect(find.text('hu explanation'), findsOneWidget);
-        expect(find.text(loc.football_quiz_next_question), findsNothing);
-        // Auto-advances after 4 seconds.
-        await tester.pump(FootballQuizGameScreen.revealDuration);
+        final nextBtn = find.text(loc.football_quiz_next_question);
+        expect(nextBtn, findsOneWidget);
+        if (index == 0) {
+          await tester.pump(const Duration(seconds: 5));
+          expect(find.text('hu explanation'), findsOneWidget);
+          expect(find.text('hu question 2'), findsNothing);
+          // Corner Next button sits above the answer options.
+          expect(
+            tester.getBottomRight(nextBtn).dy,
+            lessThanOrEqualTo(tester.getTopLeft(find.text('Argentina')).dy),
+          );
+        }
+        await tester.tap(nextBtn);
+        await tester.pump();
         await tester.pump();
       }
       // Sudden-death break screen between Q5 and Q6.
@@ -340,13 +351,16 @@ void main() {
       await tester.pump();
       await tester.pump();
 
-      // Sudden-death Q6 + 4s auto-reveal -> clean end screen (no review block).
+      // Sudden-death Q6 -> solution card with See result button -> clean end screen.
       expect(find.text('hu question 6'), findsOneWidget);
       await tester.tap(find.text('Argentina'));
       await tester.pump();
       await tester.pump();
       expect(find.text('hu explanation'), findsOneWidget);
-      await tester.pump(FootballQuizGameScreen.revealDuration);
+      final seeResult = find.text(loc.football_quiz_see_result);
+      expect(seeResult, findsOneWidget);
+      await tester.tap(seeResult);
+      await tester.pump();
       await tester.pump();
 
       expect(find.text(loc.machine_status_won), findsOneWidget);

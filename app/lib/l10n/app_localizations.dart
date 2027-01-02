@@ -11240,7 +11240,7 @@ abstract class AppLocalizations {
   /// No description provided for @football_quiz_next_question.
   ///
   /// In en, this message translates to:
-  /// **'Next question'**
+  /// **'Next'**
   String get football_quiz_next_question;
 
   /// No description provided for @football_quiz_see_result.

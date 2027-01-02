@@ -29,9 +29,6 @@ class FootballQuizGameScreen extends ConsumerStatefulWidget {
 
   final String gameId;
 
-  /// How long the solution card stays above the options before advancing.
-  static const revealDuration = Duration(seconds: 4);
-
   @override
   ConsumerState<FootballQuizGameScreen> createState() =>
       _FootballQuizGameScreenState();
@@ -41,7 +38,6 @@ class _FootballQuizGameScreenState
     extends ConsumerState<FootballQuizGameScreen> {
   FootballQuizGame? _game;
   Timer? _timer;
-  Timer? _revealTimer;
   String? _language;
   bool _loading = false;
   bool _submitting = false;
@@ -77,7 +73,6 @@ class _FootballQuizGameScreenState
   @override
   void dispose() {
     _timer?.cancel();
-    _revealTimer?.cancel();
     super.dispose();
   }
 
@@ -114,7 +109,6 @@ class _FootballQuizGameScreenState
           ref.invalidate(footballQuizOptionsProvider);
         }
       }
-      var startRevealTimer = false;
       setState(() {
         _game = next;
         _loaded = true;
@@ -128,19 +122,11 @@ class _FootballQuizGameScreenState
               next.revealedTurns.length > answeredIndex) {
             _revealing = answeredIndex;
             _shown = answeredIndex + 1;
-            startRevealTimer = true;
           } else if (_revealing == null) {
             _shown = next.answered;
           }
         }
       });
-      if (startRevealTimer) {
-        _revealTimer?.cancel();
-        _revealTimer = Timer(
-          FootballQuizGameScreen.revealDuration,
-          _advanceAfterReveal,
-        );
-      }
     } catch (_) {
       if (mounted && !background) setState(() => _failed = true);
     } finally {
@@ -150,7 +136,6 @@ class _FootballQuizGameScreenState
   }
 
   void _advanceAfterReveal() {
-    _revealTimer?.cancel();
     final game = _game;
     final revealed = _revealing;
     if (!mounted || game == null || revealed == null) return;
@@ -273,7 +258,7 @@ class _FootballQuizGameScreenState
         ref.watch(profileProvider(null)).valueOrNull?.profile ??
         game.me.profile;
 
-    // 1. Just-answered 4-second reveal step (machine mode)
+    // 1. Just-answered reveal step (machine mode)
     if (_revealing case final index? when index < game.revealedTurns.length) {
       return _questionView(
         context,
@@ -490,6 +475,7 @@ class _FootballQuizGameScreenState
                     ? _solutionCard(
                         context,
                         loc,
+                        game: game,
                         question: question,
                         isRight: isRight,
                         isLow: isLow,
@@ -587,6 +573,7 @@ class _FootballQuizGameScreenState
   Widget _solutionCard(
     BuildContext context,
     AppLocalizations loc, {
+    required FootballQuizGame game,
     required FootballQuizQuestion question,
     required bool isRight,
     required bool isLow,
@@ -595,7 +582,9 @@ class _FootballQuizGameScreenState
     final palette = AppSkin.of(context).palette;
     final textTheme = Theme.of(context).textTheme;
     final accent = isRight ? palette.success : palette.error;
-    final noAnim = MediaQuery.disableAnimationsOf(context);
+    final nextLabel = game.isFinished
+        ? loc.football_quiz_see_result
+        : loc.football_quiz_next_question;
     return Card(
       key: ValueKey(('solution', index)),
       margin: EdgeInsets.zero,
@@ -609,25 +598,14 @@ class _FootballQuizGameScreenState
       ),
       child: Column(
         children: [
-          TweenAnimationBuilder<double>(
-            key: ValueKey(('progress', index)),
-            tween: Tween(begin: 1, end: 0),
-            duration: noAnim
-                ? Duration.zero
-                : FootballQuizGameScreen.revealDuration,
-            builder: (_, value, _) => LinearProgressIndicator(
-              value: value,
-              minHeight: 4,
-              color: accent,
-              backgroundColor: Colors.transparent,
-            ),
-          ),
           Expanded(
             child: Center(
               child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(
-                  horizontal: isLow ? 12 : 16,
-                  vertical: isLow ? 8 : 12,
+                padding: EdgeInsets.fromLTRB(
+                  isLow ? 12 : 16,
+                  isLow ? 10 : 14,
+                  isLow ? 12 : 16,
+                  isLow ? 4 : 8,
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -662,6 +640,31 @@ class _FootballQuizGameScreenState
                       ),
                   ],
                 ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              isLow ? 12 : 16,
+              0,
+              isLow ? 12 : 14,
+              isLow ? 8 : 12,
+            ),
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  minimumSize: Size(0, isLow ? 38 : 42),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: isLow ? 14 : 18,
+                    vertical: isLow ? 6 : 10,
+                  ),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                onPressed: _advanceAfterReveal,
+                iconAlignment: IconAlignment.end,
+                icon: const Icon(Icons.arrow_forward, size: 18),
+                label: Text(nextLabel),
               ),
             ),
           ),

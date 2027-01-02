@@ -7239,7 +7239,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get football_quiz_next_question => 'Next question';
+  String get football_quiz_next_question => 'Next';
 
   @override
   String get football_quiz_see_result => 'See result';

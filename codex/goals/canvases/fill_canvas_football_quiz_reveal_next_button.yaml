@@ -1,0 +1,8 @@
+task_slug: football_quiz_reveal_next_button
+canvas: canvases/football_quiz_reveal_next_button.md
+title: Focikvíz megoldáskártya jobb alsó Következő gomb
+steps:
+  - Remove 4-second auto-advance timer and progress bar from FootballQuizGameScreen.
+  - Add compact bottom-right Next/See result button inside _solutionCard.
+  - Shorten football_quiz_next_question to Következő / Next and regenerate l10n.
+  - Update widget tests, core docs, run verify.sh, deploy to teszt, and verify on mobile.
