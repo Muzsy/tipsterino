@@ -81,9 +81,18 @@ BEGIN
   PERFORM pg_temp.qm_check('outsider cannot read machine game', pg_temp.qm_play('b', game_id) IS NULL);
 
   SELECT questions, machine_guesses INTO pack, picks FROM football_quiz.games WHERE id = game_id;
+  -- Before answering, turns is absent and question has no solution.
+  detail := pg_temp.qm_play('a', game_id);
+  PERFORM pg_temp.qm_check('no turns before first answer',
+    NOT (detail ? 'turns') AND NOT (detail->'question' ? 'correct'));
+
   -- Answer each of the 5 questions with the exact same outcome as the machine (so 5th ends in tie).
   FOR idx IN 0..4 LOOP
-    PERFORM pg_temp.qm_play('a', game_id, 'answer', idx, picks[idx + 1]);
+    detail := pg_temp.qm_play('a', game_id, 'answer', idx, picks[idx + 1]);
+    PERFORM pg_temp.qm_check('turns only exposes answered questions',
+      jsonb_array_length(detail->'turns') = idx + 1
+      AND detail->'turns'->idx ? 'machine_choice'
+      AND detail->'turns'->idx ? 'correct');
   END LOOP;
 
   detail := pg_temp.qm_play('a', game_id);

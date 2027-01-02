@@ -59,6 +59,10 @@ class FootballQuizGame {
       review = [
         for (final item in json['review'] as List? ?? const [])
           FootballQuizQuestion.fromJson(item as Map<String, dynamic>),
+      ],
+      turns = [
+        for (final item in json['turns'] as List? ?? const [])
+          FootballQuizQuestion.fromJson(item as Map<String, dynamic>),
       ];
 
   static const questionCount = 5;
@@ -79,13 +83,33 @@ class FootballQuizGame {
   final int answered;
   final FootballQuizQuestion? question;
   final List<FootballQuizQuestion> review;
+  final List<FootballQuizQuestion> turns;
 
   FootballQuizPlayer get me =>
       players.firstWhere((player) => !player.isMachine && player.profile.id == viewerId);
+  List<FootballQuizPlayer> get others => [
+    for (final player in players)
+      if (player.isMachine || player.profile.id != viewerId) player,
+  ];
   FootballQuizPlayer? get machinePlayer =>
       players.where((player) => player.isMachine).firstOrNull;
   FootballQuizPlayer? get host =>
       players.where((player) => !player.isMachine && player.profile.id == hostId).firstOrNull;
+  List<FootballQuizQuestion> get revealedTurns =>
+      turns.isNotEmpty ? turns : review;
+  int myScoreUpTo(int shown) => revealedTurns
+      .take(shown)
+      .where((q) => q.choice != null && q.choice == q.correct)
+      .length;
+  int machineScoreUpTo(int shown) => revealedTurns
+      .take(shown)
+      .where((q) => q.machineChoice != null && q.machineChoice == q.correct)
+      .length;
+  int placeOf(FootballQuizPlayer player) {
+    final score = player.score;
+    if (score == null) return players.length;
+    return players.where((p) => (p.score ?? -1) > score).length + 1;
+  }
   bool get isOpen => status == 'open';
   bool get isFinished => status == 'finished';
   bool get needsAction =>

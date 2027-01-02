@@ -7076,6 +7076,23 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get football_quiz_next_question => 'Következő kérdés';
+
+  @override
+  String get football_quiz_see_result => 'Eredmény';
+
+  @override
+  String get football_quiz_right => 'Helyes!';
+
+  @override
+  String get football_quiz_wrong => 'Nem talált';
+
+  @override
+  String football_quiz_review_toggle(int count) {
+    return 'Kérdések visszanézése ($count)';
+  }
+
+  @override
   String event_football_quiz_body(String code) {
     String _temp0 = intl.Intl.selectLogic(
       code,

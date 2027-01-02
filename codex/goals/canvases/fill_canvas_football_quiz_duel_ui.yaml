@@ -1,0 +1,28 @@
+steps:
+  - name: "Szerveroldali kör-visszajelzés"
+    description: "Megválaszolt kérdések visszaküldése gép elleni játékban és várakozó saját pontszám."
+    outputs:
+      - "canvases/football_quiz_duel_ui.md"
+      - "codex/goals/canvases/fill_canvas_football_quiz_duel_ui.yaml"
+      - "supabase/migrations/20270102132000_football_quiz_live_turns.sql"
+      - "supabase/sql_checks/football_quiz_machine_checks.sql"
+  - name: "Gyorsjáték-élményű Flutter felület és tesztek"
+    description: "Élő eredményjelző, kérdésenkénti visszajelzés, ráadás átvezető és ünnepélyes eredményképernyő."
+    outputs:
+      - "app/lib/src/features/football_quiz/domain/football_quiz.dart"
+      - "app/lib/src/features/football_quiz/presentation/widgets/football_quiz_board.dart"
+      - "app/lib/src/features/football_quiz/presentation/widgets/football_quiz_end.dart"
+      - "app/lib/src/features/football_quiz/presentation/football_quiz_game_screen.dart"
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/test/widget/football_quiz_test.dart"
+      - "docs/core_logic/football_quiz.md"
+  - name: "Ellenőrzés és tesztoldal"
+    description: "Repo gate, CI, tesztoldali kiadás és mobilos ellenőrzés."
+    outputs:
+      - "codex/codex_checklist/football_quiz_duel_ui.md"
+      - "codex/reports/football_quiz_duel_ui.md"
+      - "codex/reports/football_quiz_duel_ui.verify.log"

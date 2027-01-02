@@ -94,6 +94,18 @@ class _Repository implements FootballQuizRepository {
           },
         ],
         'answered': picks.length,
+        if (picks.isNotEmpty)
+          'turns': [
+            for (var index = 0; index < picks.length; index++)
+              {
+                'prompt': '$language question ${index + 1}',
+                'options': options,
+                'correct': 0,
+                'choice': picks[index],
+                'machine_choice': index < 3 ? 0 : 1,
+                'explanation': '$language explanation',
+              },
+          ],
         if (!finished)
           'question': {
             'prompt': '$language question ${picks.length + 1}',
@@ -261,12 +273,17 @@ void main() {
       await tester.pump(const Duration(seconds: 4));
       await tester.pump();
       expect(find.text(loc.football_quiz_won), findsOneWidget);
-      final review = find.text(loc.football_quiz_progress(1, 5));
+      final review = find.text(loc.football_quiz_review_toggle(5));
       await tester.scrollUntilVisible(review, 120);
+      await tester.ensureVisible(review);
+      await tester.pump();
       await tester.tap(review);
       await tester.pump(const Duration(milliseconds: 300));
-      await tester.scrollUntilVisible(find.text('$language explanation'), 80);
-      expect(find.text('$language explanation'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('$language explanation').first,
+        80,
+      );
+      expect(find.text('$language explanation'), findsWidgets);
       await tester.pumpWidget(const SizedBox.shrink());
       expect(tester.takeException(), isNull);
     });
@@ -297,7 +314,7 @@ void main() {
     expect(tester.widget<FilledButton>(disabledPlay).onPressed, isNull);
   });
 
-  testWidgets('machine game enters sudden death on tie and shows review', (
+  testWidgets('machine game reveals each answer, enters sudden death, and shows end screen', (
     tester,
   ) async {
     final repository = _Repository(isMachine: true);
@@ -315,31 +332,64 @@ void main() {
       await tester.tap(find.text('Argentina'));
       await tester.pump();
       await tester.pump();
+      // Immediate reveal: feedback + explanation + next button.
+      final nextLabel = index == 4
+          ? loc.more_less_go_extra
+          : loc.football_quiz_next_question;
+      final nextBtn = find.widgetWithText(FilledButton, nextLabel);
+      await tester.scrollUntilVisible(nextBtn, 120);
+      await tester.ensureVisible(nextBtn);
+      await tester.pump();
+      expect(find.text('hu explanation'), findsOneWidget);
+      await tester.tap(nextBtn);
+      await tester.pump();
+      await tester.pump();
     }
-    expect(find.text(loc.football_quiz_sudden_death(3)), findsOneWidget);
+    // Sudden-death break screen between Q5 and Q6.
+    expect(find.text(loc.more_less_next_extra), findsOneWidget);
+    final goExtra = find.widgetWithText(FilledButton, loc.more_less_go_extra);
+    await tester.scrollUntilVisible(goExtra, 120);
+    await tester.ensureVisible(goExtra);
+    await tester.pump();
+    await tester.tap(goExtra);
+    await tester.pump();
+    await tester.pump();
+
+    // Sudden-death Q6 + reveal -> result screen.
     expect(find.text(loc.football_quiz_sudden_question(1)), findsOneWidget);
     expect(find.text('hu question 6'), findsOneWidget);
     await tester.tap(find.text('Argentina'));
     await tester.pump();
     await tester.pump();
+    final seeResult = find.widgetWithText(
+      FilledButton,
+      loc.football_quiz_see_result,
+    );
+    await tester.scrollUntilVisible(seeResult, 120);
+    await tester.ensureVisible(seeResult);
+    await tester.pump();
+    await tester.tap(seeResult);
+    await tester.pump();
+    await tester.pump();
 
     expect(find.text(loc.machine_status_won), findsOneWidget);
-    expect(find.text(loc.penalty_machine), findsOneWidget);
-    expect(find.text('4/6'), findsOneWidget);
-    expect(find.text('3/6'), findsOneWidget);
-    final extraReview = find.text(loc.football_quiz_sudden_question(1));
-    await tester.scrollUntilVisible(extraReview, 120);
-    await tester.ensureVisible(extraReview);
+    expect(find.text(loc.penalty_score(4, 3)), findsWidgets);
+    expect(find.text(loc.more_less_rematch), findsOneWidget);
+    expect(find.text(loc.more_less_other_opponent), findsOneWidget);
+
+    final reviewToggle = find.text(loc.football_quiz_review_toggle(6));
+    await tester.scrollUntilVisible(reviewToggle, 120);
+    await tester.ensureVisible(reviewToggle);
     await tester.pump();
-    await tester.tap(extraReview);
+    await tester.tap(reviewToggle);
     await tester.pump(const Duration(milliseconds: 300));
     await tester.scrollUntilVisible(
-      find.text(loc.football_quiz_machine_option('France')),
-      80,
+      find.text(loc.football_quiz_machine_option('France')).first,
+      120,
     );
     expect(
       find.text(loc.football_quiz_machine_option('France')),
-      findsOneWidget,
+      findsWidgets,
     );
     await tester.pumpWidget(const SizedBox.shrink());
     expect(tester.takeException(), isNull);

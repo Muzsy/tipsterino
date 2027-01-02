@@ -7239,6 +7239,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get football_quiz_next_question => 'Next question';
+
+  @override
+  String get football_quiz_see_result => 'See result';
+
+  @override
+  String get football_quiz_right => 'Correct!';
+
+  @override
+  String get football_quiz_wrong => 'Not quite';
+
+  @override
+  String football_quiz_review_toggle(int count) {
+    return 'Review questions ($count)';
+  }
+
+  @override
   String event_football_quiz_body(String code) {
     String _temp0 = intl.Intl.selectLogic(
       code,

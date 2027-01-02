@@ -2372,6 +2372,18 @@
       }
     }
   },
+  "football_quiz_next_question": "Következő kérdés",
+  "football_quiz_see_result": "Eredmény",
+  "football_quiz_right": "Helyes!",
+  "football_quiz_wrong": "Nem talált",
+  "football_quiz_review_toggle": "Kérdések visszanézése ({count})",
+  "@football_quiz_review_toggle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "event_football_quiz_body": "{code, select, invited{Focikvízre hívtak. Öt kérdés, benne vagy?} won{Megnyerted a Focikvízt!} lost{Megvan a Focikvíz eredménye.} draw{Holtverseny lett a Focikvízben.} expired{Lejárt a Focikvíz-kihívás.} other{Hír érkezett a Focikvízről.}}",
   "@event_football_quiz_body": {
     "placeholders": {

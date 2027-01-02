@@ -11237,6 +11237,36 @@ abstract class AppLocalizations {
   /// **'Sudden death · Extra question {round}'**
   String football_quiz_sudden_question(int round);
 
+  /// No description provided for @football_quiz_next_question.
+  ///
+  /// In en, this message translates to:
+  /// **'Next question'**
+  String get football_quiz_next_question;
+
+  /// No description provided for @football_quiz_see_result.
+  ///
+  /// In en, this message translates to:
+  /// **'See result'**
+  String get football_quiz_see_result;
+
+  /// No description provided for @football_quiz_right.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct!'**
+  String get football_quiz_right;
+
+  /// No description provided for @football_quiz_wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite'**
+  String get football_quiz_wrong;
+
+  /// No description provided for @football_quiz_review_toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review questions ({count})'**
+  String football_quiz_review_toggle(int count);
+
   /// No description provided for @event_football_quiz_body.
   ///
   /// In en, this message translates to:
