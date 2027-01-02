@@ -2,7 +2,7 @@
 
 ## Dry Run
 
-- [x] `BetSlipNotifier.replacePicks` hozzáadva.
+- [x] `BetSlipNotifier.addPicks` hozzáadva (meglévő tippek megtartása + összefésülés `maxPicks`-ig, vissza `/matches`-ra).
 - [x] `TipChooser` támogatja a `fromTicketId` és `fromSlip` előtöltést `challenge_max_matches` korláttal és figyelmeztetéssel.
 - [x] `BetSlipForm` rugalmasan mutatja a baráti kihívás és gép elleni gombokat, a szelvény megmarad.
 - [x] `TicketScreen` nyitott, még fogadható meccseket tartalmazó szelvényen mutatja a kihívás / gép ellen / újra a szelvényre kártyát.
