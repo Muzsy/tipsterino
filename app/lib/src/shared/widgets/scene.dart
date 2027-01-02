@@ -16,26 +16,28 @@ class SceneGround extends StatelessWidget {
   final Widget? child;
 
   @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: colors.ground,
-    child: Stack(
-      children: [
-        Positioned.fill(
-          child: Image.asset(
-            AppSkin.of(context).look.patternAsset,
-            fit: BoxFit.cover,
-            color: colors.text,
-            filterQuality: FilterQuality.medium,
-            excludeFromSemantics: true,
-            gaplessPlayback: true,
-            errorBuilder: (_, _, _) => CustomPaint(
-              painter: _FallbackRaysPainter(colors.text),
-              size: Size.infinite,
+  Widget build(BuildContext context) => ClipRect(
+    child: ColoredBox(
+      color: colors.ground,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              AppSkin.of(context).look.patternAsset,
+              fit: BoxFit.cover,
+              color: colors.text,
+              filterQuality: FilterQuality.medium,
+              excludeFromSemantics: true,
+              gaplessPlayback: true,
+              errorBuilder: (_, _, _) => CustomPaint(
+                painter: _FallbackRaysPainter(colors.text),
+                size: Size.infinite,
+              ),
             ),
           ),
-        ),
-        ?child,
-      ],
+          ?child,
+        ],
+      ),
     ),
   );
 }

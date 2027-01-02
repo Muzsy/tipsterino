@@ -373,7 +373,7 @@ void main() {
     },
   );
 
-  testWidgets('wide desktop layout places options beside the question and solution card', (
+  testWidgets('desktop layout keeps single column with options below the card', (
     tester,
   ) async {
     final repository = _Repository(isMachine: true);
@@ -399,18 +399,17 @@ void main() {
     final loc = AppLocalizations.of(
       tester.element(find.byType(FootballQuizGameScreen)),
     )!;
-    // Question card sits on the left, options on the right.
+    // Question card stays above the options in a single column.
     final promptRect = tester.getRect(find.text('hu question 1'));
     final optRect = tester.getRect(find.text('Argentina'));
-    expect(optRect.left, greaterThan(promptRect.right));
+    expect(optRect.top, greaterThan(promptRect.bottom));
 
     await tester.tap(find.text('Argentina'));
     await tester.pump();
     await tester.pump();
-    // Solution card stays on the left, Next button inside it to the left of options.
     final nextBtn = find.text(loc.football_quiz_next_question);
     expect(nextBtn, findsOneWidget);
-    expect(tester.getRect(nextBtn).right, lessThan(optRect.left));
+    expect(tester.getRect(nextBtn).bottom, lessThanOrEqualTo(optRect.top));
     await tester.pumpWidget(const SizedBox.shrink());
     expect(tester.takeException(), isNull);
   });

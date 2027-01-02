@@ -19,7 +19,6 @@ import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/scene_card.dart';
 
 import '../domain/football_quiz.dart';
-import 'football_quiz_poster.dart';
 import 'football_quiz_providers.dart';
 import 'football_quiz_screen.dart';
 import 'widgets/football_quiz_board.dart';
@@ -465,122 +464,7 @@ class _FootballQuizGameScreenState
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final isWide = constraints.maxWidth >= 700;
-              final isLow = !isWide && constraints.maxHeight < 480;
-              final sceneColors = isSudden
-                  ? skin.style.penaltyScene
-                  : skin.style.cupScene;
-              final questionCard = ScenePanel(
-                colors: sceneColors,
-                child: Center(
-                  child: SingleChildScrollView(
-                    padding: EdgeInsets.all(isLow ? 12 : 18),
-                    child: Builder(
-                      builder: (context) => Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        spacing: isLow ? 4 : 10,
-                        children: [
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            spacing: 12,
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  isSudden
-                                      ? loc.football_quiz_sudden_death(
-                                          game.tiedScore ??
-                                              game.myScoreUpTo(_shown),
-                                        )
-                                      : progress,
-                                  style: Theme.of(context).textTheme.labelLarge,
-                                ),
-                              ),
-                              if (!isLow)
-                                SizedBox(
-                                  width: isWide ? 88 : 68,
-                                  height: isWide ? 72 : 56,
-                                  child: FootballQuizArtwork(
-                                    borderColor: sceneColors.text,
-                                  ),
-                                ),
-                            ],
-                          ),
-                          Text(
-                            question.prompt,
-                            style: isLow
-                                ? Theme.of(context).textTheme.titleMedium
-                                : Theme.of(context).textTheme.titleLarge,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              );
-
-              final mainCard = isRevealed
-                  ? _solutionCard(
-                      context,
-                      loc,
-                      game: game,
-                      question: question,
-                      isRight: isRight,
-                      isLow: isLow,
-                      index: index,
-                    )
-                  : questionCard;
-
-              final optionItems = Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: isLow ? 6 : 10,
-                children: [
-                  if (_failed)
-                    MessageView.error(
-                      text: loc.unknown_error_try_again,
-                      onRetry: _load,
-                    ),
-                  for (final (optionIndex, option) in question.options.indexed)
-                    _optionButton(
-                      context,
-                      loc,
-                      question: question,
-                      optionIndex: optionIndex,
-                      option: option,
-                      isRevealed: isRevealed,
-                      isLow: isLow,
-                    ),
-                ],
-              );
-
-              if (isWide) {
-                final cardHeight = (constraints.maxHeight - 48)
-                    .clamp(280.0, 380.0)
-                    .toDouble();
-                return Center(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(16),
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 760),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        spacing: 16,
-                        children: [
-                          Expanded(
-                            child: SizedBox(
-                              height: cardHeight,
-                              child: mainCard,
-                            ),
-                          ),
-                          SizedBox(width: 300, child: optionItems),
-                        ],
-                      ),
-                    ),
-                  ),
-                );
-              }
-
+              final isLow = constraints.maxHeight < 480;
               final topCard = Padding(
                 padding: EdgeInsets.fromLTRB(
                   14,
@@ -588,12 +472,83 @@ class _FootballQuizGameScreenState
                   14,
                   isLow ? 6 : 10,
                 ),
-                child: mainCard,
+                child: isRevealed
+                    ? _solutionCard(
+                        context,
+                        loc,
+                        game: game,
+                        question: question,
+                        isRight: isRight,
+                        isLow: isLow,
+                        index: index,
+                      )
+                    : ScenePanel(
+                        colors: isSudden
+                            ? skin.style.penaltyScene
+                            : skin.style.cupScene,
+                        child: Center(
+                          child: SingleChildScrollView(
+                            padding: EdgeInsets.all(isLow ? 12 : 16),
+                            child: Builder(
+                              builder: (context) => Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                spacing: isLow ? 4 : 8,
+                                children: [
+                                  Text(
+                                    isSudden
+                                        ? loc.football_quiz_sudden_death(
+                                            game.tiedScore ??
+                                                game.myScoreUpTo(_shown),
+                                          )
+                                        : progress,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelLarge,
+                                  ),
+                                  Text(
+                                    question.prompt,
+                                    style: isLow
+                                        ? Theme.of(
+                                            context,
+                                          ).textTheme.titleMedium
+                                        : Theme.of(
+                                            context,
+                                          ).textTheme.titleLarge,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
               );
 
               final optionsPanel = Padding(
                 padding: EdgeInsets.fromLTRB(14, 0, 14, isLow ? 8 : 14),
-                child: optionItems,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: isLow ? 6 : 8,
+                  children: [
+                    if (_failed)
+                      MessageView.error(
+                        text: loc.unknown_error_try_again,
+                        onRetry: _load,
+                      ),
+                    for (final (optionIndex, option)
+                        in question.options.indexed)
+                      _optionButton(
+                        context,
+                        loc,
+                        question: question,
+                        optionIndex: optionIndex,
+                        option: option,
+                        isRevealed: isRevealed,
+                        isLow: isLow,
+                      ),
+                  ],
+                ),
               );
 
               return Center(

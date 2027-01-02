@@ -9,6 +9,7 @@ import 'package:tipsterino/src/features/play/play.dart';
 import 'package:tipsterino/src/shared/theme/app_skin.dart';
 import 'package:tipsterino/src/shared/widgets/app_logo.dart';
 import 'package:tipsterino/src/shared/widgets/content_width.dart';
+import 'package:tipsterino/src/shared/widgets/scene.dart';
 
 import '../update/app_update_bar.dart';
 import 'menu_pages.dart';
@@ -71,26 +72,30 @@ class AppShell extends ConsumerWidget {
         body: SafeArea(
           child: Row(
             children: [
-              NavigationRail(
-                extended: isWide,
-                scrollable: true,
-                labelType: isWide ? null : NavigationRailLabelType.all,
-                leading: Padding(
-                  padding: EdgeInsets.all(isWide ? 16 : 8),
-                  child: AppLogo(color: palette.onBar, isIconOnly: !isWide),
-                ),
-                selectedIndex: currentIndex,
-                onDestinationSelected: open,
-                destinations: [
-                  for (final tab in tabs)
-                    NavigationRailDestination(
-                      icon: Badge(
-                        isLabelVisible: tab.hasNews,
-                        child: _spot(tab, Icon(tab.icon)),
+              SceneGround(
+                colors: (ground: palette.bar, text: palette.onBar),
+                child: NavigationRail(
+                  backgroundColor: Colors.transparent,
+                  extended: isWide,
+                  scrollable: true,
+                  labelType: isWide ? null : NavigationRailLabelType.all,
+                  leading: Padding(
+                    padding: EdgeInsets.all(isWide ? 16 : 8),
+                    child: AppLogo(color: palette.onBar, isIconOnly: !isWide),
+                  ),
+                  selectedIndex: currentIndex,
+                  onDestinationSelected: open,
+                  destinations: [
+                    for (final tab in tabs)
+                      NavigationRailDestination(
+                        icon: Badge(
+                          isLabelVisible: tab.hasNews,
+                          child: _spot(tab, Icon(tab.icon)),
+                        ),
+                        label: Text(tab.label),
                       ),
-                      label: Text(tab.label),
-                    ),
-                ],
+                  ],
+                ),
               ),
               // The menu already has the colour of the title bar.
               Expanded(child: PlainAppBar(child: content)),

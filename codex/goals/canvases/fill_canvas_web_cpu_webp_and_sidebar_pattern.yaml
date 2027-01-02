@@ -1,0 +1,8 @@
+task_slug: web_cpu_webp_and_sidebar_pattern
+canvas: canvases/web_cpu_webp_and_sidebar_pattern.md
+title: CPU-only Chrome WebP fix, kinézet-mintás oldalsáv, Focikvíz egyoszlopos visszaállítás
+steps:
+  - Set canvasKitVariant full in flutter_bootstrap.js and BROWSER_IMAGE_DECODING_ENABLED=false in build_web.sh.
+  - Wrap NavigationRail in SceneGround (with ClipRect) so every AppLook renders its own pattern in the sidebar.
+  - Revert Football Quiz desktop two-column layout and extra card artwork back to clean single-column layout.
+  - Update tests, docs, run verify.sh, deploy to teszt, and verify with --disable-webgl (CPU-only) and normal browsers.
