@@ -372,4 +372,46 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('wide desktop layout places options beside the question and solution card', (
+    tester,
+  ) async {
+    final repository = _Repository(isMachine: true);
+    tester.view
+      ..physicalSize = const Size(760, 720)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [footballQuizRepositoryProvider.overrideWithValue(repository)],
+        child: MaterialApp(
+          locale: const Locale('hu'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: AppTheme.of(AppLook.comic, Brightness.light),
+          home: const FootballQuizGameScreen(gameId: 'machine-wide'),
+        ),
+      ),
+    );
+    for (var frame = 0; frame < 5; frame++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final loc = AppLocalizations.of(
+      tester.element(find.byType(FootballQuizGameScreen)),
+    )!;
+    // Question card sits on the left, options on the right.
+    final promptRect = tester.getRect(find.text('hu question 1'));
+    final optRect = tester.getRect(find.text('Argentina'));
+    expect(optRect.left, greaterThan(promptRect.right));
+
+    await tester.tap(find.text('Argentina'));
+    await tester.pump();
+    await tester.pump();
+    // Solution card stays on the left, Next button inside it to the left of options.
+    final nextBtn = find.text(loc.football_quiz_next_question);
+    expect(nextBtn, findsOneWidget);
+    expect(tester.getRect(nextBtn).right, lessThan(optRect.left));
+    await tester.pumpWidget(const SizedBox.shrink());
+    expect(tester.takeException(), isNull);
+  });
 }

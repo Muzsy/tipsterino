@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -26,12 +28,53 @@ class SceneGround extends StatelessWidget {
             filterQuality: FilterQuality.medium,
             excludeFromSemantics: true,
             gaplessPlayback: true,
+            errorBuilder: (_, _, _) => CustomPaint(
+              painter: _FallbackRaysPainter(colors.text),
+              size: Size.infinite,
+            ),
           ),
         ),
         ?child,
       ],
     ),
   );
+}
+
+/// Subtle burst rays drawn only if the look's pattern image fails to load.
+class _FallbackRaysPainter extends CustomPainter {
+  const _FallbackRaysPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = color.withValues(alpha: 0.12);
+    final center = Offset(size.width * 0.5, size.height * 0.55);
+    final radius = math.sqrt(
+      size.width * size.width + size.height * size.height,
+    );
+    const rays = 12;
+    const step = (math.pi * 2) / rays;
+    for (var i = 0; i < rays; i++) {
+      final start = i * step;
+      final path = Path()
+        ..moveTo(center.dx, center.dy)
+        ..lineTo(
+          center.dx + math.cos(start) * radius,
+          center.dy + math.sin(start) * radius,
+        )
+        ..lineTo(
+          center.dx + math.cos(start + step * 0.45) * radius,
+          center.dy + math.sin(start + step * 0.45) * radius,
+        )
+        ..close();
+      canvas.drawPath(path, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_FallbackRaysPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 /// Drawings on the canvas that the scenes of every look share, as large as they

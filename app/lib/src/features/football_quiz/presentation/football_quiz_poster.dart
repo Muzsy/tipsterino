@@ -31,58 +31,79 @@ class FootballQuizPoster extends StatelessWidget {
       compact: compact,
       isPale: false,
       onTap: onTap,
-      scene: ExcludeSemantics(
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: SizedBox(
-            width: 164,
-            height: 136,
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Positioned(
-                  left: 18,
-                  top: 28,
-                  child: Transform.rotate(
-                    angle: -0.22,
-                    child: SvgPicture.asset(
-                      'assets/play/whistle.svg',
-                      width: 66,
-                      height: 66,
-                    ),
+      scene: FootballQuizArtwork(
+        borderColor: colors.text,
+        animate: true,
+      ),
+    );
+  }
+}
+
+/// Whistle, question card, and ball artwork shared by the poster and quiz card.
+class FootballQuizArtwork extends StatelessWidget {
+  const FootballQuizArtwork({
+    super.key,
+    required this.borderColor,
+    this.animate = false,
+  });
+
+  final Color borderColor;
+  final bool animate;
+
+  @override
+  Widget build(BuildContext context) {
+    final skin = AppSkin.of(context);
+    final card = Transform.rotate(
+      angle: 0.14,
+      child: Container(
+        width: 76,
+        height: 91,
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surface,
+          border: Border.all(color: borderColor, width: 2),
+          borderRadius: skin.cardRadius,
+        ),
+        child: Icon(
+          Icons.question_mark_rounded,
+          color: Theme.of(context).colorScheme.primary,
+          size: 52,
+        ),
+      ),
+    );
+    return ExcludeSemantics(
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: SizedBox(
+          width: 164,
+          height: 136,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Positioned(
+                left: 18,
+                top: 28,
+                child: Transform.rotate(
+                  angle: -0.22,
+                  child: SvgPicture.asset(
+                    'assets/play/whistle.svg',
+                    width: 66,
+                    height: 66,
                   ),
                 ),
-                Positioned(
-                  right: 17,
-                  top: 15,
-                  child: PopIn(
-                    from: const Offset(0, 0.6),
-                    child: Transform.rotate(
-                      angle: 0.14,
-                      child: Container(
-                        width: 76,
-                        height: 91,
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surface,
-                          border: Border.all(color: colors.text, width: 2),
-                          borderRadius: skin.cardRadius,
-                        ),
-                        child: Icon(
-                          Icons.question_mark_rounded,
-                          color: Theme.of(context).colorScheme.primary,
-                          size: 52,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                Positioned(
-                  left: 37,
-                  bottom: 11,
-                  child: SvgPicture.asset(skin.look.ballAsset, width: 52),
-                ),
-              ],
-            ),
+              ),
+              Positioned(
+                right: 17,
+                top: 15,
+                child: animate
+                    ? PopIn(from: const Offset(0, 0.6), child: card)
+                    : card,
+              ),
+              Positioned(
+                left: 37,
+                bottom: 11,
+                child: SvgPicture.asset(skin.look.ballAsset, width: 52),
+              ),
+            ],
           ),
         ),
       ),

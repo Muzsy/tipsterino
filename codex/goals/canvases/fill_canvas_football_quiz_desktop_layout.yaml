@@ -1,0 +1,8 @@
+task_slug: football_quiz_desktop_layout
+canvas: canvases/football_quiz_desktop_layout.md
+title: Focikvíz asztali kétoszlopos elrendezés, kvíz-illusztráció és háttérminta-fallback
+steps:
+  - Add fallback ray painter errorBuilder to SceneGround in scene.dart.
+  - Extract FootballQuizArtwork from FootballQuizPoster and display it on the question card.
+  - Add wide (>=700px) two-column desktop layout and full-width scoreboard to FootballQuizGameScreen.
+  - Add wide layout widget test, update docs, run verify.sh, deploy to teszt, and verify desktop and mobile.
