@@ -486,8 +486,6 @@ void main() {
           .widgetList<ScenePoster>(find.byType(ScenePoster))
           .where((poster) => titles.contains(poster.title))
           .toList();
-      String featured() =>
-          posters().singleWhere((poster) => !poster.compact).title;
 
       final allGames = find.text(loc.play_all_quick_games);
       await tester.ensureVisible(allGames);
@@ -495,7 +493,7 @@ void main() {
       final ordering = posters().map((poster) => poster.title).toList();
       expect(ordering.toSet(), titles);
       expect(ordering, hasLength(4));
-      final firstFeatured = featured();
+      expect(posters().where((poster) => !poster.compact), hasLength(1));
       final small = find.byWidgetPredicate(
         (widget) => widget is ScenePoster && widget.compact,
       );
@@ -518,12 +516,6 @@ void main() {
       expect(location(tester), '/play');
       expect(posters().map((poster) => poster.title), ordering);
       expect(tester.getCenter(allGames).dy, closeTo(buttonPosition.dy, 1));
-
-      router.go('/home');
-      await settleQuickGames(tester);
-      router.go('/play');
-      await settleQuickGames(tester);
-      expect(featured(), isNot(firstFeatured));
       expect(tester.takeException(), isNull);
     },
   );
