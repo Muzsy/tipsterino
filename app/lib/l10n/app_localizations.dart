@@ -11121,8 +11121,134 @@ abstract class AppLocalizations {
   /// No description provided for @football_quiz_hint.
   ///
   /// In en, this message translates to:
-  /// **'Five questions from football history.'**
+  /// **'Challenge your friends to five football questions!'**
   String get football_quiz_hint;
+
+  /// No description provided for @football_quiz_invite.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge friends'**
+  String get football_quiz_invite;
+
+  /// No description provided for @football_quiz_friends_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up to seven friends. Everyone has {hours} hours to answer the same five questions.'**
+  String football_quiz_friends_hint(int hours);
+
+  /// No description provided for @football_quiz_games.
+  ///
+  /// In en, this message translates to:
+  /// **'Your quiz challenges'**
+  String get football_quiz_games;
+
+  /// No description provided for @football_quiz_invited.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation'**
+  String get football_quiz_invited;
+
+  /// No description provided for @football_quiz_invited_by.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} challenged you to a Football Quiz.'**
+  String football_quiz_invited_by(String name);
+
+  /// No description provided for @football_quiz_accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s play!'**
+  String get football_quiz_accept;
+
+  /// No description provided for @football_quiz_declined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get football_quiz_declined;
+
+  /// No description provided for @football_quiz_playing.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing'**
+  String get football_quiz_playing;
+
+  /// No description provided for @football_quiz_waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re done. The others still have time to play.'**
+  String get football_quiz_waiting;
+
+  /// No description provided for @football_quiz_player_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get football_quiz_player_done;
+
+  /// No description provided for @football_quiz_player_missed.
+  ///
+  /// In en, this message translates to:
+  /// **'Ran out of time'**
+  String get football_quiz_player_missed;
+
+  /// No description provided for @football_quiz_expired.
+  ///
+  /// In en, this message translates to:
+  /// **'This challenge closed without a result for you.'**
+  String get football_quiz_expired;
+
+  /// No description provided for @football_quiz_won.
+  ///
+  /// In en, this message translates to:
+  /// **'You won the Football Quiz!'**
+  String get football_quiz_won;
+
+  /// No description provided for @football_quiz_lost.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else got the most answers right this time.'**
+  String get football_quiz_lost;
+
+  /// No description provided for @football_quiz_draw.
+  ///
+  /// In en, this message translates to:
+  /// **'A tie for first place!'**
+  String get football_quiz_draw;
+
+  /// No description provided for @football_quiz_deadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline: {date}, {time}'**
+  String football_quiz_deadline(String date, String time);
+
+  /// No description provided for @football_quiz_already_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone already has a pending quiz invitation from you.'**
+  String get football_quiz_already_open;
+
+  /// No description provided for @football_quiz_invite_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone is unavailable for a challenge. Refresh your friend list and try again.'**
+  String get football_quiz_invite_unavailable;
+
+  /// No description provided for @football_quiz_correct_option.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answer: {option}'**
+  String football_quiz_correct_option(String option);
+
+  /// No description provided for @football_quiz_your_option.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer: {option}'**
+  String football_quiz_your_option(String option);
+
+  /// No description provided for @event_football_quiz_body.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, invited{You’ve been invited to a Football Quiz. Five questions. Are you in?} won{You won the Football Quiz!} lost{Your Football Quiz result is in.} draw{The Football Quiz ended in a tie.} expired{Your Football Quiz challenge has expired.} other{There is news about your Football Quiz.}}'**
+  String event_football_quiz_body(String code);
 
   /// No description provided for @football_quiz_empty.
   ///
@@ -11141,42 +11267,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Correct answers: {score}/{total}'**
   String football_quiz_score(int score, int total);
-
-  /// No description provided for @football_quiz_again.
-  ///
-  /// In en, this message translates to:
-  /// **'Play again'**
-  String get football_quiz_again;
-
-  /// No description provided for @football_quiz_correct.
-  ///
-  /// In en, this message translates to:
-  /// **'Correct!'**
-  String get football_quiz_correct;
-
-  /// No description provided for @football_quiz_incorrect.
-  ///
-  /// In en, this message translates to:
-  /// **'Incorrect'**
-  String get football_quiz_incorrect;
-
-  /// No description provided for @football_quiz_next.
-  ///
-  /// In en, this message translates to:
-  /// **'Next question'**
-  String get football_quiz_next;
-
-  /// No description provided for @football_quiz_result.
-  ///
-  /// In en, this message translates to:
-  /// **'See result'**
-  String get football_quiz_result;
-
-  /// No description provided for @football_quiz_answer_error.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn’t save your answer. Tap an answer to retry.'**
-  String get football_quiz_answer_error;
 
   /// No description provided for @football_quiz_import_hint.
   ///

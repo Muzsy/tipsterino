@@ -15,7 +15,8 @@ export type Kind =
   | "new_player"
   | "penalty"
   | "more_less"
-  | "card_battle";
+  | "card_battle"
+  | "football_quiz";
 
 /** One row of public.claim_pushes(). */
 export interface Push {
@@ -48,6 +49,7 @@ interface Texts {
   challenge: Record<string, (push: Push) => string>;
   penalty: Record<string, (push: Push) => string>;
   more_less: Record<string, (push: Push) => string>;
+  football_quiz: Record<string, (push: Push) => string>;
   card_battle: Record<string, (push: Push) => string>;
   ticket: (push: Push) => string;
   reminder: (push: Push) => string;
@@ -66,6 +68,7 @@ const hu: Texts = {
     new_player: "Új játékos",
     penalty: "Tizenegyespárbaj",
     more_less: "Több vagy kevesebb?",
+    football_quiz: "Focikvíz",
     card_battle: "Focikártya-csata",
   },
   message: ({ nickname }) => `${nickname} üzenetet küldött.`,
@@ -113,6 +116,15 @@ const hu: Texts = {
     expired: ({ nickname }) => `${nickname} nem válaszolt időben.`,
     other: () => "Változás történt a játékodban.",
   },
+  football_quiz: {
+    invited: ({ nickname }) =>
+      nickname ? `${nickname} Focikvízre hívott!` : "Focikvízre hívtak!",
+    won: () => "Megnyerted a Focikvízt!",
+    lost: () => "Megvan a Focikvíz eredménye.",
+    draw: () => "Holtverseny lett a Focikvízben.",
+    expired: () => "Lejárt a Focikvíz-kihívás.",
+    other: () => "Hír érkezett a Focikvízről.",
+  },
   // Without a name when more than two played.
   more_less: {
     invited: ({ nickname }) =>
@@ -142,6 +154,7 @@ const en: Texts = {
     new_player: "New player",
     penalty: "Penalty duel",
     more_less: "More or less?",
+    football_quiz: "Football Quiz",
     card_battle: "Football cards",
   },
   message: ({ nickname }) => `${nickname} sent you a message.`,
@@ -191,6 +204,17 @@ const en: Texts = {
     expired: ({ nickname }) => `${nickname} did not answer in time.`,
     other: () => "There is news about your game.",
   },
+  football_quiz: {
+    invited: ({ nickname }) =>
+      nickname
+        ? `${nickname} invited you to a Football Quiz!`
+        : "You’ve been invited to a Football Quiz!",
+    won: () => "You won the Football Quiz!",
+    lost: () => "Your Football Quiz result is in.",
+    draw: () => "The Football Quiz ended in a tie.",
+    expired: () => "Your Football Quiz challenge has expired.",
+    other: () => "There is news about your Football Quiz.",
+  },
   more_less: {
     invited: ({ nickname }) =>
       `${nickname} invited you to play. Who knows more about football?`,
@@ -238,6 +262,8 @@ function pathOf(push: Push): string {
       return push.id ? `/penalty/${push.id}` : "/play";
     case "more_less":
       return push.id ? `/more-less/${push.id}` : "/play";
+    case "football_quiz":
+      return push.id ? `/football-quiz/${push.id}` : "/play";
     case "card_battle":
       return push.id ? `/card-battle/${push.id}` : "/play";
     case "new_player":
@@ -251,7 +277,8 @@ export function notificationOf(push: Push, locale: string): Notification {
   return {
     title: texts.titles[push.kind],
     body: push.kind === "challenge" || push.kind === "penalty" ||
-        push.kind === "more_less" || push.kind === "card_battle"
+        push.kind === "more_less" || push.kind === "card_battle" ||
+        push.kind === "football_quiz"
       ? (texts[push.kind][push.code ?? ""] ?? texts[push.kind].other)(push)
       : texts[push.kind](push),
     path,

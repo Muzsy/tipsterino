@@ -169,6 +169,7 @@ void main() {
                 'more_less_enabled': 1,
                 'penalty_duels_enabled': 1,
                 'football_quiz_enabled': 1,
+                'football_quiz_challenges_enabled': 1,
               },
             }),
           ),

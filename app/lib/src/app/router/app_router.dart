@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'app_shell.dart';
 import 'menu_pages.dart';
+import 'package:tipsterino/src/features/football_quiz/presentation/football_quiz_game_screen.dart';
 import 'package:tipsterino/src/features/card_battle/card_battle.dart';
 import 'package:tipsterino/src/features/changing_room/presentation/screens/changing_room_screen.dart';
 import 'package:tipsterino/src/features/admin/presentation/screens/admin_screen.dart';
@@ -371,8 +372,30 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
             builder: (context, state) => const FeatureGate(
               setting: footballQuizSetting,
               fallback: '/home',
-              child: FootballQuizScreen(),
+              child: FeatureGate(
+                setting: footballQuizChallengesSetting,
+                fallback: '/play',
+                child: FootballQuizScreen(),
+              ),
             ),
+            routes: [
+              GoRoute(
+                path: ':gameId',
+                name: 'footballQuizGame',
+                builder: (_, state) => FeatureGate(
+                  setting: footballQuizSetting,
+                  fallback: '/play',
+                  child: FeatureGate(
+                    setting: footballQuizChallengesSetting,
+                    fallback: '/play',
+                    child: FootballQuizGameScreen(
+                      key: ValueKey(state.pathParameters['gameId']),
+                      gameId: state.pathParameters['gameId']!,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
           GoRoute(
             path: '/card-battle',

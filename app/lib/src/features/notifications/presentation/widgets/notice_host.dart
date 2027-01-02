@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:tipsterino/src/features/football_quiz/presentation/football_quiz_providers.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/settings/visit_provider.dart';
 import 'package:tipsterino/src/features/auth/auth.dart';
@@ -72,6 +73,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
         ..invalidate(visitProvider)
         ..invalidate(presenceProvider)
         ..invalidate(penaltyDuelsProvider)
+        ..invalidate(footballQuizGamesProvider)
         ..invalidate(moreLessGamesProvider)
         ..invalidate(cardBattlesProvider)
         ..invalidate(lookLoaderProvider)
@@ -212,6 +214,7 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
               event.challengeId != null ||
               event.penaltyId != null ||
               event.moreLessId != null ||
+              event.footballQuizId != null ||
               event.cardBattleId != null ||
               event.isTeam ||
               event.cupId != null ||
@@ -237,6 +240,14 @@ class _NoticeHostState extends ConsumerState<NoticeHost> {
         duration: event.code == 'invited_live'
             ? NoticeHost.longDuration
             : NoticeHost.duration,
+      );
+      return;
+    }
+    if (event.footballQuizId case final gameId?) {
+      ref.invalidate(footballQuizGamesProvider);
+      _show(
+        '/football-quiz/$gameId',
+        loc.event_football_quiz_body(event.code ?? ''),
       );
       return;
     }

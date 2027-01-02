@@ -2294,7 +2294,73 @@
   "event_card_battle_body": "{code, select, invited{A friend challenged you to Football cards.} invited_live{A friend is waiting for you to play Football cards!} your_turn{Your friend has moved, it is your turn!} won{You won the game of Football cards!} lost{The game of Football cards is over. You did not win this time.} declined{Your friend cannot play now.} expired{Your challenge was not answered in time.} other{Football cards}}",
   "@event_card_battle_body": {"placeholders": {"code": {"type": "String"}}},
   "football_quiz_title": "Football Quiz",
-  "football_quiz_hint": "Five questions from football history.",
+  "football_quiz_hint": "Challenge your friends to five football questions!",
+  "football_quiz_invite": "Challenge friends",
+  "football_quiz_friends_hint": "Pick up to seven friends. Everyone has {hours} hours to answer the same five questions.",
+  "@football_quiz_friends_hint": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "football_quiz_games": "Your quiz challenges",
+  "football_quiz_invited": "Invitation",
+  "football_quiz_invited_by": "{name} challenged you to a Football Quiz.",
+  "@football_quiz_invited_by": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "football_quiz_accept": "Let’s play!",
+  "football_quiz_declined": "Declined",
+  "football_quiz_playing": "Playing",
+  "football_quiz_waiting": "You’re done. The others still have time to play.",
+  "football_quiz_player_done": "Finished",
+  "football_quiz_player_missed": "Ran out of time",
+  "football_quiz_expired": "This challenge closed without a result for you.",
+  "football_quiz_won": "You won the Football Quiz!",
+  "football_quiz_lost": "Someone else got the most answers right this time.",
+  "football_quiz_draw": "A tie for first place!",
+  "football_quiz_deadline": "Deadline: {date}, {time}",
+  "@football_quiz_deadline": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "football_quiz_already_open": "Someone already has a pending quiz invitation from you.",
+  "football_quiz_invite_unavailable": "Someone is unavailable for a challenge. Refresh your friend list and try again.",
+  "football_quiz_correct_option": "Correct answer: {option}",
+  "@football_quiz_correct_option": {
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "football_quiz_your_option": "Your answer: {option}",
+  "@football_quiz_your_option": {
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "event_football_quiz_body": "{code, select, invited{You’ve been invited to a Football Quiz. Five questions. Are you in?} won{You won the Football Quiz!} lost{Your Football Quiz result is in.} draw{The Football Quiz ended in a tie.} expired{Your Football Quiz challenge has expired.} other{There is news about your Football Quiz.}}",
+  "@event_football_quiz_body": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "football_quiz_empty": "There aren’t enough questions for a round yet.",
   "football_quiz_progress": "Question {position} of {total}",
   "@football_quiz_progress": {
@@ -2318,12 +2384,6 @@
       }
     }
   },
-  "football_quiz_again": "Play again",
-  "football_quiz_correct": "Correct!",
-  "football_quiz_incorrect": "Incorrect",
-  "football_quiz_next": "Next question",
-  "football_quiz_result": "See result",
-  "football_quiz_answer_error": "Couldn’t save your answer. Tap an answer to retry.",
   "football_quiz_import_hint": "Paste 1–250 bilingual questions as a JSON array. Existing IDs are updated. Set active to false to remove a question from future rounds.",
   "football_quiz_import_json": "Question batch (JSON)",
   "football_quiz_import_submit": "Import questions",

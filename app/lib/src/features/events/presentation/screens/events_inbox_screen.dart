@@ -530,6 +530,10 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
         {'challengeId': challengeId},
       ),
       UserEvent(:final penaltyId?) => ('penaltyDuel', {'duelId': penaltyId}),
+      UserEvent(:final footballQuizId?) => (
+        'footballQuizGame',
+        {'gameId': footballQuizId},
+      ),
       UserEvent(:final moreLessId?) => ('moreLessGame', {'gameId': moreLessId}),
       UserEvent(:final cardBattleId?) => (
         'cardBattleGame',
@@ -581,6 +585,7 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     }
     if (event.isMachine) return loc.machine_title;
     if (event.penaltyId != null) return loc.penalty_title;
+    if (event.footballQuizId != null) return loc.football_quiz_title;
     if (event.moreLessId != null) return loc.more_less_title;
     if (event.cardBattleId != null) return loc.card_battle_title;
     if (event.type == 'cup') {
@@ -632,6 +637,8 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     if (event.penaltyId != null) {
       return loc.event_penalty_body(event.code ?? '');
     }
+    if (event.footballQuizId != null)
+      return loc.event_football_quiz_body(event.code ?? '');
     if (event.moreLessId != null) {
       return loc.event_more_less_body(event.code ?? '');
     }

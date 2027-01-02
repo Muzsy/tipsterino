@@ -16,6 +16,7 @@ Kapcsoló: `play_hub_enabled`, alapból 0, 2 = csak a tesztelőknek. Csak bekapc
 **A fül részei:** Rád vár (tippre váró játék, csapatmeghívás), Új játék, Folyamatban, Friss eredmények, Feladatok (a következő saját és a következő közös), Csapatom a chattel, Ranglista, Lezárt játékok (`/play/closed`).
 
 - **Rád vár:** kihívás válasz nélkül, a gép heti fordulója és a csapatmeccs tipp nélkül, amíg tippelni lehet. A legközelebbi határidő van elöl.
+- **Focikvíz:** a baráti meghívás és a megkezdett kérdéssor megjelenik a Rád vár részben. A leadott kérdéssor a Folyamatban blokkban marad az eredményig.
 - **Friss eredmény:** a végigjátszott játék a lezárása után két napig.
 - **Szöveg (Ákos döntése, 2026-12-30):** az eredmény egy mondat, amely az ellenfelet is megnevezi („Nyertél a gép ellen!”, „Vesztettél kismuszy ellen”). Eredmény előtt „Te – Gép”, „Te – kismuszy” áll, „Te és …” sehol.
 - **Kezdőlap sorrendje** (Ákos döntése, 2026-12-29): elöl, amit játszani lehet, utána az eredmények, a végén a nézegetnivaló.

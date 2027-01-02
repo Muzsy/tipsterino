@@ -298,7 +298,8 @@ enum RewardedGame {
   machine('machine'),
   penalty('penalty'),
   moreLess('more_less'),
-  cardBattle('card_battle');
+  cardBattle('card_battle'),
+  footballQuiz('football_quiz');
 
   const RewardedGame(this.code);
 

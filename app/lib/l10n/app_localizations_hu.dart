@@ -7136,7 +7136,94 @@ class AppLocalizationsHu extends AppLocalizations {
   String get football_quiz_title => 'Focikvíz';
 
   @override
-  String get football_quiz_hint => 'Öt kérdés a futball történetéből.';
+  String get football_quiz_hint => 'Hívd ki a barátaidat öt focis kérdésre!';
+
+  @override
+  String get football_quiz_invite => 'Barátok kihívása';
+
+  @override
+  String football_quiz_friends_hint(int hours) {
+    return 'Válassz legfeljebb hét barátot. Mindenkinek $hours órája van ugyanarra az öt kérdésre.';
+  }
+
+  @override
+  String get football_quiz_games => 'Focikvíz-kihívásaid';
+
+  @override
+  String get football_quiz_invited => 'Meghívás';
+
+  @override
+  String football_quiz_invited_by(String name) {
+    return '$name Focikvízre hívott.';
+  }
+
+  @override
+  String get football_quiz_accept => 'Jöhet az öt kérdés!';
+
+  @override
+  String get football_quiz_declined => 'Kihagyta';
+
+  @override
+  String get football_quiz_playing => 'Játékban';
+
+  @override
+  String get football_quiz_waiting =>
+      'Te kész vagy, a többiek még játszhatnak.';
+
+  @override
+  String get football_quiz_player_done => 'Végigjátszotta';
+
+  @override
+  String get football_quiz_player_missed => 'Kifutott az időből';
+
+  @override
+  String get football_quiz_expired =>
+      'Ez a kihívás nálad eredmény nélkül zárult.';
+
+  @override
+  String get football_quiz_won => 'Megnyerted a Focikvízt!';
+
+  @override
+  String get football_quiz_lost => 'Ezúttal más találta el a legtöbbet.';
+
+  @override
+  String get football_quiz_draw => 'Holtverseny az első helyen!';
+
+  @override
+  String football_quiz_deadline(String date, String time) {
+    return 'Határidő: $date, $time';
+  }
+
+  @override
+  String get football_quiz_already_open =>
+      'Valaki már kapott tőled nyitott Focikvíz-meghívást.';
+
+  @override
+  String get football_quiz_invite_unavailable =>
+      'Valakit most nem tudsz kihívni. Frissítsd a barátlistát, és próbáld újra.';
+
+  @override
+  String football_quiz_correct_option(String option) {
+    return 'Helyes válasz: $option';
+  }
+
+  @override
+  String football_quiz_your_option(String option) {
+    return 'A te válaszod: $option';
+  }
+
+  @override
+  String event_football_quiz_body(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'invited': 'Focikvízre hívtak. Öt kérdés, benne vagy?',
+      'won': 'Megnyerted a Focikvízt!',
+      'lost': 'Megvan a Focikvíz eredménye.',
+      'draw': 'Holtverseny lett a Focikvízben.',
+      'expired': 'Lejárt a Focikvíz-kihívás.',
+      'other': 'Hír érkezett a Focikvízről.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get football_quiz_empty => 'Még nincs elég kérdés egy körhöz.';
@@ -7150,25 +7237,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String football_quiz_score(int score, int total) {
     return 'Helyes válaszok: $score/$total';
   }
-
-  @override
-  String get football_quiz_again => 'Új kör';
-
-  @override
-  String get football_quiz_correct => 'Helyes!';
-
-  @override
-  String get football_quiz_incorrect => 'Ez most nem talált';
-
-  @override
-  String get football_quiz_next => 'Következő kérdés';
-
-  @override
-  String get football_quiz_result => 'Eredmény';
-
-  @override
-  String get football_quiz_answer_error =>
-      'Nem sikerült menteni a választ. Koppints egy válaszra az újrapróbálkozáshoz.';
 
   @override
   String get football_quiz_import_hint =>

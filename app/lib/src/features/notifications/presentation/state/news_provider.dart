@@ -16,6 +16,7 @@ class News {
     required this.penaltyIds,
     required this.moreLessIds,
     required this.cardBattleIds,
+    this.footballQuizIds = const {},
     required this.hasTeamNews,
     required this.teamMessages,
     required this.teamInvitations,
@@ -43,6 +44,8 @@ class News {
   /// Games of football cards with something new.
   final Set<String> cardBattleIds;
 
+  final Set<String> footballQuizIds;
+
   /// Whether something happened to the user's team.
   final bool hasTeamNews;
 
@@ -67,6 +70,7 @@ class News {
       penaltyIds.isNotEmpty ||
       moreLessIds.isNotEmpty ||
       cardBattleIds.isNotEmpty ||
+      footballQuizIds.isNotEmpty ||
       team > 0;
 
   /// The unread rows of the notifications: one for each conversation.
@@ -94,6 +98,9 @@ final newsProvider = Provider.autoDispose<News>((ref) {
     challengeIds: {for (final event in events ?? const []) ?event.challengeId},
     penaltyIds: {for (final event in events ?? const []) ?event.penaltyId},
     moreLessIds: {for (final event in events ?? const []) ?event.moreLessId},
+    footballQuizIds: {
+      for (final event in events ?? const []) ?event.footballQuizId,
+    },
     cardBattleIds: {
       for (final event in events ?? const []) ?event.cardBattleId,
     },

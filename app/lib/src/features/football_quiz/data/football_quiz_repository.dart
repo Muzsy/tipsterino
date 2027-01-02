@@ -3,13 +3,21 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../domain/football_quiz.dart';
 
 abstract class FootballQuizRepository {
-  Future<FootballQuizRound?> start(String language);
+  Future<FootballQuizOptions> options();
 
-  Future<FootballQuizAnswer> answer({
-    required String roundId,
-    required int position,
-    required int choice,
+  Future<List<FootballQuizGame>> games();
+
+  Future<({String? id, String? reason})> challenge(
+    String requestId,
+    List<String> friends,
+  );
+
+  Future<FootballQuizGame?> play({
+    required String gameId,
     required String language,
+    String action = 'read',
+    int? position,
+    int? choice,
   });
 
   Future<List<dynamic>> exportQuestions();
@@ -30,31 +38,51 @@ class SupabaseFootballQuizRepository implements FootballQuizRepository {
   final SupabaseClient _client;
 
   @override
-  Future<FootballQuizRound?> start(String language) async {
-    final json = await _client.rpc<Map<String, dynamic>?>(
-      'start_football_quiz',
-      params: {'p_language': language},
+  Future<FootballQuizOptions> options() async => FootballQuizOptions.fromJson(
+    await _client.rpc<Map<String, dynamic>>(
+      'get_football_quiz_challenge_options',
+    ),
+  );
+
+  @override
+  Future<List<FootballQuizGame>> games() async => [
+    for (final game in await _client.rpc<List<dynamic>>(
+      'get_football_quiz_challenges',
+    ))
+      FootballQuizGame.fromJson(game as Map<String, dynamic>),
+  ];
+
+  @override
+  Future<({String? id, String? reason})> challenge(
+    String requestId,
+    List<String> friends,
+  ) async {
+    final json = await _client.rpc<Map<String, dynamic>>(
+      'start_football_quiz_challenge',
+      params: {'p_request_id': requestId, 'p_friends': friends},
     );
-    return json == null ? null : FootballQuizRound.fromJson(json);
+    return (id: json['id'] as String?, reason: json['reason'] as String?);
   }
 
   @override
-  Future<FootballQuizAnswer> answer({
-    required String roundId,
-    required int position,
-    required int choice,
+  Future<FootballQuizGame?> play({
+    required String gameId,
     required String language,
+    String action = 'read',
+    int? position,
+    int? choice,
   }) async {
-    final json = await _client.rpc<Map<String, dynamic>>(
-      'answer_football_quiz',
+    final json = await _client.rpc<Map<String, dynamic>?>(
+      'play_football_quiz_challenge',
       params: {
-        'p_round': roundId,
+        'p_game': gameId,
+        'p_language': language,
+        'p_action': action,
         'p_position': position,
         'p_choice': choice,
-        'p_language': language,
       },
     );
-    return FootballQuizAnswer.fromJson(json);
+    return json == null ? null : FootballQuizGame.fromJson(json);
   }
 
   @override

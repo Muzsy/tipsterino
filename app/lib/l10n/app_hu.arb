@@ -2289,7 +2289,73 @@
   "event_card_battle_body": "{code, select, invited{Egy barátod kihívott Focikártya-csatára.} invited_live{Egy barátod most rád vár egy Focikártya-csatára!} your_turn{Lépett a barátod, te jössz!} won{Megnyerted a Focikártya-csatát!} lost{Vége a Focikártya-csatának. Most nem te nyertél.} declined{A barátod most nem ér rá.} expired{A kihívásodra nem jött időben válasz.} other{Focikártya-csata}}",
   "@event_card_battle_body": {"placeholders": {"code": {"type": "String"}}},
   "football_quiz_title": "Focikvíz",
-  "football_quiz_hint": "Öt kérdés a futball történetéből.",
+  "football_quiz_hint": "Hívd ki a barátaidat öt focis kérdésre!",
+  "football_quiz_invite": "Barátok kihívása",
+  "football_quiz_friends_hint": "Válassz legfeljebb hét barátot. Mindenkinek {hours} órája van ugyanarra az öt kérdésre.",
+  "@football_quiz_friends_hint": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "football_quiz_games": "Focikvíz-kihívásaid",
+  "football_quiz_invited": "Meghívás",
+  "football_quiz_invited_by": "{name} Focikvízre hívott.",
+  "@football_quiz_invited_by": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "football_quiz_accept": "Jöhet az öt kérdés!",
+  "football_quiz_declined": "Kihagyta",
+  "football_quiz_playing": "Játékban",
+  "football_quiz_waiting": "Te kész vagy, a többiek még játszhatnak.",
+  "football_quiz_player_done": "Végigjátszotta",
+  "football_quiz_player_missed": "Kifutott az időből",
+  "football_quiz_expired": "Ez a kihívás nálad eredmény nélkül zárult.",
+  "football_quiz_won": "Megnyerted a Focikvízt!",
+  "football_quiz_lost": "Ezúttal más találta el a legtöbbet.",
+  "football_quiz_draw": "Holtverseny az első helyen!",
+  "football_quiz_deadline": "Határidő: {date}, {time}",
+  "@football_quiz_deadline": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "football_quiz_already_open": "Valaki már kapott tőled nyitott Focikvíz-meghívást.",
+  "football_quiz_invite_unavailable": "Valakit most nem tudsz kihívni. Frissítsd a barátlistát, és próbáld újra.",
+  "football_quiz_correct_option": "Helyes válasz: {option}",
+  "@football_quiz_correct_option": {
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "football_quiz_your_option": "A te válaszod: {option}",
+  "@football_quiz_your_option": {
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "event_football_quiz_body": "{code, select, invited{Focikvízre hívtak. Öt kérdés, benne vagy?} won{Megnyerted a Focikvízt!} lost{Megvan a Focikvíz eredménye.} draw{Holtverseny lett a Focikvízben.} expired{Lejárt a Focikvíz-kihívás.} other{Hír érkezett a Focikvízről.}}",
+  "@event_football_quiz_body": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "football_quiz_empty": "Még nincs elég kérdés egy körhöz.",
   "football_quiz_progress": "{position}. kérdés / {total}",
   "@football_quiz_progress": {
@@ -2313,12 +2379,6 @@
       }
     }
   },
-  "football_quiz_again": "Új kör",
-  "football_quiz_correct": "Helyes!",
-  "football_quiz_incorrect": "Ez most nem talált",
-  "football_quiz_next": "Következő kérdés",
-  "football_quiz_result": "Eredmény",
-  "football_quiz_answer_error": "Nem sikerült menteni a választ. Koppints egy válaszra az újrapróbálkozáshoz.",
   "football_quiz_import_hint": "Illessz be 1–250 kétnyelvű kérdést JSON-tömbként. A meglévő azonosítók frissülnek. Az active: false állapot kiveszi a kérdést a következő körökből.",
   "football_quiz_import_json": "Kérdéscsomag (JSON)",
   "football_quiz_import_submit": "Kérdések feltöltése",

@@ -62,6 +62,16 @@ Deno.test("tells what happened in the language of the browser", () => {
     notificationOf({ ...quiz, nickname: null }, "hu").body,
     "Nyertél a barátaid ellen!",
   );
+  const footballQuiz = push({
+    kind: "football_quiz",
+    id: "q1",
+    code: "invited",
+  });
+  assertEquals(notificationOf(footballQuiz, "hu").path, "/football-quiz/q1");
+  assertEquals(
+    notificationOf(footballQuiz, "en").body,
+    "Zsófi invited you to a Football Quiz!",
+  );
   const cards = push({ kind: "card_battle", id: "c1", code: "your_turn" });
   assertEquals(notificationOf(cards, "hu").path, "/card-battle/c1");
   assertEquals(notificationOf(cards, "hu").body, "Zsófi lépett, te jössz!");

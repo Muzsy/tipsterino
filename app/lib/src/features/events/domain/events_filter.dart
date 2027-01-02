@@ -21,6 +21,7 @@ extension EventsFilterMatch on EventsFilter {
         return event.type == 'challenge' ||
             event.type == 'penalty' ||
             event.type == 'more_less' ||
+            event.type == 'football_quiz' ||
             event.type == 'card_battle' ||
             event.isTeam;
       case EventsFilter.system:

@@ -1,3 +1,4 @@
+import 'package:tipsterino/src/features/football_quiz/domain/football_quiz.dart';
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 import 'package:tipsterino/src/features/cups/domain/cup.dart';
 import 'package:tipsterino/src/features/machine/domain/machine_round.dart';
@@ -6,7 +7,16 @@ import 'package:tipsterino/src/features/more_less/domain/more_less_game.dart';
 import 'package:tipsterino/src/features/penalty/domain/penalty_duel.dart';
 import 'package:tipsterino/src/features/teams/domain/team_match.dart';
 
-enum GameKind { challenge, machine, team, cup, penalty, moreLess, cardBattle }
+enum GameKind {
+  challenge,
+  machine,
+  team,
+  cup,
+  penalty,
+  moreLess,
+  cardBattle,
+  footballQuiz,
+}
 
 /// A game of any kind as the Play tab and the home screen need it.
 sealed class PlayGame {
@@ -240,4 +250,29 @@ class CardPlayGame extends PlayGame {
       !battle.isMachine &&
       !battle.isLive &&
       battle.status == CardBattleStatus.finished;
+}
+
+class FootballQuizPlayGame extends PlayGame {
+  const FootballQuizPlayGame(this.game);
+
+  final FootballQuizGame game;
+
+  @override
+  GameKind get kind => GameKind.footballQuiz;
+
+  @override
+  DateTime get closesAt => game.expiresAt;
+
+  @override
+  DateTime? get closedAt => game.closedAt;
+
+  @override
+  bool isWaitingAt(DateTime now) => game.needsAction && now.isBefore(closesAt);
+
+  @override
+  bool isRunningAt(DateTime now) =>
+      game.isOpen && game.me.status == 'done' && now.isBefore(closesAt);
+
+  @override
+  bool get hasResult => game.isFinished && game.me.score != null;
 }

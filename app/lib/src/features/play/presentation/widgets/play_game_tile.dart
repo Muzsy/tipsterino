@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:tipsterino/src/features/football_quiz/domain/football_quiz.dart';
+import 'package:tipsterino/src/features/football_quiz/presentation/football_quiz_screen.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/card_battle/domain/card_battle.dart';
 import 'package:tipsterino/src/features/card_battle/presentation/card_battle_labels.dart';
@@ -90,6 +92,9 @@ class PlayGameTile extends ConsumerWidget {
     );
     final moreLessNews = ref.watch(
       newsProvider.select((news) => news.moreLessIds),
+    );
+    final footballQuizNews = ref.watch(
+      newsProvider.select((news) => news.footballQuizIds),
     );
     final cardNews = ref.watch(
       newsProvider.select((news) => news.cardBattleIds),
@@ -212,6 +217,19 @@ class PlayGameTile extends ConsumerWidget {
             : null,
         moreLessNews.contains(game.id),
       ),
+      FootballQuizPlayGame(:final game) => (
+        myAvatar,
+        const Icon(Icons.question_mark_rounded, size: _pictureSize),
+        loc.football_quiz_title,
+        loc.footballQuizStatus(game),
+        game.me.score == null
+            ? null
+            : loc.football_quiz_score(
+                game.me.score!,
+                FootballQuizGame.questionCount,
+              ),
+        footballQuizNews.contains(game.id),
+      ),
       CardPlayGame(:final battle) => (
         myAvatar,
         switch (battle.opponent) {
@@ -241,7 +259,9 @@ class PlayGameTile extends ConsumerWidget {
     final colors = switch (game.kind) {
       GameKind.challenge => skin.style.friendScene,
       GameKind.machine => skin.style.machineScene,
-      GameKind.team || GameKind.cup => skin.style.cupScene,
+      GameKind.team ||
+      GameKind.cup ||
+      GameKind.footballQuiz => skin.style.cupScene,
       GameKind.penalty => skin.style.penaltyScene,
       GameKind.moreLess => skin.style.moreScene,
       GameKind.cardBattle => skin.style.lessScene,
@@ -313,6 +333,7 @@ class PlayGameTile extends ConsumerWidget {
                     GameKind.penalty => loc.penalty_shoot,
                     GameKind.moreLess => loc.more_less_play,
                     GameKind.cardBattle => loc.card_battle_play,
+                    GameKind.footballQuiz => loc.more_less_play,
                     _ => loc.play_tip,
                   }),
                 ),
@@ -355,6 +376,11 @@ class PlayGameTile extends ConsumerWidget {
         context.pushNamed('penaltyDuel', pathParameters: {'duelId': duel.id});
       case MoreLessPlayGame(:final game):
         context.pushNamed('moreLessGame', pathParameters: {'gameId': game.id});
+      case FootballQuizPlayGame(:final game):
+        context.pushNamed(
+          'footballQuizGame',
+          pathParameters: {'gameId': game.id},
+        );
       case CardPlayGame(:final battle):
         context.pushNamed(
           'cardBattleGame',

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:tipsterino/src/features/football_quiz/presentation/football_quiz_providers.dart';
 import 'package:tipsterino/src/core/clients/keep_between_pages.dart';
 import 'package:tipsterino/src/core/clients/supabase_provider.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
@@ -60,7 +61,8 @@ final presenceProvider = Provider.autoDispose<void>((ref) {
   // The other quick games show who is here too.
   if (!ref.watch(penaltyEnabledProvider) &&
       !ref.watch(moreLessEnabledProvider) &&
-      !ref.watch(cardBattleEnabledProvider)) {
+      !ref.watch(cardBattleEnabledProvider) &&
+      !ref.watch(footballQuizEnabledProvider)) {
     return;
   }
   final repository = ref.watch(penaltyRepositoryProvider);

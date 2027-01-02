@@ -7313,7 +7313,97 @@ class AppLocalizationsEn extends AppLocalizations {
   String get football_quiz_title => 'Football Quiz';
 
   @override
-  String get football_quiz_hint => 'Five questions from football history.';
+  String get football_quiz_hint =>
+      'Challenge your friends to five football questions!';
+
+  @override
+  String get football_quiz_invite => 'Challenge friends';
+
+  @override
+  String football_quiz_friends_hint(int hours) {
+    return 'Pick up to seven friends. Everyone has $hours hours to answer the same five questions.';
+  }
+
+  @override
+  String get football_quiz_games => 'Your quiz challenges';
+
+  @override
+  String get football_quiz_invited => 'Invitation';
+
+  @override
+  String football_quiz_invited_by(String name) {
+    return '$name challenged you to a Football Quiz.';
+  }
+
+  @override
+  String get football_quiz_accept => 'Let’s play!';
+
+  @override
+  String get football_quiz_declined => 'Declined';
+
+  @override
+  String get football_quiz_playing => 'Playing';
+
+  @override
+  String get football_quiz_waiting =>
+      'You’re done. The others still have time to play.';
+
+  @override
+  String get football_quiz_player_done => 'Finished';
+
+  @override
+  String get football_quiz_player_missed => 'Ran out of time';
+
+  @override
+  String get football_quiz_expired =>
+      'This challenge closed without a result for you.';
+
+  @override
+  String get football_quiz_won => 'You won the Football Quiz!';
+
+  @override
+  String get football_quiz_lost =>
+      'Someone else got the most answers right this time.';
+
+  @override
+  String get football_quiz_draw => 'A tie for first place!';
+
+  @override
+  String football_quiz_deadline(String date, String time) {
+    return 'Deadline: $date, $time';
+  }
+
+  @override
+  String get football_quiz_already_open =>
+      'Someone already has a pending quiz invitation from you.';
+
+  @override
+  String get football_quiz_invite_unavailable =>
+      'Someone is unavailable for a challenge. Refresh your friend list and try again.';
+
+  @override
+  String football_quiz_correct_option(String option) {
+    return 'Correct answer: $option';
+  }
+
+  @override
+  String football_quiz_your_option(String option) {
+    return 'Your answer: $option';
+  }
+
+  @override
+  String event_football_quiz_body(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'invited':
+          'You’ve been invited to a Football Quiz. Five questions. Are you in?',
+      'won': 'You won the Football Quiz!',
+      'lost': 'Your Football Quiz result is in.',
+      'draw': 'The Football Quiz ended in a tie.',
+      'expired': 'Your Football Quiz challenge has expired.',
+      'other': 'There is news about your Football Quiz.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get football_quiz_empty =>
@@ -7328,25 +7418,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String football_quiz_score(int score, int total) {
     return 'Correct answers: $score/$total';
   }
-
-  @override
-  String get football_quiz_again => 'Play again';
-
-  @override
-  String get football_quiz_correct => 'Correct!';
-
-  @override
-  String get football_quiz_incorrect => 'Incorrect';
-
-  @override
-  String get football_quiz_next => 'Next question';
-
-  @override
-  String get football_quiz_result => 'See result';
-
-  @override
-  String get football_quiz_answer_error =>
-      'Couldn’t save your answer. Tap an answer to retry.';
 
   @override
   String get football_quiz_import_hint =>

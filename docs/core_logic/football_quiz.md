@@ -1,8 +1,12 @@
 # Focikvíz
 
-A **Játék → Gyors játékok → Focikvíz** öt, egyenként négyválaszos kérdést ad. A választ rögtön értékeli, magyarázatot mutat, a végén összesíti a pontszámot. A befejezetlen kör újranyitáskor folytatható. A válogatás a még meg nem válaszolt kérdéseket veszi előre, majd a legrégebben megválaszoltakat.
+A **Játék → Gyors játékok → Focikvíz** 2–8 fős baráti kihívás. A meghívás az Értesítések között, nyitott appban felugró jelzésként, böngészős engedély esetén pushként is megjelenik. A kihívások elérhetők a Játék fülről és a Focikvíz előzményeiből.
 
-A `football_quiz_enabled` kapcsoló 0 állásban kikapcsolt, 1 állásban elérhető a bejelentkezett játékosoknak, 2 állásban elérhető a tesztelőknek. A migráció 0 értékkel hozza létre. A plakáthoz a Játék fül és a játékközpont kapcsolója is szükséges.
+- Minden résztvevő ugyanazt az öt, egyenként négyválaszos kérdést és válaszsorrendet kapja, a saját nyelvén. Az indításkor a szerver egyszer sorsol, és a társaság számára új kérdéseket veszi előre. A játékosok egyszerre vagy eltérő időpontban válaszolhatnak a kihívás határidejéig.
+- A helyes válasz egy pont. Legalább két végigjátszott kérdéssor kell az eredményhez. A legtöbb találat nyer, azonos legjobb pontszámnál holtverseny van. A szerver a végigjátszóknak a lezárás után adja vissza a helyes válaszokat és a magyarázatokat.
+- A nap első gyorsjáték-győzelme közösen `penalty_first_win_xp` XP. Hetente az első `shop_penalties_per_week` végigjátszott gyors játékért `shop_penalty_points` TippDuck jár, a többi gyors játékkal közösen. A holtversenyhez nem tartozik győzelmi XP.
+- A `football_quiz_answer_hours` alapértéke 24. A `football_quiz_enabled` és a `football_quiz_challenges_enabled` kapcsolók 0 értéke kikapcsolt, 1 értéke bejelentkezett, 2 értéke tesztelői elérést ad. Mindkét kapcsoló szükséges a kihíváshoz. A korábbi RPC-k a kihívásra átállított játékosoknál lezárják az egyéni mód elérését.
+- Útvonalak: `/football-quiz` barátválasztás és előzmények, `/football-quiz/:gameId` meghívás, játék és eredmény. A `close-football-quiz-challenges` adatbázis-feladat percenként zárja a lejárt játékokat.
 
 ## Kérdések feltöltése
 

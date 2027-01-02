@@ -76,6 +76,10 @@ class EventPicture extends StatelessWidget {
         const RobotPicture(height: _drawingSize),
       ),
       'penalty' => (style.penaltyScene, _asset(look.ballAsset)),
+      'football_quiz' => (
+        style.cupScene,
+        const Icon(Icons.question_mark_rounded),
+      ),
       'more_less' => (
         style.moreScene,
         const Padding(
