@@ -637,8 +637,9 @@ class _EventsInboxScreenState extends ConsumerState<EventsInboxScreen>
     if (event.penaltyId != null) {
       return loc.event_penalty_body(event.code ?? '');
     }
-    if (event.footballQuizId != null)
+    if (event.footballQuizId != null) {
       return loc.event_football_quiz_body(event.code ?? '');
+    }
     if (event.moreLessId != null) {
       return loc.event_more_less_body(event.code ?? '');
     }

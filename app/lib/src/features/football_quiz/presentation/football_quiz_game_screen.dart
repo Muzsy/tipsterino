@@ -66,11 +66,12 @@ class _FootballQuizGameScreenState
   }) async {
     if (_loading) return;
     _loading = true;
-    if (!background)
+    if (!background) {
       setState(() {
         _submitting = true;
         _failed = false;
       });
+    }
     try {
       final repository = ref.read(footballQuizRepositoryProvider);
       if (repository == null) throw StateError('Quiz repository unavailable');
