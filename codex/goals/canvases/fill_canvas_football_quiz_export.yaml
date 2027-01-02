@@ -1,0 +1,31 @@
+steps:
+  - name: "Feladatkeret"
+    description: "A teljes kérdésbank exportjának célja és fájljai."
+    outputs:
+      - "canvases/football_quiz_export.md"
+      - "codex/goals/canvases/fill_canvas_football_quiz_export.yaml"
+  - name: "Adminisztrátori export az adatbázisból"
+    description: "Olvasási RPC és jogosultsági, valamint importformátum-ellenőrzés."
+    outputs:
+      - "supabase/migrations/20270102073500_football_quiz_export.sql"
+      - "supabase/sql_checks/football_quiz_export_checks.sql"
+      - "docs/core_logic/football_quiz.md"
+  - name: "JSON letöltése az adminból"
+    description: "Flutter repository, admin gomb, fájlmentés és lokalizáció."
+    outputs:
+      - "app/lib/src/features/football_quiz/data/football_quiz_repository.dart"
+      - "app/lib/src/features/admin/presentation/widgets/football_quiz_import_tab.dart"
+      - "app/lib/src/features/admin/presentation/widgets/question_bank_file_native.dart"
+      - "app/lib/src/features/admin/presentation/widgets/question_bank_file_web.dart"
+      - "app/lib/l10n/app_en.arb"
+      - "app/lib/l10n/app_hu.arb"
+      - "app/lib/l10n/app_localizations.dart"
+      - "app/lib/l10n/app_localizations_en.dart"
+      - "app/lib/l10n/app_localizations_hu.dart"
+      - "app/test/widget/football_quiz_test.dart"
+  - name: "Repo gate (automatikus verify)"
+    description: "./scripts/verify.sh --report codex/reports/football_quiz_export.md"
+    outputs:
+      - "codex/codex_checklist/football_quiz_export.md"
+      - "codex/reports/football_quiz_export.md"
+      - "codex/reports/football_quiz_export.verify.log"

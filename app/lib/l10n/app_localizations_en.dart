@@ -7375,4 +7375,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get football_quiz_import_failed =>
       'Couldn’t import the questions. Try again.';
+
+  @override
+  String get football_quiz_export_download => 'Download question bank (JSON)';
+
+  @override
+  String get football_quiz_export_failed =>
+      'Couldn’t download the question bank. Try again.';
 }

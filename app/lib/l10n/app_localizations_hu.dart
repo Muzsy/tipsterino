@@ -7197,4 +7197,11 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get football_quiz_import_failed =>
       'Nem sikerült feltölteni a kérdéseket. Próbáld újra.';
+
+  @override
+  String get football_quiz_export_download => 'Kérdésbank letöltése (JSON)';
+
+  @override
+  String get football_quiz_export_failed =>
+      'Nem sikerült letölteni a kérdésbankot. Próbáld újra.';
 }

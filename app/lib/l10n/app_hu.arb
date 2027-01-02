@@ -2339,5 +2339,7 @@
       }
     }
   },
-  "football_quiz_import_failed": "Nem sikerült feltölteni a kérdéseket. Próbáld újra."
+  "football_quiz_import_failed": "Nem sikerült feltölteni a kérdéseket. Próbáld újra.",
+  "football_quiz_export_download": "Kérdésbank letöltése (JSON)",
+  "football_quiz_export_failed": "Nem sikerült letölteni a kérdésbankot. Próbáld újra."
 }

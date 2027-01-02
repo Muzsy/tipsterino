@@ -2344,5 +2344,7 @@
       }
     }
   },
-  "football_quiz_import_failed": "Couldn’t import the questions. Try again."
+  "football_quiz_import_failed": "Couldn’t import the questions. Try again.",
+  "football_quiz_export_download": "Download question bank (JSON)",
+  "football_quiz_export_failed": "Couldn’t download the question bank. Try again."
 }

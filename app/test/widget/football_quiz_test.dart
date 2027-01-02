@@ -49,6 +49,9 @@ class _Repository implements FootballQuizRepository {
   }
 
   @override
+  Future<List<dynamic>> exportQuestions() async => [];
+
+  @override
   Future<int> importQuestions(List<dynamic> questions) async =>
       questions.length;
 }

@@ -11219,6 +11219,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t import the questions. Try again.'**
   String get football_quiz_import_failed;
+
+  /// No description provided for @football_quiz_export_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download question bank (JSON)'**
+  String get football_quiz_export_download;
+
+  /// No description provided for @football_quiz_export_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t download the question bank. Try again.'**
+  String get football_quiz_export_failed;
 }
 
 class _AppLocalizationsDelegate

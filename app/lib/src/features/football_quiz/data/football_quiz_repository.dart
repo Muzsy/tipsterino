@@ -12,6 +12,8 @@ abstract class FootballQuizRepository {
     required String language,
   });
 
+  Future<List<dynamic>> exportQuestions();
+
   Future<int> importQuestions(List<dynamic> questions);
 }
 
@@ -54,6 +56,10 @@ class SupabaseFootballQuizRepository implements FootballQuizRepository {
     );
     return FootballQuizAnswer.fromJson(json);
   }
+
+  @override
+  Future<List<dynamic>> exportQuestions() =>
+      _client.rpc<List<dynamic>>('admin_export_football_quiz');
 
   @override
   Future<int> importQuestions(List<dynamic> questions) async {

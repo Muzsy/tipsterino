@@ -36,6 +36,12 @@ Az **Admin → Focikvíz** fülön egy 1–250 elemes JSON-tömböt lehet beille
 
 Új azonosító új kérdést hoz létre. Meglévő azonosító cseréjéhez küldd be a teljes új változatot. A kérdést `active: false` állapottal lehet kivonni a következő körökből. A már kiosztott kérdések a saját körükben megtartják az eredeti szöveget, sorrendet és helyes választ. A HU és EN ugyanazt a kérdésazonosítót használja, ezért a nyelvváltás nem nullázza az előzményeket.
 
+### A kérdésbank letöltése
+
+Az **Admin → Focikvíz → Kérdésbank letöltése (JSON)** gomb az aktív és a visszavont kérdéseket is letölti a `football-quiz-questions.json` fájlba. A fájl két nyelven tartalmazza a kérdésszöveget, a válaszokat és a magyarázatokat. A megoldás, a forrás, a nehézség és a beállított `team_edition` is benne van. A letöltéshez adminisztrátori jogosultság kell.
+
+A tartalom ugyanazt a JSON-tömbformátumot használja, mint a feltöltés. Ha a kérdésbank már 250-nél több elemet tartalmaz, visszatöltéskor oszd szét legfeljebb 250 elemes tömbökre.
+
 ### Odaillő csapatválaszok
 
 A csapatneves döntős kérdéseknél a válaszlehetőségek az adott torna négy legjobb csapatából jönnek. Ahol a torna akkori rendszere nem rendezett elődöntőt, a döntősök és a korabeli lebonyolítás alapján utánuk következő két csapat szerepel. Az 1992/93-as BL-ben ez a két csoportmásodik. A 2022-es vb esetében a lista Argentína, Franciaország, Horvátország és Marokkó.

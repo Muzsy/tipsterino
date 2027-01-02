@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,6 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/features/football_quiz/data/football_quiz_repository.dart';
 import 'package:tipsterino/src/features/football_quiz/presentation/football_quiz_providers.dart';
+
+import 'question_bank_file_native.dart'
+    if (dart.library.js_interop) 'question_bank_file_web.dart';
 
 class FootballQuizImportTab extends ConsumerStatefulWidget {
   const FootballQuizImportTab({super.key});
@@ -62,6 +66,34 @@ class _FootballQuizImportTabState extends ConsumerState<FootballQuizImportTab> {
     });
   }
 
+  Future<void> _download(BuildContext buttonContext) async {
+    final loc = AppLocalizations.of(context)!;
+    final repository = ref.read(footballQuizRepositoryProvider);
+    final box = buttonContext.findRenderObject()! as RenderBox;
+    final origin = box.localToGlobal(Offset.zero) & box.size;
+    setState(() {
+      _busy = true;
+      _message = null;
+    });
+    try {
+      final questions = await repository!.exportQuestions();
+      if (!mounted) return;
+      final json = const JsonEncoder.withIndent('  ').convert(questions);
+      await saveQuestionBank(
+        Uint8List.fromList(utf8.encode('$json\n')),
+        origin,
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _message = loc.football_quiz_export_failed;
+        _isError = true;
+      });
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
@@ -69,6 +101,14 @@ class _FootballQuizImportTabState extends ConsumerState<FootballQuizImportTab> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        Builder(
+          builder: (buttonContext) => OutlinedButton.icon(
+            onPressed: _busy ? null : () => _download(buttonContext),
+            icon: const Icon(Icons.download),
+            label: Text(loc.football_quiz_export_download),
+          ),
+        ),
+        const SizedBox(height: 16),
         Text(loc.football_quiz_import_hint),
         const SizedBox(height: 12),
         TextField(
