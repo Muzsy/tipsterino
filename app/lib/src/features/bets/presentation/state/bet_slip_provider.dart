@@ -67,6 +67,18 @@ class BetSlipNotifier extends Notifier<BetSlip> {
     return BetSlipChange.done;
   }
 
+  /// Replaces the picks on the slip with the given ones and clears any stake.
+  Future<BetSlipChange> replacePicks(List<BetPick> picks) async {
+    await _restored;
+    if (state.isLocked) return BetSlipChange.locked;
+    _set(
+      BetSlip(
+        picks: {for (final pick in picks) pick.fixtureId: pick},
+      ),
+    );
+    return BetSlipChange.done;
+  }
+
   Future<void> setStake(int? stake) async {
     await _restored;
     if (state.isLocked || state.stake == stake) return;

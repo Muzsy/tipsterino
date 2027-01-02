@@ -27,6 +27,7 @@ A játékos maga választ 3–5 meccset (`challenge_min_matches`, `challenge_max
 - XP az egy magyar napon indított játékok első győzelméért jár, a lezárás sorrendjében; mindegy, hányadikként indította. További győzelem 0 XP. A kapott értéket a `machine_rounds.win_xp` őrzi.
 - A felület a `started_today` mezőből tudja, hogy indítható-e még ma játék.
 - Más nem látja, és a fiókkal együtt törlődik.
+- A játékos a szerkesztett szelvényről (`from=slip`) és egy leadott, még nyitott meccseket tartalmazó szelvény oldaláról (`ticket=<id>`) is indíthat választott meccses játékot: a még nyitott tippek legfeljebb `challenge_max_matches` darabig előre ki vannak töltve, és szabadon módosíthatók.
 - A lezárás eseményének adatában `game_id` is van, ez nyitja meg a játékot.
 
 ## A gép tippje

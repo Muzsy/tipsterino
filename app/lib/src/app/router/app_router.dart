@@ -289,10 +289,13 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
               GoRoute(
                 path: 'new',
                 name: 'newMachineGame',
-                builder: (context, state) => const FeatureGate(
+                builder: (context, state) => FeatureGate(
                   setting: 'machine_games_enabled',
                   fallback: '/machine',
-                  child: NewMachineGameScreen(),
+                  child: NewMachineGameScreen(
+                    fromSlip: state.uri.queryParameters['from'] == 'slip',
+                    fromTicketId: state.uri.queryParameters['ticket'],
+                  ),
                 ),
               ),
               GoRoute(
@@ -696,6 +699,7 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
                 name: 'newChallenge',
                 builder: (context, state) => ChallengeFriendScreen(
                   fromSlip: state.uri.queryParameters['from'] == 'slip',
+                  fromTicketId: state.uri.queryParameters['ticket'],
                 ),
               ),
               GoRoute(
@@ -704,6 +708,7 @@ GoRouter createAppRouter(Ref ref, {String initialLocation = '/home'}) {
                 builder: (context, state) => NewChallengeScreen(
                   friendId: state.pathParameters['friendId']!,
                   fromSlip: state.uri.queryParameters['from'] == 'slip',
+                  fromTicketId: state.uri.queryParameters['ticket'],
                 ),
               ),
               GoRoute(

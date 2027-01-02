@@ -11,10 +11,17 @@ import '../state/challenges_providers.dart';
 
 /// First step of a new challenge: which friend.
 class ChallengeFriendScreen extends ConsumerWidget {
-  const ChallengeFriendScreen({super.key, this.fromSlip = false});
+  const ChallengeFriendScreen({
+    super.key,
+    this.fromSlip = false,
+    this.fromTicketId,
+  });
 
   /// Whether the tips of the bet slip are taken over.
   final bool fromSlip;
+
+  /// Optional submitted ticket id whose still-open tips are taken over.
+  final String? fromTicketId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -75,6 +82,8 @@ class ChallengeFriendScreen extends ConsumerWidget {
                                     },
                                     queryParameters: {
                                       if (fromSlip) 'from': 'slip',
+                                      if (fromTicketId != null)
+                                        'ticket': fromTicketId!,
                                     },
                                   ),
                                 ),

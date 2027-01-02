@@ -593,6 +593,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bet_slip_challenge => 'Challenge a friend with it';
 
   @override
+  String get bet_slip_machine => 'Play the machine with it';
+
+  @override
   String get bet_slip_login_notice => 'Sign in to submit. Your tips are kept.';
 
   @override
@@ -724,6 +727,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ticket_status_unknown => 'Unknown';
+
+  @override
+  String get ticket_reuse_title => 'Use these tips elsewhere';
+
+  @override
+  String get ticket_reuse_subtitle => 'Use your still-open tips to challenge a friend, play the machine, or put them back on your slip.';
+
+  @override
+  String get ticket_reuse_to_slip => 'Back to bet slip';
+
+  @override
+  String get ticket_reuse_no_open_matches => 'None of the matches on this ticket are open for betting anymore.';
+
+  @override
+  String get ticket_reuse_load_error => 'Could not load the matches. Please try again.';
+
+  @override
+  String tip_chooser_prefill_trimmed(int max) {
+    return 'We brought over the first $max open tips; you can adjust them here.';
+  }
 
   @override
   String get tip_status_open => 'Open';

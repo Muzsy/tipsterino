@@ -1115,6 +1115,12 @@ abstract class AppLocalizations {
   /// **'Challenge a friend with it'**
   String get bet_slip_challenge;
 
+  /// No description provided for @bet_slip_machine.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the machine with it'**
+  String get bet_slip_machine;
+
   /// No description provided for @bet_slip_login_notice.
   ///
   /// In en, this message translates to:
@@ -1336,6 +1342,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unknown'**
   String get ticket_status_unknown;
+
+  /// No description provided for @ticket_reuse_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these tips elsewhere'**
+  String get ticket_reuse_title;
+
+  /// No description provided for @ticket_reuse_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your still-open tips to challenge a friend, play the machine, or put them back on your slip.'**
+  String get ticket_reuse_subtitle;
+
+  /// No description provided for @ticket_reuse_to_slip.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to bet slip'**
+  String get ticket_reuse_to_slip;
+
+  /// No description provided for @ticket_reuse_no_open_matches.
+  ///
+  /// In en, this message translates to:
+  /// **'None of the matches on this ticket are open for betting anymore.'**
+  String get ticket_reuse_no_open_matches;
+
+  /// No description provided for @ticket_reuse_load_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the matches. Please try again.'**
+  String get ticket_reuse_load_error;
+
+  /// No description provided for @tip_chooser_prefill_trimmed.
+  ///
+  /// In en, this message translates to:
+  /// **'We brought over the first {max} open tips; you can adjust them here.'**
+  String tip_chooser_prefill_trimmed(int max);
 
   /// No description provided for @tip_status_open.
   ///

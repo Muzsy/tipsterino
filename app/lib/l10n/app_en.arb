@@ -223,6 +223,7 @@
   "bet_slip_total_odds": "Total odds",
   "bet_slip_submit": "Submit ticket",
   "bet_slip_challenge": "Challenge a friend with it",
+  "bet_slip_machine": "Play the machine with it",
   "bet_slip_login_notice": "Sign in to submit. Your tips are kept.",
   "bet_slip_checking": "Checking your ticket…",
   "bet_slip_unconfirmed": "The connection was lost, so we do not know if the ticket was created. Checking will not submit a second one.",
@@ -287,6 +288,15 @@
   "ticket_status_lost": "Lost",
   "ticket_status_refunded": "Refunded",
   "ticket_status_unknown": "Unknown",
+  "ticket_reuse_title": "Use these tips elsewhere",
+  "ticket_reuse_subtitle": "Use your still-open tips to challenge a friend, play the machine, or put them back on your slip.",
+  "ticket_reuse_to_slip": "Back to bet slip",
+  "ticket_reuse_no_open_matches": "None of the matches on this ticket are open for betting anymore.",
+  "ticket_reuse_load_error": "Could not load the matches. Please try again.",
+  "tip_chooser_prefill_trimmed": "We brought over the first {max} open tips; you can adjust them here.",
+  "@tip_chooser_prefill_trimmed": {
+    "placeholders": {"max": {"type": "int"}}
+  },
   "tip_status_open": "Open",
   "tip_status_won": "Won",
   "tip_status_lost": "Lost",

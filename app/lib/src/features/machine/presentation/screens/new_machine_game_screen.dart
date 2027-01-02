@@ -5,9 +5,11 @@ import 'package:go_router/go_router.dart';
 import 'package:tipsterino/l10n/app_localizations.dart';
 import 'package:tipsterino/src/core/settings/app_settings.dart';
 import 'package:tipsterino/src/features/bets/bets.dart';
+import 'package:tipsterino/src/features/bets/presentation/widgets/message_view.dart';
 import 'package:tipsterino/src/features/challenges/domain/challenge.dart';
 import 'package:tipsterino/src/features/challenges/presentation/widgets/tip_chooser.dart';
 import 'package:tipsterino/src/features/matches/presentation/state/matches_providers.dart';
+import 'package:tipsterino/src/features/membership/membership.dart';
 
 import '../../domain/machine_round.dart';
 import '../machine_labels.dart';
@@ -15,7 +17,17 @@ import '../state/machine_providers.dart';
 
 /// A new game against the machine, on matches of the user's choice.
 class NewMachineGameScreen extends ConsumerStatefulWidget {
-  const NewMachineGameScreen({super.key});
+  const NewMachineGameScreen({
+    super.key,
+    this.fromSlip = false,
+    this.fromTicketId,
+  });
+
+  /// Whether it starts with the tips of the bet slip. The slip itself stays.
+  final bool fromSlip;
+
+  /// Optional submitted ticket id whose still-open tips are prefilled.
+  final String? fromTicketId;
 
   @override
   ConsumerState<NewMachineGameScreen> createState() =>
@@ -59,6 +71,20 @@ class _NewMachineGameScreenState extends ConsumerState<NewMachineGameScreen> {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
+    final isEnabled = ref.watch(machineGamesEnabledProvider);
+    final canStart = ref.watch(canStartMachineGameProvider);
+    if (isEnabled && !canStart) {
+      return Scaffold(
+        appBar: AppBar(title: Text(loc.machine_title)),
+        body: ref.watch(canJoinProvider)
+            ? MessageView(
+                text: loc.machine_games_used,
+                actionLabel: loc.membership_open,
+                onAction: () => context.pushNamed('membership'),
+              )
+            : MessageView(text: loc.machine_games_used),
+      );
+    }
     final xp = ref
         .watch(appSettingsProvider)
         .valueOrNull?['machine_game_win_xp'];
@@ -79,6 +105,8 @@ class _NewMachineGameScreenState extends ConsumerState<NewMachineGameScreen> {
       ),
       sendLabel: loc.machine_start,
       onSend: _send,
+      fromSlip: widget.fromSlip,
+      fromTicketId: widget.fromTicketId,
     );
   }
 }

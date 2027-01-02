@@ -70,18 +70,17 @@ class BetSlipForm extends ConsumerWidget {
     );
     final payout = slip.payout(payoutMax: settings?['payout_max']);
 
-    final challengeMin = settings?['challenge_min_matches'];
-    final challengeMax = settings?['challenge_max_matches'];
-    final canChallenge =
+    final canReuse =
         isSignedIn &&
-        settings?['slip_challenge_enabled'] == 1 &&
         !slip.isLocked &&
         !submission.isBusy &&
         !hasClosedTip &&
-        challengeMin != null &&
-        challengeMax != null &&
-        slip.picks.length >= challengeMin &&
-        slip.picks.length <= challengeMax;
+        slip.picks.isNotEmpty;
+    final canChallenge = canReuse && settings?['slip_challenge_enabled'] == 1;
+    final canMachineGame =
+        canReuse &&
+        settings?['machine_enabled'] == 1 &&
+        settings?['machine_games_enabled'] == 1;
 
     // An unanswered request may be repeated whatever the slip looks like now.
     final canSubmit =
@@ -215,6 +214,17 @@ class BetSlipForm extends ConsumerWidget {
                 ),
                 icon: const Icon(Icons.sports_score),
                 label: Text(loc.bet_slip_challenge),
+              ),
+            ],
+            if (canMachineGame) ...[
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: () => context.pushNamed(
+                  'newMachineGame',
+                  queryParameters: {'from': 'slip'},
+                ),
+                icon: const Icon(Icons.smart_toy_outlined),
+                label: Text(loc.bet_slip_machine),
               ),
             ],
           ],

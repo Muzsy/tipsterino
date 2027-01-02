@@ -222,6 +222,7 @@
   "bet_slip_total_odds": "Össz-odds",
   "bet_slip_submit": "Szelvény leadása",
   "bet_slip_challenge": "Kihívok vele egy barátot",
+  "bet_slip_machine": "Győzd le a gépet ezzel",
   "bet_slip_login_notice": "A leadáshoz jelentkezz be. A tippjeid megmaradnak.",
   "bet_slip_checking": "Ellenőrizzük a szelvényt…",
   "bet_slip_unconfirmed": "Megszakadt a kapcsolat, és nem tudjuk, sikerült-e leadni a szelvényt. Ellenőrizd nyugodtan, nem adjuk le kétszer.",
@@ -286,6 +287,15 @@
   "ticket_status_lost": "Vesztett",
   "ticket_status_refunded": "Visszatérítve",
   "ticket_status_unknown": "Ismeretlen",
+  "ticket_reuse_title": "Használd fel máshol is",
+  "ticket_reuse_subtitle": "A még nyitott tippjeiddel kihívhatsz valakit, játszhatsz a gép ellen, vagy visszateheted őket a szelvényre.",
+  "ticket_reuse_to_slip": "Újra a szelvényre",
+  "ticket_reuse_no_open_matches": "Ebből a szelvényből már egyik meccsre sem lehet fogadni.",
+  "ticket_reuse_load_error": "A meccsek betöltése nem sikerült. Próbáld újra.",
+  "tip_chooser_prefill_trimmed": "Az első {max} nyitott tippet hoztuk át, itt szabadon módosíthatod őket.",
+  "@tip_chooser_prefill_trimmed": {
+    "placeholders": {"max": {"type": "int"}}
+  },
   "tip_status_open": "Nyitott",
   "tip_status_won": "Bejött",
   "tip_status_lost": "Nem jött be",

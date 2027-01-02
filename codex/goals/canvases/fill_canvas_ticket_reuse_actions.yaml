@@ -1,0 +1,7 @@
+goal: fill_canvas_ticket_reuse_actions
+task_slug: ticket_reuse_actions
+canvas: canvases/ticket_reuse_actions.md
+target_env: teszt
+summary: >
+  Reuse open bet slip and submitted open ticket tips for friend challenges,
+  Beat the Machine games, and reloading open tips back to the bet slip.

@@ -145,7 +145,8 @@ void main() {
     ).read(betSlipProvider.notifier);
     await slip.toggle(testPick(1));
     await tester.pumpAndSettle();
-    expect(find.text(loc.bet_slip_challenge), findsNothing);
+    // Available even below the minimum, so the user can add more matches.
+    expect(find.text(loc.bet_slip_challenge), findsOneWidget);
 
     await slip.toggle(testPick(2, outcome: BetOutcome.away));
     await tester.pumpAndSettle();

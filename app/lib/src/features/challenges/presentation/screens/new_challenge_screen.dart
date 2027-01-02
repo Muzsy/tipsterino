@@ -21,12 +21,16 @@ class NewChallengeScreen extends ConsumerStatefulWidget {
     super.key,
     required this.friendId,
     this.fromSlip = false,
+    this.fromTicketId,
   });
 
   final String friendId;
 
   /// Whether it starts with the tips of the bet slip. The slip itself stays.
   final bool fromSlip;
+
+  /// Optional submitted ticket id whose still-open tips are prefilled.
+  final String? fromTicketId;
 
   @override
   ConsumerState<NewChallengeScreen> createState() => _NewChallengeScreenState();
@@ -118,6 +122,7 @@ class _NewChallengeScreenState extends ConsumerState<NewChallengeScreen> {
       sendLabel: loc.challenges_send,
       onSend: _send,
       fromSlip: widget.fromSlip,
+      fromTicketId: widget.fromTicketId,
     );
   }
 }

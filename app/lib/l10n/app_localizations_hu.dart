@@ -587,6 +587,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get bet_slip_challenge => 'Kihívok vele egy barátot';
 
   @override
+  String get bet_slip_machine => 'Győzd le a gépet ezzel';
+
+  @override
   String get bet_slip_login_notice => 'A leadáshoz jelentkezz be. A tippjeid megmaradnak.';
 
   @override
@@ -712,6 +715,26 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get ticket_status_unknown => 'Ismeretlen';
+
+  @override
+  String get ticket_reuse_title => 'Használd fel máshol is';
+
+  @override
+  String get ticket_reuse_subtitle => 'A még nyitott tippjeiddel kihívhatsz valakit, játszhatsz a gép ellen, vagy visszateheted őket a szelvényre.';
+
+  @override
+  String get ticket_reuse_to_slip => 'Újra a szelvényre';
+
+  @override
+  String get ticket_reuse_no_open_matches => 'Ebből a szelvényből már egyik meccsre sem lehet fogadni.';
+
+  @override
+  String get ticket_reuse_load_error => 'A meccsek betöltése nem sikerült. Próbáld újra.';
+
+  @override
+  String tip_chooser_prefill_trimmed(int max) {
+    return 'Az első $max nyitott tippet hoztuk át, itt szabadon módosíthatod őket.';
+  }
 
   @override
   String get tip_status_open => 'Nyitott';
